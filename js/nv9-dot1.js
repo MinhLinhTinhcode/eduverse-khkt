@@ -1,4 +1,4 @@
-/* EduVerse — Ngữ văn 9, tập một, đợt 1: Mục lục, Lời nói đầu và Bài 1 "Thế giới kì ảo" (tr. 5–38). Một tệp duy nhất: động cơ, giao diện, hình SVG, từ vựng, bài học, widget W0.5 và W1.0–W1.30. Không chép văn bản của sách; chỉ tóm tắt, diễn đạt lại và trích ≤ 15 từ. Không đặt publicDomain cho văn bản nào. */
+/* EduVerse — Ngữ văn 9, tập một: đợt 1 (Mục lục, Lời nói đầu, Bài 1) và đợt 2 (Bài 2 "Những cung bậc tâm trạng", tr. 39–62; poetry-lab). Một tệp duy nhất. Không chép văn bản của sách; chỉ tóm tắt, diễn đạt lại và trích ≤ 15 từ. Không đặt publicDomain cho văn bản nào. */
 (function () {
   'use strict';
   /* ======================================================================
@@ -222,11 +222,11 @@
     const st = $('[data-st]', lab), by = {}, hist = []; o.cards.forEach((c) => { by[c.id] = c; });
     const draw = () => {
       $('[data-pool]', lab).innerHTML = o.cards.filter((c) => !S.placed[c.id]).map((c) => chip('c-' + c.id, pr(c.vi, c.en), c.vi + ' / ' + c.en)).join('') || '<span class="nv-note">' + pr('Đã xếp hết các thẻ.', 'All cards are placed.') + '</span>';
-      $('[data-zones]', lab).innerHTML = o.zones.map((z) => '<div style="flex:1 1 200px">' + zone('z-' + z.id, '<span class="nv-zlab">' + pr(z.vi, z.en) + '</span>' + o.cards.filter((c) => S.placed[c.id] && c.z === z.id).map((c) => '<span class="nv-note" style="display:block;text-align:left">✓ ' + pr(c.vi, c.en) + '</span>').join(''), z.vi + ' / ' + z.en) + '</div>').join('');
+      $('[data-zones]', lab).innerHTML = o.zones.map((z) => '<div style="flex:1 1 200px">' + zone('z-' + z.id, '<span class="nv-zlab">' + pr(z.vi, z.en) + '</span>' + o.cards.filter((c) => S.placed[c.id] === z.id).map((c) => '<span class="nv-note" style="display:block;text-align:left">✓ ' + pr(c.vi, c.en) + '</span>').join(''), z.vi + ' / ' + z.en) + '</div>').join('');
     };
     dnd(lab, (id, zid) => {
       if (!/^c-/.test(id) || !/^z-/.test(zid)) return; const c = by[id.slice(2)]; if (!c) return;
-      if (c.z === zid.slice(2)) { S.placed[c.id] = true; hist.push(c.id); if (Object.keys(S.placed).length === o.cards.length) { S.done = true; say(st, true, 'Hoàn thành! Số lần xếp chưa đúng: ' + S.wrong + '.', 'Done! Placements not yet right: ' + S.wrong + '.'); if (o.onDone) o.onDone(S); } else say(st, true, 'Đúng. ' + (c.why ? c.why[0] : ''), 'Correct. ' + (c.why ? c.why[1] : '')); }
+      if (Array.isArray(c.z) ? c.z.indexOf(zid.slice(2)) >= 0 : c.z === zid.slice(2)) { S.placed[c.id] = zid.slice(2); hist.push(c.id); if (Object.keys(S.placed).length === o.cards.length) { S.done = true; say(st, true, 'Hoàn thành! Số lần xếp chưa đúng: ' + S.wrong + '.', 'Done! Placements not yet right: ' + S.wrong + '.'); if (o.onDone) o.onDone(S); } else say(st, true, 'Đúng. ' + (c.why ? c.why[0] : ''), 'Correct. ' + (c.why ? c.why[1] : '')); }
       else { S.wrong++; say(st, false, 'Chưa đúng. ' + (c.why ? c.why[0] : 'Thử vùng khác.'), 'Not yet. ' + (c.why ? c.why[1] : 'Try another zone.')); }
       draw();
     });
@@ -419,7 +419,7 @@
   const LINK = (slug, page) => '#/nv-9/' + slug + '/' + page;
 
   /* ---- khung đọc: một ghi chú bên lề (readingMarginNote) ---- */
-  NOTES.forEach((n) => {
+  const registerNote = (n) => {
     SIMS['nv-rmn-' + n.id] = { vi: 'Ghi chú bên lề: ' + LABELS[n.k].vi, en: 'Margin note: ' + LABELS[n.k].en, fn(body) {
       const L = LABELS[n.k];
       const lab = shell(body, 'Ghi chú đọc (ghi chú của ứng dụng, diễn đạt lại; mở sách để đọc đúng đoạn).', 'Reading note (the app’s wording; open the book to read the exact passage).', '<div class="nv-rmn"><p><span class="nv-lbl" data-k="' + n.k + '">' + pr(L.vi, L.en) + '</span><span class="nv-anchor">' + pr('tr. ' + n.page + ', ' + n.where[0], 'p. ' + n.page + ', ' + n.where[1]) + ' ' + ER + '</span></p><p>' + pr(n.vi, n.en) + '</p></div><label class="nv-box" style="display:block"><b>' + pr('Ghi nhanh của em', 'Your quick note') + '</b><textarea data-f="t" rows="3" aria-label="' + aria('Ghi nhanh', 'Quick note') + '"></textarea></label><div class="nv-row">' + btn('data-hint', 'Gợi ý hướng làm', 'Reveal a hint') + '</div><p class="nv-note" data-h hidden>' + pr(n.hint[0], n.hint[1]) + '</p>' + LOCAL);
@@ -427,7 +427,8 @@
       t.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => store.set(key, t.value), 300); });
       lab.addEventListener('click', (e) => { if (e.target.closest('[data-hint]')) { const h = $('[data-h]', lab); h.hidden = !h.hidden; } });
     } };
-  });
+  };
+  NOTES.forEach(registerNote);
 
   /* ---- W0.5: chiến lược đọc ---- */
   SIMS['w0-5'] = { vi: 'W0.5 · Năm chiến lược đọc', en: 'W0.5 · Five ways of reading', fn(body) {
@@ -993,6 +994,1067 @@
     ]
   };
   /* ======================================================================
+     12. POETRY-LAB (đợt 2): động cơ phân tích thơ song thất lục bát — không đụng DOM
+         tách tiếng · thanh điệu · bằng/trắc · vần · khổ 7-7-6-8 · nhịp · điệp thanh/điệp vần
+         Mọi kết quả về vần chỉ là "gợi ý của máy" (nhận diện gần đúng).
+     ====================================================================== */
+  const PL = {};
+  E.poetry = PL;
+  const TONE_MARKS = { '̀': 'huyen', '́': 'sac', '̉': 'hoi', '̃': 'nga', '̣': 'nang' };
+  const VOW = 'aăâeêioôơuưy';
+  /* thao tác chuỗi an toàn: không ném lỗi với null / số / emoji */
+  const nfc = (s) => String(s == null ? '' : s).normalize('NFC');
+  PL.tokens = (line) => {
+    let s = nfc(line).replace(/[​-‍﻿]/g, '');
+    s = s.replace(/[-‐‑–—_]/g, ' ').replace(/[^\p{L}\p{M}\s]/gu, ' ');
+    return s.split(/\s+/).filter(Boolean);
+  };
+  PL.split = PL.tokens;
+  PL.isSyllable = (t) => /^[\p{L}\p{M}]+$/u.test(t) && /[aăâeêioôơuưyáàảãạéèẻẽẹíìỉĩịóòỏõọúùủũụýỳỷỹỵ]/i.test(t.normalize('NFD').replace(/[̀-ͯ]/g, '') || t);
+  PL.toneOf = (syl) => { const d = nfc(syl).normalize('NFD'); for (const ch of d) { if (TONE_MARKS[ch]) return TONE_MARKS[ch]; } return 'ngang'; };
+  PL.bt = (syl) => { const t = PL.toneOf(syl); return (t === 'ngang' || t === 'huyen') ? 'B' : 'T'; };
+  const stripTone = (s) => nfc(s).toLowerCase().normalize('NFD').replace(/[̣̀́̉̃]/g, '').normalize('NFC');
+  PL.stripTone = stripTone;
+  const ONSETS = ['ngh', 'ng', 'nh', 'ph', 'th', 'tr', 'ch', 'kh', 'gh', 'gi', 'qu', 'b', 'c', 'd', 'đ', 'g', 'h', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'x'];
+  PL.parts = (syl) => {
+    const s = stripTone(syl); let on = '';
+    if (!s) return { onset: '', rhyme: '' };
+    for (const o of ONSETS) {
+      if (s.indexOf(o) !== 0) continue;
+      const rest = s.slice(o.length);
+      if (o === 'gi') { if (rest === '' || VOW.indexOf(rest[0]) < 0) { on = 'g'; break; } if (rest[0] === 'ê') { on = 'g'; break; } on = 'gi'; break; }
+      if (o === 'qu') { on = 'qu'; break; }
+      if (rest === '' || VOW.indexOf(rest[0]) < 0) continue;
+      on = o; break;
+    }
+    return { onset: on, rhyme: (on === 'g' && s[1] === 'i' ? '' : '') + s.slice(on.length) };
+  };
+  PL.rhymeKey = (syl) => PL.parts(syl).rhyme;
+  /* họ vần gần đúng: bỏ âm đệm, bỏ dấu phụ của nguyên âm, gộp phụ âm cuối cùng họ */
+  const BASEV = { 'ă': 'a', 'â': 'a', 'ê': 'e', 'ô': 'o', 'ơ': 'o', 'ư': 'u', 'y': 'i' };
+  PL.looseKey = (syl) => {
+    let r = PL.rhymeKey(syl); if (!r) return '';
+    r = r.replace(/^(o|u)(?=[aăâeêioôơuưy])/, '');
+    r = r.replace(/[ăâêôơưy]/g, (c) => BASEV[c]);
+    const m = /^([aeiou]+)(.*)$/.exec(r); if (!m) return r;
+    let nu = m[1], co = m[2];
+    if (nu === 'ua') nu = 'a'; if (nu === 'ia' || nu === 'ie') nu = 'ie';
+    if (nu === 'ao') nu = 'au';
+    if (co === 'ng' || co === 'nh' || co === 'n' || co === 'm') co = 'N';
+    else if (co === 'c' || co === 'ch' || co === 't' || co === 'p') co = 'S';
+    return nu + co;
+  };
+  PL.rhymeMatch = (a, b, level) => {
+    const ra = PL.rhymeKey(a), rb = PL.rhymeKey(b); if (!ra || !rb) return null;
+    if (ra === rb) return 'strict';
+    if (level === 'strict') return null;
+    return PL.looseKey(a) === PL.looseKey(b) ? 'loose' : null;
+  };
+  /* ---- khổ 7-7-6-8 ---- */
+  const SHAPE = [
+    { name: 'thất 1', vi: 'câu thất 1', en: 'first seven-syllable line', n: 7, bt: { 5: 'B', 7: 'T' } },
+    { name: 'thất 2', vi: 'câu thất 2', en: 'second seven-syllable line', n: 7, bt: { 3: 'B', 5: 'T', 7: 'B' } },
+    { name: 'lục', vi: 'câu lục', en: 'six-syllable line', n: 6, bt: { 2: 'B', 4: 'T', 6: 'B' } },
+    { name: 'bát', vi: 'câu bát', en: 'eight-syllable line', n: 8, bt: { 2: 'B', 4: 'T', 6: 'B', 8: 'B' } }
+  ];
+  PL.SHAPE = SHAPE;
+  /* sơ đồ vần: [dòng, tiếng] (đếm từ 0 cho dòng, từ 1 cho tiếng); cls là loại thanh phải có ở hai đầu */
+  PL.LINKS = [
+    { id: 'l1', a: [0, 7], b: [1, 5], cls: 'T', kind: 'lung', vi: 'vần lưng (cuối thất 1 → tiếng 5 thất 2)', en: 'internal rhyme: end of line 1 to syllable 5 of line 2' },
+    { id: 'l2', a: [1, 7], b: [2, 6], cls: 'B', kind: 'chan', vi: 'vần chân (cuối thất 2 → cuối lục)', en: 'end rhyme: end of line 2 to end of line 3' },
+    { id: 'l3', a: [2, 6], b: [3, 6], cls: 'B', kind: 'lung', vi: 'vần lưng (cuối lục → tiếng 6 bát)', en: 'internal rhyme: end of line 3 to syllable 6 of line 4' }
+  ];
+  PL.CHAIN = { id: 'l4', a: [3, 8], b: [0, 5], cls: 'B', kind: 'lung', vi: 'vần lưng (cuối bát → tiếng 5 thất 1 khổ sau)', en: 'internal rhyme: end of line 4 to syllable 5 of the next stanza’s line 1' };
+  const emptyAn = () => ({ ok: false, syl: [[], [], [], []], counts: [0, 0, 0, 0], countOk: false, rows: [[], [], [], []], violations: [], links: [], problems: ['empty'] });
+  PL.analyzeStanza = (lines, opt) => {
+    if (!Array.isArray(lines) || !lines.length) return emptyAn();
+    const L = []; for (let i = 0; i < 4; i++) L.push(lines[i] == null ? '' : lines[i]);
+    const syl = L.map((l) => PL.tokens(l)), counts = syl.map((s) => s.length), problems = [];
+    const countOk = SHAPE.every((sh, i) => counts[i] === sh.n);
+    if (lines.length !== 4) problems.push('lines');
+    SHAPE.forEach((sh, i) => { if (counts[i] !== sh.n) problems.push('count:' + i); });
+    const rows = syl.map((s, i) => s.map((w, j) => { const need = (SHAPE[i].bt[j + 1]) || null, got = PL.bt(w); return { i: j + 1, w, tone: PL.toneOf(w), bt: got, need, ok: need ? need === got : true }; }));
+    const violations = []; rows.forEach((r, i) => r.forEach((c) => { if (!c.ok) violations.push({ line: i, pos: c.i, need: c.need, got: c.bt }); }));
+    if (violations.length) problems.push('bt');
+    const links = PL.LINKS.map((k) => {
+      const wa = syl[k.a[0]] && syl[k.a[0]][k.a[1] - 1], wb = syl[k.b[0]] && syl[k.b[0]][k.b[1] - 1];
+      const m = (wa && wb) ? PL.rhymeMatch(wa, wb, opt && opt.level) : null;
+      return Object.assign({}, k, { wa: wa || '', wb: wb || '', match: m, ok: !!m });
+    });
+    links.forEach((k) => { if (!k.ok) problems.push('rhyme:' + k.id); });
+    return { ok: problems.length === 0, syl, counts, countOk, rows, violations, links, problems };
+  };
+  /* liên kết giữa hai khổ: bát tiếng 8 ↔ thất 1 tiếng 5 của khổ sau */
+  PL.chainCheck = (prevLines, nextLines, opt) => {
+    const a = PL.tokens(prevLines && prevLines[3]), b = PL.tokens(nextLines && nextLines[0]);
+    const wa = a[7], wb = b[4]; const m = (wa && wb) ? PL.rhymeMatch(wa, wb, opt && opt.level) : null;
+    return Object.assign({}, PL.CHAIN, { wa: wa || '', wb: wb || '', match: m, ok: !!m });
+  };
+  PL.analyzePoem = (stanzas, opt) => {
+    const an = (stanzas || []).map((s) => PL.analyzeStanza(s, opt)), chain = [];
+    for (let i = 0; i + 1 < (stanzas || []).length; i++) chain.push(PL.chainCheck(stanzas[i], stanzas[i + 1], opt));
+    return { stanzas: an, chain, ok: an.every((x) => x.ok) && chain.every((c) => c.ok) };
+  };
+  /* nhận dạng loại câu theo số tiếng */
+  PL.lineKind = (line) => { const n = PL.tokens(line).length; return n === 7 ? 'thất' : n === 6 ? 'lục' : n === 8 ? 'bát' : null; };
+  /* kiểm tra một câu riêng lẻ theo loại (kind: 0..3 hoặc 'thất1'…): trả về các tiếng sai B–T */
+  PL.checkLine = (line, idx) => {
+    const sh = SHAPE[idx]; if (!sh) return { ok: false, count: 0, bad: [], need: sh };
+    const s = PL.tokens(line), bad = [];
+    s.forEach((w, j) => { const need = sh.bt[j + 1]; if (need && need !== PL.bt(w)) bad.push({ pos: j + 1, w, need, got: PL.bt(w) }); });
+    return { ok: s.length === sh.n && !bad.length, count: s.length, bad, syl: s };
+  };
+  /* ---- nhịp ---- */
+  PL.RHYTHMS = { 7: [[3, 4], [3, 2, 2]], 6: [[2, 2, 2], [2, 4]], 8: [[2, 2, 2, 2], [4, 4], [2, 6]] };
+  PL.rhythm = (line) => { const n = PL.tokens(line).length; return (PL.RHYTHMS[n] || []).map((r) => r.slice()); };
+  PL.suggestRhythm = (line) => { const r = PL.rhythm(line); return r.length ? r[0] : null; };
+  /* marks: mảng chỉ số vị trí ngắt (ngắt sau tiếng thứ k, 1-based) hoặc mảng độ dài đoạn */
+  PL.marksToPattern = (n, marks) => { const m = Array.from(new Set((marks || []).filter((k) => k > 0 && k < n))).sort((a, b) => a - b), out = []; let prev = 0; m.concat([n]).forEach((k) => { out.push(k - prev); prev = k; }); return out; };
+  PL.patternToMarks = (pat) => { let s = 0; return pat.slice(0, -1).map((x) => (s += x)); };
+  PL.applyRhythm = (line, marks) => {
+    const s = PL.tokens(line), ms = new Set((marks || []).filter((k) => k > 0 && k < s.length)), out = [];
+    s.forEach((w, i) => { out.push(w); if (ms.has(i + 1)) out.push('/'); });
+    return out.join(' ');
+  };
+  PL.rhythmOk = (line, marks) => { const n = PL.tokens(line).length, p = PL.marksToPattern(n, marks).join('/'); return PL.rhythm(line).some((r) => r.join('/') === p); };
+  /* ---- điệp thanh, điệp vần (gợi ý) ---- */
+  PL.toneRepeats = (lines) => {
+    const arr = (Array.isArray(lines) ? lines : [lines]).map((l) => PL.tokens(l));
+    return arr.map((s) => {
+      const bts = s.map(PL.bt), runs = []; let i = 0;
+      while (i < s.length) { let j = i; while (j + 1 < s.length && bts[j + 1] === bts[i]) j++; if (j - i + 1 >= 3) runs.push({ from: i + 1, to: j + 1, bt: bts[i], len: j - i + 1 }); i = j + 1; }
+      const cnt = {}; s.forEach((w) => { const t = PL.toneOf(w); cnt[t] = (cnt[t] || 0) + 1; });
+      let top = null; Object.keys(cnt).forEach((t) => { if (!top || cnt[t] > top.n) top = { tone: t, n: cnt[t] }; });
+      const nB = bts.filter((x) => x === 'B').length;
+      return { n: s.length, bts, runs, counts: cnt, top, nB, nT: s.length - nB, diep: !!(s.length && (runs.length || (top && top.n >= Math.ceil(s.length * 0.6) && top.n >= 4))) };
+    });
+  };
+  PL.rhymeRepeats = (lines) => {
+    const arr = (Array.isArray(lines) ? lines : [lines]).map((l) => PL.tokens(l)), groups = {};
+    arr.forEach((s, li) => s.forEach((w, j) => { const k = PL.looseKey(w); if (!k) return; (groups[k] = groups[k] || []).push({ line: li, pos: j + 1, w }); }));
+    return Object.keys(groups).filter((k) => groups[k].length >= 3 && new Set(groups[k].map((x) => stripTone(x.w))).size >= 2).map((k) => ({ key: k, items: groups[k] }));
+  };
+  /* ---- nói lái (mini) ---- */
+  PL.swapOnset = (a, b) => { const pa = PL.parts(a), pb = PL.parts(b); return [pb.onset + pa.rhyme, pa.onset + pb.rhyme]; };
+
+  /* đặt dấu thanh lên nguyên âm chính (quy tắc giản lược) */
+  const TONE_CH = { sac: '́', huyen: '̀', hoi: '̉', nga: '̃', nang: '̣' };
+  PL.applyTone = (rhyme, tone) => {
+    const r = stripTone(rhyme); if (!tone || tone === 'ngang' || !r) return r;
+    const chars = Array.from(r); let first = -1, last = -1;
+    chars.forEach((c, i) => { if (VOW.indexOf(c) >= 0) { if (first < 0) first = i; last = i; } });
+    if (first < 0) return r;
+    let at = -1;
+    const run = chars.slice(first, last + 1), mod = run.findIndex((c) => 'ăâêôơư'.indexOf(c) >= 0);
+    const coda = chars.slice(last + 1).length > 0;
+    if (run.join('') === 'ươ' || run.join('') === 'uô' || run.join('') === 'iê' || run.join('') === 'yê') at = first + 1;
+    else if (run.length === 3 && run.join('') === 'ươi') at = first + 1;
+    else if (mod >= 0) at = first + mod;
+    else if (run.length === 1) at = first;
+    else if (run.length === 2) at = (coda || /^(oa|oe|uy)$/.test(run.join(''))) ? last : first;
+    else at = first + 1;
+    chars[at] = (chars[at] + TONE_CH[tone]).normalize('NFC');
+    return chars.join('').normalize('NFC');
+  };
+  PL.compose = (onset, rhyme, tone) => (onset || '') + PL.applyTone(rhyme, tone);
+  /* nói lái: đổi vần (kèm thanh) giữa hai tiếng, giữ phụ âm đầu */
+  PL.noiLai = (a, b) => { const pa = PL.parts(a), pb = PL.parts(b), ta = PL.toneOf(a), tb = PL.toneOf(b); return [PL.compose(pa.onset, pb.rhyme, tb), PL.compose(pb.onset, pa.rhyme, ta)]; };
+  /* ---- tự kiểm thử ---- */
+  PL.selfTest = (stanzas, bad) => {
+    const f = [], t = (n, c) => { if (!c) f.push('poetry:' + n); };
+    t('tone-huyen', PL.toneOf('nhà') === 'huyen'); t('tone-sac', PL.toneOf('đất') === 'sac'); t('tone-hoi', PL.toneOf('ở') === 'hoi'); t('tone-nga', PL.toneOf('ngã') === 'nga'); t('tone-nang', PL.toneOf('lặng') === 'nang'); t('tone-ngang', PL.toneOf('trăng') === 'ngang');
+    t('tone-nfd', PL.toneOf('nhà') === 'huyen' && PL.toneOf('cá') === 'sac' && PL.toneOf('người') === 'huyen');
+    t('bt', PL.bt('trăng') === 'B' && PL.bt('mưa') === 'B' && PL.bt('đỏ') === 'T' && PL.bt('lạ') === 'T');
+    t('key-qu', PL.rhymeKey('quê') === 'ê' && PL.rhymeKey('quanh') === 'anh');
+    t('key-gi', PL.rhymeKey('giữ') === 'ư' && PL.rhymeKey('gì') === 'i' && PL.rhymeKey('gin') === 'in' && PL.rhymeKey('giêng') === 'iêng' && PL.rhymeKey('giếng') === 'iêng');
+    t('key-ng', PL.rhymeKey('nghe') === 'e' && PL.rhymeKey('nga') === 'a' && PL.rhymeKey('ngang') === 'ang' && PL.rhymeKey('anh') === 'anh');
+    t('key-misc', PL.rhymeKey('trăng') === 'ăng' && PL.rhymeKey('thềm') === 'êm' && PL.rhymeKey('chơi') === 'ơi' && PL.rhymeKey('đất') === 'ât' && PL.rhymeKey('khuya') === 'uya');
+    t('match', PL.rhymeMatch('trăng', 'bằng') === 'strict' && PL.rhymeMatch('rơi', 'chơi') === 'strict' && PL.rhymeMatch('nắng', 'trắng') === 'strict');
+    t('match-loose', PL.rhymeMatch('an', 'ang') === 'loose' && PL.rhymeMatch('an', 'ang', 'strict') === null && PL.rhymeMatch('hoa', 'ba') === 'loose');
+    t('match-no', PL.rhymeMatch('mưa', 'nắng') === null && PL.rhymeMatch('', 'a') === null);
+    t('tokens', PL.tokens('  “Nắng… đổ,  xuống; sân-trường!” ').join('|') === 'Nắng|đổ|xuống|sân|trường');
+    t('tokens-edge', PL.tokens('').length === 0 && PL.tokens(null).length === 0 && PL.tokens(undefined).length === 0 && PL.tokens(12).length === 0 && PL.tokens('😀 😀').length === 0);
+    t('tokens-nfd', PL.tokens('Trăng sáng').length === 2);
+    t('empty', !PL.analyzeStanza([]).ok && !PL.analyzeStanza(null).ok && !PL.analyzeStanza(['', '', '', '']).ok && !PL.analyzeStanza(['a']).ok);
+    t('long', PL.analyzeStanza(['a '.repeat(500), 'b', 'c', 'd']).ok === false);
+    t('rhythm', PL.suggestRhythm('a b c d e f g').join('/') === '3/4' && PL.suggestRhythm('a b c d e f').join('/') === '2/2/2' && PL.suggestRhythm('a b c d e f g h').join('/') === '2/2/2/2' && PL.suggestRhythm('a b') === null);
+    t('rhythm-apply', PL.applyRhythm('a b c d e f g', [3]) === 'a b c / d e f g' && PL.rhythmOk('a b c d e f g', [3]) && PL.rhythmOk('a b c d e f g', [3, 5]) && !PL.rhythmOk('a b c d e f g', [2]));
+    t('marks', PL.marksToPattern(7, [5, 3, 3, 0, 9]).join('/') === '3/2/2' && PL.patternToMarks([2, 2, 2, 2]).join(',') === '2,4,6');
+    t('repeat-tone', PL.toneRepeats('mưa rơi nhẹ')[0].runs.length === 0 && PL.toneRepeats('xuân về trên những cành hoa')[0].runs.length >= 1);
+    t('repeat-rhyme', PL.rhymeRepeats(['trăng lên đằng đông', 'nắng tràn khắp vầng']).length >= 1);
+    t('repeat-empty', PL.toneRepeats('')[0].n === 0 && PL.rhymeRepeats('').length === 0);
+    t('swap', PL.swapOnset('cô', 'công').join('|') !== '');
+    t('tone-apply', PL.applyTone('ôi', 'sac') === 'ối' && PL.applyTone('ối', 'sac') === 'ối' && PL.applyTone('oa', 'huyen') === 'oà' && PL.applyTone('ia', 'sac') === 'ía' && PL.applyTone('ươi', 'huyen') === 'ười' && PL.applyTone('ac', 'nang') === 'ạc');
+    t('noilai', PL.noiLai('cá', 'đối').join(' ') === 'cối đá' && PL.noiLai('lạc', 'quan').join(' ') === 'lan quạc' && PL.noiLai('bí', 'thư').join(' ') === 'bư thí');
+    (stanzas || []).forEach((s, i) => { const a = PL.analyzeStanza(s.lines); if (!a.ok) f.push('poetry:stanza-' + (s.id || i) + ':' + a.problems.join(',')); });
+    (bad || []).forEach((b, i) => { const a = PL.analyzeStanza(b.lines); const v = a.violations.filter((x) => x.line === b.line && x.pos === b.pos).length; if (a.ok || (b.kind === 'bt' && !v)) f.push('poetry:bad-' + (b.id || i)); });
+    return f;
+  };
+  /* ======================================================================
+     13. DỮ LIỆU ĐỢT 2 (Bài 2): khổ thơ TỰ SOẠN đã kiểm chứng, khổ lỗi, ghi chú bên lề, văn bản, huy hiệu
+         Mọi khổ thơ ở đây do nhóm soạn (song thất lục bát gốc, đề tài đời thường, không nhại câu thơ có thật);
+         bộ kiểm thử gọi PL.analyzeStanza cho từng khổ và báo lỗi nếu có khổ không hợp lệ.
+     ====================================================================== */
+  /* mỗi khổ: id, tiêu đề, bốn dòng, chủ đề (để ghép bài tập); "next" = khổ nối tiếp (vần bát → thất 1) */
+  const STZ = [
+    { id: 's1', title: ['Sân trường', 'The schoolyard'], lines: ['Nắng đổ xuống sân trường lặng vắng', 'Ve ngân dài giữa nắng ngày hè', 'Hàng cây phượng đứng bóng che', 'Em nghe tiếng trống gọi bè ra chơi'], next: 's2' },
+    { id: 's2', title: ['Chiều thu', 'An autumn dusk'], lines: ['Chiều xuống chậm lá rơi đầy đất', 'Thu sang rồi gió thật êm đềm', 'Mình ngồi lặng ngắm bên thềm', 'Hoàng hôn xuống nhẹ bóng đêm về gần'] },
+    { id: 's3', title: ['Bữa cơm chiều', 'The evening meal'], lines: ['Bếp lửa ấm chiều đông khói đỏ', 'Mẹ ngồi trông nồi nhỏ lửa hồng', 'Hương cơm thơm ngát ấm nồng', 'Cả nhà sum họp đợi trông bữa chiều'] },
+    { id: 's4', title: ['Buổi sớm quê', 'A country dawn'], lines: ['Sớm tinh mơ tiếng gà gọi dậy', 'Em ra sân nhìn thấy nắng tràn', 'Gió mang hương lúa bay tan', 'Làng xa mờ khuất sương lan giữa trời'] },
+    { id: 's5', title: ['Giờ đọc sách', 'Reading hour'], lines: ['Lớp học tan em vào đọc sách', 'Thầy dạy em hiểu cách nghĩ sâu', 'Từng trang mở sáng nhịp cầu', 'Mai sau ánh sáng dẫn đầu đường đời'] },
+    { id: 's6', title: ['Mưa phố', 'Rain on the street'], lines: ['Mưa phố ướt hàng cây trước gió', 'Mẹ che cho con có chiếc ô', 'Đường trơn bước nhẹ bên hồ', 'Chiều qua phố vắng có cô bán hàng'] },
+    { id: 's7', title: ['Đêm đông', 'A winter night'], lines: ['Đêm đông giá gió lùa se lạnh', 'Gà con co ro cánh còn thơ', 'Bà ru cháu ngủ giấc mơ', 'Ngoài hiên sương đọng trên tơ nhện giăng'] },
+    { id: 's8', title: ['Mùa gặt', 'Harvest time'], lines: ['Chiều hè gió thổi hương lúa ngát', 'Ai cũng vui vẻ hát mừng mùa', 'Trẻ con chạy nhảy vui đùa', 'Trời xanh thả nắng lúa lùa gió reo'] },
+    { id: 's9', title: ['Sương xuân', 'Spring dew'], lines: ['Sương mai đọng trên cành như ngọc', 'Chồi non mơn mởn mọc xanh tươi', 'Ngày xuân tiếng hát rộn cười', 'Lòng em hớn hở cùng người bước chân'] }
+  ];
+  const stz = (id) => STZ.find((x) => x.id === id);
+  /* khổ cố ý sai (mỗi khổ một lỗi) để luyện "sửa khổ thơ": thay/bớt một tiếng của khổ gốc */
+  const BADS = [
+    { id: 'b1', base: 's1', line: 1, pos: 5, to: 'mưa', kind: 'bt', hint: ['Tiếng thứ 5 của câu thất 2 phải là thanh trắc và hiệp vần với tiếng cuối câu trước.', 'Syllable 5 of the second seven must be oblique and rhyme with the end of the line before.'] },
+    { id: 'b2', base: 's3', line: 2, pos: 4, to: 'thơm', kind: 'bt', hint: ['Câu lục: tiếng 2 bằng, tiếng 4 trắc, tiếng 6 bằng.', 'Six-syllable line: syllable 2 level, 4 oblique, 6 level.'] },
+    { id: 'b3', base: 's2', line: 2, pos: 6, to: 'sân', kind: 'rhyme', hint: ['Tiếng cuối câu lục phải hiệp vần với tiếng cuối câu thất liền trước.', 'The last syllable of the six must rhyme with the end of the seven before it.'] },
+    { id: 'b4', base: 's4', line: 1, pos: 4, to: null, kind: 'count', hint: ['Đếm lại số tiếng của từng câu: 7 – 7 – 6 – 8.', 'Count again: 7 – 7 – 6 – 8.'] },
+    { id: 'b5', base: 's7', line: 2, pos: 2, to: 'kể', kind: 'bt', hint: ['Tiếng thứ 2 của câu lục phải là thanh bằng.', 'Syllable 2 of the six must be level.'] },
+    { id: 'b6', base: 's6', line: 2, pos: 6, to: 'sông', kind: 'rhyme', hint: ['Vần lưng của câu bát phải hiệp với cuối câu lục.', 'The inner rhyme of the eight must answer the end of the six.'] },
+    { id: 'b7', base: 's8', line: 0, pos: 7, to: 'thơm', kind: 'bt', hint: ['Tiếng cuối câu thất 1 là thanh trắc.', 'The last syllable of the first seven is oblique.'] },
+    { id: 'b8', base: 's9', line: 3, pos: 9, to: 'đi', kind: 'count', hint: ['Câu bát chỉ có 8 tiếng.', 'The eight has exactly eight syllables.'] }
+  ];
+  const makeBad = (b) => {
+    const base = stz(b.base), lines = base.lines.slice(), t = PL.tokens(lines[b.line]);
+    if (b.kind === 'count' && b.to == null) t.splice(b.pos - 1, 1); else if (b.kind === 'count') t.splice(b.pos - 1, 0, b.to); else t[b.pos - 1] = b.to;
+    lines[b.line] = t.join(' ');
+    return Object.assign({}, b, { lines, orig: base.lines });
+  };
+  const BADS_L = BADS.map(makeBad);
+  /* ví dụ biện pháp tu từ do nhóm soạn (không lấy từ sách); kind: chơi chữ (cw) / điệp thanh (dt) / điệp vần (dv) */
+  const FIG = [
+    { id: 'f1', cat: 'cw', sub: 'dongam', vi: 'Mẹ mua cá chép, cậu chép bài vào vở.', en: 'Mother buys a carp while the boy copies his lesson: “chép” in two senses.', eff: ['Cùng một âm “chép” gọi hai nghĩa: tạo nụ cười bất ngờ.', 'One sound “chép” calls up two meanings and raises a smile.'] },
+    { id: 'f2', cat: 'cw', sub: 'ganam', vi: 'Học phải chăm, đừng để chậm.', en: '“Chăm” and “chậm”: two near-sounding words set side by side.', eff: ['Hai tiếng gần âm đặt cạnh nhau làm lời khuyên dễ nhớ.', 'Two near-sounding words side by side make the advice easy to remember.'] },
+    { id: 'f3', cat: 'cw', sub: 'noilai', vi: '“Cá đối” nói lái thành “cối đá”.', en: '“Cá đối” turned about into “cối đá”.', eff: ['Đổi vần giữa hai tiếng, tạo cặp từ mới có nghĩa.', 'Swapping the rimes of two syllables births a new meaningful pair.'] },
+    { id: 'f4', cat: 'cw', sub: 'traingh', vi: 'Nhỏ mà khôn, to mà dại.', en: 'Small yet wise, big yet foolish: opposites set against each other.', eff: ['Cặp từ trái nghĩa làm ý nghịch lí nổi bật.', 'Opposed words let the paradox stand out.'] },
+    { id: 'f5', cat: 'cw', sub: 'cungtn', vi: 'Thầy, cô, bài vở, bút, bảng, phấn: cả một “trường” chữ nghĩa.', en: 'Teacher, chalk, board, pen, lesson: one field of meaning gathered in a line.', eff: ['Dồn các từ cùng trường nghĩa tạo liên tưởng thú vị.', 'Words of one semantic field piled together awaken delightful links.'] },
+    { id: 'f6', cat: 'dt', vi: 'Trời xanh mây trắng bay ngang nhà.', en: 'Level-tone syllables run on one after another.', eff: ['Nhiều thanh bằng liền nhau làm câu êm, nhẹ.', 'A run of level tones makes the line soft and gentle.'] },
+    { id: 'f7', cat: 'dt', vi: 'Đổ xuống mỗi buổi tối, nỗi nhớ nặng đến mỏi.', en: 'Oblique tones crowd the line.', eff: ['Nhiều thanh trắc liên tiếp làm câu nặng, gợi cảm giác dồn nén.', 'A cluster of oblique tones weighs the line down, suggesting pressure.'] },
+    { id: 'f8', cat: 'dt', vi: 'Mưa rơi trên mái nhà, gió nhè nhẹ lùa qua.', en: 'Level tones cluster across two clauses.', eff: ['Thanh bằng dày làm âm hưởng trầm lắng.', 'A dense scatter of level tones gives a hushed sound.'] },
+    { id: 'f9', cat: 'dv', vi: 'Trăng lên đằng đông, bóng ngân vòng trong.', en: 'The rime “-ông” rings through the line.', eff: ['Vần “-ông” lặp lại tạo âm vang, nhạc tính.', 'The repeated rime “-ông” gives resonance and music.'] },
+    { id: 'f10', cat: 'dv', vi: 'Lanh canh gánh nặng quanh nhanh.', en: 'The rime “-anh” echoes at several points.', eff: ['Nhiều tiếng chung vần “-anh”, tạo nhịp dồn dập.', 'Many syllables share “-anh”, creating a brisk beat.'] },
+    { id: 'f11', cat: 'dv', vi: 'Gió reo, đèo cheo leo.', en: 'The rime “-eo” runs along the line.', eff: ['Vần “-eo” lặp lại gợi cảnh heo hút, cheo leo.', 'The recurring “-eo” evokes a lonely, precarious pass.'] },
+    { id: 'f12', cat: 'cw', sub: 'dongam', vi: 'Bàn học bị gãy nên cả nhóm bàn nhau sửa.', en: '“Bàn” as a desk and “bàn” as to discuss.', eff: ['Hai nghĩa của “bàn” tạo lối nói dí dỏm.', 'Two senses of “bàn” give the sentence its wit.'] }
+  ];
+  const FIGSUB = [
+    { id: 'dongam', vi: 'dùng từ đồng âm', en: 'homophones' }, { id: 'ganam', vi: 'dùng từ gần âm', en: 'near-sounding words' }, { id: 'noilai', vi: 'lối nói lái', en: 'spoonerism (nói lái)' },
+    { id: 'traingh', vi: 'dùng từ trái nghĩa', en: 'antonyms' }, { id: 'cungtn', vi: 'từ đồng nghĩa, gần nghĩa, cùng trường nghĩa', en: 'synonyms, near-synonyms, one semantic field' }, { id: 'diepam', vi: 'lối điệp âm (sách còn nêu thêm)', en: 'sound repetition (a further kind in the book)' }
+  ];
+  /* ---- ghi chú bên lề Bài 2 (nhãn và trang đúng như scan) ---- */
+  NOTES.push(
+    { id: 'n41a', k: 'hinhdung', page: 41, text: 'n2vb1', where: ['đoạn tiễn biệt đầu bài', 'the farewell at the start'], vi: 'Hình dung cảnh người chinh phụ tiễn biệt người chinh phu: ai ở lại, ai ra đi, quanh họ có gì?', en: 'Picture the soldier’s wife seeing her husband off: who stays, who goes, what surrounds them?', hint: ['Vẽ nhanh một sơ đồ: người ở lại – người đi – con đường.', 'Sketch a quick plan: the one who stays, the one who goes, the road between.'] },
+    { id: 'n42a', k: 'theodoi', page: 42, text: 'n2vb1', where: ['các khổ giữa đoạn trích', 'the middle stanzas'], vi: 'Theo dõi những từ ngữ miêu tả cảm xúc của người chinh phụ; ghi lại và phân loại.', en: 'Follow the words that paint the soldier’s wife’s feelings; note them down and sort them.', hint: ['Tìm tính từ, động từ chỉ cảm xúc.', 'Look for adjectives and verbs of feeling.'] },
+    { id: 'n42b', k: 'hinhdung', page: 42, text: 'n2vb1', where: ['các khổ cuối đoạn trích', 'the last stanzas'], vi: 'Hình dung tâm trạng người chinh phụ sau khi chia li người chinh phu.', en: 'Imagine the wife’s state of mind once the parting is done.', hint: ['Nghĩ đến căn buồng, thời gian, cảnh vật xung quanh.', 'Think of the room, the hours, the surroundings.'] },
+    { id: 'n46a', k: 'hinhdung', page: 46, text: 'n2vb2', where: ['các khổ đầu bài thơ', 'the opening stanzas'], vi: 'Hình dung những sự vật, hiện tượng phụ hoạ cùng mưa.', en: 'Picture the things and happenings that sound together with the rain.', hint: ['Liệt kê cảnh vật, âm thanh đi cùng mưa.', 'List the scenes and sounds that accompany it.'] },
+    { id: 'n46b', k: 'theodoi', page: 46, text: 'n2vb2', where: ['các khổ thơ', 'the stanzas'], vi: 'Theo dõi những nơi mưa rơi xuống.', en: 'Follow the places where the rain falls.', hint: ['Gạch chân từ chỉ nơi chốn.', 'Underline the words of place.'] },
+    { id: 'n46c', k: 'theodoi', page: 46, text: 'n2vb2', where: ['toàn bài thơ', 'the whole poem'], vi: 'Theo dõi cách sử dụng các biện pháp tu từ.', en: 'Follow how the figures of speech are used.', hint: ['Chú ý chỗ lặp từ, lặp thanh, lặp vần.', 'Notice repeated words, tones and rimes.'] },
+    { id: 'n46d', k: 'suyluan', page: 46, text: 'n2vb2', where: ['hai dòng cuối', 'the closing lines'], vi: 'Suy luận nguyên nhân khiến nhân vật “khách tha hương” rơi lệ.', en: 'Infer why the “traveller far from home” weeps.', hint: ['Không có đáp án duy nhất; nêu lí do có căn cứ trong bài.', 'There is no single answer; give reasons you can root in the poem.'] }
+  );
+  NOTES.slice(-7).forEach(registerNote);
+  /* ---- văn bản (tiêu đề, tác giả, nguồn ghi theo sách; KHÔNG đặt publicDomain) ---- */
+  TEXTS.push(
+    { id: 'n2vb1', title: 'Nỗi niềm chinh phụ (trích Chinh phụ ngâm)', alt: '', author: 'nguyên tác Đặng Trần Côn; bản dịch Đoàn Thị Điểm (?)', pages: 'tr. 41–43', source: 'Những khúc ngâm chọn lọc, tập I, Lương Văn Đang – Nguyễn Thạch Giang – Nguyễn Lộc, NXB Giáo dục, 1994, tr. 41–42 (ghi theo sách; dấu “(?)” có trên scan; cần kiểm tra)', note: 'Tác giả thế kỉ XVIII (gợi ý để người cân nhắc); bản chú giải hiện đại còn bảo hộ. Ứng dụng chỉ tóm tắt, nêu từ khoá, không chép lời thơ; chưa đặt publicDomain.' },
+    { id: 'n2vb2', title: 'Tiếng đàn mưa', alt: '', author: 'Bích Khê', pages: 'tr. 46', source: 'Thơ Bích Khê, NXB Tổng hợp Đồng Nai, 2006, tr. 137–138 (ghi theo sách; cần kiểm tra)', note: 'Tác giả mất năm 1946 (gợi ý để người cân nhắc); bản in hiện đại còn bảo hộ. Ứng dụng không chép lời thơ; chưa đặt publicDomain.' },
+    { id: 'n2vb3', title: 'Một thể thơ độc đáo của người Việt', alt: '', author: 'Dương Lâm An', pages: 'tr. 49–51', source: 'Theo Dương Lâm An, tạp chí Văn học và Tuổi trẻ, tháng 9/2023 (ghi theo sách; cần kiểm tra)', note: 'Bài báo hiện đại (2023) còn bảo hộ: chỉ tóm tắt và trích ≤ 15 từ.' },
+    { id: 'n2ref', title: 'Hồn tôi vang tiếng trống trường (phân tích bài thơ Trưa vắng của Hồ Dzếnh)', alt: '', author: 'Nhóm biên soạn', pages: 'tr. 53–56', source: 'bài thơ Trưa vắng in trong Quê ngoại, NXB Hội Nhà văn, 1996, tr. 62–63 (ghi theo sách; cần kiểm tra)', note: 'Bài viết của nhóm biên soạn và thơ Hồ Dzếnh (mất 1991) còn bảo hộ; ứng dụng không chép bài thơ hay bài văn.' },
+    { id: 'n2doc', title: 'Nỗi sầu oán của người cung nữ (trích Cung oán ngâm khúc)', alt: '', author: 'Nguyễn Gia Thiều', pages: 'tr. 60–62', source: 'Những khúc ngâm chọn lọc, tập I, Lương Văn Đang – Nguyễn Thạch Giang – Nguyễn Lộc giới thiệu, biên khảo và chú giải, tr. 153–156 (ghi theo sách; cần kiểm tra)', note: 'Tác giả thế kỉ XVIII (gợi ý để người cân nhắc); bản chú giải hiện đại còn bảo hộ. Không chép lời thơ, không chép chú thích.' }
+  );
+  /* ---- huy hiệu Bài 2 ---- */
+  [{ id: 'nv2-thovan', ico: '🎼', vi: 'Thợ vần', need: 'Nối đúng các vần của một khổ song thất lục bát (W2.1)' },
+    { id: 'nv2-nhip', ico: '🥁', vi: 'Người ngắt nhịp', need: 'Ngắt nhịp đúng bốn dòng thơ (W2.3)' },
+    { id: 'nv2-phantich', ico: '🔬', vi: 'Nhà phân tích thơ', need: 'Dựng dàn ý phân tích đủ nội dung và nghệ thuật (W2.20)' }].forEach((b) => {
+    BADGES.push(b);
+    if (window.Quests && Array.isArray(window.Quests.badges) && !window.Quests.badges.some((x) => x.id === b.id)) window.Quests.badges.push({ id: b.id, ico: b.ico, vi: b.vi, need: b.need, ok: () => !!store.get('badges', {})[b.id] });
+  });
+  /* ---- từ vựng đợt 2 (khoá nv2-…; mô tả tự soạn; thuật ngữ thi pháp: bản dịch tham khảo) ---- */
+  const gk2 = (n) => 'nv2-' + n;
+  const NV_GLOSS2 = [
+    ['stlb-verse', 'seven-seven-six-eight verse', '/ˈsev.ən ˈsev.ən sɪks eɪt vɜːs/', 'n', 'thơ song thất lục bát', 'Trong Ngữ văn: Thể thơ dân tộc đan cặp câu 7 tiếng với cặp câu 6 và 8 tiếng. (bản dịch tham khảo)', 'The seven-seven-six-eight verse weaves two long lines into a lilting couplet.', 'Thơ song thất lục bát đan hai câu thất với cặp lục bát.'],
+    ['line-7', 'seven-syllable line', '/ˈsev.ən ˈsɪl.ə.bəl laɪn/', 'n', 'câu thất', 'Trong Ngữ văn: Câu thơ bảy tiếng trong khổ song thất lục bát.', 'Each stanza opens with two seven-syllable lines.', 'Mỗi khổ mở đầu bằng hai câu thất.'],
+    ['line-6', 'six-syllable line', '/sɪks ˈsɪl.ə.bəl laɪn/', 'n', 'câu lục', 'Trong Ngữ văn: Câu sáu tiếng, đứng trước câu bát.', 'The six-syllable line leads into the eight.', 'Câu lục dẫn sang câu bát.'],
+    ['line-8', 'eight-syllable line', '/eɪt ˈsɪl.ə.bəl laɪn/', 'n', 'câu bát', 'Trong Ngữ văn: Câu tám tiếng, khép lại khổ thơ.', 'The eight-syllable line closes the stanza.', 'Câu bát khép lại khổ thơ.'],
+    ['stanza', 'stanza', '/ˈstæn.zə/', 'n', 'khổ thơ', 'Trong Ngữ văn: Nhóm dòng thơ đi liền nhau; ở thể này thường gồm 4 câu.', 'Count the lines in each stanza.', 'Hãy đếm số câu trong mỗi khổ thơ.'],
+    ['prosody', 'prosody (verse rules)', '/ˈprɒs.ə.di/', 'n', 'thi luật', 'Trong Ngữ văn: Quy tắc về số tiếng, thanh, vần, nhịp của một thể thơ. (bản dịch tham khảo)', 'The prosody of a form fixes its music.', 'Thi luật của một thể thơ quy định nhạc điệu của nó.'],
+    ['rhyme', 'rhyme', '/raɪm/', 'n', 'vần', 'Trong Ngữ văn: Phần âm giống nhau ở các tiếng hiệp với nhau, không kể thanh.', 'These two words rhyme.', 'Hai từ này hiệp vần với nhau.'],
+    ['end-rhyme', 'end rhyme', '/end raɪm/', 'n', 'vần chân (cước vận)', 'Trong Ngữ văn: Vần gieo ở tiếng cuối câu. (bản dịch tham khảo)', 'End rhyme binds the lines at their feet.', 'Vần chân nối các câu ở chân câu.'],
+    ['inner-rhyme', 'internal rhyme', '/ɪnˈtɜː.nəl raɪm/', 'n', 'vần lưng (yêu vận)', 'Trong Ngữ văn: Vần gieo ở giữa câu, hiệp với tiếng cuối câu trước. (bản dịch tham khảo)', 'Internal rhyme answers from the middle of the line.', 'Vần lưng vọng lại từ giữa câu.'],
+    ['level-tone', 'level tone', '/ˈlev.əl təʊn/', 'n', 'thanh bằng', 'Trong Ngữ văn: Thanh ngang và thanh huyền. (bản dịch tham khảo)', 'A level tone keeps the voice even.', 'Thanh bằng giữ giọng đều.'],
+    ['oblique-tone', 'oblique tone', '/əˈbliːk təʊn/', 'n', 'thanh trắc', 'Trong Ngữ văn: Thanh sắc, hỏi, ngã, nặng. (bản dịch tham khảo)', 'An oblique tone bends or breaks the voice.', 'Thanh trắc làm giọng gãy hoặc cong.'],
+    ['tone', 'tone', '/təʊn/', 'n', 'thanh điệu', 'Trong Ngữ văn: Sáu thanh của tiếng Việt: ngang, huyền, sắc, hỏi, ngã, nặng.', 'Vietnamese has six tones.', 'Tiếng Việt có sáu thanh điệu.'],
+    ['rhythm-break', 'rhythmic pause', '/ˈrɪð.əm ˈpɔːz/', 'n', 'nhịp (ngắt nhịp)', 'Trong Ngữ văn: Chỗ ngừng khi đọc câu thơ, chia câu thành các đoạn. (bản dịch tham khảo)', 'A different pause gives the line a different sense.', 'Ngắt nhịp khác thì câu thơ có nghĩa khác.'],
+    ['musicality', 'musicality', '/ˌmjuː.zɪˈkæl.ə.ti/', 'n', 'nhạc tính', 'Trong Ngữ văn: Âm hưởng như nhạc của câu thơ nhờ vần, thanh, nhịp.', 'Rhyme and tone lend the poem its musicality.', 'Vần và thanh đem lại nhạc tính cho bài thơ.'],
+    ['variant-form', 'variant form', '/ˈveə.ri.ənt fɔːm/', 'n', 'biến thể', 'Trong Ngữ văn: Dạng thức thay đổi so với mẫu chuẩn của thể thơ.', 'Some poems begin with a variant of the pattern.', 'Một số bài mở đầu bằng biến thể của mẫu.'],
+    ['rhetoric', 'rhetorical device', '/rɪˈtɒr.ɪ.kəl dɪˈvaɪs/', 'n', 'biện pháp tu từ', 'Trong Ngữ văn: Cách dùng ngôn từ đặc biệt để tăng sức biểu đạt.', 'Name the rhetorical device in this line.', 'Hãy gọi tên biện pháp tu từ trong câu này.'],
+    ['wordplay', 'wordplay', '/ˈwɜːd.pleɪ/', 'n', 'chơi chữ', 'Trong Ngữ văn: Dùng đặc điểm âm, nghĩa, cách kết hợp từ để tạo liên tưởng bất ngờ, thú vị.', 'Wordplay turns a sound into two meanings.', 'Chơi chữ biến một âm thành hai nghĩa.'],
+    ['homophone', 'homophone', '/ˈhɒm.ə.fəʊn/', 'n', 'từ đồng âm', 'Trong Ngữ văn: Từ giống nhau về âm nhưng khác nghĩa.', 'A homophone can fuel a pun.', 'Từ đồng âm có thể làm nên một lối chơi chữ.'],
+    ['near-sound', 'near-sounding word', '/nɪə ˈsaʊn.dɪŋ wɜːd/', 'n', 'từ gần âm', 'Trong Ngữ văn: Từ có âm gần giống nhau, dễ gây liên tưởng.', 'Near-sounding words echo each other.', 'Từ gần âm vang vọng nhau.'],
+    ['spoonerism', 'spoonerism (nói lái)', '/ˈspuː.nə.rɪ.zəm/', 'n', 'nói lái', 'Trong Ngữ văn: Đổi vần và thanh giữa hai tiếng để tạo cặp tiếng mới. (bản dịch tham khảo)', 'A spoonerism swaps the rimes of two syllables.', 'Nói lái đổi vần giữa hai tiếng.'],
+    ['tonal-repetition', 'tonal repetition', '/ˈtəʊ.nəl ˌrep.ɪˈtɪʃ.ən/', 'n', 'điệp thanh', 'Trong Ngữ văn: Lặp lại thanh bằng hoặc thanh trắc để tăng nhạc tính. (bản dịch tham khảo)', 'Tonal repetition hushes or sharpens a line.', 'Điệp thanh làm câu thơ êm hơn hoặc sắc hơn.'],
+    ['rhyme-repetition', 'rhyme repetition', '/raɪm ˌrep.ɪˈtɪʃ.ən/', 'n', 'điệp vần', 'Trong Ngữ văn: Dùng nhiều âm tiết cùng vần để tạo âm hưởng trùng điệp. (bản dịch tham khảo)', 'Rhyme repetition makes the sound ring.', 'Điệp vần làm âm thanh ngân vang.'],
+    ['antithesis', 'parallelism (phép đối)', '/ˈpær.ə.lel.ɪ.zəm/', 'n', 'phép đối', 'Trong Ngữ văn: Đặt hai vế cân xứng, đối nhau về ý và thanh. (bản dịch tham khảo)', 'Parallelism sets one clause against its twin.', 'Phép đối đặt hai vế cân xứng, chọi nhau.'],
+    ['dominant-feeling', 'dominant sentiment', '/ˈdɒm.ɪ.nənt ˈsen.tɪ.mənt/', 'n', 'cảm hứng chủ đạo', 'Trong Ngữ văn: Nguồn cảm xúc bao trùm cả tác phẩm.', 'A dominant sentiment colours the whole poem.', 'Cảm hứng chủ đạo nhuộm màu cả bài thơ.'],
+    ['mood', 'state of mind', '/steɪt əv maɪnd/', 'n', 'tâm trạng', 'Trong Ngữ văn: Trạng thái tình cảm, cảm xúc của con người ở một lúc.', 'The poem follows the speaker’s state of mind.', 'Bài thơ đi theo tâm trạng của người nói.'],
+    ['soldiers-wife', 'soldier’s wife', '/ˈsəʊl.dʒəz waɪf/', 'n', 'chinh phụ', 'Trong Ngữ văn: Người vợ có chồng đi chinh chiến.', 'The soldier’s wife waits through the long nights.', 'Người chinh phụ chờ qua những đêm dài.'],
+    ['soldier', 'soldier at the front', '/ˈsəʊl.dʒə ət ðə frʌnt/', 'n', 'chinh phu', 'Trong Ngữ văn: Người chồng đi chinh chiến.', 'The soldier rides off toward the far border.', 'Người chinh phu ruổi ngựa đến nơi xa.'],
+    ['lament', 'lament (khúc ngâm)', '/ləˈment/', 'n', 'khúc ngâm (ngâm khúc)', 'Trong Ngữ văn: Thể loại thơ trữ tình dài, ngâm lên để bày tỏ nỗi niềm; thường viết bằng song thất lục bát.', 'A lament pours out grief in verse.', 'Khúc ngâm bày tỏ nỗi sầu bằng thơ.'],
+    ['palace-maiden', 'palace maiden', '/ˈpæl.ɪs ˈmeɪ.dən/', 'n', 'cung nữ', 'Trong Ngữ văn: Người con gái hầu trong cung vua.', 'The palace maiden lives behind high walls.', 'Cung nữ sống sau những bức tường cao.'],
+    ['exile-guest', 'traveller far from home', '/ˈtræv.əl.ə fɑː frəm həʊm/', 'n', 'khách tha hương', 'Trong Ngữ văn: Người sống xa quê, mang nỗi nhớ nhà.', 'The traveller far from home hears the rain.', 'Khách tha hương nghe tiếng mưa.'],
+    ['original-text', 'original text', '/əˈrɪdʒ.ən.əl tekst/', 'n', 'nguyên tác', 'Trong Ngữ văn: Bản gốc của tác phẩm trước khi dịch.', 'The original text was written in Chinese characters.', 'Nguyên tác viết bằng chữ Hán.'],
+    ['translation', 'verse translation', '/vɜːs trænzˈleɪ.ʃən/', 'n', 'bản dịch', 'Trong Ngữ văn: Văn bản chuyển từ ngôn ngữ khác sang tiếng Việt.', 'The verse translation became a classic itself.', 'Bản dịch ấy tự trở thành tác phẩm kinh điển.'],
+    ['new-poetry', 'New Poetry movement', '/njuː ˈpəʊ.ə.tri ˈmuːv.mənt/', 'n', 'Thơ mới', 'Trong Ngữ văn: Phong trào thơ cách tân khoảng 1932–1945. (bản dịch tham khảo)', 'The New Poetry movement loosened old rules.', 'Phong trào Thơ mới nới lỏng những luật cũ.'],
+    ['literary-analysis', 'literary analysis', '/ˈlɪt.ər.ər.i əˈnæl.ə.sɪs/', 'n', 'phân tích tác phẩm văn học', 'Trong Ngữ văn: Làm rõ nội dung và hình thức nghệ thuật của tác phẩm.', 'Literary analysis joins content to form.', 'Phân tích văn học kết hợp nội dung với hình thức.'],
+    ['structure', 'structure of a text', '/ˈstrʌk.tʃər əv ə tekst/', 'n', 'bố cục', 'Trong Ngữ văn: Cách chia văn bản thành các phần.', 'Mark the structure before you analyse.', 'Hãy xác định bố cục trước khi phân tích.'],
+    ['analytic-essay', 'analytical essay on a work', '/ˌæn.əˈlɪt.ɪ.kəl ˈes.eɪ/', 'n', 'bài nghị luận phân tích tác phẩm', 'Trong Ngữ văn: Bài văn lập luận làm rõ giá trị nội dung và nghệ thuật của một tác phẩm.', 'An analytical essay weighs a poem’s content and craft together.', 'Bài nghị luận phân tích cân nhắc nội dung và nghệ thuật cùng lúc.'],
+    ['theme-content', 'theme and content', '/θiːm ənd ˈkɒn.tent/', 'n', 'nội dung chủ đề', 'Trong Ngữ văn: Điều tác phẩm nói và ý bao trùm của nó.', 'State the theme and content in a sentence.', 'Nêu nội dung chủ đề trong một câu.'],
+    ['art-form', 'artistic form', '/ɑːˈtɪs.tɪk fɔːm/', 'n', 'hình thức nghệ thuật', 'Trong Ngữ văn: Thể thơ, vần, nhịp, từ ngữ, biện pháp tu từ làm nên tác phẩm.', 'The artistic form carries the feeling.', 'Hình thức nghệ thuật chuyên chở cảm xúc.'],
+    ['aesthetic-effect', 'aesthetic effect', '/iːsˈθet.ɪk ɪˈfekt/', 'n', 'hiệu quả thẩm mĩ', 'Trong Ngữ văn: Cái đẹp, cảm xúc mà cách diễn đạt gợi cho người đọc.', 'Name the aesthetic effect of the repetition.', 'Hãy nêu hiệu quả thẩm mĩ của sự lặp lại.'],
+    ['group-discussion', 'group discussion', '/ɡruːp dɪˈskʌʃ.ən/', 'n', 'thảo luận nhóm', 'Trong Ngữ văn: Hình thức trao đổi ý kiến trong nhóm về một vấn đề.', 'A group discussion needs a chair and a secretary.', 'Thảo luận nhóm cần người chủ trì và thư kí.'],
+    ['chair', 'discussion chair', '/ˈdɪs.kʌʃ.ən tʃeə/', 'n', 'người chủ trì', 'Trong Ngữ văn: Người điều hành buổi thảo luận.', 'The chair opens and closes the session.', 'Người chủ trì mở đầu và kết thúc buổi thảo luận.'],
+    ['secretary', 'secretary', '/ˈsek.rə.tri/', 'n', 'thư kí', 'Trong Ngữ văn: Người ghi biên bản buổi thảo luận.', 'The secretary keeps the minutes.', 'Thư kí ghi biên bản.'],
+    ['minutes', 'minutes (of a meeting)', '/ˈmɪn.ɪts/', 'n', 'biên bản', 'Trong Ngữ văn: Văn bản ghi lại diễn biến và kết quả buổi thảo luận.', 'The minutes record who said what.', 'Biên bản ghi ai đã nói điều gì.'],
+    ['caesura-mark', 'rhythm mark', '/ˈrɪð.əm mɑːk/', 'n', 'dấu ngắt nhịp', 'Trong Ngữ văn: Dấu “/” đánh dấu chỗ ngắt nhịp khi đọc câu thơ.', 'Place a rhythm mark after the third syllable.', 'Đặt dấu ngắt nhịp sau tiếng thứ ba.'],
+    ['rhyme-map', 'rhyme map', '/raɪm mæp/', 'n', 'sơ đồ vần', 'Trong Ngữ văn: Hình vẽ nối các tiếng hiệp vần trong một khổ thơ.', 'The rhyme map shows each tie.', 'Sơ đồ vần cho thấy từng mối nối.']
+  ];
+  NV_GLOSS2.forEach((r) => { const k = gk2(r[0]); if (!D.glossary[k]) D.glossary[k] = { word: r[1], ipa: r[2], pos: r[3], vi: r[4], ctx: r[5], ex: { en: r[6], vi: r[7] } }; });
+  NV_GLOSS2.forEach((r) => { const w = r[1].replace(/\s*\(.*?\)/g, '').trim(); if (w.length > 5) TERMS.push([w, gk2(r[0])]); });
+  TERMS.sort((a, b) => b[0].length - a[0].length);
+  /* ======================================================================
+     14. WIDGET W2.1 – W2.9 (Tri thức ngữ văn; Nỗi niềm chinh phụ)
+     ====================================================================== */
+  (function css3() {
+    if (document.getElementById('nv-css3')) return;
+    const st = document.createElement('style'); st.id = 'nv-css3';
+    st.textContent = [
+      '.nv-bt{display:inline-block;min-width:1.7em;padding:0 4px;font-size:.75em;font-weight:800;line-height:1.5;text-align:center;border:2px solid #14224a;color:#14224a;background:#fff}',
+      '.nv-bt-B{border-radius:99px}.nv-bt-T{border-radius:2px;border-style:dashed;background:#eef0ff}',
+      '.nv-syl{display:inline-flex;flex-direction:column;align-items:center;gap:1px;min-width:44px;min-height:44px;padding:2px 6px;margin:2px;border:2px solid #5b6b9a;border-radius:8px;background:#fff;color:#14224a;font:inherit;cursor:pointer}',
+      '.nv-syl.is-first{outline:3px solid #f59e0b;background:#fff7e0}.nv-syl.ul-chan{text-decoration:underline solid 3px;text-underline-offset:4px}.nv-syl.ul-lung{text-decoration:underline dashed 3px;text-underline-offset:4px}',
+      '.nv-cell{display:inline-block}.nv-syl{min-width:44px}.nv-chip{min-width:44px}.nv-cell.is-over .nv-syl{background:#dff3ff}',
+      '.nv-rowlab{display:inline-block;min-width:5.2em;font-size:.82em;font-weight:700}',
+      '.nv-stzrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:3px 0}',
+      '.nv-wrong{text-decoration:underline wavy #b42318 2px;text-underline-offset:4px}',
+      '.nv-yel{background:repeating-linear-gradient(45deg,#fff3bf 0 5px,#ffe066 5px 10px);color:#664d03}',
+      '.nv-gap{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 2px;border:2px dashed #9fb0d8;border-radius:6px;background:transparent;color:#d9480f;font:inherit;font-weight:900;cursor:pointer}',
+      '.nv-gap.is-on{border-style:solid;background:#fff1e6}.nv-gap.is-over{background:#dff3ff}',
+      '.nv-hl0{background:#e7f5ff;outline:2px solid #1971c2}.nv-hl1{background:#fff0f6;outline:2px dotted #c2255c}.nv-hl2{background:#ebfbee;outline:2px dashed #2b8a3e}',
+      '.nv-seg{display:inline-block;padding:4px 8px;margin:2px;border:2px solid #14224a;border-radius:8px;background:#fff}',
+      '.nv-meter{height:16px;border:2px solid #14224a;border-radius:99px;background:#fff;overflow:hidden}.nv-meter>i{display:block;height:100%;background:repeating-linear-gradient(90deg,#d9480f 0 8px,#f08c00 8px 16px)}',
+      '.nv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.nv-box{border:1px solid #9fb0d8;border-radius:8px;padding:6px 8px;margin:4px 0;background:#fbfcff}',
+      '.nv-lit{outline:3px solid #f59e0b;background:#fff7e0}',
+      '.nv-big{font-size:1.05em}.nv-line{margin:2px 0}'
+    ].join('\n');
+    document.head.appendChild(st);
+  })();
+  const BTT = (b) => '<span class="nv-bt nv-bt-' + b + '" aria-label="' + (b === 'B' ? 'thanh bằng / level tone' : 'thanh trắc / oblique tone') + '">' + (b === 'B' ? '○B' : '▲T') + '</span>';
+  const ROWN = [['thất 1', 'line 1 (7)'], ['thất 2', 'line 2 (7)'], ['lục', 'line 3 (6)'], ['bát', 'line 4 (8)']];
+  const stzOpts = (cur) => STZ.map((s) => '<option value="' + s.id + '"' + (s.id === cur ? ' selected' : '') + '>' + esc(s.title[0] + ' / ' + s.title[1]) + '</option>').join('');
+  const stzSelect = (cur) => '<label class="nv-ctl"><span>' + pr('Chọn khổ thơ (tự soạn)', 'Choose a stanza (own composition)') + '</span><select data-st aria-label="' + aria('Chọn khổ thơ', 'Choose a stanza') + '">' + stzOpts(cur) + '</select></label>';
+  const live = (lab) => document.body.contains(lab);
+  const hadSelCapture = (lab, dh) => { lab.addEventListener('click', () => { lab.__hadSel = dh.selected(); }, true); };
+
+  /* ---- W2.1: giải phẫu một khổ ---- */
+  SIMS['w2-1'] = { vi: 'W2.1 · Giải phẫu một khổ song thất lục bát', en: 'W2.1 · Anatomy of a seven-seven-six-eight stanza', fn(body) {
+    const S = { sid: 's1', links: [], first: null, kind: 'lung', ok: false };
+    const lab = shell(body, 'Bước 1: kéo (hoặc chạm chọn rồi chạm ô) từng dòng vào đúng vị trí: thất 1, thất 2, lục, bát. Bước 2: nối các tiếng hiệp vần. Khổ thơ do ứng dụng tự soạn.', 'Step 1: drag (or tap a line, then tap its slot) each line into place: first seven, second seven, six, eight. Step 2: join the rhyming syllables. The stanza is the app’s own composition.', stzSelect(S.sid) + '<div data-s1></div><div data-s2></div>');
+    const s1 = $('[data-s1]', lab), s2 = $('[data-s2]', lab);
+    const startStep1 = () => {
+      const z = [['t1', 'câu thất 1', 'first seven'], ['t2', 'câu thất 2', 'second seven'], ['l', 'câu lục', 'the six'], ['b', 'câu bát', 'the eight']];
+      const lines = stz(S.sid).lines, n = lines.map((l) => PL.tokens(l).length);
+      const cards = E.shuffle(lines.map((l, i) => ({ id: 'k' + i, vi: l, en: n[i] + ' tiếng / syllables', z: z[i][0], why: ['Dòng này có ' + n[i] + ' tiếng nên là ' + z[i][1] + '.', 'This line has ' + n[i] + ' syllables, so it is the ' + z[i][2] + '.'] })), 11 + S.sid.length);
+      s2.innerHTML = '';
+      sortGame(s1, { hv: 'Đếm số tiếng của từng dòng, rồi xếp: 7 – 7 – 6 – 8.', he: 'Count the syllables of each line, then set them in order: 7 – 7 – 6 – 8.', cards, zones: z.map((x) => ({ id: x[0], vi: x[1], en: x[2] })), onDone: () => { step2(); } });
+    };
+    let dh = null;
+    const step2 = () => {
+      const lines = stz(S.sid).lines, toks = lines.map((l) => PL.tokens(l)); S.links = []; S.first = null;
+      s2.innerHTML = '<div class="nv-box"><p><b>' + pr('Bước 2 · Sơ đồ vần', 'Step 2 · The rhyme map') + '</b></p><p class="nv-note">' + pr('Chọn kiểu vần, rồi chạm tiếng thứ nhất và tiếng thứ hai (hoặc kéo tiếng này thả vào tiếng kia). Vần chân: nét liền; vần lưng: nét đứt. Cả hai kiểu đều có nhãn chữ.', 'Pick the kind of rhyme, then tap the first and the second syllable (or drag one onto the other). End rhyme: solid line; inner rhyme: dashed line. Both carry a text label.') + '</p><div class="nv-row" role="radiogroup" aria-label="' + aria('Kiểu vần', 'Rhyme kind') + '"><button type="button" class="nv-btn is-on" data-kind="lung" aria-pressed="true">' + pr('Vần lưng (nét đứt)', 'Inner rhyme (dashed)') + '</button><button type="button" class="nv-btn" data-kind="chan" aria-pressed="false">' + pr('Vần chân (nét liền)', 'End rhyme (solid)') + '</button></div><div data-grid></div><div data-links></div><div class="nv-row">' + btn('data-check', 'Kiểm tra', 'Check', 'nv-btn--pri') + btn('data-hint', 'Xem vần máy gợi ý', 'Show the machine’s suggestion') + btn('data-undo', 'Bỏ nối cuối', 'Undo last link') + btn('data-reset2', 'Làm lại sơ đồ', 'Clear the map') + '</div><p class="nv-status" data-st2 role="status" aria-live="polite"></p><p class="nv-note">' + pr('Máy chỉ gợi ý: nhận diện vần là gần đúng; nếu em thấy khác, hãy hỏi thầy cô.', 'The machine only suggests: rhyme detection is approximate; if you disagree, ask your teacher.') + '</p></div>';
+      const grid = $('[data-grid]', s2);
+      grid.innerHTML = toks.map((t, i) => '<div class="nv-stzrow"><span class="nv-rowlab">' + pr(ROWN[i][0], ROWN[i][1]) + '</span>' + t.map((w, j) => '<span class="nv-cell" data-dz="y-' + i + '-' + j + '"><button type="button" class="nv-syl" data-dg="y-' + i + '-' + j + '" data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(w + ', câu ' + (i + 1) + ' tiếng ' + (j + 1) + ' / ' + w + ', line ' + (i + 1) + ' syllable ' + (j + 1)) + '"><span>' + esc(w) + '</span><small>' + (j + 1) + '</small></button></span>').join('') + '</div>').join('');
+      dh = dnd(s2, (id, zid) => { const a = id.split('-'), b = zid.split('-'); if (a[0] === 'y' && b[0] === 'y' && id !== zid) addLink([+a[1], +a[2]], [+b[1], +b[2]]); });
+      s2.addEventListener('click', onClick2);
+      draw2();
+    };
+    const key = (p) => p[0] + '-' + p[1];
+    const addLink = (a, b) => { if (S.links.some((l) => (key(l.a) === key(a) && key(l.b) === key(b)) || (key(l.a) === key(b) && key(l.b) === key(a)))) return; S.links.push({ a, b, kind: S.kind }); S.first = null; draw2(); };
+    const draw2 = () => {
+      const lines = stz(S.sid).lines, toks = lines.map((l) => PL.tokens(l)), cls = {};
+      S.links.forEach((l, n) => { [l.a, l.b].forEach((p) => { const k = key(p); cls[k] = (cls[k] || '') + ' ul-' + l.kind; }); });
+      $$('.nv-syl', s2).forEach((b) => { const k = b.dataset.i + '-' + b.dataset.j, nums = S.links.map((l, n) => (key(l.a) === k || key(l.b) === k) ? n + 1 : 0).filter(Boolean); b.className = 'nv-syl' + (cls[k] || '') + (S.first === k ? ' is-first' : ''); b.querySelector('small').textContent = (+b.dataset.j + 1) + (nums.length ? ' ·' + nums.map((n) => '①②③④⑤⑥⑦⑧⑨'[n - 1] || n).join('') : ''); });
+      $('[data-links]', s2).innerHTML = S.links.length ? '<ul>' + S.links.map((l, n) => '<li>' + '①②③④⑤⑥⑦⑧⑨'[n] + ' ' + esc(toks[l.a[0]][l.a[1]]) + ' ↔ ' + esc(toks[l.b[0]][l.b[1]]) + ' — ' + (l.kind === 'chan' ? 'vần chân (nét liền) / end rhyme (solid)' : 'vần lưng (nét đứt) / inner rhyme (dashed)') + '</li>').join('') + '</ul>' : '';
+    };
+    const onClick2 = (e) => {
+      if (s2.__chlSup && Date.now() - s2.__chlSup < 350) return;
+      const k = e.target.closest('[data-kind]');
+      if (k) { S.kind = k.dataset.kind; $$('[data-kind]', s2).forEach((b) => { const on = b === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); return; }
+      const sy = e.target.closest('.nv-syl');
+      if (sy) { const p = [+sy.dataset.i, +sy.dataset.j], kk = key(p); if (S.first == null) S.first = kk; else if (S.first === kk) S.first = null; else { const f = S.first.split('-').map(Number); dh.clear(); addLink(f, p); return; } draw2(); return; }
+      const st = $('[data-st2]', s2);
+      if (e.target.closest('[data-undo]')) { S.links.pop(); S.first = null; draw2(); }
+      else if (e.target.closest('[data-reset2]')) { S.links = []; S.first = null; say(st, null, ''); draw2(); }
+      else if (e.target.closest('[data-hint]')) {
+        const an = PL.analyzeStanza(stz(S.sid).lines); say(st, null, 'Máy gợi ý: ' + an.links.map((l) => l.wa + ' ↔ ' + l.wb + ' (' + (l.kind === 'chan' ? 'chân' : 'lưng') + ')').join('; ') + '. Tiếng cuối câu bát còn hiệp vần với tiếng thứ 5 của câu thất 1 ở khổ sau.', 'Machine suggestion: ' + an.links.map((l) => l.wa + ' ↔ ' + l.wb + ' (' + (l.kind === 'chan' ? 'end' : 'inner') + ')').join('; ') + '. The last syllable of the eight also rhymes with syllable 5 of the next stanza’s first line.');
+      } else if (e.target.closest('[data-check]')) {
+        let good = 0, kindBad = 0;
+        PL.LINKS.forEach((x) => { const u = S.links.find((l) => (key(l.a) === key([x.a[0], x.a[1] - 1]) && key(l.b) === key([x.b[0], x.b[1] - 1])) || (key(l.b) === key([x.a[0], x.a[1] - 1]) && key(l.a) === key([x.b[0], x.b[1] - 1]))); if (u) { if (u.kind === x.kind) good++; else kindBad++; } });
+        const extra = S.links.length - good - kindBad;
+        if (good === PL.LINKS.length && !extra) { S.ok = true; say(st, true, 'Đúng cả ba mối nối vần trong khổ, đủ cả kiểu chân và lưng.', 'All three rhyme ties of the stanza are right, with the right kind of rhyme.'); MARK('w2-1'); award('nv2-thovan'); }
+        else say(st, false, 'Đúng ' + good + '/3 mối nối.' + (kindBad ? ' Có ' + kindBad + ' mối đúng cặp nhưng sai kiểu (chân/lưng).' : '') + (extra > 0 ? ' Có ' + extra + ' nối chưa phải vần gieo của thể thơ.' : ''), good + '/3 ties right.' + (kindBad ? ' ' + kindBad + ' joined the right pair with the wrong kind.' : '') + (extra > 0 ? ' ' + extra + ' extra link(s) are not rhymes the form requires.' : ''));
+      }
+    };
+    lab.addEventListener('change', (e) => { if (e.target.matches('[data-st]')) { S.sid = e.target.value; startStep1(); } });
+    startStep1();
+  } };
+
+  /* ---- W2.2: bảng bằng–trắc ---- */
+  SIMS['w2-2'] = { vi: 'W2.2 · Bảng bằng – trắc', en: 'W2.2 · The level–oblique table', fn(body) {
+    const S = { cells: {}, sid: 's1', done: false };
+    const cellKind = (i, c) => (c > PL.SHAPE[i].n ? 'none' : PL.SHAPE[i].bt[c] ? 'need' : 'free');
+    const lab = shell(body, 'Điền bảng như ở tr. 40: kéo thẻ B (bằng) hoặc T (trắc) vào các ô cần có thanh. Ô “tự do” để trống; ô vàng gạch chéo nghĩa là câu không có tiếng ở vị trí ấy.', 'Fill the table as on p. 40: drag a B (level) or T (oblique) card into every cell that needs a tone. “Free” cells stay empty; hatched yellow cells mean the line has no syllable there.', '<div class="nv-row"><button type="button" class="nv-chip" data-dg="B" aria-pressed="false" aria-label="' + aria('Thẻ B: thanh bằng', 'Card B: level tone') + '"><span>' + BTT('B') + '</span><small>' + pr('thanh bằng', 'level') + '</small></button><button type="button" class="nv-chip" data-dg="T" aria-pressed="false" aria-label="' + aria('Thẻ T: thanh trắc', 'Card T: oblique tone') + '"><span>' + BTT('T') + '</span><small>' + pr('thanh trắc', 'oblique') + '</small></button><span class="nv-note">' + pr('Chạm thẻ, rồi chạm ô; hoặc kéo thả.', 'Tap a card, then a cell; or drag and drop.') + '</span></div><div class="nv-wrap"><table data-tbl></table></div><div class="nv-row">' + btn('data-check', 'Kiểm tra bảng', 'Check the table', 'nv-btn--pri') + btn('data-reset', 'Làm lại', 'Start over') + '</div><p class="nv-status" data-st role="status" aria-live="polite"></p><div data-after></div><hr><div data-try></div>');
+    const st = $('[data-st]', lab), tbl = $('[data-tbl]', lab);
+    const draw = (res) => {
+      let h = '<thead><tr><th></th>' + [1, 2, 3, 4, 5, 6, 7, 8].map((c) => '<th scope="col">' + c + '</th>').join('') + '</tr></thead><tbody>';
+      PL.SHAPE.forEach((sh, i) => { h += '<tr><th scope="row">' + pr(ROWN[i][0], ROWN[i][1]) + '</th>'; for (let c = 1; c <= 8; c++) { const k = cellKind(i, c), id = i + '-' + c, v = S.cells[id];
+        if (k === 'none') h += '<td class="nv-yel" aria-label="' + aria('không có tiếng', 'no syllable') + '">∅</td>';
+        else if (k === 'free') h += '<td aria-label="' + aria('tự do', 'free') + '"><span class="nv-note">–<br>' + pr('tự do', 'free') + '</span></td>';
+        else { const mark = res ? (v ? (v === sh.bt[c] ? ' ✓' : ' ✗') : ' ?') : ''; h += '<td data-dz="g-' + id + '" role="button" tabindex="0" class="nv-zone' + (res ? (v === sh.bt[c] ? ' is-ok' : ' is-bad') : '') + '" aria-label="' + esc(ROWN[i][0] + ', tiếng ' + c + (v ? ': ' + v : ': trống') + ' / ' + ROWN[i][1] + ', syllable ' + c + (v ? ': ' + v : ': empty')) + '">' + (v ? BTT(v) + mark + ' <button type="button" class="nv-btn" data-clr="' + id + '" style="min-height:44px;min-width:44px" aria-label="' + aria('Xoá ô', 'Clear cell') + '">×</button>' : (res ? '?' : '')) + '</td>'; } }
+        h += '</tr>'; });
+      tbl.innerHTML = h + '</tbody>';
+    };
+    const dh = dnd(lab, (id, zid) => { if ((id === 'B' || id === 'T') && /^g-/.test(zid)) { S.cells[zid.slice(2)] = id; draw(false); } });
+    const sample = () => {
+      const an = PL.analyzeStanza(stz(S.sid).lines);
+      $('[data-after]', lab).innerHTML = stzSelect(S.sid) + '<div class="nv-box">' + an.rows.map((r, i) => '<div class="nv-stzrow"><span class="nv-rowlab">' + pr(ROWN[i][0], ROWN[i][1]) + '</span>' + r.map((c) => '<span class="nv-syl" style="cursor:default"><span>' + esc(c.w) + '</span>' + BTT(c.bt) + '</span>').join('') + '</div>').join('') + '</div><p class="nv-note">' + pr('Mỗi tiếng đều có nhãn B hoặc T (ký hiệu tròn hoặc vuông nét đứt, không chỉ dựa vào màu). Các vị trí bắt buộc khớp bảng.', 'Every syllable carries B or T (a round or a dashed-square mark, not colour alone). The required positions match the table.') + '</p>';
+    };
+    const tryBox = () => {
+      const t = $('[data-try]', lab);
+      t.innerHTML = '<h4>' + pr('Thử câu của em', 'Try your own line') + '</h4><p class="nv-note">' + pr('Em tự nghĩ một câu; máy gạch dưới tiếng sai bằng–trắc (chỉ là gợi ý, không chấm điểm văn).', 'Write a line of your own; the machine underlines syllables that miss the pattern (a hint only, never a mark for your writing).') + '</p><div class="nv-row"><select data-k aria-label="' + aria('Loại câu', 'Kind of line') + '">' + ROWN.map((r, i) => '<option value="' + i + '">' + esc(r[0] + ' / ' + r[1]) + '</option>').join('') + '</select><input type="text" data-in maxlength="120" style="flex:1;min-width:200px;min-height:44px" aria-label="' + aria('Câu thơ của em', 'Your line') + '"></div><div data-out class="nv-box" role="status" aria-live="polite"></div>';
+      const run = () => { const i = +$('[data-k]', t).value, line = $('[data-in]', t).value, r = PL.checkLine(line, i), sh = PL.SHAPE[i];
+        $('[data-out]', t).innerHTML = r.syl.length ? '<div class="nv-stzrow">' + r.syl.map((w, j) => { const need = sh.bt[j + 1], got = PL.bt(w), bad = need && need !== got; return '<span class="nv-syl' + (bad ? ' nv-wrong' : '') + '" style="cursor:default"><span>' + esc(w) + '</span>' + BTT(got) + (need ? '<small>' + (bad ? '✗ cần ' + need : '✓ ' + need) + '</small>' : '<small>–</small>') + '</span>'; }).join('') + '</div><p>' + pr('Số tiếng: ' + r.count + ' (cần ' + sh.n + ').' + (r.bad.length ? ' Có ' + r.bad.length + ' tiếng chưa đúng bằng–trắc.' : (r.count === sh.n ? ' Khớp bảng.' : '')), 'Syllables: ' + r.count + ' (need ' + sh.n + ').' + (r.bad.length ? ' ' + r.bad.length + ' syllable(s) off the pattern.' : (r.count === sh.n ? ' Fits the table.' : ''))) + '</p>' : '<span class="nv-note">' + pr('Gõ một câu để máy gợi ý.', 'Type a line to get hints.') + '</span>'; };
+      t.addEventListener('input', run); t.addEventListener('change', run);
+    };
+    lab.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-clr]'); if (c) { delete S.cells[c.dataset.clr]; draw(false); return; }
+      if (e.target.closest('[data-reset]')) { S.cells = {}; S.done = false; say(st, null, ''); $('[data-after]', lab).innerHTML = ''; draw(false); }
+      else if (e.target.closest('[data-check]')) {
+        let ok = 0, tot = 0; PL.SHAPE.forEach((sh, i) => { Object.keys(sh.bt).forEach((c2) => { tot++; if (S.cells[i + '-' + c2] === sh.bt[c2]) ok++; }); });
+        draw(true);
+        if (ok === tot) { S.done = true; say(st, true, 'Đúng cả ' + tot + ' ô. Dưới đây là một khổ mẫu có nhãn B/T.', 'All ' + tot + ' cells are right. A sample stanza with B/T labels follows.'); MARK('w2-2'); sample(); }
+        else say(st, false, 'Đúng ' + ok + '/' + tot + ' ô (✓ đúng, ✗ sai, ? còn trống).', ok + '/' + tot + ' cells right (✓ right, ✗ wrong, ? empty).');
+      }
+    });
+    lab.addEventListener('change', (e) => { if (e.target.matches('[data-st]')) { S.sid = e.target.value; sample(); } });
+    draw(false); tryBox();
+  } };
+
+  /* ---- W2.3: ngắt nhịp ---- */
+  const AMB = { id: 'amb', line: 'Em thấy bố mẹ bạn đi chơi', pats: [[3, 4], [4, 3]], mean: { '3,4': ['Em thấy bố / mẹ bạn đi chơi: em thấy bố; còn mẹ của bạn đi chơi.', 'Em thấy bố / mẹ bạn đi chơi: I see Dad; my friend’s mother goes out.'], '4,3': ['Em thấy bố mẹ / bạn đi chơi: em thấy bố mẹ mình; bạn thì đi chơi.', 'Em thấy bố mẹ / bạn đi chơi: I see my parents; my friend goes out.'] } };
+  SIMS['w2-3'] = { vi: 'W2.3 · Ngắt nhịp', en: 'W2.3 · Setting the rhythm', fn(body) {
+    const S = { sid: 's1', li: 0, marks: new Set(), okLines: {}, tm: [], audio: false, ctx: null };
+    const lab = shell(body, 'Kéo vạch “/” vào chỗ ngắt nhịp (hoặc chạm vạch, rồi chạm khe giữa hai tiếng; chạm khe đã có vạch để bỏ). Khổ thơ do ứng dụng tự soạn.', 'Drag the “/” bar to where you pause (or tap the bar, then a gap between two syllables; tap a marked gap to remove it). The stanza is the app’s own composition.', '<div class="nv-row">' + '<label class="nv-ctl"><span>' + pr('Khổ thơ', 'Stanza') + '</span><select data-st aria-label="' + aria('Chọn khổ thơ', 'Choose a stanza') + '">' + stzOpts('s1') + '<option value="amb">' + esc('Câu mơ hồ (tự soạn) / An ambiguous line (own)') + '</option></select></label><label class="nv-ctl"><span>' + pr('Dòng', 'Line') + '</span><select data-li aria-label="' + aria('Chọn dòng', 'Choose a line') + '">' + ROWN.map((r, i) => '<option value="' + i + '">' + esc((i + 1) + '. ' + r[0] + ' / ' + r[1]) + '</option>').join('') + '</select></label></div>' + '<div class="nv-row"><button type="button" class="nv-chip" data-dg="bar" aria-pressed="false" aria-label="' + aria('Vạch ngắt nhịp', 'Rhythm bar') + '"><b style="font-size:1.4em;color:#d9480f">/</b></button><span class="nv-note">' + pr('Một vạch có thể dùng nhiều lần.', 'One bar may be used many times.') + '</span></div><div data-line class="nv-big"></div><p class="nv-status" data-st2 role="status" aria-live="polite"></p><div class="nv-row">' + btn('data-check', 'Kiểm tra nhịp', 'Check the rhythm', 'nv-btn--pri') + btn('data-sug', 'Xem nhịp phổ biến', 'Show common rhythms') + btn('data-clear', 'Xoá vạch', 'Clear the bars') + btn('data-play', 'Đọc theo nhịp', 'Read along') + '<button type="button" class="nv-btn" data-snd aria-pressed="false">' + pr('Tiếng gõ nhịp: tắt', 'Beat sound: off') + '</button></div><div data-mean class="nv-box" hidden></div>');
+    const stt = $('[data-st2]', lab), cur = () => (S.sid === 'amb' ? AMB.line : stz(S.sid).lines[S.li]);
+    const draw = () => {
+      const t = PL.tokens(cur()); let h = '';
+      t.forEach((w, i) => { h += '<span class="nv-syl" data-w="' + i + '" style="cursor:default"><span>' + esc(w) + '</span></span>'; if (i < t.length - 1) h += '<button type="button" class="nv-gap' + (S.marks.has(i + 1) ? ' is-on' : '') + '" data-dz="gap-' + (i + 1) + '" data-gap="' + (i + 1) + '" aria-label="' + esc('Khe sau tiếng ' + (i + 1) + (S.marks.has(i + 1) ? ' (có vạch)' : '') + ' / gap after syllable ' + (i + 1) + (S.marks.has(i + 1) ? ' (marked)' : '')) + '">' + (S.marks.has(i + 1) ? '/' : '·') + '</button>'; });
+      $('[data-line]', lab).innerHTML = h;
+      const m = $('[data-mean]', lab), pat = PL.marksToPattern(t.length, [...S.marks]).join(',');
+      if (S.sid === 'amb') { m.hidden = false; m.innerHTML = '<b>' + pr('Nhịp thay nghĩa', 'Rhythm changes meaning') + '</b><p>' + (AMB.mean[pat] ? pr(AMB.mean[pat][0], AMB.mean[pat][1]) : pr('Hãy thử ngắt sau tiếng thứ 3 rồi sau tiếng thứ 4 để so sánh nghĩa.', 'Try a break after syllable 3, then after syllable 4, and compare.')) + '</p>'; } else m.hidden = true;
+    };
+    const dh = dnd(lab, (id, zid) => { if (id === 'bar' && /^gap-/.test(zid)) { S.marks.add(+zid.slice(4)); draw(); } });
+    hadSelCapture(lab, dh);
+    const stop = () => { S.tm.forEach(clearTimeout); S.tm = []; $$('[data-w]', lab).forEach((x) => x.classList.remove('nv-lit')); };
+    const beep = (f) => { if (!S.audio) return; try { S.ctx = S.ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = S.ctx.createOscillator(), g = S.ctx.createGain(); o.frequency.value = f; g.gain.value = 0.05; o.connect(g); g.connect(S.ctx.destination); o.start(); o.stop(S.ctx.currentTime + 0.08); } catch (e) { /* bỏ qua */ } };
+    lab.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-gap]');
+      if (g && !lab.__hadSel) { const k = +g.dataset.gap; if (S.marks.has(k)) S.marks.delete(k); else S.marks.add(k); draw(); return; }
+      if (e.target.closest('[data-clear]')) { S.marks.clear(); say(stt, null, ''); draw(); }
+      else if (e.target.closest('[data-sug]')) { const t = PL.tokens(cur()), r = S.sid === 'amb' ? AMB.pats : PL.rhythm(cur()); say(stt, null, 'Cách ngắt thường gặp cho câu ' + t.length + ' tiếng: ' + r.map((x) => x.join('/')).join('  hoặc  ') + (S.sid === 'amb' ? ' (câu này mơ hồ: mỗi cách một nghĩa).' : '. Cách chia cụ thể do em cảm nhận và còn tuỳ nghĩa của câu.'), 'Usual breaks for a ' + t.length + '-syllable line: ' + r.map((x) => x.join('/')).join('  or  ') + (S.sid === 'amb' ? ' (this line is ambiguous: each break, a different sense).' : '. Your own reading and the sense of the line decide the final cut.')); }
+      else if (e.target.closest('[data-check]')) {
+        const t = PL.tokens(cur()), pat = PL.marksToPattern(t.length, [...S.marks]); const ok = S.sid === 'amb' ? AMB.pats.some((p) => p.join() === pat.join()) : PL.rhythmOk(cur(), [...S.marks]);
+        if (ok) { say(stt, true, 'Nhịp ' + pat.join('/') + ' là một cách ngắt thường gặp. Hãy đọc to và nghe thử.', 'The rhythm ' + pat.join('/') + ' is a usual one. Read it aloud and listen.'); if (S.sid !== 'amb') { S.okLines[S.sid + ':' + S.li] = 1; MARK('w2-3'); if ([0, 1, 2, 3].every((k) => S.okLines[S.sid + ':' + k])) award('nv2-nhip'); } }
+        else say(stt, false, 'Nhịp ' + (pat.join('/') || '(chưa có vạch)') + ' chưa nằm trong các cách thường gặp. Thử bấm “Xem nhịp phổ biến”.', 'The rhythm ' + (pat.join('/') || '(no bars yet)') + ' is not among the usual ones. Try “Show common rhythms”.');
+      } else if (e.target.closest('[data-play]')) {
+        stop(); const t = PL.tokens(cur()), cuts = [...S.marks].sort((a, b) => a - b); let at = 0;
+        t.forEach((w, i) => { S.tm.push(setTimeout(() => { if (!live(lab)) { stop(); return; } $$('[data-w]', lab).forEach((x) => x.classList.toggle('nv-lit', +x.dataset.w === i)); beep(i === 0 || cuts.indexOf(i) >= 0 ? 880 : 520); }, at)); at += (REDUCED ? 600 : 420) + (cuts.indexOf(i + 1) >= 0 ? 260 : 0); });
+        S.tm.push(setTimeout(stop, at + 200));
+      } else if (e.target.closest('[data-snd]')) { S.audio = !S.audio; const b = $('[data-snd]', lab); b.setAttribute('aria-pressed', S.audio); b.innerHTML = pr('Tiếng gõ nhịp: ' + (S.audio ? 'bật' : 'tắt'), 'Beat sound: ' + (S.audio ? 'on' : 'off')); }
+    });
+    lab.addEventListener('change', (e) => { if (e.target.matches('[data-st]')) { S.sid = e.target.value; S.marks.clear(); stop(); $('[data-li]', lab).disabled = S.sid === 'amb'; draw(); } else if (e.target.matches('[data-li]')) { S.li = +e.target.value; S.marks.clear(); stop(); draw(); } });
+    draw();
+  } };
+
+  /* ---- W2.4: Venn song thất lục bát và lục bát ---- */
+  SIMS['w2-4'] = { vi: 'W2.4 · Song thất lục bát và lục bát', en: 'W2.4 · Seven-seven-six-eight and six-eight verse', fn(body) {
+    const C = (id, z, vi, en, why, ext) => ({ id, z, vi, en: en + (ext ? ' [mở rộng / extension]' : ''), why });
+    sortGame(body, { hv: 'Kéo từng thẻ vào đúng vùng: CHUNG cho cả hai thể, CHỈ song thất lục bát, hoặc CHỈ lục bát. Gợi ý cho câu hỏi 3 của VB3.', he: 'Drag each card to its region: SHARED by both forms, ONLY seven-seven-six-eight, or ONLY six-eight. A help for question 3 on text 3.', zones: [{ id: 'chung', vi: 'Chung cả hai thể', en: 'Shared' }, { id: 'stlb', vi: 'Chỉ song thất lục bát', en: 'Only seven-seven-six-eight' }, { id: 'lb', vi: 'Chỉ lục bát', en: 'Only six-eight' }], cards: [
+      C('a', 'chung', 'Có cặp câu 6 tiếng – 8 tiếng', 'Contains a six-syllable and an eight-syllable line', ['Cả hai thể đều có cặp lục – bát.', 'Both forms hold the six–eight couplet.']),
+      C('b', 'chung', 'Câu lục: tiếng 2, 4, 6 theo thứ tự bằng – trắc – bằng', 'Six-line: syllables 2, 4, 6 are level–oblique–level', ['Thanh điệu của câu lục giống nhau.', 'The six-line follows the same tones in both.']),
+      C('c', 'chung', 'Câu bát: tiếng 2, 4, 6, 8 theo thứ tự bằng – trắc – bằng – bằng', 'Eight-line: 2, 4, 6, 8 are level–oblique–level–level', ['Cũng giống nhau ở cặp lục bát.', 'The same in the six–eight pair.']),
+      C('d', 'chung', 'Có vần chân và vần lưng', 'Uses both end and inner rhyme', ['Cả hai thể đều gieo hai loại vần.', 'Both forms plant both kinds of rhyme.']),
+      C('e', 'stlb', 'Mở đầu khổ bằng hai câu 7 tiếng', 'A stanza opens with two seven-syllable lines', ['Câu thất là đặc điểm riêng.', 'The seven-syllable lines are its own mark.']),
+      C('f', 'stlb', 'Câu thất 1: tiếng 5 bằng, tiếng 7 trắc', 'First seven: syllable 5 level, 7 oblique', ['Quy định riêng cho câu thất.', 'A rule for the sevens alone.']),
+      C('g', 'stlb', 'Câu thất 2: tiếng 3 bằng, 5 trắc, 7 bằng', 'Second seven: 3 level, 5 oblique, 7 level', ['Bảng ở tr. 40 ghi rõ.', 'Set out in the table on p. 40.']),
+      C('h', 'stlb', 'Cứ bốn câu (28 tiếng) có bảy tiếng gieo vần', 'Every four lines (28 syllables) carry seven rhyming syllables', ['Theo VB3, lục bát chỉ có sáu tiếng gieo vần trong cùng độ dài.', 'By text 3, six–eight carries only six in the same span.']),
+      C('i', 'stlb', 'Mật độ vần dày, nhạc tính phong phú', 'Dense rhyme, a rich music', ['Mật độ vần cao hơn lục bát.', 'A higher density of rhyme than six–eight.']),
+      C('j', 'lb', 'Các cặp lục bát nối tiếp nhau, không có câu 7 tiếng', 'Six–eight couplets follow one another, with no seven-syllable line', ['Không có câu thất xen vào.', 'No sevens come between.']),
+      C('k', 'lb', 'Vần chân và vần lưng chỉ gieo ở cặp 6–8', 'Rhymes sit only in the 6–8 pair', ['Không có câu thất để gieo thêm vần.', 'No sevens to carry extra rhymes.']),
+      C('l', 'lb', 'Thể thơ quen thuộc của ca dao và truyện thơ Nôm', 'The familiar form of folk song and Nôm verse tales', ['Điều này ngoài VB3; sẽ học thêm ở Bài 3.', 'Beyond text 3; Lesson 3 returns to it.'], true)
+    ], onDone: () => MARK('w2-4') });
+  } };
+
+  /* ---- W2.5: phân loại biện pháp tu từ ---- */
+  SIMS['w2-5'] = { vi: 'W2.5 · Chơi chữ, điệp thanh, điệp vần', en: 'W2.5 · Wordplay, tonal and rhyme repetition', fn(body) {
+    const wrap = shell(body, 'Phần 1: phân loại ví dụ (do ứng dụng soạn) vào ba biện pháp. Phần 2: với các ví dụ chơi chữ, chọn kiểu chơi chữ.', 'Part 1: sort the examples (the app’s own) into the three devices. Part 2: for the wordplay examples, name the kind.', '<div data-a></div><hr><div data-b></div>');
+    const ZN = { cw: 'chơi chữ', dt: 'điệp thanh', dv: 'điệp vần' };
+    sortGame($('[data-a]', wrap), { hv: 'Đọc to từng ví dụ rồi kéo vào đúng biện pháp.', he: 'Read each example aloud and drag it to its device.', zones: [{ id: 'cw', vi: 'Chơi chữ', en: 'Wordplay' }, { id: 'dt', vi: 'Điệp thanh', en: 'Tonal repetition' }, { id: 'dv', vi: 'Điệp vần', en: 'Rhyme repetition' }], cards: FIG.map((f) => ({ id: f.id, z: f.cat, vi: f.vi, en: f.en, why: f.eff })), onDone: () => MARK('w2-5') });
+    const cw = FIG.filter((f) => f.cat === 'cw');
+    gridSelect($('[data-b]', wrap), { hv: 'Với mỗi ví dụ chơi chữ, chọn kiểu chơi chữ. (Kiểu “điệp âm” sách có nêu thêm nhưng chưa dùng ở đây.)', he: 'For each wordplay example choose its kind. (The book names sound repetition as a further kind; it is not used here.)', headVi: 'Ví dụ', headEn: 'Example', rows: cw.map((f) => ({ id: f.id, vi: f.vi, en: f.en, cols: { k: f.sub } })), cols: [{ id: 'k', vi: 'Kiểu chơi chữ', en: 'Kind of wordplay', opts: FIGSUB.slice(0, 5).map((s) => ({ id: s.id, vi: s.vi, en: s.en })) }] });
+  } };
+
+  /* ---- W2.6: Hai nhịp tiễn biệt ---- */
+  SIMS['w2-6'] = { vi: 'W2.6 · Hai nhịp tiễn biệt', en: 'W2.6 · Two beats of a farewell', fn(body) {
+    const lab = shell(body, 'Cảnh tiễn biệt tự vẽ (không phải tranh trong sách). Kéo thanh trượt để người đi xa dần: hình nhỏ lại, nỗi nhớ lớn lên (minh hoạ định tính). Rồi phân loại thẻ vào “cảnh” hoặc “tâm trạng”.', 'A farewell scene drawn by the app (not the book’s picture). Slide to send the traveller away: the figure shrinks and the longing grows (a qualitative picture). Then sort the cards into “scene” or “state of mind”.', '<div data-svg></div><label class="nv-ctl"><span>' + pr('Khoảng cách của người đi', 'Distance of the traveller') + '</span><input type="range" data-d min="0" max="100" step="1" value="10" aria-label="' + aria('Khoảng cách', 'Distance') + '"><output data-o>10</output></label><div class="nv-meter" role="img" aria-label="' + aria('Độ lớn của nỗi nhớ (minh hoạ định tính)', 'Size of the longing (qualitative)') + '"><i data-m style="width:10%"></i></div><p class="nv-note">' + pr('Đây là minh hoạ định tính, không phải phép đo.', 'A qualitative picture, not a measurement.') + '</p><div data-sort></div>');
+    const draw = (d) => { const sc = 1 - d * 0.0075, x = 130 + d * 2.1, fl = Math.max(0.15, sc);
+      $('[data-svg]', lab).innerHTML = '<svg class="nv-svg" viewBox="0 0 360 150" role="img" aria-label="Người ở lại bên trái, người đi xa dần về bên phải trên con đường, có cờ và bụi / The one who stays on the left, the traveller drifting right along the road, with a flag and dust"><path d="M0 120H360" stroke="currentColor" stroke-width="2"/><path d="M0 128H360" stroke="currentColor" stroke-width="1" stroke-dasharray="6 5"/><circle cx="44" cy="78" r="11" fill="none" stroke="currentColor" stroke-width="3"/><rect x="34" y="92" width="20" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><g transform="translate(' + x + ' ' + (120 - 42 * sc) + ') scale(' + sc + ')"><rect x="-22" y="14" width="44" height="14" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="0" cy="2" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 -8V-34L34 -26L12 -18" fill="none" stroke="currentColor" stroke-width="3"/></g>' + [0, 1, 2, 3].map((k) => '<circle cx="' + (x - 28 - k * 14 * fl) + '" cy="' + (112 - k * 3) + '" r="' + Math.max(1.2, 3.2 * fl) + '" fill="currentColor" opacity="' + (0.7 - k * 0.15) + '"/>').join('') + '<text x="44" y="144" text-anchor="middle" font-size="11" fill="currentColor">ở lại</text><text x="' + Math.min(330, x) + '" y="144" text-anchor="middle" font-size="11" fill="currentColor">ra đi</text></svg>';
+      $('[data-m]', lab).style.width = Math.round(10 + d * 0.9) + '%'; $('[data-o]', lab).textContent = d; };
+    lab.addEventListener('input', (e) => { if (e.target.matches('[data-d]')) draw(+e.target.value); });
+    draw(10);
+    const K = (id, z, vi, en, w) => ({ id, z, vi, en, why: w });
+    sortGame($('[data-sort]', lab), { hv: 'Thẻ do ứng dụng soạn theo ý của đoạn trích (kiểm tra với bản in). Kéo vào “cảnh” (điều nhìn thấy, nghe thấy) hoặc “tâm trạng” (điều người vợ cảm thấy).', he: 'Cards composed by the app from the gist of the extract (check against the print). Drag to “scene” (what is seen or heard) or “state of mind” (what the wife feels).', zones: [{ id: 'canh', vi: 'Cảnh', en: 'Scene' }, { id: 'tt', vi: 'Tâm trạng', en: 'State of mind' }], cards: [
+      K('a', 'canh', 'tiếng nhạc ngựa', 'the sound of the horse’s bells', ['Âm thanh ở cảnh chia tay.', 'A sound of the parting scene.']), K('b', 'canh', 'bóng cờ', 'the shadow of the banner', ['Hình ảnh người vợ nhìn theo.', 'What she watches after him.']), K('c', 'canh', 'khói bụi', 'smoke and dust', ['Cảnh con đường người đi.', 'The road he rides.']), K('d', 'canh', 'buồng cũ, chiếu chăn', 'the old chamber and its bedding', ['Không gian người ở lại trở về.', 'The place the one who stays goes back to.']),
+      K('e', 'tt', 'lưu luyến', 'clinging reluctance', ['Điều người vợ cảm thấy.', 'Something she feels.']), K('f', 'tt', 'trông ngóng', 'watching and waiting', ['Tâm trạng chờ tin.', 'The mood of waiting for news.']), K('g', 'tt', 'xót xa', 'a smarting pain', ['Từ chỉ cảm xúc.', 'A word of feeling.']), K('h', 'tt', 'ngơ ngẩn', 'dazed', ['Trạng thái sau chia li.', 'A state after the parting.'])
+    ], onDone: () => MARK('w2-6') });
+  } };
+
+  /* ---- W2.7: phép đối ---- */
+  PL.antithesis = (a, b) => { const x = PL.tokens(a), y = PL.tokens(b); return { n1: x.length, n2: y.length, same: x.length === y.length && x.length > 0, pos: x.map((w, i) => (y[i] ? { a: PL.bt(w), b: PL.bt(y[i]), opp: PL.bt(w) !== PL.bt(y[i]) } : null)).filter(Boolean) }; };
+  SIMS['w2-7'] = { vi: 'W2.7 · Phép đối chàng – thiếp', en: 'W2.7 · The parallel of husband and wife', fn(body) {
+    const wrap = shell(body, 'Phần 1: ghép ý của “chàng” với ý đối của “thiếp” (ý do ứng dụng diễn đạt, kiểm tra với tr. 44). Phần 2: tự dựng một cặp câu đối; máy chỉ so thanh từng vị trí để gợi ý.', 'Part 1: match “his” ideas with “her” counterparts (the app’s wording; check against p. 44). Part 2: build your own pair of parallel lines; the machine only compares tones position by position.', '<div data-a></div><hr><div data-b></div>');
+    const opts = [['o1', 'ở lại buồng cũ, bên chiếu chăn', 'staying in the old chamber among the bedding'], ['o2', 'ngồi một mình trong nhà', 'sitting alone at home'], ['o3', 'ánh mắt dõi theo mãi', 'eyes that follow without end'], ['o4', 'dòng sông bên người ở lại', 'the river beside the one who stays']];
+    gridSelect($('[data-a]', wrap), { hv: 'Với mỗi ý bên “chàng”, chọn ý đối bên “thiếp” và kiểu đối.', he: 'For each idea on “his” side choose the counterpart on “her” side and the kind of parallel.', headVi: 'Vế của chàng', headEn: 'His side', rows: [{ id: 'r1', vi: 'đi xa, giữa gió mưa nơi biên ải', en: 'riding far, through wind and rain at the frontier', cols: { c: 'o1', k: 'y' } }, { id: 'r2', vi: 'ruổi ngựa trên đường xa', en: 'riding along the distant road', cols: { c: 'o2', k: 'y' } }, { id: 'r3', vi: 'bóng cờ mờ dần', en: 'the banner’s shadow fading', cols: { c: 'o3', k: 'y' } }, { id: 'r4', vi: 'núi xanh bên người ra đi', en: 'green hills beside the one who leaves', cols: { c: 'o4', k: 'y' } }], cols: [{ id: 'c', vi: 'Vế đối của thiếp', en: 'Her counterpart', opts: opts.map((o) => ({ id: o[0], vi: o[1], en: o[2] })) }, { id: 'k', vi: 'Kiểu đối', en: 'Kind of parallel', opts: [{ id: 'y', vi: 'đối ý (hai ý đối nhau)', en: 'parallel in sense' }, { id: 'n', vi: 'chỉ lặp từ', en: 'mere repetition' }] }], onDone: () => MARK('w2-7') });
+    const b = $('[data-b]', wrap);
+    b.innerHTML = '<h4>' + pr('Tự dựng cặp câu đối', 'Build your own parallel pair') + '</h4><label class="nv-box" style="display:block"><b>' + pr('Vế thứ nhất', 'First clause') + '</b><input type="text" data-a1 maxlength="80" style="width:100%;min-height:44px" aria-label="' + aria('Vế thứ nhất', 'First clause') + '"></label><label class="nv-box" style="display:block"><b>' + pr('Vế đối lại', 'The answering clause') + '</b><input type="text" data-a2 maxlength="80" style="width:100%;min-height:44px" aria-label="' + aria('Vế đối lại', 'Answering clause') + '"></label><div data-out class="nv-box" role="status" aria-live="polite"></div>' + LOCAL;
+    const key = 'w2-7.d', sv = store.get(key, {}); $('[data-a1]', b).value = sv.a || ''; $('[data-a2]', b).value = sv.b || '';
+    const run = () => { const a = $('[data-a1]', b).value, c = $('[data-a2]', b).value; store.set(key, { a, b: c }); const r = PL.antithesis(a, c);
+      $('[data-out]', b).innerHTML = r.n1 + r.n2 === 0 ? '<span class="nv-note">' + pr('Gõ hai vế để máy gợi ý.', 'Type both clauses for a hint.') + '</span>' : '<p>' + pr('Số tiếng: ' + r.n1 + ' và ' + r.n2 + (r.same ? ' (cân nhau).' : ' (chưa cân nhau).'), 'Syllables: ' + r.n1 + ' and ' + r.n2 + (r.same ? ' (balanced).' : ' (not yet balanced).')) + '</p><div class="nv-stzrow">' + r.pos.map((p, i) => '<span class="nv-syl" style="cursor:default">' + BTT(p.a) + '<span>↕</span>' + BTT(p.b) + '<small>' + (p.opp ? '✓ đối thanh' : '– cùng loại') + '</small></span>').join('') + '</div><p class="nv-note">' + pr('Đối thanh nghĩa là thanh bằng đối với thanh trắc ở cùng vị trí; không bắt buộc ở mọi vị trí.', 'Parallel in tone means level against oblique at the same place; it is not required at every place.') + '</p>'; };
+    b.addEventListener('input', run); run();
+  } };
+
+  /* ---- W2.8: bố cục đoạn trích ---- */
+  SIMS['w2-8'] = { vi: 'W2.8 · Bố cục đoạn trích', en: 'W2.8 · Structure of the extract', fn(body) {
+    const REF = [[1, 2, 'cảnh tiễn biệt: tiếng nhạc, giáp mặt, phút chia tay', 'the farewell scene: music, the meeting, the moment of parting'], [3, 4, 'người vợ nhìn theo và nhớ: bóng cờ, khói bụi, chàng – thiếp đối nhau', 'the wife watching and missing him: banner, dust, “he” set against “she”'], [5, 6, 'cảnh chia xa và nỗi buồn “ai sầu hơn ai”', 'the scenery of distance and the grief of “who grieves more”']];
+    const S = { cut: new Set([2, 4]), shown: false, put: {} };
+    const lab = shell(body, 'Đoạn trích gồm 24 câu, chia thành 6 khổ (khổ 1 ở tr. 41; các khổ sau ở tr. 42–43: kiểm tra). Chạm vào khe giữa hai khổ để chia phần theo ý em, rồi kéo thẻ nội dung vào từng phần.', 'The extract has 24 lines in 6 stanzas (stanza 1 on p. 41; the rest on pp. 42–43: check). Tap the gap between two stanzas to divide the extract as you see it, then drag the content cards into the parts.', '<div data-strip class="nv-row"></div><div data-pool class="nv-row"></div><div data-parts class="nv-row" style="align-items:stretch"></div><div class="nv-row">' + btn('data-ref', 'Xem bố cục tham khảo', 'Show a reference structure') + btn('data-reset', 'Làm lại', 'Start over') + '</div><p class="nv-status" data-st role="status" aria-live="polite"></p>');
+    const cards = [['n1', 'Tiễn biệt: tiếng nhạc, giáp mặt, chia tay', 'The parting: music, meeting, farewell'], ['n2', 'Nhìn theo bóng cờ, khói bụi; nhớ chồng nơi xa', 'Watching the banner and dust; missing him far away'], ['n3', 'Chàng nơi xa, thiếp nơi buồng cũ (đối)', 'He far off, she in the old chamber (parallel)'], ['n4', 'Cảnh núi xanh, cây cầu; nỗi buồn “ai sầu hơn ai”', 'The green hills, the bridge; the grief of “who grieves more”']];
+    const parts = () => { const cuts = [...S.cut].sort((a, b) => a - b), out = []; let s = 1; cuts.concat([6]).forEach((c) => { out.push([s, c]); s = c + 1; }); return out; };
+    const draw = () => {
+      $('[data-strip]', lab).innerHTML = [1, 2, 3, 4, 5, 6].map((k) => '<span class="nv-seg">' + pr('Khổ ' + k, 'Stanza ' + k) + '</span>' + (k < 6 ? '<button type="button" class="nv-gap' + (S.cut.has(k) ? ' is-on' : '') + '" data-cut="' + k + '" aria-pressed="' + S.cut.has(k) + '" aria-label="' + esc('Khe sau khổ ' + k + (S.cut.has(k) ? ' (đã chia)' : '') + ' / gap after stanza ' + k + (S.cut.has(k) ? ' (divided)' : '')) + '">' + (S.cut.has(k) ? '|' : '·') + '</button>' : '')).join('');
+      const used = new Set(Object.keys(S.put));
+      $('[data-pool]', lab).innerHTML = cards.filter((c) => !used.has(c[0])).map((c) => chip('c-' + c[0], pr(c[1], c[2]), c[1] + ' / ' + c[2])).join('') || '<span class="nv-note">' + pr('Đã đặt hết thẻ.', 'All cards placed.') + '</span>';
+      $('[data-parts]', lab).innerHTML = parts().map((p, i) => '<div style="flex:1 1 200px">' + zone('z-' + i, '<span class="nv-zlab">' + pr('Phần ' + (i + 1) + ' (khổ ' + p[0] + (p[1] > p[0] ? '–' + p[1] : '') + ')', 'Part ' + (i + 1) + ' (stanza' + (p[1] > p[0] ? 's ' + p[0] + '–' + p[1] : ' ' + p[0]) + ')') + '</span>' + cards.filter((c) => S.put[c[0]] === i).map((c) => '<span class="nv-note" style="display:block">✓ ' + pr(c[1], c[2]) + '</span>').join(''), 'Phần ' + (i + 1) + ' / Part ' + (i + 1)) + '</div>').join('');
+    };
+    dnd(lab, (id, zid) => { if (/^c-/.test(id) && /^z-/.test(zid)) { S.put[id.slice(2)] = +zid.slice(2); draw(); } });
+    lab.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-cut]'); if (g) { const k = +g.dataset.cut; if (S.cut.has(k)) S.cut.delete(k); else S.cut.add(k); S.put = {}; draw(); return; }
+      const st = $('[data-st]', lab);
+      if (e.target.closest('[data-reset]')) { S.cut = new Set([2, 4]); S.put = {}; say(st, null, ''); draw(); }
+      else if (e.target.closest('[data-ref]')) { MARK('w2-8'); say(st, null, 'Bố cục tham khảo (do ứng dụng đề xuất, kiểm tra với bản in): ' + REF.map((r, i) => 'Phần ' + (i + 1) + ' (khổ ' + r[0] + '–' + r[1] + '): ' + r[2]).join('; ') + '. Còn cách chia khác hợp lí, miễn em giải thích được.', 'Reference structure (the app’s proposal, to be checked against the print): ' + REF.map((r, i) => 'Part ' + (i + 1) + ' (stanzas ' + r[0] + '–' + r[1] + '): ' + r[3]).join('; ') + '. Other divisions are fair if you can explain them.'); }
+    });
+    draw();
+  } };
+
+  /* ---- W2.9: từ ngữ cảm xúc ---- */
+  SIMS['w2-9'] = { vi: 'W2.9 · Từ ngữ cảm xúc', en: 'W2.9 · Words of feeling', fn(body) {
+    const wrap = shell(body, 'Kéo từ khoá cảm xúc vào thang nhớ – buồn – lo – oán (từ do ứng dụng gợi ý, kiểm tra với văn bản). Nhiều từ hợp với hai ô: ô nào trong các ô hợp lí đều được nhận.', 'Drag the feeling words onto the scale of longing – sorrow – worry – resentment (words suggested by the app, to be checked against the text). Several words fit two boxes: any fitting box is accepted.', '<div data-a></div><hr><div data-b></div>');
+    const K = (id, z, vi, en) => ({ id, z, vi, en, why: ['Từ này hợp với ô đã chọn (có thể còn hợp ô khác).', 'The word fits that box (it may fit another too).'] });
+    sortGame($('[data-a]', wrap), { hv: 'Kéo từng từ vào một ô hợp lí.', he: 'Drag each word into a fitting box.', zones: [{ id: 'nho', vi: 'Nhớ', en: 'Longing' }, { id: 'buon', vi: 'Buồn', en: 'Sorrow' }, { id: 'lo', vi: 'Lo', en: 'Worry' }, { id: 'oan', vi: 'Oán', en: 'Resentment' }], cards: [K('a', ['nho', 'lo'], 'trông ngóng', 'watching and waiting'), K('b', ['buon'], 'xót xa', 'a smarting pain'), K('c', ['buon', 'nho'], 'ngơ ngẩn', 'dazed'), K('d', ['nho'], 'lưu luyến', 'clinging'), K('e', ['lo'], 'bồn chồn', 'restless'), K('f', ['oan'], 'hờn trách', 'reproachful'), K('g', ['buon'], 'cô quạnh', 'forlorn'), K('h', ['nho'], 'thương nhớ', 'tender longing'), K('i', ['oan', 'buon'], 'ai oán', 'plaintive')], onDone: () => MARK('w2-9') });
+    notebook($('[data-b]', wrap), { key: 'w2-9', hv: 'Viết 7–9 câu phân tích tâm trạng người chinh phụ trong bốn câu thơ ở tr. 44 (em mở sách để đọc; ứng dụng không chép các câu ấy). Bảng kiểm bên dưới nhắc em dẫn chi tiết – từ ngữ – biện pháp – cảm xúc.', he: 'Write 7–9 sentences analysing the wife’s state of mind in the four lines on p. 44 (open the book to read them; the app does not copy them). The checklist reminds you: detail – word – device – feeling.', fields: [{ id: 'a', vi: 'Đoạn văn của em', en: 'Your paragraph', rows: 8 }], post: '<p class="nv-status" data-cnt role="status" aria-live="polite"></p><ul class="nv-note"><li>' + pr('Chi tiết: em đã nêu hình ảnh nào?', 'Detail: which image did you name?') + '</li><li>' + pr('Từ ngữ: em đã chỉ ra từ nào mang cảm xúc?', 'Word: which word carries the feeling?') + '</li><li>' + pr('Biện pháp: em đã gọi tên biện pháp nào (đối, điệp, ẩn dụ…)?', 'Device: which device did you name (parallel, repetition, metaphor…)?') + '</li><li>' + pr('Cảm xúc: em đã nói rõ tâm trạng gì?', 'Feeling: which state of mind did you state?') + '</li></ul>', onInput: (l) => { const t = $('[data-f="a"]', l).value, n = E.sentences(t); say($('[data-cnt]', l), n >= 7 && n <= 9, 'Em đã viết ' + n + ' câu (yêu cầu 7–9 câu).', 'You have written ' + n + ' sentences (the task asks for 7–9).'); } });
+  } };
+  /* ======================================================================
+     15. WIDGET W2.10 – W2.17 (chơi chữ; Tiếng đàn mưa; điệp thanh/vần; Một thể thơ độc đáo)
+     ====================================================================== */
+  /* sắp xếp tự do: không chấm đúng/sai (câu mở); lưu cục bộ */
+  function freeSort(body, o) {
+    const S = { put: store.get('fs.' + o.key, {}) };
+    const lab = shell(body, o.hv, o.he, '<div data-pool class="nv-row"></div><div data-zones class="nv-row" style="align-items:stretch"></div><div class="nv-row">' + btn('data-undo', 'Bỏ thẻ vừa đặt', 'Undo the last card') + btn('data-reset', 'Làm lại', 'Start over') + '</div><p class="nv-status" data-st role="status" aria-live="polite"></p>' + LOCAL, o.ext);
+    const hist = [], by = {}; o.cards.forEach((c) => { by[c.id] = c; });
+    const draw = () => {
+      $('[data-pool]', lab).innerHTML = o.cards.filter((c) => !S.put[c.id]).map((c) => chip('c-' + c.id, pr(c.vi, c.en), c.vi + ' / ' + c.en)).join('') || '<span class="nv-note">' + pr('Đã đặt hết các thẻ.', 'All cards placed.') + '</span>';
+      $('[data-zones]', lab).innerHTML = o.zones.map((z) => '<div style="flex:1 1 200px">' + zone('z-' + z.id, '<span class="nv-zlab">' + pr(z.vi, z.en) + '</span>' + o.cards.filter((c) => S.put[c.id] === z.id).map((c) => '<span class="nv-note" style="display:block;text-align:left">• ' + pr(c.vi, c.en) + '</span>').join(''), z.vi + ' / ' + z.en) + '</div>').join('');
+      const n = Object.keys(S.put).length; say($('[data-st]', lab), n === o.cards.length ? true : null, n ? 'Đã đặt ' + n + '/' + o.cards.length + ' thẻ. Câu hỏi mở: không có đáp án duy nhất, em tự giải thích lựa chọn của mình.' : '', n ? n + '/' + o.cards.length + ' cards placed. An open question: there is no single answer; explain your own choices.' : '');
+      if (n === o.cards.length && o.onDone) o.onDone(S);
+    };
+    dnd(lab, (id, zid) => { if (/^c-/.test(id) && /^z-/.test(zid)) { S.put[id.slice(2)] = zid.slice(2); hist.push(id.slice(2)); store.set('fs.' + o.key, S.put); draw(); } });
+    lab.addEventListener('click', (e) => {
+      if (e.target.closest('[data-reset]')) { S.put = {}; hist.length = 0; store.set('fs.' + o.key, S.put); draw(); }
+      else if (e.target.closest('[data-undo]')) { const k = hist.pop(); if (k) { delete S.put[k]; store.set('fs.' + o.key, S.put); draw(); } }
+    });
+    draw(); return { state: S, lab };
+  }
+  /* khung chia tab dùng chung cho các widget nhiều phần */
+  function tabsWidget(body, hv, he, parts) {
+    const lab = shell(body, hv, he, '<div class="nv-tabs" role="tablist">' + parts.map((p, i) => '<button type="button" role="tab" class="nv-btn' + (i ? '' : ' is-on') + '" data-tb="' + i + '" aria-selected="' + (i === 0) + '">' + pr(p.vi, p.en) + '</button>').join('') + '</div><div data-pane role="tabpanel"></div>');
+    const pane = $('[data-pane]', lab), show = (i) => { $$('[data-tb]', lab).forEach((b) => { const on = +b.dataset.tb === i; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); }); pane.innerHTML = ''; parts[i].fn(pane); };
+    lab.addEventListener('click', (e) => { const b = e.target.closest('[data-tb]'); if (b) show(+b.dataset.tb); });
+    show(0); return lab;
+  }
+
+  /* ---- W2.10: xưởng chơi chữ ---- */
+  const NOILAI = [['cá', 'đối', 'cối đá: dụng cụ giã bằng đá — là một cặp có nghĩa'], ['lạc', 'quan', 'cặp mới chưa có nghĩa rõ — chỉ để thử'], ['bí', 'thư', 'cặp mới chỉ để đùa, không có nghĩa thông dụng']];
+  SIMS['w2-10'] = { vi: 'W2.10 · Xưởng chơi chữ', en: 'W2.10 · The wordplay workshop', fn(body) {
+    const cw = FIG.filter((f) => f.cat === 'cw'), EFF = { f1: 'vui', f2: 'nhan', f3: 'vui', f4: 'nhan', f5: 'vui', f12: 'vui' };
+    tabsWidget(body, 'Bốn trò chơi quanh chơi chữ. Mọi câu ví dụ do ứng dụng tự soạn.', 'Four games around wordplay. Every example sentence is the app’s own.', [
+      { vi: 'a · Ghép kiểu và tác dụng', en: 'a · Match kind and effect', fn: (p) => { gridSelect(p, { hv: 'Với mỗi câu, chọn kiểu chơi chữ và tác dụng chính.', he: 'For each sentence choose the kind of wordplay and its chief effect.', headVi: 'Câu', headEn: 'Sentence', rows: cw.map((f) => ({ id: f.id, vi: f.vi, en: f.en, cols: { k: f.sub, e: EFF[f.id] } })), cols: [{ id: 'k', vi: 'Kiểu', en: 'Kind', opts: FIGSUB.slice(0, 5).map((s) => ({ id: s.id, vi: s.vi, en: s.en })) }, { id: 'e', vi: 'Tác dụng', en: 'Effect', opts: [{ id: 'vui', vi: 'gây cười, dí dỏm', en: 'amuse, add wit' }, { id: 'nhan', vi: 'nhấn mạnh, dễ nhớ', en: 'stress, aid memory' }] }], onDone: () => MARK('w2-10') }); } },
+      { vi: 'b · Sửa thành cách nói thường', en: 'b · Rewrite it plainly', fn: (p) => { quizBox(p, { hv: 'Viết lại câu chơi chữ bằng lời nói thường rồi xem mất gì.', he: 'Rewrite a pun in plain words and see what is lost.', items: [
+        { vi: 'Nếu đổi “Mẹ mua cá chép, cậu chép bài vào vở” thành “Mẹ mua một con cá, cậu viết bài vào vở”, ta mất gì?', en: 'If “Mother buys a carp, the boy copies his lesson” becomes “Mother buys a fish, the boy writes his lesson”, what do we lose?', opts: [{ vi: 'Sự trùng âm “chép” gọi hai nghĩa', en: 'The echo of “chép” calling two meanings' }, { vi: 'Số tiếng của câu', en: 'The syllable count' }, { vi: 'Nghĩa của câu', en: 'The sense of the sentence' }], a: 0, why: ['Câu thường vẫn đủ nghĩa nhưng hết nụ cười.', 'The plain sentence keeps the sense but loses the smile.'] },
+        { vi: 'Nếu đổi “Học phải chăm, đừng để chậm” thành “Học phải đều đặn, đúng hạn”, ta mất gì?', en: 'If “Study with care, never let it slow” becomes “Study steadily, on time”, what is lost?', opts: [{ vi: 'Cặp tiếng gần âm làm lời khuyên dễ nhớ', en: 'The near-sounding pair that makes the advice stick' }, { vi: 'Lời khuyên', en: 'The advice itself' }, { vi: 'Chủ đề', en: 'The topic' }], a: 0, why: ['Hai tiếng gần âm là điểm nhấn.', 'The near-sounding pair is the point of stress.'] },
+        { vi: 'Nếu đổi “Bàn học gãy nên cả nhóm bàn nhau sửa” thành “Cái bàn gãy nên cả nhóm trao đổi cách sửa”, ta mất gì?', en: 'If the “bàn” sentence becomes a plain one, what is lost?', opts: [{ vi: 'Sự dí dỏm của từ “bàn” hai nghĩa', en: 'The wit of “bàn” in two senses' }, { vi: 'Thông tin về cái bàn', en: 'The fact about the desk' }, { vi: 'Ý sửa chữa', en: 'The idea of repair' }], a: 0, why: ['Nghĩa vẫn giữ, hài hước thì mất.', 'The sense stays, the wit goes.'] }
+      ], onDone: () => MARK('w2-10') }); } },
+      { vi: 'c · Nói lái', en: 'c · Spoonerisms', fn: (p) => {
+        const lab = shell(p, 'Nói lái: đổi vần và thanh giữa hai tiếng, giữ phụ âm đầu. Máy tính kết quả; em đoán trước rồi so. Từ điển mini chỉ có vài cặp có nghĩa do ứng dụng soạn.', 'A spoonerism swaps the rime and tone of two syllables and keeps the initials. The machine works it out; guess first, then compare. The mini dictionary holds only a few meaningful pairs written by the app.', '<div class="nv-row"><select data-pair aria-label="' + aria('Chọn cặp tiếng', 'Choose a pair') + '">' + NOILAI.map((x, i) => '<option value="' + i + '">' + esc(x[0] + ' ' + x[1]) + '</option>').join('') + '<option value="-1">' + esc('Tự nhập / Type my own') + '</option></select><input data-a maxlength="12" style="width:5em;min-height:44px" aria-label="' + aria('Tiếng thứ nhất', 'First syllable') + '"><input data-b maxlength="12" style="width:5em;min-height:44px" aria-label="' + aria('Tiếng thứ hai', 'Second syllable') + '"></div><div class="nv-row"><input data-g1 maxlength="12" style="width:5em;min-height:44px" aria-label="' + aria('Đoán tiếng thứ nhất', 'Guess: first') + '"><input data-g2 maxlength="12" style="width:5em;min-height:44px" aria-label="' + aria('Đoán tiếng thứ hai', 'Guess: second') + '">' + btn('data-go', 'So với máy', 'Compare with the machine', 'nv-btn--pri') + '</div><p class="nv-status" data-st role="status" aria-live="polite"></p>');
+        const fill = () => { const i = +$('[data-pair]', lab).value; if (i >= 0) { $('[data-a]', lab).value = NOILAI[i][0]; $('[data-b]', lab).value = NOILAI[i][1]; } };
+        fill();
+        lab.addEventListener('change', (e) => { if (e.target.matches('[data-pair]')) fill(); });
+        lab.addEventListener('click', (e) => { if (!e.target.closest('[data-go]')) return; const a = $('[data-a]', lab).value.trim(), b = $('[data-b]', lab).value.trim(), g = [$('[data-g1]', lab).value.trim(), $('[data-g2]', lab).value.trim()]; const st = $('[data-st]', lab);
+          if (!PL.tokens(a).length || !PL.tokens(b).length) { say(st, false, 'Hãy nhập hai tiếng.', 'Please type two syllables.'); return; }
+          const r = PL.noiLai(a, b), meaning = (NOILAI.find((x) => x[0] === a && x[1] === b) || [])[2], ok = g[0].toLowerCase() === r[0] && g[1].toLowerCase() === r[1];
+          say(st, ok || null, (ok ? 'Đúng! ' : '') + 'Nói lái “' + a + ' ' + b + '” → “' + r.join(' ') + '”. ' + (meaning || 'Cặp mới có thể chưa có nghĩa; nói lái hay khi cặp mới vẫn có nghĩa.'), (ok ? 'Right! ' : '') + 'Spoonerism of “' + a + ' ' + b + '” → “' + r.join(' ') + '”. ' + (meaning ? 'A meaningful pair.' : 'The new pair may carry no sense; a spoonerism shines when it still means something.')); if (ok) MARK('w2-10'); });
+      } },
+      { vi: 'd · Đồng âm hai nghĩa', en: 'd · One sound, two senses', fn: (p) => { const K = (id, z, vi, en) => ({ id, z, vi, en, why: ['Đúng nghĩa của từ trong cụm này.', 'The right sense of the word in this phrase.'] }); sortGame(p, { hv: 'Kéo từng cụm vào đúng nghĩa của từ “bàn” hoặc “chép”.', he: 'Drag each phrase to the right sense of “bàn” or “chép”.', zones: [{ id: 'b1', vi: '“bàn”: đồ vật', en: '“bàn”: a desk or table' }, { id: 'b2', vi: '“bàn”: trao đổi', en: '“bàn”: to discuss' }, { id: 'c1', vi: '“chép”: loài cá', en: '“chép”: the carp' }, { id: 'c2', vi: '“chép”: viết lại', en: '“chép”: to copy out' }], cards: [K('a', 'b1', 'bàn học của em', 'my study desk'), K('b', 'b1', 'bàn ăn của nhà bà', 'grandma’s dining table'), K('c', 'b2', 'cả nhóm bàn nhau', 'the whole group talks it over'), K('d', 'b2', 'bàn kế hoạch', 'discuss a plan'), K('e', 'c1', 'mẹ mua cá chép', 'mother buys a carp'), K('f', 'c1', 'cá chép nhảy lên', 'the carp leaps'), K('g', 'c2', 'cậu chép bài', 'the boy copies his lesson'), K('h', 'c2', 'chép lại câu thơ', 'copy a line of verse')], onDone: () => MARK('w2-10') }); } }
+    ]);
+  } };
+
+  /* ---- W2.11: cơn mưa xuân ---- */
+  const TONEHZ = { ngang: 440, huyen: 330, sac: 520, hoi: 400, nga: 480, nang: 300 };
+  SIMS['w2-11'] = { vi: 'W2.11 · Cơn mưa xuân', en: 'W2.11 · A spring rain', fn(body) {
+    const lab = shell(body, 'Cảnh mưa tự vẽ (mô phỏng định tính). Thanh trượt đổi cường độ mưa. Kéo các từ khoá vào nơi mưa rơi; thẻ nhiễu do ứng dụng thêm để thử. Nút “đàn mưa” cho thấy độ cao của từng thanh (mặc định tắt tiếng).', 'A rain scene drawn by the app (a qualitative model). The slider changes the rain’s strength. Drag keywords into where the rain falls; decoy cards were added by the app. “Rain-zither” shows the pitch of each tone (sound off by default).', '<div data-svg></div><label class="nv-ctl"><span>' + pr('Cường độ mưa', 'Strength of the rain') + '</span><input type="range" data-r min="1" max="10" step="1" value="4" aria-label="' + aria('Cường độ mưa', 'Rain strength') + '"><output data-o>4</output></label><div data-sort></div><hr><div class="nv-row"><label class="nv-ctl"><span>' + pr('Khổ để “đánh đàn”', 'Stanza to “play”') + '</span><select data-stz aria-label="' + aria('Chọn khổ', 'Choose a stanza') + '">' + stzOpts('s2') + '</select></label><select data-ln aria-label="' + aria('Chọn dòng', 'Choose a line') + '">' + ROWN.map((r, i) => '<option value="' + i + '">' + esc((i + 1) + '. ' + r[0]) + '</option>').join('') + '</select>' + btn('data-play', 'Đàn mưa', 'Rain-zither', 'nv-btn--pri') + '<button type="button" class="nv-btn" data-snd aria-pressed="false">' + pr('Tiếng: tắt', 'Sound: off') + '</button></div><div data-bars class="nv-bar" role="img" aria-label="' + aria('Độ cao các thanh trong câu thơ', 'Pitch of the tones along the line') + '"></div><p data-sum class="nv-note"></p>');
+    const S = { audio: false, ctx: null, tm: [] };
+    const drops = (n) => { let h = ''; for (let i = 0; i < n * 5; i++) { const x = (i * 37) % 340 + 10, y = (i * 23) % 70 + 30, d = ((i * 7) % 10) / 10; h += '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 3) + '" y2="' + (y + 12) + '" stroke="currentColor" stroke-width="1.6"' + (REDUCED ? '' : ' class="nv-drop" style="animation-delay:' + d + 's"') + '/>'; } return h; };
+    const scene = (n) => { $('[data-svg]', lab).innerHTML = '<svg class="nv-svg" viewBox="0 0 360 170" role="img" aria-label="Cảnh mưa xuân: mây, mưa rơi trên hoa, mái lầu, thềm, nước và núi, mặt trời thấp, người khách / Spring rain: cloud, rain falling on blossom, a tower roof, a step, water and hills, a low sun, a traveller"><style>.nv-drop{animation:nvd 1.1s linear infinite}@keyframes nvd{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(34px);opacity:0}}</style><path d="M70 40q-24 0-24-16t24-16q8-14 30-8 22-6 34 8 24 0 24 18t-24 14z" fill="none" stroke="currentColor" stroke-width="2.4"/>' + drops(n) + '<path d="M20 148h320" stroke="currentColor" stroke-width="2"/><path d="M30 148l30-30 30 30M70 148l26-24 26 24" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M130 148v-34h46v34M122 114l31-16 31 16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M196 154q12-6 24 0t24 0 24 0" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="118" r="0"/><circle cx="314" cy="100" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M296 112h36" stroke="currentColor" stroke-width="2"/><circle cx="276" cy="126" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="269" y="133" width="14" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" fill="none" stroke-width="2"><circle cx="48" cy="104" r="3"/><circle cx="56" cy="110" r="3"/><circle cx="40" cy="110" r="3"/></g></svg>'; };
+    scene(4);
+    lab.addEventListener('input', (e) => { if (e.target.matches('[data-r]')) { $('[data-o]', lab).textContent = e.target.value; scene(+e.target.value); } });
+    const K = (id, z, vi, en) => ({ id, z, vi, en, why: z === 'in' ? ['Từ khoá này nằm trong danh sách cảnh vật gợi từ bài thơ (kiểm tra với văn bản).', 'This keyword belongs to the scenery drawn from the poem (check against the text).'] : ['Thẻ nhiễu do ứng dụng thêm; không thuộc cảnh trong bài.', 'A decoy added by the app; not part of the poem’s scene.'] });
+    sortGame($('[data-sort]', lab), { hv: 'Kéo từ khoá vào “nơi mưa rơi trong bài” hoặc “không thuộc bài”.', he: 'Drag each keyword into “where rain falls in the poem” or “not in the poem”.', zones: [{ id: 'in', vi: 'Nơi mưa rơi trong bài', en: 'Where rain falls in the poem' }, { id: 'out', vi: 'Không thuộc bài', en: 'Not in the poem' }], cards: [K('a', 'in', 'hoa xuân', 'spring blossom'), K('b', 'in', 'lầu', 'the tower'), K('c', 'in', 'thềm', 'the step'), K('d', 'in', 'nước non', 'water and hills'), K('e', 'in', 'bóng dương', 'the evening sun'), K('f', 'in', 'khách', 'the traveller'), K('g', 'out', 'sa mạc', 'the desert'), K('h', 'out', 'tuyết', 'snow')], onDone: () => MARK('w2-11') });
+    const bars = () => { const line = stz($('[data-stz]', lab).value).lines[+$('[data-ln]', lab).value], t = PL.tokens(line), hi = { ngang: 60, huyen: 30, sac: 85, hoi: 50, nga: 70, nang: 15 };
+      $('[data-bars]', lab).innerHTML = t.map((w, i) => '<div data-b="' + i + '" style="height:' + hi[PL.toneOf(w)] + '%" title="' + esc(w) + '"><span>' + (PL.bt(w) === 'B' ? '○' : '▲') + '</span></div>').join('');
+      const tr = PL.toneRepeats(line)[0]; $('[data-sum]', lab).innerHTML = pr('Dòng này có ' + tr.nB + ' tiếng bằng (○) và ' + tr.nT + ' tiếng trắc (▲): ' + (tr.nB > tr.nT ? 'nhiều thanh bằng nên êm hơn.' : tr.nT > tr.nB ? 'nhiều thanh trắc nên sắc hơn.' : 'bằng và trắc cân nhau.'), 'This line has ' + tr.nB + ' level (○) and ' + tr.nT + ' oblique (▲) syllables: ' + (tr.nB > tr.nT ? 'mostly level, so softer.' : tr.nT > tr.nB ? 'mostly oblique, so sharper.' : 'level and oblique balance.')) + ' ' + pr('(mô phỏng định tính)', '(a qualitative model)'); };
+    bars();
+    const stop = () => { S.tm.forEach(clearTimeout); S.tm = []; $$('[data-b]', lab).forEach((b) => b.classList.remove('nv-lit')); };
+    lab.addEventListener('change', (e) => { if (e.target.matches('[data-stz],[data-ln]')) { stop(); bars(); } });
+    lab.addEventListener('click', (e) => {
+      if (e.target.closest('[data-snd]')) { S.audio = !S.audio; const b = $('[data-snd]', lab); b.setAttribute('aria-pressed', S.audio); b.innerHTML = pr('Tiếng: ' + (S.audio ? 'bật' : 'tắt'), 'Sound: ' + (S.audio ? 'on' : 'off')); }
+      else if (e.target.closest('[data-play]')) { stop(); const t = PL.tokens(stz($('[data-stz]', lab).value).lines[+$('[data-ln]', lab).value]); t.forEach((w, i) => { S.tm.push(setTimeout(() => { if (!live(lab)) { stop(); return; } $$('[data-b]', lab).forEach((b) => b.classList.toggle('nv-lit', +b.dataset.b === i)); if (S.audio) { try { S.ctx = S.ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = S.ctx.createOscillator(), g = S.ctx.createGain(); o.frequency.value = TONEHZ[PL.toneOf(w)]; g.gain.value = 0.05; o.connect(g); g.connect(S.ctx.destination); o.start(); o.stop(S.ctx.currentTime + 0.25); } catch (er) { /* bỏ qua */ } } }, i * (REDUCED ? 600 : 380))); }); S.tm.push(setTimeout(stop, t.length * 400 + 600)); }
+    });
+  } };
+
+  /* ---- W2.12: bản đồ điệp ---- */
+  SIMS['w2-12'] = { vi: 'W2.12 · Bản đồ điệp', en: 'W2.12 · A map of repetition', fn(body) {
+    const wrap = shell(body, 'Phần 1: gắn các thẻ vào bốn khổ của bài thơ (em mở sách đối chiếu; ứng dụng không giữ lời thơ nên không chấm). Phần 2: xem dải thanh điệu của một khổ do ứng dụng soạn để thấy mô hình điệp.', 'Part 1: attach the cards to the four stanzas of the poem (check with your book; the app keeps no lines of the poem, so nothing is marked). Part 2: view the tone ribbon of an app-composed stanza to see what repetition looks like.', '<div data-a></div><hr><div data-b></div>', true);
+    freeSort($('[data-a]', wrap), { key: 'w2-12', hv: 'Kéo thẻ lên khổ em thấy có biện pháp ấy (một thẻ có thể đặt ở khổ em thích nhất).', he: 'Drag each card to the stanza where you see that device (put it where it is clearest).', zones: [1, 2, 3, 4].map((k) => ({ id: 'k' + k, vi: 'Khổ ' + k, en: 'Stanza ' + k })), cards: [{ id: 'a', vi: 'từ lặp “mưa”', en: 'the repeated word “mưa”' }, { id: 'b', vi: 'từ lặp “rơi”', en: 'the repeated word “rơi”' }, { id: 'c', vi: 'điệp thanh theo nhóm câu', en: 'tonal repetition across a group of lines' }, { id: 'd', vi: 'điệp vần', en: 'rhyme repetition' }], onDone: () => MARK('w2-12') });
+    const b = $('[data-b]', wrap);
+    b.innerHTML = stzSelect('s2') + '<div data-rib></div><p class="nv-note">' + pr('○ thanh bằng, ▲ thanh trắc; khung đậm là đoạn từ 3 tiếng cùng loại liền nhau (điệp thanh gợi ý của máy).', '○ level, ▲ oblique; the bold frame marks 3 or more of one kind in a row (the machine’s suggestion of tonal repetition).') + '</p>';
+    const rib = () => { const lines = stz($('[data-st]', b).value).lines, tr = PL.toneRepeats(lines);
+      $('[data-rib]', b).innerHTML = lines.map((l, i) => { const t = PL.tokens(l), inRun = new Set(); tr[i].runs.forEach((r) => { for (let k = r.from; k <= r.to; k++) inRun.add(k); }); return '<div class="nv-stzrow"><span class="nv-rowlab">' + pr(ROWN[i][0], ROWN[i][1]) + '</span>' + t.map((w, j) => '<span class="nv-syl" style="cursor:default;' + (inRun.has(j + 1) ? 'border-width:4px' : '') + '"><span>' + esc(w) + '</span>' + BTT(PL.bt(w)) + '</span>').join('') + '</div>'; }).join(''); };
+    b.addEventListener('change', (e) => { if (e.target.matches('[data-st]')) rib(); }); rib();
+  } };
+
+  /* ---- W2.13: nguyên nhân nỗi buồn ---- */
+  SIMS['w2-13'] = { vi: 'W2.13 · Vì sao khách tha hương rơi lệ?', en: 'W2.13 · Why does the traveller weep?', fn(body) {
+    const wrap = shell(body, 'Câu hỏi suy luận không có đáp án duy nhất. Kéo thẻ nguyên nhân vào “hợp lí vì…” hoặc “cần thêm căn cứ”, rồi viết lí do của em.', 'An inference question with no single answer. Drag each possible cause to “fits because…” or “needs more evidence”, then write your reasons.', '<div data-a></div><div data-b></div>');
+    freeSort($('[data-a]', wrap), { key: 'w2-13', hv: 'Thẻ nguyên nhân do ứng dụng gợi ý; em tự xếp.', he: 'The causes are suggestions from the app; sort them yourself.', zones: [{ id: 'ok', vi: 'Hợp lí vì…', en: 'Fits because…' }, { id: 'more', vi: 'Cần thêm căn cứ', en: 'Needs more evidence' }], cards: [{ id: 'a', vi: 'xa quê, nhớ nhà', en: 'far from home, homesick' }, { id: 'b', vi: 'tiếng mưa gợi nỗi nhớ', en: 'the sound of rain stirs memory' }, { id: 'c', vi: 'đêm vắng, một mình', en: 'a silent night, alone' }, { id: 'd', vi: 'tiếng đàn mưa nghe như tiếng lòng', en: 'the zither of rain sounds like the heart’s own voice' }, { id: 'e', vi: 'không có tiền để về', en: 'no money to go home' }] });
+    notebook($('[data-b]', wrap), { key: 'w2-13b', hv: 'Viết 3–4 câu giải thích: theo em, vì sao khách tha hương rơi lệ? Chỉ dựa vào những gì em đọc được trong bài thơ.', he: 'Write 3–4 sentences: why, in your view, does the traveller weep? Rest only on what you read in the poem.', fields: [{ id: 'a', vi: 'Lí do của em', en: 'My reasons', rows: 4 }, { id: 'h', vi: 'Gợi ý tham khảo (đọc sau khi đã viết)', en: 'A reference hint (read after writing)', rows: 3, hint: ['Gợi ý: nhìn các hình ảnh nơi mưa rơi để thấy nỗi cô đơn lan ra mọi nơi; điệp từ và điệp thanh làm nỗi buồn dội đi dội lại.', 'Hint: the places the rain falls show loneliness spreading everywhere; repeated words and tones make the sorrow echo.'] }] });
+  } };
+
+  /* ---- W2.14: tô điệp ---- */
+  SIMS['w2-14'] = { vi: 'W2.14 · Tô điệp thanh và điệp vần', en: 'W2.14 · Colouring tonal and rhyme repetition', fn(body) {
+    const S = { sid: 's2', mode: 'B', mark: {} };
+    const lab = shell(body, 'Chọn kiểu tô, rồi chạm vào các tiếng: ○ cùng thanh bằng, ▲ cùng thanh trắc, ≈ cùng vần. Mỗi kiểu có ký hiệu riêng, không chỉ dựa vào màu. Cuối cùng bấm “Máy gợi ý” để so sánh.', 'Pick a kind, then tap syllables: ○ level tones, ▲ oblique tones, ≈ shared rime. Each kind has its own symbol, not colour alone. Finally press “Machine’s suggestion” to compare.', stzSelect(S.sid) + '<div class="nv-row" role="radiogroup" aria-label="' + aria('Kiểu tô', 'Kind of marking') + '"><button type="button" class="nv-btn is-on" data-m="B" aria-pressed="true">○ ' + pr('Thanh bằng', 'Level') + '</button><button type="button" class="nv-btn" data-m="T" aria-pressed="false">▲ ' + pr('Thanh trắc', 'Oblique') + '</button><button type="button" class="nv-btn" data-m="V" aria-pressed="false">≈ ' + pr('Cùng vần', 'Same rime') + '</button></div><div data-grid></div><div class="nv-row">' + btn('data-ask', 'Máy gợi ý', 'Machine’s suggestion', 'nv-btn--pri') + btn('data-reset', 'Xoá tô', 'Clear marks') + '</div><p class="nv-status" data-st2 role="status" aria-live="polite"></p><div data-eff></div>');
+    const CL = { B: 'nv-hl0', T: 'nv-hl1', V: 'nv-hl2' }, SY = { B: '○', T: '▲', V: '≈' };
+    const draw = (sug) => {
+      const lines = stz(S.sid).lines, tr = PL.toneRepeats(lines), rr = PL.rhymeRepeats(lines), ms = {};
+      if (sug) { tr.forEach((r, i) => r.runs.forEach((x) => { for (let k = x.from; k <= x.to; k++) ms[i + '-' + k] = (ms[i + '-' + k] || '') + x.bt; })); rr.forEach((g) => g.items.forEach((it) => { ms[it.line + '-' + it.pos] = (ms[it.line + '-' + it.pos] || '') + 'V'; })); }
+      $('[data-grid]', lab).innerHTML = lines.map((l, i) => '<div class="nv-stzrow"><span class="nv-rowlab">' + pr(ROWN[i][0], ROWN[i][1]) + '</span>' + PL.tokens(l).map((w, j) => { const k = i + '-' + (j + 1), u = S.mark[k] || '', m = ms[k] || ''; return '<button type="button" class="nv-syl ' + (u ? CL[u] : '') + '" data-k="' + k + '" aria-pressed="' + !!u + '" aria-label="' + esc(w + ', dòng ' + (i + 1) + ' tiếng ' + (j + 1) + (u ? ', đã tô ' + SY[u] : '') + (m ? ', máy gợi ý ' + m.split('').map((c) => SY[c]).join('') : '') + ' / ' + w + ', line ' + (i + 1) + ' syllable ' + (j + 1) + (u ? ', marked ' + SY[u] : '') + (m ? ', machine suggests ' + m.split('').map((c) => SY[c]).join('') : '')) + '"><span>' + esc(w) + '</span><small>' + (u ? SY[u] : '·') + (m ? ' ⟵ ' + m.split('').map((c) => SY[c]).join('') : '') + '</small></button>'; }).join('') + '</div>').join('');
+      return { tr, rr, ms };
+    };
+    lab.addEventListener('click', (e) => {
+      const m = e.target.closest('[data-m]'); if (m) { S.mode = m.dataset.m; $$('[data-m]', lab).forEach((b) => { const on = b === m; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); return; }
+      const sy = e.target.closest('[data-k]'); if (sy) { const k = sy.dataset.k; if (S.mark[k] === S.mode) delete S.mark[k]; else S.mark[k] = S.mode; draw(false); const f = $('[data-k="' + k + '"]', lab); if (f) f.focus(); return; }
+      if (e.target.closest('[data-reset]')) { S.mark = {}; say($('[data-st2]', lab), null, ''); draw(false); }
+      else if (e.target.closest('[data-ask]')) { const r = draw(true); let hit = 0, mine = Object.keys(S.mark).length, mach = Object.keys(r.ms).length; Object.keys(S.mark).forEach((k) => { if ((r.ms[k] || '').indexOf(S.mark[k]) >= 0) hit++; });
+        say($('[data-st2]', lab), null, 'Máy gợi ý ' + mach + ' tiếng (dấu ⟵), em tô ' + mine + ' tiếng, trùng ' + hit + '. Điệp thanh gợi ý khi có từ 3 tiếng cùng loại liền nhau; điệp vần khi có từ 3 tiếng gần vần. Máy chỉ gợi ý, em có thể thấy khác.', 'The machine suggests ' + mach + ' syllables (the ⟵ marks); you marked ' + mine + ', of which ' + hit + ' agree. It suggests tonal repetition for 3 or more of one kind in a row, rhyme repetition for 3 or more near-rhymes. Only a suggestion: you may see otherwise.'); MARK('w2-14');
+        const ef = $('[data-eff]', lab); if (!ef.firstChild) sortGame(ef, { hv: 'Kéo từng tác dụng vào đúng biện pháp.', he: 'Drag each effect to its device.', zones: [{ id: 'dt', vi: 'Điệp thanh', en: 'Tonal repetition' }, { id: 'dv', vi: 'Điệp vần', en: 'Rhyme repetition' }], cards: [{ id: 'a', z: 'dt', vi: 'làm âm hưởng êm hoặc sắc theo loại thanh', en: 'makes the sound soft or sharp by kind of tone', why: ['Thanh bằng làm êm, thanh trắc làm sắc.', 'Level tones soften, oblique tones sharpen.'] }, { id: 'b', z: 'dv', vi: 'tạo âm vang, trùng điệp', en: 'creates echo and recurrence', why: ['Các vần giống nhau vọng lại nhau.', 'Matching rimes echo one another.'] }, { id: 'c', z: ['dt', 'dv'], vi: 'tăng nhạc tính cho câu thơ', en: 'adds music to the line', why: ['Cả hai đều tăng nhạc tính.', 'Both add music.'] }, { id: 'd', z: 'dv', vi: 'gợi nhịp dồn dập khi nhiều tiếng cùng vần', en: 'suggests a brisk beat when many syllables share a rime', why: ['Vần dày tạo nhịp dồn.', 'Dense rime makes a hurried beat.'] }] }); }
+    });
+    lab.addEventListener('change', (e) => { if (e.target.matches('[data-st]')) { S.sid = e.target.value; S.mark = {}; draw(false); } });
+    draw(false);
+  } };
+
+  /* ---- W2.15: dòng thời gian ---- */
+  const WORKS = [
+    ['w1', 'Chỉ Nam ngọc âm giải nghĩa', 'Chỉ Nam ngọc âm giải nghĩa', 'khuyết danh', 'anonymous', ['xv'], 1401, 1500],
+    ['w2', 'Đại nghĩa bát giáp thưởng đào giải văn', 'Đại nghĩa bát giáp thưởng đào giải văn', 'Lê Đức Mao (1462–1529)', 'Lê Đức Mao (1462–1529)', ['xv', 'xvi'], 1462, 1505],
+    ['w3', 'Tứ thời khúc vịnh', 'Tứ thời khúc vịnh', 'Hoàng Sĩ Khải', 'Hoàng Sĩ Khải', ['xvi'], 1501, 1600],
+    ['w4', 'Chinh phụ ngâm (bản dịch)', 'Chinh phụ ngâm (the verse translation)', 'Đoàn Thị Điểm (1705–1748)', 'Đoàn Thị Điểm (1705–1748)', ['xviii'], 1705, 1748],
+    ['w5', 'Cung oán ngâm khúc', 'Cung oán ngâm khúc', 'Nguyễn Gia Thiều (1741–1798)', 'Nguyễn Gia Thiều (1741–1798)', ['xviii'], 1741, 1798],
+    ['w6', 'Ai tư vãn', 'Ai tư vãn', 'Lê Ngọc Hân (1770–1799)', 'Lê Ngọc Hân (1770–1799)', ['xviii'], 1770, 1799],
+    ['w7', 'Văn tế thập loại chúng sinh', 'Văn tế thập loại chúng sinh', 'Nguyễn Du (1765–1820)', 'Nguyễn Du (1765–1820)', ['xviii', 'xix'], 1765, 1820],
+    ['w8', 'Tì bà hành (bản diễn Nôm)', 'Tì bà hành (Nôm version)', 'Phan Huy Thực (1778–1844)', 'Phan Huy Thực (1778–1844)', ['xix'], 1778, 1844],
+    ['w9', 'Chức cẩm hồi văn', 'Chức cẩm hồi văn', 'Ngô Thế Vinh (1802–1856)', 'Ngô Thế Vinh (1802–1856)', ['xix'], 1802, 1856],
+    ['w10', 'Thu dạ lữ hoài ngâm', 'Thu dạ lữ hoài ngâm', 'Đinh Nhật Thận (1815–1866)', 'Đinh Nhật Thận (1815–1866)', ['xix'], 1815, 1866],
+    ['w11', 'Khóc Dương Khuê', 'Khóc Dương Khuê', 'Nguyễn Khuyến (1835–1909)', 'Nguyễn Khuyến (1835–1909)', ['xix', 'xx'], 1835, 1909],
+    ['w12', 'Hải ngoại huyết thư (bản dịch)', 'Hải ngoại huyết thư (the translation)', 'Lê Đại (1875–1952)', 'Lê Đại (1875–1952)', ['xx'], 1875, 1952],
+    ['w13', 'Tiếng đàn mưa', 'Tiếng đàn mưa', 'Bích Khê (1916–1946)', 'Bích Khê (1916–1946)', ['xx'], 1916, 1946]
+  ];
+  SIMS['w2-15'] = { vi: 'W2.15 · Dòng thời gian của thể thơ', en: 'W2.15 · A timeline of the verse form', fn(body) {
+    const wrap = shell(body, 'Phần 1: kéo từng mốc lên đúng thế kỉ (thông tin theo VB3, kiểm tra năm với bản in). Phần 2: kéo thanh trượt để xem những tác giả nào đang sống ở năm ấy.', 'Part 1: drag each milestone to its century (from text 3; check the years against the print). Part 2: slide through time to see which authors are alive.', '<div data-a></div><hr><div data-b></div>');
+    sortGame($('[data-a]', wrap), { hv: 'Đặt các tác phẩm lên trục thế kỉ XV → XX. Có tác phẩm hợp với hai thế kỉ liền nhau: đặt vào một trong hai đều được.', he: 'Place the works on the axis from the 15th to the 20th century. A few sit between two centuries: either will do.', zones: [['xv', 'Thế kỉ XV', '15th c.'], ['xvi', 'Thế kỉ XVI', '16th c.'], ['xvii', 'Thế kỉ XVII', '17th c.'], ['xviii', 'Thế kỉ XVIII', '18th c.'], ['xix', 'Thế kỉ XIX', '19th c.'], ['xx', 'Thế kỉ XX', '20th c.']].map((z) => ({ id: z[0], vi: z[1], en: z[2] })), cards: WORKS.map((w) => ({ id: w[0], z: w[5].length === 1 ? w[5][0] : w[5], vi: w[1] + ' — ' + w[3], en: w[2] + ' — ' + w[4], why: ['Đối chiếu năm sinh – mất hoặc thời điểm sáng tác.', 'Compare the years of birth and death or of composition.'] })), onDone: () => MARK('w2-15') });
+    const b = $('[data-b]', wrap);
+    b.innerHTML = '<label class="nv-ctl"><span>' + pr('Năm', 'Year') + '</span><input type="range" data-y min="1400" max="1950" step="5" value="1750" aria-label="' + aria('Năm', 'Year') + '"><output data-o>1750</output></label><ul data-list></ul><p class="nv-note">' + pr('Với tác phẩm khuyết danh hoặc ghi “khoảng thế kỉ”, thanh trượt dùng cả thế kỉ. Câu hỏi “thể thơ ra đời khi nào”: khoảng thế kỉ XV–XVI theo VB3 (kiểm tra).', 'For anonymous works or a stated “about the century”, the slider uses the whole century. “When did the form arise?”: about the 15th–16th century by text 3 (to check).') + '</p>';
+    const run = () => { const y = +$('[data-y]', b).value; $('[data-o]', b).textContent = y; $('[data-list]', b).innerHTML = WORKS.map((w) => { const on = y >= w[6] && y <= w[7]; return '<li' + (on ? ' class="nv-lit"' : '') + '>' + (on ? '● ' : '○ ') + pr(w[1] + ' — ' + w[3], w[2] + ' — ' + w[4]) + '</li>'; }).join(''); };
+    b.addEventListener('input', run); run();
+  } };
+
+  /* ---- W2.16: thể loại dùng song thất lục bát ---- */
+  SIMS['w2-16'] = { vi: 'W2.16 · Những thể loại dùng song thất lục bát', en: 'W2.16 · Genres that use the form', fn(body) {
+    const K = (id, z, vi, en, ext) => ({ id, z, vi, en: en + (ext ? ' [mở rộng / extension]' : ''), why: ['Theo VB3, tác phẩm này thuộc loại ấy (kiểm tra).', 'By text 3 the work belongs there (to check).'] });
+    sortGame(body, { hv: 'Kéo tác phẩm vào đúng thể loại. Phân loại theo nội dung VB3; chỗ nào em cần kiểm tra lại có nhãn trong sách.', he: 'Drag each work to its genre, following text 3; where a check is wise the app says so.', zones: [{ id: 'ngam', vi: 'Khúc ngâm', en: 'Lament' }, { id: 'te', vi: 'Văn tế', en: 'Funeral oration' }, { id: 'tho', vi: 'Thơ', en: 'Poem' }, { id: 'ca', vi: 'Ca trù', en: 'Ca trù song' }], cards: [K('a', 'ngam', 'Chinh phụ ngâm', 'Chinh phụ ngâm'), K('b', 'ngam', 'Cung oán ngâm khúc', 'Cung oán ngâm khúc'), K('c', 'ngam', 'Ai tư vãn', 'Ai tư vãn'), K('d', 'ngam', 'Thu dạ lữ hoài ngâm', 'Thu dạ lữ hoài ngâm'), K('e', 'te', 'Văn tế thập loại chúng sinh', 'Văn tế thập loại chúng sinh'), K('f', 'tho', 'Khóc Dương Khuê', 'Khóc Dương Khuê'), K('g', ['tho', 'ca'], 'Tứ thời khúc vịnh', 'Tứ thời khúc vịnh'), K('h', ['ca', 'tho'], 'Đại nghĩa bát giáp thưởng đào giải văn', 'Đại nghĩa bát giáp thưởng đào giải văn'), K('i', 'tho', 'Tiếng đàn mưa', 'Tiếng đàn mưa', true)], onDone: () => MARK('w2-16') }, true);
+  } };
+
+  /* ---- W2.17: vì sao còn được dùng ---- */
+  SIMS['w2-17'] = { vi: 'W2.17 · Vì sao thể thơ còn sống đến nay?', en: 'W2.17 · Why does the form live on?', fn(body) {
+    const wrap = shell(body, 'Phần 1: kéo thẻ vào “lí do” hoặc “bằng chứng từ văn bản” (câu hỏi 4 của VB3). Phần 2: viết suy nghĩ của em về nhận định của tác giả.', 'Part 1: drag cards into “reasons” or “evidence from the text” (question 4 on text 3). Part 2: write what you think of the author’s judgement.', '<div data-a></div><div data-b></div>');
+    const K = (id, z, vi, en) => ({ id, z, vi, en, why: z === 'r' ? ['Đây là lí do, một nhận định.', 'This is a reason, a claim.'] : ['Đây là bằng chứng nêu trong văn bản.', 'This is evidence the text offers.'] });
+    sortGame($('[data-a]', wrap), { hv: 'Lí do là điều ta khẳng định; bằng chứng là điều văn bản dẫn ra để chứng minh.', he: 'A reason is what we assert; evidence is what the text cites to prove it.', zones: [{ id: 'r', vi: 'Lí do', en: 'Reason' }, { id: 'e', vi: 'Bằng chứng từ văn bản', en: 'Evidence from the text' }], cards: [K('a', 'r', 'Thể thơ giàu nhạc tính', 'The form is rich in music'), K('b', 'r', 'Chuyển tải được nỗi niềm sâu lắng', 'It can carry deep feeling'), K('c', 'r', 'Mang bản sắc dân tộc, do người Việt sáng tạo', 'It bears a national identity, made by the Vietnamese'), K('d', 'e', 'Cứ bốn câu có bảy tiếng gieo vần, dày hơn lục bát', 'Every four lines hold seven rhyming syllables, denser than six–eight'), K('e', 'e', 'Nhiều nhà thơ thế kỉ XX vẫn dùng (Tản Đà, Bích Khê, Tố Hữu…)', 'Many 20th-century poets still use it (Tản Đà, Bích Khê, Tố Hữu…)'), K('f', 'e', 'Từ khúc ngâm đến văn tế, thơ: dùng được ở nhiều thể loại', 'From laments to funeral odes and poems: it serves many genres')], onDone: () => MARK('w2-17') });
+    notebook($('[data-b]', wrap), { key: 'w2-17b', hv: 'Tác giả cho đó là một thể thơ đặc sắc mà người Việt sáng tạo (em đọc câu nguyên văn ở tr. 51, ứng dụng không chép). Em có đồng ý không? Vì sao?', he: 'The author calls it a distinctive form created by the Vietnamese (read the exact sentence on p. 51; the app does not copy it). Do you agree? Why?', fields: [{ id: 'a', vi: 'Suy nghĩ của em (4–6 câu)', en: 'My thoughts (4–6 sentences)', rows: 5 }] });
+  } };
+  /* ======================================================================
+     16. WIDGET W2.18 – W2.30 (Viết; Nói và nghe; Củng cố; Thực hành đọc; phòng tổng kết)
+     ====================================================================== */
+  (function css4() {
+    if (document.getElementById('nv-css4')) return;
+    const st = document.createElement('style'); st.id = 'nv-css4';
+    st.textContent = '.nv-bar{display:flex;align-items:flex-end;gap:3px;height:96px;margin:6px 0}.nv-bar>div{flex:1 1 0;min-width:20px;border:2px solid #14224a;border-radius:6px 6px 0 0;background:#e7f5ff;text-align:center;font-size:.8em;display:flex;align-items:flex-start;justify-content:center}.nv-bar>div.nv-lit{background:#fff7e0;outline:3px solid #f59e0b}.nv-ta{width:100%;box-sizing:border-box;min-height:44px}.nv select,.nv input{max-width:100%;box-sizing:border-box}.nv .nv-ctl{max-width:100%;min-width:0}.nv select{min-width:0;text-overflow:ellipsis}';
+    document.head.appendChild(st);
+  })();
+  const copyText = (t, st) => { try { navigator.clipboard.writeText(t).then(() => say(st, true, 'Đã sao chép.', 'Copied.'), () => say(st, false, 'Không sao chép được; em bôi đen và chép tay.', 'Could not copy; select and copy by hand.')); } catch (er) { say(st, false, 'Không sao chép được; em bôi đen và chép tay.', 'Could not copy; select and copy by hand.'); } };
+  const KC = (id, z, vi, en, wv, we) => ({ id, z, vi, en, why: [wv || 'Đối chiếu với nội dung phần này.', we || 'Compare with what this part does.'] });
+
+  /* ---- W2.18: giải phẫu bài văn mẫu ---- */
+  SIMS['w2-18'] = { vi: 'W2.18 · Giải phẫu bài văn phân tích thơ', en: 'W2.18 · Anatomy of a poem-analysis essay', fn(body) {
+    const wrap = shell(body, 'Bài mẫu trong sách phân tích một bài thơ năm khổ (kiểm tra số khổ). Ứng dụng không chép bài mẫu: mỗi thẻ là một câu tự soạn mô tả việc phần ấy làm. Kéo thẻ vào đúng phần; nhãn bên lề và trang ghi theo bản scan (kiểm tra).', 'The book’s sample essay analyses a poem of five stanzas (to check). The app does not copy it: every card is a self-written sentence describing the job of a part. Drag cards to their parts; the margin labels and pages follow the scan (to check).', '<div data-a></div>');
+    sortGame($('[data-a]', wrap), { hv: 'Nhãn bên lề (theo thứ tự trong sách).', he: 'Margin labels (in the book’s order).', zones: [['gt', 'Giới thiệu bài thơ (tr. 53)', 'Introducing the poem (p. 53)'], ['nd', 'Nội dung, chủ đề (tr. 54)', 'Content and theme (p. 54)'], ['nt', 'Hình thức nghệ thuật và tác dụng của thể thơ (tr. 54)', 'Artistic form and effect of the verse form (p. 54)'], ['bc', 'Các phần theo bố cục (tr. 54)', 'The parts, following the structure (p. 54)'], ['lh', 'Liên hệ, mở rộng (tr. 55)', 'Connection and widening (p. 55)'], ['kd', 'Khẳng định giá trị (tr. 56)', 'Affirming the value (p. 56)']].map((z) => ({ id: z[0], vi: z[1], en: z[2] })), cards: [KC('a', 'gt', 'Nêu tên bài thơ, tác giả và nơi in.', 'Name the poem, its author and where it is printed.'), KC('b', 'gt', 'Cho biết nét chung nhất về cảm xúc của bài.', 'Say what the poem’s overall feeling is.'), KC('c', 'nd', 'Tóm lại bài thơ nói về điều gì, tình cảm nào bao trùm.', 'State what the poem is about and which feeling pervades it.'), KC('d', 'nt', 'Nói về số tiếng, nhịp, vần và hiệu quả của chúng.', 'Speak of syllables, rhythm, rhyme and their effect.'), KC('e', 'nt', 'Chỉ ra thể thơ gợi âm điệu thế nào.', 'Show what tune the verse form suggests.'), KC('f', 'bc', 'Đi lần lượt từng khổ, nêu ý chính và dẫn thơ.', 'Go stanza by stanza, giving the main idea with a quotation.'), KC('g', 'lh', 'Nối bài thơ với bài khác hoặc với trải nghiệm của người đọc.', 'Link the poem to another or to the reader’s own experience.'), KC('h', 'kd', 'Khẳng định giá trị của bài thơ, nêu điều đọng lại.', 'Affirm the poem’s worth and what lingers.')], onDone: () => MARK('w2-18') });
+  } };
+
+  /* ---- W2.19: tô nội dung / nghệ thuật ---- */
+  const ESSAY = [
+    ['Khổ thơ đầu mở ra một buổi trưa hè yên ả, nắng tràn khắp sân trường.', 'nd'],
+    ['Tiếng ve ngân dài và những chữ mang thanh bằng làm nhịp thơ chậm lại, êm hơn.', 'nt'],
+    ['Cảnh trường vắng gợi nỗi nhớ lặng lẽ, và vần “ngân – gần” vang nối nhau như hồi trống xa.', 'kh'],
+    ['Cuối bài, tiếng trống gọi bạn ra chơi kéo người đọc về với niềm vui giản dị.', 'nd'],
+    ['Cặp câu thất mở đầu nhịp 3/4, tạo giọng kể chậm rãi.', 'nt']
+  ];
+  SIMS['w2-19'] = { vi: 'W2.19 · Câu nói nội dung, câu nói nghệ thuật, câu kết hợp', en: 'W2.19 · Content sentences, art sentences, combined ones', fn(body) {
+    sortGame(body, { hv: 'Đoạn văn dưới đây do ứng dụng soạn về một khổ thơ tự soạn (không phải văn bản trong sách). Kéo từng câu vào đúng loại.', he: 'The paragraph below is the app’s own, on a self-composed stanza (not a book text). Drag each sentence to its kind.', zones: [{ id: 'nd', vi: 'Nói về nội dung', en: 'About content' }, { id: 'nt', vi: 'Nói về nghệ thuật', en: 'About art' }, { id: 'kh', vi: 'Kết hợp cả hai', en: 'Both combined' }], cards: ESSAY.map((e, i) => KC('s' + i, e[1], e[0], ['Sentence ' + (i + 1) + ' (own)'][0], e[1] === 'kh' ? 'Câu vừa nêu cảm xúc vừa nêu vần: kết hợp.' : e[1] === 'nd' ? 'Câu nói về điều bài thơ thể hiện.' : 'Câu nói về hình thức: nhịp, thanh, vần.', e[1] === 'kh' ? 'It names both feeling and rhyme: combined.' : e[1] === 'nd' ? 'It speaks of what the poem expresses.' : 'It speaks of form: rhythm, tone, rhyme.')), onDone: () => MARK('w2-19') });
+  } };
+
+  /* ---- W2.20: dàn ý phân tích ---- */
+  SIMS['w2-20'] = { vi: 'W2.20 · Dựng dàn ý phân tích thơ', en: 'W2.20 · Building a poem-analysis outline', fn(body) {
+    const F = [['mb', 'Mở bài: giới thiệu bài thơ', 'Opening: introduce the poem', 2], ['nd', 'Nội dung, chủ đề', 'Content and theme', 3], ['nt', 'Hình thức nghệ thuật và tác dụng', 'Art and its effect', 3], ['dc', 'Dẫn chứng: ghi 1–2 câu thơ (trích ngắn)', 'Evidence: one or two lines (short quotation)', 2], ['lh', 'Liên hệ, mở rộng (không bắt buộc)', 'Connection (optional)', 2], ['kb', 'Kết bài: khẳng định giá trị', 'Closing: affirm the value', 2]];
+    const lab = notebook(body, { key: 'w2-20', hv: 'Điền dàn ý cho bài thơ em chọn (hoặc một khổ trong mục thực hành). Có huy hiệu “Nhà phân tích thơ” khi dàn ý có đủ nội dung, nghệ thuật, dẫn chứng và kết bài.', he: 'Fill an outline for a poem you choose (or a stanza from the practice). You earn the “Poem analyst” badge when content, art, evidence and closing are all there.', fields: F.map((f) => ({ id: f[0], vi: f[1], en: f[2], rows: f[3] })), post: '<div class="nv-row"><button type="button" class="nv-btn nv-btn--pri" data-chk style="min-height:44px">' + pr('Kiểm tra dàn ý', 'Check the outline') + '</button><button type="button" class="nv-btn" data-cp style="min-height:44px">' + pr('Sao chép dàn ý', 'Copy the outline') + '</button></div><p class="nv-status" data-st role="status" aria-live="polite"></p>', onInput: () => {} }).lab;
+    const get = () => { const o = {}; $$('[data-f]', lab).forEach((t) => { o[t.dataset.f] = t.value.trim(); }); return o; };
+    lab.addEventListener('click', (e) => {
+      const st = $('[data-st]', lab);
+      if (e.target.closest('[data-chk]')) { const o = get(), need = ['mb', 'nd', 'nt', 'dc', 'kb'], miss = need.filter((k) => o[k].length < 12);
+        if (miss.length) say(st, false, 'Còn thiếu hoặc quá ngắn: ' + miss.map((k) => F.find((f) => f[0] === k)[1].split(':')[0]).join(', ') + '.', 'Missing or too short: ' + miss.map((k) => F.find((f) => f[0] === k)[2].split(':')[0]).join(', ') + '.');
+        else { say(st, true, 'Dàn ý đủ các phần chính. Đọc lại: nội dung và nghệ thuật có gắn với dẫn chứng không?', 'All main parts are present. Reread: do content and art tie to the evidence?'); MARK('w2-20'); award('nv2-phantich'); } }
+      else if (e.target.closest('[data-cp]')) { const o = get(); copyText(F.map((f) => f[1] + ':\n' + (o[f[0]] || '')).join('\n\n'), st); }
+    });
+  } };
+
+  /* ---- W2.21: xưởng trích dẫn ---- */
+  SIMS['w2-21'] = { vi: 'W2.21 · Xưởng trích dẫn thơ', en: 'W2.21 · The quotation workshop', fn(body) {
+    const lab = shell(body, 'Chọn khổ và dòng thơ tự soạn, xem máy phân tích rồi viết một câu dẫn có trích ngắn. Khi trích thơ: để trong ngoặc kép, giữ nguyên chữ, không quá vài tiếng cần thiết.', 'Choose a self-composed stanza and line, read the machine’s analysis, then write a lead-in sentence with a short quotation. Quote in marks, keep the wording exact, and no more than needed.', '<div class="nv-row"><label class="nv-ctl"><span>' + pr('Khổ', 'Stanza') + '</span><select data-st aria-label="' + aria('Chọn khổ', 'Choose a stanza') + '">' + stzOpts('s3') + '</select></label><select data-ln aria-label="' + aria('Chọn dòng', 'Choose a line') + '">' + ROWN.map((r, i) => '<option value="' + i + '">' + esc((i + 1) + '. ' + r[0]) + '</option>').join('') + '</select></div><div data-an class="nv-box"></div><textarea class="nv-ta" data-f rows="3" aria-label="' + aria('Câu dẫn của em', 'Your lead-in sentence') + '"></textarea><div class="nv-row"><button type="button" class="nv-btn nv-btn--pri" data-chk style="min-height:44px">' + pr('Kiểm tra câu dẫn', 'Check my sentence') + '</button></div><p class="nv-status" data-s2 role="status" aria-live="polite"></p>' + LOCAL);
+    const cur = () => stz($('[data-st]', lab).value).lines[+$('[data-ln]', lab).value];
+    const an = () => { const line = cur(), t = PL.tokens(line), r = PL.suggestRhythm(line), tr = PL.toneRepeats([line])[0]; $('[data-an]', lab).innerHTML = '<p class="nv-line"><b>“' + esc(line) + '”</b></p><p class="nv-note">' + pr(t.length + ' tiếng (câu ' + (PL.lineKind(line) || '?') + '); nhịp gợi ý ' + (r ? r.join('/') : '—') + '; ' + tr.nB + ' bằng, ' + tr.nT + ' trắc; tiếng cuối “' + t[t.length - 1] + '” thanh ' + (PL.bt(t[t.length - 1]) === 'B' ? 'bằng' : 'trắc') + '.', t.length + ' syllables (a ' + (PL.lineKind(line) || '?') + ' line); suggested rhythm ' + (r ? r.join('/') : '—') + '; ' + tr.nB + ' level, ' + tr.nT + ' oblique; the last syllable “' + t[t.length - 1] + '” is ' + (PL.bt(t[t.length - 1]) === 'B' ? 'level' : 'oblique') + '.') + '</p>'; };
+    an(); lab.addEventListener('change', (e) => { if (e.target.matches('[data-st],[data-ln]')) an(); });
+    lab.addEventListener('click', (e) => { if (!e.target.closest('[data-chk]')) return; const txt = $('[data-f]', lab).value, line = cur(), st = $('[data-s2]', lab), m = txt.match(/[“"]([^”"]+)[”"]/);
+      if (!m) { say(st, false, 'Chưa thấy câu trích trong ngoặc kép.', 'No quotation in quotation marks found.'); return; }
+      const q = m[1].trim(), n = PL.tokens(q).length, ok = line.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+      say(st, ok && n <= 8 ? true : false, ok ? (n <= 8 ? 'Trích đúng nguyên văn và đủ ngắn (' + n + ' tiếng).' : 'Trích đúng nhưng hơi dài (' + n + ' tiếng); chỉ lấy phần cần.') : 'Chữ trích chưa khớp dòng thơ; chép lại đúng từng tiếng.', ok ? (n <= 8 ? 'The quotation is exact and short (' + n + ' syllables).' : 'Exact but a bit long (' + n + ' syllables); take only what you need.') : 'The quoted words do not match the line; copy it syllable by syllable.'); if (ok && n <= 8) MARK('w2-21'); });
+  } };
+
+  /* ---- W2.22: chọn bài thơ, tìm ý ---- */
+  SIMS['w2-22'] = { vi: 'W2.22 · Chọn bài thơ và tìm ý', en: 'W2.22 · Choosing a poem and gathering ideas', fn(body) {
+    const wrap = shell(body, 'Bước 1: chọn một bài thơ làm đề tài (bài trong sách hoặc bài em thích). Bước 2: ghi ý theo ba câu hỏi gợi.', 'Step 1: choose a poem as topic (one from the book or one you like). Step 2: note ideas along three prompts.', '<div data-a></div><div data-b></div>');
+    freeSort($('[data-a]', wrap), { key: 'w2-22', hv: 'Xếp các lí do chọn bài: lí do nào mạnh, lí do nào cần cân nhắc.', he: 'Sort the reasons for choosing: which are strong, which need thought.', zones: [{ id: 's', vi: 'Lí do mạnh', en: 'Strong reason' }, { id: 'c', vi: 'Cần cân nhắc', en: 'Needs thought' }], cards: [{ id: 'a', vi: 'Em hiểu rõ tình cảm trong bài', en: 'I understand the feeling in it' }, { id: 'b', vi: 'Bài ngắn nên dễ làm', en: 'It is short, so easy' }, { id: 'c', vi: 'Bài có nhiều biện pháp để phân tích', en: 'It has many devices to analyse' }, { id: 'd', vi: 'Bạn em cũng chọn bài này', en: 'A friend picked it too' }] });
+    notebook($('[data-b]', wrap), { key: 'w2-22b', hv: 'Ghi nhanh, chưa cần viết thành câu hoàn chỉnh.', he: 'Quick notes; full sentences are not needed yet.', fields: [{ id: 'a', vi: 'Bài thơ gợi cho em cảm xúc gì?', en: 'What feeling does the poem stir in you?', rows: 2 }, { id: 'b', vi: 'Điều gì ở hình thức (nhịp, vần, từ lặp) làm em chú ý?', en: 'What in the form (rhythm, rhyme, repeated words) caught your eye?', rows: 2 }, { id: 'c', vi: 'Câu thơ nào em muốn trích?', en: 'Which line would you quote?', rows: 2 }] });
+  } };
+
+  /* ---- W2.23: chỉnh sửa theo tiêu chí Bài 2 ---- */
+  SIMS['w2-23'] = { vi: 'W2.23 · Chỉnh sửa bài phân tích thơ', en: 'W2.23 · Revising a poem analysis', fn(body) {
+    const lab = shell(body, 'Dán hoặc viết bài của em. Trợ lí đếm đoạn, từ, tìm từ liên kết và tìm dấu hiệu của trích dẫn, rồi gợi ý. Tiêu chí lấy ý từ tr. 58 (kiểm tra với sách). Chạy ngay trên máy em, không dùng AI, không chấm điểm.', 'Paste or write your essay. The helper counts paragraphs and words, finds linking words and signs of quotation, then hints. Criteria after p. 58 (check the book). It runs on your device, uses no AI and gives no score.', '<textarea data-f="t" class="nv-ta" rows="8" aria-label="' + aria('Bài viết của em', 'Your essay') + '"></textarea><div class="nv-row">' + btn('data-run', 'Xem gợi ý', 'Show hints', 'nv-btn--pri') + btn('data-clear', 'Xoá', 'Clear') + '</div><div data-out class="nv-box" role="status" aria-live="polite"></div>' + LOCAL, true);
+    const t = $('[data-f]', lab); t.value = store.get('w2-23', ''); let tm = null; t.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => store.set('w2-23', t.value), 300); });
+    lab.addEventListener('click', (e) => {
+      if (e.target.closest('[data-run]')) { const r = E.reviewText(t.value, 3), out = $('[data-out]', lab), hasQ = /[“"][^”"]{3,}[”"]/.test(t.value), hasArt = /(nhịp|vần|thanh|điệp|thể thơ|biện pháp)/i.test(t.value), hasCont = /(cảm xúc|nỗi|tình|chủ đề|nội dung)/i.test(t.value), hints = [];
+        if (!hasQ) hints.push(['Chưa thấy câu thơ trích trong ngoặc kép.', 'No quoted line in quotation marks yet.']);
+        if (!hasArt) hints.push(['Chưa thấy nói về hình thức: nhịp, vần, thanh, điệp, thể thơ.', 'Nothing yet on form: rhythm, rhyme, tone, repetition, verse form.']);
+        if (!hasCont) hints.push(['Chưa thấy nói về nội dung, cảm xúc, chủ đề.', 'Nothing yet on content, feeling, theme.']);
+        if (r.paras < 3) hints.push(['Ít đoạn: thử tách mở bài, thân bài, kết bài.', 'Few paragraphs: try separating opening, body and closing.']);
+        out.innerHTML = '<p>' + pr(r.paras + ' đoạn · ' + r.words + ' từ · từ liên kết: ' + (r.connect.join(', ') || 'chưa có'), r.paras + ' paragraphs · ' + r.words + ' words · linking words: ' + (r.connect.join(', ') || 'none')) + '</p>' + (hints.length ? '<ul>' + hints.map((h) => '<li>' + pr(h[0], h[1]) + '</li>').join('') + '</ul>' : '<p class="nv-ok">' + pr('Không có gợi ý tự động. Hãy đọc lại: nội dung và nghệ thuật có kết hợp với dẫn chứng không?', 'No automatic hints. Reread: do content and art work together with evidence?') + '</p>') + '<p class="nv-note">' + pr('Gợi ý dựa trên mẫu từ đơn giản, có thể sai; quyết định là của em.', 'Hints rest on simple word patterns and may be wrong; the decision is yours.') + '</p>'; MARK('w2-23'); }
+      else if (e.target.closest('[data-clear]')) { t.value = ''; store.set('w2-23', ''); $('[data-out]', lab).innerHTML = ''; }
+    });
+  } };
+
+  /* ---- W2.24: phòng thảo luận ---- */
+  SIMS['w2-24'] = { vi: 'W2.24 · Phòng chuẩn bị thảo luận', en: 'W2.24 · The discussion-prep room', fn(body) {
+    const wrap = shell(body, 'Chuẩn bị thảo luận nhóm về một vấn đề của đời sống. Ứng dụng không ghi âm, không dùng camera; mọi ghi chú chỉ ở trên máy em.', 'Prepare a group discussion on a real-life issue. The app records no audio and uses no camera; notes stay on your device.', '<div data-a></div><div data-b></div>');
+    freeSort($('[data-a]', wrap), { key: 'w2-24', hv: 'Xếp vai trò trong nhóm theo việc em muốn nhận.', he: 'Sort the group roles by what you would like to take on.', zones: [{ id: 'm', vi: 'Em muốn làm', en: 'I would like to' }, { id: 'n', vi: 'Em chưa muốn', en: 'Not yet' }], cards: [{ id: 'a', vi: 'Người dẫn dắt', en: 'Chair' }, { id: 'b', vi: 'Người ghi ý kiến', en: 'Note-taker' }, { id: 'c', vi: 'Người giữ thời gian', en: 'Timekeeper' }, { id: 'd', vi: 'Người tổng kết', en: 'Summariser' }] });
+    notebook($('[data-b]', wrap), { key: 'w2-24b', hv: 'Chuẩn bị ý kiến của em.', he: 'Prepare your own view.', fields: [{ id: 'a', vi: 'Vấn đề cần bàn (một câu)', en: 'The issue (one sentence)', rows: 2 }, { id: 'b', vi: 'Ý kiến của em và một lí do', en: 'My view and one reason', rows: 3 }, { id: 'c', vi: 'Một ý kiến khác mà em có thể gặp', en: 'A different view I may meet', rows: 2 }] });
+  } };
+  SIMS['w2-25'] = { vi: 'W2.25 · Chọn vấn đề để thảo luận', en: 'W2.25 · Choosing an issue to discuss', fn(body) {
+    sortGame(body, { hv: 'Phân biệt: điều gì có thể thảo luận (có nhiều cách nhìn) và điều chỉ là sự kiện.', he: 'Tell what can be discussed (many views) from what is a plain event.', zones: [{ id: 'v', vi: 'Có thể thảo luận', en: 'Open to discussion' }, { id: 's', vi: 'Chỉ là sự kiện', en: 'A plain event' }], cards: [KC('a', 'v', 'Có nên giảm thời gian dùng điện thoại ở trường?', 'Should phone time at school be reduced?'), KC('b', 's', 'Hôm qua trường tổ chức hội thao.', 'The school held a sports day yesterday.'), KC('c', 'v', 'Đọc sách giấy hay đọc trên máy hiệu quả hơn?', 'Is reading on paper or on a screen better?'), KC('d', 's', 'Thư viện mở cửa lúc bảy giờ sáng.', 'The library opens at seven.'), KC('e', 'v', 'Có nên bắt buộc làm bài tập nhóm?', 'Should group work be compulsory?')], onDone: () => MARK('w2-25') });
+  } };
+  SIMS['w2-26'] = { vi: 'W2.26 · Phiếu đánh giá thảo luận', en: 'W2.26 · Discussion feedback sheet', fn(body) {
+    const C = [['a', 'Nêu ý kiến rõ ràng, có lí do', 'States a view clearly with a reason'], ['b', 'Lắng nghe, không ngắt lời', 'Listens without interrupting'], ['c', 'Phản hồi đúng ý người nói', 'Replies to what was actually said'], ['d', 'Giữ thái độ tôn trọng', 'Stays respectful'], ['e', 'Nói đúng thời gian', 'Keeps to time']];
+    const lab = shell(body, 'Phiếu để em tự nhận xét hoặc nhận xét bạn: đánh dấu điều đã thấy và ghi một lời gợi ý. Không có điểm số.', 'A sheet for self- or peer feedback: tick what you saw and write one suggestion. No score.', '<fieldset class="nv-box"><legend>' + pr('Điều đã thấy', 'What was seen') + '</legend>' + C.map((c) => '<label class="nv-opt"><input type="checkbox" data-c="' + c[0] + '"><span>' + pr(c[1], c[2]) + '</span></label>').join('') + '</fieldset><textarea class="nv-ta" data-f rows="3" aria-label="' + aria('Lời gợi ý', 'A suggestion') + '"></textarea>' + LOCAL);
+    const S = store.get('w2-26', { c: {}, t: '' }); $$('[data-c]', lab).forEach((x) => { x.checked = !!S.c[x.dataset.c]; }); $('[data-f]', lab).value = S.t || '';
+    lab.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.c) { S.c[e.target.dataset.c] = e.target.checked; store.set('w2-26', S); MARK('w2-26'); } });
+    lab.addEventListener('input', (e) => { if (e.target.matches('[data-f]')) { S.t = e.target.value; store.set('w2-26', S); } });
+  } };
+
+  /* ---- W2.27: Venn chinh phụ – khách tha hương; sức mạnh của thể thơ ---- */
+  SIMS['w2-27'] = { vi: 'W2.27 · So sánh hai khúc ngâm', en: 'W2.27 · Comparing the two laments', fn(body) {
+    const wrap = shell(body, 'Phần 1: kéo ý vào “chinh phụ”, “khách tha hương” hoặc “cả hai”. Mọi ý do ứng dụng tóm tắt, em đối chiếu bài trong sách (kiểm tra).', 'Part 1: drag points to “the soldier’s wife”, “the exile” or “both”. Every point is the app’s summary; check it against the book’s texts (to check).', '<div data-a></div><div data-b></div>');
+    sortGame($('[data-a]', wrap), { hv: 'Hai bài đều thuộc thể thơ song thất lục bát nhưng người nói và nỗi buồn khác nhau.', he: 'Both texts use the same verse form, but the speaker and the sorrow differ.', zones: [{ id: 'c', vi: 'Nỗi niềm người chinh phụ', en: 'The soldier’s wife' }, { id: 'k', vi: 'Nỗi lòng khách tha hương', en: 'The exile' }, { id: 'b', vi: 'Cả hai', en: 'Both' }], cards: [KC('a', 'c', 'Nhớ chồng ra trận nơi xa', 'Missing a husband away at war'), KC('b', 'k', 'Nhớ quê hương từ nơi đất khách', 'Longing for home from a foreign land'), KC('c', 'b', 'Dùng thể song thất lục bát', 'Written in the seven-seven-six-eight form'), KC('d', 'b', 'Nỗi buồn được thể hiện qua nhạc điệu', 'Sorrow carried by musicality'), KC('e', 'c', 'Cảnh trong nhà, thời gian chờ đợi', 'Scenes indoors, the time of waiting'), KC('f', 'k', 'Cảnh mưa, đêm vắng ngoài trời', 'Rain and a lonely night outdoors')], onDone: () => MARK('w2-27') });
+    quizBox($('[data-b]', wrap), { hv: 'Phần 2: vì sao thể thơ này hợp với giọng ngâm?', he: 'Part 2: why does the form suit a lament?', items: [{ vi: 'Cặp câu thất 7 tiếng liền nhau giúp gì cho giọng ngâm?', en: 'What does the pair of 7-syllable lines add to a lament?', opts: [{ vi: 'Tạo đoạn dồn dập, trầm xuống rồi kéo dài', en: 'A hurried run that then slows and draws out' }, { vi: 'Làm bài thơ ngắn hơn', en: 'It shortens the poem' }, { vi: 'Bỏ hết vần', en: 'It drops all rhyme' }], a: 0, why: ['Hai câu thất liền nhau rồi tới cặp lục bát tạo sự thay đổi nhịp.', 'Two sevens followed by the six–eight couplet change the pace.'] }] });
+  } };
+
+  /* ---- W2.28: phiếu ghi chép khi đọc ---- */
+  SIMS['w2-28'] = { vi: 'W2.28 · Phiếu ghi chép khi đọc', en: 'W2.28 · Reading-notes cards', fn(body) {
+    notebook(body, { key: 'w2-28', hv: 'Mỗi lần đọc một bài thơ, ghi nhanh vào phiếu.', he: 'Each time you read a poem, jot down notes.', fields: [{ id: 'a', vi: 'Bài thơ, tác giả', en: 'Poem and author', rows: 1 }, { id: 'b', vi: 'Nhịp và vần em nghe được', en: 'The rhythm and rhyme I hear', rows: 2 }, { id: 'c', vi: 'Hình ảnh hoặc từ ngữ đáng nhớ', en: 'Memorable images or words', rows: 2 }, { id: 'd', vi: 'Cảm xúc của em', en: 'My feeling', rows: 2 }], post: '<p class="nv-note">' + pr('Bài viết riêng của em; ứng dụng chỉ lưu trên máy này.', 'Your own writing; stored only on this device.') + '</p>', onInput: () => MARK('w2-28') });
+  } };
+
+  /* ---- W2.29: thực hành đọc Cung oán ---- */
+  SIMS['w2-29'] = { vi: 'W2.29 · Thực hành đọc: đoạn trích “Cung oán ngâm khúc”', en: 'W2.29 · Reading practice: the “Cung oán ngâm khúc” extract', fn(body) {
+    const wrap = shell(body, 'Đoạn trích gồm 36 câu thơ (9 khổ), câu 209–244 (kiểm tra theo chú thích trong sách). Ứng dụng không chép lời thơ và chú thích; em đọc trong sách rồi làm ba việc dưới đây. Nhãn các thẻ do ứng dụng gán tạm, em đối chiếu chú thích.', 'The extract has 36 lines (9 stanzas), lines 209–244 (to check against the book’s note). The app copies neither the poem nor the footnotes; read in the book, then do the three tasks below. The card labels are the app’s tentative ones: check them against the notes.', '<div data-a></div><hr><div data-b></div><hr><div data-c></div>', true);
+    const A = $('[data-a]', wrap);
+    A.innerHTML = '<fieldset class="nv-box"><legend>' + pr('Khi đọc cần chú ý (đánh dấu khi em đã làm)', 'While reading, attend to (tick when done)') + '</legend>' + [['a', 'Người nói là ai và đang ở hoàn cảnh nào?', 'Who speaks, and in what situation?'], ['b', 'Nhịp và vần của từng khổ', 'The rhythm and rhyme of each stanza'], ['c', 'Những điển tích, hình ảnh cung đình', 'Allusions and palace images'], ['d', 'Cảm xúc thay đổi thế nào từ đầu đến cuối đoạn', 'How the feeling shifts from start to end']].map((x) => '<label class="nv-opt"><input type="checkbox" data-t="' + x[0] + '"><span>' + pr(x[1], x[2]) + '</span></label>').join('') + '</fieldset>';
+    const T = store.get('w2-29t', {}); $$('[data-t]', A).forEach((x) => { x.checked = !!T[x.dataset.t]; });
+    A.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.t) { T[e.target.dataset.t] = e.target.checked; store.set('w2-29t', T); } });
+    sortGame($('[data-b]', wrap), { hv: 'Đặc điểm của đoạn trích: cái nào thuộc nội dung, cái nào thuộc hình thức?', he: 'Traits of the extract: which belong to content, which to form?', zones: [{ id: 'n', vi: 'Nội dung', en: 'Content' }, { id: 'h', vi: 'Hình thức', en: 'Form' }], cards: [KC('a', 'n', 'Nỗi sầu oán của người cung nữ', 'The sorrow and resentment of a palace woman'), KC('b', 'h', 'Thể song thất lục bát', 'The seven-seven-six-eight form'), KC('c', 'n', 'Thân phận lẻ loi trong cung cấm', 'A solitary fate within the palace'), KC('d', 'h', 'Dùng điển tích và hình ảnh mượn từ điển cố', 'Use of allusions and borrowed images'), KC('e', 'h', 'Nhạc điệu của vần và nhịp', 'The music of rhyme and rhythm')], onDone: () => MARK('w2-29') });
+    sortGame($('[data-c]', wrap), { hv: 'Chú thích sách nêu nhiều tên riêng; thử phân loại sơ bộ (nhãn tạm, đối chiếu chú thích).', he: 'The book’s notes list many proper names; sort them tentatively (labels are tentative; check the notes).', zones: [{ id: 'd', vi: 'Điển tích, nhân vật', en: 'Allusion or figure' }, { id: 'v', vi: 'Địa danh, cảnh', en: 'Place or scene' }, { id: 'c', vi: 'Hình ảnh cung đình', en: 'Palace imagery' }], cards: [KC('a', 'd', 'Lưu Tần', 'Lưu Tần', 'Nhãn tạm; kiểm tra chú thích.', 'Tentative; check the note.'), KC('b', 'v', 'Tiêu Tương', 'Tiêu Tương', 'Nhãn tạm; kiểm tra chú thích.', 'Tentative; check the note.'), KC('c', 'c', 'dương xa', 'dương xa', 'Nhãn tạm; kiểm tra chú thích.', 'Tentative; check the note.'), KC('d', 'd', 'nguyệt lão', 'nguyệt lão', 'Nhãn tạm; kiểm tra chú thích.', 'Tentative; check the note.')] });
+  } };
+
+  /* ---- W2.30: phòng thực hành tổng kết ---- */
+  SIMS['w2-30'] = { vi: 'W2.30 · Phòng thực hành tổng kết Bài 2', en: 'W2.30 · Lesson 2 summary lab', fn(body) {
+    const Q = [['w2-1', 'W2.1 Giải phẫu khổ song thất lục bát', 'Anatomy of a stanza'], ['w2-2', 'W2.2 Bảng bằng – trắc', 'The level–oblique grid'], ['w2-3', 'W2.3 Ngắt nhịp', 'Rhythm'], ['w2-10', 'W2.10 Xưởng chơi chữ', 'Wordplay workshop'], ['w2-18', 'W2.18 Giải phẫu bài văn mẫu', 'Anatomy of the sample essay'], ['w2-20', 'W2.20 Dàn ý phân tích thơ', 'Analysis outline'], ['w2-30', 'W2.30 Khổ thơ của em', 'My own stanza']];
+    const wrap = shell(body, 'Viết khổ thơ song thất lục bát của em (bốn dòng: 7 – 7 – 6 – 8 tiếng). Máy kiểm tra số tiếng, bằng – trắc và vần, rồi gợi ý chỗ cần sửa; máy không đánh giá hay.', 'Write your own seven-seven-six-eight stanza (four lines: 7–7–6–8 syllables). The machine checks the count, level–oblique pattern and rhymes, then hints at fixes; it does not judge quality.', '<div data-a></div><hr><div data-b></div><hr><div data-c></div>');
+    const A = $('[data-a]', wrap), SV = store.get('w2-30', ['', '', '', '']);
+    A.innerHTML = [0, 1, 2, 3].map((i) => '<label class="nv-ctl"><span class="nv-rowlab">' + pr(ROWN[i][0], ROWN[i][1]) + '</span><input class="nv-ta" data-l="' + i + '" maxlength="80" aria-label="' + aria('Dòng ' + (i + 1), 'Line ' + (i + 1)) + '" value="' + esc(SV[i] || '') + '"></label>').join('') + '<div class="nv-row">' + btn('data-chk', 'Kiểm tra khổ thơ', 'Check my stanza', 'nv-btn--pri') + btn('data-clr', 'Xoá', 'Clear') + '</div><div data-out class="nv-box" role="status" aria-live="polite"></div>';
+    const lines = () => $$('[data-l]', A).map((x) => x.value.trim());
+    A.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.l != null) store.set('w2-30', lines()); });
+    A.addEventListener('click', (e) => {
+      if (e.target.closest('[data-clr]')) { $$('[data-l]', A).forEach((x) => { x.value = ''; }); store.set('w2-30', ['', '', '', '']); $('[data-out]', A).innerHTML = ''; return; }
+      if (!e.target.closest('[data-chk]')) return;
+      const L = lines(), an = PL.analyzeStanza(L), out = $('[data-out]', A), msg = [];
+      an.counts.forEach((n, i) => { const need = [7, 7, 6, 8][i]; if (n !== need) msg.push(['Dòng ' + (i + 1) + ' có ' + n + ' tiếng, cần ' + need + '.', 'Line ' + (i + 1) + ' has ' + n + ' syllables; it needs ' + need + '.']); });
+      if (an.countOk) { an.violations.slice(0, 4).forEach((v) => msg.push(['Dòng ' + (v.line + 1) + ', tiếng ' + v.pos + ': cần thanh ' + (v.need === 'B' ? 'bằng' : 'trắc') + '.', 'Line ' + (v.line + 1) + ', syllable ' + v.pos + ': needs a ' + (v.need === 'B' ? 'level' : 'oblique') + ' tone.'])); an.links.filter((k) => !k.ok).forEach((k) => msg.push(['Vần: “' + k.wa + '” và “' + k.wb + '” chưa hiệp vần.', 'Rhyme: “' + k.wa + '” and “' + k.wb + '” do not rhyme yet.'])); }
+      out.innerHTML = an.ok ? '<p class="nv-ok">' + pr('✓ Khổ thơ đúng luật: đủ số tiếng, đúng bằng – trắc, hiệp vần.', '✓ The stanza follows the rules: syllable count, tones and rhymes.') + '</p>' : '<ul>' + msg.map((m) => '<li>' + pr(m[0], m[1]) + '</li>').join('') + '</ul>';
+      out.innerHTML += '<p class="nv-note">' + pr('Máy chỉ kiểm tra luật; thơ hay còn ở ý và cảm xúc của em.', 'The machine checks only the rules; a good poem lies in your meaning and feeling.') + '</p>'; if (an.ok) MARK('w2-30');
+    });
+    const B = $('[data-b]', wrap);
+    B.innerHTML = '<h4>' + pr('Thử thách một phút', 'One-minute challenge') + '</h4><p class="nv-note">' + pr('Bấm bắt đầu, viết lại khổ thơ có lỗi dưới đây cho đúng luật trong 60 giây. Không có âm thanh; đồng hồ chỉ là chữ.', 'Press start and repair the flawed stanza below within 60 seconds. No sound; the clock is text only.') + '</p><div class="nv-row">' + btn('data-go', 'Bắt đầu', 'Start', 'nv-btn--pri') + '<span data-tm class="nv-note" role="timer"></span></div><div data-bad></div>';
+    const CH = { t: null, left: 60, bad: BADS_L[0] };
+    B.addEventListener('click', (e) => {
+      if (e.target.closest('[data-go]')) { clearInterval(CH.t); const bad = BADS_L[(store.get('w2-30c', 0)) % BADS_L.length]; store.set('w2-30c', (store.get('w2-30c', 0) + 1) % BADS_L.length); CH.bad = bad; CH.left = 60;
+        $('[data-bad]', B).innerHTML = bad.lines.map((l, i) => '<label class="nv-ctl"><span class="nv-rowlab">' + pr(ROWN[i][0], ROWN[i][1]) + '</span><input class="nv-ta" data-b="' + i + '" value="' + esc(l) + '" aria-label="' + aria('Dòng ' + (i + 1), 'Line ' + (i + 1)) + '"></label>').join('') + '<div class="nv-row">' + btn('data-ok', 'Nộp', 'Submit', 'nv-btn--pri') + '</div><p class="nv-status" data-r role="status" aria-live="polite"></p>';
+        const tick = () => { if (!live(B)) { clearInterval(CH.t); return; } $('[data-tm]', B).textContent = CH.left + ' s'; if (CH.left-- <= 0) { clearInterval(CH.t); say($('[data-r]', B), false, 'Hết giờ. Thử lại ở lần sau.', 'Time is up. Try again next time.'); } };
+        tick(); CH.t = setInterval(tick, 1000); }
+      else if (e.target.closest('[data-ok]')) { const L = $$('[data-b]', B).map((x) => x.value.trim()), an = PL.analyzeStanza(L); if (an.ok) { clearInterval(CH.t); say($('[data-r]', B), true, 'Đúng luật rồi!', 'Now it follows the rules!'); MARK('w2-30'); } else say($('[data-r]', B), false, 'Vẫn còn lỗi. Gợi ý: ' + CH.bad.hint[0], 'Still a fault. Hint: ' + CH.bad.hint[1]); }
+    });
+    const C = $('[data-c]', wrap);
+    const draw = () => { const bd = store.get('badges', {}), dn = store.get('done', {}); C.innerHTML = '<h4>' + pr('Huy hiệu', 'Badges') + '</h4><div class="nv-cols">' + BADGES.filter((b) => /^nv2-/.test(b.id)).map((b) => '<div class="nv-box"><b>' + b.ico + ' ' + esc(b.vi) + '</b><br>' + (bd[b.id] ? '<span class="nv-ok">✓ ' + esc(bd[b.id]) + '</span>' : '<span class="nv-note">' + esc(b.need) + '</span>') + '</div>').join('') + '</div><h4>' + pr('Nhiệm vụ', 'Quests') + '</h4><ul>' + Q.map((q) => '<li>' + (dn[q[0]] ? '✓ ' : '☐ ') + pr(q[1], q[2]) + '</li>').join('') + '</ul>'; };
+    draw(); wrap.addEventListener('click', () => setTimeout(draw, 50));
+  } };
+
+  /* ---- bài luyện tập do máy sinh ---- */
+  SIMS['w2-practice'] = { vi: 'Luyện tập: câu hỏi do máy sinh', en: 'Practice: machine-generated drills', fn(body) {
+    const S = { seed: store.get('w2-prac-seed', 1), mode: 'count' };
+    const MODES = [['count', 'Đếm tiếng, gọi tên câu', 'Count and name the line'], ['bt', 'Bằng hay trắc?', 'Level or oblique?'], ['rhyme', 'Tìm tiếng hiệp vần', 'Find the rhyming syllable'], ['rhythm', 'Ngắt nhịp', 'Rhythm'], ['order', 'Sắp xếp bốn dòng', 'Order four lines'], ['fix', 'Tìm chỗ sai', 'Spot the fault']];
+    const lab = shell(body, 'Mỗi lượt là một câu hỏi mới, sinh từ các khổ thơ tự soạn. Bấm “Câu khác” để đổi.', 'Every round is a fresh question built from the self-composed stanzas. Press “Another” to change it.', '<div class="nv-tabs">' + MODES.map((m, i) => '<button type="button" class="nv-btn' + (i ? '' : ' is-on') + '" data-m="' + m[0] + '" aria-pressed="' + (i === 0) + '">' + pr(m[1], m[2]) + '</button>').join('') + '</div><div data-q></div><div class="nv-row">' + btn('data-next', 'Câu khác', 'Another', 'nv-btn--pri') + '</div>');
+    const R = (n) => E.rng(S.seed * 31 + n)();
+    const mk = {
+      count() { const st = STZ[Math.floor(R(1) * STZ.length)], i = Math.floor(R(2) * 4), line = st.lines[i], n = PL.tokens(line).length, kind = { 7: 'câu thất', 6: 'câu lục', 8: 'câu bát' }[n], ke = { 7: 'a seven-syllable line', 6: 'a six-syllable line', 8: 'an eight-syllable line' }[n]; return { vi: 'Dòng “' + line + '” có bao nhiêu tiếng và là câu gì?', en: 'How many syllables does “' + line + '” have, and what is it?', opts: [[n + ' tiếng, ' + kind, n + ' syllables, ' + ke], ['7 tiếng, câu thất', '7 syllables, a seven'], ['6 tiếng, câu lục', '6 syllables, a six'], ['8 tiếng, câu bát', '8 syllables, an eight']].filter((o, k, a) => k === 0 || o[0] !== a[0][0]), a: 0, wv: 'Đếm từng tiếng: ' + n + ' tiếng.', we: 'Counting each syllable gives ' + n + '.' }; },
+      bt() { const st = STZ[Math.floor(R(3) * STZ.length)], i = Math.floor(R(4) * 4), t = PL.tokens(st.lines[i]), k = Math.floor(R(5) * t.length), b = PL.bt(t[k]); return { vi: 'Trong dòng “' + st.lines[i] + '”, tiếng thứ ' + (k + 1) + ' (“' + t[k] + '”) thuộc thanh nào?', en: 'In “' + st.lines[i] + '”, which kind of tone does syllable ' + (k + 1) + ' (“' + t[k] + '”) carry?', opts: [b === 'B' ? ['Thanh bằng', 'Level'] : ['Thanh trắc', 'Oblique'], b === 'B' ? ['Thanh trắc', 'Oblique'] : ['Thanh bằng', 'Level']], a: 0, wv: 'Thanh ' + PL.toneOf(t[k]) + ' thuộc ' + (b === 'B' ? 'nhóm bằng.' : 'nhóm trắc.'), we: 'The ' + PL.toneOf(t[k]) + ' tone is ' + (b === 'B' ? 'level.' : 'oblique.') }; },
+      rhyme() { const st = STZ[Math.floor(R(6) * STZ.length)], a = PL.tokens(st.lines[1]), c = PL.tokens(st.lines[2]), want = c[c.length - 1], pool = a.filter((w, k) => k !== a.length - 1), ans = a[a.length - 1], others = PL.tokens(st.lines[0]).slice(0, 4); const opts = [ans].concat(others.filter((w) => w !== ans && !PL.rhymeMatch(w, want, 'loose')).slice(0, 3)); return { vi: 'Trong khổ “' + st.title[0] + '”, tiếng cuối câu lục là “' + want + '”. Tiếng nào ở cuối câu thất thứ hai hiệp vần với nó?', en: 'In “' + st.title[1] + '”, the six ends in “' + want + '”. Which syllable ends the second seven and rhymes with it?', opts: opts.map((w) => [w, w]), a: 0, wv: 'Vần chân: cuối câu thất 2 và cuối câu lục hiệp vần với nhau.', we: 'End rhyme: the end of the second seven and of the six rhyme.' }; },
+      rhythm() { const st = STZ[Math.floor(R(7) * STZ.length)], i = Math.floor(R(8) * 4), line = st.lines[i], r = PL.rhythm(line), bad = r[0].slice().reverse().join('/'); const good = r.map((x) => x.join('/')); const opts = [good[0]]; const alt = ['1/2/4', '5/2', '1/1/5', '3/3', '2/5', '1/3/3', '2/1/4']; alt.forEach((x) => { if (opts.length < 3 && good.indexOf(x) < 0 && x.split('/').reduce((s, y) => s + +y, 0) === PL.tokens(line).length) opts.push(x); }); return { vi: 'Cách ngắt nhịp nào hợp với dòng “' + line + '” (' + PL.tokens(line).length + ' tiếng)?', en: 'Which rhythm suits “' + line + '” (' + PL.tokens(line).length + ' syllables)?', opts: opts.map((x) => [x, x]), a: 0, wv: 'Câu ' + PL.tokens(line).length + ' tiếng thường ngắt ' + good.join(' hoặc ') + '.', we: 'A ' + PL.tokens(line).length + '-syllable line usually breaks ' + good.join(' or ') + '.' }; },
+      order() { const st = STZ[Math.floor(R(9) * STZ.length)], idx = E.shuffle([0, 1, 2, 3], S.seed + 5), right = '1-2-3-4'; const mine = idx.map((k) => k + 1).join('-'); const alts = ['2-1-3-4', '1-2-4-3', '3-4-1-2', '4-1-2-3'].filter((x) => x !== mine); return { vi: 'Bốn dòng sau đã bị xáo: ' + idx.map((k, j) => '(' + (j + 1) + ') ' + st.lines[k]).join(' | ') + '. Thứ tự đúng theo luật (7–7–6–8) là?', en: 'These four lines were shuffled: ' + idx.map((k, j) => '(' + (j + 1) + ') ' + st.lines[k]).join(' | ') + '. Which order follows the 7–7–6–8 pattern?', opts: [[idx.map((k, j) => [k, j + 1]).sort((p, q) => p[0] - q[0]).map((p) => p[1]).join('-'), 'by the numbers shown']].concat(alts.slice(0, 3).map((x) => [x, x])), a: 0, wv: 'Đặt thất, thất, lục, bát theo số tiếng 7–7–6–8.', we: 'Place seven, seven, six, eight by syllable count.' }; },
+      fix() { const b = BADS_L[Math.floor(R(10) * BADS_L.length)], ks = { bt: ['bằng – trắc', 'level–oblique tone'], rhyme: ['vần', 'rhyme'], count: ['số tiếng', 'syllable count'] }[b.kind]; return { vi: 'Khổ sau có một lỗi: “' + b.lines.join(' / ') + '”. Lỗi thuộc loại nào?', en: 'This stanza has one fault: “' + b.lines.join(' / ') + '”. What kind?', opts: [ks, ['bằng – trắc', 'level–oblique tone'], ['vần', 'rhyme'], ['số tiếng', 'syllable count']].filter((o, i, a) => a.findIndex((x) => x[0] === o[0]) === i), a: 0, wv: b.hint[0], we: b.hint[1] }; }
+    };
+    const draw = () => { const q = mk[S.mode](); const order = E.shuffle(q.opts.map((_, k) => k), S.seed * 7 + 3); const box = $('[data-q]', lab); box.innerHTML = ''; quizBox(box, { hv: 'Chọn đáp án.', he: 'Choose an answer.', items: [{ vi: q.vi, en: q.en, opts: order.map((k) => ({ vi: q.opts[k][0], en: q.opts[k][1] })), a: order.indexOf(0), why: [q.wv, q.we] }], onDone: (s, n) => { if (n) MARK('w2-practice'); } }); };
+    lab.addEventListener('click', (e) => { const m = e.target.closest('[data-m]'); if (m) { S.mode = m.dataset.m; $$('[data-m]', lab).forEach((x) => { const on = x === m; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); }); draw(); } else if (e.target.closest('[data-next]')) { S.seed++; store.set('w2-prac-seed', S.seed); draw(); } });
+    draw();
+  } };
+  /* ======================================================================
+     17. NGÂN HÀNG CÂU HỎI BÀI 2 (tự soạn) + ÔN TẬP + KIỂM TRA 15 CÂU
+     ====================================================================== */
+  const POOL2 = [
+    q('b2tri', 'Khổ song thất lục bát gồm mấy câu và theo thứ tự nào?', 'How many lines does a seven-seven-six-eight stanza have, and in what order?', [['4 câu: thất, thất, lục, bát','4 lines: seven, seven, six, eight'],['4 câu: lục, bát, thất, thất','4 lines: six, eight, seven, seven'],['2 câu: lục và bát','2 lines: six and eight']], 0, 'Mỗi khổ có hai câu thất rồi một cặp lục bát.', 'Each stanza has two sevens followed by a six–eight pair.'),
+    q('b2tri', 'Tiếng thứ 3 của câu thất thứ hai theo bảng luật là thanh nào?', 'By the rule table, which tone has syllable 3 of the second seven?', [['Bằng','Level'],['Trắc','Oblique'],['Tuỳ ý','Free']], 0, 'Câu thất 2: tiếng 3 bằng, 5 trắc, 7 bằng.', 'Second seven: 3 level, 5 oblique, 7 level.'),
+    q('b2tri', 'Trong câu thất thứ nhất, tiếng thứ 5 và thứ 7 theo bảng luật là?', 'In the first seven, what do syllables 5 and 7 take by the table?', [['5 bằng, 7 trắc','5 level, 7 oblique'],['5 trắc, 7 bằng','5 oblique, 7 level'],['Cả hai bằng','Both level']], 0, 'Câu thất 1: tiếng 5 bằng, tiếng 7 trắc.', 'First seven: 5 level, 7 oblique.'),
+    q('b2tri', 'Tiếng cuối câu bát thuộc thanh nào theo bảng luật?', 'By the table, which tone ends the eight-syllable line?', [['Bằng','Level'],['Trắc','Oblique'],['Cả hai đều được','Either']], 0, 'Câu bát: tiếng 2, 6, 8 bằng; tiếng 4 trắc.', 'Eight: 2, 6, 8 level; 4 oblique.'),
+    q('b2tri', 'Ô vàng trong bảng luật cho biết điều gì?', 'What does a yellow cell in the rule table mean?', [['Không có tiếng ở vị trí đó','No syllable at that position'],['Phải là thanh trắc','Must be oblique'],['Phải hiệp vần','Must rhyme']], 0, 'Ô vàng nghĩa là vị trí không có tiếng.', 'A yellow cell means no syllable there.'),
+    q('b2tri', 'Thanh nào sau đây thuộc nhóm trắc?', 'Which tone belongs to the oblique group?', [['Thanh sắc','The rising-sharp tone (sắc)'],['Thanh ngang','The level tone (ngang)'],['Thanh huyền','The falling tone (huyền)']], 0, 'Thanh hỏi, ngã, sắc, nặng là trắc.', 'Hỏi, ngã, sắc, nặng are oblique.'),
+    q('b2tri', 'Nhịp thường gặp của câu thất là?', 'A common rhythm for a seven-syllable line is?', [['3/4 hoặc 3/2/2','3/4 or 3/2/2'],['2/2/2','2/2/2'],['4/4','4/4']], 0, 'Câu thất ngắt 3/4 hoặc 3/2/2.', 'The seven breaks 3/4 or 3/2/2.'),
+    q('b2tri', 'Mỗi khổ thơ nối với khổ sau bằng liên kết nào?', 'How does a stanza link to the next?', [['Tiếng cuối câu bát hiệp vần với tiếng thứ 5 câu thất 1 khổ sau','The end of the eight rhymes with syllable 5 of the next first seven'],['Không có liên kết nào','No link at all'],['Hai khổ phải trùng từ','The two must repeat words']], 0, 'Đó là vần lưng nối các khổ (kiểm tra với sách).', 'This inner rhyme chains the stanzas (check the book).'),
+    q('b2vb1', 'Chinh phụ ngâm thuộc thể loại nào?', 'What genre is “Chinh phụ ngâm”?', [['Khúc ngâm','A lament'],['Truyện ngắn','A short story'],['Kịch','A play']], 0, 'Đây là khúc ngâm bằng thơ song thất lục bát.', 'A lament in seven-seven-six-eight verse.'),
+    q('b2vb1', 'Người nói trong đoạn trích là ai?', 'Who speaks in the extract?', [['Người vợ có chồng ra trận','A wife whose husband is at war'],['Một vị tướng','A general'],['Một thầy giáo','A teacher']], 0, 'Đó là nỗi niềm người chinh phụ.', 'It is the sorrow of the soldier’s wife.'),
+    q('b2vb1', 'Đoạn trích gồm bao nhiêu câu thơ?', 'How many lines does the extract hold?', [['24 câu, 6 khổ','24 lines, 6 stanzas'],['12 câu','12 lines'],['36 câu','36 lines']], 0, 'Đoạn trích có 24 câu, tức 6 khổ (kiểm tra).', '24 lines, i.e. 6 stanzas (to check).'),
+    q('b2vb1', 'Tình cảm chủ đạo của đoạn trích là?', 'What is the chief feeling?', [['Nỗi nhớ và cô đơn chờ chồng','Longing and the loneliness of waiting'],['Niềm vui chiến thắng','Joy of victory'],['Sự giận dữ','Rage']], 0, 'Đoạn trích bày nỗi nhớ và cô đơn.', 'It shows longing and loneliness.'),
+    q('b2vb1', 'Vì sao thể song thất lục bát hợp với giọng ngâm?', 'Why does the form suit a lament?', [['Nhịp đổi từ dồn sang kéo dài, giàu nhạc tính','The pace changes from hurried to drawn-out, rich in music'],['Vì ngắn gọn','Because it is brief'],['Vì không có vần','Because it has no rhyme']], 0, 'Cặp thất rồi lục bát tạo nhạc điệu.', 'Sevens then the six–eight pair make music.'),
+    q('b2vb1', 'Một khổ trong đoạn trích có bao nhiêu tiếng ở câu bát?', 'How many syllables does the eight of a stanza have?', [['8','8'],['7','7'],['6','6']], 0, 'Câu bát có 8 tiếng.', 'The eight has eight syllables.'),
+    q('b2vb1', 'Muốn nêu tình cảm của nhân vật, ta nên dựa vào?', 'To state a character’s feeling we rely on?', [['Từ ngữ, hình ảnh và nhạc điệu trong thơ','The words, images and music of the verse'],['Số trang','The page count'],['Màu bìa sách','The cover colour']], 0, 'Phân tích thơ dựa vào ngôn ngữ và hình thức.', 'Analysis rests on language and form.'),
+    q('b2vb1', 'Dẫn chứng thơ nên được trình bày thế nào?', 'How should a poetry quotation be presented?', [['Đặt trong ngoặc kép, đúng nguyên văn','In quotation marks, word for word'],['Viết lại bằng lời mình','Rewritten in your words'],['Bỏ bớt chữ không báo','With words dropped silently']], 0, 'Trích thơ phải đúng nguyên văn.', 'Quotations must be exact.'),
+    q('b2tv1', 'Chơi chữ là gì?', 'What is wordplay?', [['Dùng đặc điểm về âm, nghĩa của từ để tạo sắc thái dí dỏm hay nhấn mạnh','Using sound and sense of words for wit or stress'],['Viết sai chính tả','Misspelling'],['Dịch từng chữ','Word-for-word translation']], 0, 'Chơi chữ khai thác âm và nghĩa.', 'It plays with sound and sense.'),
+    q('b2tv1', '“Mẹ mua cá chép, cậu chép bài” là chơi chữ kiểu nào?', 'What wordplay is “carp … copy”?', [['Dùng từ đồng âm','Homophones'],['Nói lái','Spoonerism'],['Điệp âm','Alliteration']], 0, '“chép” đồng âm khác nghĩa.', 'The same sound, two senses.'),
+    q('b2tv1', 'Nói lái thực hiện bằng cách nào?', 'How does a spoonerism work?', [['Đổi vần và thanh giữa hai tiếng','Swapping rimes and tones of two syllables'],['Lặp một tiếng','Repeating a syllable'],['Thêm một tiếng','Adding a syllable']], 0, 'Nói lái đổi vần và thanh.', 'It swaps rime and tone.'),
+    q('b2tv1', 'Nói lái “cá đối” cho ta?', 'The spoonerism of “cá đối” is?', [['cối đá','cối đá'],['đá cối','đá cối'],['cái đối','cái đối']], 0, 'Đổi vần và thanh: cá đối ↔ cối đá.', 'Swap rime and tone: cá đối ↔ cối đá.'),
+    q('b2tv1', 'Dùng từ gần âm nhằm mục đích gì?', 'Why use near-sounding words?', [['Tạo âm vang, dễ nhớ, dí dỏm','Echo, memorability, wit'],['Tránh nói thật','To avoid truth'],['Làm câu dài hơn','To lengthen the sentence']], 0, 'Gần âm tạo điểm nhấn.', 'Near-sounds give a point of stress.'),
+    q('b2tv1', 'Từ “bàn” trong “bàn học” và “bàn nhau” có quan hệ gì?', 'How are the two “bàn” related?', [['Đồng âm khác nghĩa','Homophones with different senses'],['Cùng nghĩa','Same sense'],['Trái nghĩa','Opposites']], 0, 'Một đồ vật, một việc trao đổi.', 'A desk, and to discuss.'),
+    q('b2tv1', 'Khi sửa câu chơi chữ thành lời thường, ta thường mất gì?', 'Rewriting a pun plainly usually loses?', [['Nét dí dỏm, trùng âm','The wit and echo'],['Toàn bộ ý nghĩa','All sense'],['Dấu câu','Punctuation']], 0, 'Ý vẫn còn, hài hước mất.', 'Sense stays, wit goes.'),
+    q('b2tv1', 'Cặp từ nói lái mới có thể thế nào?', 'The new pair of a spoonerism may be?', [['Có nghĩa hoặc chưa có nghĩa','Meaningful or not yet'],['Luôn có nghĩa','Always meaningful'],['Luôn vô nghĩa','Always meaningless']], 0, 'Nói lái hay khi cặp mới vẫn có nghĩa.', 'It shines when the new pair still means.'),
+    q('b2vb2', 'Tiếng đàn mưa của ai?', 'Whose poem is “Tiếng đàn mưa”?', [['Bích Khê','Bích Khê'],['Hồ Dzếnh','Hồ Dzếnh'],['Dương Lâm An','Dương Lâm An']], 0, 'Tác giả là Bích Khê (kiểm tra).', 'By Bích Khê (to check).'),
+    q('b2vb2', 'Bài thơ gồm bao nhiêu khổ?', 'How many stanzas does it have?', [['4','4'],['2','2'],['9','9']], 0, 'Bài gồm 4 khổ (theo bản scan; kiểm tra).', 'Four stanzas (by the scan; to check).'),
+    q('b2vb2', 'Hình ảnh trung tâm của bài là?', 'The central image is?', [['Mưa như tiếng đàn','Rain as a zither’s sound'],['Biển lúa','A sea of rice'],['Mặt trời mọc','Sunrise']], 0, '“Đàn mưa” là ẩn dụ.', 'The “rain-zither” is a metaphor.'),
+    q('b2vb2', 'Nỗi buồn trong bài thuộc về ai?', 'Whose sorrow is in the poem?', [['Người khách tha hương','An exile'],['Một em bé','A baby'],['Một vị vua','A king']], 0, 'Nhân vật trữ tình là khách tha hương.', 'The lyric persona is an exile.'),
+    q('b2vb2', 'Thể thơ của bài là?', 'The verse form is?', [['Song thất lục bát','Seven-seven-six-eight'],['Lục bát','Six–eight'],['Thất ngôn bát cú','Eight-line seven-syllable regulated verse']], 0, 'Bài viết theo song thất lục bát.', 'It uses the seven-seven-six-eight form.'),
+    q('b2vb2', 'Lặp từ “mưa” có tác dụng gì?', 'What does repeating “mưa” do?', [['Nhấn mạnh và gợi nhịp rơi liên tục','Stresses and suggests unbroken falling'],['Làm bài ngắn','Shortens the poem'],['Bỏ nghĩa','Drops meaning']], 0, 'Điệp từ tạo nhịp rơi.', 'Repetition makes the beat of falling.'),
+    q('b2vb2', 'Thanh bằng nhiều trong một câu làm âm hưởng ra sao?', 'Many level tones make the sound?', [['Êm, nhẹ','Soft and light'],['Gắt, chát','Harsh'],['Không đổi','Unchanged']], 0, 'Thanh bằng êm hơn trắc.', 'Level tones are softer.'),
+    q('b2vb2', 'Khi nêu cảm nhận về bài thơ, em nên?', 'When stating your response you should?', [['Dựa vào hình ảnh, từ ngữ trong bài','Rely on the poem’s images and words'],['Đoán chuyện đời tác giả','Guess the author’s life'],['Chép lại cả bài','Copy the whole poem']], 0, 'Dựa vào văn bản.', 'Rely on the text.'),
+    q('b2tv2', 'Điệp thanh là gì?', 'What is tonal repetition?', [['Lặp lại thanh bằng hay trắc ở nhiều tiếng','Repeating level or oblique tones across syllables'],['Lặp một từ','Repeating a word'],['Đổi thanh','Changing a tone']], 0, 'Điệp thanh lặp loại thanh.', 'It repeats a kind of tone.'),
+    q('b2tv2', 'Điệp vần là gì?', 'What is rhyme repetition?', [['Lặp lại nhiều tiếng cùng vần','Many syllables sharing a rime'],['Lặp một câu','Repeating a line'],['Bỏ vần','Dropping rhyme']], 0, 'Nhiều tiếng cùng vần vang nhau.', 'Many syllables echo one rime.'),
+    q('b2tv2', 'Dãy ba tiếng bằng liền nhau thường tạo âm hưởng?', 'Three level syllables in a row usually sound?', [['Êm, kéo dài','Soft, drawn out'],['Dồn dập','Hurried'],['Gắt','Harsh']], 0, 'Thanh bằng làm êm.', 'Level tones soften.'),
+    q('b2tv2', 'Dãy nhiều thanh trắc liền nhau thường tạo âm hưởng?', 'Several oblique tones in a row usually sound?', [['Sắc, mạnh','Sharp, strong'],['Êm','Soft'],['Lặng','Silent']], 0, 'Thanh trắc làm sắc.', 'Oblique tones sharpen.'),
+    q('b2tv2', 'Điệp thanh và điệp vần giống nhau ở chỗ?', 'Both share?', [['Đều tăng nhạc tính','Both add music'],['Đều bỏ nghĩa','Both drop sense'],['Đều là lỗi','Both are errors']], 0, 'Cả hai tạo nhạc tính.', 'Both create music.'),
+    q('b2tv2', 'Máy gợi ý điệp thanh khi nào?', 'The app suggests tonal repetition when?', [['Có từ 3 tiếng cùng loại liền nhau','3 or more of one kind in a row'],['Có 1 tiếng','1 syllable'],['Có tiếng cuối','A final syllable']], 0, 'Đó là quy ước của ứng dụng.', 'That is the app’s convention.'),
+    q('b2tv2', 'Tiếng nào sau đây mang thanh trắc?', 'Which of these syllables is oblique?', [['vắng','vắng'],['mưa','mưa'],['trường','trường']], 0, '“vắng” mang thanh sắc, thuộc nhóm trắc.', '“vắng” has the sắc tone, so it is oblique.'),
+    q('b2tv2', 'Hai tiếng “vắng – lặng” gần vần ở?', '“vắng” and “lặng” share?', [['Phần vần ăng','The rime ăng'],['Phụ âm đầu','The initial'],['Thanh điệu','The tone']], 0, 'Cả hai có vần “ăng”.', 'Both have the rime “ăng”.'),
+    q('b2vb3', 'VB3 nói về điều gì?', 'What is text 3 about?', [['Một thể thơ độc đáo của người Việt','A distinctive Vietnamese verse form'],['Một loại nhạc cụ','A musical instrument'],['Một trận đánh','A battle']], 0, 'Bài viết về song thất lục bát.', 'It is about the seven-seven-six-eight form.'),
+    q('b2vb3', 'Tác giả VB3 là?', 'Who wrote text 3?', [['Dương Lâm An','Dương Lâm An'],['Bích Khê','Bích Khê'],['Hồ Dzếnh','Hồ Dzếnh']], 0, 'Theo bản in (kiểm tra).', 'By the print (to check).'),
+    q('b2vb3', 'Thể thơ ra đời khoảng thế kỉ nào theo VB3?', 'About which century did the form arise, by text 3?', [['XV–XVI','15th–16th'],['XX','20th'],['V','5th']], 0, 'Kiểm tra với bản in.', 'Check the print.'),
+    q('b2vb3', 'Thể thơ được dùng trong những thể loại nào?', 'In which genres is it used?', [['Khúc ngâm, văn tế, thơ…','Laments, funeral odes, poems…'],['Chỉ ca dao','Only folk songs'],['Chỉ kịch','Only plays']], 0, 'Nhiều thể loại.', 'Many genres.'),
+    q('b2vb3', 'Một lí do thể thơ còn được dùng là?', 'One reason the form lives on?', [['Giàu nhạc tính, chuyển tải nỗi niềm sâu lắng','Rich in music, carries deep feeling'],['Dễ làm hơn mọi thể','Easier than all others'],['Không cần vần','No rhyme needed']], 0, 'Giàu nhạc tính.', 'Rich in music.'),
+    q('b2vb3', 'So với lục bát, cứ bốn câu song thất lục bát có thêm gì?', 'Compared with six–eight, every four lines add?', [['Hai câu thất','Two sevens'],['Hai câu lục','Two sixes'],['Một câu bát','An eight']], 0, 'Thêm cặp thất.', 'The pair of sevens.'),
+    q('b2vb3', 'Bằng chứng khác với lí do ở chỗ?', 'Evidence differs from a reason in that?', [['Bằng chứng được dẫn ra để chứng minh lí do','Evidence is cited to prove the reason'],['Hai thứ giống nhau','They are the same'],['Bằng chứng là ý kiến','Evidence is an opinion']], 0, 'Lí do nêu, bằng chứng chứng minh.', 'A reason claims; evidence proves.'),
+    q('b2vb3', 'Muốn ghi nguồn VB3 em cần?', 'To cite text 3 you need?', [['Tác giả, tên bài, nơi in, thời gian','Author, title, venue, date'],['Chỉ tên em','Only your name'],['Không cần','Nothing']], 0, 'Ghi nguồn đầy đủ.', 'Cite fully.'),
+    q('b2viet', 'Bài phân tích thơ gồm các phần nào?', 'What parts does a poem analysis have?', [['Mở bài, thân bài, kết bài','Opening, body, closing'],['Chỉ thân bài','Body only'],['Chỉ kết bài','Closing only']], 0, 'Có bố cục ba phần.', 'Three parts.'),
+    q('b2viet', 'Phần nội dung, chủ đề nói về?', 'The content-and-theme part speaks of?', [['Điều bài thơ thể hiện','What the poem expresses'],['Số trang','Page count'],['Giá sách','Book price']], 0, 'Nội dung là điều bài thơ nói.', 'Content is what it says.'),
+    q('b2viet', 'Phần hình thức nghệ thuật nói về?', 'The art part speaks of?', [['Nhịp, vần, thanh, biện pháp tu từ','Rhythm, rhyme, tone, devices'],['Hoàn cảnh in','Printing history'],['Tiểu sử','A biography']], 0, 'Hình thức là cách nói.', 'Form is how it is said.'),
+    q('b2viet', 'Câu kết hợp nội dung và nghệ thuật có tác dụng?', 'A combined sentence does what?', [['Cho thấy hình thức phục vụ nội dung','Shows form serving content'],['Rút ngắn bài','Shortens the essay'],['Thay dẫn chứng','Replaces evidence']], 0, 'Hai mặt gắn với nhau.', 'The two sides join.'),
+    q('b2viet', 'Trích thơ trong bài viết cần?', 'A quotation in an essay needs?', [['Ngoặc kép và đúng nguyên văn','Quotation marks and exact words'],['Viết lại','Rewriting'],['Bỏ ngoặc','No marks']], 0, 'Quy tắc trích dẫn.', 'Quotation rule.'),
+    q('b2viet', 'Lập dàn ý trước khi viết giúp?', 'Outlining first helps?', [['Có đủ ý và sắp xếp mạch lạc','Complete, orderly ideas'],['Viết nhanh sai','Fast mistakes'],['Bỏ mở bài','Skipping the opening']], 0, 'Dàn ý giữ mạch.', 'An outline holds the thread.'),
+    q('b2viet', 'Liên hệ, mở rộng trong bài là?', 'A “widening” in the essay is?', [['Nối bài thơ với bài khác hay trải nghiệm','Linking to another poem or experience'],['Chép thêm thơ','Copying more verse'],['Bắt buộc ở mọi bài','Required in all essays']], 0, 'Liên hệ là phần mở rộng.', 'An optional extension.'),
+    q('b2viet', 'Khi chỉnh sửa bài, em đọc lại để?', 'When revising you reread to?', [['Soát ý, dẫn chứng, diễn đạt','Check ideas, evidence, wording'],['Đổi đề','Change the topic'],['Xoá hết','Delete all']], 0, 'Chỉnh sửa theo tiêu chí.', 'Revise by criteria.'),
+    q('b2noi', 'Thảo luận nhóm cần điều gì đầu tiên?', 'What does group discussion need first?', [['Một vấn đề có thể có nhiều cách nhìn','An issue with many views'],['Một sự kiện đã xảy ra','A past event'],['Một bài thơ','A poem']], 0, 'Chọn vấn đề đáng bàn.', 'Pick a discussable issue.'),
+    q('b2noi', 'Khi nghe bạn nói, em nên?', 'While a friend speaks you should?', [['Lắng nghe, không ngắt lời','Listen, not interrupt'],['Nói chen','Cut in'],['Làm việc khác','Do something else']], 0, 'Tôn trọng người nói.', 'Respect the speaker.'),
+    q('b2noi', 'Nêu ý kiến tốt cần?', 'A good view has?', [['Ý rõ và có lí do','A clear point and a reason'],['Giọng to','A loud voice'],['Nhiều lời','Many words']], 0, 'Lí do làm ý đứng được.', 'A reason supports it.'),
+    q('b2noi', 'Người giữ thời gian làm gì?', 'What does the timekeeper do?', [['Nhắc để mỗi người nói đúng giờ','Keeps everyone to time'],['Quyết định thay nhóm','Decides for the group'],['Nói thay','Speaks for others']], 0, 'Giữ nhịp thảo luận.', 'Keeps the pace.'),
+    q('b2noi', 'Khi không đồng ý, em nên?', 'When you disagree you should?', [['Nêu lí do một cách tôn trọng','Give reasons respectfully'],['Chê người nói','Mock the speaker'],['Im lặng bỏ đi','Walk away']], 0, 'Phản hồi đúng ý.', 'Reply to the point.'),
+    q('b2noi', 'Phiếu đánh giá thảo luận có điểm số không?', 'Does the feedback sheet give a score?', [['Không, chỉ ghi điều đã thấy và gợi ý','No, only what was seen and a suggestion'],['Có, từ 0 đến 10','Yes, 0–10'],['Có xếp hạng','Yes, a ranking']], 0, 'Phiếu không chấm điểm.', 'It gives no score.'),
+    q('b2noi', 'Ứng dụng có ghi âm buổi thảo luận không?', 'Does the app record the discussion?', [['Không','No'],['Có','Yes'],['Chỉ khi bật loa','Only with speakers']], 0, 'Không ghi âm, không camera.', 'No audio, no camera.'),
+    q('b2noi', 'Người tổng kết nhóm làm gì?', 'The summariser does what?', [['Tóm lại các ý chính đã bàn','Sums up the main points'],['Phản đối mọi ý','Opposes every view'],['Giữ giờ','Keeps time']], 0, 'Tổng kết cuối buổi.', 'Wraps up at the end.'),
+    q('b2cc', 'Điểm giống nhau của hai khúc ngâm là?', 'What do the two laments share?', [['Cùng thể song thất lục bát','The same verse form'],['Cùng tác giả','The same author'],['Cùng số khổ','The same stanza count']], 0, 'Hai bài cùng thể thơ.', 'The same form.'),
+    q('b2cc', 'Đoạn trích Cung oán ngâm khúc có mấy câu?', 'How many lines in the “Cung oán” extract?', [['36 câu','36 lines'],['24 câu','24 lines'],['12 câu','12 lines']], 0, '36 câu, 9 khổ (kiểm tra).', '36 lines, 9 stanzas (to check).'),
+    q('b2cc', 'Đoạn trích Cung oán gồm bao nhiêu khổ?', 'How many stanzas?', [['9','9'],['6','6'],['4','4']], 0, '36 chia 4 là 9.', '36 ÷ 4 = 9.'),
+    q('b2cc', 'Câu của đoạn trích nằm ở vị trí nào trong tác phẩm?', 'Which lines of the work does it cover?', [['Câu 209–244','Lines 209–244'],['Câu 1–36','Lines 1–36'],['Câu 100–136','Lines 100–136']], 0, 'Theo chú thích sách (kiểm tra).', 'By the book’s note (to check).'),
+    q('b2cc', 'Nhân vật trữ tình của đoạn trích là?', 'The lyric persona of the extract?', [['Người cung nữ','A palace woman'],['Người nông dân','A farmer'],['Người lính','A soldier']], 0, 'Nỗi sầu oán của người cung nữ.', 'The palace woman’s sorrow.'),
+    q('b2cc', 'Điển tích là gì?', 'What is an allusion (điển tích)?', [['Chuyện cũ được nhắc lại trong thơ văn','An old tale recalled in writing'],['Một loại vần','A kind of rhyme'],['Một dấu câu','A punctuation mark']], 0, 'Điển tích là chuyện xưa được mượn dùng.', 'An old story borrowed.'),
+    q('b2cc', 'Khi đọc đoạn trích nên chú ý?', 'When reading the extract attend to?', [['Người nói, nhịp vần, điển tích, cảm xúc','Speaker, rhythm and rhyme, allusions, feeling'],['Chỉ số trang','Only page numbers'],['Chỉ tên tác giả','Only the author’s name']], 0, 'Đọc có chủ đích.', 'Read with purpose.'),
+    q('b2cc', 'Ứng dụng có chép lời thơ của đoạn trích không?', 'Does the app copy the extract?', [['Không, em đọc trong sách','No, read it in the book'],['Có toàn bộ','All of it'],['Có một nửa','Half']], 0, 'Ứng dụng không chép tác phẩm.', 'It copies no work.')
+  ];
+  const SECS2 = [['b2tri', 'Tri thức ngữ văn', 'Literary knowledge'], ['b2vb1', 'Nỗi niềm chinh phụ', 'The soldier’s wife'], ['b2tv1', 'Thực hành tiếng Việt: chơi chữ', 'Language: wordplay'], ['b2vb2', 'Tiếng đàn mưa', 'Tiếng đàn mưa'], ['b2tv2', 'Thực hành tiếng Việt: điệp thanh, điệp vần', 'Language: tonal and rhyme repetition'], ['b2vb3', 'Một thể thơ độc đáo', 'A distinctive verse form'], ['b2viet', 'Viết', 'Writing'], ['b2noi', 'Nói và nghe', 'Speaking and listening'], ['b2cc', 'Củng cố và Thực hành đọc', 'Review and reading practice']];
+  const poolBy2 = (sec) => POOL2.map((p, i) => ({ p, i })).filter((x) => x.p.sec === sec).map((x) => mkQz(x.p, 500 + x.i));
+  SIMS['w2-review'] = { vi: 'Ôn tập Bài 2', en: 'Lesson 2 review', fn(body) {
+    const S = { cur: SECS2[0][0] };
+    const lab = shell(body, 'Chọn một phần để ôn bằng trắc nghiệm tự chấm. Đáp án và lời giải hiện ngay sau mỗi lựa chọn.', 'Choose a section to review with a self-marking quiz. Answers and explanations appear right after each choice.', '<div class="nv-tabs">' + SECS2.map((s, i) => '<button type="button" class="nv-btn' + (i ? '' : ' is-on') + '" data-sec="' + s[0] + '" aria-pressed="' + (i === 0) + '">' + pr(s[1], s[2]) + '</button>').join('') + '</div><div data-quiz></div>');
+    const draw = () => { const items = poolBy2(S.cur).map((x) => ({ vi: x.vi, en: x.en, opts: x.options, a: x.answer, why: [x.whyVi, x.whyEn] })); const box = $('[data-quiz]', lab); box.innerHTML = ''; quizBox(box, { hv: 'Chọn đáp án đúng.', he: 'Choose the right answer.', items, onDone: (st, n) => { if (n === items.length) MARK('w2-review'); } }); };
+    lab.addEventListener('click', (e) => { const b = e.target.closest('[data-sec]'); if (!b) return; S.cur = b.dataset.sec; $$('[data-sec]', lab).forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); }); draw(); });
+    draw();
+  } };
+  SIMS['w2-test'] = { vi: 'Kiểm tra nhanh Bài 2 (15 câu)', en: 'Lesson 2 mini-test (15 questions)', fn(body) {
+    const pick = (seed) => { const byS = {}; POOL2.forEach((p, i) => { (byS[p.sec] = byS[p.sec] || []).push(i); }); const out = []; Object.keys(byS).forEach((s) => { const a = E.shuffle(byS[s], seed + s.length); out.push(a[0]); if (s !== 'b2noi') out.push(a[1]); }); return E.shuffle(out, seed).slice(0, 15); };
+    const S = { seed: store.get('w2-test-seed', 1) };
+    const lab = shell(body, 'Mười lăm câu lấy từ các phần của Bài 2. Làm xong bấm “Nộp bài” để xem điểm theo từng phần.', 'Fifteen questions from the parts of Lesson 2. Press “Submit” to see the results by section.', '<div data-q></div><div class="nv-row">' + btn('data-submit', 'Nộp bài', 'Submit', 'nv-btn--pri') + btn('data-new', 'Đề khác', 'New set') + '</div><div data-res class="nv-box" role="status" aria-live="polite"></div>');
+    let idx = [], ans = {};
+    const draw = () => { idx = pick(S.seed); ans = {}; $('[data-res]', lab).innerHTML = ''; $('[data-q]', lab).innerHTML = idx.map((pi, n) => { const x = mkQz(POOL2[pi], 500 + pi); return '<fieldset class="nv-box"><legend>' + pr((n + 1) + '. ' + x.vi, (n + 1) + '. ' + x.en) + '</legend>' + x.options.map((o, k) => '<label class="nv-opt"><input type="radio" name="t' + n + '" value="' + k + '"><span>' + pr(o.vi, o.en) + '</span></label>').join('') + '</fieldset>'; }).join(''); };
+    lab.addEventListener('change', (e) => { if (e.target.type === 'radio') ans[+e.target.name.slice(1)] = +e.target.value; });
+    lab.addEventListener('click', (e) => {
+      if (e.target.closest('[data-new]')) { S.seed++; store.set('w2-test-seed', S.seed); draw(); }
+      else if (e.target.closest('[data-submit]')) { const per = {}; let ok = 0; idx.forEach((pi, n) => { const x = mkQz(POOL2[pi], 500 + pi), r = ans[n] === x.answer; if (r) ok++; const s = POOL2[pi].sec; per[s] = per[s] || [0, 0]; per[s][1]++; if (r) per[s][0]++; });
+        $('[data-res]', lab).innerHTML = '<p><b>' + pr('Đúng ' + ok + '/' + idx.length + ' câu.', ok + '/' + idx.length + ' correct.') + '</b></p><ul>' + SECS2.filter((s) => per[s[0]]).map((s) => '<li>' + pr(s[1] + ': ' + per[s[0]][0] + '/' + per[s[0]][1], s[2] + ': ' + per[s[0]][0] + '/' + per[s[0]][1]) + '</li>').join('') + '</ul><p class="nv-note">' + pr('Phần nào còn thấp, em quay lại trang tương ứng hoặc dùng mục Ôn tập.', 'For any low section, go back to its page or use the Review section.') + '</p>'; MARK('w2-test'); }
+    });
+    draw();
+  } };
+  /* ======================================================================
+     18. HÌNH TỰ VẼ BÀI 2 (hình học đơn giản; không vẽ chân dung tác giả, không vẽ địa danh)
+     ====================================================================== */
+  const SV = (vb, label, inner) => '<svg class="nv-svg" viewBox="' + vb + '" role="img" aria-label="' + label + '">' + inner + '</svg>';
+  const rowSvg = (y, n, label, pat) => { let s = '<text x="8" y="' + (y + 12) + '" font-size="10" fill="currentColor">' + label + '</text>'; for (let i = 0; i < n; i++) { const t = pat[i + 1]; s += '<rect x="' + (64 + i * 30) + '" y="' + y + '" width="26" height="22" rx="' + (t === 'B' ? 11 : 2) + '" fill="none" stroke="currentColor" stroke-width="2"' + (t === 'T' ? ' stroke-dasharray="4 2"' : '') + '/><text x="' + (77 + i * 30) + '" y="' + (y + 15) + '" text-anchor="middle" font-size="10" fill="currentColor">' + (t || '–') + '</text>'; } return s; };
+  D.art['nv2a'] = () => SV('0 0 300 150', 'Bốn dòng của một khổ song thất lục bát: thất 7 tiếng, thất 7 tiếng, lục 6 tiếng, bát 8 tiếng; ○ là thanh bằng, ▲ là thanh trắc / The four lines of a stanza: seven, seven, six, eight syllables; rounded boxes are level tones, dashed boxes oblique', rowSvg(6, 7, 'thất 1', { 5: 'B', 7: 'T' }) + rowSvg(40, 7, 'thất 2', { 3: 'B', 5: 'T', 7: 'B' }) + rowSvg(74, 6, 'lục', { 2: 'B', 4: 'T', 6: 'B' }) + rowSvg(108, 8, 'bát', { 2: 'B', 4: 'T', 6: 'B', 8: 'B' }));
+  D.art['nv2b'] = () => SV('0 0 300 190', 'Sơ đồ chuỗi vần: tiếng 7 câu thất 1 vần với tiếng 5 câu thất 2; tiếng 7 câu thất 2 vần với tiếng 6 câu lục; tiếng 6 câu lục vần với tiếng 6 câu bát; tiếng 8 câu bát nối sang khổ sau / Rhyme chain: line 1 syllable 7 to line 2 syllable 5; line 2 syllable 7 to the six’s syllable 6; the six to the eight’s syllable 6; the eight’s end to the next stanza', ['thất 1', 'thất 2', 'lục', 'bát'].map((n, i) => '<text x="8" y="' + (22 + i * 44) + '" font-size="10" fill="currentColor">' + n + '</text><line x1="50" y1="' + (18 + i * 44) + '" x2="280" y2="' + (18 + i * 44) + '" stroke="currentColor" stroke-width="2"/>').join('') + '<g fill="none" stroke="currentColor" stroke-width="2"><path d="M222 18q30 22 0 44" stroke-dasharray="5 3"/><path d="M258 62q30 22 0 44"/><path d="M240 106q30 22 0 44" stroke-dasharray="5 3"/><path d="M280 150q12 28-20 34" /></g><text x="150" y="186" font-size="9" fill="currentColor">nét liền: vần chân · đứt: vần lưng (kiểm tra) · solid: end rhyme · dashed: inner</text>');
+  D.art['nv2c'] = () => SV('0 0 360 150', 'Hình vẽ giản lược: một con đường, hai bóng người nhỏ dần và một hàng cây thấp (vẽ lại, không phải hình trong sách) / Simple drawing: a road, two small figures growing distant, a low row of trees (redrawn, not the book’s picture)', '<path d="M20 130 L180 70 L340 130" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M180 70 L180 20" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="70" cy="108" r="6"/><path d="M70 114v14M62 120h16"/><circle cx="270" cy="96" r="4"/><path d="M270 100v10M265 104h10"/></g><g fill="none" stroke="currentColor" stroke-width="2"><path d="M110 78l8-14 8 14zM132 74l8-14 8 14z"/></g>');
+  D.art['nv2d'] = () => SV('0 0 300 150', 'Mưa rơi thành nhiều hàng nghiêng trên mặt nước gợn sóng, như những dây đàn / Slanting rain over rippled water, like zither strings', [0, 1, 2, 3, 4, 5, 6, 7].map((i) => '<line x1="' + (30 + i * 34) + '" y1="10" x2="' + (22 + i * 34) + '" y2="100" stroke="currentColor" stroke-width="' + (i % 2 ? 1.4 : 2.4) + '"/>').join('') + '<path d="M10 118q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 136q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/>');
+  D.art['nv2e'] = () => SV('0 0 360 100', 'Trục thời gian từ thế kỉ XV đến thế kỉ XX với các mốc đánh dấu / A timeline from the 15th to the 20th century with tick marks', '<line x1="20" y1="50" x2="340" y2="50" stroke="currentColor" stroke-width="2.4"/>' + ['XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'].map((c, i) => '<line x1="' + (30 + i * 60) + '" y1="40" x2="' + (30 + i * 60) + '" y2="60" stroke="currentColor" stroke-width="2.4"/><text x="' + (30 + i * 60) + '" y="80" text-anchor="middle" font-size="11" fill="currentColor">' + c + '</text>').join('') + '<circle cx="48" cy="50" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="200" cy="50" r="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 2"/><circle cx="318" cy="50" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>');
+  D.art['nv2f'] = () => SV('0 0 360 200', 'Khung bài phân tích thơ: giới thiệu; nội dung và nghệ thuật; dẫn chứng; liên hệ; khẳng định giá trị / Frame of a poem analysis: introduction; content and art; evidence; connection; affirming the value', [['Giới thiệu bài thơ · Introduction', 8], ['Nội dung, chủ đề · Content and theme', 44], ['Hình thức nghệ thuật · Art and form', 80], ['Liên hệ, mở rộng · Connection', 116], ['Khẳng định giá trị · Closing', 152]].map((x, i) => '<rect x="20" y="' + x[1] + '" width="320" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"' + (i === 3 ? ' stroke-dasharray="5 3"' : '') + '/><text x="180" y="' + (x[1] + 20) + '" text-anchor="middle" font-size="11.5" fill="currentColor" font-weight="700">' + x[0] + '</text>').join(''));
+  /* ======================================================================
+     19. BÀI HỌC BÀI 2 (tr. 39–62): tóm tắt và hướng dẫn do nhóm soạn; không chép thơ, chú thích,
+         câu hỏi hay bài văn mẫu của sách. Trang = số trang in (PDF − 2).
+     ====================================================================== */
+  const TOPIC2 = { label: 'Chủ đề', labelEn: 'Theme', number: '2', vi: 'Những cung bậc tâm trạng', en: 'Shades of Feeling' };
+  const VOC2 = (keys) => ({ t: 'vocab', title: { vi: 'Từ vựng trong phần này', en: 'Words to gather from this passage' }, hint: 'Bấm vào từ để xem ví dụ, bấm loa để nghe.', keys: keys.map(gk2) });
+  const QUIZ2 = (sec) => ({ t: 'quiz', title: { vi: 'Tự kiểm tra', en: 'Self-check' }, items: poolBy2(sec) });
+  D.lessons['nv9t1-bai2'] = {
+    gradeId: 9, number: '2', book: 'Ngữ văn 9, tập một', title: { vi: 'Những cung bậc tâm trạng', en: 'Shades of Feeling' }, topic: TOPIC2,
+    spreadLabels: ['Mở đầu', 'Tri thức ngữ văn; Nỗi niềm chinh phụ (1)', 'Nỗi niềm chinh phụ (2); Sau khi đọc', 'Viết kết nối; Chơi chữ', 'Tiếng đàn mưa', 'Điệp thanh, điệp vần; Một thể thơ (1)', 'Một thể thơ độc đáo (2)', 'Viết; Bài tham khảo (1)', 'Bài tham khảo (2)', 'Trước khi viết; Dàn ý', 'Chỉnh sửa; Nói và nghe', 'Củng cố; Thực hành đọc (1)', 'Thực hành đọc (2)'],
+    pages: [
+      pg(39, [{ t: 'banner' }, GOALS([['Nhận biết và phân tích đặc điểm của thơ song thất lục bát: số tiếng, vần, nhịp, bằng – trắc.', 'Learn to recognise and analyse the traits of seven-seven-six-eight verse: syllables, rhyme, rhythm, level–oblique tones.'], ['Hiểu nội dung, cảm xúc và chủ đề của những bài thơ trữ tình.', 'Understand the content, feeling and theme of lyric poems.'], ['Nhận biết và hiểu tác dụng của chơi chữ.', 'Recognise wordplay and understand what it does.'], ['Nhận biết và hiểu tác dụng của điệp thanh, điệp vần.', 'Recognise tonal and rhyme repetition and grasp their effect.'], ['Viết bài văn phân tích một tác phẩm thơ.', 'Write an essay analysing a poem.'], ['Thảo luận về một vấn đề trong đời sống.', 'Discuss an issue from real life.'], ['Biết yêu quý những cung bậc cảm xúc, tâm trạng của con người.', 'Come to value the many shades of human feeling.']]), P('Đề từ của bài, theo bản in: “Nỗi riêng lớp lớp sóng dồi.” (Nguyễn Du; kiểm tra nguồn trong sách).', 'The epigraph, as printed: “Nỗi riêng lớp lớp sóng dồi.” (Nguyễn Du; check the source in the book).'), P('Bài này đưa em đi qua nhiều tâm trạng trong thơ: nỗi nhớ chờ chồng, nỗi buồn người xa xứ, nỗi sầu oán nơi cung cấm. Cả ba đều dùng thể song thất lục bát, nên ta học luật của thể thơ trước rồi mới đọc.', 'This lesson walks through several moods in verse: a wife’s waiting, an exile’s sadness, a palace woman’s resentment. All three use the seven-seven-six-eight form, so we learn its rules first and then read.'), SUM([['Học luật khổ thơ: 7 – 7 – 6 – 8 tiếng.', 'Learn the stanza rule: 7–7–6–8 syllables.'], ['Đọc ba văn bản, tìm hiểu hai nội dung tiếng Việt, rồi viết và thảo luận.', 'Read three texts, study two language points, then write and discuss.']])]),
+      pg(40, [H2('', 'Tri thức ngữ văn', 'Literary knowledge'), KEY('Thơ song thất lục bát (tóm tắt)', 'Seven-seven-six-eight verse (in brief)', [['Mỗi khổ có bốn câu: hai câu thất (7 tiếng), một câu lục (6 tiếng), một câu bát (8 tiếng).', 'Each stanza has four lines: two sevens, a six and an eight.'], ['Bảng luật (đối chiếu với bảng ở tr. 40): thất 1 tiếng 5 bằng, 7 trắc; thất 2 tiếng 3 bằng, 5 trắc, 7 bằng; lục tiếng 2 bằng, 4 trắc, 6 bằng; bát tiếng 2 bằng, 4 trắc, 6 bằng, 8 bằng. Ô tự do là “–”; ô vàng là không có tiếng.', 'The table (check it against p. 40): first seven 5 level, 7 oblique; second seven 3 level, 5 oblique, 7 level; six 2 level, 4 oblique, 6 level; eight 2 level, 4 oblique, 6 level, 8 level. “–” is free; a yellow cell holds no syllable.'], ['Vần: tiếng 7 thất 1 – tiếng 5 thất 2 (trắc); tiếng 7 thất 2 – tiếng 6 lục (bằng); tiếng 6 lục – tiếng 6 bát (bằng); tiếng 8 bát nối sang tiếng 5 thất 1 khổ sau. Gọi “vần lưng/vần chân” đối chiếu sách (kiểm tra).', 'Rhyme: first-seven syllable 7 with second-seven syllable 5 (oblique); second-seven 7 with the six’s 6 (level); the six’s 6 with the eight’s 6 (level); the eight’s 8 links to syllable 5 of the next stanza’s first seven. Check the “inner/end” names with the book.'], ['Nhịp thường: câu thất 3/4 hoặc 3/2/2; lục 2/2/2; bát 2/2/2/2 hoặc 4/4.', 'Usual rhythm: seven 3/4 or 3/2/2; six 2/2/2; eight 2/2/2/2 or 4/4.']]), FIGB('nv2a', '2.1', 'Bảng luật một khổ thơ (hình tự vẽ)', 'The rule table of one stanza (our own drawing)'), SIM('w2-1'), SIM('w2-2'), VOC2(['stlb-verse', 'line-7', 'line-6', 'line-8', 'stanza', 'prosody', 'rhyme', 'end-rhyme', 'inner-rhyme', 'level-tone', 'oblique-tone', 'tone', 'rhythm-break', 'musicality'])]),
+      pg(41, [FIGB('nv2b', '2.2', 'Chuỗi vần của khổ thơ (hình tự vẽ)', 'The rhyme chain of a stanza (our own drawing)'), SIM('w2-3'), SIM('w2-4'), H2('', 'Văn bản 1 · Nỗi niềm chinh phụ', 'Text 1 · The soldier’s wife’s sorrow'), SRC('trích Chinh phụ ngâm, nguyên tác Đặng Trần Côn, bản dịch Đoàn Thị Điểm (?), trong Những khúc ngâm chọn lọc, tập I, Lương Văn Đang – Nguyễn Thạch Giang – Nguyễn Lộc, NXB Giáo dục, 1994, tr. 41–42', 'extract of Chinh phụ ngâm, original by Đặng Trần Côn, verse translation attributed to Đoàn Thị Điểm (?), in Selected Laments, vol. I, ed. Lương Văn Đang, Nguyễn Thạch Giang, Nguyễn Lộc, Education Publishing House, 1994, pp. 41–42'), SUMP('đoạn trích có 24 câu (6 khổ) kể nỗi niềm người vợ có chồng ra trận. Mở đầu là cảnh tiễn biệt; những khổ sau là nỗi nhớ, lẻ loi, mong ngóng và lo âu của người ở lại.', 'the extract has 24 lines (6 stanzas) telling the sorrow of a wife whose husband has gone to war. It opens with a parting and goes on to her longing, loneliness, hope and fear.'), RMN('n41a'), SIM('w2-6')]),
+      pg(42, [RMN('n42a'), P('Những từ ngữ nói về cảm xúc, về cảnh vật và về thời gian chờ đợi giúp ta thấy nỗi niềm người chinh phụ đậm dần. Chú thích của sách giải nghĩa các điển cố và địa danh; em đọc ở cuối trang trong sách.', 'Words of feeling, scenery and the long wait make the wife’s sorrow deepen. The book’s notes explain the allusions and places; read them at the foot of the page in the book.'), SIM('w2-9'), RMN('n42b')]),
+      pg(43, [P('Phần Sau khi đọc giới thiệu hai tên tuổi: Đặng Trần Côn (đầu thế kỉ XVIII, đỗ Hương cống) viết nguyên tác bằng chữ Hán; bản diễn Nôm theo song thất lục bát thường được gán cho Đoàn Thị Điểm (1705–1748), còn tranh luận nên mang dấu “(?)”.', 'The After-reading part names two figures: Đặng Trần Côn (early 18th century, a provincial laureate) wrote the Chinese original; the Nôm verse version in seven-seven-six-eight is usually attributed to Đoàn Thị Điểm (1705–1748), which remains disputed, hence the “(?)”.'), SIM('w2-7'), VOC2(['soldiers-wife', 'soldier', 'lament', 'original-text', 'translation']), QUIZ2('b2vb1')]),
+      pg(44, [SIM('w2-8'), P('Mục Viết kết nối với đọc yêu cầu viết một đoạn 7–9 câu về cảm xúc của người chinh phụ; em dùng ô viết ở W2.9.', 'The “Writing linked to reading” task asks for a paragraph of 7–9 sentences on the wife’s feelings; use the writing box in W2.9.'), H2('', 'Thực hành tiếng Việt · Chơi chữ', 'Language practice · Wordplay'), KEY('Một số cách chơi chữ (tóm tắt)', 'Common kinds of wordplay (in brief)', [['Dùng từ đồng âm: cùng âm, khác nghĩa.', 'Homophones: the same sound, different senses.'], ['Dùng từ gần âm (trại âm).', 'Near-sounding words.'], ['Nói lái: đổi vần và thanh giữa hai tiếng.', 'Spoonerism: swap rime and tone of two syllables.'], ['Dùng cách điệp âm, và các lối khác (kiểm tra với sách).', 'Alliteration and other ways (check the book).']]), SIM('w2-10')]),
+      pg(45, [P('Bài tập 1 của sách có chín tình huống (a, b, c, d, e, g, h, i, k) lấy từ tục ngữ, ca dao và câu đối; em làm trong sách. Ứng dụng có bài tập tự soạn cùng loại ở W2.10 và W2.5.', 'Exercise 1 in the book has nine cases (a, b, c, d, e, g, h, i, k) from proverbs, folk verse and couplets; do them in the book. The app has own exercises of the same kind in W2.10 and W2.5.'), SIM('w2-5'), VOC2(['wordplay', 'homophone', 'near-sound', 'spoonerism']), QUIZ2('b2tv1')]),
+      pg(46, [H2('', 'Văn bản 2 · Tiếng đàn mưa', 'Text 2 · Tiếng đàn mưa'), SRC('Bích Khê, Tiếng đàn mưa, trong Thơ Bích Khê, NXB Tổng hợp Đồng Nai, 2006, tr. 137–138', 'Bích Khê, “Tiếng đàn mưa”, in Poems of Bích Khê, Đồng Nai General Publishing House, 2006, pp. 137–138'), SUMP('bài thơ có 4 khổ (16 câu), nhìn mưa như tiếng đàn và cho mưa rơi khắp nơi; người khách tha hương nghe tiếng mưa mà rơi lệ.', 'the poem has 4 stanzas (16 lines); it hears rain as the music of a zither, lets it fall everywhere, and an exile weeps at its sound.'), FIGB('nv2d', '2.3', 'Mưa như dây đàn (hình tự vẽ)', 'Rain like zither strings (our own drawing)'), RMN('n46a'), RMN('n46b'), RMN('n46c'), RMN('n46d'), SIM('w2-11'), VOC2(['exile-guest', 'dominant-feeling', 'mood'])]),
+      pg(47, [P('Phần Sau khi đọc: Bích Khê (1916–1946, quê Quảng Ngãi) có các tập Tinh huyết, Mấy dòng thơ cũ, Tinh hoa; Tiếng đàn mưa sáng tác 1938–1944 và in trong Tinh hoa (kiểm tra). Em đọc sách để thấy hình ảnh tác giả; ứng dụng không vẽ chân dung.', 'After reading: Bích Khê (1916–1946, from Quảng Ngãi) left the collections Tinh huyết, Mấy dòng thơ cũ and Tinh hoa; “Tiếng đàn mưa” was written 1938–1944 and printed in Tinh hoa (to check). See the book for the author’s likeness; the app draws no portrait.'), SIM('w2-12'), SIM('w2-13'), QUIZ2('b2vb2')]),
+      pg(48, [H2('', 'Thực hành tiếng Việt · Điệp thanh, điệp vần', 'Language practice · Tonal and rhyme repetition'), KEY('Điệp thanh, điệp vần (tóm tắt)', 'Tonal and rhyme repetition (in brief)', [['Điệp thanh: lặp lại thanh bằng hoặc thanh trắc ở nhiều tiếng, nhiều nhóm tiếng.', 'Tonal repetition: repeating level or oblique tones over many syllables or groups.'], ['Điệp vần: lặp lại nhiều tiếng cùng vần, ở vị trí gieo vần hoặc không gieo vần.', 'Rhyme repetition: many syllables sharing a rime, in rhyming or non-rhyming positions.'], ['Tác dụng: tăng nhạc tính, gợi âm hưởng êm hay sắc, nhấn mạnh cảm xúc.', 'Effect: more music, a soft or sharp sound, stress on feeling.']]), SIM('w2-14'), VOC2(['tonal-repetition', 'rhyme-repetition', 'antithesis']), QUIZ2('b2tv2')]),
+      pg(49, [H2('', 'Văn bản 3 · Một thể thơ độc đáo của người Việt', 'Text 3 · A distinctive verse form of the Vietnamese'), SRC('Dương Lâm An, tạp chí Văn học và Tuổi trẻ, tháng 9/2023', 'Dương Lâm An, Văn học và Tuổi trẻ magazine, September 2023'), SUMP('bài báo kể lại sự hình thành và phát triển của song thất lục bát: từ những thử nghiệm sớm (khoảng thế kỉ XV–XVI) đến thời kì hưng thịnh với các khúc ngâm.', 'the article traces how the form arose and grew: from early experiments (about the 15th–16th century) to its heyday in the laments.'), P('Có một tác phẩm trong bài, theo bản scan, tên ghi “Đại nghĩ…” còn đề “Đại nghĩa…” trong đề cương; em kiểm tra tên đúng ở bản in.', 'One work in the article appears in the scan as “Đại nghĩ…”, while the brief writes “Đại nghĩa…”; check the right title in the print.'), FIGB('nv2e', '2.4', 'Trục thế kỉ XV – XX (hình tự vẽ)', 'A timeline from the 15th to the 20th century (our own drawing)'), SIM('w2-15')]),
+      pg(50, [P('Bài báo chỉ ra mật độ gieo vần rất dày (trung bình cứ vài tiếng có một tiếng gieo vần) và kể các khúc ngâm tiêu biểu: Chinh phụ ngâm, Cung oán ngâm khúc (Nguyễn Gia Thiều, 1741–1798), Ai tư vãn (Lê Ngọc Hân, 1770–1799)…', 'The article stresses how dense the rhyming is (a rhyming syllable every few syllables on average) and lists key laments: Chinh phụ ngâm, Cung oán ngâm khúc (Nguyễn Gia Thiều, 1741–1798), Ai tư vãn (Lê Ngọc Hân, 1770–1799)…'), SIM('w2-16')]),
+      pg(51, [P('Ngoài khúc ngâm, thể thơ còn dùng trong ca trù, văn tế (Văn tế thập loại chúng sinh – Nguyễn Du, 1765–1820), thơ (Khóc Dương Khuê – Nguyễn Khuyến, 1835–1909) và sang thế kỉ XX qua nhiều nhà thơ. Tác giả cho đây là một thể thơ đặc sắc do người Việt sáng tạo.', 'Beyond the laments, the form serves ca trù, the funeral ode (“Văn tế thập loại chúng sinh”, Nguyễn Du 1765–1820), poems (“Khóc Dương Khuê”, Nguyễn Khuyến 1835–1909) and many 20th-century poets. The author calls it a distinctive form made by the Vietnamese.'), SIM('w2-17')]),
+      pg(52, [QUIZ2('b2vb3'), H2('', 'Viết · Phân tích một tác phẩm thơ', 'Writing · Analysing a poem'), P('Phần Viết nêu năm yêu cầu cho bài phân tích thơ (em đối chiếu ở tr. 52): giới thiệu bài thơ, nêu nội dung chủ đề, nêu đặc điểm hình thức, phân tích theo bố cục và dẫn chứng đúng, diễn đạt rõ.', 'The Writing part lists five requirements for a poem analysis (check on p. 52): introduce the poem, state content and theme, state formal traits, analyse by structure with fitting evidence, and write clearly.')]),
+      pg(53, [H2('', 'Bài tham khảo · Hồn tôi vang tiếng trống trường', 'The sample · “My soul rings with the school drum”'), SRC('bài viết của nhóm biên soạn phân tích bài thơ Trưa vắng (Hồ Dzếnh), thơ in trong Quê ngoại, NXB Hội Nhà văn, 1996, tr. 62–63', 'a piece by the editors analysing the poem “Trưa vắng” (Hồ Dzếnh), printed in Quê ngoại, Writers’ Association Publishing House, 1996, pp. 62–63'), P('Bài mẫu phân tích một bài thơ năm khổ, mỗi phần có nhãn bên lề (sáu nhãn). Ứng dụng không chép bài mẫu hay bài thơ; em đọc trong sách.', 'The sample analyses a poem of five stanzas, each part with a margin label (six labels). The app copies neither the sample nor the poem; read them in the book.'), FIGB('nv2f', '2.5', 'Khung bài phân tích thơ (hình tự vẽ)', 'The frame of a poem analysis (our own drawing)'), SIM('w2-18')]),
+      pg(54, [P('Trang 54 mang các nhãn nội dung – chủ đề, hình thức nghệ thuật và tác dụng của thể thơ, các phần theo bố cục. Em chú ý cách bài mẫu gắn nhận xét về nội dung với nhận xét về nghệ thuật trong cùng một nhóm câu.', 'Page 54 carries the labels for content and theme, artistic form and the effect of the verse form, and the parts by structure. Notice how the sample ties remarks on content to remarks on art within one group of lines.'), SIM('w2-19')]),
+      pg(55, [P('Trang 55 có nhãn liên hệ, mở rộng: nối bài thơ với một bài khác hay với trải nghiệm của người đọc.', 'Page 55 carries the label for connection and widening: tying the poem to another or to the reader’s own experience.'), SIM('w2-21')]),
+      pg(56, [P('Trang 56 có nhãn khẳng định giá trị bài thơ, rồi sang phần Thực hành viết: chọn đề tài (sách gợi ý một số bài), nêu mục đích viết và người đọc, tìm ý.', 'Page 56 has the closing label affirming the poem’s value, then the writing practice: choose a topic (the book suggests several poems), state your purpose and reader, gather ideas.'), SIM('w2-22'), VOC2(['literary-analysis', 'analytic-essay', 'theme-content', 'art-form'])]),
+      pg(57, [P('Tìm ý: nỗi niềm chủ đạo của bài; yếu tố nghệ thuật gồm thể thơ, từ ngữ biểu cảm, điệp thanh, điệp vần, so sánh, ẩn dụ. Lập dàn ý gồm mở bài, thân bài, kết bài; nên kết hợp nội dung và nghệ thuật trong cùng nhóm câu.', 'Gathering ideas: the poem’s chief feeling; art includes verse form, expressive words, tonal and rhyme repetition, simile, metaphor. The outline holds opening, body and closing; join content and art within the same group of lines.'), SIM('w2-20')]),
+      pg(58, [P('Chỉnh sửa bài viết theo bảng yêu cầu của sách: kiểm tra việc triển khai dàn ý (đủ ý, đã phân tích nội dung lẫn nghệ thuật, đặc biệt là đặc điểm của thể thơ, cân đối dung lượng) và rà soát lỗi chính tả, diễn đạt.', 'Revise by the book’s table: check how the outline was carried out (complete ideas, both content and art covered, especially the verse form, balanced length) and scan for spelling and wording faults.'), SIM('w2-23'), QUIZ2('b2viet'), H2('', 'Nói và nghe · Thảo luận về một vấn đề', 'Speaking and listening · Discussing an issue'), SIM('w2-24')]),
+      pg(59, [P('Chuẩn bị thảo luận: phân công người chủ trì và thư kí, thống nhất nguyên tắc (nói ngắn gọn, không lặp ý, nối tiếp ý bạn, nghe tôn trọng không ngắt lời). Sau buổi thảo luận, nhóm nhận xét theo phiếu.', 'Prepare: assign a chair and a secretary and agree the rules (be brief, do not repeat, build on others, listen respectfully without interrupting). Afterwards the group gives feedback with a sheet.'), SIM('w2-25'), SIM('w2-26'), VOC2(['group-discussion', 'chair', 'secretary', 'minutes']), QUIZ2('b2noi'), H2('', 'Củng cố, mở rộng', 'Review and going further'), SIM('w2-27')]),
+      pg(60, [P('Các câu hỏi củng cố nhắc nhìn lại điểm chung của hai nỗi niềm (người chinh phụ, khách tha hương), điều làm thể thơ giàu sức biểu đạt cảm xúc, việc tìm đọc thơ song thất lục bát về người phụ nữ, và việc chọn một tác phẩm để phân tích (mở rộng).', 'The review questions ask you to revisit what the two sorrows share (the wife, the exile), what makes the form so expressive, to find verse in the form on women, and to choose a work to analyse (an extension).'), SIM('w2-28'), H2('', 'Thực hành đọc · Nỗi sầu oán của người cung nữ', 'Reading practice · The palace woman’s resentment'), SRC('trích Cung oán ngâm khúc, Nguyễn Gia Thiều, Những khúc ngâm chọn lọc, tập I, tr. 153–156', 'extract of Cung oán ngâm khúc, Nguyễn Gia Thiều, Selected Laments vol. I, pp. 153–156'), P('Theo chú thích của sách: đoạn trích gồm câu 209–244 của tác phẩm 356 câu; người cung nữ tài sắc được sủng ái rồi bị lạnh nhạt, oán trách và muốn thoát nhưng bị giam hãm. Đoạn có 36 câu (9 khổ).', 'By the book’s note: the extract is lines 209–244 of a 356-line work; a gifted, beautiful palace woman is favoured then neglected, resents it and wants to flee but is confined. The extract has 36 lines (9 stanzas).'), VOC2(['palace-maiden'])]),
+      pg(61, [P('Ba lưu ý khi đọc: đặc điểm thể song thất lục bát trong đoạn trích, nội dung và chủ đề, nét nghệ thuật. Chú thích nêu nhiều điển tích và hình ảnh cung đình; em tra trong sách.', 'Three things to watch: the traits of the form, the content and theme, and the art. The notes list many allusions and palace images; look them up in the book.'), SIM('w2-29')]),
+      pg(62, [P('Trang cuối của Bài 2 có 14 câu và năm chú thích (nguồn in: Những khúc ngâm chọn lọc, tập I, tr. 153–156). Hết Bài 2; Bài 3 bắt đầu ở tr. 63 (kiểm tra).', 'The last page of Lesson 2 holds 14 lines and five notes (printed source: Selected Laments vol. I, pp. 153–156). Lesson 2 ends here; Lesson 3 begins on the next page (to check).'), QUIZ2('b2cc')])
+    ]
+  };
+  D.lessons['nv9t1-bai2-on'] = {
+    gradeId: 9, number: 'ÔT', book: 'Ngữ văn 9, tập một', title: { vi: 'Ôn tập và kiểm tra Bài 2', en: 'Lesson 2: review and test' }, topic: TOPIC2,
+    spreadLabels: ['Ôn tập; Luyện tập', 'Kiểm tra nhanh; Phòng tổng kết'],
+    pages: [
+      { number: 2001, blocks: [{ t: 'banner' }, P('Ôn theo từng phần của Bài 2, kèm bài luyện tập do máy sinh ra từ những khổ thơ tự soạn.', 'Review part by part, with machine-generated drills built from self-composed stanzas.'), SIM('w2-review'), SIM('w2-practice')] },
+      { number: 2002, blocks: [P('Bài kiểm tra nhanh 15 câu lấy từ các phần của Bài 2. Bấm “Đề khác” để đổi bộ câu.', 'A quick fifteen-question test drawn from the parts of Lesson 2. Press “New set” for fresh questions.'), SIM('w2-test'), SIM('w2-30')] }
+    ]
+  };
+  /* ======================================================================
      11. ĐĂNG KÝ: widget, lớp Ngữ văn 9 trong danh mục, xuất API
      ====================================================================== */
   window.LabSims = window.LabSims || {};
@@ -1008,7 +2070,9 @@
     add({ slug: 'muc-luc', number: 'ML', vi: 'Mục lục và Lời nói đầu', en: 'Contents and Preface', content: 'nv9t1-intro' });
     add({ slug: 'bai-1', number: '1', vi: 'Thế giới kì ảo', en: 'The Magical World', content: 'nv9t1-bai1' });
     add({ slug: 'on-bai-1', number: 'ÔT', vi: 'Ôn tập và kiểm tra Bài 1', en: 'Lesson 1 review and test', content: 'nv9t1-bai1-on' });
-    TOC.filter((b) => b.n > 1).forEach((b) => add({ slug: 'bai-' + b.n, number: String(b.n), vi: b.vi, en: b.en, content: 'nv9t1-bai' + b.n }));
+    add({ slug: 'bai-2', number: '2', vi: 'Những cung bậc tâm trạng', en: 'Shades of Feeling', content: 'nv9t1-bai2' });
+    add({ slug: 'on-bai-2', number: 'ÔT', vi: 'Ôn tập và kiểm tra Bài 2', en: 'Lesson 2 review and test', content: 'nv9t1-bai2-on' });
+    TOC.filter((b) => b.n > 2).forEach((b) => add({ slug: 'bai-' + b.n, number: String(b.n), vi: b.vi, en: b.en, content: 'nv9t1-bai' + b.n }));
   })();
 
   const catalogReport = () => {
@@ -1017,16 +2081,18 @@
     return rep;
   };
   /* kiểm tra bản quyền: tìm đoạn trích trong ngoặc kép dài hơn 15 từ trong mọi dữ liệu văn bản của đợt này */
-  const quoteScan = () => [].concat(E.scanQuotes(D.lessons['nv9t1-intro'], 15, 'intro'), E.scanQuotes(D.lessons['nv9t1-bai1'], 15, 'bai1'), E.scanQuotes(D.lessons['nv9t1-bai1-on'], 15, 'on'), E.scanQuotes(NOTES, 15, 'notes'), E.scanQuotes(POOL, 15, 'pool'), E.scanQuotes(NV_GLOSS, 15, 'gloss'), E.scanQuotes(HV, 15, 'hv'), E.scanQuotes(TOC, 15, 'toc'));
-  const failures = E.selfTest();
+  const quoteScan = () => [].concat(E.scanQuotes(D.lessons['nv9t1-intro'], 15, 'intro'), E.scanQuotes(D.lessons['nv9t1-bai1'], 15, 'bai1'), E.scanQuotes(D.lessons['nv9t1-bai1-on'], 15, 'on'), E.scanQuotes(D.lessons['nv9t1-bai2'], 15, 'bai2'), E.scanQuotes(D.lessons['nv9t1-bai2-on'], 15, 'on2'), E.scanQuotes(POOL2, 15, 'pool2'), E.scanQuotes(NV_GLOSS2, 15, 'gloss2'), E.scanQuotes(STZ.map((x) => x.title), 15, 'stz'), E.scanQuotes(NOTES, 15, 'notes'), E.scanQuotes(POOL, 15, 'pool'), E.scanQuotes(NV_GLOSS, 15, 'gloss'), E.scanQuotes(HV, 15, 'hv'), E.scanQuotes(TOC, 15, 'toc'));
+  const failures = E.selfTest().concat(PL.selfTest(STZ, BADS_L) || []);
+  FIG.forEach((f) => { const lines = [f.vi]; if (f.cat === 'dt' && !PL.toneRepeats(lines)[0].runs.length) failures.push('fig-dt:' + f.id); if (f.cat === 'dv' && !PL.rhymeRepeats(lines).length) failures.push('fig-dv:' + f.id); });
   if (failures.length && window.console) console.warn('[nv-lit] selfTest thất bại:', failures);
   window.NvLit = {
-    engine: E, sims: SIMS, version: 'nv9t1-dot1', catalogReport, quoteScan, notes: NOTES, texts: TEXTS, pool: POOL, toc: TOC,
-    glossKeys: () => NV_GLOSS.map((r) => gk(r[0])),
+    engine: E, sims: SIMS, version: 'nv9t1-dot2', catalogReport, quoteScan, notes: NOTES, texts: TEXTS, pool: POOL, pool2: POOL2, poetry: PL, stanzas: STZ, figures: FIG, toc: TOC,
+    glossKeys: () => NV_GLOSS.map((r) => gk(r[0])).concat(NV_GLOSS2.map((r) => gk2(r[0]))),
     hooks: {
       addText: 'Thêm văn bản mới: thêm một phần tử vào TEXTS (id, tiêu đề, tác giả, trang, nguồn như sách in; KHÔNG đặt publicDomain), thêm ghi chú đọc vào NOTES (k = theodoi | dudoan | suyluan | doichieu | hinhdung, page, where, vi, en, hint) rồi dùng RMN(id) trong trang bài học.',
       addLesson: 'Thêm bài mới: tạo D.lessons[“nv9t1-baiN”] = { gradeId: 9, number: “N”, topic, pages:[{ number, blocks }] } (số trang = trang in của sách) và để catalog trỏ tới khoá đó trong registerGrade.',
-      bai2: 'Bài 2 (tr. 39+): thơ song thất lục bát cần lit-lab riêng: đếm âm tiết (7–7–6–8), kiểm tra vần lưng, vần chân và nhịp; thêm E.countSyllables, E.rhymeCheck vào engine rồi viết widget W2.x tương ứng.',
+      bai2: 'Bài 2 (tr. 39–62) đã có. Thêm khổ thơ mẫu: thêm {id,title:[vi,en],lines:[4 dòng 7-7-6-8]} vào STZ (c13) — selfTest dùng PL.analyzeStanza nên khổ sai luật làm test thất bại. Thêm biện pháp tu từ: thêm vào FIG (cat cw|dt|dv, sub) hoặc FIGSUB. Thêm thể thơ mới: khai báo hình dạng và bảng B–T trong PL.SHAPE/PL.LINKS (c12) rồi viết widget dùng PL.analyzeStanza.',
+      bai3: 'Bài 3 (PDF 65+): truyện thơ Nôm. Cần công cụ phân biệt lời người kể chuyện, lời nhân vật (đối thoại, độc thoại) và vài nét về chữ Nôm so với chữ quốc ngữ; thêm D.lessons[“nv9t1-bai3”] và các widget W3.x.',
       publicDomain: 'Ứng dụng không đặt cờ publicDomain cho văn bản nào; người phụ trách quyết định sau khi kiểm tra bản quyền (xem TEXTS[].note).'
     }
   };
