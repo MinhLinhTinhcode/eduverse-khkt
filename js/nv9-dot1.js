@@ -2082,6 +2082,10 @@
   };
   /* kiểm tra bản quyền: tìm đoạn trích trong ngoặc kép dài hơn 15 từ trong mọi dữ liệu văn bản của đợt này */
   const quoteScan = () => [].concat(E.scanQuotes(D.lessons['nv9t1-intro'], 15, 'intro'), E.scanQuotes(D.lessons['nv9t1-bai1'], 15, 'bai1'), E.scanQuotes(D.lessons['nv9t1-bai1-on'], 15, 'on'), E.scanQuotes(D.lessons['nv9t1-bai2'], 15, 'bai2'), E.scanQuotes(D.lessons['nv9t1-bai2-on'], 15, 'on2'), E.scanQuotes(POOL2, 15, 'pool2'), E.scanQuotes(NV_GLOSS2, 15, 'gloss2'), E.scanQuotes(STZ.map((x) => x.title), 15, 'stz'), E.scanQuotes(NOTES, 15, 'notes'), E.scanQuotes(POOL, 15, 'pool'), E.scanQuotes(NV_GLOSS, 15, 'gloss'), E.scanQuotes(HV, 15, 'hv'), E.scanQuotes(TOC, 15, 'toc'));
+  /* Ngữ văn: bỏ các mô phỏng/tương tác, giữ văn bản, ghi chú lề, từ vựng, câu hỏi tự kiểm tra, ôn tập và kiểm tra.
+     Đặt NV_NO_SIMS = false để bật lại toàn bộ widget (mã widget vẫn còn nguyên). */
+  const NV_NO_SIMS = true, KEEP_SIM = /^(nv-rmn-|w1-review$|w1-test$|w2-review$|w2-test$)/;
+  if (NV_NO_SIMS) ['nv9t1-bai1', 'nv9t1-bai1-on', 'nv9t1-bai2', 'nv9t1-bai2-on'].forEach((k) => { (D.lessons[k].pages || []).forEach((pgx) => { pgx.blocks = pgx.blocks.filter((b) => b.t !== 'sim' || KEEP_SIM.test(b.id)); }); });
   const failures = E.selfTest().concat(PL.selfTest(STZ, BADS_L) || []);
   FIG.forEach((f) => { const lines = [f.vi]; if (f.cat === 'dt' && !PL.toneRepeats(lines)[0].runs.length) failures.push('fig-dt:' + f.id); if (f.cat === 'dv' && !PL.rhymeRepeats(lines).length) failures.push('fig-dv:' + f.id); });
   if (failures.length && window.console) console.warn('[nv-lit] selfTest thất bại:', failures);
