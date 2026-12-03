@@ -890,10 +890,10 @@
       '<main id="main" class="home">' +
       '<section class="hero">' +
       '<div class="hero__copy">' +
-      '<h1 class="hero__title"><span class="vi">Học Tin học, Toán, KHTN bằng hai ngôn ngữ</span><span class="en" lang="en">Learn Informatics, Maths and Science in two languages</span></h1>' +
+      '<h1 class="hero__title"><span class="vi">Học Tin học, Toán, KHTN, Ngữ văn bằng hai ngôn ngữ</span><span class="en" lang="en">Learn Informatics, Maths, Science and Literature in two languages</span></h1>' +
       '<p class="hero__lead">EduVerse là học liệu số song ngữ Việt – Anh bám sát sách giáo khoa lớp 9: tiếng Việt ở trên, tiếng Anh ở dưới. Bấm vào từ gạch chân để xem phiên âm, nghĩa theo từng môn và nghe phát âm; làm thí nghiệm ảo và luyện tập ngay trong bài.</p>' +
-      '<div class="hero__cta"><a class="btn btn--primary btn--lg" href="#/lop-9"><span>Vào học Tin học 9</span>' + ICON.right + '</a> <a class="btn btn--lg btn--ghost" href="#/toan-9"><span>Vào học Toán 9</span></a> <a class="btn btn--lg btn--ghost" href="#/khtn-9"><span>Vào học KHTN 9</span></a>' +
-      '<p class="hero__note">Lớp 9 hiện có Toán 9, Khoa học tự nhiên 9 và Tin học 9. Các bài, môn và khối lớp khác đang được cập nhật.</p></div></div>' +
+      '<div class="hero__cta"><a class="btn btn--primary btn--lg" href="#/lop-9"><span>Vào học Tin học 9</span>' + ICON.right + '</a> <a class="btn btn--lg btn--ghost" href="#/toan-9"><span>Vào học Toán 9</span></a> <a class="btn btn--lg btn--ghost" href="#/khtn-9"><span>Vào học KHTN 9</span></a> <a class="btn btn--lg btn--ghost" href="#/nv-9"><span>Vào học Ngữ văn 9</span></a>' +
+      '<p class="hero__note">Lớp 9 hiện có Toán 9, Khoa học tự nhiên 9, Ngữ văn 9 (tập một, Bài 1) và Tin học 9. Các bài, môn và khối lớp khác đang được cập nhật.</p></div></div>' +
       '<div class="demo"><article class="demo__page" aria-label="Một đoạn mẫu trong sách">' +
       '<p class="demo__head"><b>Bài 1</b> Thế giới kĩ thuật số</p>' +
       pair('Thiết bị số nhận, lưu trữ và xử lí thông tin.', 'A {digital} {device|device} can receive, store and {process|process-v} {information}.') +
