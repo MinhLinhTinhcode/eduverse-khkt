@@ -2087,6 +2087,19 @@
   const NV_NO_SIMS = true, KEEP_SIM = /^(w1-review$|w1-test$|w2-review$|w2-test$)/;
   const noteP = (b) => { const n = NOTES.find((x) => 'nv-rmn-' + x.id === b.id); return n ? P('Ghi chú bên lề (tr. ' + n.page + ', ' + n.where[0] + '; ghi chú của ứng dụng, mở sách để đọc đúng đoạn): ' + n.vi, 'Margin note (p. ' + n.page + ', ' + n.where[1] + '; the app’s own note, open the book for the exact passage): ' + n.en) : null; };
   if (NV_NO_SIMS) ['nv9t1-bai1', 'nv9t1-bai1-on', 'nv9t1-bai2', 'nv9t1-bai2-on'].forEach((k) => { (D.lessons[k].pages || []).forEach((pgx) => { pgx.blocks = pgx.blocks.map((b) => (b.t === 'sim' && /^nv-rmn-/.test(b.id) ? noteP(b) : b)).filter((b) => b && (b.t !== 'sim' || KEEP_SIM.test(b.id))); }); });
+  /* Gộp lại các trang đã trống bớt để không còn khoảng trắng lớn (trang đánh số liên tiếp từ trang đầu). */
+  if (NV_NO_SIMS) ['nv9t1-bai1', 'nv9t1-bai2'].forEach((k) => {
+    const L0 = D.lessons[k], first = L0.pages[0].number, all = [];
+    L0.pages.forEach((pgx) => pgx.blocks.forEach((b) => all.push(b)));
+    const len = (b) => JSON.stringify(b, (kk, v) => (kk === 'en' ? undefined : v)).length, pages = [];
+    let cur = [], cl = 0;
+    all.forEach((b) => { const l = len(b); if (cur.length && cl + l > 2600) { pages.push(cur); cur = []; cl = 0; } cur.push(b); cl += l; });
+    if (cur.length) pages.push(cur);
+    L0.pages = pages.map((bl, i) => ({ number: first + i, blocks: bl }));
+    const spreads = [[0]]; for (let i = 1; i < pages.length; i += 2) spreads.push(i + 1 < pages.length ? [i, i + 1] : [i]);
+    let last = 'Mở đầu';
+    L0.spreadLabels = spreads.map((ix) => { const h = []; ix.forEach((i) => pages[i].forEach((b) => { if (b.t === 'h2' && b.vi) h.push(b.vi); })); if (h.length) last = h[0]; return h.length ? h[0] : last + ' (tiếp)'; });
+  });
   const failures = E.selfTest().concat(PL.selfTest(STZ, BADS_L) || []);
   FIG.forEach((f) => { const lines = [f.vi]; if (f.cat === 'dt' && !PL.toneRepeats(lines)[0].runs.length) failures.push('fig-dt:' + f.id); if (f.cat === 'dv' && !PL.rhymeRepeats(lines).length) failures.push('fig-dv:' + f.id); });
   if (failures.length && window.console) console.warn('[nv-lit] selfTest thất bại:', failures);
