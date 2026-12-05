@@ -2088,12 +2088,18 @@
   const noteP = (b) => { const n = NOTES.find((x) => 'nv-rmn-' + x.id === b.id); return n ? P('Ghi chú bên lề (tr. ' + n.page + ', ' + n.where[0] + '; ghi chú của ứng dụng, mở sách để đọc đúng đoạn): ' + n.vi, 'Margin note (p. ' + n.page + ', ' + n.where[1] + '; the app’s own note, open the book for the exact passage): ' + n.en) : null; };
   if (NV_NO_SIMS) ['nv9t1-bai1', 'nv9t1-bai1-on', 'nv9t1-bai2', 'nv9t1-bai2-on'].forEach((k) => { (D.lessons[k].pages || []).forEach((pgx) => { pgx.blocks = pgx.blocks.map((b) => (b.t === 'sim' && /^nv-rmn-/.test(b.id) ? noteP(b) : b)).filter((b) => b && (b.t !== 'sim' || KEEP_SIM.test(b.id))); }); });
   /* Gộp lại các trang đã trống bớt để không còn khoảng trắng lớn (trang đánh số liên tiếp từ trang đầu). */
+  const NV_H = {"nv9t1-bai1": [185, 489, 120, 75, 131, 107, 366, 235, 381, 305, 265, 325, 141, 970, 970, 525, 107, 96, 75, 162, 120, 119, 96, 143, 96, 143, 96, 96, 190, 75, 96, 190, 381, 121, 50, 143, 217, 244, 970, 686, 667, 107, 143, 235, 202, 970, 970, 667, 107, 190, 96, 96, 190, 96, 167, 96, 96, 212, 99, 96, 50, 120, 162, 145, 96, 308, 828, 686, 667, 120, 75, 686, 686, 667, 107, 167, 75, 190, 190, 96, 99, 162, 828, 828, 667, 145, 143, 167, 471, 75, 167, 143, 99, 329, 285, 202, 50, 214, 285, 190, 285, 346, 828, 686, 667, 120, 182, 145, 143, 223, 167, 269, 244, 970, 970, 667, 107, 96, 96, 145, 214, 99, 259, 260, 260, 99, 970, 828, 525, 371], "nv9t1-bai2": [185, 536, 50, 96, 197, 107, 483, 449, 346, 285, 265, 202, 556, 107, 168, 96, 96, 96, 96, 96, 120, 305, 161, 828, 828, 667, 74, 107, 366, 96, 305, 828, 828, 667, 107, 121, 74, 449, 96, 74, 74, 96, 264, 120, 686, 970, 525, 145, 300, 264, 828, 828, 383, 145, 75, 96, 74, 269, 120, 120, 686, 828, 667, 107, 96, 145, 121, 96, 494, 96, 50, 96, 349, 120, 96, 970, 970, 667, 107, 96, 325, 970, 970, 525, 107, 120, 145, 99, 96, 141, 96, 96, 686, 686, 667]}; /*NVH*/
   if (NV_NO_SIMS) ['nv9t1-bai1', 'nv9t1-bai2'].forEach((k) => {
     const L0 = D.lessons[k], first = L0.pages[0].number, all = [];
-    L0.pages.forEach((pgx) => pgx.blocks.forEach((b) => all.push(b)));
-    const len = (b) => JSON.stringify(b, (kk, v) => (kk === 'en' ? undefined : v)).length, pages = [];
+    L0.pages.forEach((pgx) => pgx.blocks.forEach((b) => {
+      if (b.t === 'quiz' && b.items.length > 3) { for (let i = 0; i < b.items.length; i += 3) all.push(Object.assign({}, b, { items: b.items.slice(i, i + 3) })); }
+      else if (b.t === 'vocab' && b.keys.length > 4) { for (let i = 0; i < b.keys.length; i += 4) all.push(Object.assign({}, b, { keys: b.keys.slice(i, i + 4) })); }
+      else all.push(b);
+    }));
+    const H = NV_H[k], est = (b) => JSON.stringify(b, (kk, v) => (kk === 'en' ? undefined : v)).length, ONE = window.NV_ONEBLOCK, pages = [];
     let cur = [], cl = 0;
-    all.forEach((b) => { const l = len(b); if (cur.length && cl + l > 2600) { pages.push(cur); cur = []; cl = 0; } cur.push(b); cl += l; });
+    const hs = all.map((b, ix) => (H && H[ix] ? H[ix] : est(b))), tot = hs.reduce((a, c) => a + c, 0), tgt = tot / Math.max(1, Math.round(tot / 2150));
+    all.forEach((b, ix) => { const l = hs[ix]; if (cur.length && (ONE || (cl + l > tgt && cl + l - tgt > tgt - cl))) { pages.push(cur); cur = []; cl = 0; } cur.push(b); cl += l; });
     if (cur.length) pages.push(cur);
     L0.pages = pages.map((bl, i) => ({ number: first + i, blocks: bl }));
     const spreads = [[0]]; for (let i = 1; i < pages.length; i += 2) spreads.push(i + 1 < pages.length ? [i, i + 1] : [i]);
