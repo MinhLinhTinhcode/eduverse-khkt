@@ -132,11 +132,11 @@
     const content = D.lessons[meta.content];
     const own = lessonKeys(content);
     return '<aside class="ws__side" aria-label="Công cụ học tập">' +
-      '<section class="sw sw--stu"><h2 class="sw__h">Điểm XP của bạn</h2><div data-xpcard>' + xpCard() + '</div></section>' +
-      (window.Review ? stu(window.Review.side(g, meta)) : '') +
       '<section class="sw sw--stu"><h2 class="sw__h">Làm bài nhanh<small class="en" lang="en">Quick quiz</small></h2><div class="qq" data-qq data-qq-content="' + esc(meta.content) + '" data-qq-init></div></section>' +
       '<section class="sw"><h2 class="sw__h">Điều hướng nhanh</h2>' + quickNav(g, meta, content) + '</section>' +
       (window.Classroom ? '<section class="sw sw--stu"><h2 class="sw__h">Bài giáo viên giao</h2>' + window.Classroom.joinForm() + '</section>' : '') +
+      collapse('<section class="sw sw--stu"><h2 class="sw__h">Điểm XP của bạn</h2><div data-xpcard>' + xpCard() + '</div></section>') +
+      (window.Review ? collapse(stu(window.Review.side(g, meta))) : '') +
       (window.Quests ? collapse(stu(window.Quests.side())) : '') +
       '<details class="sw sw--gl"><summary class="sw__h">Tra cứu thuật ngữ<small class="en" lang="en">Glossary</small></summary>' +
       '<input type="search" class="sw__in" data-gsearch placeholder="Gõ tiếng Anh hoặc tiếng Việt" aria-label="Tra cứu thuật ngữ" autocomplete="off">' +
