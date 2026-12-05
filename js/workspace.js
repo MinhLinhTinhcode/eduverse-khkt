@@ -122,21 +122,23 @@
   });
 
   /* ---------- Thanh bên ---------- */
+  /* Mục tra cứu thuật ngữ nằm cuối thanh bên và thu gọn sẵn (ít người dùng); bấm tiêu đề để mở. */
+  (function () { if (document.getElementById('sw-gl-css')) return; const st = document.createElement('style'); st.id = 'sw-gl-css'; st.textContent = '.sw--gl>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;margin:0;list-style-position:inside}.sw--gl[open]>summary{margin-bottom:.6em}'; document.head.appendChild(st); })();
   /* Đánh dấu khối chỉ dành cho học sinh: CSS ẩn khi body[data-role="teacher"]. */
   const stu = (html) => html.replace('<section class="sw">', '<section class="sw sw--stu">');
   function side(g, meta) {
     const content = D.lessons[meta.content];
     const own = lessonKeys(content);
     return '<aside class="ws__side" aria-label="Công cụ học tập">' +
-      '<section class="sw"><h2 class="sw__h">Tra cứu thuật ngữ<small class="en" lang="en">Glossary</small></h2>' +
-      '<input type="search" class="sw__in" data-gsearch placeholder="Gõ tiếng Anh hoặc tiếng Việt" aria-label="Tra cứu thuật ngữ" autocomplete="off">' +
-      '<ul class="gl" data-gresults aria-live="polite">' + glossList(find('', own)) + '</ul></section>' +
       '<section class="sw sw--stu"><h2 class="sw__h">Điểm XP của bạn</h2><div data-xpcard>' + xpCard() + '</div></section>' +
       (window.Quests ? stu(window.Quests.side()) : '') +
       (window.Review ? stu(window.Review.side(g, meta)) : '') +
       '<section class="sw sw--stu"><h2 class="sw__h">Làm bài nhanh<small class="en" lang="en">Quick quiz</small></h2><div class="qq" data-qq data-qq-content="' + esc(meta.content) + '" data-qq-init></div></section>' +
       '<section class="sw"><h2 class="sw__h">Điều hướng nhanh</h2>' + quickNav(g, meta, content) + '</section>' +
       (window.Classroom ? '<section class="sw sw--stu"><h2 class="sw__h">Bài giáo viên giao</h2>' + window.Classroom.joinForm() + '</section>' : '') +
+      '<details class="sw sw--gl"><summary class="sw__h">Tra cứu thuật ngữ<small class="en" lang="en">Glossary</small></summary>' +
+      '<input type="search" class="sw__in" data-gsearch placeholder="Gõ tiếng Anh hoặc tiếng Việt" aria-label="Tra cứu thuật ngữ" autocomplete="off">' +
+      '<ul class="gl" data-gresults aria-live="polite">' + glossList(find('', own)) + '</ul></details>' +
       '</aside>';
   }
 
