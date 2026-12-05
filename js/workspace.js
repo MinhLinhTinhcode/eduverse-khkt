@@ -33,13 +33,23 @@
   /* Thanh tab theo vai trò.
      Học sinh: không có tab giáo viên (trừ khi đang mở đúng địa chỉ đó).
      Giáo viên: tab "Quản lý giáo viên" đứng đầu và nổi bật. */
+  /* Thanh bên bên phải ẩn mặc định; bấm "Công cụ" trên thanh tab để mở (nhớ lựa chọn trên máy). */
+  const TOOLS_KEY = 'eduverse.tools';
+  function toolsOn() { try { return localStorage.getItem(TOOLS_KEY) === '1'; } catch (e) { return false; } }
+  function applyTools() { document.body.dataset.tools = toolsOn() ? '1' : '0'; document.querySelectorAll('[data-tools-toggle]').forEach((b) => b.setAttribute('aria-pressed', toolsOn())); }
+  (function () {
+    if (!document.getElementById('ws-tools-css')) { const st = document.createElement('style'); st.id = 'ws-tools-css'; st.textContent = 'body:not([data-tools="1"]) .ws__side{display:none}body:not([data-tools="1"]) .ws__grid{grid-template-columns:minmax(0,1fr)}.wtab--tools{margin-left:auto;cursor:pointer;font:inherit;min-height:44px}.wtab--tools[aria-pressed="true"]{background:var(--pen-l,#dbe6ff)}@media print{.wtab--tools{display:none}}'; document.head.appendChild(st); }
+    document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('[data-tools-toggle]')) return; try { localStorage.setItem(TOOLS_KEY, toolsOn() ? '0' : '1'); } catch (er) { /* bỏ qua */ } applyTools(); });
+    applyTools();
+  })();
   function tabs(g, meta, active) {
     const teacher = teacherOn();
     const list = TABS.filter((t) => !t.teacher || teacher || t.id === active);
     if (teacher) list.sort((x, y) => (y.teacher ? 1 : 0) - (x.teacher ? 1 : 0));          // sort ổn định: giữ thứ tự các tab còn lại
     return '<div class="wtabs"><nav class="wtabs__nav" aria-label="Các phần của bài học">' + list.map((t) =>
       '<a class="wtab' + (t.id === active ? ' is-active' : '') + (t.teacher ? ' wtab--teacher' : '') + '" href="' + base(g, meta) + t.path + '"' + (t.id === active ? ' aria-current="page"' : '') +
-      (t.teacher ? ' data-tab-teacher' : '') + '><span aria-hidden="true">' + t.ico + '</span> ' + t.vi + '</a>').join('') + '</nav></div>';
+      (t.teacher ? ' data-tab-teacher' : '') + '><span aria-hidden="true">' + t.ico + '</span> ' + t.vi + '</a>').join('') +
+      '<button type="button" class="wtab wtab--tools" data-tools-toggle aria-pressed="' + toolsOn() + '" aria-controls="ws-side">🧰 Công cụ</button></nav></div>';
   }
 
   /* ---------- Thuật ngữ của bài ---------- */
@@ -131,7 +141,7 @@
   function side(g, meta) {
     const content = D.lessons[meta.content];
     const own = lessonKeys(content);
-    return '<aside class="ws__side" aria-label="Công cụ học tập">' +
+    return '<aside class="ws__side" id="ws-side" aria-label="Công cụ học tập">' +
       '<section class="sw sw--stu"><h2 class="sw__h">Làm bài nhanh<small class="en" lang="en">Quick quiz</small></h2><div class="qq" data-qq data-qq-content="' + esc(meta.content) + '" data-qq-init></div></section>' +
       '<section class="sw"><h2 class="sw__h">Điều hướng nhanh</h2>' + quickNav(g, meta, content) + '</section>' +
       (window.Classroom ? '<section class="sw sw--stu"><h2 class="sw__h">Bài giáo viên giao</h2>' + window.Classroom.joinForm() + '</section>' : '') +
