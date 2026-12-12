@@ -93,6 +93,10 @@
 
   const reload = () => { window.location.reload(); };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const AVATARS = ['😀', '😎', '🤓', '🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🚀', '⚡', '🌟', '🎮', '📚', '🔬'];
+  const HUES = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'];
+  const avText = (u) => (u.avatar && AVATARS.indexOf(u.avatar) >= 0 ? u.avatar : initial(u.name));
+  const avHTML = (u, lg) => '<span class="acct__av' + (lg ? ' acct__av--lg' : '') + '"' + (typeof u.hue === 'number' && HUES[u.hue] ? ' style="background:' + HUES[u.hue] + '"' : '') + ' aria-hidden="true">' + esc(avText(u)) + '</span>';
   const initial = (n) => (String(n || '?').trim().split(/\s+/).pop() || '?').charAt(0).toUpperCase();
 
   /* ---------- Khoá tạm khi nhập sai PIN nhiều lần ---------- */
@@ -145,12 +149,42 @@
 
   function logout() { rd(SESSION); }
 
+  /* ---------- Cập nhật hồ sơ ---------- */
+  function updateUser(patch) {
+    if (!current) return false;
+    const all = listUsers().map((u) => (u.username === current.username ? Object.assign({}, u, patch) : u));
+    if (!saveUsers(all)) return false;
+    current = findUser(current.username); return true;
+  }
+  function checkPin(pin) {
+    const left = lockLeft(current.username);
+    if (left) return { ok: false, error: 'Nhập sai nhiều lần. Hãy thử lại sau ' + left + ' giây.' };
+    if (hashPin(String(pin || ''), current.salt, current.username) !== current.hash) { failPin(current.username); return { ok: false, error: 'Mã PIN hiện tại chưa đúng.' }; }
+    okPin(current.username); return { ok: true };
+  }
+  function changePin(oldPin, newPin) {
+    if (!current) return { ok: false, error: 'Chưa đăng nhập.' };
+    const c = checkPin(oldPin); if (!c.ok) return c;
+    if (!PIN_RE.test(String(newPin || ''))) return { ok: false, error: 'Mã PIN mới gồm đúng 4 chữ số.' };
+    const salt = makeSalt();
+    return updateUser({ salt: salt, hash: hashPin(String(newPin), salt, current.username) }) ? { ok: true } : { ok: false, error: 'Không lưu được, trình duyệt đang chặn.' };
+  }
+  function resetProgress() {
+    const u = current; clearData(u.username);
+    const base = { 'sgk.role': u.role, 'sgk.teacher.on': JSON.stringify(u.role === 'teacher'), 'sgk.prog': JSON.stringify({ nick: u.username, xp: 0, days: [], best: {} }) };
+    writeData(u.username, base);
+  }
+  function deleteAccount() {
+    const u = current; saveUsers(listUsers().filter((x) => x.username !== u.username)); clearData(u.username); logout();
+  }
+
   /* ---------- Mã chuyển thiết bị ---------- */
   const b64 = (s) => window.btoa(unescape(encodeURIComponent(s)));
   const unb64 = (s) => decodeURIComponent(escape(window.atob(s)));
   function exportToken() {
     if (!current) return '';
     const u = { username: current.username, name: current.name, role: current.role, salt: current.salt, hash: current.hash };
+    if (current.avatar) u.avatar = current.avatar; if (typeof current.hue === 'number') u.hue = current.hue;
     const d = dataOf(current.username, true);
     const body = { v: 1, t: Date.now(), xp: xpOf(current.username), u: u, d: d };
     body.c = cyrb53(JSON.stringify(u) + JSON.stringify(d), 11);
@@ -174,6 +208,7 @@
     const u = r.body.u, exists = findUser(u.username);
     if (exists && !(opts && opts.overwrite)) return { ok: false, exists: true, username: u.username, error: 'Tài khoản "' + u.username + '" đã có trên máy này.' };
     const acc = { username: u.username, name: String(u.name).slice(0, 50), role: u.role, salt: u.salt, hash: u.hash, created: Date.now() };
+    if (AVATARS.indexOf(u.avatar) >= 0) acc.avatar = u.avatar; if (typeof u.hue === 'number' && HUES[u.hue]) acc.hue = u.hue;
     const all = listUsers().filter((x) => x.username !== acc.username); all.push(acc);
     if (!saveUsers(all)) return { ok: false, error: 'Trình duyệt đang chặn lưu dữ liệu.' };
     clearData(acc.username); writeData(acc.username, r.body.d);
@@ -193,7 +228,7 @@
   function chip(variant) {
     if (!current) return '';
     return '<button type="button" class="acct' + (variant === 'compact' ? ' acct--compact' : '') + '" data-auth-open="profile" aria-haspopup="dialog" title="Hồ sơ và tài khoản">' +
-      '<span class="acct__av" aria-hidden="true">' + esc(initial(current.name)) + '</span>' +
+      avHTML(current) +
       '<span class="acct__t"><b>' + esc(current.name) + '</b><small>' + ROLE_SHORT[current.role] + ' · Cấp ' + levelOf(current.username) + '</small></span></button>';
   }
   function loginButton(variant) {
@@ -221,7 +256,7 @@
     const us = listUsers();
     if (!us.length) return '<p class="auth__hint">Máy này chưa có tài khoản nào. Hãy <button type="button" class="auth__link" data-auth-tab="register">tạo tài khoản mới</button> hoặc <button type="button" class="auth__link" data-auth-tab="restore">khôi phục từ mã</button>.</p>';
     const list = us.map((u, i) => '<label class="auth__acct"><input type="radio" name="auth-who" value="' + esc(u.username) + '"' + (i === 0 ? ' checked' : '') + '>' +
-      '<span class="acct__av" aria-hidden="true">' + esc(initial(u.name)) + '</span><span class="auth__who"><b>' + esc(u.name) + '</b><small>@' + esc(u.username) + ' · ' + ROLE_VI[u.role] + ' · Cấp ' + levelOf(u.username) + '</small></span></label>').join('');
+      avHTML(u) + '<span class="auth__who"><b>' + esc(u.name) + '</b><small>@' + esc(u.username) + ' · ' + ROLE_VI[u.role] + ' · Cấp ' + levelOf(u.username) + '</small></span></label>').join('');
     return '<form class="auth__form" data-auth-login autocomplete="off"><div class="auth__list" role="radiogroup" aria-label="Chọn tài khoản">' + list + '</div>' +
       field('auth-pin', 'Mã PIN (4 chữ số)', '<input id="auth-pin" name="pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off" required>') +
       msg('auth-msg-l') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Đăng nhập</button><button type="button" class="btn btn--ghost" data-auth-close>Dùng với tư cách Khách</button></div></form>';
@@ -243,21 +278,70 @@
       field('auth-code', 'Mã tài khoản', '<textarea id="auth-code" name="code" rows="4" spellcheck="false" autocomplete="off" required></textarea>') +
       msg('auth-msg-s') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Khôi phục</button></div></form>';
   }
-  function panelProfile() {
-    const u = current, token = exportToken();
-    return '<div class="auth__me"><span class="acct__av acct__av--lg" aria-hidden="true">' + esc(initial(u.name)) + '</span>' +
-      '<div><h2 id="auth-title" class="auth__name">' + esc(u.name) + '</h2><p class="auth__sub">@' + esc(u.username) + ' · <span class="auth__role auth__role--' + u.role + '">' + ROLE_VI[u.role] + '</span></p></div></div>' +
-      '<dl class="auth__stats"><div><dt>Cấp độ</dt><dd>' + levelOf(u.username) + '</dd></div><div><dt>Điểm XP</dt><dd>' + xpOf(u.username) + '</dd></div><div><dt>Chế độ</dt><dd>' + ROLE_VI[u.role] + '</dd></div></dl>' +
-      '<section class="auth__sec"><h3>Mã chuyển thiết bị</h3><p class="auth__hint">Sao chép mã này sang điện thoại hoặc máy tính khác, rồi chọn “Khôi phục từ mã” để dùng tiếp. <b>Giữ kín mã</b> như mật khẩu. Mã không chứa khoá API Gemini.</p>' +
+  let ptab = 'me';
+  const PTABS = [['me', '👤 Hồ sơ'], ['badges', '🏅 Thành tích'], ['set', '⚙️ Cài đặt'], ['move', '📲 Chuyển máy']];
+  const fmtDate = (t) => { const d = new Date(t || Date.now()); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); };
+  const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const stat = (n, l, i) => '<div><dt>' + (i ? '<span aria-hidden="true">' + i + '</span> ' : '') + l + '</dt><dd>' + n + '</dd></div>';
+
+  function tabMe(u) {
+    const pr = progOf(u.username), xp = Number(pr.xp) || 0, lv = Math.floor(xp / 100) + 1, into = xp % 100;
+    const days = Array.isArray(pr.days) ? pr.days : [], have = {}; days.forEach((d) => { have[d] = 1; });
+    const st = window.Practice && window.Practice.stats ? window.Practice.stats() : { streak: 0, modes: [] };
+    const tot = window.SRS && window.SRS.totals ? window.SRS.totals() : { reviews: 0, mastered: 0 };
+    const lessons = Object.keys(pr.best || {}).length;
+    const cells = []; const now = new Date();
+    for (let i = 27; i >= 0; i--) { const d = new Date(now); d.setDate(now.getDate() - i); const k = ymd(d); cells.push('<li class="cal__d' + (have[k] ? ' is-on' : '') + (i === 0 ? ' is-today' : '') + '" title="' + k + (have[k] ? ': đã học' : '') + '"></li>'); }
+    const last28 = cells.filter((c) => c.indexOf('is-on') > -1).length;
+    return '<div class="auth__lv"><p class="auth__lvt"><b>Cấp ' + lv + '</b><span>' + into + '/100 XP · còn ' + (100 - into) + ' XP lên cấp ' + (lv + 1) + '</span></p><span class="auth__lvb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + into + '"><i style="width:' + into + '%"></i></span></div>' +
+      '<dl class="auth__stats auth__stats--6">' + stat(xp, 'Điểm XP', '⭐') + stat(st.streak || 0, 'Chuỗi ngày', '🔥') + stat(days.length, 'Ngày đã học', '📅') + stat(lessons, 'Bài đã làm', '📝') + stat(tot.mastered || 0, 'Từ thành thạo', '🧠') + stat(tot.reviews || 0, 'Lượt trả lời từ', '💬') + '</dl>' +
+      '<section class="auth__sec"><h3>28 ngày gần nhất <small>(học ' + last28 + ' ngày)</small></h3><ul class="cal" aria-label="Lịch học 28 ngày">' + cells.join('') + '</ul></section>' +
+      '<p class="auth__hint">Tham gia từ ' + fmtDate(u.created) + '. Dữ liệu chỉ lưu trên trình duyệt này, hãy xuất mã ở tab “Chuyển máy” để sao lưu.</p>';
+  }
+  function tabBadges() {
+    const Q = window.Quests;
+    if (!Q || !Q.badges) return '<p class="auth__hint">Chưa tải được phần huy hiệu.</p>';
+    let have = {}; try { have = JSON.parse(window.localStorage.getItem('sgk.badges') || '{}') || {}; } catch (e) { have = {}; }
+    const n = Q.badges.filter((b) => have[b.id]).length;
+    return '<p class="auth__hint">Đã mở <b>' + n + '/' + Q.badges.length + '</b> huy hiệu. Bấm vào huy hiệu để xem cách mở.</p><ul class="bgrid">' +
+      Q.badges.map((b) => '<li class="bgrid__i' + (have[b.id] ? ' is-on' : '') + '"><span class="bgrid__ico" aria-hidden="true">' + (have[b.id] ? b.ico : '🔒') + '</span><b>' + esc(b.vi) + '</b><small>' + (have[b.id] ? 'Mở ngày ' + esc(have[b.id]) : esc(b.need)) + '</small></li>').join('') + '</ul>';
+  }
+  function tabSet(u) {
+    const soundOn = (() => { try { return window.localStorage.getItem('sgk.sound') !== '0'; } catch (e) { return true; } })();
+    const avs = '<button type="button" class="avp' + (!u.avatar ? ' is-on' : '') + '" data-auth-av="" aria-label="Dùng chữ cái đầu của tên">' + esc(initial(u.name)) + '</button>' +
+      AVATARS.map((a) => '<button type="button" class="avp' + (u.avatar === a ? ' is-on' : '') + '" data-auth-av="' + a + '" aria-label="Ảnh đại diện ' + a + '">' + a + '</button>').join('');
+    const hues = HUES.map((h, i) => '<button type="button" class="hue' + (u.hue === i ? ' is-on' : '') + '" style="background:' + h + '" data-auth-hue="' + i + '" aria-label="Màu ' + (i + 1) + '"></button>').join('');
+    return '<section class="auth__sec auth__sec--first"><h3>Ảnh đại diện</h3><div class="avp__row">' + avs + '</div><div class="avp__row avp__row--c" aria-label="Màu nền">' + hues + '</div></section>' +
+      '<section class="auth__sec"><h3>Tên hiển thị</h3><form class="auth__form" data-auth-rename>' + field('auth-rn', 'Họ và tên', '<input id="auth-rn" name="name" type="text" maxlength="50" value="' + esc(u.name) + '" required>') + msg('auth-msg-n') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Lưu tên</button></div></form></section>' +
+      '<section class="auth__sec"><h3>Đổi mã PIN</h3><form class="auth__form" data-auth-chpin autocomplete="off"><div class="auth__two">' +
+      field('auth-op', 'PIN hiện tại', '<input id="auth-op" name="oldpin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" required>') + field('auth-np', 'PIN mới', '<input id="auth-np" name="newpin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" required>') + '</div>' +
+      msg('auth-msg-p') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Đổi PIN</button></div></form></section>' +
+      '<section class="auth__sec"><h3>Âm thanh</h3><label class="auth__chk"><input type="checkbox" data-auth-sound' + (soundOn ? ' checked' : '') + '><span>Phát âm thanh khi trả lời đúng, sai và khi hoàn thành bài</span></label></section>' +
+      '<section class="auth__sec auth__danger"><h3>Khu vực nguy hiểm</h3><p class="auth__hint">Hai thao tác này không hoàn tác được. Nên xuất mã sao lưu ở tab “Chuyển máy” trước.</p>' +
+      '<form class="auth__form" data-auth-danger autocomplete="off">' + field('auth-dp', 'Nhập PIN để xác nhận', '<input id="auth-dp" name="pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" required>') + msg('auth-msg-d') +
+      '<div class="auth__act"><button type="submit" class="btn btn--ghost btn--sm" value="reset">🧹 Xoá toàn bộ tiến độ</button><button type="submit" class="btn btn--sm auth__del" value="delete">🗑️ Xoá tài khoản</button></div></form></section>';
+  }
+  function tabMove() {
+    const token = exportToken();
+    return '<section class="auth__sec auth__sec--first"><h3>Mã chuyển thiết bị</h3><p class="auth__hint">Sao chép mã này sang điện thoại hoặc máy tính khác, rồi chọn “Khôi phục từ mã” để dùng tiếp. <b>Giữ kín mã</b> như mật khẩu. Mã không chứa khoá API Gemini.</p>' +
       '<div class="auth__act"><button type="button" class="btn btn--ghost btn--sm" data-auth-export>📤 Xuất mã tài khoản</button></div>' +
       '<div data-auth-exportbox hidden><textarea class="auth__code" readonly rows="4" aria-label="Mã tài khoản" data-auth-token>' + esc(token) + '</textarea>' +
       '<div class="auth__act"><button type="button" class="btn btn--primary btn--sm" data-auth-copy>Sao chép mã</button><button type="button" class="btn btn--ghost btn--sm" data-auth-download>Tải về tệp .txt</button></div></div></section>' +
-      '<section class="auth__sec"><h3>Khôi phục từ mã</h3>' + panelRestore() + '</section>' +
+      '<section class="auth__sec"><h3>Khôi phục từ mã</h3>' + panelRestore() + '</section>';
+  }
+  function panelProfile() {
+    const u = current;
+    const body = ptab === 'badges' ? tabBadges() : ptab === 'set' ? tabSet(u) : ptab === 'move' ? tabMove() : tabMe(u);
+    return '<div class="auth__me">' + avHTML(u, true) +
+      '<div><h2 id="auth-title" class="auth__name">' + esc(u.name) + '</h2><p class="auth__sub">@' + esc(u.username) + ' · <span class="auth__role auth__role--' + u.role + '">' + ROLE_VI[u.role] + '</span> · Cấp ' + levelOf(u.username) + '</p></div></div>' +
+      '<div class="auth__tabs auth__tabs--p" role="tablist">' + PTABS.map((t) => '<button type="button" class="auth__tab' + (ptab === t[0] ? ' is-on' : '') + '" role="tab" aria-selected="' + (ptab === t[0]) + '" data-auth-ptab="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>' +
+      '<div class="auth__panel auth__panel--p">' + body + '</div>' +
       '<div class="auth__act auth__act--end"><button type="button" class="btn btn--ghost" data-auth-switch>Đổi tài khoản</button><button type="button" class="btn btn--primary" data-auth-logout>Đăng xuất</button></div>';
   }
 
-  function open(tab) {
+  function open(tab, sub) {
     const d = ensureDialog();
+    if (sub) ptab = sub;
     if (current && tab !== 'login' && tab !== 'register' && tab !== 'restore') tab = 'profile';
     if (current && tab === 'profile') {
       d.innerHTML = '<div class="auth__box">' + closeBtn() + panelProfile() + '</div>';
@@ -267,16 +351,19 @@
         tabsHTML(tab) + '<div class="auth__panel">' + (tab === 'register' ? panelRegister() : tab === 'restore' ? panelRestore() : panelLogin()) + '</div></div>';
     }
     if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
-    const f = d.querySelector('input:not([type=radio]):not([type=checkbox]), textarea, button.auth__tab.is-on');
+    const f = d.querySelector(current && d.querySelector('.auth__tabs--p') ? 'button.auth__tab.is-on' : 'input:not([type=radio]):not([type=checkbox]), textarea, button.auth__tab.is-on');
     if (f && f.focus) { try { f.focus(); } catch (e) { /* bỏ qua */ } }
   }
   const closeBtn = () => '<button type="button" class="auth__x" data-auth-close aria-label="Đóng">×</button>';
   const setMsg = (id, text) => { const m = dlg && dlg.querySelector('#' + id); if (m) m.textContent = text || ''; };
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest ? e.target.closest('[data-auth-open],[data-auth-tab],[data-auth-close],[data-auth-logout],[data-auth-switch],[data-auth-export],[data-auth-copy],[data-auth-download]') : null;
+    const t = e.target.closest ? e.target.closest('[data-auth-open],[data-auth-tab],[data-auth-close],[data-auth-logout],[data-auth-switch],[data-auth-export],[data-auth-copy],[data-auth-download],[data-auth-ptab],[data-auth-av],[data-auth-hue]') : null;
     if (!t) return;
-    if (t.dataset.authOpen !== undefined) { open(t.dataset.authOpen); return; }
+    if (t.dataset.authPtab !== undefined) { open('profile', t.dataset.authPtab); return; }
+    if (t.dataset.authAv !== undefined) { if (updateUser({ avatar: t.dataset.authAv })) { open('profile', 'set'); refreshChips(); } return; }
+    if (t.dataset.authHue !== undefined) { if (updateUser({ hue: Number(t.dataset.authHue) })) { open('profile', 'set'); refreshChips(); } return; }
+    if (t.dataset.authOpen !== undefined) { open(t.dataset.authOpen, t.dataset.authOpen === 'profile' ? 'me' : undefined); return; }
     if (t.dataset.authTab !== undefined) { open(t.dataset.authTab); return; }
     if (t.dataset.authClose !== undefined) { if (dlg) dlg.close(); return; }
     if (t.dataset.authLogout !== undefined) { logout(); reload(); return; }
@@ -306,6 +393,22 @@
       e.preventDefault();
       const r = register({ name: f.elements.name.value, username: f.elements.username.value, role: f.elements.role.value, pin: f.elements.pin.value, migrate: !!(f.elements.migrate && f.elements.migrate.checked) });
       if (r.ok) reload(); else setMsg('auth-msg-r', r.error);
+    } else if (f.matches && f.matches('[data-auth-rename]')) {
+      e.preventDefault();
+      const name = String(f.elements.name.value || '').trim().replace(/\s+/g, ' ');
+      if (name.length < 2 || name.length > 50) { setMsg('auth-msg-n', 'Họ và tên cần từ 2 đến 50 kí tự.'); return; }
+      if (updateUser({ name: name })) { open('profile', 'set'); refreshChips(); notice('Đã lưu tên mới.'); }
+    } else if (f.matches && f.matches('[data-auth-chpin]')) {
+      e.preventDefault();
+      const r = changePin(f.elements.oldpin.value, f.elements.newpin.value);
+      if (r.ok) { open('profile', 'set'); notice('Đã đổi mã PIN. Mã chuyển máy cũ vẫn dùng PIN cũ, hãy xuất lại mã mới.'); }
+      else { setMsg('auth-msg-p', r.error); f.elements.oldpin.value = ''; f.elements.newpin.value = ''; }
+    } else if (f.matches && f.matches('[data-auth-danger]')) {
+      e.preventDefault();
+      const act = e.submitter ? e.submitter.value : '';
+      const c = checkPin(f.elements.pin.value); if (!c.ok) { setMsg('auth-msg-d', c.error); f.elements.pin.value = ''; return; }
+      if (act === 'reset') { if (window.confirm('Xoá toàn bộ điểm XP, tiến độ và huy hiệu của tài khoản này? Không hoàn tác được.')) { resetProgress(); reload(); } }
+      else if (act === 'delete') { if (window.confirm('Xoá hẳn tài khoản “' + current.username + '” cùng toàn bộ dữ liệu trên máy này? Không hoàn tác được.')) { deleteAccount(); reload(); } }
     } else if (f.matches && f.matches('[data-auth-restore]')) {
       e.preventDefault();
       const code = f.elements.code.value, parsed = parseToken(code);
@@ -319,13 +422,21 @@
     }
   });
 
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.matches && e.target.matches('[data-auth-sound]')) { try { window.localStorage.setItem('sgk.sound', e.target.checked ? '1' : '0'); } catch (er) { /* bỏ qua */ } }
+  });
+  /* Vẽ lại thẻ tài khoản trên thanh trên cùng sau khi đổi tên hoặc ảnh. */
+  function refreshChips() {
+    document.querySelectorAll('.acct[data-auth-open]').forEach((el) => { el.outerHTML = chip(el.classList.contains('acct--compact') ? 'compact' : ''); });
+  }
+
   /* Đổi tài khoản ở tab khác: tải lại để dữ liệu khớp. */
   window.addEventListener('storage', (e) => { if (e.key === SESSION) reload(); });
 
   window.Auth = {
     user: () => current, isLoggedIn: () => !!current, users: listUsers,
     register: register, login: login, logout: logout,
-    exportToken: exportToken, importToken: importToken, level: () => (current ? levelOf(current.username) : 0),
+    exportToken: exportToken, importToken: importToken, changePin: changePin, update: updateUser, level: () => (current ? levelOf(current.username) : 0),
     chip: chip, loginButton: loginButton, open: open, notice: notice
   };
 })();
