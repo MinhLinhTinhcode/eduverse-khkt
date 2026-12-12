@@ -45,7 +45,36 @@
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) { /* bỏ qua */ } }
   const level = () => Math.floor(prog.xp / 100) + 1;
   /* Báo kết quả của một thuật ngữ cho bộ ôn từ thông minh (review.js). Không có review.js thì bỏ qua. */
-  const mark = (key, ok) => { if (key && window.SRS) window.SRS.grade(key, !!ok); };
+
+  /* ---------- Âm thanh (Web Audio, không cần file); bật/tắt bằng nút 🔊, nhớ lựa chọn ---------- */
+  const SFXK = 'sgk.sound';
+  const sfxOn = () => { try { return window.localStorage.getItem(SFXK) !== '0'; } catch (e) { return true; } };
+  let actx = null;
+  function tone(f, t0, dur, type, vol) {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function sfx(name) {
+    if (!sfxOn()) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      actx = actx || new AC(); if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime;
+      if (name === 'ok') { tone(660, t, 0.12); tone(880, t + 0.09, 0.2); }
+      else if (name === 'bad') { tone(220, t, 0.18, 'sawtooth', 0.08); tone(165, t + 0.12, 0.25, 'sawtooth', 0.08); }
+      else if (name === 'done') { [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.11, 0.25, 'triangle', 0.14)); }
+    } catch (e) { /* trình duyệt chặn âm thanh thì bỏ qua */ }
+  }
+  const sfxBtn = () => '<button type="button" class="sfxbtn" data-sfx aria-pressed="' + sfxOn() + '" aria-label="Bật hoặc tắt âm thanh">' + (sfxOn() ? '🔊' : '🔇') + '</button>';
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-sfx]'); if (!b) return;
+    try { window.localStorage.setItem(SFXK, sfxOn() ? '0' : '1'); } catch (er) { /* bỏ qua */ }
+    document.querySelectorAll('[data-sfx]').forEach((x) => { x.textContent = sfxOn() ? '🔊' : '🔇'; x.setAttribute('aria-pressed', String(sfxOn())); });
+    sfx('ok');
+  });
+  const mark = (key, ok) => { sfx(ok ? 'ok' : 'bad'); if (key && window.SRS) window.SRS.grade(key, !!ok); };
   function streak() {
     const set = {}; prog.days.forEach((d) => { set[d] = true; });
     const d = new Date(); let n = 0;
@@ -57,6 +86,7 @@
 
   /* Cộng XP theo phần điểm TIẾN BỘ so với lần tốt nhất trước (không "cày" bằng làm lại). */
   function record(lessonKey, mode, score, total) {
+    sfx('done');
     const b = (prog.best[lessonKey] = prog.best[lessonKey] || {});
     const old = b[mode] ? b[mode].s : 0;
     const gain = Math.max(0, score - old) * MODES[mode].xp;
@@ -223,7 +253,7 @@
     document.addEventListener('keydown', onKey);
     function ask() {
       const q = qs[i];
-      host.innerHTML = '<div class="prac__bar"><span class="prac__prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + qs.length + '" aria-valuenow="' + i + '"><i style="width:' + (i / qs.length * 100) + '%"></i></span><span class="prac__cnt">' + (i + 1) + '/' + qs.length + '</span></div>' +
+      host.innerHTML = '<div class="prac__bar"><span class="prac__prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + qs.length + '" aria-valuenow="' + i + '"><i style="width:' + (i / qs.length * 100) + '%"></i></span><span class="prac__cnt">' + (i + 1) + '/' + qs.length + '</span>' + sfxBtn() + '</div>' +
         '<div class="prac__q">' + promptHTML(q, i, false) + '</div>' +
         '<div class="q__opts q__opts--2">' + q.options.map((o, oi) => optionHTML(q, o, oi)).join('') + '</div>' +
         '<div class="prac__fb" aria-live="polite"></div>';
@@ -470,7 +500,7 @@
     registerMode(id, def, runner) { MODES[id] = Object.assign({ game: true }, def); RUNNERS[id] = runner; },
     vocabKeys: vocabKeys, build: build, shuffle: shuffle, finish: finishGame, record: record,
     promptHTML: promptHTML, optionHTML: optionHTML, whyHTML: whyHTML, answerText: answerText,
-    isRight: isRight, norm: norm, cheer: cheer, cheerResult: cheerResult,
+    isRight: isRight, norm: norm, cheer: cheer, cheerResult: cheerResult, sfxBtn: sfxBtn,
     /* Trả về { html, mount(root), title } cho một địa chỉ luyện tập. */
     /* ws = true: dùng trong khung hai cột (không in tiêu đề riêng, vì đã có thanh tab). */
     page(g, meta, mode, arg, ws) {

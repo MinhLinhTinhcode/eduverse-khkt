@@ -160,6 +160,114 @@
     ask();
   }
 
+
+  /* Thanh phản hồi đúng/sai ở đáy màn hình (dùng chung kiểu với phần luyện tập). */
+  const fbHTML = (ok, msg, extra, label) => '<div class="fbbar ' + (ok ? 'is-ok' : 'is-bad') + '"><div class="fbbar__in"><div class="fbbar__msg"><p class="prac__verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✔ ' : '✘ ') + esc(msg) + '</p>' + (extra || '') + '</div>' +
+    '<button type="button" class="btn btn--go btn--lg fbbar__btn" data-next>' + label + '</button></div></div>';
+  const meaningRow = (k) => '<p class="gm__mean"><span lang="en"><b>' + esc(word(k)) + '</b></span> <span class="ipa">' + esc(GLOSS[k].ipa || '') + '</span> = ' + esc(GLOSS[k].vi) + '</p>';
+
+  /* ---------------------------------------------------------------- Nghe và chọn từ */
+  function runListen(host, ctx) {
+    const all = termsOf(ctx);
+    if (all.length < MIN_TERMS) { tooFew(host); return; }
+    const keys = P.shuffle(all).slice(0, 6), n = keys.length;
+    let i = 0, right = 0, combo = 0, answered = false;
+    function onKey(e) {
+      if (!host.isConnected) { document.removeEventListener('keydown', onKey); return; }
+      const nx = $('[data-next]', host);
+      if (e.key === 'Enter' && nx) { e.preventDefault(); nx.click(); return; }
+      if (e.key === 'r' || e.key === 'R') { const s = $('[data-say]', host); if (s) s.click(); return; }
+      const k = Number(e.key);
+      if (k >= 1 && k <= 4) { const o = $$('.opt', host)[k - 1]; if (o && !o.disabled) o.click(); }
+    }
+    document.addEventListener('keydown', onKey);
+    function ask() {
+      answered = false;
+      const k = keys[i];
+      const opts = P.shuffle([k].concat(P.shuffle(all.filter((x) => x !== k)).slice(0, 3)));
+      const ans = opts.indexOf(k);
+      host.innerHTML = '<div class="prac__bar"><span class="prac__prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><i style="width:' + (i / n * 100) + '%"></i></span><span class="prac__cnt">' + (i + 1) + '/' + n + '</span>' + (P.sfxBtn ? P.sfxBtn() : '') + '</div>' +
+        '<div class="prac__q"><p>Nghe và chọn từ bạn nghe được</p><button type="button" class="btn btn--primary btn--lg gm__ear" data-say="' + esc(word(k)) + '" aria-label="Nghe lại">🔊 Nghe lại <kbd>R</kbd></button></div>' +
+        '<div class="q__opts q__opts--2">' + opts.map((o, oi) => '<button type="button" class="opt" data-i="' + oi + '"><span class="opt__k" aria-hidden="true">' + 'ABCD'.charAt(oi) + '</span><span class="opt__body"><span class="vi" lang="en">' + esc(word(o)) + '</span></span><span class="opt__mark" aria-hidden="true"></span></button>').join('') + '</div>' +
+        '<div class="prac__fb" aria-live="polite"></div>';
+      window.setTimeout(() => { const s = $('[data-say]', host); if (s && host.isConnected && !answered) s.click(); }, 350);
+      $$('.opt', host).forEach((o) => o.addEventListener('click', () => {
+        if (answered) return; answered = true;
+        const v = Number(o.dataset.i), ok = v === ans;
+        if (ok) { right++; combo++; } else combo = 0;
+        P.mark(k, ok);
+        $$('.opt', host).forEach((x, xi) => { x.disabled = true; x.classList.toggle('is-right', xi === ans); x.classList.toggle('is-wrong', xi === v && !ok); });
+        $('.prac__fb', host).innerHTML = fbHTML(ok, P.cheer(ok, combo), '<div class="prac__why">' + meaningRow(k) + '</div>', i === n - 1 ? 'XEM KẾT QUẢ' : 'TIẾP TỤC');
+        const nx = $('[data-next]', host); nx.focus({ preventScroll: true });
+        nx.addEventListener('click', () => { i++; if (i < n) { ask(); window.scrollTo(0, 0); } else { document.removeEventListener('keydown', onKey); P.finish(host, ctx, right, n); } });
+      }));
+    }
+    ask();
+  }
+
+  /* ---------------------------------------------------------------- Xếp chữ */
+  function runScramble(host, ctx) {
+    const all = termsOf(ctx).filter((k) => /^[A-Za-z]{4,12}$/.test(word(k)));
+    if (all.length < 3) { tooFew(host); return; }
+    const keys = P.shuffle(all).slice(0, 5), n = keys.length;
+    let i = 0, clean = 0, combo = 0, k, w, tiles, slots, hint, bad, solved;
+    function onKey(e) {
+      if (!host.isConnected) { document.removeEventListener('keydown', onKey); return; }
+      if (solved) { if (e.key === 'Enter') { const nx = $('[data-next]', host); if (nx) { e.preventDefault(); nx.click(); } } return; }
+      if (e.key === 'Backspace') { e.preventDefault(); undo(); return; }
+      if (/^[a-zA-Z]$/.test(e.key)) { const t = tiles.find((x) => !x.used && x.c === e.key.toLowerCase()); if (t) place(t); }
+    }
+    document.addEventListener('keydown', onKey);
+    const scramble = (s) => { let a; let tries = 0; do { a = P.shuffle(s.split('')); tries++; } while (a.join('') === s && tries < 10); return a; };
+    function paint() {
+      $('[data-xc]', host).innerHTML =
+        '<div class="xc__slots" aria-label="Chữ đã xếp">' + w.split('').map((c, si) => '<span class="xc__slot' + (slots[si] ? ' is-on' : '') + (bad ? ' is-bad' : '') + (solved ? ' is-ok' : '') + '">' + (slots[si] ? esc(slots[si].c.toUpperCase()) : '') + '</span>').join('') + '</div>' +
+        '<div class="xc__tiles">' + tiles.map((t) => '<button type="button" class="xc__tile" data-t="' + t.id + '"' + (t.used || solved ? ' disabled' : '') + '>' + esc(t.c.toUpperCase()) + '</button>').join('') + '</div>' +
+        (solved ? '' : '<div class="prac__act"><button type="button" class="btn btn--ghost" data-undo>⌫ Xoá chữ</button><button type="button" class="btn btn--ghost" data-hint' + (hint ? ' disabled' : '') + '>💡 Gợi ý chữ đầu</button></div>');
+    }
+    function place(t) {
+      const si = slots.findIndex((x) => !x); if (si < 0 || t.used || solved) return;
+      t.used = true; slots[si] = t; paint();
+      if (slots.every(Boolean)) check();
+    }
+    function undo() { for (let si = slots.length - 1; si >= 0; si--) { if (slots[si]) { if (hint && si === 0) return; slots[si].used = false; slots[si] = null; break; } } paint(); }
+    function check() {
+      const got = slots.map((x) => x.c).join('');
+      if (got === w.toLowerCase()) {
+        solved = true; const ok = !bad && !hint; if (ok) { clean++; combo++; } else combo = 0;
+        P.mark(k, ok); paint();
+        $('[data-fb]', host).innerHTML = fbHTML(true, ok ? P.cheer(true, combo) : 'Xếp được rồi! Lần sau thử không gợi ý nhé 😉', '<div class="prac__why">' + meaningRow(k) + '</div>', i === n - 1 ? 'XEM KẾT QUẢ' : 'TIẾP TỤC');
+        const nx = $('[data-next]', host); nx.focus({ preventScroll: true });
+        nx.addEventListener('click', () => { i++; if (i < n) { next(); window.scrollTo(0, 0); } else { document.removeEventListener('keydown', onKey); P.finish(host, ctx, clean, n); } });
+      } else {
+        if (!bad) { bad = true; P.mark(k, false); combo = 0; }
+        paint();
+        window.setTimeout(() => { if (!host.isConnected || solved) return; slots.forEach((x, si) => { if (x && !(hint && si === 0)) { x.used = false; slots[si] = null; } }); paint(); }, 650);
+      }
+    }
+    function next() {
+      k = keys[i]; w = word(k).toLowerCase(); bad = false; hint = false; solved = false;
+      tiles = scramble(w).map((c, id) => ({ c: c, id: id, used: false })); slots = w.split('').map(() => null);
+      host.innerHTML = '<div class="prac__bar"><span class="prac__prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><i style="width:' + (i / n * 100) + '%"></i></span><span class="prac__cnt">' + (i + 1) + '/' + n + '</span>' + (P.sfxBtn ? P.sfxBtn() : '') + '</div>' +
+        '<div class="prac__q"><p>Xếp các chữ cái thành từ tiếng Anh có nghĩa:</p><p class="xc__vi"><b>' + esc(GLOSS[k].vi) + '</b></p><p class="prac__note"><span class="ipa">' + esc(GLOSS[k].ipa || '') + '</span> <button type="button" class="btn-icon prac__say" data-say="' + esc(w) + '" aria-label="Nghe phát âm">🔊</button></p></div>' +
+        '<div class="xc" data-xc></div><div class="prac__fb" data-fb aria-live="polite"></div>';
+      paint();
+    }
+    host.addEventListener('click', (e) => {
+      const t = e.target.closest('.xc__tile'); if (t) { const tl = tiles.find((x) => String(x.id) === t.dataset.t); if (tl) place(tl); return; }
+      if (e.target.closest('[data-undo]')) { undo(); return; }
+      if (e.target.closest('[data-hint]') && !hint && !solved) {
+        hint = true;
+        slots.forEach((x, si) => { if (x) { x.used = false; slots[si] = null; } });
+        const t0 = tiles.find((x) => !x.used && x.c === w[0]); if (t0) { t0.used = true; slots[0] = t0; }
+        paint();
+      }
+    });
+    next();
+  }
+
+  P.registerMode('nghe-chon', { vi: 'Nghe và chọn từ', en: 'Listen and choose', note: 'Nghe phát âm rồi chọn đúng từ tiếng Anh. Luyện tai nghe và nhớ mặt chữ.', xp: 2, icon: '🎧' }, runListen);
+  P.registerMode('xep-chu', { vi: 'Xếp chữ', en: 'Word scramble', note: 'Đọc nghĩa tiếng Việt, xếp các chữ cái thành từ tiếng Anh. Gợi ý thì không tính điểm.', xp: 2, icon: '🔤' }, runScramble);
   P.registerMode('ghep-cap', { vi: 'Ghép cặp thuật ngữ', en: 'Term matching', note: 'Ghép từ tiếng Anh với nghĩa tiếng Việt. Ít ghép sai thì điểm cao.', xp: 2, icon: '🧩' }, runMatch);
   P.registerMode('the-nho', { vi: 'Thẻ ghi nhớ', en: 'Flashcards', note: 'Lật thẻ, nghe phát âm, tự đánh giá đã nhớ hay chưa.', xp: 1, icon: '🃏' }, runCards);
   P.registerMode('thu-thach', { vi: 'Thử thách nhanh 3 câu', en: 'Quick challenge', note: 'Ba câu, mỗi câu 15 giây. Trả lời nhanh và đúng để tích XP.', xp: 3, icon: '⚡' }, runChallenge);

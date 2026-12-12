@@ -84,7 +84,7 @@
   function head() {
     const pct = Math.round(S.done / S.total * 100);
     return '<header class="duo__top"><button type="button" class="duo__x" data-exit aria-label="Thoát">✕</button>' +
-      '<div class="duo__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' + heartsHTML() + '</header>';
+      '<div class="duo__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' + (P.sfxBtn ? P.sfxBtn() : '') + heartsHTML() + '</header>';
   }
 
   function render() {
