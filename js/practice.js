@@ -171,25 +171,36 @@
     if (!qs.length) { host.innerHTML = '<p class="prac__empty">Bài này chưa có đủ dữ liệu để tạo câu hỏi.</p>'; return; }
     let i = 0, right = 0;
     const log = [];
+    function onKey(e) {
+      if (!host.isConnected) { document.removeEventListener('keydown', onKey); return; }
+      if (e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
+      const n = $('[data-next]', host);
+      if (e.key === 'Enter' && n) { e.preventDefault(); n.click(); return; }
+      const k = Number(e.key);
+      if (k >= 1 && k <= 4) { const o = $$('.opt', host)[k - 1]; if (o && !o.disabled) o.click(); }
+    }
+    document.addEventListener('keydown', onKey);
     function ask() {
       const q = qs[i];
-      host.innerHTML = '<div class="prac__bar"><span>Câu ' + (i + 1) + '/' + qs.length + '</span><span class="prac__prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + qs.length + '" aria-valuenow="' + i + '"><i style="width:' + (i / qs.length * 100) + '%"></i></span></div>' +
+      host.innerHTML = '<div class="prac__bar"><span class="prac__prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + qs.length + '" aria-valuenow="' + i + '"><i style="width:' + (i / qs.length * 100) + '%"></i></span><span class="prac__cnt">' + (i + 1) + '/' + qs.length + '</span></div>' +
         '<div class="prac__q">' + promptHTML(q, i, false) + '</div>' +
         '<div class="q__opts q__opts--2">' + q.options.map((o, oi) => optionHTML(q, o, oi)).join('') + '</div>' +
-        '<div class="prac__fb" aria-live="polite"></div>' +
-        '<div class="prac__act"><button type="button" class="btn btn--primary" data-next hidden>' + (i === qs.length - 1 ? 'Xem kết quả' : 'Câu tiếp') + '</button></div>';
+        '<div class="prac__fb" aria-live="polite"></div>';
       $$('.opt', host).forEach((o) => o.addEventListener('click', () => {
         const v = Number(o.dataset.i); const ok = v === q.answer;
         if (ok) right++;
         mark(q.key, ok);
         log.push(ok);
         $$('.opt', host).forEach((x, xi) => { x.disabled = true; x.classList.toggle('is-right', xi === q.answer); x.classList.toggle('is-wrong', xi === v && !ok); });
-        $('.prac__fb', host).innerHTML = '<p class="prac__verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✔ Đúng rồi!' : '✘ Chưa đúng. Đáp án: ' + esc(answerText(q))) + '</p>' + whyHTML(q);
-        const n = $('[data-next]', host); n.hidden = false; n.focus();
+        $('.prac__fb', host).innerHTML = '<div class="fbbar ' + (ok ? 'is-ok' : 'is-bad') + '"><div class="fbbar__in"><div class="fbbar__msg"><p class="prac__verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✔ Chính xác!' : '✘ Đáp án đúng: ' + esc(answerText(q))) + '</p>' + whyHTML(q) + '</div>' +
+          '<button type="button" class="btn btn--go btn--lg fbbar__btn" data-next>' + (i === qs.length - 1 ? 'XEM KẾT QUẢ' : 'TIẾP TỤC') + '</button></div></div>';
+        const n = $('[data-next]', host); n.focus({ preventScroll: true });
+        try { $$('.opt', host)[q.answer].scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) { /* bỏ qua */ }
+        n.addEventListener('click', () => { i++; if (i < qs.length) { ask(); window.scrollTo(0, 0); } else finish(); });
       }));
-      $('[data-next]', host).addEventListener('click', () => { i++; if (i < qs.length) ask(); else finish(); });
     }
     function finish() {
+      document.removeEventListener('keydown', onKey);
       const gain = record(ctx.key, ctx.mode, right, qs.length);
       host.innerHTML = resultHTML(ctx, right, qs.length, gain);
       wireResult(host, ctx);
@@ -317,13 +328,14 @@
     const card = (m) =>
       '<a class="hubcard hubcard--' + m + '" href="#/' + g.slug + '/' + meta.slug + '/' + m + '"><span class="hubcard__ico" aria-hidden="true">' + MODES[m].icon + '</span>' +
       '<span class="hubcard__t">' + MODES[m].vi + '<small class="en" lang="en">' + MODES[m].en + '</small></span><span class="hubcard__n">' + MODES[m].note + '</span>' + cell(b, m) + '</a>';
+    const fast = window.Duo && window.Duo.hasQuestions(content) ? '<a class="btn btn--go btn--lg hubgo" href="#/' + g.slug + '/' + meta.slug + '/hoc-nhanh"><span>⚡ Học nhanh 10 câu</span></a>' : '';
     const games = shown(true);
     const gameSec = '<div class="hub hub--games">' + games.map(card).join('') + '</div>';
     if (mode === 'tro-choi') {
       return (ws ? '<h2 class="ws__h">Trò chơi khởi động<small class="en" lang="en">Warm-up games</small></h2>' : head(g, content, 'Trò chơi khởi động', meta)) +
         '<p class="prac__intro">Chơi vài phút trước khi đọc bài, hoặc ôn lại từ vựng đúng lúc sắp quên. Mỗi trò chơi đều tích điểm XP.</p>' + gameSec;
     }
-    return (ws ? '<h2 class="ws__h">Bài tập và trắc nghiệm<small class="en" lang="en">Exercises and quizzes</small></h2>' : head(g, content, 'Luyện tập', meta)) + '<div class="hub">' + shown(false).map(card).join('') + '</div>' + extraAI(g, meta, key) + join;
+    return (ws ? '<h2 class="ws__h">Bài tập và trắc nghiệm<small class="en" lang="en">Exercises and quizzes</small></h2>' : head(g, content, 'Luyện tập', meta)) + fast + '<div class="hub">' + shown(false).map(card).join('') + '</div>' + extraAI(g, meta, key) + join;
   }
   function head(g, content, sub, meta) {
     return '<header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>›<a href="#/' + g.slug + '">' + esc(g.label || 'Lớp ' + g.id) + '</a>›' +
@@ -344,24 +356,31 @@
   }
   function dashboard(g) {
     const all = g.topics.reduce((a, t) => a.concat(t.lessons), []).filter((l) => l.content && D.lessons[l.content]);
+    const dot = (b, m, t) => '<span class="pl__dot' + (b && b[m] ? ' is-on' : '') + '" title="' + t + (b && b[m] ? ': ' + b[m].s + '/' + b[m].t : ': chưa làm') + '"></span>';
     const rows = all.map((l) => {
       const c = D.lessons[l.content]; const b = prog.best[l.content] || {};
-      return '<tr><td><a href="#/' + g.slug + '/' + l.slug + '/luyen-tap">Bài ' + esc(c.number) + '. ' + esc(c.title.vi) + '</a></td><td>' + cell(b, 'khoi-dong') + '</td><td>' + cell(b, 'cuoi-tiet') + '</td><td>' + cell(b, 've-nha') + '</td></tr>';
+      const fast = window.Duo && window.Duo.hasQuestions(c);
+      return '<li class="pl"><a class="pl__main" href="#/' + g.slug + '/' + l.slug + '/luyen-tap"><span class="pl__no">' + esc(c.number) + '</span><span class="pl__t">' + esc(c.title.vi) + '</span>' +
+        '<span class="pl__dots" aria-hidden="true">' + dot(b, 'khoi-dong', 'Khởi động') + dot(b, 'cuoi-tiet', 'Cuối tiết') + dot(b, 've-nha', 'Về nhà') + '</span></a>' +
+        (fast ? '<a class="btn btn--go btn--sm pl__go" href="#/' + g.slug + '/' + l.slug + '/hoc-nhanh" aria-label="Học nhanh bài ' + esc(c.number) + '">⚡</a>' : '<span class="pl__go pl__go--off"></span>') + '</li>';
     }).join('');
-    const lessonTable = '<h2 class="prac__h">Điểm các bài</h2><div class="tablewrap"><table class="board board--lessons"><thead><tr><th>Bài</th><th>Khởi động</th><th>Cuối tiết</th><th>Về nhà</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-    return head(g, null, 'Luyện tập và xếp hạng') + rankPanel(all.length, lessonTable);
+    const stat = (n, l) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>';
+    return head(g, null, 'Luyện tập') +
+      '<div class="stats stats--mini">' + stat(prog.xp, 'XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày liên tiếp') + stat(hwDone() + '/' + all.length, 'bài về nhà') + '</div>' +
+      '<h2 class="prac__h">Chọn bài để luyện</h2><p class="prac__note pl__legend"><span class="pl__dot is-on"></span> đã làm: khởi động, cuối tiết, về nhà. Bấm ⚡ để học nhanh 10 câu.</p><ul class="pl__list">' + rows + '</ul>' +
+      rankPanel(all.length, '', true);
   }
   /* Hồ sơ + bảng xếp hạng (dùng cho trang của khối lớp và cho tab "Bảng xếp hạng"). */
-  function rankPanel(lessonCount, middle) {
+  function rankPanel(lessonCount, middle, folded) {
     const stat = (n, l) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>';
-    return '<section class="pracdash"><div class="stats">' + stat(prog.xp, 'điểm XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày học liên tiếp') + stat(hwDone() + '/' + lessonCount, 'bài về nhà đã nộp') + '</div>' +
+    return '<section class="pracdash">' + (folded ? '<details class="rankfold"><summary>🏆 Hồ sơ và bảng xếp hạng lớp</summary>' : '<div class="stats">' + stat(prog.xp, 'điểm XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày học liên tiếp') + stat(hwDone() + '/' + lessonCount, 'bài về nhà đã nộp') + '</div>') +
       '<h2 class="prac__h">Hồ sơ của bạn</h2><form class="nickform" data-nick><label>Biệt danh (không dùng họ tên thật)<input type="text" maxlength="20" value="' + esc(prog.nick) + '" placeholder="VD: CaoThuToan"></label><button class="btn btn--primary btn--sm" type="submit">Lưu</button></form>' +
       (middle || '') +
       '<h2 class="prac__h">Bảng xếp hạng lớp</h2><p class="prac__intro">Không cần máy chủ: mỗi bạn sao chép <b>mã hồ sơ</b> của mình gửi cho cả lớp (hoặc giáo viên), rồi dán các mã vào ô dưới để cùng xếp hạng.</p>' +
       '<div class="prac__code"><p><b>Mã hồ sơ của bạn</b></p><textarea readonly rows="2" data-mycode aria-label="Mã hồ sơ"></textarea><button type="button" class="btn btn--ghost btn--sm" data-copymine>Sao chép mã</button></div>' +
       '<div class="prac__code"><p><b>Dán mã của các bạn</b> (mỗi mã một dòng)</p><textarea rows="3" data-paste placeholder="SGK1...." aria-label="Dán mã hồ sơ của bạn bè"></textarea>' +
       '<button type="button" class="btn btn--primary btn--sm" data-addboard>Thêm vào bảng</button> <button type="button" class="btn btn--ghost btn--sm" data-clearboard>Xoá bảng</button><p class="prac__msg" data-boardmsg aria-live="polite"></p></div>' +
-      '<div data-board>' + boardHTML() + '</div><p class="prac__note">Dữ liệu chỉ lưu trên máy này. Xoá dữ liệu trình duyệt sẽ mất điểm.</p></section>';
+      '<div data-board>' + boardHTML() + '</div><p class="prac__note">Dữ liệu chỉ lưu trên máy này. Xoá dữ liệu trình duyệt sẽ mất điểm.</p>' + (folded ? '</details>' : '') + '</section>';
   }
   function mountDashboard(root) {
     const mc = () => { $('[data-mycode]', root).value = enc(myEntry()); };
