@@ -958,31 +958,51 @@
         : '<button type="button" class="cover cover--' + g.id + ' is-soon" data-soon="' + g.id + '" aria-disabled="true" aria-label="' + esc(g.subject) + ', đang cập nhật">' + inner + '</button>') + '</li>';
     }).join('');
 
+    const P = window.Practice;
+    const sm = P ? P.summary() : { xp: 0, level: 1, streak: 0 };
+    let nvShown = false; try { nvShown = window.localStorage.getItem('eduverse.showNv') === '1'; } catch (e) { /* bỏ qua */ }
+    const SUBJ = { 'lop-9': ['info', '💻'], 'toan-9': ['math', '📐'], 'khtn-9': ['sci', '🔬'], 'nv-9': ['lit', '📖'] };
+    const tiles = ['lop-9', 'toan-9', 'khtn-9', 'nv-9'].map((sl) => D.grades.find((x) => x.slug === sl)).filter((g) => g && (g.slug !== 'nv-9' || nvShown)).map((g) => {
+      const all = g.topics.reduce((acc, t) => acc.concat(t.lessons), []).filter((l) => l.content && D.lessons[l.content]);
+      const done = all.filter((l) => { const b = P && P.best(l.content); return b && b['cuoi-tiet']; }).length;
+      const pct = all.length ? Math.round(done / all.length * 100) : 0;
+      const k = SUBJ[g.slug] || ['info', '📘'];
+      return '<li><a class="subj subj--' + k[0] + '" href="#/' + g.slug + '"><span class="subj__ico" aria-hidden="true">' + k[1] + '</span>' +
+        '<span class="subj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b><small class="en" lang="en">' + esc(g.subjectEn || '') + '</small></span>' +
+        '<span class="subj__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="subj__n">' + done + '/' + all.length + ' bài đã học</span></a></li>';
+    }).join('') + (nvShown ? '' : '<li><button type="button" class="subj subj--add" data-nvtoggle><span class="subj__ico" aria-hidden="true">＋</span><span class="subj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
+
+    /* Thẻ "Học tiếp": bài học gần nhất, hoặc bài đầu tiên của Tin học 9. */
+    function nextCard() {
+      const ld = window.Duo && window.Duo.last();
+      let gg = ld && D.grades.find((x) => x.slug === ld.g);
+      let ll = gg && findLesson(gg, ld.l);
+      const resume = !!(ll && ll.content && D.lessons[ll.content]);
+      if (!resume) {
+        gg = D.grades.find((x) => x.slug === 'lop-9');
+        ll = gg && gg.topics.reduce((acc, t) => acc.concat(t.lessons), []).find((l) => l.content && D.lessons[l.content]);
+        if (!ll) return '';
+      }
+      return '<a class="rcard" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh"><span class="rcard__ico" aria-hidden="true">⚡</span>' +
+        '<span class="rcard__t"><small>' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '</small><b>' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + ' · Bài ' + esc(ll.number) + ': ' + esc(ll.vi) + '</b></span>' +
+        '<span class="rcard__go">' + (resume ? 'TIẾP TỤC' : 'BẮT ĐẦU') + '</span></a>';
+    }
+
     $app.innerHTML = navHTML(null) +
-      '<main id="main" class="home">' +
-      '<section class="hero">' +
-      '<div class="hero__copy">' +
-      '<h1 class="hero__title"><span class="vi">Học Tin học, Toán, KHTN, Ngữ văn bằng hai ngôn ngữ</span><span class="en" lang="en">Learn Informatics, Maths, Science and Literature in two languages</span></h1>' +
-      '<p class="hero__lead">EduVerse là học liệu số song ngữ Việt – Anh bám sát sách giáo khoa lớp 9: tiếng Việt ở trên, tiếng Anh ở dưới. Bấm vào từ gạch chân để xem phiên âm, nghĩa theo từng môn và nghe phát âm; làm thí nghiệm ảo và luyện tập ngay trong bài.</p>' +
-      '<div class="hero__cta">' + resumeBtn() + '<a class="btn btn--primary btn--lg" href="#/lop-9"><span>Vào học Tin học 9</span>' + ICON.right + '</a> <a class="btn btn--lg btn--ghost" href="#/toan-9"><span>Vào học Toán 9</span></a> <a class="btn btn--lg btn--ghost" href="#/khtn-9"><span>Vào học KHTN 9</span></a> <a class="btn btn--lg btn--ghost" href="#/nv-9"><span>Vào học Ngữ văn 9</span></a>' +
-      '<p class="hero__note">Lớp 9 hiện có Toán 9, Khoa học tự nhiên 9, Ngữ văn 9 (tập một, Bài 1) và Tin học 9. Các bài, môn và khối lớp khác đang được cập nhật.</p></div></div>' +
-      '<div class="demo"><article class="demo__page" aria-label="Một đoạn mẫu trong sách">' +
-      '<p class="demo__head"><b>Bài 1</b> Thế giới kĩ thuật số</p>' +
-      pair('Thiết bị số nhận, lưu trữ và xử lí thông tin.', 'A {digital} {device|device} can receive, store and {process|process-v} {information}.') +
-      '<div class="demo__skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article></div>' +
-      '</section>' +
-      '<section class="shelf" aria-labelledby="shelf-h"><h2 id="shelf-h" class="shelf__h"><span class="vi">Chọn khối lớp</span><span class="en" lang="en">Choose a grade</span></h2>' +
+      '<main id="main" class="home home--v2">' +
+      '<section class="hm-top">' +
+      '<h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1>' +
+      '<ul class="hm-stats" aria-label="Tiến độ của bạn"><li><span aria-hidden="true">🔥</span><b>' + sm.streak + '</b> ngày</li><li><span aria-hidden="true">⭐</span><b>' + sm.xp + '</b> XP</li><li><span aria-hidden="true">🏅</span>Cấp <b>' + sm.level + '</b></li></ul>' +
+      nextCard() + '</section>' +
+      '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Chọn môn học</span><span class="en" lang="en">Choose a subject</span></h2><ul class="subjs">' + tiles + '</ul>' +
+      '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p></section>' +
+      '<section class="shelf shelf--mini" aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2>' +
       (window.Levels ? window.Levels.shelf(ICON) : '<ul class="shelf__books">' + covers + '</ul>') + '</section>' +
       '<footer class="foot"><p>EduVerse là học liệu số song ngữ phục vụ học tập. Nội dung bài học được biên soạn lại theo mục tiêu của chương trình, không phải bản sao của sách in.</p></footer>' +
       '</main>';
 
     window.scrollTo(0, 0);
-    /* Mở sẵn popup mẫu để người xem thấy ngay tính năng chính. */
-    const demoWord = $('.demo .vocab[data-key="process-v"]') || $('.demo .vocab');
-    /* Chỉ mở sẵn khi ví dụ nằm cạnh phần giới thiệu (màn hình rộng); trên điện thoại popup sẽ che nút "Vào học". */
-    const sideBySide = !window.matchMedia || window.matchMedia('(min-width: 1001px)').matches;
-    const show = () => { if (sideBySide && demoWord && demoWord.isConnected && !pop.anchor) openVocab(demoWord, false); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(show); else window.setTimeout(show, 300);
   }
 
   function practiceBar(g) {
