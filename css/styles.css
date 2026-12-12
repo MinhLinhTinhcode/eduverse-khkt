@@ -2222,3 +2222,27 @@ body.en-off .duo__ot .en { display: none; }
   .fbbar .prac__why .en { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .fbbar { animation: none; } }
+
+/* Lời khen */
+.duo__ans, .prac__ans { display: block; margin-top: .25em; font-size: .8em; font-weight: 700; }
+.duo__sub { margin: -.4em 0 1em; text-align: center; font-size: 1.05rem; color: #777; font-weight: 700; }
+
+/* Nút âm thanh, trò Nghe và chọn, Xếp chữ */
+.sfxbtn { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-size: 1rem; cursor: pointer; }
+.sfxbtn:hover { border-color: var(--pen); }
+.gm__ear { margin-top: .6rem; }
+.gm__mean { margin: .2em 0 0; font-size: 1rem; }
+.xc__vi { font-size: 1.5rem; margin: .2em 0; }
+.xc__slots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1rem 0 1.4rem; }
+.xc__slot { display: grid; place-items: center; width: 2.6rem; height: 3.1rem; border-radius: 12px; border: 2px dashed var(--line); background: #fff; font-size: 1.5rem; font-weight: 800; }
+.xc__slot.is-on { border-style: solid; border-color: #84d8ff; background: #ddf4ff; }
+.xc__slot.is-bad { border-color: #ff4b4b; background: #ffdfe0; animation: xcshake .4s; }
+.xc__slot.is-ok { border-color: #58cc02; background: #d7ffb8; }
+.xc__tiles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 1rem; }
+.xc__tile { width: 3rem; height: 3.3rem; border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 5px; background: #fff; font: inherit; font-size: 1.4rem; font-weight: 800; cursor: pointer; }
+.xc__tile:hover:not(:disabled) { border-color: #84d8ff; background: #ddf4ff; }
+.xc__tile:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+.xc__tile:disabled { opacity: .25; cursor: default; }
+.xc + .prac__fb:has(.fbbar), [data-fb]:has(.fbbar) { min-height: 150px; }
+@keyframes xcshake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.duo__top .sfxbtn { margin-right: 6px; }
