@@ -127,6 +127,7 @@
       });
     } else { const inp = $('.duo__in', root); if (inp) { inp.disabled = true; inp.classList.add(ok ? 'is-right' : 'is-wrong'); } }
     P.mark(q.key, ok);
+    S.combo = ok ? (S.combo || 0) + 1 : 0;
     if (ok) { S.done++; if (!q._retry) S.firstTry.add(q._id); }
     else {
       S.hearts = Math.max(0, S.hearts - 1);
@@ -137,7 +138,7 @@
     foot.className = 'duo__foot ' + (ok ? 'is-ok' : 'is-bad');
     const why = P.whyHTML(q);
     foot.innerHTML = '<div class="duo__foot-in duo__foot-in--fb"><div class="duo__fb"><p class="duo__verdict"><span class="duo__ico" aria-hidden="true">' + (ok ? '✓' : '✕') + '</span> ' +
-      (ok ? pickOk() : 'Đáp án đúng: <b>' + esc(P.answerText(q)) + '</b>') + '</p>' + (why ? '<div class="duo__why">' + why + '</div>' : '') + '</div>' +
+      (ok ? esc(P.cheer(true, S.combo)) : esc(P.cheer(false, 0)) + '<span class="duo__ans">Đáp án đúng: <b>' + esc(P.answerText(q)) + '</b></span>') + '</p>' + (why ? '<div class="duo__why">' + why + '</div>' : '') + '</div>' +
       '<button type="button" class="duo__go" data-next autofocus>TIẾP TỤC</button></div>';
     const hs = $('.duo__hearts', root); if (hs) { hs.outerHTML = heartsHTML(); if (!ok) { const h2 = $('.duo__hearts', root); h2.classList.add('is-hit'); } }
     const nb = $('[data-next]', root); if (nb) nb.focus();
@@ -161,10 +162,11 @@
     const secs = Math.round((Date.now() - S.t0) / 1000);
     const pct = Math.round(right / total * 100);
     const nxt = nextLesson();
+    const cr = P.cheerResult(pct);
     const confetti = Array.from({ length: 26 }, (_, i) => '<i style="left:' + (Math.round(Math.random() * 100)) + '%;animation-delay:' + (Math.random() * .6).toFixed(2) + 's;--c:' + ['#58cc02', '#1cb0f6', '#ffc800', '#ff4b4b', '#ce82ff'][i % 5] + '"></i>').join('');
     root.innerHTML = '<div class="duo__confetti" aria-hidden="true">' + confetti + '</div>' +
-      '<main class="duo__main duo__main--res"><p class="duo__trophy" aria-hidden="true">' + (pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '💪') + '</p>' +
-      '<h2 class="duo__q duo__q--c">' + (pct >= 80 ? 'Hoàn thành xuất sắc!' : pct >= 50 ? 'Hoàn thành bài học!' : 'Cố lên, lần sau sẽ tốt hơn!') + '</h2>' +
+      '<main class="duo__main duo__main--res"><p class="duo__trophy" aria-hidden="true">' + cr.icon + '</p>' +
+      '<h2 class="duo__q duo__q--c">' + esc(cr.title) + '</h2><p class="duo__sub">' + esc(cr.sub) + '</p>' +
       '<div class="duo__stats"><div class="duo__st duo__st--xp"><b>+' + gain + '</b><span>XP</span></div>' +
       '<div class="duo__st duo__st--acc"><b>' + pct + '%</b><span>Chính xác</span></div>' +
       '<div class="duo__st duo__st--t"><b>' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + '</b><span>Thời gian</span></div></div>' +

@@ -143,6 +143,47 @@
     return typed.concat(fills, review);
   }
 
+
+  /* ---------- Lời khen / động viên (nhiều kiểu, hơi "bựa" cho vui) ---------- */
+  const OKS = [
+    'Chuẩn không cần chỉnh! 👌', 'Đúng rồi! Não bạn vừa bật 5G 📶', 'Ngon lành cành đào 🍑', 'Ê, có lén đọc sách đúng không? 👀',
+    'Quá dữ! Google cũng phải xin vía 😎', 'Đỉnh nóc, kịch trần, bay phấp phới! 🚀', 'Thầy cô mà thấy chắc rơi nước mắt 🥹', 'Mượt như CPU mới mua! ⚡',
+    'Cao thủ ẩn mình đây rồi! 🥷', 'Hết nước chấm! 🤌', 'Đúng! RAM trong đầu bạn còn trống nhiều ghê 🧠', 'Quá chuẩn! Cho bạn một điểm cộng… tinh thần 🎖️',
+    'Giỏi dữ vậy, chắc ăn nhiều cá! 🐟', 'Bạn là thiên tài hay do may? Thôi cứ là thiên tài đi 😏', 'Xịn xò con bò! 🐮', 'Đáp án vừa nhìn thấy bạn đã tự đứng dậy chào 🙇',
+    'Chính xác! Máy chấm điểm cũng phải gật đầu 🤖', 'Không phải bàn, đúng rồi! ✅', 'Đúng ý quá, ai dạy bạn vậy? 😆', 'Khen thật lòng: câu này làm đẹp lắm! 🌟'
+  ];
+  const COMBO = {
+    3: 'Combo x3! Bạn đang nóng máy rồi đó 🔥', 4: 'Bốn câu liền! Ai cản được bạn? 🚂', 5: 'x5! Bạn đang cháy phừng phừng! 🔥🔥', 6: 'x6! Đừng dừng lại, máy đang nóng ♨️',
+    7: 'x7! Thần đồng xuất hiện! 🧙', 8: 'x8! Cho em xin chữ kí 🖊️', 9: 'x9! Chỉ còn một bước nữa là huyền thoại 👑', 10: 'x10! Bạn là ChatGPT phiên bản người à? 🤯'
+  };
+  const BADS = [
+    'Ối! Não đang buffering… 🌀', 'Sai 1 xíu thôi, não đang tải bản cập nhật ⏳', 'Thiên tài cũng có lúc lỗi 404 😅', 'Trật rồi, nhưng tinh thần vẫn đỉnh! 💪',
+    'Đáp án nó trốn kĩ quá, đúng không? 🙈', 'Không sao, coi như thu thập kinh nghiệm +1 📈', 'Hụt chân nhẹ thôi, đứng dậy đi tiếp! 🦵', 'Sai là để nhớ lâu mà 😌',
+    'Câu này khó tính thật, bỏ qua cho nó! 😤', 'Hơi lệch sóng, chỉnh lại là xong 📻', 'Nhầm rồi! Nhưng nhầm có phong cách 😎', 'Đừng buồn, máy tính còn bị treo nữa là 🖥️'
+  ];
+  const RES = [
+    { min: 100, icon: '🏆', t: 'Điểm tuyệt đối!', subs: ['Bạn chắc không phải AI đó chứ? 🤖', 'Thầy cô nghe tin chắc phát ngất vì vui 🥹', 'Chuẩn không cần chỉnh, cả bài!'] },
+    { min: 80, icon: '🎉', t: 'Quá đỉnh!', subs: ['Ra đường thầy cô cũng phải chào! 😎', 'Chỉ sai tí xíu thôi, thiên tài cũng cần chừa lỗi cho vui.', 'Một chút nữa là chạm tới đỉnh rồi đó!'] },
+    { min: 50, icon: '👏', t: 'Ổn áp rồi!', subs: ['Thêm chút nữa là thành cao thủ! 🥋', 'Làm lại một lần là lên hạng liền.', 'Khá lắm, nhưng bạn còn giấu nghề đúng không?'] },
+    { min: 0, icon: '💪', t: 'Lệch sóng một chút!', subs: ['Ai cũng có ngày như vậy, làm lại nào! 🔄', 'Đọc lại bài rồi quay lại báo thù nhé 😤', 'Không sao, thất bại là mẹ của… điểm cao! 😆'] }
+  ];
+  const lastOf = {};
+  function pickFrom(key, arr) {
+    let i = Math.floor(Math.random() * arr.length);
+    if (arr.length > 1 && i === lastOf[key]) i = (i + 1) % arr.length;
+    lastOf[key] = i; return arr[i];
+  }
+  /* ok: đúng/sai; combo: số câu đúng liên tiếp tính cả câu này */
+  function cheer(ok, combo) {
+    if (!ok) return pickFrom('bad', BADS);
+    if (combo >= 3 && Math.random() < 0.8) return COMBO[Math.min(combo, 10)];
+    return pickFrom('ok', OKS);
+  }
+  function cheerResult(pct) {
+    const r = RES.find((x) => pct >= x.min);
+    return { icon: r.icon, title: r.t, sub: pickFrom('res' + r.min, r.subs) };
+  }
+
   /* ---------- Giao diện câu hỏi ---------- */
   function promptHTML(q, i, withNo) {
     const no = withNo ? '<b class="q__no">Câu ' + (i + 1) + '.</b> ' : '';
@@ -169,7 +210,7 @@
   function runSteps(host, ctx) {
     const qs = ctx.qs ? ctx.qs() : build(ctx.content, ctx.mode);
     if (!qs.length) { host.innerHTML = '<p class="prac__empty">Bài này chưa có đủ dữ liệu để tạo câu hỏi.</p>'; return; }
-    let i = 0, right = 0;
+    let i = 0, right = 0, combo = 0;
     const log = [];
     function onKey(e) {
       if (!host.isConnected) { document.removeEventListener('keydown', onKey); return; }
@@ -189,10 +230,11 @@
       $$('.opt', host).forEach((o) => o.addEventListener('click', () => {
         const v = Number(o.dataset.i); const ok = v === q.answer;
         if (ok) right++;
+        combo = ok ? combo + 1 : 0;
         mark(q.key, ok);
         log.push(ok);
         $$('.opt', host).forEach((x, xi) => { x.disabled = true; x.classList.toggle('is-right', xi === q.answer); x.classList.toggle('is-wrong', xi === v && !ok); });
-        $('.prac__fb', host).innerHTML = '<div class="fbbar ' + (ok ? 'is-ok' : 'is-bad') + '"><div class="fbbar__in"><div class="fbbar__msg"><p class="prac__verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✔ Chính xác!' : '✘ Đáp án đúng: ' + esc(answerText(q))) + '</p>' + whyHTML(q) + '</div>' +
+        $('.prac__fb', host).innerHTML = '<div class="fbbar ' + (ok ? 'is-ok' : 'is-bad') + '"><div class="fbbar__in"><div class="fbbar__msg"><p class="prac__verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✔ ' + esc(cheer(true, combo)) : '✘ ' + esc(cheer(false, 0)) + '<span class="prac__ans">Đáp án đúng: <b>' + esc(answerText(q)) + '</b></span>') + '</p>' + whyHTML(q) + '</div>' +
           '<button type="button" class="btn btn--go btn--lg fbbar__btn" data-next>' + (i === qs.length - 1 ? 'XEM KẾT QUẢ' : 'TIẾP TỤC') + '</button></div></div>';
         const n = $('[data-next]', host); n.focus({ preventScroll: true });
         try { $$('.opt', host)[q.answer].scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) { /* bỏ qua */ }
@@ -210,7 +252,7 @@
 
   function resultHTML(ctx, s, t, gain, extra) {
     const pct = Math.round(s / t * 100);
-    const msg = pct >= 90 ? 'Xuất sắc!' : pct >= 70 ? 'Làm tốt lắm!' : pct >= 50 ? 'Khá rồi, thử lại để cao hơn nhé.' : 'Cần ôn lại bài. Đọc lại rồi làm lần nữa.';
+    const cr = cheerResult(pct); const msg = cr.icon + ' ' + cr.title + ' ' + cr.sub;
     return '<div class="prac__result"><p class="prac__big">' + s + '<small>/' + t + '</small></p><p class="prac__msg">' + msg + '</p>' +
       '<p class="prac__xp">+' + gain + ' XP' + (gain ? '' : ' (chưa vượt điểm cũ nên không cộng thêm)') + '</p>' + (extra || '') + tokenHTML(ctx, s, t) +
       '<div class="prac__act"><button type="button" class="btn btn--ghost" data-retry>Làm lại</button>' +
@@ -428,7 +470,7 @@
     registerMode(id, def, runner) { MODES[id] = Object.assign({ game: true }, def); RUNNERS[id] = runner; },
     vocabKeys: vocabKeys, build: build, shuffle: shuffle, finish: finishGame, record: record,
     promptHTML: promptHTML, optionHTML: optionHTML, whyHTML: whyHTML, answerText: answerText,
-    isRight: isRight, norm: norm,
+    isRight: isRight, norm: norm, cheer: cheer, cheerResult: cheerResult,
     /* Trả về { html, mount(root), title } cho một địa chỉ luyện tập. */
     /* ws = true: dùng trong khung hai cột (không in tiêu đề riêng, vì đã có thanh tab). */
     page(g, meta, mode, arg, ws) {
