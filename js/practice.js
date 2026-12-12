@@ -409,6 +409,7 @@
     registerMode(id, def, runner) { MODES[id] = Object.assign({ game: true }, def); RUNNERS[id] = runner; },
     vocabKeys: vocabKeys, build: build, shuffle: shuffle, finish: finishGame, record: record,
     promptHTML: promptHTML, optionHTML: optionHTML, whyHTML: whyHTML, answerText: answerText,
+    isRight: isRight, norm: norm,
     /* Trả về { html, mount(root), title } cho một địa chỉ luyện tập. */
     /* ws = true: dùng trong khung hai cột (không in tiêu đề riêng, vì đã có thanh tab). */
     page(g, meta, mode, arg, ws) {

@@ -401,7 +401,8 @@
     const content = D.lessons[meta.content];
     const path = grade.slug + '/' + meta.slug;
     const spreads = buildSpreads(content);
-    const idx = pageParam ? spreadIndexFor(spreads, Number(pageParam)) : 0;
+    const saved = pageParam ? null : store.get('pos.' + path, null);
+    const idx = pageParam ? spreadIndexFor(spreads, Number(pageParam)) : (saved ? spreadIndexFor(spreads, Number(saved)) : 0);
 
     /* Đang đọc đúng bài này rồi (bấm mục lục trong trang): chỉ cần lật trang. */
     if (state.reader && state.reader.path === path && document.body.classList.contains('is-reader')) {
@@ -411,7 +412,8 @@
     setView('reader', 'Bài ' + content.number + '. ' + content.title.vi + ' | ' + content.book);
     state.reader = { grade: grade, meta: meta, content: content, path: path, spreads: spreads, idx: idx, ctx: { lesson: content, path: path } };
     mountReader();
-    showSpread(idx, 0);
+    showSpread(idx, 0, true);
+    if (saved && idx > 0) toast('Tiếp tục từ trang ' + saved + '. Chọn mục lục hoặc ô số trang để đổi.');
   }
 
   /* ----- Mục lục tự động: sinh từ các tiêu đề trong dữ liệu của bài ----- */
@@ -437,7 +439,14 @@
     const box = $('#toc'), btn = $('#toc-btn');
     if (!box || !btn) return;
     box.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-    if (open) { const bar = $('.bar--reader'); if (bar) box.style.top = Math.max(0, bar.getBoundingClientRect().bottom) + 6 + 'px'; }
+    if (open) {
+      const bar = $('.bar--reader');
+      if (bar) {
+        const sticky = window.getComputedStyle(bar).position === 'sticky';
+        if (sticky) { progScrollUntil = Date.now() + 600; setBarHidden(false); }
+        box.style.top = (sticky ? bar.offsetHeight : Math.max(0, bar.getBoundingClientRect().bottom)) + 6 + 'px';
+      }
+    }
     if (open) { const a = $('a', box); if (a) a.focus(); }
   }
   function gotoPage(n) {
@@ -463,18 +472,22 @@
       '<p class="bar__title"><b>Bài ' + esc(L.number) + '</b><span>' + esc(L.title.vi) + '</span></p>' +
       (window.Roles ? window.Roles.switcher('compact') : '') +
       '<div class="bar__tools">' +
-      '<button type="button" class="switch" id="toggle-en" role="switch" aria-checked="' + state.showEn + '" title="Ẩn hoặc hiện phần tiếng Anh (phím E)">' +
-      '<span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span class="switch__label">Tiếng Anh</span></button>' +
-      '<div class="seg" role="group" aria-label="Cỡ chữ">' +
-      '<button type="button" data-scale="-1" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A<small>−</small></button>' +
-      '<button type="button" data-scale="1" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A<small>+</small></button></div>' +
-      '<div class="seg seg--voice" role="group" aria-label="Giọng đọc tiếng Anh"><span class="seg__ico" aria-hidden="true">' + ICON.speaker + '</span>' +
-      '<button type="button" data-accent="en-GB" aria-pressed="' + (state.accent === 'en-GB') + '" title="Giọng Anh – Anh">Anh</button>' +
-      '<button type="button" data-accent="en-US" aria-pressed="' + (state.accent === 'en-US') + '" title="Giọng Anh – Mỹ">Mỹ</button></div>' +
       '<button type="button" class="btn btn--ghost btn--sm" id="toc-btn" aria-expanded="false" aria-controls="toc" title="Mục lục của bài">' + ICON.list + '<span>Mục lục</span></button>' +
       '<a class="btn btn--ghost btn--sm" href="#/' + r.path + '/luyen-tap" title="Khởi động, bài tập cuối tiết, bài tập về nhà">' + ICON.check + '<span>Luyện tập</span></a>' +
       '<label class="jump"><span class="sr-only">Chuyển đến trang</span><select id="jump">' + options + '</select></label>' +
-      '<button type="button" class="btn-icon" data-open-help aria-label="Cách dùng" title="Cách dùng">' + ICON.help + '</button>' +
+      '<button type="button" class="switch" id="toggle-en" role="switch" aria-checked="' + state.showEn + '" title="Ẩn hoặc hiện phần tiếng Anh (phím E)">' +
+      '<span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span class="switch__label">Tiếng Anh</span></button>' +
+      '<details class="more" id="more"><summary class="more__btn" title="Cỡ chữ, giọng đọc, cách dùng" aria-label="Tuỳ chỉnh hiển thị">Aa<small>▾</small></summary>' +
+      '<div class="more__pop">' +
+      '<p class="more__row"><span>Cỡ chữ</span><span class="seg" role="group" aria-label="Cỡ chữ">' +
+      '<button type="button" data-scale="-1" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A<small>−</small></button>' +
+      '<button type="button" data-scale="1" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A<small>+</small></button></span></p>' +
+      '<p class="more__row"><span>Giọng đọc</span><span class="seg seg--voice" role="group" aria-label="Giọng đọc tiếng Anh">' +
+      '<button type="button" data-accent="en-GB" aria-pressed="' + (state.accent === 'en-GB') + '" title="Giọng Anh – Anh">Anh</button>' +
+      '<button type="button" data-accent="en-US" aria-pressed="' + (state.accent === 'en-US') + '" title="Giọng Anh – Mỹ">Mỹ</button></span></p>' +
+      '<p class="more__row"><span>Phím tắt</span><span class="more__keys"><kbd>←</kbd> <kbd>→</kbd> lật trang · <kbd>E</kbd> tiếng Anh</span></p>' +
+      '<button type="button" class="btn btn--ghost btn--sm more__help" data-open-help>' + ICON.help + '<span>Cách dùng</span></button>' +
+      '</div></details>' +
       '</div></header>' + tocHTML(L) +
       (state.hintSeen ? '' :
         '<div class="hint" role="note"><span class="hint__ico">' + ICON.bulb + '</span>' +
@@ -484,16 +497,16 @@
       (W ? '<div class="ws ws--noi-dung">' + W.tabs(r.grade, r.meta, 'noi-dung') + '<div class="ws__grid">' : '') +
       '<main id="main" class="desk' + (W ? ' ws__main' : '') + '">' + (window.Games ? window.Games.strip(r.grade, r.meta) : '') + '<div class="book" id="book"></div>' +
       '<nav class="flip" aria-label="Lật trang">' +
-      '<button type="button" class="btn btn--ghost" id="flip-prev">' + ICON.left + '<span>Trang trước</span></button>' +
-      '<p class="flip__info" id="flip-info" aria-live="polite"></p>' +
-      '<button type="button" class="btn btn--primary" id="flip-next"><span>Trang sau</span>' + ICON.right + '</button></nav></main>' +
+      '<button type="button" class="btn btn--ghost" id="flip-prev" aria-label="Trang trước">' + ICON.left + '<span>Trang trước</span></button>' +
+      '<button type="button" class="flip__mid" id="flip-toc" title="Mở mục lục để nhảy đến phần khác" aria-controls="toc"><span class="flip__info" id="flip-info" aria-live="polite"></span><span class="flip__prog" aria-hidden="true"><i id="flip-prog"></i></span></button>' +
+      '<button type="button" class="btn btn--primary" id="flip-next" aria-label="Trang sau"><span>Trang sau</span>' + ICON.right + '</button></nav></main>' +
       (W ? W.side(r.grade, r.meta) + '</div></div>' : '');
     if (W) W.mount(document, r.grade, r.meta);
     applyEn();
   }
 
   /* Hiện một cặp trang. dir: 1 = lật tới, -1 = lật lùi, 0 = không hiệu ứng */
-  function showSpread(idx, dir) {
+  function showSpread(idx, dir, first) {
     const r = state.reader;
     if (!r) return;
     idx = Math.max(0, Math.min(r.spreads.length - 1, idx));
@@ -511,15 +524,65 @@
     const b = s.right ? s.right.number : a;
     $('#flip-info').textContent = 'Trang ' + (a === b ? a : a + '–' + b) + ' / ' + r.content.pages[r.content.pages.length - 1].number;
     $('#flip-prev').disabled = idx === 0;
-    $('#flip-next').disabled = idx === r.spreads.length - 1;
+    const atEnd = idx === r.spreads.length - 1;
+    const canDuo = atEnd && window.Duo && window.Duo.hasQuestions(r.content);
+    const nb = $('#flip-next');
+    nb.disabled = atEnd && !canDuo;
+    nb.classList.toggle('btn--go', !!canDuo);
+    const nl = $('span', nb); if (nl) nl.textContent = canDuo ? 'Học nhanh ⚡' : 'Trang sau';
+    nb.setAttribute('aria-label', canDuo ? 'Học nhanh bài này' : 'Trang sau');
     $('#jump').value = String(idx);
+    const fp = $('#flip-prog');
+    if (fp) fp.style.width = Math.round(((idx + 1) / r.spreads.length) * 100) + '%';
+    store.set('pos.' + r.path, a);
 
     /* Đồng bộ địa chỉ trang mà không thêm vào lịch sử trình duyệt. */
     try { window.history.replaceState(null, '', '#/' + r.path + '/' + a); } catch (e) { /* mở bằng file:// vẫn ổn */ }
-    window.scrollTo(0, 0);
+    scrollToBook(first);
   }
 
-  const flip = (dir) => { if (state.reader) showSpread(state.reader.idx + dir, dir); };
+  /* Lật trang xong thì đưa đầu trang sách lên sát mép trên màn hình (bỏ qua phần
+     thanh công cụ, tab, khởi động phía trên). Lần mở bài đầu tiên thì về đầu trang như cũ. */
+  let progScrollUntil = 0;
+  function scrollToBook(first) {
+    if (first) { window.scrollTo(0, 0); return; }
+    const book = $('#book'); if (!book) return;
+    const top = Math.max(0, Math.round(book.getBoundingClientRect().top + window.scrollY - 12));
+    progScrollUntil = Date.now() + 500;
+    setBarHidden(top > 140);
+    window.scrollTo(0, top);
+  }
+  function setBarHidden(hide) {
+    const bar = $('.bar--reader'); if (!bar) return;
+    const sticky = window.getComputedStyle(bar).position === 'sticky';
+    const h = !!hide && sticky;
+    bar.classList.toggle('bar--hide', h);
+    document.body.classList.toggle('bar-hidden', h);
+  }
+  (function watchScroll() {
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (!state.reader || Date.now() < progScrollUntil) { lastY = y; return; }
+      const dy = y - lastY;
+      if (y < 90) setBarHidden(false);
+      else if (dy > 10) { const m = $('#more'); if (!(m && m.open)) setBarHidden(true); }
+      else if (dy < -10) setBarHidden(false);
+      if (Math.abs(dy) > 10 || y < 90) lastY = y;
+    }, { passive: true });
+    document.addEventListener('focusin', (e) => { if (e.target.closest && e.target.closest('.bar--reader')) setBarHidden(false); });
+  })();
+
+  const flip = (dir) => {
+    if (!state.reader) return;
+    if (!state.hintSeen) { state.hintSeen = true; store.set('hintSeen', true); const h = $('.hint'); if (h) h.remove(); }
+    const rr = state.reader;
+    if (dir > 0 && rr.idx === rr.spreads.length - 1) {
+      if (window.Duo && window.Duo.hasQuestions(rr.content)) window.Duo.open(rr.grade, rr.meta, (done) => { if (done) window.location.hash = '#/' + rr.grade.slug; });
+      return;
+    }
+    showSpread(rr.idx + dir, dir);
+  };
 
   function applyEn() {
     document.body.classList.toggle('en-off', !state.showEn);
@@ -872,6 +935,15 @@
     return { pages: content.pages.length, words: Object.keys(keys).filter((k) => GLOSS[k]).length };
   }
 
+  /* Nút "Học tiếp" ngay trang chủ: một cú bấm là vào đúng bài đang học dở. */
+  function resumeBtn() {
+    const ld = window.Duo && window.Duo.last();
+    if (!ld) return '';
+    const gg = D.grades.find((x) => x.slug === ld.g);
+    const ll = gg && findLesson(gg, ld.l);
+    if (!ll || !ll.content || !D.lessons[ll.content]) return '';
+    return '<a class="btn btn--lg btn--go" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh"><span>▶ Học tiếp: ' + esc(gg.short || gg.subject) + ' · Bài ' + esc(ll.number) + '</span></a> ';
+  }
   function renderHome() {
     setView('home', 'EduVerse – Học liệu số song ngữ Việt – Anh');
 
@@ -892,7 +964,7 @@
       '<div class="hero__copy">' +
       '<h1 class="hero__title"><span class="vi">Học Tin học, Toán, KHTN, Ngữ văn bằng hai ngôn ngữ</span><span class="en" lang="en">Learn Informatics, Maths, Science and Literature in two languages</span></h1>' +
       '<p class="hero__lead">EduVerse là học liệu số song ngữ Việt – Anh bám sát sách giáo khoa lớp 9: tiếng Việt ở trên, tiếng Anh ở dưới. Bấm vào từ gạch chân để xem phiên âm, nghĩa theo từng môn và nghe phát âm; làm thí nghiệm ảo và luyện tập ngay trong bài.</p>' +
-      '<div class="hero__cta"><a class="btn btn--primary btn--lg" href="#/lop-9"><span>Vào học Tin học 9</span>' + ICON.right + '</a> <a class="btn btn--lg btn--ghost" href="#/toan-9"><span>Vào học Toán 9</span></a> <a class="btn btn--lg btn--ghost" href="#/khtn-9"><span>Vào học KHTN 9</span></a> <a class="btn btn--lg btn--ghost" href="#/nv-9"><span>Vào học Ngữ văn 9</span></a>' +
+      '<div class="hero__cta">' + resumeBtn() + '<a class="btn btn--primary btn--lg" href="#/lop-9"><span>Vào học Tin học 9</span>' + ICON.right + '</a> <a class="btn btn--lg btn--ghost" href="#/toan-9"><span>Vào học Toán 9</span></a> <a class="btn btn--lg btn--ghost" href="#/khtn-9"><span>Vào học KHTN 9</span></a> <a class="btn btn--lg btn--ghost" href="#/nv-9"><span>Vào học Ngữ văn 9</span></a>' +
       '<p class="hero__note">Lớp 9 hiện có Toán 9, Khoa học tự nhiên 9, Ngữ văn 9 (tập một, Bài 1) và Tin học 9. Các bài, môn và khối lớp khác đang được cập nhật.</p></div></div>' +
       '<div class="demo"><article class="demo__page" aria-label="Một đoạn mẫu trong sách">' +
       '<p class="demo__head"><b>Bài 1</b> Thế giới kĩ thuật số</p>' +
@@ -956,6 +1028,7 @@
     setView('lessons', g.subject + ' | EduVerse');
     const all = g.topics.reduce((acc, t) => acc.concat(t.lessons), []);
     const ready = all.filter((l) => l.content && D.lessons[l.content]).length;
+    const viewSwitch = window.Duo ? '<div class="gview" role="group" aria-label="Cách xem các bài"><button type="button" data-gview="path" aria-pressed="true">🗺️ Lộ trình</button><button type="button" data-gview="list" aria-pressed="false">☰ Danh sách</button></div>' : '';
 
     const topics = g.topics.map((t, ti) => {
       const rows = t.lessons.map((l) => {
@@ -983,9 +1056,28 @@
       '<header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>' + ICON.right + (window.Levels ? window.Levels.crumb(g).replace('<span aria-hidden="true">›</span>', ICON.right) : '') + '<span aria-current="page">' + esc(g.label || 'Lớp ' + g.id) + '</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">' + esc(g.subject) + '</span><span class="en" lang="en">' + esc(g.subjectEn || '') + '</span></h1>' +
-      '<p class="lessons__sum">' + all.length + ' bài trong ' + g.topics.length + ' chủ đề. ' + ready + ' bài đã sẵn sàng, các bài còn lại đang được cập nhật.</p>' + practiceBar(g) + '</header>' +
-      topics + '</main>';
+      '<p class="lessons__sum">' + all.length + ' bài trong ' + g.topics.length + ' chủ đề. ' + ready + ' bài đã sẵn sàng, các bài còn lại đang được cập nhật.</p>' + practiceBar(g) + '</header>' + viewSwitch +
+      (window.Duo ? '<div class="gpath" id="gpath">' + window.Duo.pathHTML(g) + '</div>' : '') +
+      '<div class="glist">' + topics + '</div></main>';
+    state.gradeCur = g;
+    if (window.Duo) { window.Duo.mountPath($('#gpath'), g); applyGradeView(); }
     window.scrollTo(0, 0);
+  }
+  /* Môn học có hai cách xem: Lộ trình (kiểu Duolingo, mặc định) và Danh sách bài. */
+  /* Học nhanh xong: cập nhật lộ trình và thẻ XP của trang môn học. */
+  document.addEventListener('duo:closed', () => {
+    const g = state.gradeCur, gp = $('#gpath .gp');
+    if (!g || !gp || !window.Duo) return;
+    gp.outerHTML = window.Duo.pathHTML(g);
+    const pb = $('.pbar'); if (pb) pb.outerHTML = practiceBar(g);
+  });
+  function gradeView() { return store.get('gradeView', 'path') === 'list' ? 'list' : 'path'; }
+  function applyGradeView() {
+    const v = gradeView();
+    const m = $('main.lessons'); if (!m) return;
+    m.classList.toggle('lessons--path', v === 'path' && !!window.Duo);
+    m.classList.toggle('lessons--list', v !== 'path' || !window.Duo);
+    $$('[data-gview]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gview === v)));
   }
 
   /* ======================================================================
@@ -1001,6 +1093,7 @@
 
   /* Địa chỉ dạng  #/lop-9/bai-1/6  = lớp 9, bài 1, mở cặp trang chứa trang 6. */
   function route() {
+    document.body.classList.remove('bar-hidden');
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
@@ -1019,6 +1112,12 @@
     if (!lesson || !lesson.content || !D.lessons[lesson.content]) {
       renderGrade(g);
       toast('Bài này đang được cập nhật.');
+      return;
+    }
+    if (parts[2] === 'hoc-nhanh' && window.Duo) {
+      renderGrade(g);
+      try { window.history.replaceState(null, '', '#/' + g.slug); } catch (e) { /* bỏ qua */ }
+      window.Duo.open(g, lesson);
       return;
     }
     if (parts[2] && !/^\d+$/.test(parts[2]) && window.Practice) { renderPractice(g, lesson, parts[2], parts[3]); return; }
@@ -1046,7 +1145,9 @@
     const soon = t.closest('[data-soon]');
     if (soon) { toast('Lớp ' + soon.dataset.soon + ' đang được cập nhật. Hiện có thể học Tin học 9.'); return; }
 
-    if (t.closest('[data-open-help]')) { openHelp(); return; }
+    const moreOpen = $('#more');
+    if (moreOpen && moreOpen.open && !t.closest('#more')) moreOpen.open = false;
+    if (t.closest('[data-open-help]')) { if (moreOpen) moreOpen.open = false; openHelp(); return; }
     if (t.closest('[data-hint-ok]')) {
       state.hintSeen = true; store.set('hintSeen', true);
       const hint = $('.hint'); if (hint) hint.remove();
@@ -1054,12 +1155,14 @@
     }
     if (t.closest('#toggle-en')) { toggleEn(); return; }
 
+    const gv = t.closest('[data-gview]');
+    if (gv) { store.set('gradeView', gv.dataset.gview); applyGradeView(); return; }
     const sc = t.closest('[data-scale]');
     if (sc) { changeScale(Number(sc.dataset.scale)); return; }
     const ac = t.closest('[data-accent]');
     if (ac) { setAccent(ac.dataset.accent); return; }
 
-    if (t.closest('#toc-btn')) { setToc($('#toc').hidden); return; }
+    if (t.closest('#toc-btn, #flip-toc')) { setToc($('#toc').hidden); return; }
     const tp = t.closest('[data-toc-page]');
     if (tp) { e.preventDefault(); gotoPage(Number(tp.dataset.tocPage)); setToc(false); return; }
     if (!t.closest('#toc')) setToc(false);
@@ -1087,6 +1190,7 @@
     if (e.key === 'Escape') {
       const tocBox = $('#toc');
       if (tocBox && !tocBox.hidden) { setToc(false); const b = $('#toc-btn'); if (b) b.focus(); return; }
+      const mo = $('#more'); if (mo && mo.open) { mo.open = false; const sm = $('summary', mo); if (sm) sm.focus(); return; }
       if (pop.anchor) closeVocab(true);
       return;
     }
@@ -1094,10 +1198,27 @@
     const typing = t && /^(input|textarea|select)$/i.test(t.tagName);
     if (typing || e.ctrlKey || e.metaKey || e.altKey || !state.reader) return;
     if (document.querySelector('dialog[open]')) return;
-    if (e.key === 'ArrowRight') flip(1);
+    if (e.key === 'ArrowRight') { if (state.reader.idx < state.reader.spreads.length - 1) flip(1); }
     else if (e.key === 'ArrowLeft') flip(-1);
     else if (e.key === 'e' || e.key === 'E') toggleEn();
   });
+
+  /* Vuốt ngang trên điện thoại để lật trang (bỏ qua ô nhập, nút, hình tương tác). */
+  (function swipe() {
+    let sx = 0, sy = 0, st = 0, ok = false;
+    document.addEventListener('touchstart', (e) => {
+      ok = false;
+      if (!state.reader || e.touches.length !== 1) return;
+      const t = e.target;
+      if (!t.closest || !t.closest('#book') || t.closest('input,select,textarea,button,a,canvas,svg,[draggable="true"],[data-no-swipe],.vocab')) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); ok = true;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (!ok) return; ok = false;
+      const c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy;
+      if (Date.now() - st < 700 && Math.abs(dx) > 90 && Math.abs(dy) < 45 && Math.abs(dx) > Math.abs(dy) * 2.5) flip(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
