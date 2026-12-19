@@ -24,7 +24,7 @@ const safeEq = (a, b) => { if (a.length !== b.length) return false; let d = 0; f
 
 async function body(request) { try { const t = await request.text(); if (t.length > 4000000) return null; return JSON.parse(t || '{}'); } catch (e) { return null; } }
 
-function publicUser(u) { return { username: u.username, name: u.name, role: u.role, avatar: u.avatar || null, hue: u.hue == null ? null : u.hue, created: u.created_at }; }
+function publicUser(u) { return { username: u.username, name: u.name, role: u.role, avatar: u.avatar || null, hue: u.hue == null ? null : u.hue, plate: u.plate || null, created: u.created_at }; }
 
 async function newSession(env, userId) {
   const token = randHex(32), now = Date.now();
@@ -109,7 +109,8 @@ const routes = {
     if (name.length < 2 || name.length > 50) return fail(400, 'Họ và tên cần từ 2 đến 50 kí tự.');
     const avatar = b.avatar == null ? a.user.avatar : String(b.avatar).slice(0, 8);
     const hue = Number.isInteger(b.hue) && b.hue >= 0 && b.hue < 24 ? b.hue : a.user.hue;
-    await env.DB.prepare('UPDATE users SET name = ?, avatar = ?, hue = ? WHERE id = ?').bind(name, avatar, hue, a.user.id).run();
+    const plate = b.plate == null ? a.user.plate : (/^[a-z]{2,12}$/.test(String(b.plate)) ? String(b.plate) : null);
+    await env.DB.prepare('UPDATE users SET name = ?, avatar = ?, hue = ?, plate = ? WHERE id = ?').bind(name, avatar, hue, plate || null, a.user.id).run();
     return json({ ok: true });
   },
 
@@ -190,7 +191,7 @@ const routes = {
 
   /* ----- Bảng xếp hạng: chỉ biệt danh (mặc định = tên đăng nhập) và XP, không lộ họ tên ----- */
   async 'GET /leaderboard'({ env }) {
-    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, avatar, hue, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
+    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, avatar, hue, plate, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
     return json({ ok: true, top: rs.results || [] }, 200, { 'cache-control': 'public, max-age=60' });
   },
 
