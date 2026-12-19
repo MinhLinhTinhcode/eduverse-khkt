@@ -1049,7 +1049,7 @@
           '<div class="hm3-r">' + hero + '</div>' +
         '</section>' +
         '<div class="hm4__stats">' +
-          '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + sm.xp + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li></ul>' +
+          '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + sm.xp + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li>' + (window.Coins ? '<li class="coin"><a href="#/cua-hang"><b data-coin-bal>' + window.Coins.balance() + '</b><span>🪙 xu</span></a></li>' : '') + '</ul>' +
           '<ol class="hm3-week" aria-label="Tuần này">' + week + '</ol>' +
         '</div>' +
         path +
@@ -1069,7 +1069,7 @@
     if (window.Cloud && window.Cloud.leaderboard) {
       window.Cloud.leaderboard().then((r) => {
         const box = $('[data-rank]'); if (!box || !r || !r.ok || !r.top || !r.top.length) return;
-        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'], me = window.Auth && window.Auth.user && window.Auth.user(), locals = (window.Auth && window.Auth.users && window.Auth.users()) || [], mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name)), loc = (u) => (mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick)) || {};
+        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308'], me = window.Auth && window.Auth.user && window.Auth.user(), locals = (window.Auth && window.Auth.users && window.Auth.users()) || [], mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name)), loc = (u) => (mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick)) || {};
         box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => { const lc = loc(u), av = lc.avatar || u.avatar, hu = typeof lc.hue === 'number' ? lc.hue : u.hue; return '<li class="rk__i' + (mine(u) ? ' is-me' : '') + '"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u"><span class="rkav" style="background:' + (HC[hu] || '#1f46d0') + '" aria-hidden="true">' + esc(av || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span><span class="rk__nm">' + esc(u.nick) + '</span></span><b>' + u.xp + ' XP</b></li>'; }).join('');
         box.hidden = false;
       }).catch(() => {});
@@ -1077,6 +1077,50 @@
 
     window.scrollTo(0, 0);
   }
+
+  /* ---------- Cửa hàng xu ---------- */
+  function renderShop() {
+    setView('lessons', 'Cửa hàng xu | EduVerse');
+    const C = window.Coins;
+    if (!C) { renderHome(); return; }
+    const bd = C.breakdown(), bal = C.balance(), me = window.Auth && window.Auth.user && window.Auth.user();
+    const cur = me || {};
+    const row = (ico, t, v, note) => '<li class="shp__r"><span class="shp__ri" aria-hidden="true">' + ico + '</span><span class="shp__rt"><b>' + t + '</b><small>' + note + '</small></span><b class="shp__rv">+' + v + '</b></li>';
+    const earn = '<ul class="shp__list">' +
+      row('⭐', 'Điểm XP', bd.xp, 'Mỗi 2 XP được 1 xu (hiện có ' + bd.rawXp + ' XP)') +
+      row('📅', 'Ngày có học', bd.days, '3 xu mỗi ngày (' + bd.nDays + ' ngày)') +
+      row('🏅', 'Huy hiệu', bd.badges, '20 xu mỗi huy hiệu (' + bd.nBadges + ' huy hiệu)') +
+      row('🔥', 'Chuỗi ngày liên tiếp', bd.mile, 'Mốc 3 ngày +15, 7 ngày +40, 14 ngày +80, 30 ngày +200 (chuỗi dài nhất của bạn: ' + bd.streak + ' ngày)') + '</ul>';
+    const card = (it) => {
+      const own = C.owns(it.id), can = bal >= it.price;
+      const on = it.kind === 'avatar' ? cur.avatar === it.val : cur.hue === it.val;
+      const face = it.kind === 'avatar' ? '<span class="shp__av" style="background:' + (typeof cur.hue === 'number' ? '' : '') + '">' + esc(it.val) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + it.color + '"></span>';
+      const btn = own ? '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'
+        : '<button type="button" class="btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost') + '" data-shop-buy="' + it.id + '">🪙 ' + it.price + '</button>';
+      return '<li class="shp__c' + (own ? ' is-own' : '') + '">' + face + '<b>' + esc(it.vi) + '</b>' + btn + '</li>';
+    };
+    const items = C.items;
+    $app.innerHTML = navHTML(null) + '<main id="main" class="shop"><header class="lessons__head">' +
+      '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cửa hàng</span></nav>' +
+      '<h1 class="lessons__title"><span class="vi">Cửa hàng xu</span><span class="en" lang="en">Coin shop</span></h1>' +
+      '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p></header>' +
+      '<div class="shp__grid"><section aria-labelledby="sh-e"><h2 id="sh-e" class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>' +
+      '<section aria-labelledby="sh-a"><h2 id="sh-a" class="hm-sub"><span class="vi">Ảnh đại diện mới</span><span class="en" lang="en">New avatars</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'avatar').map(card).join('') + '</ul>' +
+      '<h2 class="hm-sub"><span class="vi">Màu nền mới</span><span class="en" lang="en">New colours</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'hue').map(card).join('') + '</ul>' +
+      (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + '</section></div></main>';
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest ? e.target.closest('[data-shop-buy],[data-shop-use]') : null; if (!t || !window.Coins) return;
+    if (t.dataset.shopBuy) {
+      const r = window.Coins.buy(t.dataset.shopBuy);
+      if (!r.ok) { toast(r.error); return; }
+      toast('Đã mua “' + r.item.vi + '”. Bấm “Dùng” để đặt làm ảnh đại diện.'); renderShop(); return;
+    }
+    const it = window.Coins.items.find((x) => x.id === t.dataset.shopUse); if (!it) return;
+    if (!window.Auth || !window.Auth.user()) { toast('Hãy đăng nhập để đặt ảnh đại diện.'); return; }
+    if (window.Auth.update(it.kind === 'avatar' ? { avatar: it.val } : { hue: it.val })) { toast('Đã đổi ' + (it.kind === 'avatar' ? 'ảnh đại diện' : 'màu nền') + '.'); renderShop(); }
+  });
 
   function practiceBar(g) {
     if (!window.Practice) return '';
@@ -1190,6 +1234,7 @@
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
+    if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
     if (grp) { renderLevel(grp); return; }
@@ -1339,7 +1384,8 @@
       ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
       ['🎮', 'Chơi', base + '/tro-choi', /tro-choi/.test(h)],
       ['📝', 'Luyện', '#/lop-9/luyen-tap', /luyen-tap/.test(h)],
-      ['🏆', 'Xếp hạng', base + '/xep-hang', /xep-hang/.test(h)]
+      ['🏆', 'Xếp hạng', base + '/xep-hang', /xep-hang/.test(h)],
+      ['🪙', 'Cửa hàng', '#/cua-hang', /cua-hang/.test(h)]
     ];
     bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
   }

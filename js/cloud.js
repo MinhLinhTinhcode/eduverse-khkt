@@ -58,6 +58,13 @@
     return JSON.stringify(out);
   }
 
+  /* Xu: danh sách món đã mua là hợp của hai bên (mua ở máy nào cũng giữ) */
+  function mergeCoins(a, b) {
+    try {
+      const x = JSON.parse(a) || {}, y = JSON.parse(b) || {}, own = Array.from(new Set([].concat(x.own || [], y.own || [])));
+      return JSON.stringify({ own: own, seen: Math.max(x.seen | 0, y.seen | 0) });
+    } catch (e) { return b; }
+  }
   async function pull() {
     const r = await api('GET', '/data'); if (!r.ok) return r;
     const meta = metaGet(), push = {}; applying = true;
@@ -68,6 +75,7 @@
         let val = sv;
         if (lv != null && lv !== sv) {
           if (k === 'sgk.prog') { val = mergeProg(lv, sv); if (val !== sv) push[k] = val; }
+          else if (k === 'sgk.coins') { val = mergeCoins(lv, sv); if (val !== sv) push[k] = val; }
           else if ((meta[k] || 0) > st) { val = lv; push[k] = lv; }
         }
         if (val !== lv) LS.setItem(k, val);

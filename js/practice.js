@@ -418,7 +418,7 @@
   /* Bảng điểm toàn lớp + hồ sơ + xếp hạng */
   function readBoard() { try { return JSON.parse(window.localStorage.getItem(BOARD)) || {}; } catch (e) { return {}; } }
   function writeBoard(b) { try { window.localStorage.setItem(BOARD, JSON.stringify(b)); } catch (e) { /* bỏ qua */ } }
-  const AVC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'];
+  const AVC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308'];
   const myEntry = () => { const u = window.Auth && window.Auth.user && window.Auth.user(); const o = { n: prog.nick || (u && u.name) || 'Tôi', xp: prog.xp, st: streak(), hw: hwDone(), d: day() }; if (u && u.avatar) o.a = u.avatar; if (u && typeof u.hue === 'number') o.h = u.hue; return o; };
   const AVD = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🚀', '⚡', '🌟', '🎮', '📚', '🔬', '😎', '🤓', '😀'];
   const hs = (t) => { let h = 7; String(t).split('').forEach((c) => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return h; };
