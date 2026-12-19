@@ -1,0 +1,87 @@
+-- EduVerse · Cơ sở dữ liệu SQLite trên Cloudflare D1
+-- Chạy 1 lần:  npx wrangler d1 execute eduverse-db --remote --file=db/schema.sql
+-- (D1 không cho BEGIN/COMMIT trong file, nên file chỉ gồm các lệnh đơn.)
+
+-- ===== TÀI KHOẢN =====
+CREATE TABLE IF NOT EXISTS users (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  username     TEXT    NOT NULL UNIQUE CHECK (length(username) BETWEEN 3 AND 20),
+  name         TEXT    NOT NULL,
+  role         TEXT    NOT NULL DEFAULT 'student' CHECK (role IN ('student','teacher')),
+  avatar       TEXT,
+  hue          INTEGER,
+  salt         TEXT    NOT NULL,            -- muối ngẫu nhiên cho PIN
+  pin_hash     TEXT    NOT NULL,            -- PBKDF2-SHA256, không lưu PIN rõ
+  nick         TEXT,                        -- biệt danh hiện trên bảng xếp hạng
+  xp           INTEGER NOT NULL DEFAULT 0,  -- sao chép từ sgk.prog để xếp hạng nhanh
+  created_at   INTEGER NOT NULL,
+  last_login   INTEGER,
+  failed_n     INTEGER NOT NULL DEFAULT 0,  -- số lần sai PIN liên tiếp
+  locked_until INTEGER NOT NULL DEFAULT 0   -- khoá tạm đến mốc này (ms)
+);
+CREATE INDEX IF NOT EXISTS idx_users_xp ON users (xp DESC);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,              -- SHA-256 của mã phiên (mã gốc chỉ nằm ở máy người dùng)
+  user_id    INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_exp  ON sessions (expires_at);
+
+-- ===== DỮ LIỆU HỌC CỦA TỪNG NGƯỜI (tiến độ, XP, thẻ ôn từ, nhiệm vụ, huy hiệu…) =====
+-- Mỗi khoá "sgk.*" trong localStorage là một dòng.
+CREATE TABLE IF NOT EXISTS user_data (
+  user_id    INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  key        TEXT    NOT NULL,
+  value      TEXT    NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, key)
+) WITHOUT ROWID;
+
+-- ===== NỘI DUNG BÀI HỌC =====
+CREATE TABLE IF NOT EXISTS lessons (
+  id         TEXT PRIMARY KEY,              -- ví dụ khtn9-bai12, tin9-bai1
+  grade_id   INTEGER NOT NULL,
+  subject    TEXT    NOT NULL,              -- ví dụ Khoa học tự nhiên 9
+  subject_en TEXT,
+  topic_vi   TEXT,
+  topic_en   TEXT,
+  slug       TEXT    NOT NULL,              -- bai-12
+  number     TEXT,
+  title_vi   TEXT    NOT NULL,
+  title_en   TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  body_bytes INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_lessons_subject ON lessons (subject, sort_order);
+
+-- Nội dung đầy đủ (JSON) cắt thành nhiều đoạn vì D1 giới hạn ~100 KB mỗi câu lệnh.
+CREATE TABLE IF NOT EXISTS lesson_chunks (
+  lesson_id TEXT    NOT NULL REFERENCES lessons (id) ON DELETE CASCADE,
+  seq       INTEGER NOT NULL,
+  body      TEXT    NOT NULL,
+  PRIMARY KEY (lesson_id, seq)
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS glossary (
+  word  TEXT PRIMARY KEY,
+  ipa   TEXT,
+  pos   TEXT,
+  vi    TEXT,
+  ctx   TEXT,
+  ex_en TEXT,
+  ex_vi TEXT
+);
+
+-- Kết quả theo bài của từng người (server tự rút ra từ sgk.prog khi đồng bộ).
+CREATE TABLE IF NOT EXISTS lesson_progress (
+  user_id    INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  lesson_id  TEXT    NOT NULL,
+  best_json  TEXT    NOT NULL,              -- {"che-do": {"s":điểm,"t":tổng}, ...}
+  best_pct   INTEGER NOT NULL DEFAULT 0,    -- % cao nhất trong các chế độ
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, lesson_id)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_lp_lesson ON lesson_progress (lesson_id);

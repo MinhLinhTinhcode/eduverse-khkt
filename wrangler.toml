@@ -1,0 +1,8 @@
+name = "eduverse"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eduverse-db"
+database_id = "4f4313f1-0b6a-42bd-a067-083e64a2c26b"
