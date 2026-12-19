@@ -1009,23 +1009,70 @@
       ? '<li><a class="gchip is-on" href="#/lop-9">Lớp 9</a></li>'
       : '<li><button type="button" class="gchip" data-soon="' + n + '" aria-disabled="true">Lớp ' + n + '<small>sắp có</small></button></li>').join('');
 
+    /* Con đường học: các bài kế tiếp của môn đang học, xếp lượn sóng (ý tưởng "đường học" của app học ngoại ngữ) */
+    let path = '';
+    if (gg && ll) {
+      const all = lessonsOf(gg), firstOpen = all.findIndex((l) => !doneOf(l)), at = firstOpen < 0 ? all.length - 1 : firstOpen, from = Math.max(0, Math.min(at - 1, all.length - 5));
+      const SW = [0, 44, 66, 44, 0, -44, -66, -44];
+      const nodes = all.slice(from, from + 5).map((l, i) => {
+        const cur = from + i === at, dn = doneOf(l);
+        const st = cur ? 'is-cur' : dn ? 'is-done' : 'is-next';
+        return '<li class="pn ' + st + '" style="--sw:' + SW[i % 8] + 'px"><a class="pn__a" href="#/' + gg.slug + '/' + l.slug + '/hoc-nhanh" aria-label="Bài ' + esc(l.number) + ': ' + esc(l.vi) + (dn ? ' (đã học)' : '') + '">' +
+          (cur ? '<span class="pn__tip" aria-hidden="true">BẮT ĐẦU</span>' : '') +
+          '<span class="pn__c" aria-hidden="true">' + (dn ? '✓' : cur ? '▶' : esc(l.number)) + '</span>' +
+          '<span class="pn__l"><b>Bài ' + esc(l.number) + '</b><small>' + esc(l.vi) + '</small></span></a></li>';
+      }).join('');
+      path = '<section class="pth" aria-labelledby="pth-h"><h2 id="pth-h" class="hm-sub"><span class="vi">Con đường học</span><span class="en" lang="en">Your path · ' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + '</span></h2><ol class="pth__l">' + nodes + '</ol>' +
+        '<p class="pth__more"><a href="#/' + gg.slug + '">Xem cả ' + all.length + ' bài →</a></p></section>';
+    }
+
+    /* Trò chơi: dải thẻ màu (ý tưởng "học mà chơi") */
+    let games = '';
+    if (P && P.modes) {
+      const GC = ['#1cb0f6', '#ff9600', '#58cc02', '#ce82ff', '#ff4b4b', '#14b8a6', '#6c4be8'];
+      const ids = Object.keys(P.modes).filter((m) => P.modes[m].game && !P.modes[m].hidden);
+      if (ids.length) {
+        games = '<section aria-labelledby="gm-h"><h2 id="gm-h" class="hm-sub"><span class="vi">Học mà chơi</span><span class="en" lang="en">Play to learn</span></h2><ul class="gms">' +
+          ids.map((m, i) => '<li><a class="gm" style="--c:' + GC[i % GC.length] + '" href="#/' + anyL + '/' + m + '"><span class="gm__i" aria-hidden="true">' + (P.modes[m].icon || '🎮') + '</span><b>' + esc(P.modes[m].vi) + '</b><small class="en" lang="en">' + esc(P.modes[m].en || '') + '</small></a></li>').join('') + '</ul></section>';
+      }
+    }
+
+    const quests = window.Quests ? window.Quests.side() : '';
+
     $app.innerHTML = navHTML(null) +
-      '<main id="main" class="home home--v3">' +
-      '<section class="hm3-top">' +
-        '<div class="hm3-l">' +
-          '<p class="hm3-hello">' + hello + '</p>' +
-          '<h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1>' +
+      '<main id="main" class="home home--v4">' +
+      '<div class="hm4">' +
+      '<div class="hm4__main">' +
+        '<section class="hm3-top hm4-top">' +
+          '<div class="hm3-l"><p class="hm3-hello">' + hello + '</p>' +
+          '<h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1></div>' +
+          '<div class="hm3-r">' + hero + '</div>' +
+        '</section>' +
+        '<div class="hm4__stats">' +
           '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + sm.xp + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li></ul>' +
           '<ol class="hm3-week" aria-label="Tuần này">' + week + '</ol>' +
         '</div>' +
-        '<div class="hm3-r">' + hero + '</div>' +
-      '</section>' +
-      '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Chọn môn học</span><span class="en" lang="en">Choose a subject</span></h2><ul class="sjs">' + tiles + '</ul></section>' +
-      '<section aria-labelledby="tool-h"><h2 id="tool-h" class="hm-sub"><span class="vi">Luyện thêm</span><span class="en" lang="en">Practise more</span></h2><ul class="tls">' + tools + '</ul>' +
-      '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p></section>' +
-      '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
+        path +
+        '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Chọn môn học</span><span class="en" lang="en">Choose a subject</span></h2><ul class="sjs">' + tiles + '</ul></section>' +
+        games +
+        '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
+      '</div>' +
+      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + quests +
+        '<section class="sw sw--rank" data-rank hidden><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Top learners</small></h2><ol class="rk"></ol></section>' +
+        '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
+      '</aside>' +
+      '</div>' +
       '<footer class="foot"><p>EduVerse là học liệu số song ngữ phục vụ học tập. Nội dung bài học được biên soạn lại theo mục tiêu của chương trình, không phải bản sao của sách in.</p></footer>' +
       '</main>';
+
+    /* Xếp hạng lấy từ máy chủ (nếu có bật đám mây); không có thì ẩn thẻ */
+    if (window.Cloud && window.Cloud.leaderboard) {
+      window.Cloud.leaderboard().then((r) => {
+        const box = $('[data-rank]'); if (!box || !r || !r.ok || !r.top || !r.top.length) return;
+        box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => '<li class="rk__i"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u">' + esc(u.nick) + '</span><b>' + u.xp + ' XP</b></li>').join('');
+        box.hidden = false;
+      }).catch(() => {});
+    }
 
     window.scrollTo(0, 0);
   }
@@ -1271,6 +1318,32 @@
     resizeTimer = window.setTimeout(() => { if (pop.anchor) placePopup(); }, 120);
   });
   window.addEventListener('hashchange', route);
+
+  /* Thanh tab dưới cùng cho điện thoại (CSS chỉ hiện khi màn hình hẹp) */
+  function tabBar() {
+    let bar = document.getElementById('tabbar');
+    if (!bar) {
+      bar = document.createElement('nav'); bar.id = 'tabbar'; bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Điều hướng nhanh');
+      document.body.appendChild(bar);
+    }
+    const ld = window.Duo && window.Duo.last();
+    let gg = ld && D.grades.find((x) => x.slug === ld.g), ll = gg && findLesson(gg, ld.l);
+    if (!(ll && ll.content && D.lessons[ll.content])) {
+      gg = D.grades.find((x) => x.slug === 'lop-9');
+      ll = gg && gg.topics.reduce((acc, t) => acc.concat(t.lessons), []).find((l) => l.content && D.lessons[l.content]);
+    }
+    const base = gg && ll ? '#/' + gg.slug + '/' + ll.slug : '#/lop-9';
+    const h = window.location.hash || '#/';
+    const T = [
+      ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
+      ['🎮', 'Chơi', base + '/tro-choi', /tro-choi/.test(h)],
+      ['📝', 'Luyện', '#/lop-9/luyen-tap', /luyen-tap/.test(h)],
+      ['🏆', 'Xếp hạng', base + '/xep-hang', /xep-hang/.test(h)]
+    ];
+    bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
+  }
+  window.addEventListener('hashchange', tabBar);
+  tabBar();
 
   /* ---------- Khởi động ---------- */
   window.TextbookFmt = { vi: vi, plain: plain, toc: tocItems };
