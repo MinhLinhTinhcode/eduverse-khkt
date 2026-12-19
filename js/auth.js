@@ -94,10 +94,12 @@
   const reload = () => { window.location.reload(); };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const BASE_AV = ['😀', '😎', '🤓', '🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🚀', '⚡', '🌟', '🎮', '📚', '🔬'];
-  const AVATARS = BASE_AV.concat(['🐧', '🦋', '🐢', '🦁', '🌈', '🔥', '🎯', '🧠', '🪐', '🐉', '👑', '🏆']);   // 12 ảnh sau mua bằng xu
-  const HUES = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308'];   // 6 màu sau mua bằng xu
+  const AVATARS = BASE_AV.concat(['🐧', '🦋', '🐢', '🦁', '🌈', '🔥', '🎯', '🧠', '🪐', '🐉', '👑', '🏆', '🤖', '🧙', '🧮', '🦅', '💎', '🧬', '🛸']);   // 12 ảnh mua bằng xu, 7 ảnh mở bằng thành tích
+  const HUES = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308',
+    'linear-gradient(135deg,#111 50%,#fff 50%)', 'linear-gradient(135deg,#0b0b0f,#7c3aed)', 'repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px', 'linear-gradient(135deg,#ff4b4b,#ff9600,#eab308,#58cc02,#1cb0f6,#ce82ff)', 'linear-gradient(135deg,#fde68a,#eab308,#b45309)', 'linear-gradient(135deg,#14b8a6,#6366f1,#ec4899)'];   // 6 màu mua bằng xu, 6 màu mở bằng thành tích
   const owned = (id) => { try { return !window.Coins || window.Coins.owns(id); } catch (e) { return true; } };
   const priceOf = (id) => { try { const it = window.Coins && window.Coins.items.find((x) => x.id === id); return it ? it.price : 0; } catch (e) { return 0; } };
+  const lockMsg = (id) => { try { const h = window.Coins && window.Coins.hint(id); return h ? 'Món này mở bằng thành tích: ' + h + '.' : 'Món này cần ' + priceOf(id) + ' xu. Mua ở Cửa hàng.'; } catch (e) { return 'Món này chưa mở.'; } };
   const avText = (u) => (u.avatar && AVATARS.indexOf(u.avatar) >= 0 ? u.avatar : initial(u.name));
   const avHTML = (u, lg) => '<span class="acct__av' + (lg ? ' acct__av--lg' : '') + '"' + (typeof u.hue === 'number' && HUES[u.hue] ? ' style="background:' + HUES[u.hue] + '"' : '') + ' aria-hidden="true">' + esc(avText(u)) + '</span>';
   const initial = (n) => (String(n || '?').trim().split(/\s+/).pop() || '?').charAt(0).toUpperCase();
@@ -314,8 +316,8 @@
   function tabSet(u) {
     const soundOn = (() => { try { return window.localStorage.getItem('sgk.sound') !== '0'; } catch (e) { return true; } })();
     const avs = '<button type="button" class="avp' + (!u.avatar ? ' is-on' : '') + '" data-auth-av="" aria-label="Dùng chữ cái đầu của tên">' + esc(initial(u.name)) + '</button>' +
-      AVATARS.map((a) => { const lock = BASE_AV.indexOf(a) < 0 && !owned('av:' + a); return '<button type="button" class="avp' + (u.avatar === a ? ' is-on' : '') + (lock ? ' is-lock' : '') + '" data-auth-av="' + a + '" aria-label="Ảnh đại diện ' + a + (lock ? ', cần ' + priceOf('av:' + a) + ' xu' : '') + '">' + a + (lock ? '<i aria-hidden="true">🔒</i>' : '') + '</button>'; }).join('');
-    const hues = HUES.map((h, i) => { const lock = i >= 6 && !owned('hue:' + i); return '<button type="button" class="hue' + (u.hue === i ? ' is-on' : '') + (lock ? ' is-lock' : '') + '" style="background:' + h + '" data-auth-hue="' + i + '" aria-label="Màu ' + (i + 1) + (lock ? ', cần ' + priceOf('hue:' + i) + ' xu' : '') + '"></button>'; }).join('');
+      AVATARS.map((a) => { const lock = BASE_AV.indexOf(a) < 0 && !owned('av:' + a); return '<button type="button" class="avp' + (u.avatar === a ? ' is-on' : '') + (lock ? ' is-lock' : '') + '" data-auth-av="' + a + '" aria-label="Ảnh đại diện ' + a + (lock ? ', chưa mở' : '') + '">' + a + (lock ? '<i aria-hidden="true">🔒</i>' : '') + '</button>'; }).join('');
+    const hues = HUES.map((h, i) => { const lock = i >= 6 && !owned('hue:' + i); return '<button type="button" class="hue' + (u.hue === i ? ' is-on' : '') + (lock ? ' is-lock' : '') + '" style="background:' + h + '" data-auth-hue="' + i + '" aria-label="Màu ' + (i + 1) + (lock ? ', chưa mở' : '') + '"></button>'; }).join('');
     return '<section class="auth__sec auth__sec--first"><h3>Ảnh đại diện</h3><div class="avp__row">' + avs + '</div><div class="avp__row avp__row--c" aria-label="Màu nền">' + hues + '</div></section>' +
       '<section class="auth__sec"><h3>Tên hiển thị</h3><form class="auth__form" data-auth-rename>' + field('auth-rn', 'Họ và tên', '<input id="auth-rn" name="name" type="text" maxlength="50" value="' + esc(u.name) + '" required>') + msg('auth-msg-n') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Lưu tên</button></div></form></section>' +
       '<section class="auth__sec"><h3>Đổi mã PIN</h3><form class="auth__form" data-auth-chpin autocomplete="off"><div class="auth__two">' +
@@ -366,8 +368,8 @@
     const t = e.target.closest ? e.target.closest('[data-auth-open],[data-auth-tab],[data-auth-close],[data-auth-logout],[data-auth-switch],[data-auth-export],[data-auth-copy],[data-auth-download],[data-auth-ptab],[data-auth-av],[data-auth-hue]') : null;
     if (!t) return;
     if (t.dataset.authPtab !== undefined) { open('profile', t.dataset.authPtab); return; }
-    if (t.dataset.authAv !== undefined && t.dataset.authAv && BASE_AV.indexOf(t.dataset.authAv) < 0 && !owned('av:' + t.dataset.authAv)) { notice('Ảnh này cần ' + priceOf('av:' + t.dataset.authAv) + ' xu. Mua ở Cửa hàng.'); return; }
-    if (t.dataset.authHue !== undefined && Number(t.dataset.authHue) >= 6 && !owned('hue:' + Number(t.dataset.authHue))) { notice('Màu này cần ' + priceOf('hue:' + Number(t.dataset.authHue)) + ' xu. Mua ở Cửa hàng.'); return; }
+    if (t.dataset.authAv !== undefined && t.dataset.authAv && BASE_AV.indexOf(t.dataset.authAv) < 0 && !owned('av:' + t.dataset.authAv)) { notice(lockMsg('av:' + t.dataset.authAv)); return; }
+    if (t.dataset.authHue !== undefined && Number(t.dataset.authHue) >= 6 && !owned('hue:' + Number(t.dataset.authHue))) { notice(lockMsg('hue:' + Number(t.dataset.authHue))); return; }
     if (t.dataset.authAv !== undefined) { if (updateUser({ avatar: t.dataset.authAv })) { open('profile', 'set'); refreshChips(); } return; }
     if (t.dataset.authHue !== undefined) { if (updateUser({ hue: Number(t.dataset.authHue) })) { open('profile', 'set'); refreshChips(); } return; }
     if (t.dataset.authOpen !== undefined) { open(t.dataset.authOpen, t.dataset.authOpen === 'profile' ? 'me' : undefined); return; }

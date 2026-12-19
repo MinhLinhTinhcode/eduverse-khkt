@@ -418,7 +418,7 @@
   /* Bảng điểm toàn lớp + hồ sơ + xếp hạng */
   function readBoard() { try { return JSON.parse(window.localStorage.getItem(BOARD)) || {}; } catch (e) { return {}; } }
   function writeBoard(b) { try { window.localStorage.setItem(BOARD, JSON.stringify(b)); } catch (e) { /* bỏ qua */ } }
-  const AVC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308'];
+  const AVC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308', 'linear-gradient(135deg,#111 50%,#fff 50%)', 'linear-gradient(135deg,#0b0b0f,#7c3aed)', 'repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px', 'linear-gradient(135deg,#ff4b4b,#ff9600,#eab308,#58cc02,#1cb0f6,#ce82ff)', 'linear-gradient(135deg,#fde68a,#eab308,#b45309)', 'linear-gradient(135deg,#14b8a6,#6366f1,#ec4899)'];
   const myEntry = () => { const u = window.Auth && window.Auth.user && window.Auth.user(); const o = { n: prog.nick || (u && u.name) || 'Tôi', xp: prog.xp, st: streak(), hw: hwDone(), d: day() }; if (u && u.avatar) o.a = u.avatar; if (u && typeof u.hue === 'number') o.h = u.hue; return o; };
   const AVD = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🚀', '⚡', '🌟', '🎮', '📚', '🔬', '😎', '🤓', '😀'];
   const hs = (t) => { let h = 7; String(t).split('').forEach((c) => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return h; };

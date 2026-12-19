@@ -62,7 +62,7 @@
   function mergeCoins(a, b) {
     try {
       const x = JSON.parse(a) || {}, y = JSON.parse(b) || {}, own = Array.from(new Set([].concat(x.own || [], y.own || [])));
-      return JSON.stringify({ own: own, seen: Math.max(x.seen | 0, y.seen | 0) });
+      return JSON.stringify({ own: own, seen: Math.max(x.seen | 0, y.seen | 0), ach: Array.from(new Set([].concat(x.ach || [], y.ach || []))), run: Math.max(x.run | 0, y.run | 0), best: Math.max(x.best | 0, y.best | 0) });
     } catch (e) { return b; }
   }
   async function pull() {

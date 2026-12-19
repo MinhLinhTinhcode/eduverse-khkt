@@ -1069,7 +1069,7 @@
     if (window.Cloud && window.Cloud.leaderboard) {
       window.Cloud.leaderboard().then((r) => {
         const box = $('[data-rank]'); if (!box || !r || !r.ok || !r.top || !r.top.length) return;
-        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308'], me = window.Auth && window.Auth.user && window.Auth.user(), locals = (window.Auth && window.Auth.users && window.Auth.users()) || [], mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name)), loc = (u) => (mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick)) || {};
+        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308', 'linear-gradient(135deg,#111 50%,#fff 50%)', 'linear-gradient(135deg,#0b0b0f,#7c3aed)', 'repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px', 'linear-gradient(135deg,#ff4b4b,#ff9600,#eab308,#58cc02,#1cb0f6,#ce82ff)', 'linear-gradient(135deg,#fde68a,#eab308,#b45309)', 'linear-gradient(135deg,#14b8a6,#6366f1,#ec4899)'], me = window.Auth && window.Auth.user && window.Auth.user(), locals = (window.Auth && window.Auth.users && window.Auth.users()) || [], mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name)), loc = (u) => (mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick)) || {};
         box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => { const lc = loc(u), av = lc.avatar || u.avatar, hu = typeof lc.hue === 'number' ? lc.hue : u.hue; return '<li class="rk__i' + (mine(u) ? ' is-me' : '') + '"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u"><span class="rkav" style="background:' + (HC[hu] || '#1f46d0') + '" aria-hidden="true">' + esc(av || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span><span class="rk__nm">' + esc(u.nick) + '</span></span><b>' + u.xp + ' XP</b></li>'; }).join('');
         box.hidden = false;
       }).catch(() => {});
@@ -1099,15 +1099,25 @@
         : '<button type="button" class="btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost') + '" data-shop-buy="' + it.id + '">🪙 ' + it.price + '</button>';
       return '<li class="shp__c' + (own ? ' is-own' : '') + '">' + face + '<b>' + esc(it.vi) + '</b>' + btn + '</li>';
     };
-    const items = C.items;
+    const items = C.items, rn = C.run();
+    const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
+    const achHTML = '<section class="shp__ach" aria-labelledby="sh-t"><h2 id="sh-t" class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">Achievements</span></h2>' +
+      '<p class="shp__note">Phần thưởng đặc biệt, chỉ mở bằng thành tích, không mua được bằng xu. Chuỗi trả lời đúng hiện tại: <b>' + rn.run + '</b>, dài nhất: <b>' + rn.best + '</b>.</p><ul class="ach">' +
+      C.ach.map((x) => {
+        const p = x.prog(), got = C.achDone(x) || C.achGot().indexOf(x.id) >= 0, pct = Math.min(100, Math.round(p[0] / p[1] * 100));
+        const rew = items.filter((i) => i.ach === x.id);
+        return '<li class="ach__i' + (got ? ' is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? x.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(x.vi) + '</b><small>' + esc(x.hint) + '</small>' +
+          (got ? '' : '<span class="ach__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p[1] + '" aria-valuenow="' + p[0] + '"><i style="width:' + pct + '%"></i></span><small>' + p[0] + '/' + (p[1] === 999 ? '?' : p[1]) + '</small>') + '</div>' +
+          '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : '<small>' + esc(i.vi) + '</small>') + '</span>').join('') + '</div></li>';
+      }).join('') + '</ul></section>';
     $app.innerHTML = navHTML(null) + '<main id="main" class="shop"><header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cửa hàng</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">Cửa hàng xu</span><span class="en" lang="en">Coin shop</span></h1>' +
       '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p></header>' +
       '<div class="shp__grid"><section aria-labelledby="sh-e"><h2 id="sh-e" class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>' +
-      '<section aria-labelledby="sh-a"><h2 id="sh-a" class="hm-sub"><span class="vi">Ảnh đại diện mới</span><span class="en" lang="en">New avatars</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'avatar').map(card).join('') + '</ul>' +
-      '<h2 class="hm-sub"><span class="vi">Màu nền mới</span><span class="en" lang="en">New colours</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'hue').map(card).join('') + '</ul>' +
-      (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + '</section></div></main>';
+      '<section aria-labelledby="sh-a"><h2 id="sh-a" class="hm-sub"><span class="vi">Ảnh đại diện mới</span><span class="en" lang="en">New avatars</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'avatar' && !i.ach).map(card).join('') + '</ul>' +
+      '<h2 class="hm-sub"><span class="vi">Màu nền mới</span><span class="en" lang="en">New colours</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'hue' && !i.ach).map(card).join('') + '</ul>' +
+      (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + '</section></div>' + achHTML + '</main>';
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', (e) => {
