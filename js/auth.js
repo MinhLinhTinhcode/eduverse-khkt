@@ -154,7 +154,9 @@
     if (!current) return false;
     const all = listUsers().map((u) => (u.username === current.username ? Object.assign({}, u, patch) : u));
     if (!saveUsers(all)) return false;
-    current = findUser(current.username); return true;
+    current = findUser(current.username);
+    try { window.dispatchEvent(new CustomEvent('eduverse-profile')); } catch (e) { /* bỏ qua */ }
+    return true;
   }
   function checkPin(pin) {
     const left = lockLeft(current.username);

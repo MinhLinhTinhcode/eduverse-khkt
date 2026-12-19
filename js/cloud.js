@@ -102,6 +102,34 @@
   }
   const later = () => { if (timer) clearTimeout(timer); timer = setTimeout(() => flush(false), 2500); };
 
+
+  /* ---------- Hồ sơ: ảnh đại diện, màu, tên ---------- */
+  let ptimer = null, lastProf = '';
+  const profOf = (u) => JSON.stringify([u.name || '', u.avatar || '', typeof u.hue === 'number' ? u.hue : -1]);
+  async function syncProfile() {
+    if (!isOn() || !linked()) return;
+    const me = window.Auth.user(); if (!me) return;
+    const r = await api('GET', '/me'); if (!r.ok || !r.user) return;
+    const sv = r.user, loc = { avatar: me.avatar || null, hue: typeof me.hue === 'number' ? me.hue : null };
+    /* Máy chủ đã có ảnh/màu thì lấy về máy; máy chủ chưa có thì đẩy lên. */
+    const patch = {};
+    if (sv.avatar && sv.avatar !== loc.avatar) patch.avatar = sv.avatar;
+    if (typeof sv.hue === 'number' && sv.hue !== loc.hue) patch.hue = sv.hue;
+    if (Object.keys(patch).length && window.Auth.update) { applying = true; try { window.Auth.update(patch); } finally { applying = false; } }
+    const me2 = window.Auth.user() || me;
+    lastProf = profOf(me2);
+    if ((!sv.avatar && me2.avatar) || (sv.hue == null && typeof me2.hue === 'number')) pushProfile();
+  }
+  async function pushProfile() {
+    const me = window.Auth.user(); if (!me || !isOn() || !linked()) return;
+    const now = profOf(me); if (now === lastProf) return;
+    const b = { name: me.name }; if (me.avatar) b.avatar = me.avatar; if (typeof me.hue === 'number') b.hue = me.hue;
+    const r = await api('PUT', '/profile', b);
+    if (r.ok) lastProf = now;
+  }
+  const laterProf = () => { if (ptimer) clearTimeout(ptimer); ptimer = setTimeout(pushProfile, 1200); };
+  window.addEventListener('eduverse-profile', () => { if (!applying && isOn() && linked()) laterProf(); });
+
   /* ---------- Bắt thay đổi sgk.* ---------- */
   function track(name, orig) {
     proto[name] = function (k) {
@@ -211,7 +239,7 @@
     available = !!(r && r.ok);
     if (!available) return;
     if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
-    runPending().then((did) => { if (!did && isOn() && linked()) pull(); });
+    runPending().catch(() => false).then((did) => { if (!did && isOn() && linked()) pull(); syncProfile(); });
   });
 
   window.Cloud = {
