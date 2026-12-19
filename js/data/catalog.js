@@ -11,9 +11,23 @@ window.TEXTBOOK = window.TEXTBOOK || {};
 window.TEXTBOOK.lessons = window.TEXTBOOK.lessons || {};
 
 window.TEXTBOOK.grades = [
-  { id: 6, slug: 'lop-6', subject: 'Tin học 6', available: false },
-  { id: 7, slug: 'lop-7', subject: 'Tin học 7', available: false },
-  { id: 8, slug: 'lop-8', subject: 'Tin học 8', available: false },
+  /* ---- KHUNG SẴN lớp 6, 7, 8 (Tin học, Toán, KHTN) ----
+     Mỗi môn đã có chỗ đứng trong trang "Lớp N". Khi có nội dung:
+       1) đổi available: false thành true;
+       2) thêm chương/chủ đề vào topics theo mẫu dưới đây;
+       3) viết file js/data/lesson-....js và gắn content vào bài.
+     Mẫu một chương:
+       { vi: 'Chương I. ...', en: '...', lessons: [
+           { slug: 'bai-1', number: '1', vi: 'Tên bài', en: 'Lesson title', content: 'ma-bai' } ] }            */
+  { id: 6, slug: 'lop-6', subject: 'Tin học 6', label: 'Tin 6', short: 'Tin học', subjectEn: 'Informatics 6', available: false, topics: [] },
+  { id: 6, slug: 'toan-6', subject: 'Toán 6', label: 'Toán 6', short: 'Toán', subjectEn: 'Mathematics 6', available: false, topics: [] },
+  { id: 6, slug: 'khtn-6', subject: 'Khoa học tự nhiên 6', label: 'KHTN 6', short: 'KHTN', subjectEn: 'Natural Science 6', available: false, topics: [] },
+  { id: 7, slug: 'lop-7', subject: 'Tin học 7', label: 'Tin 7', short: 'Tin học', subjectEn: 'Informatics 7', available: false, topics: [] },
+  { id: 7, slug: 'toan-7', subject: 'Toán 7', label: 'Toán 7', short: 'Toán', subjectEn: 'Mathematics 7', available: false, topics: [] },
+  { id: 7, slug: 'khtn-7', subject: 'Khoa học tự nhiên 7', label: 'KHTN 7', short: 'KHTN', subjectEn: 'Natural Science 7', available: false, topics: [] },
+  { id: 8, slug: 'lop-8', subject: 'Tin học 8', label: 'Tin 8', short: 'Tin học', subjectEn: 'Informatics 8', available: false, topics: [] },
+  { id: 8, slug: 'toan-8', subject: 'Toán 8', label: 'Toán 8', short: 'Toán', subjectEn: 'Mathematics 8', available: false, topics: [] },
+  { id: 8, slug: 'khtn-8', subject: 'Khoa học tự nhiên 8', label: 'KHTN 8', short: 'KHTN', subjectEn: 'Natural Science 8', available: false, topics: [] },
   {
     id: 9,
     slug: 'lop-9',
