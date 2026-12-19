@@ -422,7 +422,7 @@
   const myEntry = () => { const u = window.Auth && window.Auth.user && window.Auth.user(); const o = { n: prog.nick || (u && u.name) || 'Tôi', xp: prog.xp, st: streak(), hw: hwDone(), d: day() }; if (u && u.avatar) o.a = u.avatar; if (u && typeof u.hue === 'number') o.h = u.hue; return o; };
   const AVD = ['🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🚀', '⚡', '🌟', '🎮', '📚', '🔬', '😎', '🤓', '😀'];
   const hs = (t) => { let h = 7; String(t).split('').forEach((c) => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return h; };
-  const avOf = (e) => '<span class="rkav" style="background:' + (AVC[e.h] || '#1f46d0') + '" aria-hidden="true">' + esc(e.a || String(e.n || '?').trim().charAt(0).toUpperCase()) + '</span>';
+  const avOf = (e) => { const us = (window.Auth && window.Auth.users && window.Auth.users()) || [], l = us.find((x) => x.username === e.n || x.name === e.n || x.nick === e.n) || {}, a = l.avatar || e.a, h = typeof l.hue === 'number' ? l.hue : e.h; return '<span class="rkav" style="background:' + (AVC[h] || '#1f46d0') + '" aria-hidden="true">' + esc(a || String(e.n || '?').trim().charAt(0).toUpperCase()) + '</span>'; };
   function boardHTML() {
     const b = readBoard(); const me = myEntry(); me.me = true;
     const rows = Object.keys(b).map((k) => b[k]).filter((e) => e.n !== me.n).concat([me]).sort((a, c) => c.xp - a.xp || c.hw - a.hw);

@@ -1069,8 +1069,8 @@
     if (window.Cloud && window.Cloud.leaderboard) {
       window.Cloud.leaderboard().then((r) => {
         const box = $('[data-rank]'); if (!box || !r || !r.ok || !r.top || !r.top.length) return;
-        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'], me = window.Auth && window.Auth.user && window.Auth.user(), mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name));
-        box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => { const av = mine(u) ? me.avatar : u.avatar, hu = mine(u) ? me.hue : u.hue; return '<li class="rk__i' + (mine(u) ? ' is-me' : '') + '"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u"><span class="rkav" style="background:' + (HC[hu] || '#1f46d0') + '" aria-hidden="true">' + esc(av || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span><span class="rk__nm">' + esc(u.nick) + '</span></span><b>' + u.xp + ' XP</b></li>'; }).join('');
+        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'], me = window.Auth && window.Auth.user && window.Auth.user(), locals = (window.Auth && window.Auth.users && window.Auth.users()) || [], mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name)), loc = (u) => (mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick)) || {};
+        box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => { const lc = loc(u), av = lc.avatar || u.avatar, hu = typeof lc.hue === 'number' ? lc.hue : u.hue; return '<li class="rk__i' + (mine(u) ? ' is-me' : '') + '"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u"><span class="rkav" style="background:' + (HC[hu] || '#1f46d0') + '" aria-hidden="true">' + esc(av || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span><span class="rk__nm">' + esc(u.nick) + '</span></span><b>' + u.xp + ' XP</b></li>'; }).join('');
         box.hidden = false;
       }).catch(() => {});
     }
