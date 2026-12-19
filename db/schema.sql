@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
   role         TEXT    NOT NULL DEFAULT 'student' CHECK (role IN ('student','teacher')),
   avatar       TEXT,
   hue          INTEGER,
+  plate        TEXT,
   salt         TEXT    NOT NULL,            -- muối ngẫu nhiên cho PIN
   pin_hash     TEXT    NOT NULL,            -- PBKDF2-SHA256, không lưu PIN rõ
   nick         TEXT,                        -- biệt danh hiện trên bảng xếp hạng
