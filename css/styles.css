@@ -2476,3 +2476,29 @@ body.en-off .duo__ot .en { display: none; }
 .rkcell { display: inline-flex; align-items: center; gap: 8px; }
 .lvl__wait { display: inline-block; padding: .4em .8em; border-radius: 10px; background: var(--sun-l, #fff3c4); color: #5b4500; font-weight: 700; font-size: .9rem; }
 .gchip small { margin-left: .35em; opacity: .7; font-size: .7em; }
+
+/* ===== Xu thưởng và Cửa hàng ===== */
+.hm3-stats { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.hm3-stats .coin a { display: block; color: inherit; text-decoration: none; }
+.hm3-stats .coin { background: var(--sun-l, #fff3c4); }
+.shop { max-width: 1000px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
+.shp__bal { display: inline-flex; align-items: center; gap: .4em; margin: .4em 0 0; padding: .3em .9em; border-radius: 99px; background: #fff3c4; border: 2px solid #f1c40f; font-size: 1.35rem; }
+.shp__bal b { color: #7a5a00; }
+.shp__grid { display: grid; gap: 22px; margin-top: 8px; }
+@media (min-width: 900px) { .shp__grid { grid-template-columns: 340px 1fr; align-items: start; } }
+.shp__list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.shp__r { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+.shp__ri { font-size: 1.5rem; }
+.shp__rt { display: grid; } .shp__rt small { color: var(--muted); font-size: .8rem; line-height: 1.3; }
+.shp__rv { color: #7a5a00; font-size: 1.1rem; }
+.shp__cards { list-style: none; margin: 8px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.shp__c { display: grid; justify-items: center; gap: 8px; padding: 12px 8px; background: #fff; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 16px; text-align: center; }
+.shp__c.is-own { border-color: #58cc02; }
+.shp__av { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--pen); font-size: 1.9rem; }
+.shp__av--c { box-shadow: inset 0 0 0 4px rgba(255,255,255,.45); }
+.shp__note { color: var(--muted); font-size: .9rem; }
+.avp { position: relative; }
+.avp.is-lock { opacity: .6; }
+.avp i { position: absolute; right: -4px; bottom: -4px; font-size: .7rem; font-style: normal; }
+.hue.is-lock { opacity: .45; }
+@media (max-width: 720px) { .tabbar { grid-template-columns: repeat(5, 1fr); } .tabbar__a { font-size: .66rem; } }
