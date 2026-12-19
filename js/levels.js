@@ -19,6 +19,9 @@
   const $ = (s, r) => (r || document).querySelector(s);
 
   const GROUPS = [
+    { slug: 'khoi-6', id: 6, label: 'Lớp 6', en: 'Grade 6', soon: true, subjects: ['lop-6', 'toan-6', 'khtn-6'] },
+    { slug: 'khoi-7', id: 7, label: 'Lớp 7', en: 'Grade 7', soon: true, subjects: ['lop-7', 'toan-7', 'khtn-7'] },
+    { slug: 'khoi-8', id: 8, label: 'Lớp 8', en: 'Grade 8', soon: true, subjects: ['lop-8', 'toan-8', 'khtn-8'] },
     { slug: 'khoi-9', id: 9, label: 'Lớp 9', en: 'Grade 9', subjects: ['toan-9', 'khtn-9', 'nv-9', 'lop-9'] }
   ];
   const gradeBySlug = (slug) => D.grades.find((g) => g.slug === slug);
@@ -45,7 +48,7 @@
         const on = grp === x;
         let html = '<a class="pill pill--group' + (activeSlug === x.slug ? ' is-current' : on ? ' is-on' : '') + '" href="#/' + x.slug + '"' + (activeSlug === x.slug ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>';
         if (on) {
-          html += members(x).map((m) => '<a class="pill pill--sub' + (m.slug === activeSlug ? ' is-current' : '') + '" href="#/' + m.slug + '"' + (m.slug === activeSlug ? ' aria-current="page"' : '') + '>' + esc(m.short ? m.short + ' ' + m.id : m.subject) + '</a>').join('');
+          html += members(x).map((m) => '<a class="pill pill--sub' + (m.slug === activeSlug ? ' is-current' : '') + '" href="#/' + (m.available ? m.slug : x.slug) + '"' + (m.slug === activeSlug ? ' aria-current="page"' : '') + '>' + esc(m.short ? m.short + ' ' + m.id : m.subject) + '</a>').join('');
         }
         return html;
       }
@@ -85,9 +88,9 @@
         return '<li>' + (ok ? '<a href="#/' + g.slug + '/' + l.slug + '"><b>' + esc(l.number) + '</b> ' + esc(l.vi) + '</a>' : '<span class="lvl__soon"><b>' + esc(l.number) + '</b> ' + esc(l.vi) + ' <small>(đang cập nhật)</small></span>') + '</li>';
       }).join('') + '</ul></li>').join('');
     return '<article class="lvl__card lvl__card--' + (g.short === 'Toán' ? 'math' : g.short === 'KHTN' ? 'sci' : g.short === 'Ngữ văn' ? 'lit' : 'info') + '"><header class="lvl__head"><h3 class="lvl__name"><span class="vi">' + esc(g.subject) + '</span><span class="en" lang="en">' + esc(g.subjectEn || '') + '</span></h3>' +
-      '<p class="lvl__meta">' + s.topics + ' ' + (g.short === 'Toán' ? 'chương' : 'chủ đề') + ', ' + s.ready + '/' + s.lessons + ' bài đã sẵn sàng</p></header>' +
-      '<div class="lvl__act"><a class="btn btn--primary btn--sm" href="#/' + g.slug + '">Mở danh sách bài</a></div>' +
-      '<details class="lvl__det"><summary>Xem các ' + (g.short === 'Toán' ? 'chương' : 'chủ đề') + ' và bài học</summary><ol class="lvl__topics">' + topics + '</ol></details></article>';
+      '<p class="lvl__meta">' + (g.available ? s.topics + ' ' + (g.short === 'Toán' ? 'chương' : 'chủ đề') + ', ' + s.ready + '/' + s.lessons + ' bài đã sẵn sàng' : 'Sắp có') + '</p></header>' +
+      '<div class="lvl__act">' + (g.available ? '<a class="btn btn--primary btn--sm" href="#/' + g.slug + '">Mở danh sách bài</a>' : '<span class="lvl__wait">Khung đã sẵn sàng, đang cập nhật nội dung</span>') + '</div>' +
+      (g.available ? '<details class="lvl__det"><summary>Xem các ' + (g.short === 'Toán' ? 'chương' : 'chủ đề') + ' và bài học</summary><ol class="lvl__topics">' + topics + '</ol></details>' : '') + '</article>';
   }
   function panelHTML(grp, hidden) {
     return '<section class="lvl lvl--panel" id="grp-' + grp.slug + '"' + (hidden ? ' hidden' : '') + ' aria-label="Các môn học của ' + esc(grp.label) + '">' +
@@ -99,7 +102,7 @@
   function page(grp) {
     return '<header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(grp.label) + '</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">' + esc(grp.label) + '</span><span class="en" lang="en">' + esc(grp.en) + '</span></h1>' +
-      '<p class="lessons__sum">Lớp 9 có ' + members(grp).length + ' môn học. Chọn một môn để xem danh sách chương và bài học.</p></header>' + panelHTML(grp, false);
+      '<p class="lessons__sum">' + esc(grp.label) + ' có ' + members(grp).length + ' môn học. Chọn một môn để xem danh sách chương và bài học.</p></header>' + panelHTML(grp, false);
   }
 
   /* Đường dẫn cho trang danh sách bài của một môn: Trang chủ › Lớp 9 › Toán 9. */

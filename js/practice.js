@@ -418,12 +418,14 @@
   /* Bảng điểm toàn lớp + hồ sơ + xếp hạng */
   function readBoard() { try { return JSON.parse(window.localStorage.getItem(BOARD)) || {}; } catch (e) { return {}; } }
   function writeBoard(b) { try { window.localStorage.setItem(BOARD, JSON.stringify(b)); } catch (e) { /* bỏ qua */ } }
-  const myEntry = () => ({ n: prog.nick || 'Tôi', xp: prog.xp, st: streak(), hw: hwDone(), d: day() });
+  const AVC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'];
+  const myEntry = () => { const u = window.Auth && window.Auth.user && window.Auth.user(); const o = { n: prog.nick || (u && u.name) || 'Tôi', xp: prog.xp, st: streak(), hw: hwDone(), d: day() }; if (u && u.avatar) o.a = u.avatar; if (u && typeof u.hue === 'number') o.h = u.hue; return o; };
+  const avOf = (e) => '<span class="rkav"' + (typeof e.h === 'number' && AVC[e.h] ? ' style="background:' + AVC[e.h] + '"' : '') + ' aria-hidden="true">' + esc(e.a || String(e.n || '?').trim().charAt(0).toUpperCase()) + '</span>';
   function boardHTML() {
     const b = readBoard(); const me = myEntry(); me.me = true;
     const rows = Object.keys(b).map((k) => b[k]).filter((e) => e.n !== me.n).concat([me]).sort((a, c) => c.xp - a.xp || c.hw - a.hw);
     return '<table class="board"><thead><tr><th>Hạng</th><th>Biệt danh</th><th>XP</th><th>Chuỗi ngày</th><th>Bài về nhà</th></tr></thead><tbody>' +
-      rows.map((e, i) => '<tr' + (e.me ? ' class="is-me"' : '') + '><td>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</td><td>' + esc(e.n) + (e.me ? ' (bạn)' : '') + '</td><td>' + e.xp + '</td><td>' + e.st + '</td><td>' + e.hw + '</td></tr>').join('') +
+      rows.map((e, i) => '<tr' + (e.me ? ' class="is-me"' : '') + '><td>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</td><td><span class="rkcell">' + avOf(e) + esc(e.n) + (e.me ? ' (bạn)' : '') + '</span></td><td>' + e.xp + '</td><td>' + e.st + '</td><td>' + e.hw + '</td></tr>').join('') +
       '</tbody></table>';
   }
   function dashboard(g) {
@@ -461,7 +463,7 @@
     $('[data-copymine]', root).addEventListener('click', (e) => copyText($('[data-mycode]', root).value, e.currentTarget));
     $('[data-addboard]', root).addEventListener('click', () => {
       const b = readBoard(); let n = 0;
-      $('[data-paste]', root).value.split(/\s+/).forEach((line) => { const o = dec(line); if (o && typeof o.n === 'string' && typeof o.xp === 'number') { b[o.n] = { n: o.n.slice(0, 20), xp: o.xp | 0, st: o.st | 0, hw: o.hw | 0, d: o.d }; n++; } });
+      $('[data-paste]', root).value.split(/\s+/).forEach((line) => { const o = dec(line); if (o && typeof o.n === 'string' && typeof o.xp === 'number') { b[o.n] = { n: o.n.slice(0, 20), xp: o.xp | 0, st: o.st | 0, hw: o.hw | 0, d: o.d, a: typeof o.a === 'string' ? o.a.slice(0, 8) : undefined, h: Number.isInteger(o.h) ? o.h : undefined }; n++; } });
       writeBoard(b); $('[data-boardmsg]', root).textContent = n ? 'Đã thêm ' + n + ' mã.' : 'Không đọc được mã nào. Kiểm tra lại, mã bắt đầu bằng SGK1.';
       $('[data-board]', root).innerHTML = boardHTML();
       if (n) $('[data-paste]', root).value = '';
