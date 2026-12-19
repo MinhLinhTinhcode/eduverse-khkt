@@ -1058,22 +1058,35 @@
         '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
       '</div>' +
       '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + quests +
-        '<section class="sw sw--rank" data-rank hidden><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Top learners</small></h2><ol class="rk"></ol></section>' +
+        '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
         '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
       '</aside>' +
       '</div>' +
       '<footer class="foot"><p>EduVerse là học liệu số song ngữ phục vụ học tập. Nội dung bài học được biên soạn lại theo mục tiêu của chương trình, không phải bản sao của sách in.</p></footer>' +
       '</main>';
 
-    /* Xếp hạng lấy từ máy chủ (nếu có bật đám mây); không có thì ẩn thẻ */
-    if (window.Cloud && window.Cloud.leaderboard) {
+    /* Bảng xếp hạng: lấy từ máy chủ (khi bật ☁), mỗi người một "thanh tên" riêng; bấm để mở bảng lớn */
+    (function rankBoard() {
+      const box = $('[data-rank]'); if (!box) return;
+      const C = window.Coins, me = window.Auth && window.Auth.user && window.Auth.user();
+      const locals = (window.Auth && window.Auth.users && window.Auth.users()) || [];
+      const mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name));
+      const withLocal = (u) => { const l = mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick); return l ? Object.assign({}, u, { avatar: l.avatar || u.avatar, hue: typeof l.hue === 'number' ? l.hue : u.hue, plate: l.plate || u.plate }) : u; };
+      if (me && C) {
+        const sm0 = P ? P.summary() : { xp: 0 };
+        $('[data-rank-me]', box).innerHTML = '<p class="rk__cap">Thanh tên của bạn</p>' + C.row({ nick: me.name, avatar: me.avatar, hue: me.hue, plate: me.plate, xp: sm0.xp }, { tag: 'div', me: true }) + '<p class="rk__cap"><a href="#/cua-hang">Đổi thanh tên ở Cửa hàng</a></p>';
+      }
+      const list = $('[data-rank-list]', box);
+      if (!window.Cloud || !window.Cloud.leaderboard || !C) { list.innerHTML = '<li class="rk__empty">Bật ☁ (nút góc trái dưới) để xem bảng xếp hạng chung.</li>'; return; }
       window.Cloud.leaderboard().then((r) => {
-        const box = $('[data-rank]'); if (!box || !r || !r.ok || !r.top || !r.top.length) return;
-        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308', 'linear-gradient(135deg,#111 50%,#fff 50%)', 'linear-gradient(135deg,#0b0b0f,#7c3aed)', 'repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px', 'linear-gradient(135deg,#ff4b4b,#ff9600,#eab308,#58cc02,#1cb0f6,#ce82ff)', 'linear-gradient(135deg,#fde68a,#eab308,#b45309)', 'linear-gradient(135deg,#14b8a6,#6366f1,#ec4899)'], me = window.Auth && window.Auth.user && window.Auth.user(), locals = (window.Auth && window.Auth.users && window.Auth.users()) || [], mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name)), loc = (u) => (mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick)) || {};
-        box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => { const lc = loc(u), av = lc.avatar || u.avatar, hu = typeof lc.hue === 'number' ? lc.hue : u.hue; return '<li class="rk__i' + (mine(u) ? ' is-me' : '') + '"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u"><span class="rkav" style="background:' + (HC[hu] || '#1f46d0') + '" aria-hidden="true">' + esc(av || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span><span class="rk__nm">' + esc(u.nick) + '</span></span><b>' + u.xp + ' XP</b></li>'; }).join('');
-        box.hidden = false;
-      }).catch(() => {});
-    }
+        if (!r || !r.ok || !r.top || !r.top.length) { list.innerHTML = '<li class="rk__empty">Chưa có ai trên bảng. Bật ☁ và làm bài để lên bảng.</li>'; return; }
+        const top = r.top.map(withLocal);
+        list.innerHTML = top.slice(0, 5).map((u, i) => C.row(u, { rank: i, me: mine(u) })).join('');
+        const more = $('[data-rank-open]', box); more.hidden = false;
+        const open = () => openRankModal(top, mine);
+        more.onclick = open; list.onclick = open;
+      }).catch(() => { list.innerHTML = '<li class="rk__empty">Chưa tải được bảng xếp hạng.</li>'; });
+    })();
 
     window.scrollTo(0, 0);
   }
@@ -1083,6 +1096,7 @@
     setView('lessons', 'Cửa hàng xu | EduVerse');
     const C = window.Coins;
     if (!C) { renderHome(); return; }
+    const sm0 = window.Practice ? window.Practice.summary() : { xp: 0 };
     const bd = C.breakdown(), bal = C.balance(), me = window.Auth && window.Auth.user && window.Auth.user();
     const cur = me || {};
     const row = (ico, t, v, note) => '<li class="shp__r"><span class="shp__ri" aria-hidden="true">' + ico + '</span><span class="shp__rt"><b>' + t + '</b><small>' + note + '</small></span><b class="shp__rv">+' + v + '</b></li>';
@@ -1093,14 +1107,19 @@
       row('🔥', 'Chuỗi ngày liên tiếp', bd.mile, 'Mốc 3 ngày +15, 7 ngày +40, 14 ngày +80, 30 ngày +200 (chuỗi dài nhất của bạn: ' + bd.streak + ' ngày)') + '</ul>';
     const card = (it) => {
       const own = C.owns(it.id), can = bal >= it.price;
-      const on = it.kind === 'avatar' ? cur.avatar === it.val : cur.hue === it.val;
+      const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : cur.hue === it.val;
+      if (it.kind === 'plate') {
+        const pb = own ? '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'
+          : '<button type="button" class="btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost') + '" data-shop-buy="' + it.id + '">🪙 ' + it.price + '</button>';
+        return '<li class="shp__p">' + C.row({ nick: (cur.name || 'Tên của bạn'), avatar: cur.avatar, hue: cur.hue, plate: it.val, xp: sm0.xp }, { tag: 'div', xpText: esc(it.vi) }) + pb + '</li>';
+      }
       const face = it.kind === 'avatar' ? '<span class="shp__av" style="background:' + (typeof cur.hue === 'number' ? '' : '') + '">' + esc(it.val) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + it.color + '"></span>';
       const btn = own ? '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'
         : '<button type="button" class="btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost') + '" data-shop-buy="' + it.id + '">🪙 ' + it.price + '</button>';
       return '<li class="shp__c' + (own ? ' is-own' : '') + '">' + face + '<b>' + esc(it.vi) + '</b>' + btn + '</li>';
     };
     const items = C.items, rn = C.run();
-    const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
+    const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
     const achHTML = '<section class="shp__ach" aria-labelledby="sh-t"><h2 id="sh-t" class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">Achievements</span></h2>' +
       '<p class="shp__note">Phần thưởng đặc biệt, chỉ mở bằng thành tích, không mua được bằng xu. Chuỗi trả lời đúng hiện tại: <b>' + rn.run + '</b>, dài nhất: <b>' + rn.best + '</b>.</p><ul class="ach">' +
       C.ach.map((x) => {
@@ -1108,7 +1127,7 @@
         const rew = items.filter((i) => i.ach === x.id);
         return '<li class="ach__i' + (got ? ' is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? x.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(x.vi) + '</b><small>' + esc(x.hint) + '</small>' +
           (got ? '' : '<span class="ach__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p[1] + '" aria-valuenow="' + p[0] + '"><i style="width:' + pct + '%"></i></span><small>' + p[0] + '/' + (p[1] === 999 ? '?' : p[1]) + '</small>') + '</div>' +
-          '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : '<small>' + esc(i.vi) + '</small>') + '</span>').join('') + '</div></li>';
+          '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : i.kind === 'plate' ? '<span class="ach__pl pl-' + i.val + ' plate">' + esc(i.vi) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : (i.kind === 'plate' ? '' : '<small>' + esc(i.vi) + '</small>')) + '</span>').join('') + '</div></li>';
       }).join('') + '</ul></section>';
     $app.innerHTML = navHTML(null) + '<main id="main" class="shop"><header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cửa hàng</span></nav>' +
@@ -1116,6 +1135,7 @@
       '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p></header>' +
       '<div class="shp__grid"><section aria-labelledby="sh-e"><h2 id="sh-e" class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>' +
       '<section aria-labelledby="sh-a"><h2 id="sh-a" class="hm-sub"><span class="vi">Ảnh đại diện mới</span><span class="en" lang="en">New avatars</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'avatar' && !i.ach).map(card).join('') + '</ul>' +
+      '<h2 class="hm-sub"><span class="vi">Thanh tên</span><span class="en" lang="en">Name plates</span></h2><p class="shp__note">Thanh tên hiện trong bảng xếp hạng, có màu, họa tiết và hiệu ứng riêng.</p><ul class="shp__plates">' + items.filter((i) => i.kind === 'plate' && !i.ach).map(card).join('') + '</ul><p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="plate:none">Bỏ thanh tên</button></p>' +
       '<h2 class="hm-sub"><span class="vi">Màu nền mới</span><span class="en" lang="en">New colours</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'hue' && !i.ach).map(card).join('') + '</ul>' +
       (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + '</section></div>' + achHTML + '</main>';
     window.scrollTo(0, 0);
@@ -1125,12 +1145,28 @@
     if (t.dataset.shopBuy) {
       const r = window.Coins.buy(t.dataset.shopBuy);
       if (!r.ok) { toast(r.error); return; }
-      toast('Đã mua “' + r.item.vi + '”. Bấm “Dùng” để đặt làm ảnh đại diện.'); renderShop(); return;
+      toast('Đã mua “' + r.item.vi + '”. Bấm “Dùng” để áp dụng.'); renderShop(); return;
     }
+    if (t.dataset.shopUse === 'plate:none') { if (window.Auth && window.Auth.user() && window.Auth.update({ plate: '' })) { toast('Đã bỏ thanh tên.'); renderShop(); } return; }
     const it = window.Coins.items.find((x) => x.id === t.dataset.shopUse); if (!it) return;
     if (!window.Auth || !window.Auth.user()) { toast('Hãy đăng nhập để đặt ảnh đại diện.'); return; }
-    if (window.Auth.update(it.kind === 'avatar' ? { avatar: it.val } : { hue: it.val })) { toast('Đã đổi ' + (it.kind === 'avatar' ? 'ảnh đại diện' : 'màu nền') + '.'); renderShop(); }
+    if (window.Auth.update(it.kind === 'avatar' ? { avatar: it.val } : it.kind === 'plate' ? { plate: it.val } : { hue: it.val })) { toast('Đã đổi ' + (it.kind === 'avatar' ? 'ảnh đại diện' : it.kind === 'plate' ? 'thanh tên' : 'màu nền') + '.'); renderShop(); }
   });
+
+  /* Cửa sổ lớn của bảng xếp hạng */
+  function openRankModal(top, mine) {
+    const C = window.Coins; if (!C) return;
+    let d = document.getElementById('rankmodal');
+    if (d) d.remove();
+    d = document.createElement('dialog'); d.id = 'rankmodal'; d.className = 'rkmodal'; d.setAttribute('aria-labelledby', 'rkm-t');
+    d.innerHTML = '<div class="rkmodal__in"><header class="rkmodal__h"><h2 id="rkm-t">🏆 Bảng xếp hạng<small class="en" lang="en">Top learners</small></h2><button type="button" class="rkmodal__x" data-rkm-close aria-label="Đóng">✕</button></header>' +
+      '<ol class="rk rk--plates rk--big">' + top.map((u, i) => C.row(u, { rank: i, me: mine(u), big: true })).join('') + '</ol>' +
+      '<footer class="rkmodal__f"><a class="btn btn--ghost btn--sm" href="#/cua-hang" data-rkm-close>Đổi thanh tên ở Cửa hàng</a></footer></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', (e) => { if (e.target === d || (e.target.closest && e.target.closest('[data-rkm-close]'))) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
 
   function practiceBar(g) {
     if (!window.Practice) return '';
