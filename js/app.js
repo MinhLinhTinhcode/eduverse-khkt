@@ -949,7 +949,7 @@
 
     const P = window.Practice;
     const sm = P ? P.summary() : { xp: 0, level: 1, streak: 0 };
-    let nvShown = false; try { nvShown = window.localStorage.getItem('eduverse.showNv') === '1'; } catch (e) { /* bỏ qua */ }
+    const nvShown = false;   /* Ngữ văn 9 đã bỏ khỏi giao diện */
     const lessonsOf = (g) => g.topics.reduce((acc, t) => acc.concat(t.lessons), []).filter((l) => l.content && D.lessons[l.content]);
     const doneOf = (l) => { const b = P && P.best(l.content); return !!(b && b['cuoi-tiet']); };
 
@@ -996,7 +996,7 @@
         '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b><small class="en" lang="en">' + esc(g.subjectEn || '') + '</small></span>' +
         '<span class="ring" style="--p:' + pct + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Tiến độ"><b>' + pct + '%</b></span>' +
         '<span class="sj__n">' + all.length + ' bài' + (nxt ? ' · tiếp theo: Bài ' + esc(nxt.number) : ' · đã học hết') + '</span></a></li>';
-    }).join('') + (nvShown ? '' : '<li><button type="button" class="sj sj--add" data-nvtoggle><span class="sj__ico" aria-hidden="true">＋</span><span class="sj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
+    }).join('') + (true ? '' : '<li><button type="button" class="sj sj--add" data-nvtoggle><span class="sj__ico" aria-hidden="true">＋</span><span class="sj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
 
     const L9 = D.grades.find((x) => x.slug === 'lop-9'), anyL = (gg && ll) ? gg.slug + '/' + ll.slug : (L9 && lessonsOf(L9)[0] ? 'lop-9/' + lessonsOf(L9)[0].slug : 'lop-9');
     const tools = [
@@ -1142,7 +1142,7 @@
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
-    if (!parts.length) { renderHome(); return; }
+    if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
     if (grp) { renderLevel(grp); return; }
     if (!g || !g.available) {

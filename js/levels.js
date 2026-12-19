@@ -25,7 +25,7 @@
   const groupOf = (slug) => GROUPS.find((x) => x.slug === slug || x.subjects.indexOf(slug) >= 0) || null;
   /* Ngữ văn 9 tạm ẩn: bật bằng nút trên thanh điều hướng (nhớ lựa chọn trên máy). Đường dẫn #/nv-9 vẫn mở được. */
   const NV_KEY = 'eduverse.showNv';
-  const nvOn = () => { try { return localStorage.getItem(NV_KEY) === '1'; } catch (e) { return false; } };
+  const nvOn = () => false;   /* Ngữ văn 9 đã bỏ khỏi giao diện */
   const members = (grp) => grp.subjects.map(gradeBySlug).filter((g) => g && (g.slug !== 'nv-9' || nvOn()));
   const lessonsOf = (g) => (g.topics || []).reduce((a, t) => a.concat(t.lessons), []);
   const stats = (g) => {
@@ -46,7 +46,6 @@
         let html = '<a class="pill pill--group' + (activeSlug === x.slug ? ' is-current' : on ? ' is-on' : '') + '" href="#/' + x.slug + '"' + (activeSlug === x.slug ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>';
         if (on) {
           html += members(x).map((m) => '<a class="pill pill--sub' + (m.slug === activeSlug ? ' is-current' : '') + '" href="#/' + m.slug + '"' + (m.slug === activeSlug ? ' aria-current="page"' : '') + '>' + esc(m.short ? m.short + ' ' + m.id : m.subject) + '</a>').join('');
-          html += '<button type="button" class="pill pill--sub" data-nvtoggle aria-pressed="' + nvOn() + '" title="' + (nvOn() ? 'Ẩn môn Ngữ văn' : 'Mở môn Ngữ văn (đang thử nghiệm)') + '">' + (nvOn() ? '− Ẩn Ngữ văn' : '+ Ngữ văn') + '</button>';
         }
         return html;
       }
