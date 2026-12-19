@@ -947,58 +947,83 @@
   function renderHome() {
     setView('home', 'EduVerse – Học liệu số song ngữ Việt – Anh');
 
-    const covers = D.grades.map((g) => {
-      const inner =
-        '<span class="cover__spine" aria-hidden="true"></span>' +
-        '<span class="cover__sub">' + (g.short || 'Tin học') + '</span>' +
-        '<span class="cover__num">' + g.id + '</span>' +
-        '<span class="cover__state">' + (g.available ? ICON.right + '<span>Mở sách</span>' : ICON.clock + '<span>Đang cập nhật</span>') + '</span>';
-      return '<li>' + (g.available
-        ? '<a class="cover cover--' + g.id + (g.short === 'Toán' ? ' cover--math' : '') + ' is-open" href="#/' + g.slug + '" aria-label="Mở sách ' + esc(g.subject) + '">' + inner + '</a>'
-        : '<button type="button" class="cover cover--' + g.id + ' is-soon" data-soon="' + g.id + '" aria-disabled="true" aria-label="' + esc(g.subject) + ', đang cập nhật">' + inner + '</button>') + '</li>';
-    }).join('');
-
     const P = window.Practice;
     const sm = P ? P.summary() : { xp: 0, level: 1, streak: 0 };
     let nvShown = false; try { nvShown = window.localStorage.getItem('eduverse.showNv') === '1'; } catch (e) { /* bỏ qua */ }
-    const SUBJ = { 'lop-9': ['info', '💻'], 'toan-9': ['math', '📐'], 'khtn-9': ['sci', '🔬'], 'nv-9': ['lit', '📖'] };
-    const tiles = ['lop-9', 'toan-9', 'khtn-9', 'nv-9'].map((sl) => D.grades.find((x) => x.slug === sl)).filter((g) => g && (g.slug !== 'nv-9' || nvShown)).map((g) => {
-      const all = g.topics.reduce((acc, t) => acc.concat(t.lessons), []).filter((l) => l.content && D.lessons[l.content]);
-      const done = all.filter((l) => { const b = P && P.best(l.content); return b && b['cuoi-tiet']; }).length;
-      const pct = all.length ? Math.round(done / all.length * 100) : 0;
-      const k = SUBJ[g.slug] || ['info', '📘'];
-      return '<li><a class="subj subj--' + k[0] + '" href="#/' + g.slug + '"><span class="subj__ico" aria-hidden="true">' + k[1] + '</span>' +
-        '<span class="subj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b><small class="en" lang="en">' + esc(g.subjectEn || '') + '</small></span>' +
-        '<span class="subj__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span>' +
-        '<span class="subj__n">' + done + '/' + all.length + ' bài đã học</span></a></li>';
-    }).join('') + (nvShown ? '' : '<li><button type="button" class="subj subj--add" data-nvtoggle><span class="subj__ico" aria-hidden="true">＋</span><span class="subj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
+    const lessonsOf = (g) => g.topics.reduce((acc, t) => acc.concat(t.lessons), []).filter((l) => l.content && D.lessons[l.content]);
+    const doneOf = (l) => { const b = P && P.best(l.content); return !!(b && b['cuoi-tiet']); };
 
-    /* Thẻ "Học tiếp": bài học gần nhất, hoặc bài đầu tiên của Tin học 9. */
-    function nextCard() {
-      const ld = window.Duo && window.Duo.last();
-      let gg = ld && D.grades.find((x) => x.slug === ld.g);
-      let ll = gg && findLesson(gg, ld.l);
-      const resume = !!(ll && ll.content && D.lessons[ll.content]);
-      if (!resume) {
-        gg = D.grades.find((x) => x.slug === 'lop-9');
-        ll = gg && gg.topics.reduce((acc, t) => acc.concat(t.lessons), []).find((l) => l.content && D.lessons[l.content]);
-        if (!ll) return '';
-      }
-      return '<a class="rcard" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh"><span class="rcard__ico" aria-hidden="true">⚡</span>' +
-        '<span class="rcard__t"><small>' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '</small><b>' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + ' · Bài ' + esc(ll.number) + ': ' + esc(ll.vi) + '</b></span>' +
-        '<span class="rcard__go">' + (resume ? 'TIẾP TỤC' : 'BẮT ĐẦU') + '</span></a>';
+    /* Tuần này: ô nào đã học (đọc từ tiến độ của chính người dùng) */
+    let days = [];
+    try { const pr = JSON.parse(window.localStorage.getItem('sgk.prog')); days = (pr && pr.days) || []; } catch (e) { days = []; }
+    const fmt = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    const WK = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    const week = WK.map((n, i) => {
+      const d = new Date(mon); d.setDate(mon.getDate() + i);
+      const hit = days.indexOf(fmt(d)) >= 0, today = fmt(d) === fmt(now);
+      return '<li class="wk' + (hit ? ' is-hit' : '') + (today ? ' is-today' : '') + '"><span class="wk__d">' + (hit ? '✓' : d.getDate()) + '</span><span class="wk__n">' + n + '</span></li>';
+    }).join('');
+
+    const who = (window.Auth && window.Auth.user && window.Auth.user()) || null;
+    const hello = who ? 'Chào ' + esc(String(who.name || who.username).trim().split(/\s+/).pop()) + '!' : 'Chào bạn!';
+
+    /* Thẻ "Học tiếp": bài gần nhất, hoặc bài đầu tiên của Tin học 9. */
+    const ld = window.Duo && window.Duo.last();
+    let gg = ld && D.grades.find((x) => x.slug === ld.g);
+    let ll = gg && findLesson(gg, ld.l);
+    const resume = !!(ll && ll.content && D.lessons[ll.content]);
+    if (!resume) { gg = D.grades.find((x) => x.slug === 'lop-9'); ll = gg && lessonsOf(gg)[0]; }
+    let hero = '';
+    if (gg && ll) {
+      const all = lessonsOf(gg), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
+      hero = '<a class="hero3" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh">' +
+        '<span class="hero3__tag">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '<small class="en" lang="en">' + (resume ? 'Continue' : 'Start here') + '</small></span>' +
+        '<span class="hero3__t">Bài ' + esc(ll.number) + '. ' + esc(ll.vi) + '</span>' +
+        '<span class="hero3__en en" lang="en">' + esc(ll.en || '') + '</span>' +
+        '<span class="hero3__foot"><span class="hero3__sub">' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + ' · đã học ' + done + '/' + all.length + ' bài</span>' +
+        '<span class="hero3__go">' + (resume ? 'Tiếp tục' : 'Bắt đầu') + ' <i aria-hidden="true">→</i></span></span>' +
+        '<span class="hero3__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></a>';
     }
 
+    const SUBJ = { 'lop-9': ['info', '💻'], 'toan-9': ['math', '📐'], 'khtn-9': ['sci', '🔬'], 'nv-9': ['lit', '📖'] };
+    const tiles = ['lop-9', 'toan-9', 'khtn-9', 'nv-9'].map((sl) => D.grades.find((x) => x.slug === sl)).filter((g) => g && (g.slug !== 'nv-9' || nvShown)).map((g) => {
+      const all = lessonsOf(g), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
+      const nxt = all.find((l) => !doneOf(l));
+      const k = SUBJ[g.slug] || ['info', '📘'];
+      return '<li><a class="sj sj--' + k[0] + '" href="#/' + g.slug + '">' +
+        '<span class="sj__ico" aria-hidden="true">' + k[1] + '</span>' +
+        '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b><small class="en" lang="en">' + esc(g.subjectEn || '') + '</small></span>' +
+        '<span class="ring" style="--p:' + pct + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Tiến độ"><b>' + pct + '%</b></span>' +
+        '<span class="sj__n">' + all.length + ' bài' + (nxt ? ' · tiếp theo: Bài ' + esc(nxt.number) : ' · đã học hết') + '</span></a></li>';
+    }).join('') + (nvShown ? '' : '<li><button type="button" class="sj sj--add" data-nvtoggle><span class="sj__ico" aria-hidden="true">＋</span><span class="sj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
+
+    const L9 = D.grades.find((x) => x.slug === 'lop-9'), anyL = (gg && ll) ? gg.slug + '/' + ll.slug : (L9 && lessonsOf(L9)[0] ? 'lop-9/' + lessonsOf(L9)[0].slug : 'lop-9');
+    const tools = [
+      ['📝', 'Luyện tập', 'Practice', '#/lop-9/luyen-tap'],
+      ['🎮', 'Trò chơi', 'Games', '#/' + anyL + '/tro-choi'],
+      ['🏆', 'Xếp hạng', 'Leaderboard', '#/' + anyL + '/xep-hang']
+    ].map((t) => '<li><a class="tl" href="' + t[3] + '"><span class="tl__i" aria-hidden="true">' + t[0] + '</span><span class="tl__t"><b>' + t[1] + '</b><small class="en" lang="en">' + t[2] + '</small></span></a></li>').join('');
+
+    const chips = [6, 7, 8, 9].map((n) => n === 9
+      ? '<li><a class="gchip is-on" href="#/lop-9">Lớp 9</a></li>'
+      : '<li><button type="button" class="gchip" data-soon="' + n + '" aria-disabled="true">Lớp ' + n + '<small>sắp có</small></button></li>').join('');
+
     $app.innerHTML = navHTML(null) +
-      '<main id="main" class="home home--v2">' +
-      '<section class="hm-top">' +
-      '<h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1>' +
-      '<ul class="hm-stats" aria-label="Tiến độ của bạn"><li><span aria-hidden="true">🔥</span><b>' + sm.streak + '</b> ngày</li><li><span aria-hidden="true">⭐</span><b>' + sm.xp + '</b> XP</li><li><span aria-hidden="true">🏅</span>Cấp <b>' + sm.level + '</b></li></ul>' +
-      nextCard() + '</section>' +
-      '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Chọn môn học</span><span class="en" lang="en">Choose a subject</span></h2><ul class="subjs">' + tiles + '</ul>' +
+      '<main id="main" class="home home--v3">' +
+      '<section class="hm3-top">' +
+        '<div class="hm3-l">' +
+          '<p class="hm3-hello">' + hello + '</p>' +
+          '<h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1>' +
+          '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + sm.xp + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li></ul>' +
+          '<ol class="hm3-week" aria-label="Tuần này">' + week + '</ol>' +
+        '</div>' +
+        '<div class="hm3-r">' + hero + '</div>' +
+      '</section>' +
+      '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Chọn môn học</span><span class="en" lang="en">Choose a subject</span></h2><ul class="sjs">' + tiles + '</ul></section>' +
+      '<section aria-labelledby="tool-h"><h2 id="tool-h" class="hm-sub"><span class="vi">Luyện thêm</span><span class="en" lang="en">Practise more</span></h2><ul class="tls">' + tools + '</ul>' +
       '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p></section>' +
-      '<section class="shelf shelf--mini" aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2>' +
-      (window.Levels ? window.Levels.shelf(ICON) : '<ul class="shelf__books">' + covers + '</ul>') + '</section>' +
+      '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
       '<footer class="foot"><p>EduVerse là học liệu số song ngữ phục vụ học tập. Nội dung bài học được biên soạn lại theo mục tiêu của chương trình, không phải bản sao của sách in.</p></footer>' +
       '</main>';
 
