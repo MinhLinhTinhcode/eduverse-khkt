@@ -1007,7 +1007,7 @@
 
     const chips = [6, 7, 8, 9].map((n) => n === 9
       ? '<li><a class="gchip is-on" href="#/lop-9">Lớp 9</a></li>'
-      : '<li><button type="button" class="gchip" data-soon="' + n + '" aria-disabled="true">Lớp ' + n + '<small>sắp có</small></button></li>').join('');
+      : '<li><a class="gchip" href="#/khoi-' + n + '">Lớp ' + n + '<small>khung sẵn</small></a></li>').join('');
 
     /* Con đường học: các bài kế tiếp của môn đang học, xếp lượn sóng (ý tưởng "đường học" của app học ngoại ngữ) */
     let path = '';
@@ -1069,7 +1069,8 @@
     if (window.Cloud && window.Cloud.leaderboard) {
       window.Cloud.leaderboard().then((r) => {
         const box = $('[data-rank]'); if (!box || !r || !r.ok || !r.top || !r.top.length) return;
-        box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => '<li class="rk__i"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u">' + esc(u.nick) + '</span><b>' + u.xp + ' XP</b></li>').join('');
+        const HC = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6'], me = window.Auth && window.Auth.user && window.Auth.user();
+        box.querySelector('.rk').innerHTML = r.top.slice(0, 5).map((u, i) => '<li class="rk__i' + (me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name) ? ' is-me' : '') + '"><span class="rk__n">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span><span class="rk__u"><span class="rkav" style="background:' + (HC[u.hue] || '#1f46d0') + '" aria-hidden="true">' + esc(u.avatar || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span><span class="rk__nm">' + esc(u.nick) + '</span></span><b>' + u.xp + ' XP</b></li>').join('');
         box.hidden = false;
       }).catch(() => {});
     }
