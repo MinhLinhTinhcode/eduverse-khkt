@@ -190,7 +190,7 @@ const routes = {
 
   /* ----- Bảng xếp hạng: chỉ biệt danh (mặc định = tên đăng nhập) và XP, không lộ họ tên ----- */
   async 'GET /leaderboard'({ env }) {
-    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
+    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, avatar, hue, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
     return json({ ok: true, top: rs.results || [] }, 200, { 'cache-control': 'public, max-age=60' });
   },
 
