@@ -108,7 +108,7 @@ const routes = {
     const name = b.name == null ? a.user.name : String(b.name).trim().replace(/\s+/g, ' ');
     if (name.length < 2 || name.length > 50) return fail(400, 'Họ và tên cần từ 2 đến 50 kí tự.');
     const avatar = b.avatar == null ? a.user.avatar : String(b.avatar).slice(0, 8);
-    const hue = Number.isInteger(b.hue) && b.hue >= 0 && b.hue < 12 ? b.hue : a.user.hue;
+    const hue = Number.isInteger(b.hue) && b.hue >= 0 && b.hue < 24 ? b.hue : a.user.hue;
     await env.DB.prepare('UPDATE users SET name = ?, avatar = ?, hue = ? WHERE id = ?').bind(name, avatar, hue, a.user.id).run();
     return json({ ok: true });
   },
