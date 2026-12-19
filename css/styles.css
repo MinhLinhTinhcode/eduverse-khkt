@@ -2502,3 +2502,17 @@ body.en-off .duo__ot .en { display: none; }
 .avp i { position: absolute; right: -4px; bottom: -4px; font-size: .7rem; font-style: normal; }
 .hue.is-lock { opacity: .45; }
 @media (max-width: 720px) { .tabbar { grid-template-columns: repeat(5, 1fr); } .tabbar__a { font-size: .66rem; } }
+
+/* Thành tích */
+.shp__ach { margin-top: 26px; }
+.ach { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.ach__i { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; padding: 12px; background: #fff; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 16px; }
+.ach__i.is-got { border-color: #58cc02; background: #f6fff0; }
+.ach__ico { font-size: 2rem; }
+.ach__t { display: grid; gap: 2px; } .ach__t small { color: var(--muted); font-size: .8rem; }
+.ach__bar { display: block; height: 8px; border-radius: 99px; background: #e8ecf6; overflow: hidden; margin-top: 4px; }
+.ach__bar i { display: block; height: 100%; background: #58cc02; }
+.ach__rw { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.ach__r { display: inline-flex; align-items: center; gap: 8px; }
+.ach__r.is-lock { opacity: .55; filter: grayscale(.4); }
+.ach__r .shp__av { width: 40px; height: 40px; font-size: 1.4rem; }
