@@ -162,6 +162,7 @@
     if (!saveUsers(all)) return false;
     current = findUser(current.username);
     try { window.dispatchEvent(new CustomEvent('eduverse-profile')); } catch (e) { /* bỏ qua */ }
+    try { refreshChips(); } catch (e) { /* bỏ qua */ }
     return true;
   }
   function checkPin(pin) {

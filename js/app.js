@@ -1087,6 +1087,11 @@
       if (!window.Cloud || !window.Cloud.leaderboard || !C) { list.innerHTML = '<li class="rk__empty">Bật ☁ (nút góc trái dưới) để xem bảng xếp hạng chung.</li>'; return; }
       window.Cloud.leaderboard().then((r) => {
         if (!r || !r.ok || !r.top || !r.top.length) { list.innerHTML = '<li class="rk__empty">Chưa có ai trên bảng. Bật ☁ và làm bài để lên bảng.</li>'; return; }
+        /* Máy chủ có thanh tên/viền của bạn mà máy chưa có (chưa kéo hồ sơ về): lấy về để thẻ của bạn và ảnh trên thanh đầu trang cũng hiện */
+        try {
+          const sv = r.top.find(mine), cu = window.Auth && window.Auth.user && window.Auth.user(), pt = {};
+          if (sv && cu) { if (sv.plate && !cu.plate) pt.plate = sv.plate; if (sv.frame && !cu.frame) pt.frame = sv.frame; if (Object.keys(pt).length) window.Auth.update(pt); }
+        } catch (e) { /* bỏ qua */ }
         const top = r.top.map(withLocal);
         list.innerHTML = top.slice(0, 5).map((u, i) => C.row(u, { rank: i, me: mine(u) })).join('');
         const more = $('[data-rank-open]', box); more.hidden = false;
