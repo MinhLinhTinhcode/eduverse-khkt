@@ -26,7 +26,7 @@ const safeEq = (a, b) => { if (a.length !== b.length) return false; let d = 0; f
 
 async function body(request) { try { const t = await request.text(); if (t.length > 4000000) return null; return JSON.parse(t || '{}'); } catch (e) { return null; } }
 
-function publicUser(u) { return { username: u.username, name: u.name, role: u.role, avatar: u.avatar || null, hue: u.hue == null ? null : u.hue, plate: u.plate || null, frame: u.frame || null, admin: !!u.is_admin, created: u.created_at }; }
+function publicUser(u) { return { username: u.username, name: u.name, role: u.role, avatar: u.avatar || null, hue: u.hue == null ? null : u.hue, plate: u.plate || null, frame: u.frame || null, admin: !!u.is_admin, level: u.is_admin | 0, created: u.created_at }; }
 
 async function newSession(env, userId) {
   const token = randHex(32), now = Date.now();
@@ -156,6 +156,9 @@ const newCode = () => { const a = crypto.getRandomValues(new Uint8Array(6)); ret
 const cleanQs = (arr, max) => (Array.isArray(arr) ? arr : []).slice(0, max).map((q) => ({ q: String((q && q.q) || '').trim().slice(0, 300), o: (Array.isArray(q && q.o) ? q.o : []).slice(0, 4).map((x) => String(x || '').trim().slice(0, 150)), a: Number(q && q.a) }))
   .filter((q) => q.q && q.o.length >= 2 && q.o.every((x) => x) && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length);
 
+/* Cấp bậc: 0 học sinh, 1 giáo viên, 2 admin / dev, 3 chủ. is_admin: 0 không, 1 admin, 2 dev, 3 chủ. */
+const rankOf = (u) => ((u.is_admin | 0) >= 3 ? 3 : (u.is_admin | 0) ? 2 : u.role === 'teacher' ? 1 : 0);
+const LEVELS = { student: { rank: 0, role: 'student', admin: 0 }, teacher: { rank: 1, role: 'teacher', admin: 0 }, admin: { rank: 2, role: 'teacher', admin: 1 }, dev: { rank: 2, role: 'teacher', admin: 2 }, owner: { rank: 3, role: 'teacher', admin: 3 } };
 async function adminOnly(request, env) {
   const a = await auth(request, env);
   if (!a) return { err: fail(401, 'Chưa đăng nhập hoặc phiên đã hết hạn.') };
@@ -292,25 +295,38 @@ const routes = {
   },
 
 
-  /* ----- Quản trị: chỉ tài khoản có is_admin = 1 ----- */
+  /* ----- Quản trị theo cấp bậc: chủ (is_admin=3) > admin (1) / dev (2) > giáo viên > học sinh.
+         Cấp trên tạo, xem, sửa, xoá được cấp dưới; avatar, màu nền ảnh và viền chỉ dev / chủ được sửa. ----- */
   async 'GET /admin/users'({ request, env }) {
     const a = await adminOnly(request, env); if (a.err) return a.err;
-    const rs = await env.DB.prepare('SELECT username, name, role, avatar, hue, plate, frame, xp, is_admin, created_at, last_login FROM users ORDER BY is_admin DESC, role DESC, xp DESC LIMIT 500').all();
-    return json({ ok: true, users: rs.results || [] });
+    const my = rankOf(a.user);
+    const rs = await env.DB.prepare('SELECT username, name, role, avatar, hue, plate, frame, xp, is_admin, created_at, last_login FROM users ORDER BY is_admin DESC, role DESC, xp DESC LIMIT 800').all();
+    const users = (rs.results || []).filter((u) => rankOf(u) < my || u.username === a.user.username).map((u) => Object.assign(u, { rank: rankOf(u), self: u.username === a.user.username }));
+    return json({ ok: true, users, me: { rank: my, kind: a.user.is_admin | 0, style: (a.user.is_admin | 0) >= 2, creates: my >= 3 ? ['student', 'teacher', 'admin', 'dev'] : ['student', 'teacher'] } });
   },
 
-  async 'POST /admin/create-teacher'({ request, env }) {
+  async 'POST /admin/create'({ request, env }) {
     const a = await adminOnly(request, env); if (a.err) return a.err;
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu gửi lên không hợp lệ.');
     const name = String(b.name || '').trim().replace(/\s+/g, ' '), username = String(b.username || '').trim().toLowerCase(), pin = String(b.pin || '');
+    const kind = String(b.role || 'teacher'), lv = LEVELS[kind];
+    if (!lv) return fail(400, 'Cấp tài khoản không hợp lệ.');
+    if (lv.rank >= rankOf(a.user)) return fail(403, 'Bạn chỉ tạo được tài khoản ở cấp thấp hơn mình.');
     if (name.length < 2 || name.length > 50) return fail(400, 'Họ và tên cần từ 2 đến 50 kí tự.');
     if (!NAME_RE.test(username)) return fail(400, 'Tên đăng nhập gồm 3–20 kí tự: chữ thường không dấu, số hoặc dấu gạch dưới.');
     { const pe = pwErr(pin); if (pe) return fail(400, pe); }
     if (await env.DB.prepare('SELECT 1 FROM users WHERE username = ?').bind(username).first()) return fail(409, 'Tên đăng nhập này đã có.');
     const salt = randHex(16), now = Date.now();
-    await env.DB.prepare('INSERT INTO users (username, name, role, salt, pin_hash, nick, created_at, last_login) VALUES (?,?,?,?,?,?,?,?)')
-      .bind(username, name, 'teacher', salt, await hashPin(pin, salt, username, env), username, now, now).run();
+    await env.DB.prepare('INSERT INTO users (username, name, role, is_admin, salt, pin_hash, nick, created_at, last_login) VALUES (?,?,?,?,?,?,?,?,?)')
+      .bind(username, name, lv.role, lv.admin, salt, await hashPin(pin, salt, username, env), username, now, now).run();
     return json({ ok: true });
+  },
+
+  async 'POST /admin/create-teacher'({ request, env }) {
+    const a = await adminOnly(request, env); if (a.err) return a.err;
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu gửi lên không hợp lệ.');
+    b.role = 'teacher';
+    return routes['POST /admin/create']({ request: new Request(request.url, { method: 'POST', headers: request.headers, body: JSON.stringify(b) }), env });
   },
 
   async 'POST /admin/update'({ request, env }) {
@@ -318,15 +334,27 @@ const routes = {
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu gửi lên không hợp lệ.');
     const t = await env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(String(b.username || '').toLowerCase()).first();
     if (!t) return fail(404, 'Không tìm thấy tài khoản.');
-    const self = t.id === a.user.id, has = (k) => Object.prototype.hasOwnProperty.call(b, k);
-    let name = t.name, role = t.role, avatar = t.avatar, hue = t.hue, plate = t.plate, frame = t.frame;
+    const self = t.id === a.user.id, my = rankOf(a.user), has = (k) => Object.prototype.hasOwnProperty.call(b, k);
+    if (!self && rankOf(t) >= my) return fail(403, 'Bạn chỉ sửa được tài khoản ở cấp thấp hơn mình.');
+    const styleOk = (a.user.is_admin | 0) >= 2;
+    if ((has('avatar') || has('hue') || has('frame')) && !styleOk) {
+      const ch = (has('avatar') && (b.avatar ? String(b.avatar).slice(0, 8) : null) !== (t.avatar || null)) || (has('frame') && (/^[a-z]{2,12}$/.test(String(b.frame || '')) ? String(b.frame) : null) !== (t.frame || null)) || (has('hue') && (Number.isInteger(b.hue) && b.hue >= 0 && b.hue < 24 ? b.hue : null) !== (t.hue == null ? null : t.hue));
+      if (ch) return fail(403, 'Chỉ dev hoặc chủ mới sửa được avatar và viền.');
+    }
+    let name = t.name, role = t.role, adm = t.is_admin | 0, avatar = t.avatar, hue = t.hue, plate = t.plate, frame = t.frame;
     if (has('name')) { name = String(b.name || '').trim().replace(/\s+/g, ' '); if (name.length < 2 || name.length > 50) return fail(400, 'Họ và tên cần từ 2 đến 50 kí tự.'); }
-    if (has('role')) { if (b.role !== 'student' && b.role !== 'teacher') return fail(400, 'Vai trò không hợp lệ.'); if (self && b.role !== t.role) return fail(400, 'Không đổi vai trò của chính mình.'); role = b.role; }
-    if (has('avatar')) avatar = b.avatar ? String(b.avatar).slice(0, 8) : null;
-    if (has('hue')) hue = Number.isInteger(b.hue) && b.hue >= 0 && b.hue < 24 ? b.hue : null;
+    if (has('role')) {
+      const lv = LEVELS[String(b.role)]; if (!lv) return fail(400, 'Vai trò không hợp lệ.');
+      const same = lv.admin === adm && (lv.admin || lv.role === t.role);
+      if (!same) { if (self) return fail(400, 'Không đổi vai trò của chính mình.'); if (lv.rank >= my) return fail(403, 'Bạn chỉ đặt được cấp thấp hơn mình.'); role = lv.role; adm = lv.admin; }
+    }
+    if (styleOk) {
+      if (has('avatar')) avatar = b.avatar ? String(b.avatar).slice(0, 8) : null;
+      if (has('hue')) hue = Number.isInteger(b.hue) && b.hue >= 0 && b.hue < 24 ? b.hue : null;
+      if (has('frame')) frame = /^[a-z]{2,12}$/.test(String(b.frame || '')) ? String(b.frame) : null;
+    }
     if (has('plate')) plate = /^[a-z]{2,12}$/.test(String(b.plate || '')) ? String(b.plate) : null;
-    if (has('frame')) frame = /^[a-z]{2,12}$/.test(String(b.frame || '')) ? String(b.frame) : null;
-    const st = [env.DB.prepare('UPDATE users SET name = ?, role = ?, avatar = ?, hue = ?, plate = ?, frame = ? WHERE id = ?').bind(name, role, avatar, hue, plate, frame, t.id)];
+    const st = [env.DB.prepare('UPDATE users SET name = ?, role = ?, is_admin = ?, avatar = ?, hue = ?, plate = ?, frame = ? WHERE id = ?').bind(name, role, adm, avatar, hue, plate, frame, t.id)];
     if (has('pin') && b.pin !== '') {
       { const pe = pwErr(b.pin); if (pe) return fail(400, pe); }
       const salt = randHex(16);
@@ -340,9 +368,10 @@ const routes = {
   async 'POST /admin/delete'({ request, env }) {
     const a = await adminOnly(request, env); if (a.err) return a.err;
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu gửi lên không hợp lệ.');
-    const t = await env.DB.prepare('SELECT id, is_admin FROM users WHERE username = ?').bind(String(b.username || '').toLowerCase()).first();
+    const t = await env.DB.prepare('SELECT id, is_admin, role FROM users WHERE username = ?').bind(String(b.username || '').toLowerCase()).first();
     if (!t) return fail(404, 'Không tìm thấy tài khoản.');
-    if (t.id === a.user.id || t.is_admin) return fail(400, 'Không xoá được tài khoản quản trị.');
+    if (t.id === a.user.id) return fail(400, 'Không xoá được chính mình.');
+    if (rankOf(t) >= rankOf(a.user)) return fail(403, 'Bạn chỉ xoá được tài khoản ở cấp thấp hơn mình.');
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(t.id),
       env.DB.prepare('DELETE FROM user_data WHERE user_id = ?').bind(t.id),
