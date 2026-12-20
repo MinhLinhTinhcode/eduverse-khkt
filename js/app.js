@@ -1227,16 +1227,22 @@
           (got ? '' : '<span class="ach__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p[1] + '" aria-valuenow="' + p[0] + '"><i style="width:' + pct + '%"></i></span><small>' + p[0] + '/' + (p[1] === 999 ? '?' : p[1]) + '</small>') + '</div>' +
           '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : i.kind === 'plate' ? '<span class="ach__pl pl-' + i.val + ' plate">' + esc(i.vi) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : (i.kind === 'plate' ? '' : '<small>' + esc(i.vi) + '</small>')) + '</span>').join('') + '</div></li>';
       }).join('') + '</ul></section>';
+    const tab = (window.location.hash.split('/')[2] || 'all');
+    const sec = (title, en, note, list, cls) => '<section class="shp__sec"><h2 class="hm-sub"><span class="vi">' + title + '</span><span class="en" lang="en">' + en + '</span></h2>' + (note ? '<p class="shp__note">' + note + '</p>' : '') + '<ul class="' + (cls || 'shp__cards') + '">' + list + '</ul></section>';
+    const L = (k) => items.filter((i) => i.kind === k && !i.ach).map(card).join('');
+    const secAv = sec('Ảnh đại diện', 'Avatars', 'Một số ảnh đặc biệt chỉ mở bằng thành tích (xem mục Thành tích).', L('avatar'));
+    const secFr = sec('Viền ảnh đại diện', 'Avatar frames', 'Viền bao quanh ảnh đại diện, có màu và hiệu ứng riêng. Không có viền mặc định.', L('frame')) + '<p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="frame:none">Bỏ viền</button></p>';
+    const secPl = sec('Thanh tên', 'Name plates', 'Thanh tên hiện trong bảng xếp hạng, có màu, họa tiết và hiệu ứng riêng.', L('plate'), 'shp__plates') + '<p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="plate:none">Bỏ thanh tên</button></p>';
+    const secHue = sec('Màu nền', 'Colours', 'Màu nền của ảnh đại diện.', L('hue'));
+    const secEarn = '<section class="shp__sec"><h2 class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>';
+    const TABS = [['all', 'Tất cả'], ['avatar', '🙂 Ảnh đại diện'], ['vien', '⭕ Viền'], ['thanh-ten', '🏷️ Thanh tên'], ['mau', '🎨 Màu nền'], ['thanh-tich', '🏆 Thành tích'], ['kiem-xu', '🪙 Kiếm xu']];
+    const bodyOf = { all: secAv + secFr + secPl + secHue + achHTML + secEarn, avatar: secAv, vien: secFr, 'thanh-ten': secPl, mau: secHue, 'thanh-tich': achHTML, 'kiem-xu': secEarn };
     $app.innerHTML = navHTML(null) + '<main id="main" class="shop"><header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cửa hàng</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">Cửa hàng xu</span><span class="en" lang="en">Coin shop</span></h1>' +
-      '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p></header>' +
-      '<div class="shp__grid"><section aria-labelledby="sh-e"><h2 id="sh-e" class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>' +
-      '<section aria-labelledby="sh-a"><h2 id="sh-a" class="hm-sub"><span class="vi">Ảnh đại diện mới</span><span class="en" lang="en">New avatars</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'avatar' && !i.ach).map(card).join('') + '</ul>' +
-      '<h2 class="hm-sub"><span class="vi">Thanh tên</span><span class="en" lang="en">Name plates</span></h2><p class="shp__note">Thanh tên hiện trong bảng xếp hạng, có màu, họa tiết và hiệu ứng riêng.</p><ul class="shp__plates">' + items.filter((i) => i.kind === 'plate' && !i.ach).map(card).join('') + '</ul><p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="plate:none">Bỏ thanh tên</button></p>' +
-      '<h2 class="hm-sub"><span class="vi">Viền ảnh đại diện</span><span class="en" lang="en">Avatar frames</span></h2><p class="shp__note">Viền bao quanh ảnh đại diện, có màu và hiệu ứng riêng. Không có viền mặc định.</p><ul class="shp__cards">' + items.filter((i) => i.kind === 'frame' && !i.ach).map(card).join('') + '</ul><p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="frame:none">Bỏ viền</button></p>' +
-      '<h2 class="hm-sub"><span class="vi">Màu nền mới</span><span class="en" lang="en">New colours</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'hue' && !i.ach).map(card).join('') + '</ul>' +
-      (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + '</section></div>' + achHTML + '</main>';
+      '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p>' +
+      '<nav class="shp__tabs" aria-label="Danh mục">' + TABS.map((t) => '<a href="#/cua-hang' + (t[0] === 'all' ? '' : '/' + t[0]) + '" class="' + (t[0] === tab || (!bodyOf[tab] && t[0] === 'all') ? 'is-on' : '') + '">' + t[1] + '</a>').join('') + '</nav></header>' +
+      (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + (bodyOf[tab] || bodyOf.all) + '</main>';
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', (e) => {
@@ -1382,6 +1388,7 @@
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'quan-tri') { renderAdmin(); return; }
+    if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);

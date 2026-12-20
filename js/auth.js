@@ -372,6 +372,7 @@
     if (t.dataset.authHue !== undefined && FREE_HUE.indexOf(Number(t.dataset.authHue)) < 0 && !owned('hue:' + Number(t.dataset.authHue))) { notice(lockMsg('hue:' + Number(t.dataset.authHue))); return; }
     if (t.dataset.authAv !== undefined) { if (updateUser({ avatar: t.dataset.authAv })) { open('profile', 'set'); refreshChips(); } return; }
     if (t.dataset.authHue !== undefined) { if (updateUser({ hue: Number(t.dataset.authHue) })) { open('profile', 'set'); refreshChips(); } return; }
+    if (t.dataset.authOpen === 'profile' && t.dataset.authDirect === undefined && !t.closest('dialog')) { window.location.hash = '#/tai-khoan'; return; }
     if (t.dataset.authOpen !== undefined) { open(t.dataset.authOpen, t.dataset.authOpen === 'profile' ? 'me' : undefined); return; }
     if (t.dataset.authTab !== undefined) { open(t.dataset.authTab); return; }
     if (t.dataset.authClose !== undefined) { if (dlg) dlg.close(); return; }

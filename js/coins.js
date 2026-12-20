@@ -191,6 +191,17 @@
     save(s); window.setTimeout(notify, 80);
   });
   document.addEventListener('sgk:progress', () => window.setTimeout(() => { xpFloat(); notify(); xpBar(); }, 60));
+  /* Nhật ký hoạt động theo ngày (cho lịch học ở trang cá nhân): mỗi câu trả lời / bài làm cộng 1 */
+  const bumpAct = () => {
+    try {
+      const a = rd('sgk.act', {}), d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      a[k] = (a[k] | 0) + 1;
+      const ks = Object.keys(a).sort(); while (ks.length > 400) delete a[ks.shift()];
+      ls.setItem('sgk.act', JSON.stringify(a));
+    } catch (e) { /* bỏ qua */ }
+  };
+  document.addEventListener('sgk:srs', bumpAct);
+  document.addEventListener('sgk:progress', (e) => { const k = e && e.detail && e.detail.kind; if (k === 'record' || k === 'quick') bumpAct(); });
   document.addEventListener('sgk:srs', (e) => { try { const h = new Date().getHours(); if (e.detail && e.detail.ok && h < 4) unlockHidden('owl'); } catch (x) { /* bỏ qua */ } });
   window.setTimeout(xpFloat, 400);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') notify(); });
@@ -198,5 +209,5 @@
   window.setInterval(notify, 5000);
   window.setTimeout(notify, 300);
 
-  window.Coins = { unlockHidden: unlockHidden, addBonus: addBonus, row: row, hueCss: HUE_CSS, freeAv: FREE_AV, freeHue: FREE_HUE, items: ITEMS, ach: ACH, special: SPECIAL, hint: hintOf, run: () => { const s = st(); return { run: s.run, best: s.best }; }, achDone: achDone, achGot: () => st().ach, balance: balance, earned: earned, breakdown: breakdown, owns: owns, buy: buy, own: () => st().own, rules: MILE, notify: notify };
+  window.Coins = { book: bookOf, unlockHidden: unlockHidden, addBonus: addBonus, row: row, hueCss: HUE_CSS, freeAv: FREE_AV, freeHue: FREE_HUE, items: ITEMS, ach: ACH, special: SPECIAL, hint: hintOf, run: () => { const s = st(); return { run: s.run, best: s.best }; }, achDone: achDone, achGot: () => st().ach, balance: balance, earned: earned, breakdown: breakdown, owns: owns, buy: buy, own: () => st().own, rules: MILE, notify: notify };
 })();
