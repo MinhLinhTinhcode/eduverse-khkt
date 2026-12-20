@@ -134,3 +134,18 @@ CREATE TABLE IF NOT EXISTS comment_likes (
   comment_id INTEGER NOT NULL, user_id INTEGER NOT NULL, created_at INTEGER NOT NULL,
   PRIMARY KEY (comment_id, user_id)       -- mỗi người thích mỗi bình luận đúng 1 lần
 ) WITHOUT ROWID;
+
+-- ===== HỌC LIỆU (giáo viên đăng, phân loại theo môn và lớp) =====
+CREATE TABLE IF NOT EXISTS materials (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL REFERENCES users (id),
+  title      TEXT    NOT NULL,
+  subject    TEXT    NOT NULL,           -- tin | toan | khtn | khac
+  grade      INTEGER NOT NULL DEFAULT 0, -- 0 = chung, 6..9
+  kind       TEXT    NOT NULL,           -- text | link
+  body       TEXT    NOT NULL DEFAULT '',
+  url        TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_materials_sg ON materials (subject, grade, updated_at DESC);
