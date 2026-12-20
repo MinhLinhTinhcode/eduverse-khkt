@@ -264,6 +264,167 @@ const routes = {
     return json({ ok: true });
   },
 
+
+  /* =========================================================
+     CUỘC THI THỜI GIAN THỰC: đồng hồ do máy chủ giữ, máy học sinh hỏi lại mỗi ~2 giây.
+     Câu hỏi chuyển tự động theo giờ máy chủ; đáp án đúng chỉ gửi sau khi hết giờ câu đó.
+     ========================================================= */
+  async 'GET /contests'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const rs = await env.DB.prepare('SELECT c.id, c.title, c.start_at, c.qsec, c.nq, (SELECT count(*) FROM contest_players p WHERE p.contest_id = c.id) AS players FROM contests c ORDER BY c.start_at DESC LIMIT 30').all();
+    return json({ ok: true, now: Date.now(), contests: rs.results || [] }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /contests'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    if (a.user.role !== 'teacher' && !a.user.is_admin) return fail(403, 'Chỉ giáo viên hoặc quản trị viên được tạo cuộc thi.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const title = String(b.title || '').trim().slice(0, 80); if (title.length < 3) return fail(400, 'Tên cuộc thi cần ít nhất 3 kí tự.');
+    const qsec = Math.max(10, Math.min(120, Number(b.qsec) | 0 || 30)), inMin = Math.max(1, Math.min(1440, Number(b.in_min) | 0 || 2));
+    const qs = (Array.isArray(b.questions) ? b.questions : []).slice(0, 40).map((q) => ({ q: String((q && q.q) || '').trim().slice(0, 300), o: (Array.isArray(q && q.o) ? q.o : []).slice(0, 4).map((x) => String(x || '').trim().slice(0, 150)), a: Number(q && q.a) }))
+      .filter((q) => q.q && q.o.length >= 2 && q.o.every((x) => x) && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length);
+    if (qs.length < 3) return fail(400, 'Cần ít nhất 3 câu hỏi hợp lệ (mỗi câu có 2–4 đáp án và một đáp án đúng).');
+    const now = Date.now();
+    const r = await env.DB.prepare('INSERT INTO contests (title, creator_id, start_at, qsec, nq, questions, created_at) VALUES (?,?,?,?,?,?,?)').bind(title, a.user.id, now + inMin * 60000, qsec, qs.length, JSON.stringify(qs), now).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  },
+
+  async 'GET /contest'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const id = Number(url.searchParams.get('id')) | 0;
+    const c = await env.DB.prepare('SELECT * FROM contests WHERE id = ?').bind(id).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    const qs = JSON.parse(c.questions), now = Date.now(), ms = c.qsec * 1000, end = c.start_at + qs.length * ms;
+    const phase = now < c.start_at ? 'lobby' : now < end ? 'live' : 'ended';
+    const qi = phase === 'live' ? Math.floor((now - c.start_at) / ms) : phase === 'ended' ? qs.length - 1 : -1;
+    const mine = (await env.DB.prepare('SELECT qi, choice, ok, pts FROM contest_answers WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).all()).results || [];
+    const joined = !!(await env.DB.prepare('SELECT 1 FROM contest_players WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).first());
+    const bd = (await env.DB.prepare("SELECT p.user_id AS uid, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, COALESCE(SUM(x.pts),0) AS score, COALESCE(SUM(x.ok),0) AS correct FROM contest_players p JOIN users u ON u.id = p.user_id LEFT JOIN contest_answers x ON x.contest_id = p.contest_id AND x.user_id = p.user_id WHERE p.contest_id = ? GROUP BY p.user_id ORDER BY score DESC, correct DESC, nick LIMIT 300").bind(id).all()).results || [];
+    const pos = bd.findIndex((x) => x.uid === a.user.id);
+    const out = { ok: true, now: now, id: c.id, title: c.title, start_at: c.start_at, qsec: c.qsec, nq: qs.length, phase: phase, qi: qi, end_at: end, joined: joined, players: bd.length,
+      board: bd.slice(0, 15).map((x) => ({ nick: x.nick, avatar: x.avatar, hue: x.hue, frame: x.frame, score: x.score, correct: x.correct, me: x.uid === a.user.id })),
+      me: { rank: pos >= 0 ? pos + 1 : null, score: pos >= 0 ? bd[pos].score : 0, correct: pos >= 0 ? bd[pos].correct : 0, answers: mine.map((m) => ({ qi: m.qi, choice: m.choice })) } };
+    if (phase === 'live') {
+      const q = qs[qi]; out.q = { q: q.q, o: q.o }; out.q_end = c.start_at + (qi + 1) * ms;
+      if (qi > 0) { const pq = qs[qi - 1], my = mine.find((m) => m.qi === qi - 1); out.reveal = { qi: qi - 1, q: pq.q, o: pq.o, a: pq.a, choice: my ? my.choice : null, ok: my ? !!my.ok : false, pts: my ? my.pts : 0 }; }
+    }
+    if (phase === 'ended') out.review = qs.map((q, i) => { const my = mine.find((m) => m.qi === i); return { q: q.q, o: q.o, a: q.a, choice: my ? my.choice : null, pts: my ? my.pts : 0 }; });
+    if (a.user.id === c.creator_id || a.user.is_admin) out.manage = true;
+    return json(out, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /contest/join'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const c = await env.DB.prepare('SELECT id, start_at, qsec, nq FROM contests WHERE id = ?').bind(Number(b.id) | 0).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    if (Date.now() >= c.start_at + c.nq * c.qsec * 1000) return fail(400, 'Cuộc thi đã kết thúc.');
+    await env.DB.prepare('INSERT OR IGNORE INTO contest_players (contest_id, user_id, joined_at) VALUES (?,?,?)').bind(c.id, a.user.id, Date.now()).run();
+    return json({ ok: true });
+  },
+
+  async 'POST /contest/answer'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const c = await env.DB.prepare('SELECT * FROM contests WHERE id = ?').bind(Number(b.id) | 0).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    const qs = JSON.parse(c.questions), ms = c.qsec * 1000, now = Date.now();
+    if (now < c.start_at) return fail(400, 'Cuộc thi chưa bắt đầu.');
+    const qi = Math.floor((now - c.start_at) / ms); if (qi >= qs.length) return fail(400, 'Cuộc thi đã kết thúc.');
+    if ((Number(b.qi) | 0) !== qi) return fail(409, 'Câu này đã hết giờ.');
+    const choice = Number(b.choice); if (!Number.isInteger(choice) || choice < 0 || choice >= qs[qi].o.length) return fail(400, 'Đáp án không hợp lệ.');
+    const ok = choice === qs[qi].a ? 1 : 0, left = (c.start_at + (qi + 1) * ms - now) / ms, pts = ok ? 100 + Math.round(50 * Math.max(0, Math.min(1, left))) : 0;
+    const r = await env.DB.batch([
+      env.DB.prepare('INSERT OR IGNORE INTO contest_players (contest_id, user_id, joined_at) VALUES (?,?,?)').bind(c.id, a.user.id, now),
+      env.DB.prepare('INSERT OR IGNORE INTO contest_answers (contest_id, user_id, qi, choice, ok, pts, at) VALUES (?,?,?,?,?,?,?)').bind(c.id, a.user.id, qi, choice, ok, pts, now)
+    ]);
+    return json({ ok: true, accepted: r[1].meta.changes === 1 });
+  },
+
+  async 'POST /contest/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const c = await env.DB.prepare('SELECT id, creator_id FROM contests WHERE id = ?').bind(Number(b.id) | 0).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    if (c.creator_id !== a.user.id && !a.user.is_admin) return fail(403, 'Bạn không có quyền xoá cuộc thi này.');
+    await env.DB.batch([env.DB.prepare('DELETE FROM contest_answers WHERE contest_id = ?').bind(c.id), env.DB.prepare('DELETE FROM contest_players WHERE contest_id = ?').bind(c.id), env.DB.prepare('DELETE FROM contests WHERE id = ?').bind(c.id)]);
+    return json({ ok: true });
+  },
+
+  /* =========================================================
+     DIỄN ĐÀN: bài viết, bình luận, mỗi người thích mỗi bình luận đúng 1 lần (khoá chính + không tự thích bình luận của mình).
+     Chỉ người đã đăng nhập đọc và viết; chỉ hiện biệt danh, không hiện họ tên.
+     ========================================================= */
+  async 'GET /forum/posts'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const rs = await env.DB.prepare("SELECT p.id, p.title, p.created_at, p.last_at, p.ccount, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, (SELECT COALESCE(SUM(likes),0) FROM comments c WHERE c.post_id = p.id) AS likes FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.last_at DESC LIMIT 40").all();
+    return json({ ok: true, posts: rs.results || [] }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /forum/post'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const title = String(b.title || '').trim().replace(/\s+/g, ' ').slice(0, 100), text = String(b.body || '').trim().slice(0, 2000);
+    if (title.length < 3) return fail(400, 'Tiêu đề cần ít nhất 3 kí tự.'); if (text.length < 3) return fail(400, 'Nội dung cần ít nhất 3 kí tự.');
+    const now = Date.now(), last = await env.DB.prepare('SELECT max(created_at) AS t FROM posts WHERE user_id = ?').bind(a.user.id).first();
+    if (last && last.t && now - last.t < 30000) return fail(429, 'Đợi một chút rồi hãy đăng bài tiếp.');
+    const r = await env.DB.prepare('INSERT INTO posts (user_id, title, body, created_at, last_at, ccount) VALUES (?,?,?,?,?,0)').bind(a.user.id, title, text, now, now).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  },
+
+  async 'GET /forum/post'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const id = Number(url.searchParams.get('id')) | 0;
+    const p = await env.DB.prepare("SELECT p.id, p.title, p.body, p.created_at, p.user_id, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, u.role FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?").bind(id).first();
+    if (!p) return fail(404, 'Không có bài này.');
+    const cs = (await env.DB.prepare("SELECT c.id, c.body, c.created_at, c.likes, c.user_id, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, u.role, EXISTS(SELECT 1 FROM comment_likes l WHERE l.comment_id = c.id AND l.user_id = ?) AS liked FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at ASC LIMIT 300").bind(a.user.id, id).all()).results || [];
+    const view = (x) => ({ id: x.id, body: x.body, created_at: x.created_at, likes: x.likes, liked: !!x.liked, nick: x.nick, avatar: x.avatar, hue: x.hue, frame: x.frame, teacher: x.role === 'teacher', mine: x.user_id === a.user.id });
+    return json({ ok: true, admin: !!a.user.is_admin, mod: !!(a.user.is_admin || a.user.role === 'teacher'), post: { id: p.id, title: p.title, body: p.body, created_at: p.created_at, nick: p.nick, avatar: p.avatar, hue: p.hue, frame: p.frame, teacher: p.role === 'teacher', mine: p.user_id === a.user.id }, comments: cs.map(view) }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /forum/comment'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const text = String(b.body || '').trim().slice(0, 1000); if (text.length < 1) return fail(400, 'Hãy viết nội dung bình luận.');
+    const p = await env.DB.prepare('SELECT id FROM posts WHERE id = ?').bind(Number(b.post_id) | 0).first(); if (!p) return fail(404, 'Không có bài này.');
+    const now = Date.now(), last = await env.DB.prepare('SELECT max(created_at) AS t FROM comments WHERE user_id = ?').bind(a.user.id).first();
+    if (last && last.t && now - last.t < 6000) return fail(429, 'Bạn bình luận nhanh quá, đợi vài giây nhé.');
+    await env.DB.batch([env.DB.prepare('INSERT INTO comments (post_id, user_id, body, created_at, likes) VALUES (?,?,?,?,0)').bind(p.id, a.user.id, text, now), env.DB.prepare('UPDATE posts SET ccount = ccount + 1, last_at = ? WHERE id = ?').bind(now, p.id)]);
+    return json({ ok: true });
+  },
+
+  async 'POST /forum/like'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const c = await env.DB.prepare('SELECT id, user_id FROM comments WHERE id = ?').bind(Number(b.comment_id) | 0).first(); if (!c) return fail(404, 'Không có bình luận này.');
+    if (c.user_id === a.user.id) return fail(400, 'Bạn không thể thích bình luận của chính mình.');
+    await env.DB.batch([
+      env.DB.prepare('INSERT OR IGNORE INTO comment_likes (comment_id, user_id, created_at) VALUES (?,?,?)').bind(c.id, a.user.id, Date.now()),
+      env.DB.prepare('UPDATE comments SET likes = (SELECT count(*) FROM comment_likes WHERE comment_id = ?) WHERE id = ?').bind(c.id, c.id)
+    ]);
+    const n = await env.DB.prepare('SELECT likes FROM comments WHERE id = ?').bind(c.id).first();
+    return json({ ok: true, likes: n ? n.likes : 0, liked: true });
+  },
+
+  async 'GET /forum/ranking'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const us = (await env.DB.prepare("SELECT COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, SUM(c.likes) AS likes, count(*) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY likes DESC, n ASC LIMIT 20").all()).results || [];
+    const cm = (await env.DB.prepare("SELECT c.id, c.post_id, c.body, c.likes, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame FROM comments c JOIN users u ON u.id = c.user_id WHERE c.likes > 0 ORDER BY c.likes DESC, c.created_at ASC LIMIT 10").all()).results || [];
+    return json({ ok: true, users: us, comments: cm }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /forum/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const mod = a.user.is_admin || a.user.role === 'teacher', id = Number(b.id) | 0;
+    if (b.kind === 'post') {
+      const p = await env.DB.prepare('SELECT id, user_id FROM posts WHERE id = ?').bind(id).first(); if (!p) return fail(404, 'Không có bài này.');
+      if (p.user_id !== a.user.id && !mod) return fail(403, 'Bạn không có quyền xoá bài này.');
+      await env.DB.batch([env.DB.prepare('DELETE FROM comment_likes WHERE comment_id IN (SELECT id FROM comments WHERE post_id = ?)').bind(id), env.DB.prepare('DELETE FROM comments WHERE post_id = ?').bind(id), env.DB.prepare('DELETE FROM posts WHERE id = ?').bind(id)]);
+      return json({ ok: true });
+    }
+    const c = await env.DB.prepare('SELECT id, user_id, post_id FROM comments WHERE id = ?').bind(id).first(); if (!c) return fail(404, 'Không có bình luận này.');
+    if (c.user_id !== a.user.id && !mod) return fail(403, 'Bạn không có quyền xoá bình luận này.');
+    await env.DB.batch([env.DB.prepare('DELETE FROM comment_likes WHERE comment_id = ?').bind(id), env.DB.prepare('DELETE FROM comments WHERE id = ?').bind(id), env.DB.prepare('UPDATE posts SET ccount = MAX(0, ccount - 1) WHERE id = ?').bind(c.post_id)]);
+    return json({ ok: true });
+  },
+
   /* ----- Thống kê cho giáo viên: số bài đã làm của chính mình & tổng quan lớp (cần đăng nhập giáo viên) ----- */
   async 'GET /stats'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
