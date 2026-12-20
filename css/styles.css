@@ -2928,6 +2928,13 @@ body.en-off .duo__ot .en { display: none; }
 .tk__res{text-align:center}
 @media (max-width:640px){.gc__m{max-width:96%}.gc__msgs{height:calc(100dvh - 420px);min-height:240px}.grp__dc{flex-wrap:wrap}}
 
+
+/* ===== CHỐNG GIAN LẬN v25 ===== */
+html.is-exam body, html.is-exam main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.is-exam input,html.is-exam textarea{-webkit-user-select:text;user-select:text}
+.gd__toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);max-width:92vw;padding:.7rem 1.1rem;border-radius:12px;background:#b3261e;color:#fff;font-weight:700;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@media print{html.is-exam body{display:none}}
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
