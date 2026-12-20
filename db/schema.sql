@@ -88,3 +88,49 @@ CREATE TABLE IF NOT EXISTS lesson_progress (
   PRIMARY KEY (user_id, lesson_id)
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS idx_lp_lesson ON lesson_progress (lesson_id);
+
+-- ===== CUỘC THI THỜI GIAN THỰC =====
+CREATE TABLE IF NOT EXISTS contests (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  title      TEXT    NOT NULL,
+  creator_id INTEGER NOT NULL REFERENCES users (id),
+  start_at   INTEGER NOT NULL,           -- giờ bắt đầu (ms)
+  qsec       INTEGER NOT NULL,           -- số giây mỗi câu
+  nq         INTEGER NOT NULL,           -- số câu
+  questions  TEXT    NOT NULL,           -- JSON [{q, o:[...], a}] (đáp án a chỉ gửi sau khi hết giờ câu)
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS contest_players (
+  contest_id INTEGER NOT NULL, user_id INTEGER NOT NULL, joined_at INTEGER NOT NULL,
+  PRIMARY KEY (contest_id, user_id)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS contest_answers (
+  contest_id INTEGER NOT NULL, user_id INTEGER NOT NULL, qi INTEGER NOT NULL,
+  choice INTEGER NOT NULL, ok INTEGER NOT NULL, pts INTEGER NOT NULL, at INTEGER NOT NULL,
+  PRIMARY KEY (contest_id, user_id, qi)   -- mỗi câu chỉ trả lời một lần
+) WITHOUT ROWID;
+
+-- ===== DIỄN ĐÀN =====
+CREATE TABLE IF NOT EXISTS posts (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL REFERENCES users (id),
+  title      TEXT    NOT NULL,
+  body       TEXT    NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_at    INTEGER NOT NULL,
+  ccount     INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_posts_last ON posts (last_at DESC);
+CREATE TABLE IF NOT EXISTS comments (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id    INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL REFERENCES users (id),
+  body       TEXT    NOT NULL,
+  created_at INTEGER NOT NULL,
+  likes      INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_comments_post ON comments (post_id, created_at);
+CREATE TABLE IF NOT EXISTS comment_likes (
+  comment_id INTEGER NOT NULL, user_id INTEGER NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY (comment_id, user_id)       -- mỗi người thích mỗi bình luận đúng 1 lần
+) WITHOUT ROWID;
