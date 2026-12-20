@@ -2960,6 +2960,8 @@ html:not(.is-exam) input,html:not(.is-exam) textarea{-webkit-user-select:text;us
 @media (max-width:640px){.vc__opts{grid-template-columns:1fr}}
 .phr__lv{display:inline-block;font-size:.68rem;font-weight:800;padding:.05rem .4rem;border-radius:999px;background:#eef2ff;color:#2d3fa8;margin-left:.4rem;vertical-align:middle}
 
+.soc__vocab{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;margin:0 0 1rem;border:2px solid var(--line,#dfe5f5);border-radius:14px;background:#fff;text-decoration:none;color:inherit}.soc__vocab>b{font-size:1.8rem}.soc__vocab span{display:flex;flex-direction:column}.soc__vocab small{color:#5b6786}.soc__vocab:hover{border-color:#1d44d6}.adm__info{margin:.2rem 0 .6rem;font-size:.85rem;color:#5b6786}
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -3875,3 +3877,6 @@ html[data-theme="dark"] .grp__why { color: #e87973; }
 html[data-theme="dark"] .vc__o.is-ok { background: #1c5534 !important; }
 html[data-theme="dark"] .vc__o.is-bad { background: #481c18 !important; }
 html[data-theme="dark"] .phr__lv { background: #151e3e; color: #818fdd; }
+html[data-theme="dark"] .soc__vocab { border: 2px solid var(--line,#293860); background: var(--paper); }
+html[data-theme="dark"] .soc__vocab small { color: #a7afc3; }
+html[data-theme="dark"] .adm__info { color: #a7afc3; }
