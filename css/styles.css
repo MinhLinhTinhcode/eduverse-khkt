@@ -2950,6 +2950,16 @@ html.is-exam input,html.is-exam textarea{-webkit-user-select:text;user-select:te
 html:not(.is-exam) body{-webkit-user-select:none;user-select:none}
 html:not(.is-exam) input,html:not(.is-exam) textarea{-webkit-user-select:text;user-select:text}
 
+
+/* ===== TỪ VỰNG TOÁN v28 ===== */
+.vc__chk{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;white-space:nowrap}.vc__chk input{width:auto;margin:0}
+.vc__vi{display:block;color:var(--pen-m,#51607a)}.vc__vi.is-hid{filter:blur(7px);cursor:pointer;user-select:none}
+.vc__ex{display:block;opacity:.75;margin-top:.15rem}
+.vc__opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.vc__o{white-space:normal;text-align:left;justify-content:flex-start}
+.vc__o.is-ok{background:#dff5e8!important;border-color:#2fa862!important}.vc__o.is-bad{background:#fde7e5!important;border-color:#d6453d!important}
+@media (max-width:640px){.vc__opts{grid-template-columns:1fr}}
+.phr__lv{display:inline-block;font-size:.68rem;font-weight:800;padding:.05rem .4rem;border-radius:999px;background:#eef2ff;color:#2d3fa8;margin-left:.4rem;vertical-align:middle}
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -3862,3 +3872,6 @@ html[data-theme="dark"] .tk__lv { color: #e87973; }
 html[data-theme="dark"] .grp__alerts { border-color: #763833; background: #351612; }
 html[data-theme="dark"] .grp__alist li { background: var(--paper); border: 1px solid #6a342e; }
 html[data-theme="dark"] .grp__why { color: #e87973; }
+html[data-theme="dark"] .vc__o.is-ok { background: #1c5534 !important; }
+html[data-theme="dark"] .vc__o.is-bad { background: #481c18 !important; }
+html[data-theme="dark"] .phr__lv { background: #151e3e; color: #818fdd; }
