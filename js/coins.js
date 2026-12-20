@@ -82,7 +82,7 @@
     const pl = /^[a-z]{2,12}$/.test(u.plate || '') ? u.plate : 'plain', lv = Math.floor((u.xp | 0) / 100) + 1, tag = o.tag || 'li';
     const nick = String(u.nick || u.name || '?'), av = u.avatar || nick.trim().charAt(0).toUpperCase();
     const rank = o.rank == null ? '' : '<span class="plate__n">' + (o.rank < 3 ? ['🥇', '🥈', '🥉'][o.rank] : o.rank + 1) + '</span>';
-    return '<' + tag + ' class="plate pl-' + pl + (o.me ? ' is-me' : '') + (o.big ? ' plate--big' : '') + (o.rank == null ? ' plate--norank' : '') + '">' + rank +
+    return '<' + tag + (/^#\d{1,9}$/.test(u.username || '') ? ' data-user="' + u.username + '"' : '') + ' class="plate pl-' + pl + (o.me ? ' is-me' : '') + (o.big ? ' plate--big' : '') + (o.rank == null ? ' plate--norank' : '') + '">' + rank +
       '<span class="plate__av' + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '" style="background:' + (HUE_CSS[u.hue] || '#1f46d0') + '" aria-hidden="true">' + escH(av) + '</span>' +
       '<span class="plate__nm"><b>' + escH(nick) + '</b><i class="plate__tag">Cấp ' + lv + '</i></span>' +
       '<span class="plate__xp">' + (o.xpText != null ? o.xpText : (u.xp | 0) + ' XP') + '</span></' + tag + '>';

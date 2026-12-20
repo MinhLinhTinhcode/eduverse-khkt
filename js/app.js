@@ -1058,7 +1058,7 @@
         games +
         '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
       '</div>' +
-      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span><small>Tài liệu theo môn</small></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span><small>Thi trực tiếp</small></a><a href="#/dien-dan"><b>💬</b><span>Diễn đàn</span><small>Hỏi đáp, trao đổi</small></a></div>' + quests +
+      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span><small>Tài liệu theo môn</small></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span><small>Thi trực tiếp</small></a><a href="#/dien-dan"><b>💬</b><span>Diễn đàn</span><small>Hỏi đáp, trao đổi</small></a><a href="#/ban-be"><b>👥</b><span>Bạn bè</span><small>Kết bạn, lời mời</small><i class="fr__badge" data-fr-req hidden></i></a><a href="#/nhan-tin"><b>💬</b><span>Nhắn tin</span><small>Trò chuyện riêng</small><i class="fr__badge" data-fr-badge hidden></i></a></div>' + quests +
         '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
         ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b><small>Tạo tài khoản giáo viên, chỉnh tài khoản</small></a>' : '') +
         '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
@@ -1133,6 +1133,13 @@
           '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tài khoản</span><span class="en" lang="en" data-adm-n></span></h2><input class="adm__q" type="search" placeholder="Tìm theo tên hoặc tên đăng nhập" data-adm-q>' +
           '<div class="adm__wrap"><table class="adm__t"><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>XP</th><th>Đăng nhập cuối</th><th></th></tr></thead><tbody data-adm-body></tbody></table></div></section>');
         draw();
+        window.Cloud.admin('GET', '/reports').then((z) => {
+          if (!z || !z.ok) return; const main = $app.querySelector('main'); if (!main) return;
+          const box = document.createElement('section'); box.className = 'adm__box';
+          box.innerHTML = '<h2 class="hm-sub"><span class="vi">Tin nhắn bị báo cáo</span><span class="en" lang="en">' + z.reports.length + ' chưa xử lý</span></h2>' + (z.reports.length ? '<ul class="fr__list">' + z.reports.map((x) => '<li class="fr__card fr__rep"><span><b>' + esc(x.target) + '</b> bị <b>' + esc(x.reporter) + '</b> báo cáo' + (x.reason ? ': ' + esc(x.reason) : '') + '<br><q>' + esc(x.snippet) + '</q></span><button type="button" class="btn btn--ghost btn--sm" data-rep-done="' + x.id + '">Đã xử lý</button></li>').join('') + '</ul>' : '<p class="shp__note">Chưa có báo cáo nào.</p>');
+          main.appendChild(box);
+          box.onclick = (e) => { const b = e.target.closest('[data-rep-done]'); if (b) window.Cloud.admin('POST', '/report-done', { id: Number(b.dataset.repDone) }).then(() => { b.closest('li').remove(); }); };
+        });
       });
     }
     const opt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur == null ? '' : cur) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>';
@@ -1388,6 +1395,7 @@
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'quan-tri') { renderAdmin(); return; }
+    if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }

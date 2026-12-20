@@ -20,7 +20,7 @@
   const isTeacher = () => { const u = me(); return !!(u && (u.role === 'teacher' || u.admin)); };
   const call = (m, p, b) => window.Cloud.call(m, p, b);
   const hueOf = (h) => (window.Coins && window.Coins.hueCss[h]) || '#1f46d0';
-  const av = (u, cls) => '<span class="soc__av ' + (cls || '') + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '" style="background:' + hueOf(u.hue) + '" aria-hidden="true">' + esc(u.avatar || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span>';
+  const av = (u, cls) => '<span' + (/^#\d{1,9}$/.test(u.username || '') ? ' data-user="' + u.username + '"' : '') + ' class="soc__av ' + (cls || '') + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '" style="background:' + hueOf(u.hue) + '" aria-hidden="true">' + esc(u.avatar || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span>';
   const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const ago = (t) => { const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước'; if (s < 86400) return Math.floor(s / 3600) + ' giờ trước'; return Math.floor(s / 86400) + ' ngày trước'; };
   const clock = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
