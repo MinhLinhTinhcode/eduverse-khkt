@@ -81,6 +81,34 @@ function matInput(b) {
   return { title: title, subject: subject, grade: grade, kind: kind, body: text, url: kind === 'link' ? url : null };
 }
 
+
+/* ---------- Bạn bè và nhắn tin ---------- */
+const pair = (a, b) => (a < b ? [a, b] : [b, a]);
+const USER_COLS = "id, username, COALESCE(nick, username) AS nick, avatar, hue, plate, frame, xp, role, is_admin, last_seen, created_at";
+async function findUser(env, name) {
+  const n = String(name || '').trim().toLowerCase().slice(0, 40); if (!n) return null;
+  if (/^#\d{1,9}$/.test(n)) return (await env.DB.prepare('SELECT ' + USER_COLS + ' FROM users WHERE id = ?').bind(Number(n.slice(1))).first()) || null;
+  return (await env.DB.prepare('SELECT ' + USER_COLS + ' FROM users WHERE username = ? OR lower(nick) = ? ORDER BY (username = ?) DESC LIMIT 1').bind(n, n, n).first()) || null;
+}
+async function blockState(env, me, other) {
+  const r = (await env.DB.prepare('SELECT blocker FROM blocks WHERE (blocker = ? AND blocked = ?) OR (blocker = ? AND blocked = ?)').bind(me, other, other, me).all()).results || [];
+  return { byMe: r.some((x) => x.blocker === me), byThem: r.some((x) => x.blocker === other) };
+}
+async function relation(env, me, other) {
+  if (me === other) return 'self';
+  const b = await blockState(env, me, other); if (b.byMe) return 'blocked'; if (b.byThem) return 'none';
+  const [x, y] = pair(me, other), f = await env.DB.prepare('SELECT status, requester FROM friendships WHERE user_a = ? AND user_b = ?').bind(x, y).first();
+  if (!f) return 'none'; if (f.status === 'accepted') return 'friend'; return f.requester === me ? 'out' : 'in';
+}
+const cardOf = (u, now) => ({ username: '#' + u.id, nick: u.nick, avatar: u.avatar, hue: u.hue, plate: u.plate, frame: u.frame, xp: u.xp, role: u.role, admin: !!u.is_admin, online: !!(u.last_seen && now - u.last_seen < 150000) });
+async function touch(env, user, now) { if (!user.last_seen || now - user.last_seen > 60000) await env.DB.prepare('UPDATE users SET last_seen = ? WHERE id = ?').bind(now, user.id).run(); }
+async function needFriend(env, me, name) {
+  const t = await findUser(env, name); if (!t) return { err: fail(404, 'Không tìm thấy người này.') };
+  if (t.id === me) return { err: fail(400, 'Đây là chính bạn.') };
+  const rel = await relation(env, me, t.id); if (rel !== 'friend') return { err: fail(403, 'Bạn cần kết bạn trước khi nhắn tin.') };
+  return { t: t };
+}
+
 async function adminOnly(request, env) {
   const a = await auth(request, env);
   if (!a) return { err: fail(401, 'Chưa đăng nhập hoặc phiên đã hết hạn.') };
@@ -212,7 +240,7 @@ const routes = {
 
   /* ----- Bảng xếp hạng: chỉ biệt danh (mặc định = tên đăng nhập) và XP, không lộ họ tên ----- */
   async 'GET /leaderboard'({ env }) {
-    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, avatar, hue, plate, frame, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
+    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, ('#' || id) AS username, avatar, hue, plate, frame, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
     return json({ ok: true, top: rs.results || [] }, 200, { 'cache-control': 'public, max-age=60' });
   },
 
@@ -311,7 +339,7 @@ const routes = {
     const qi = phase === 'live' ? Math.floor((now - c.start_at) / ms) : phase === 'ended' ? qs.length - 1 : -1;
     const mine = (await env.DB.prepare('SELECT qi, choice, ok, pts FROM contest_answers WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).all()).results || [];
     const joined = !!(await env.DB.prepare('SELECT 1 FROM contest_players WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).first());
-    const bd = (await env.DB.prepare("SELECT p.user_id AS uid, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, COALESCE(SUM(x.pts),0) AS score, COALESCE(SUM(x.ok),0) AS correct FROM contest_players p JOIN users u ON u.id = p.user_id LEFT JOIN contest_answers x ON x.contest_id = p.contest_id AND x.user_id = p.user_id WHERE p.contest_id = ? GROUP BY p.user_id ORDER BY score DESC, correct DESC, nick LIMIT 300").bind(id).all()).results || [];
+    const bd = (await env.DB.prepare("SELECT p.user_id AS uid, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, COALESCE(SUM(x.pts),0) AS score, COALESCE(SUM(x.ok),0) AS correct FROM contest_players p JOIN users u ON u.id = p.user_id LEFT JOIN contest_answers x ON x.contest_id = p.contest_id AND x.user_id = p.user_id WHERE p.contest_id = ? GROUP BY p.user_id ORDER BY score DESC, correct DESC, nick LIMIT 300").bind(id).all()).results || [];
     const pos = bd.findIndex((x) => x.uid === a.user.id);
     const out = { ok: true, now: now, id: c.id, title: c.title, start_at: c.start_at, qsec: c.qsec, nq: qs.length, phase: phase, qi: qi, end_at: end, joined: joined, players: bd.length,
       board: bd.slice(0, 15).map((x) => ({ nick: x.nick, avatar: x.avatar, hue: x.hue, frame: x.frame, score: x.score, correct: x.correct, me: x.uid === a.user.id })),
@@ -366,7 +394,7 @@ const routes = {
      ========================================================= */
   async 'GET /forum/posts'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const rs = await env.DB.prepare("SELECT p.id, p.title, p.created_at, p.last_at, p.ccount, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, (SELECT COALESCE(SUM(likes),0) FROM comments c WHERE c.post_id = p.id) AS likes FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.last_at DESC LIMIT 40").all();
+    const rs = await env.DB.prepare("SELECT p.id, p.title, p.created_at, p.last_at, p.ccount, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, (SELECT COALESCE(SUM(likes),0) FROM comments c WHERE c.post_id = p.id) AS likes FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.last_at DESC LIMIT 40").all();
     return json({ ok: true, posts: rs.results || [] }, 200, { 'cache-control': 'no-store' });
   },
 
@@ -384,9 +412,9 @@ const routes = {
   async 'GET /forum/post'({ request, env, url }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const id = Number(url.searchParams.get('id')) | 0;
-    const p = await env.DB.prepare("SELECT p.id, p.title, p.body, p.created_at, p.user_id, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, u.role FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?").bind(id).first();
+    const p = await env.DB.prepare("SELECT p.id, p.title, p.body, p.created_at, p.user_id, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, u.role FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?").bind(id).first();
     if (!p) return fail(404, 'Không có bài này.');
-    const cs = (await env.DB.prepare("SELECT c.id, c.body, c.created_at, c.likes, c.user_id, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, u.role, EXISTS(SELECT 1 FROM comment_likes l WHERE l.comment_id = c.id AND l.user_id = ?) AS liked FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at ASC LIMIT 300").bind(a.user.id, id).all()).results || [];
+    const cs = (await env.DB.prepare("SELECT c.id, c.body, c.created_at, c.likes, c.user_id, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, u.role, EXISTS(SELECT 1 FROM comment_likes l WHERE l.comment_id = c.id AND l.user_id = ?) AS liked FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at ASC LIMIT 300").bind(a.user.id, id).all()).results || [];
     const view = (x) => ({ id: x.id, body: x.body, created_at: x.created_at, likes: x.likes, liked: !!x.liked, nick: x.nick, avatar: x.avatar, hue: x.hue, frame: x.frame, teacher: x.role === 'teacher', mine: x.user_id === a.user.id });
     return json({ ok: true, admin: !!a.user.is_admin, mod: !!(a.user.is_admin || a.user.role === 'teacher'), post: { id: p.id, title: p.title, body: p.body, created_at: p.created_at, nick: p.nick, avatar: p.avatar, hue: p.hue, frame: p.frame, teacher: p.role === 'teacher', mine: p.user_id === a.user.id }, comments: cs.map(view) }, 200, { 'cache-control': 'no-store' });
   },
@@ -417,8 +445,8 @@ const routes = {
 
   async 'GET /forum/ranking'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const us = (await env.DB.prepare("SELECT COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame, SUM(c.likes) AS likes, count(*) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY likes DESC, n ASC LIMIT 20").all()).results || [];
-    const cm = (await env.DB.prepare("SELECT c.id, c.post_id, c.body, c.likes, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.frame FROM comments c JOIN users u ON u.id = c.user_id WHERE c.likes > 0 ORDER BY c.likes DESC, c.created_at ASC LIMIT 10").all()).results || [];
+    const us = (await env.DB.prepare("SELECT COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, SUM(c.likes) AS likes, count(*) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY likes DESC, n ASC LIMIT 20").all()).results || [];
+    const cm = (await env.DB.prepare("SELECT c.id, c.post_id, c.body, c.likes, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame FROM comments c JOIN users u ON u.id = c.user_id WHERE c.likes > 0 ORDER BY c.likes DESC, c.created_at ASC LIMIT 10").all()).results || [];
     return json({ ok: true, users: us, comments: cm }, 200, { 'cache-control': 'no-store' });
   },
 
@@ -487,6 +515,148 @@ const routes = {
     const m = await env.DB.prepare('SELECT id, user_id FROM materials WHERE id = ?').bind(Number(b.id) | 0).first(); if (!m) return fail(404, 'Không có học liệu này.');
     if (m.user_id !== a.user.id && !a.user.is_admin) return fail(403, 'Bạn không có quyền xoá học liệu này.');
     await env.DB.prepare('DELETE FROM materials WHERE id = ?').bind(m.id).run();
+    return json({ ok: true });
+  },
+
+
+  /* =========================================================
+     HỒ SƠ NGƯỜI KHÁC, BẠN BÈ, NHẮN TIN. Chỉ nhắn được cho bạn bè; có chặn và báo cáo.
+     ========================================================= */
+  async 'GET /u'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const t = await findUser(env, url.searchParams.get('name')); if (!t) return fail(404, 'Không tìm thấy người này.');
+    const rel = await relation(env, a.user.id, t.id), b = await blockState(env, a.user.id, t.id);
+    if (b.byThem) return fail(404, 'Không tìm thấy người này.');
+    const ud = (await env.DB.prepare("SELECT key, value FROM user_data WHERE user_id = ? AND key IN ('sgk.badges','sgk.coins','sgk.prog')").bind(t.id).all()).results || [];
+    const get = (k) => { const r = ud.find((x) => x.key === k); try { return r ? JSON.parse(r.value) : null; } catch (e) { return null; } };
+    const prog = get('sgk.prog') || {}, days = Array.isArray(prog.days) ? Array.from(new Set(prog.days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort() : [];
+    let best = 0, run = 0, prev = null; days.forEach((d) => { const x = Date.parse(d + 'T00:00:00Z'); run = prev != null && x - prev === 864e5 ? run + 1 : 1; prev = x; if (run > best) best = run; });
+    const coins = get('sgk.coins') || {}, badges = get('sgk.badges') || {};
+    return json({ ok: true, rel: rel, user: Object.assign(cardOf(t, Date.now()), { created: t.created_at }), stats: { days: days.length, streak: best, badges: badges, ach: Array.isArray(coins.ach) ? coins.ach.slice(0, 30) : [] } }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'GET /friends'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const me = a.user.id, now = Date.now(); await touch(env, a.user, now);
+    const rows = (await env.DB.prepare("SELECT f.status, f.requester, u.id, u.username, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen FROM friendships f JOIN users u ON u.id = CASE WHEN f.user_a = ? THEN f.user_b ELSE f.user_a END WHERE f.user_a = ? OR f.user_b = ?").bind(me, me, me).all()).results || [];
+    const un = (await env.DB.prepare("SELECT sender, count(*) AS n FROM messages WHERE (user_a = ? OR user_b = ?) AND sender <> ? AND id > COALESCE((SELECT last_read FROM dm_reads r WHERE r.user_id = ? AND r.other_id = messages.sender), 0) GROUP BY sender").bind(me, me, me, me).all()).results || [];
+    const last = (await env.DB.prepare("SELECT CASE WHEN user_a = ? THEN user_b ELSE user_a END AS other, max(created_at) AS t FROM messages WHERE user_a = ? OR user_b = ? GROUP BY other").bind(me, me, me).all()).results || [];
+    const blocked = (await env.DB.prepare("SELECT ('#' || u.id) AS username, COALESCE(u.nick, u.username) AS nick FROM blocks b JOIN users u ON u.id = b.blocked WHERE b.blocker = ?").bind(me).all()).results || [];
+    const mk = (r) => Object.assign(cardOf(r, now), { unread: (un.find((x) => x.sender === r.id) || {}).n || 0, last: (last.find((x) => x.other === r.id) || {}).t || 0 });
+    return json({ ok: true, friends: rows.filter((r) => r.status === 'accepted').map(mk), incoming: rows.filter((r) => r.status === 'pending' && r.requester !== me).map((r) => cardOf(r, now)), outgoing: rows.filter((r) => r.status === 'pending' && r.requester === me).map((r) => cardOf(r, now)), blocked: blocked }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'GET /summary'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const me = a.user.id; await touch(env, a.user, Date.now());
+    const un = await env.DB.prepare("SELECT count(*) AS n FROM messages WHERE (user_a = ? OR user_b = ?) AND sender <> ? AND id > COALESCE((SELECT last_read FROM dm_reads r WHERE r.user_id = ? AND r.other_id = messages.sender), 0) AND EXISTS (SELECT 1 FROM friendships f WHERE f.user_a = messages.user_a AND f.user_b = messages.user_b AND f.status = 'accepted')").bind(me, me, me, me).first();
+    const rq = await env.DB.prepare("SELECT count(*) AS n FROM friendships WHERE (user_a = ? OR user_b = ?) AND status = 'pending' AND requester <> ?").bind(me, me, me).first();
+    return json({ ok: true, unread: un ? un.n : 0, requests: rq ? rq.n : 0 }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /friend/request'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const t = await findUser(env, b.name); if (!t) return fail(404, 'Không tìm thấy tài khoản này. Hãy nhập đúng tên đăng nhập.');
+    const me = a.user.id; if (t.id === me) return fail(400, 'Bạn không thể kết bạn với chính mình.');
+    const bl = await blockState(env, me, t.id); if (bl.byMe) return fail(400, 'Bạn đang chặn người này. Hãy bỏ chặn trước.'); if (bl.byThem) return fail(404, 'Không tìm thấy tài khoản này.');
+    const [x, y] = pair(me, t.id), f = await env.DB.prepare('SELECT status, requester FROM friendships WHERE user_a = ? AND user_b = ?').bind(x, y).first();
+    if (f) {
+      if (f.status === 'accepted') return json({ ok: true, state: 'friend' });
+      if (f.requester !== me) { await env.DB.prepare("UPDATE friendships SET status = 'accepted' WHERE user_a = ? AND user_b = ?").bind(x, y).run(); return json({ ok: true, state: 'friend' }); }
+      return json({ ok: true, state: 'out' });
+    }
+    const n = await env.DB.prepare("SELECT count(*) AS n FROM friendships WHERE requester = ? AND status = 'pending'").bind(me).first();
+    if (n && n.n >= 30) return fail(400, 'Bạn đang có quá nhiều lời mời chờ. Hãy đợi họ trả lời.');
+    await env.DB.prepare("INSERT INTO friendships (user_a, user_b, status, requester, created_at) VALUES (?,?,'pending',?,?)").bind(x, y, me, Date.now()).run();
+    return json({ ok: true, state: 'out' });
+  },
+
+  async 'POST /friend/accept'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); const t = b && await findUser(env, b.name); if (!t) return fail(404, 'Không tìm thấy người này.');
+    const [x, y] = pair(a.user.id, t.id);
+    const r = await env.DB.prepare("UPDATE friendships SET status = 'accepted' WHERE user_a = ? AND user_b = ? AND status = 'pending' AND requester <> ?").bind(x, y, a.user.id).run();
+    return r.meta.changes ? json({ ok: true }) : fail(404, 'Không có lời mời này.');
+  },
+
+  async 'POST /friend/remove'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); const t = b && await findUser(env, b.name); if (!t) return fail(404, 'Không tìm thấy người này.');
+    const [x, y] = pair(a.user.id, t.id);
+    await env.DB.prepare('DELETE FROM friendships WHERE user_a = ? AND user_b = ?').bind(x, y).run();
+    return json({ ok: true });
+  },
+
+  async 'POST /block'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); const t = b && await findUser(env, b.name); if (!t) return fail(404, 'Không tìm thấy người này.');
+    if (t.id === a.user.id) return fail(400, 'Không chặn được chính mình.');
+    if (t.is_admin) return fail(400, 'Không chặn được quản trị viên.');
+    const [x, y] = pair(a.user.id, t.id);
+    await env.DB.batch([env.DB.prepare('INSERT OR IGNORE INTO blocks (blocker, blocked, created_at) VALUES (?,?,?)').bind(a.user.id, t.id, Date.now()), env.DB.prepare('DELETE FROM friendships WHERE user_a = ? AND user_b = ?').bind(x, y)]);
+    return json({ ok: true });
+  },
+
+  async 'POST /unblock'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); const t = b && await findUser(env, b.name); if (!t) return fail(404, 'Không tìm thấy người này.');
+    await env.DB.prepare('DELETE FROM blocks WHERE blocker = ? AND blocked = ?').bind(a.user.id, t.id).run();
+    return json({ ok: true });
+  },
+
+  async 'GET /dm'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const me = a.user.id, t = await findUser(env, url.searchParams.get('with')); if (!t) return fail(404, 'Không tìm thấy người này.');
+    const bl = await blockState(env, me, t.id); if (bl.byMe || bl.byThem) return fail(403, 'Không xem được cuộc trò chuyện này.');
+    const rel = await relation(env, me, t.id), [x, y] = pair(me, t.id), after = Number(url.searchParams.get('after')) | 0;
+    let rs;
+    if (after > 0) rs = (await env.DB.prepare('SELECT id, sender, body, created_at FROM messages WHERE user_a = ? AND user_b = ? AND id > ? ORDER BY id ASC LIMIT 100').bind(x, y, after).all()).results || [];
+    else rs = ((await env.DB.prepare('SELECT id, sender, body, created_at FROM messages WHERE user_a = ? AND user_b = ? ORDER BY id DESC LIMIT 60').bind(x, y).all()).results || []).reverse();
+    if (rs.length) { const top = rs[rs.length - 1].id; await env.DB.prepare('INSERT INTO dm_reads (user_id, other_id, last_read) VALUES (?,?,?) ON CONFLICT(user_id, other_id) DO UPDATE SET last_read = MAX(last_read, excluded.last_read)').bind(me, t.id, top).run(); }
+    await touch(env, a.user, Date.now());
+    return json({ ok: true, friend: rel === 'friend', peer: cardOf(t, Date.now()), messages: rs.map((m) => ({ id: m.id, mine: m.sender === me, body: m.body, created_at: m.created_at })) }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /dm/send'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const f = await needFriend(env, a.user.id, b.to); if (f.err) return f.err;
+    const text = String(b.body || '').replace(/\r/g, '').trim().slice(0, 500); if (!text) return fail(400, 'Hãy nhập nội dung tin nhắn.');
+    const now = Date.now(), rc = await env.DB.prepare('SELECT count(*) AS n FROM messages WHERE sender = ? AND created_at > ?').bind(a.user.id, now - 10000).first();
+    if (rc && rc.n >= 8) return fail(429, 'Bạn nhắn nhanh quá, đợi một chút nhé.');
+    const [x, y] = pair(a.user.id, f.t.id);
+    const r = await env.DB.prepare('INSERT INTO messages (user_a, user_b, sender, body, created_at) VALUES (?,?,?,?,?)').bind(x, y, a.user.id, text, now).run();
+    return json({ ok: true, message: { id: r.meta.last_row_id, mine: true, body: text, created_at: now } });
+  },
+
+  async 'POST /dm/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const r = await env.DB.prepare('DELETE FROM messages WHERE id = ? AND sender = ?').bind(Number(b.id) | 0, a.user.id).run();
+    return r.meta.changes ? json({ ok: true }) : fail(404, 'Không xoá được tin nhắn này.');
+  },
+
+  async 'POST /dm/report'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const m = await env.DB.prepare('SELECT id, user_a, user_b, sender, body FROM messages WHERE id = ?').bind(Number(b.id) | 0).first();
+    if (!m || (m.user_a !== a.user.id && m.user_b !== a.user.id) || m.sender === a.user.id) return fail(404, 'Không báo cáo được tin nhắn này.');
+    if (await env.DB.prepare('SELECT 1 FROM reports WHERE reporter = ? AND msg_id = ?').bind(a.user.id, m.id).first()) return json({ ok: true });
+    await env.DB.prepare('INSERT INTO reports (reporter, target, msg_id, snippet, reason, created_at, done) VALUES (?,?,?,?,?,?,0)').bind(a.user.id, m.sender, m.id, String(m.body).slice(0, 500), String(b.reason || '').slice(0, 200), Date.now()).run();
+    return json({ ok: true });
+  },
+
+  async 'GET /admin/reports'({ request, env }) {
+    const a = await adminOnly(request, env); if (a.err) return a.err;
+    const rs = (await env.DB.prepare("SELECT r.id, r.snippet, r.reason, r.created_at, COALESCE(t.nick, t.username) AS target, t.username AS target_user, COALESCE(p.nick, p.username) AS reporter FROM reports r JOIN users t ON t.id = r.target JOIN users p ON p.id = r.reporter WHERE r.done = 0 ORDER BY r.created_at DESC LIMIT 50").all()).results || [];
+    return json({ ok: true, reports: rs });
+  },
+
+  async 'POST /admin/report-done'({ request, env }) {
+    const a = await adminOnly(request, env); if (a.err) return a.err;
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    await env.DB.prepare('UPDATE reports SET done = 1 WHERE id = ?').bind(Number(b.id) | 0).run();
     return json({ ok: true });
   },
 
