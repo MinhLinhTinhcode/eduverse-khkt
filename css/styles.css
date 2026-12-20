@@ -2671,3 +2671,20 @@ body.en-off .duo__ot .en { display: none; }
 @keyframes xpbpop { 50% { transform: scale(1.4); color: #ff9600; } }
 .xpb__r { color: var(--muted, #64748b); font-size: .8rem; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .xpb__t i { transition: none; } .xpb.is-up .xpb__l { animation: none; } }
+
+/* Viền ảnh đại diện */
+[class*="fr-"] { position: relative; }
+.fr-gold { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #eab308; }
+.fr-mint { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #2dd4bf; }
+.fr-rose { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #f9a8d4; }
+.fr-royal { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed, 0 0 0 7px #fff, 0 0 0 9px #eab308; }
+.fr-ice { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #7dd3fc, 0 0 12px 6px rgba(56,189,248,.7); animation: frice 2s ease-in-out infinite; }
+.fr-fire { box-shadow: 0 0 0 3px #fde047, 0 0 0 5px #f97316, 0 0 14px 6px rgba(239,68,68,.75); animation: frfire .9s ease-in-out infinite alternate; }
+.fr-neonf { box-shadow: 0 0 0 3px #0b1020, 0 0 0 5px #22d3ee, 0 0 0 8px #0b1020, 0 0 0 10px #e879f9, 0 0 14px 8px rgba(232,121,249,.55); animation: frneon 1.6s ease-in-out infinite; }
+.fr-spin::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; background: conic-gradient(#ff4b4b, #ff9600, #eab308, #58cc02, #1cb0f6, #ce82ff, #ff4b4b); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); animation: frspin 3s linear infinite; pointer-events: none; }
+@keyframes frice { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #bae6fd, 0 0 20px 10px rgba(56,189,248,.9); } }
+@keyframes frfire { to { box-shadow: 0 0 0 3px #fef08a, 0 0 0 5px #ef4444, 0 0 20px 9px rgba(249,115,22,.9); } }
+@keyframes frneon { 50% { box-shadow: 0 0 0 3px #0b1020, 0 0 0 5px #e879f9, 0 0 0 8px #0b1020, 0 0 0 10px #22d3ee, 0 0 18px 10px rgba(34,211,238,.6); } }
+@keyframes frspin { to { transform: rotate(360deg); } }
+.plate__av[class*="fr-"], .acct__av[class*="fr-"] { margin: 5px; }
+@media (prefers-reduced-motion: reduce) { [class*="fr-"], .fr-spin::before { animation: none; } }
