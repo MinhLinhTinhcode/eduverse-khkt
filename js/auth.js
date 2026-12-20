@@ -94,7 +94,7 @@
   const reload = () => { window.location.reload(); };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const BASE_AV = ['😀', '😎', '🤓', '🦊', '🐼', '🐯', '🐸', '🦉', '🐙', '🦄', '🚀', '⚡', '🌟', '🎮', '📚', '🔬'];
-  const AVATARS = BASE_AV.concat(['🐧', '🦋', '🐢', '🦁', '🌈', '🔥', '🎯', '🧠', '🪐', '🐉', '👑', '🏆', '🤖', '🧙', '🧮', '🦅', '💎', '🧬', '🛸']);   // 12 ảnh mua bằng xu, 7 ảnh mở bằng thành tích
+  const AVATARS = BASE_AV.concat(['🐧', '🦋', '🐢', '🦁', '🌈', '🔥', '🎯', '🧠', '🪐', '🐉', '👑', '🏆', '🤖', '🧙', '🧮', '🦅', '💎', '🧬', '🛸', '🌠', '🌙']);   // 12 ảnh mua bằng xu, 7 ảnh mở bằng thành tích
   const HUES = ['#1cb0f6', '#58cc02', '#ff9600', '#ce82ff', '#ff4b4b', '#14b8a6', '#0ea5e9', '#84cc16', '#f43f5e', '#6366f1', '#0f172a', '#eab308',
     'linear-gradient(135deg,#111 50%,#fff 50%)', 'linear-gradient(135deg,#0b0b0f,#7c3aed)', 'repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px', 'linear-gradient(135deg,#ff4b4b,#ff9600,#eab308,#58cc02,#1cb0f6,#ce82ff)', 'linear-gradient(135deg,#fde68a,#eab308,#b45309)', 'linear-gradient(135deg,#14b8a6,#6366f1,#ec4899)'];   // 6 màu mua bằng xu, 6 màu mở bằng thành tích
   const FREE_AV = ['😀', '🦊', '🐼'], FREE_HUE = [0, 1];   // ảnh và màu mặc định (còn lại mua bằng xu hoặc mở bằng thành tích)

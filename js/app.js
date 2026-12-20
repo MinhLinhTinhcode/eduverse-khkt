@@ -1072,10 +1072,16 @@
       const locals = (window.Auth && window.Auth.users && window.Auth.users()) || [];
       const mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name));
       const withLocal = (u) => { const l = mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick); return l ? Object.assign({}, u, { avatar: l.avatar || u.avatar, hue: typeof l.hue === 'number' ? l.hue : u.hue, plate: l.plate || u.plate }) : u; };
-      if (me && C) {
+      const paintMe = () => {
+        const box2 = $('[data-rank]'); const slot = box2 && $('[data-rank-me]', box2), m = window.Auth && window.Auth.user && window.Auth.user();
+        if (!slot || !m || !C) return;
         const sm0 = P ? P.summary() : { xp: 0 };
-        $('[data-rank-me]', box).innerHTML = '<p class="rk__cap">Thanh tên của bạn</p>' + C.row({ nick: me.name, avatar: me.avatar, hue: me.hue, plate: me.plate, xp: sm0.xp }, { tag: 'div', me: true }) + '<p class="rk__cap"><a href="#/cua-hang">Đổi thanh tên ở Cửa hàng</a></p>';
-      }
+        slot.innerHTML = '<p class="rk__cap">Thanh tên của bạn</p>' + C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, xp: sm0.xp }, { tag: 'div', me: true }) + '<p class="rk__cap"><a href="#/cua-hang">Đổi thanh tên ở Cửa hàng</a></p>';
+      };
+      paintMe();
+      /* Khi hồ sơ được kéo về từ máy chủ (sau khi trang đã vẽ), vẽ lại thẻ của bạn */
+      if (window.__rkMe) window.removeEventListener('eduverse-profile', window.__rkMe);
+      window.__rkMe = paintMe; window.addEventListener('eduverse-profile', paintMe);
       const list = $('[data-rank-list]', box);
       if (!window.Cloud || !window.Cloud.leaderboard || !C) { list.innerHTML = '<li class="rk__empty">Bật ☁ (nút góc trái dưới) để xem bảng xếp hạng chung.</li>'; return; }
       window.Cloud.leaderboard().then((r) => {
@@ -1104,6 +1110,7 @@
       row('⭐', 'Điểm XP', bd.xp, 'Mỗi 2 XP được 1 xu (hiện có ' + bd.rawXp + ' XP)') +
       row('📅', 'Ngày có học', bd.days, '3 xu mỗi ngày (' + bd.nDays + ' ngày)') +
       row('🏅', 'Huy hiệu', bd.badges, '20 xu mỗi huy hiệu (' + bd.nBadges + ' huy hiệu)') +
+      (bd.bonus ? row('🪙', 'Xu rơi nhặt được', bd.bonus, 'Cứ 5–10 phút có một đồng xu rơi trên màn hình, bấm vào để nhặt 10 xu') : row('🪙', 'Xu rơi', 0, 'Cứ 5–10 phút có một đồng xu rơi trên màn hình, bấm vào để nhặt 10 xu')) +
       row('🔥', 'Chuỗi ngày liên tiếp', bd.mile, 'Mốc 3 ngày +15, 7 ngày +40, 14 ngày +80, 30 ngày +200 (chuỗi dài nhất của bạn: ' + bd.streak + ' ngày)') + '</ul>';
     const card = (it) => {
       const own = C.owns(it.id), can = bal >= it.price;
@@ -1125,7 +1132,8 @@
       C.ach.map((x) => {
         const p = x.prog(), got = C.achDone(x) || C.achGot().indexOf(x.id) >= 0, pct = Math.min(100, Math.round(p[0] / p[1] * 100));
         const rew = items.filter((i) => i.ach === x.id);
-        return '<li class="ach__i' + (got ? ' is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? x.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(x.vi) + '</b><small>' + esc(x.hint) + '</small>' +
+        if (x.hidden && !got) return '<li class="ach__i ach__i--secret"><span class="ach__ico" aria-hidden="true">❓</span><div class="ach__t"><b>Thành tích ẩn</b><small>Không ai nói trước điều kiện. Hãy khám phá!</small></div><div class="ach__rw"><span class="ach__r is-lock"><span class="shp__av">❓</span><small>Phần thưởng bí mật</small></span></div></li>';
+        return '<li class="ach__i' + (got ? ' is-got' : '') + (x.hidden ? ' ach__i--secret is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? x.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(x.vi) + '</b><small>' + esc(x.hidden ? 'Thành tích ẩn: ' + x.secret : x.hint) + '</small>' +
           (got ? '' : '<span class="ach__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p[1] + '" aria-valuenow="' + p[0] + '"><i style="width:' + pct + '%"></i></span><small>' + p[0] + '/' + (p[1] === 999 ? '?' : p[1]) + '</small>') + '</div>' +
           '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : i.kind === 'plate' ? '<span class="ach__pl pl-' + i.val + ' plate">' + esc(i.vi) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : (i.kind === 'plate' ? '' : '<small>' + esc(i.vi) + '</small>')) + '</span>').join('') + '</div></li>';
       }).join('') + '</ul></section>';
