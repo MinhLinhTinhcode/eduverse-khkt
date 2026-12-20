@@ -22,18 +22,21 @@
 
   /* ---------- Cửa hàng ---------- */
   const FREE_AV = ['😀', '🦊', '🐼'], FREE_HUE = [0, 1];
-  const OLD_AV = [['😎', 'Ngầu', 20], ['🤓', 'Mọt sách', 20], ['🐯', 'Hổ', 20], ['🐸', 'Ếch', 20], ['🦉', 'Cú', 20], ['🐙', 'Bạch tuộc', 20], ['🦄', 'Kì lân', 30], ['🚀', 'Tên lửa', 30], ['⚡', 'Tia chớp', 30], ['🌟', 'Ngôi sao', 30], ['🎮', 'Tay cầm', 30], ['📚', 'Sách', 30], ['🔬', 'Kính hiển vi', 30]];
+  const OLD_AV = [['😎', 'Ngầu', 20], ['🤓', 'Mọt sách', 20], ['🐯', 'Hổ', 20], ['🐸', 'Ếch', 20], ['🦉', 'Cú', 20], ['🐙', 'Bạch tuộc', 20], ['🚀', 'Tên lửa', 30], ['⚡', 'Tia chớp', 30], ['🌟', 'Ngôi sao', 30], ['🎮', 'Tay cầm', 30], ['📚', 'Sách', 30], ['🔬', 'Kính hiển vi', 30]];
   const OLD_HU = [['#ff9600', 'Cam', 20], ['#ce82ff', 'Tím', 20], ['#ff4b4b', 'Đỏ', 20], ['#14b8a6', 'Ngọc', 20]];
-  const AV = [['🐧', 'Cánh cụt', 30], ['🦋', 'Bướm', 30], ['🐢', 'Rùa', 30], ['🦁', 'Sư tử', 60], ['🌈', 'Cầu vồng', 60], ['🔥', 'Lửa', 60], ['🎯', 'Mục tiêu', 80], ['🧠', 'Bộ não', 80], ['🪐', 'Hành tinh', 100], ['🐉', 'Rồng', 120], ['👑', 'Vương miện', 150], ['🏆', 'Cúp vàng', 200]];
+  const AV = [['🐧', 'Cánh cụt', 30], ['🦋', 'Bướm', 30], ['🐢', 'Rùa', 30], ['🦁', 'Sư tử', 60], ['🌈', 'Cầu vồng', 60], ['🔥', 'Lửa', 60], ['🎯', 'Mục tiêu', 80], ['🧠', 'Bộ não', 80]];
   const HU = [['#0ea5e9', 'Xanh đại dương', 40], ['#84cc16', 'Xanh chanh', 40], ['#f43f5e', 'Hồng đào', 40], ['#6366f1', 'Chàm', 60], ['#0f172a', 'Đêm', 80], ['#eab308', 'Vàng nắng', 80]];
   const ITEMS = OLD_AV.concat(AV).map((a) => ({ id: 'av:' + a[0], kind: 'avatar', val: a[0], vi: a[1], price: a[2] }))
     .concat(OLD_HU.map((h, i) => ({ id: 'hue:' + (2 + i), kind: 'hue', val: 2 + i, color: h[0], vi: h[1], price: h[2] })))
     .concat(HU.map((h, i) => ({ id: 'hue:' + (6 + i), kind: 'hue', val: 6 + i, color: h[0], vi: h[1], price: h[2] })));
   /* ---------- Thanh tên (như khung tên trong Discord): màu + hoạ tiết + hiệu ứng ---------- */
   const PL = [
-    ['sakura', 'Hoa anh đào', 120, '🌸'], ['ocean', 'Đại dương', 100, '🌊'], ['forest', 'Rừng xanh', 100, '🍃'], ['sunset', 'Hoàng hôn', 140, '🌅'],
-    ['stars', 'Đêm sao', 160, '✨'], ['flame', 'Ngọn lửa', 200, '🔥'], ['neon', 'Neon', 240, '💠']
+    ['sakura', 'Hoa anh đào', 180, '🌸'], ['ocean', 'Đại dương', 150, '🌊'], ['forest', 'Rừng xanh', 150, '🍃'], ['sunset', 'Hoàng hôn', 210, '🌅'],
+    ['stars', 'Đêm sao', 240, '✨'], ['flame', 'Ngọn lửa', 300, '🔥'], ['neon', 'Neon', 360, '💠']
   ];
+  /* ---------- Viền ảnh đại diện (không có viền mặc định, phải mua) ---------- */
+  const FR = [['gold', 'Vòng vàng', 160], ['mint', 'Bạc hà', 160], ['rose', 'Hồng phấn', 180], ['royal', 'Hoàng gia', 240], ['ice', 'Băng giá', 280], ['fire', 'Lửa cháy', 340], ['neonf', 'Neon đôi', 380], ['spin', 'Cầu vồng xoay', 450]];
+  FR.forEach((f) => ITEMS.push({ id: 'frame:' + f[0], kind: 'frame', val: f[0], vi: f[1], price: f[2] }));
   PL.forEach((p) => ITEMS.push({ id: 'plate:' + p[0], kind: 'plate', val: p[0], vi: p[1], price: p[2], ico: p[3] }));
 
   /* ---------- Thành tích (mở khoá bằng thành tích, không mua được) ---------- */
@@ -45,7 +48,13 @@
     return [ls.filter((l) => { const b = P.best(l.content); return !!(b && b['cuoi-tiet']); }).length, ls.length || 999];
   };
   const firstLesson = () => { const D = window.TEXTBOOK, P = window.Practice; if (!D || !P) return [0, 1]; return [Object.keys(D.lessons || {}).some((k) => { const b = P.best(k); return !!(b && b['cuoi-tiet']); }) ? 1 : 0, 1]; };
+  const sNum = (f) => { try { return f() | 0; } catch (e) { return 0; } };
   const ACH = [
+    { id: 'str14', ico: '🐲', vi: 'Rồng lửa', hint: 'Học liên tiếp 14 ngày', av: ['🐉', 'Rồng'], hue: null, plate: null, prog: () => [Math.min(breakdown().streak, 14), 14] },
+    { id: 'lv10', ico: '👑', vi: 'Vương giả', hint: 'Đạt cấp 10 (900 XP)', av: ['👑', 'Vương miện'], hue: null, plate: null, prog: () => [Math.min(breakdown().rawXp, 900), 900] },
+    { id: 'days30', ico: '🏆', vi: 'Chăm chỉ', hint: 'Học đủ 30 ngày (không cần liên tiếp)', av: ['🏆', 'Cúp vàng'], hue: null, plate: null, prog: () => [Math.min(breakdown().nDays, 30), 30] },
+    { id: 'rev500', ico: '🔭', vi: 'Nhà thiên văn', hint: 'Trả lời 500 lượt thuật ngữ', av: ['🪐', 'Hành tinh'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.SRS.totals().reviews), 500), 500] },
+    { id: 'perf10', ico: '💯', vi: 'Hoàn hảo', hint: 'Đạt điểm tối đa 10 bài', av: ['🦄', 'Kì lân'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.Practice.stats().perfect), 10), 10] },
     { id: 'first', ico: '👣', vi: 'Bước đầu tiên', hint: 'Hoàn thành bài học đầu tiên', av: ['👟', 'Giày chạy'], hue: null, plate: null, prog: firstLesson },
     { id: 'tin9', ico: '💻', vi: 'Thạc sĩ Tin học', hint: 'Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], hue: 12, plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
     { id: 'run50', ico: '🎯', vi: 'Bách phát bách trúng', hint: 'Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], prog: () => [Math.min(st().best, 50), 50] },
@@ -74,7 +83,7 @@
     const nick = String(u.nick || u.name || '?'), av = u.avatar || nick.trim().charAt(0).toUpperCase();
     const rank = o.rank == null ? '' : '<span class="plate__n">' + (o.rank < 3 ? ['🥇', '🥈', '🥉'][o.rank] : o.rank + 1) + '</span>';
     return '<' + tag + ' class="plate pl-' + pl + (o.me ? ' is-me' : '') + (o.big ? ' plate--big' : '') + (o.rank == null ? ' plate--norank' : '') + '">' + rank +
-      '<span class="plate__av" style="background:' + (HUE_CSS[u.hue] || '#1f46d0') + '" aria-hidden="true">' + escH(av) + '</span>' +
+      '<span class="plate__av' + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '" style="background:' + (HUE_CSS[u.hue] || '#1f46d0') + '" aria-hidden="true">' + escH(av) + '</span>' +
       '<span class="plate__nm"><b>' + escH(nick) + '</b><i class="plate__tag">Cấp ' + lv + '</i></span>' +
       '<span class="plate__xp">' + (o.xpText != null ? o.xpText : (u.xp | 0) + ' XP') + '</span></' + tag + '>';
   }

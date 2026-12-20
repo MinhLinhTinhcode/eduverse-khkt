@@ -1072,12 +1072,12 @@
       const C = window.Coins, me = window.Auth && window.Auth.user && window.Auth.user();
       const locals = (window.Auth && window.Auth.users && window.Auth.users()) || [];
       const mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name));
-      const withLocal = (u) => { const l = mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick); return l ? Object.assign({}, u, { avatar: l.avatar || u.avatar, hue: typeof l.hue === 'number' ? l.hue : u.hue, plate: l.plate || u.plate }) : u; };
+      const withLocal = (u) => { const l = mine(u) ? me : locals.find((x) => x.username === u.nick || x.name === u.nick || x.nick === u.nick); return l ? Object.assign({}, u, { avatar: l.avatar || u.avatar, hue: typeof l.hue === 'number' ? l.hue : u.hue, plate: l.plate || u.plate, frame: l.frame || u.frame }) : u; };
       const paintMe = () => {
         const box2 = $('[data-rank]'); const slot = box2 && $('[data-rank-me]', box2), m = window.Auth && window.Auth.user && window.Auth.user();
         if (!slot || !m || !C) return;
         const sm0 = P ? P.summary() : { xp: 0 };
-        slot.innerHTML = '<p class="rk__cap">Thanh tên của bạn</p>' + C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, xp: sm0.xp }, { tag: 'div', me: true }) + '<p class="rk__cap"><a href="#/cua-hang">Đổi thanh tên ở Cửa hàng</a></p>';
+        slot.innerHTML = '<p class="rk__cap">Thanh tên của bạn</p>' + C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, frame: m.frame, xp: sm0.xp }, { tag: 'div', me: true }) + '<p class="rk__cap"><a href="#/cua-hang">Đổi thanh tên ở Cửa hàng</a></p>';
       };
       paintMe();
       /* Khi hồ sơ được kéo về từ máy chủ (sau khi trang đã vẽ), vẽ lại thẻ của bạn */
@@ -1115,11 +1115,16 @@
       row('🔥', 'Chuỗi ngày liên tiếp', bd.mile, 'Mốc 3 ngày +15, 7 ngày +40, 14 ngày +80, 30 ngày +200 (chuỗi dài nhất của bạn: ' + bd.streak + ' ngày)') + '</ul>';
     const card = (it) => {
       const own = C.owns(it.id), can = bal >= it.price;
-      const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : cur.hue === it.val;
+      const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : it.kind === 'frame' ? cur.frame === it.val : cur.hue === it.val;
       if (it.kind === 'plate') {
         const pb = own ? '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'
           : '<button type="button" class="btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost') + '" data-shop-buy="' + it.id + '">🪙 ' + it.price + '</button>';
-        return '<li class="shp__p">' + C.row({ nick: (cur.name || 'Tên của bạn'), avatar: cur.avatar, hue: cur.hue, plate: it.val, xp: sm0.xp }, { tag: 'div', xpText: esc(it.vi) }) + pb + '</li>';
+        return '<li class="shp__p">' + C.row({ nick: (cur.name || 'Tên của bạn'), avatar: cur.avatar, hue: cur.hue, plate: it.val, frame: cur.frame, xp: sm0.xp }, { tag: 'div', xpText: esc(it.vi) }) + pb + '</li>';
+      }
+      if (it.kind === 'frame') {
+        const fb = own ? '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'
+          : '<button type="button" class="btn btn--sm ' + (can ? 'btn--primary' : 'btn--ghost') + '" data-shop-buy="' + it.id + '">🪙 ' + it.price + '</button>';
+        return '<li class="shp__c' + (own ? ' is-own' : '') + '"><span class="shp__av fr-' + it.val + '" style="background:' + (C.hueCss[cur.hue] || '#1f46d0') + '">' + esc(cur.avatar || '🙂') + '</span><b>' + esc(it.vi) + '</b>' + fb + '</li>';
       }
       const face = it.kind === 'avatar' ? '<span class="shp__av" style="background:' + (typeof cur.hue === 'number' ? '' : '') + '">' + esc(it.val) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + it.color + '"></span>';
       const btn = own ? '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'
@@ -1127,7 +1132,7 @@
       return '<li class="shp__c' + (own ? ' is-own' : '') + '">' + face + '<b>' + esc(it.vi) + '</b>' + btn + '</li>';
     };
     const items = C.items, rn = C.run();
-    const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
+    const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : it.kind === 'frame' ? cur.frame === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
     const achHTML = '<section class="shp__ach" aria-labelledby="sh-t"><h2 id="sh-t" class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">Achievements</span></h2>' +
       '<p class="shp__note">Phần thưởng đặc biệt, chỉ mở bằng thành tích, không mua được bằng xu. Chuỗi trả lời đúng hiện tại: <b>' + rn.run + '</b>, dài nhất: <b>' + rn.best + '</b>.</p><ul class="ach">' +
       C.ach.map((x) => {
@@ -1145,6 +1150,7 @@
       '<div class="shp__grid"><section aria-labelledby="sh-e"><h2 id="sh-e" class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>' +
       '<section aria-labelledby="sh-a"><h2 id="sh-a" class="hm-sub"><span class="vi">Ảnh đại diện mới</span><span class="en" lang="en">New avatars</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'avatar' && !i.ach).map(card).join('') + '</ul>' +
       '<h2 class="hm-sub"><span class="vi">Thanh tên</span><span class="en" lang="en">Name plates</span></h2><p class="shp__note">Thanh tên hiện trong bảng xếp hạng, có màu, họa tiết và hiệu ứng riêng.</p><ul class="shp__plates">' + items.filter((i) => i.kind === 'plate' && !i.ach).map(card).join('') + '</ul><p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="plate:none">Bỏ thanh tên</button></p>' +
+      '<h2 class="hm-sub"><span class="vi">Viền ảnh đại diện</span><span class="en" lang="en">Avatar frames</span></h2><p class="shp__note">Viền bao quanh ảnh đại diện, có màu và hiệu ứng riêng. Không có viền mặc định.</p><ul class="shp__cards">' + items.filter((i) => i.kind === 'frame' && !i.ach).map(card).join('') + '</ul><p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="frame:none">Bỏ viền</button></p>' +
       '<h2 class="hm-sub"><span class="vi">Màu nền mới</span><span class="en" lang="en">New colours</span></h2><ul class="shp__cards">' + items.filter((i) => i.kind === 'hue' && !i.ach).map(card).join('') + '</ul>' +
       (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + '</section></div>' + achHTML + '</main>';
     window.scrollTo(0, 0);
@@ -1156,10 +1162,11 @@
       if (!r.ok) { toast(r.error); return; }
       toast('Đã mua “' + r.item.vi + '”. Bấm “Dùng” để áp dụng.'); renderShop(); return;
     }
+    if (t.dataset.shopUse === 'frame:none') { if (window.Auth && window.Auth.user() && window.Auth.update({ frame: '' })) { toast('Đã bỏ viền.'); renderShop(); } return; }
     if (t.dataset.shopUse === 'plate:none') { if (window.Auth && window.Auth.user() && window.Auth.update({ plate: '' })) { toast('Đã bỏ thanh tên.'); renderShop(); } return; }
     const it = window.Coins.items.find((x) => x.id === t.dataset.shopUse); if (!it) return;
     if (!window.Auth || !window.Auth.user()) { toast('Hãy đăng nhập để đặt ảnh đại diện.'); return; }
-    if (window.Auth.update(it.kind === 'avatar' ? { avatar: it.val } : it.kind === 'plate' ? { plate: it.val } : { hue: it.val })) { toast('Đã đổi ' + (it.kind === 'avatar' ? 'ảnh đại diện' : it.kind === 'plate' ? 'thanh tên' : 'màu nền') + '.'); renderShop(); }
+    if (window.Auth.update(it.kind === 'avatar' ? { avatar: it.val } : it.kind === 'plate' ? { plate: it.val } : it.kind === 'frame' ? { frame: it.val } : { hue: it.val })) { toast('Đã đổi ' + (it.kind === 'avatar' ? 'ảnh đại diện' : it.kind === 'plate' ? 'thanh tên' : it.kind === 'frame' ? 'viền' : 'màu nền') + '.'); renderShop(); }
   });
 
   /* Cửa sổ lớn của bảng xếp hạng */

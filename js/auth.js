@@ -102,7 +102,7 @@
   const priceOf = (id) => { try { const it = window.Coins && window.Coins.items.find((x) => x.id === id); return it ? it.price : 0; } catch (e) { return 0; } };
   const lockMsg = (id) => { try { const h = window.Coins && window.Coins.hint(id); return h ? 'Món này mở bằng thành tích: ' + h + '.' : 'Món này cần ' + priceOf(id) + ' xu. Mua ở Cửa hàng.'; } catch (e) { return 'Món này chưa mở.'; } };
   const avText = (u) => (u.avatar && AVATARS.indexOf(u.avatar) >= 0 ? u.avatar : initial(u.name));
-  const avHTML = (u, lg) => '<span class="acct__av' + (lg ? ' acct__av--lg' : '') + '"' + (typeof u.hue === 'number' && HUES[u.hue] ? ' style="background:' + HUES[u.hue] + '"' : '') + ' aria-hidden="true">' + esc(avText(u)) + '</span>';
+  const avHTML = (u, lg) => '<span class="acct__av' + (lg ? ' acct__av--lg' : '') + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '"' + (typeof u.hue === 'number' && HUES[u.hue] ? ' style="background:' + HUES[u.hue] + '"' : '') + ' aria-hidden="true">' + esc(avText(u)) + '</span>';
   const initial = (n) => (String(n || '?').trim().split(/\s+/).pop() || '?').charAt(0).toUpperCase();
 
   /* ---------- Khoá tạm khi nhập sai PIN nhiều lần ---------- */
@@ -192,7 +192,7 @@
   function exportToken() {
     if (!current) return '';
     const u = { username: current.username, name: current.name, role: current.role, salt: current.salt, hash: current.hash };
-    if (current.avatar) u.avatar = current.avatar; if (typeof current.hue === 'number') u.hue = current.hue; if (current.plate) u.plate = current.plate;
+    if (current.avatar) u.avatar = current.avatar; if (typeof current.hue === 'number') u.hue = current.hue; if (current.plate) u.plate = current.plate; if (current.frame) u.frame = current.frame;
     const d = dataOf(current.username, true);
     const body = { v: 1, t: Date.now(), xp: xpOf(current.username), u: u, d: d };
     body.c = cyrb53(JSON.stringify(u) + JSON.stringify(d), 11);
@@ -216,7 +216,7 @@
     const u = r.body.u, exists = findUser(u.username);
     if (exists && !(opts && opts.overwrite)) return { ok: false, exists: true, username: u.username, error: 'Tài khoản "' + u.username + '" đã có trên máy này.' };
     const acc = { username: u.username, name: String(u.name).slice(0, 50), role: u.role, salt: u.salt, hash: u.hash, created: Date.now() };
-    if (AVATARS.indexOf(u.avatar) >= 0) acc.avatar = u.avatar; if (typeof u.hue === 'number' && HUES[u.hue]) acc.hue = u.hue; if (/^[a-z]{2,12}$/.test(u.plate || '')) acc.plate = u.plate;
+    if (AVATARS.indexOf(u.avatar) >= 0) acc.avatar = u.avatar; if (typeof u.hue === 'number' && HUES[u.hue]) acc.hue = u.hue; if (/^[a-z]{2,12}$/.test(u.plate || '')) acc.plate = u.plate; if (/^[a-z]{2,12}$/.test(u.frame || '')) acc.frame = u.frame;
     const all = listUsers().filter((x) => x.username !== acc.username); all.push(acc);
     if (!saveUsers(all)) return { ok: false, error: 'Trình duyệt đang chặn lưu dữ liệu.' };
     clearData(acc.username); writeData(acc.username, r.body.d);

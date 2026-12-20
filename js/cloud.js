@@ -113,7 +113,7 @@
 
   /* ---------- Hồ sơ: ảnh đại diện, màu, tên ---------- */
   let ptimer = null, lastProf = '';
-  const profOf = (u) => JSON.stringify([u.name || '', u.avatar || '', typeof u.hue === 'number' ? u.hue : -1, u.plate || '']);
+  const profOf = (u) => JSON.stringify([u.name || '', u.avatar || '', typeof u.hue === 'number' ? u.hue : -1, u.plate || '', u.frame || '']);
   async function syncProfile() {
     if (!isOn() || !linked()) return;
     const me = window.Auth.user(); if (!me) return;
@@ -124,16 +124,18 @@
     if (sv.avatar && sv.avatar !== loc.avatar) patch.avatar = sv.avatar;
     if (typeof sv.hue === 'number' && sv.hue !== loc.hue) patch.hue = sv.hue;
     if (sv.plate && sv.plate !== me.plate) patch.plate = sv.plate;
+    if (sv.frame && sv.frame !== me.frame) patch.frame = sv.frame;
     if (Object.keys(patch).length && window.Auth.update) { applying = true; try { window.Auth.update(patch); } finally { applying = false; } }
     const me2 = window.Auth.user() || me;
     lastProf = profOf(me2);
-    if ((!sv.avatar && me2.avatar) || (sv.hue == null && typeof me2.hue === 'number') || (!sv.plate && me2.plate)) pushProfile();
+    if ((!sv.avatar && me2.avatar) || (sv.hue == null && typeof me2.hue === 'number') || (!sv.plate && me2.plate) || (!sv.frame && me2.frame)) pushProfile();
   }
   async function pushProfile() {
     const me = window.Auth.user(); if (!me || !isOn() || !linked()) return;
     const now = profOf(me); if (now === lastProf) return;
     const b = { name: me.name }; if (me.avatar) b.avatar = me.avatar; if (typeof me.hue === 'number') b.hue = me.hue;
     if (me.plate) b.plate = me.plate;
+    if (me.frame) b.frame = me.frame;
     const r = await api('PUT', '/profile', b);
     if (r.ok) lastProf = now;
   }
