@@ -686,7 +686,7 @@ const routes = {
     const f = await needFriend(env, a.user.id, b.to); if (f.err) return f.err;
     const text = String(b.body || '').replace(/\r/g, '').trim().slice(0, 500); if (!text) return fail(400, 'Hãy nhập nội dung tin nhắn.');
     const now = Date.now(), rc = await env.DB.prepare('SELECT count(*) AS n FROM messages WHERE sender = ? AND created_at > ?').bind(a.user.id, now - 10000).first();
-    if (rc && rc.n >= 8) return fail(429, 'Bạn nhắn nhanh quá, đợi một chút nhé.');
+    if (rc && rc.n >= 1 && !a.user.is_admin) return fail(429, 'Mỗi 10 giây chỉ gửi được 1 tin nhắn, đợi chút nhé.');
     const [x, y] = pair(a.user.id, f.t.id);
     const r = await env.DB.prepare('INSERT INTO messages (user_a, user_b, sender, body, created_at) VALUES (?,?,?,?,?)').bind(x, y, a.user.id, text, now).run();
     return json({ ok: true, message: { id: r.meta.last_row_id, mine: true, body: text, created_at: now } });
@@ -868,7 +868,7 @@ const routes = {
     const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
     const text = String(b.body || '').replace(/\r/g, '').trim().slice(0, 500); if (!text) return fail(400, 'Hãy nhập nội dung tin nhắn.');
     const now = Date.now(), rc = await env.DB.prepare('SELECT count(*) AS n FROM group_msgs WHERE user_id = ? AND created_at > ?').bind(a.user.id, now - 10000).first();
-    if (rc && rc.n >= 8) return fail(429, 'Bạn nhắn nhanh quá, đợi một chút nhé.');
+    if (rc && rc.n >= 1 && !a.user.is_admin) return fail(429, 'Mỗi 10 giây chỉ gửi được 1 tin nhắn, đợi chút nhé.');
     const r = await env.DB.prepare('INSERT INTO group_msgs (group_id, user_id, body, created_at) VALUES (?,?,?,?)').bind(gr.g.id, a.user.id, text, now).run();
     return json({ ok: true, id: r.meta.last_row_id });
   },
