@@ -87,6 +87,116 @@
       ['Send me your result code by tomorrow.', 'Gửi cho cô/thầy mã kết quả trước ngày mai.'],
       ['See you next lesson. Goodbye, class.', 'Hẹn gặp lại tiết sau. Chào cả lớp.']
     ] }
+,
+    { id: 'pl-mo', vi: 'Phụ lục · Mở đầu bài học (Opening the Lesson)', items: [
+      ['Good morning/good afternoon, everyone!', 'Chào các em!', 'A2'],
+      ['How are you today?', 'Hôm nay các em thế nào?', 'A2'],
+      ['Let\'s begin today\'s lesson.', 'Hãy cùng bắt đầu bài học hôm nay.', 'A2'],
+      ['Please take your seats.', 'Các em ngồi vào chỗ nhé.', 'A2'],
+      ['Are you ready?', 'Các em đã sẵn sàng chưa?', 'A2'],
+      ['Let\'s start by reviewing the previous lesson.', 'Hãy bắt đầu bằng việc ôn lại bài học trước.', 'B1'],
+      ['Can anyone remember what we learned last time?', 'Có bạn nào nhớ chúng ta đã học gì trong buổi trước không?', 'B1'],
+      ['Before we begin, let\'s look at this question/problem.', 'Trước khi bắt đầu, hãy xem xét câu hỏi/vấn đề này.', 'B1'],
+      ['By the end of today\'s lesson, you should be able to...', 'Kết thúc bài học hôm nay, các em có thể...', 'B2'],
+      ['Today we\'ll build on what we learned in the previous lesson.', 'Hôm nay chúng ta sẽ tiếp tục với những kiến thức của bài trước.', 'B2'],
+      ['Let\'s see how today\'s topic connects with what we already know.', 'Hãy xem bài học hôm nay liên hệ với những kiến thức chúng ta đã biết như thế nào.', 'B2']
+    ] },
+    { id: 'pl-nv', vi: 'Phụ lục · Giao nhiệm vụ (Giving Instructions)', items: [
+      ['Read the question carefully.', '(Các) em hãy đọc kỹ đề bài.', 'A2'],
+      ['Write your answer.', '(Các) em hãy viết câu trả lời của mình.', 'A2'],
+      ['Work individually.', 'Các em hãy làm việc cá nhân.', 'A2'],
+      ['Work in groups.', 'Các em hãy làm việc theo nhóm.', 'A2'],
+      ['Discuss your answers with your partner.', 'Các em hãy trao đổi đáp án với bạn cùng cặp.', 'B1'],
+      ['Compare your answers.', 'Các em hãy so sánh các đáp án.', 'B1'],
+      ['Complete the worksheet.', '(Các) em hãy hoàn thành phiếu bài tập.', 'B1'],
+      ['Show all your working.', '(Các) em hãy trình bày đầy đủ các bước giải.', 'B1'],
+      ['Work together and agree on one answer.', '(Các) em hãy thảo luận và thống nhất một đáp án duy nhất.', 'B2'],
+      ['Justify each step of your solution.', '(Các) em hãy giải thích từng bước giải của mình.', 'B2'],
+      ['Be prepared to present your solution to the class.', '(Các) em hãy chuẩn bị trình bày lời giải của mình trước lớp.', 'B2']
+    ] },
+    { id: 'pl-kt', vi: 'Phụ lục · Kiểm tra mức độ hiểu bài (Checking Understanding)', items: [
+      ['Do you understand?', 'Các em có hiểu không?', 'A2'],
+      ['Is everything clear?', 'Mọi thứ đã rõ ràng chưa?', 'A2'],
+      ['Any questions?', 'Các em có câu hỏi nào không?', 'A2'],
+      ['Is that correct?', 'Như vậy đã đúng chưa?', 'A2'],
+      ['Can you explain your answer?', '(Các) em có thể giải thích câu trả lời của mình không?', 'B1'],
+      ['Can you give another example?', 'Em có thể cho một ví dụ khác không?', 'B1'],
+      ['Why do you think so?', 'Tại sao em nghĩ như vậy?', 'B1'],
+      ['Does everyone agree?', 'Các bạn khác có đồng ý không?', 'B1'],
+      ['Can anyone explain this in a different way?', 'Có bạn nào có thể giải thích theo cách khác không?', 'B2'],
+      ['Can you convince the class that your answer is correct?', 'Em có thể giải thích để cả lớp thầy rằng lời giải của mình là đúng không?', 'B2'],
+      ['Is there another possible approach?', 'Có cách tiếp cận nào khác không?', 'B2']
+    ] },
+    { id: 'pl-tl', vi: 'Phụ lục · Yêu cầu học sinh trả lời (Asking Students to Answer)', items: [
+      ['Who would like to answer?', 'Bạn nào muốn trả lời?', 'A2'],
+      ['Raise your hand, please.', 'Các em hãy giơ tay nhé.', 'A2'],
+      ['Come to the board, please.', 'Mời em lên bảng.', 'A2'],
+      ['Read your answer.', 'Các em hãy đọc câu trả lời của mình.', 'A2'],
+      ['Could you explain your solution?', '(Các) em hãy có thể giải thích lời giải của mình không?', 'B1'],
+      ['Tell us how you got your answer.', 'Hãy cho cả lớp biết em đã làm như thế nào.', 'B1'],
+      ['Would anyone like to add something?', 'Có bạn nào muốn bổ sung không?', 'B1'],
+      ['Could you walk us through your solution step by step?', 'Em có thể trình bày lời giải từng bước không?', 'B2'],
+      ['Can you compare your method with your classmate\'s?', 'Em hãy so sánh cách làm của mình với các bạn.', 'B2'],
+      ['Can anyone solve it in a different way?', 'Có bạn nào giải theo cách khác không?', 'B2']
+    ] },
+    { id: 'pl-td', vi: 'Phụ lục · Theo dõi hoạt động học tập (Monitoring Activities)', items: [
+      ['Keep working.', 'Các em cứ tiếp tục làm bài nhé.', 'A2'],
+      ['You have five minutes left.', 'Các em còn năm phút nữa.', 'A2'],
+      ['Time is up!', 'Hết giờ!', 'A2'],
+      ['Do you need any help?', 'Em có cần giúp không?', 'A2'],
+      ['How is your group doing?', 'Nhóm em làm đến đâu rồi?', 'B1'],
+      ['Have you finished?', '(Các) em làm xong chưa?', 'B1'],
+      ['Check your answers before we discuss them.', 'Hãy kiểm tra lại đáp án trước khi chữa bài.', 'B1'],
+      ['Make sure everyone in your group understands the solution.', 'Hãy đảm bảo mọi thành viên trong nhóm đều hiểu lời giải.', 'B2'],
+      ['If you finish early, help your partner.', 'Nếu làm xong sớm, em hãy hỗ trợ bạn cùng nhóm nhé.', 'B2'],
+      ['Let\'s move on to the next activity.', 'Hãy cùng chuyển sang hoạt động tiếp theo.', 'B2']
+    ] },
+    { id: 'pl-nx', vi: 'Phụ lục · Nhận xét và phản hồi (Giving Feedback)', items: [
+      ['That\'s correct.', 'Làm như vậy là đúng rồi.', 'A2'],
+      ['Good job!', 'Tốt lắm!', 'A2'],
+      ['Try again.', 'Em hãy thử lại nhé.', 'A2'],
+      ['You\'re almost there.', 'Em làm gần đúng rồi.', 'B1'],
+      ['Check your calculation again.', '(Các) em hãy kiểm tra lại phép tính nhé.', 'B1'],
+      ['That\'s a good idea.', 'Đó là một ý hay.', 'B1'],
+      ['You\'re on the right track.', 'Em đang đi đúng hướng rồi đấy.', 'B1'],
+      ['That\'s an interesting approach.', 'Đó là một cách tiếp cận thú vị.', 'B2'],
+      ['Your reasoning is correct, but there is a small mistake in the calculation.', 'Lập luận của em đúng, nhưng có một lỗi nhỏ trong tính toán.', 'B2'],
+      ['Can you improve your solution?', 'Em có thể cải thiện lời giải của mình không?', 'B2']
+    ] },
+    { id: 'pl-ql', vi: 'Phụ lục · Quản lý lớp học (Classroom Management)', items: [
+      ['Please be quiet.', 'Các em giữ trật tự nhé.', 'A2'],
+      ['Listen carefully.', 'Các em chú ý lắng nghe nhé.', 'A2'],
+      ['Sit down, please.', 'Mời cả lớp ngồi.', 'A2'],
+      ['Stand up, please.', 'Mời cả lớp đứng lên.', 'A2'],
+      ['Close your books.', 'Các em hãy gấp sách lại.', 'A2'],
+      ['Let\'s focus on the task.', 'Các em hãy tập trung vào nhiệm vụ được giao.', 'B1'],
+      ['Please speak one at a time.', 'Mỗi lần một bạn phát biểu nhé.', 'B1'],
+      ['Let\'s make sure everyone has a chance to participate.', 'Hãy đảm bảo mọi người đều có cơ hội tham gia (vào hoạt động).', 'B2'],
+      ['Please respect each other\'s ideas.', '(Các) em hãy tôn trọng ý kiến của nhau.', 'B2'],
+      ['Let\'s keep our discussion focused.', 'Hãy giữ cho phần thảo luận đi vào đúng trọng tâm.', 'B2']
+    ] },
+    { id: 'pl-kk', vi: 'Phụ lục · Khuyến khích học sinh (Encouraging Students)', items: [
+      ['Keep trying.', 'Các em tiếp tục cố gắng nhé.', 'A2'],
+      ['Take your time.', 'Các em cứ bình tĩnh nhé.', 'A2'],
+      ['Don\'t worry.', 'Các em đừng lo.', 'A2'],
+      ['That\'s a creative idea.', 'Đó là một ý tưởng sáng tạo.', 'B1'],
+      ['Don\'t be afraid to make mistakes.', 'Các em đừng sợ/ngại mắc lỗi.', 'B1'],
+      ['Have another look.', '(Các) em xem lại một lần nữa nhé.', 'B1'],
+      ['Mistakes help us learn.', 'Mắc lỗi cũng là một phần của việc học.', 'B2'],
+      ['There may be more than one correct method.', 'Có thể có nhiều hơn một cách giải đúng.', 'B2'],
+      ['Can anyone build on this idea?', 'Có bạn nào muốn bổ sung thêm ý này không?', 'B2']
+    ] },
+    { id: 'pl-kt2', vi: 'Phụ lục · Kết thúc bài học (Ending the Lesson)', items: [
+      ['Time is up.', 'Hết giờ.', 'A2'],
+      ['Thank you, everyone.', 'Cảm ơn các em.', 'A2'],
+      ['See you next lesson.', 'Hẹn gặp các em vào buổi sau.', 'A2'],
+      ['Let\'s check today\'s homework.', 'Chúng ta cùng xem bài tập về nhà nhé.', 'B1'],
+      ['Don\'t forget your homework.', 'Đừng quên làm bài tập về nhà.', 'B1'],
+      ['Please review today\'s lesson.', 'Hãy ôn lại bài học hôm nay.', 'B1'],
+      ['Before next lesson, I\'d like you to think about...', 'Trước buổi học tới$, thầy/cô muốn các em suy nghĩ về...', 'B2'],
+      ['Next lesson, we\'ll continue with...', 'Buổi học sau chúng ta sẽ tiếp tục với...', 'B2'],
+      ['Thank you for your participation today.', 'Cảm ơn các em đã tham gia tích cực trong buổi học hôm nay.', 'B2']
+    ] }
   ];
 
   const total = () => GROUPS.reduce((n, g) => n + g.items.length, 0);
@@ -100,7 +210,7 @@
       if (!rows.length) return;
       n += rows.length;
       out += '<h3 class="phr__g">' + esc(g.vi) + '</h3><ul class="phr__l">' + rows.map((it) =>
-        '<li class="phr__i"><div class="phr__t"><span class="en" lang="en">' + esc(it[0]) + '</span><span class="vi">' + esc(it[1]) + '</span></div>' +
+        '<li class="phr__i"><div class="phr__t"><span class="en" lang="en">' + esc(it[0]) + (it[2] ? '<i class="phr__lv" title="Mức độ tiếng Anh (CEFR)">' + esc(it[2]) + '</i>' : '') + '</span><span class="vi">' + esc(it[1]) + '</span></div>' +
         '<button type="button" class="btn-icon prac__say" data-say="' + esc(it[0].replace(/\.\.\./g, ' ')) + '" aria-label="Nghe câu: ' + esc(it[0]) + '">🔊</button></li>').join('') + '</ul>';
     });
     return out || '<p class="prac__note">Không tìm thấy câu nào. Thử từ khoá khác.</p>';
