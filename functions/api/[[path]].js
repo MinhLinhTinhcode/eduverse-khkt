@@ -102,7 +102,7 @@ async function relation(env, me, other) {
   const [x, y] = pair(me, other), f = await env.DB.prepare('SELECT status, requester FROM friendships WHERE user_a = ? AND user_b = ?').bind(x, y).first();
   if (!f) return 'none'; if (f.status === 'accepted') return 'friend'; return f.requester === me ? 'out' : 'in';
 }
-const cardOf = (u, now) => ({ username: '#' + u.id, nick: u.nick, avatar: u.avatar, hue: u.hue, plate: u.plate, frame: u.frame, xp: u.xp, role: u.role, admin: !!u.is_admin, online: !!(u.last_seen && now - u.last_seen < 150000) });
+const cardOf = (u, now) => ({ username: '#' + u.id, nick: (u.nick && !/^\d+$/.test(String(u.nick))) ? u.nick : ('Bạn #' + u.id), avatar: u.avatar, hue: u.hue, plate: u.plate, frame: u.frame, xp: u.xp, role: u.role, admin: !!u.is_admin, online: !!(u.last_seen && now - u.last_seen < 150000) });
 async function touch(env, user, now) { if (!user.last_seen || now - user.last_seen > 60000) await env.DB.prepare('UPDATE users SET last_seen = ? WHERE id = ?').bind(now, user.id).run(); }
 async function needFriend(env, me, name) {
   const t = await findUser(env, name); if (!t) return { err: fail(404, 'Không tìm thấy người này.') };
@@ -390,7 +390,7 @@ const routes = {
     const qi = phase === 'live' ? Math.floor((now - c.start_at) / ms) : phase === 'ended' ? qs.length - 1 : -1;
     const mine = (await env.DB.prepare('SELECT qi, choice, ok, pts FROM contest_answers WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).all()).results || [];
     const joined = !!(await env.DB.prepare('SELECT 1 FROM contest_players WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).first());
-    const bd = (await env.DB.prepare("SELECT p.user_id AS uid, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, COALESCE(SUM(x.pts),0) AS score, COALESCE(SUM(x.ok),0) AS correct FROM contest_players p JOIN users u ON u.id = p.user_id LEFT JOIN contest_answers x ON x.contest_id = p.contest_id AND x.user_id = p.user_id WHERE p.contest_id = ? GROUP BY p.user_id ORDER BY score DESC, correct DESC, nick LIMIT 300").bind(id).all()).results || [];
+    const bd = (await env.DB.prepare("SELECT p.user_id AS uid, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, COALESCE(SUM(x.pts),0) AS score, COALESCE(SUM(x.ok),0) AS correct FROM contest_players p JOIN users u ON u.id = p.user_id LEFT JOIN contest_answers x ON x.contest_id = p.contest_id AND x.user_id = p.user_id WHERE p.contest_id = ? GROUP BY p.user_id ORDER BY score DESC, correct DESC, nick LIMIT 300").bind(id).all()).results || [];
     const pos = bd.findIndex((x) => x.uid === a.user.id);
     const out = { ok: true, now: now, id: c.id, title: c.title, start_at: c.start_at, qsec: c.qsec, nq: qs.length, phase: phase, qi: qi, end_at: end, joined: joined, players: bd.length,
       board: bd.slice(0, 15).map((x) => ({ nick: x.nick, avatar: x.avatar, hue: x.hue, frame: x.frame, score: x.score, correct: x.correct, me: x.uid === a.user.id })),
@@ -454,7 +454,7 @@ const routes = {
      ========================================================= */
   async 'GET /forum/posts'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const rs = await env.DB.prepare("SELECT p.id, p.title, p.created_at, p.last_at, p.ccount, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, (SELECT COALESCE(SUM(likes),0) FROM comments c WHERE c.post_id = p.id) AS likes FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.last_at DESC LIMIT 40").all();
+    const rs = await env.DB.prepare("SELECT p.id, p.title, p.created_at, p.last_at, p.ccount, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, (SELECT COALESCE(SUM(likes),0) FROM comments c WHERE c.post_id = p.id) AS likes FROM posts p JOIN users u ON u.id = p.user_id ORDER BY p.last_at DESC LIMIT 40").all();
     return json({ ok: true, posts: rs.results || [] }, 200, { 'cache-control': 'no-store' });
   },
 
@@ -472,9 +472,9 @@ const routes = {
   async 'GET /forum/post'({ request, env, url }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const id = Number(url.searchParams.get('id')) | 0;
-    const p = await env.DB.prepare("SELECT p.id, p.title, p.body, p.created_at, p.user_id, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, u.role FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?").bind(id).first();
+    const p = await env.DB.prepare("SELECT p.id, p.title, p.body, p.created_at, p.user_id, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, u.role FROM posts p JOIN users u ON u.id = p.user_id WHERE p.id = ?").bind(id).first();
     if (!p) return fail(404, 'Không có bài này.');
-    const cs = (await env.DB.prepare("SELECT c.id, c.body, c.created_at, c.likes, c.user_id, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, u.role, EXISTS(SELECT 1 FROM comment_likes l WHERE l.comment_id = c.id AND l.user_id = ?) AS liked FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at ASC LIMIT 300").bind(a.user.id, id).all()).results || [];
+    const cs = (await env.DB.prepare("SELECT c.id, c.body, c.created_at, c.likes, c.user_id, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, u.role, EXISTS(SELECT 1 FROM comment_likes l WHERE l.comment_id = c.id AND l.user_id = ?) AS liked FROM comments c JOIN users u ON u.id = c.user_id WHERE c.post_id = ? ORDER BY c.created_at ASC LIMIT 300").bind(a.user.id, id).all()).results || [];
     const view = (x) => ({ id: x.id, body: x.body, created_at: x.created_at, likes: x.likes, liked: !!x.liked, nick: x.nick, avatar: x.avatar, hue: x.hue, frame: x.frame, teacher: x.role === 'teacher', mine: x.user_id === a.user.id });
     return json({ ok: true, admin: !!a.user.is_admin, mod: !!(a.user.is_admin || a.user.role === 'teacher'), post: { id: p.id, title: p.title, body: p.body, created_at: p.created_at, nick: p.nick, avatar: p.avatar, hue: p.hue, frame: p.frame, teacher: p.role === 'teacher', mine: p.user_id === a.user.id }, comments: cs.map(view) }, 200, { 'cache-control': 'no-store' });
   },
@@ -505,8 +505,8 @@ const routes = {
 
   async 'GET /forum/ranking'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const us = (await env.DB.prepare("SELECT COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, SUM(c.likes) AS likes, count(*) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY likes DESC, n ASC LIMIT 20").all()).results || [];
-    const cm = (await env.DB.prepare("SELECT c.id, c.post_id, c.body, c.likes, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame FROM comments c JOIN users u ON u.id = c.user_id WHERE c.likes > 0 ORDER BY c.likes DESC, c.created_at ASC LIMIT 10").all()).results || [];
+    const us = (await env.DB.prepare("SELECT COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame, SUM(c.likes) AS likes, count(*) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY likes DESC, n ASC LIMIT 20").all()).results || [];
+    const cm = (await env.DB.prepare("SELECT c.id, c.post_id, c.body, c.likes, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.frame FROM comments c JOIN users u ON u.id = c.user_id WHERE c.likes > 0 ORDER BY c.likes DESC, c.created_at ASC LIMIT 10").all()).results || [];
     return json({ ok: true, users: us, comments: cm }, 200, { 'cache-control': 'no-store' });
   },
 
@@ -533,7 +533,7 @@ const routes = {
   async 'GET /materials'({ request, env, url }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const subj = String(url.searchParams.get('subject') || ''), grade = Number(url.searchParams.get('grade')) | 0;
-    let sql = "SELECT m.id, m.title, m.subject, m.grade, m.kind, m.created_at, m.updated_at, m.user_id, COALESCE(u.nick, u.username) AS nick FROM materials m JOIN users u ON u.id = m.user_id WHERE 1=1";
+    let sql = "SELECT m.id, m.title, m.subject, m.grade, m.kind, m.created_at, m.updated_at, m.user_id, COALESCE(u.nick, 'Bạn #' || u.id) AS nick FROM materials m JOIN users u ON u.id = m.user_id WHERE 1=1";
     const p = [];
     if (MAT_SUBJ.has(subj)) { sql += ' AND m.subject = ?'; p.push(subj); }
     if (grade >= 6 && grade <= 9) { sql += ' AND (m.grade = ? OR m.grade = 0)'; p.push(grade); }
@@ -544,7 +544,7 @@ const routes = {
 
   async 'GET /material'({ request, env, url }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const m = await env.DB.prepare("SELECT m.*, COALESCE(u.nick, u.username) AS nick FROM materials m JOIN users u ON u.id = m.user_id WHERE m.id = ?").bind(Number(url.searchParams.get('id')) | 0).first();
+    const m = await env.DB.prepare("SELECT m.*, COALESCE(u.nick, 'Bạn #' || u.id) AS nick FROM materials m JOIN users u ON u.id = m.user_id WHERE m.id = ?").bind(Number(url.searchParams.get('id')) | 0).first();
     if (!m) return fail(404, 'Không có học liệu này.');
     return json({ ok: true, item: { id: m.id, title: m.title, subject: m.subject, grade: m.grade, kind: m.kind, body: m.body, url: m.url, created_at: m.created_at, updated_at: m.updated_at, nick: m.nick, mine: m.user_id === a.user.id, can: m.user_id === a.user.id || !!a.user.is_admin } }, 200, { 'cache-control': 'no-store' });
   },
@@ -599,10 +599,10 @@ const routes = {
   async 'GET /friends'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const me = a.user.id, now = Date.now(); await touch(env, a.user, now);
-    const rows = (await env.DB.prepare("SELECT f.status, f.requester, u.id, u.username, COALESCE(u.nick, u.username) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen FROM friendships f JOIN users u ON u.id = CASE WHEN f.user_a = ? THEN f.user_b ELSE f.user_a END WHERE f.user_a = ? OR f.user_b = ?").bind(me, me, me).all()).results || [];
+    const rows = (await env.DB.prepare("SELECT f.status, f.requester, u.id, u.username, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen FROM friendships f JOIN users u ON u.id = CASE WHEN f.user_a = ? THEN f.user_b ELSE f.user_a END WHERE f.user_a = ? OR f.user_b = ?").bind(me, me, me).all()).results || [];
     const un = (await env.DB.prepare("SELECT sender, count(*) AS n FROM messages WHERE (user_a = ? OR user_b = ?) AND sender <> ? AND id > COALESCE((SELECT last_read FROM dm_reads r WHERE r.user_id = ? AND r.other_id = messages.sender), 0) GROUP BY sender").bind(me, me, me, me).all()).results || [];
     const last = (await env.DB.prepare("SELECT CASE WHEN user_a = ? THEN user_b ELSE user_a END AS other, max(created_at) AS t FROM messages WHERE user_a = ? OR user_b = ? GROUP BY other").bind(me, me, me).all()).results || [];
-    const blocked = (await env.DB.prepare("SELECT ('#' || u.id) AS username, COALESCE(u.nick, u.username) AS nick FROM blocks b JOIN users u ON u.id = b.blocked WHERE b.blocker = ?").bind(me).all()).results || [];
+    const blocked = (await env.DB.prepare("SELECT ('#' || u.id) AS username, COALESCE(u.nick, 'Bạn #' || u.id) AS nick FROM blocks b JOIN users u ON u.id = b.blocked WHERE b.blocker = ?").bind(me).all()).results || [];
     const mk = (r) => Object.assign(cardOf(r, now), { unread: (un.find((x) => x.sender === r.id) || {}).n || 0, last: (last.find((x) => x.other === r.id) || {}).t || 0 });
     return json({ ok: true, friends: rows.filter((r) => r.status === 'accepted').map(mk), incoming: rows.filter((r) => r.status === 'pending' && r.requester !== me).map((r) => cardOf(r, now)), outgoing: rows.filter((r) => r.status === 'pending' && r.requester === me).map((r) => cardOf(r, now)), blocked: blocked }, 200, { 'cache-control': 'no-store' });
   },
@@ -711,7 +711,7 @@ const routes = {
 
   async 'GET /admin/reports'({ request, env }) {
     const a = await adminOnly(request, env); if (a.err) return a.err;
-    const rs = (await env.DB.prepare("SELECT r.id, r.snippet, r.reason, r.created_at, COALESCE(t.nick, t.username) AS target, t.username AS target_user, COALESCE(p.nick, p.username) AS reporter FROM reports r JOIN users t ON t.id = r.target JOIN users p ON p.id = r.reporter WHERE r.done = 0 ORDER BY r.created_at DESC LIMIT 50").all()).results || [];
+    const rs = (await env.DB.prepare("SELECT r.id, r.snippet, r.reason, r.created_at, COALESCE(t.nick, 'Bạn #' || t.id) AS target, t.username AS target_user, COALESCE(p.nick, 'Bạn #' || p.id) AS reporter FROM reports r JOIN users t ON t.id = r.target JOIN users p ON p.id = r.reporter WHERE r.done = 0 ORDER BY r.created_at DESC LIMIT 50").all()).results || [];
     return json({ ok: true, reports: rs });
   },
 
@@ -754,7 +754,7 @@ const routes = {
   async 'GET /pvp/inbox'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const me = a.user.id, now = Date.now();
-    const rows = (await env.DB.prepare("SELECT c.id, c.creator_id, c.opp_id, c.acc, c.start_at, c.nq, c.qsec, u.id AS uid, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen FROM contests c JOIN users u ON u.id = CASE WHEN c.creator_id = ? THEN c.opp_id ELSE c.creator_id END WHERE c.kind = 'pvp' AND (c.creator_id = ? OR c.opp_id = ?) AND ((c.acc = 0 AND c.start_at > ?) OR (c.acc = 1 AND c.start_at + c.nq * c.qsec * 1000 > ?)) ORDER BY c.created_at DESC LIMIT 20").bind(me, me, me, now, now).all()).results || [];
+    const rows = (await env.DB.prepare("SELECT c.id, c.creator_id, c.opp_id, c.acc, c.start_at, c.nq, c.qsec, u.id AS uid, COALESCE(u.nick, 'Bạn #' || u.id) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen FROM contests c JOIN users u ON u.id = CASE WHEN c.creator_id = ? THEN c.opp_id ELSE c.creator_id END WHERE c.kind = 'pvp' AND (c.creator_id = ? OR c.opp_id = ?) AND ((c.acc = 0 AND c.start_at > ?) OR (c.acc = 1 AND c.start_at + c.nq * c.qsec * 1000 > ?)) ORDER BY c.created_at DESC LIMIT 20").bind(me, me, me, now, now).all()).results || [];
     const card = (r) => cardOf({ id: r.uid, nick: r.nick, avatar: r.avatar, hue: r.hue, plate: r.plate, frame: r.frame, xp: r.xp, role: r.role, is_admin: r.is_admin, last_seen: r.last_seen }, now);
     return json({ ok: true, incoming: rows.filter((r) => !r.acc && r.opp_id === me).map((r) => ({ id: r.id, from: card(r), nq: r.nq })), outgoing: rows.filter((r) => !r.acc && r.creator_id === me).map((r) => ({ id: r.id, to: card(r) })), active: rows.filter((r) => r.acc).map((r) => ({ id: r.id, with: card(r), start_at: r.start_at, live: now >= r.start_at })) }, 200, { 'cache-control': 'no-store' });
   },
@@ -780,32 +780,56 @@ const routes = {
      ========================================================= */
   async 'GET /groups'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const rs = (await env.DB.prepare("SELECT g.id, g.name, g.owner, g.code, g.created_at, (SELECT count(*) FROM group_members m WHERE m.group_id = g.id) AS members, COALESCE(o.nick, o.username) AS owner_nick FROM groups g JOIN users o ON o.id = g.owner WHERE g.owner = ? OR g.id IN (SELECT group_id FROM group_members WHERE user_id = ?) ORDER BY g.created_at DESC").bind(a.user.id, a.user.id).all()).results || [];
-    return json({ ok: true, groups: rs.map((g) => ({ id: g.id, name: g.name, members: g.members, owner_nick: g.owner_nick, mine: g.owner === a.user.id ? 'owner' : 'member', code: g.owner === a.user.id ? g.code : null })) }, 200, { 'cache-control': 'no-store' });
+    const rs = (await env.DB.prepare("SELECT g.id, g.name, g.owner, g.code, g.kind, g.about, g.created_at, (SELECT count(*) FROM group_members m WHERE m.group_id = g.id) AS members, COALESCE(o.nick, 'Bạn #' || o.id) AS owner_nick FROM groups g JOIN users o ON o.id = g.owner WHERE g.owner = ? OR g.id IN (SELECT group_id FROM group_members WHERE user_id = ?) ORDER BY g.created_at DESC").bind(a.user.id, a.user.id).all()).results || [];
+    return json({ ok: true, groups: rs.map((g) => ({ id: g.id, name: g.name, members: g.members, owner_nick: g.owner_nick, kind: g.kind || 'class', about: g.about || '', mine: g.owner === a.user.id ? 'owner' : 'member', code: g.owner === a.user.id ? g.code : null })) }, 200, { 'cache-control': 'no-store' });
   },
 
   async 'POST /groups'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    if (a.user.role !== 'teacher' && !a.user.is_admin) return fail(403, 'Chỉ giáo viên hoặc quản trị viên được tạo nhóm.');
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const study = b.kind === 'study', teacher = a.user.role === 'teacher' || a.user.is_admin;
+    if (!study && !teacher) return fail(403, 'Chỉ giáo viên hoặc quản trị viên được tạo lớp học. Bạn có thể tạo nhóm học tập.');
     const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 40); if (name.length < 3) return fail(400, 'Tên nhóm cần ít nhất 3 kí tự.');
-    const n = await env.DB.prepare('SELECT count(*) AS n FROM groups WHERE owner = ?').bind(a.user.id).first(); if (n && n.n >= 20) return fail(400, 'Mỗi giáo viên tạo tối đa 20 nhóm.');
+    const about = String(b.about || '').replace(/\r/g, '').trim().slice(0, 400);
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM groups WHERE owner = ? AND kind = ?').bind(a.user.id, study ? 'study' : 'class').first();
+    if (n && n.n >= (study ? 5 : 20)) return fail(400, study ? 'Bạn tạo được tối đa 5 nhóm học tập.' : 'Mỗi giáo viên tạo tối đa 20 lớp.');
     let code = newCode(); for (let i = 0; i < 5 && await env.DB.prepare('SELECT 1 FROM groups WHERE code = ?').bind(code).first(); i++) code = newCode();
-    const r = await env.DB.prepare('INSERT INTO groups (name, code, owner, created_at) VALUES (?,?,?,?)').bind(name, code, a.user.id, Date.now()).run();
+    const r = await env.DB.prepare('INSERT INTO groups (name, code, owner, created_at, kind, about, is_public) VALUES (?,?,?,?,?,?,?)').bind(name, code, a.user.id, Date.now(), study ? 'study' : 'class', about, study && b.is_public ? 1 : 0).run();
+    if (study) await giveBadge(env, a.user.id, 'grp_make', r.meta.last_row_id);
     return json({ ok: true, id: r.meta.last_row_id, code: code });
+  },
+
+  async 'GET /groups/discover'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const q = String(url.searchParams.get('q') || '').trim().slice(0, 30).replace(/[%_]/g, ' ');
+    const rs = (await env.DB.prepare("SELECT g.id, g.name, g.about, (SELECT count(*) FROM group_members m WHERE m.group_id = g.id) AS members, COALESCE(o.nick, 'Bạn #' || o.id) AS owner_nick FROM groups g JOIN users o ON o.id = g.owner WHERE g.kind = 'study' AND g.is_public = 1 AND g.owner <> ? AND g.id NOT IN (SELECT group_id FROM group_members WHERE user_id = ?) AND (? = '' OR g.name LIKE ? OR g.about LIKE ?) ORDER BY g.created_at DESC LIMIT 30").bind(a.user.id, a.user.id, q, '%' + q + '%', '%' + q + '%').all()).results || [];
+    return json({ ok: true, groups: rs }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /groups/update'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Bạn không phải chủ nhóm.');
+    const name = String(b.name || gr.g.name).trim().replace(/\s+/g, ' ').slice(0, 40); if (name.length < 3) return fail(400, 'Tên nhóm cần ít nhất 3 kí tự.');
+    const about = String(b.about == null ? gr.g.about || '' : b.about).replace(/\r/g, '').trim().slice(0, 400);
+    const pub = gr.g.kind === 'study' && b.is_public ? 1 : 0;
+    await env.DB.prepare('UPDATE groups SET name = ?, about = ?, is_public = ? WHERE id = ?').bind(name, about, pub, gr.g.id).run();
+    return json({ ok: true });
   },
 
   async 'POST /groups/join'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
     const code = String(b.code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-    const g = code.length === 6 ? await env.DB.prepare('SELECT id, owner FROM groups WHERE code = ?').bind(code).first() : null;
-    if (!g) return fail(404, 'Mã nhóm chưa đúng. Hãy hỏi lại giáo viên.');
+    let g = null;
+    if (b.id) g = await env.DB.prepare("SELECT id, owner, kind FROM groups WHERE id = ? AND kind = 'study' AND is_public = 1").bind(Number(b.id) | 0).first();
+    else if (code.length === 6) g = await env.DB.prepare('SELECT id, owner, kind FROM groups WHERE code = ?').bind(code).first();
+    if (!g) return fail(404, 'Mã nhóm chưa đúng. Hãy hỏi lại người tạo nhóm.');
     if (g.owner === a.user.id) return json({ ok: true, id: g.id });
     const have = await env.DB.prepare('SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?').bind(g.id, a.user.id).first();
     if (!have) {
       const mine = await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE user_id = ?').bind(a.user.id).first(); if (mine && mine.n >= 10) return fail(400, 'Bạn chỉ vào được tối đa 10 nhóm.');
-      const size = await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE group_id = ?').bind(g.id).first(); if (size && size.n >= 200) return fail(400, 'Nhóm này đã đủ 200 thành viên.');
+      const size = await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE group_id = ?').bind(g.id).first(); const cap = g.kind === 'study' ? 50 : 200; if (size && size.n >= cap) return fail(400, 'Nhóm này đã đủ ' + cap + ' thành viên.');
       await env.DB.prepare('INSERT OR IGNORE INTO group_members (group_id, user_id, joined_at) VALUES (?,?,?)').bind(g.id, a.user.id, Date.now()).run();
       await giveBadge(env, a.user.id, 'grp_join', g.id);
     }
@@ -816,14 +840,99 @@ const routes = {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const gid = Number(url.searchParams.get('id')) | 0, gr = await groupRole(env, gid, a.user);
     if (!gr.g || !gr.role) return fail(404, 'Không có nhóm này hoặc bạn chưa là thành viên.');
-    const boss = gr.role === 'owner' || gr.role === 'admin', now = Date.now();
-    const ms = (await env.DB.prepare('SELECT u.id, u.username, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? ORDER BY u.xp DESC LIMIT 300').bind(gid).all()).results || [];
+    const boss = gr.role === 'owner' || gr.role === 'admin', now = Date.now(), study = gr.g.kind === 'study', seeNames = boss && !study;
+    const ms = (await env.DB.prepare('SELECT u.id, u.username, COALESCE(u.nick, \'Bạn #\' || u.id) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? ORDER BY u.xp DESC LIMIT 300').bind(gid).all()).results || [];
     const ow = await env.DB.prepare('SELECT ' + USER_COLS + ' FROM users WHERE id = ?').bind(gr.g.owner).first();
     const posts = (await env.DB.prepare('SELECT id, body, created_at FROM group_posts WHERE group_id = ? ORDER BY created_at DESC LIMIT 30').bind(gid).all()).results || [];
     const cts = (await env.DB.prepare("SELECT id, title, start_at, qsec, nq FROM contests WHERE kind = 'group' AND group_id = ? ORDER BY start_at DESC LIMIT 10").bind(gid).all()).results || [];
-    const names = boss ? (await env.DB.prepare('SELECT m.user_id AS id, u.name FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ?').bind(gid).all()).results || [] : [];
-    return json({ ok: true, now: now, group: { id: gr.g.id, name: gr.g.name, code: boss ? gr.g.code : null, mine: gr.role, owner: ow ? cardOf(ow, now) : null },
-      members: ms.map((u) => Object.assign(cardOf(u, now), boss ? { real: (names.find((x) => x.id === u.id) || {}).name || '' } : {})), posts: posts, contests: cts }, 200, { 'cache-control': 'no-store' });
+    const names = seeNames ? (await env.DB.prepare('SELECT m.user_id AS id, u.name FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ?').bind(gid).all()).results || [] : [];
+    const tasks = (await env.DB.prepare("SELECT t.id, t.title, t.subject, t.due_at, t.created_at, t.created_by, json_array_length(t.questions) AS nq, (SELECT score FROM group_task_runs r WHERE r.task_id = t.id AND r.user_id = ?) AS my_score, (SELECT count(*) FROM group_task_runs r WHERE r.task_id = t.id) AS done FROM group_tasks t WHERE t.group_id = ? ORDER BY t.created_at DESC LIMIT 30").bind(a.user.id, gid).all()).results || [];
+    return json({ ok: true, now: now, group: { id: gr.g.id, name: gr.g.name, kind: gr.g.kind || 'class', about: gr.g.about || '', is_public: gr.g.is_public ? 1 : 0, code: (boss || study) ? gr.g.code : null, mine: gr.role, owner: ow ? cardOf(ow, now) : null },
+      tasks: tasks.map((t) => Object.assign({}, t, { mine_task: t.created_by === a.user.id })),
+      members: ms.map((u) => Object.assign(cardOf(u, now), seeNames ? { real: (names.find((x) => x.id === u.id) || {}).name || '' } : {})), posts: posts, contests: cts }, 200, { 'cache-control': 'no-store' });
+  },
+
+  /* ----- Chat nhóm ----- */
+  async 'GET /group/chat'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const gid = Number(url.searchParams.get('id')) | 0, gr = await groupRole(env, gid, a.user);
+    if (!gr.g || !gr.role) return fail(404, 'Bạn chưa là thành viên nhóm này.');
+    const after = Number(url.searchParams.get('after')) | 0, now = Date.now();
+    const rs = (await env.DB.prepare('SELECT m.id, m.body, m.created_at, m.user_id AS uid, u.username, COALESCE(u.nick, \'Bạn #\' || u.id) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at AS ucreated FROM group_msgs m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? AND m.id > ? ORDER BY m.id DESC LIMIT 60').bind(gid, after).all()).results || [];
+    rs.reverse();
+    return json({ ok: true, messages: rs.map((m) => ({ id: m.id, body: m.body, created_at: m.created_at, mine: m.uid === a.user.id, user: cardOf({ id: m.uid, username: m.username, nick: m.nick, avatar: m.avatar, hue: m.hue, plate: m.plate, frame: m.frame, xp: m.xp, role: m.role, is_admin: m.is_admin, last_seen: m.last_seen, created_at: m.ucreated }, now) })) }, 200, { 'cache-control': 'no-store' });
+  },
+  async 'POST /group/chat/send'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
+    const text = String(b.body || '').replace(/\r/g, '').trim().slice(0, 500); if (!text) return fail(400, 'Hãy nhập nội dung tin nhắn.');
+    const now = Date.now(), rc = await env.DB.prepare('SELECT count(*) AS n FROM group_msgs WHERE user_id = ? AND created_at > ?').bind(a.user.id, now - 10000).first();
+    if (rc && rc.n >= 8) return fail(429, 'Bạn nhắn nhanh quá, đợi một chút nhé.');
+    const r = await env.DB.prepare('INSERT INTO group_msgs (group_id, user_id, body, created_at) VALUES (?,?,?,?)').bind(gr.g.id, a.user.id, text, now).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  },
+  async 'POST /group/chat/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const m = await env.DB.prepare('SELECT id, group_id, user_id FROM group_msgs WHERE id = ?').bind(Number(b.id) | 0).first(); if (!m) return fail(404, 'Không có tin nhắn này.');
+    const gr = await groupRole(env, m.group_id, a.user); if (!gr.g) return fail(404, 'Không có nhóm này.');
+    if (m.user_id !== a.user.id && gr.role !== 'owner' && gr.role !== 'admin') return fail(403, 'Bạn không xoá được tin này.');
+    await env.DB.prepare('DELETE FROM group_msgs WHERE id = ?').bind(m.id).run();
+    return json({ ok: true });
+  },
+
+  /* ----- Bài tập nhóm ----- */
+  async 'POST /group/task'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
+    const boss = gr.role === 'owner' || gr.role === 'admin';
+    if (gr.g.kind !== 'study' && !boss) return fail(403, 'Chỉ giáo viên được giao bài trong lớp.');
+    const title = String(b.title || '').trim().replace(/\s+/g, ' ').slice(0, 80); if (title.length < 3) return fail(400, 'Tên bài tập cần ít nhất 3 kí tự.');
+    const note = String(b.note || '').replace(/\r/g, '').trim().slice(0, 500);
+    const qs = cleanQs(b.questions, 30); if (qs.length < 3) return fail(400, 'Cần ít nhất 3 câu hỏi hợp lệ.');
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM group_tasks WHERE group_id = ?').bind(gr.g.id).first(); if (n && n.n >= 40) return fail(400, 'Nhóm đã có 40 bài tập, hãy xoá bớt bài cũ.');
+    const days = Math.max(0, Math.min(60, Number(b.days) || 0)), now = Date.now();
+    const subject = ['tin', 'toan', 'khtn', 'khac'].includes(b.subject) ? b.subject : 'khac';
+    const r = await env.DB.prepare('INSERT INTO group_tasks (group_id, title, note, subject, questions, due_at, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)').bind(gr.g.id, title, note, subject, JSON.stringify(qs), days ? now + days * 86400000 : 0, a.user.id, now).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  },
+  async 'GET /group/task'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const t = await env.DB.prepare('SELECT * FROM group_tasks WHERE id = ?').bind(Number(url.searchParams.get('id')) | 0).first(); if (!t) return fail(404, 'Không có bài tập này.');
+    const gr = await groupRole(env, t.group_id, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
+    const now = Date.now(), qs = JSON.parse(t.questions || '[]');
+    const mine = await env.DB.prepare('SELECT score, total, tries FROM group_task_runs WHERE task_id = ? AND user_id = ?').bind(t.id, a.user.id).first();
+    const rs = (await env.DB.prepare('SELECT r.score, r.total, r.at, u.id, u.username, u.nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at FROM group_task_runs r JOIN users u ON u.id = r.user_id WHERE r.task_id = ? ORDER BY r.score DESC, r.at ASC LIMIT 100').bind(t.id).all()).results || [];
+    const total = (await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE group_id = ?').bind(t.group_id).first()).n + 1;
+    const boss = gr.role === 'owner' || gr.role === 'admin' || t.created_by === a.user.id;
+    return json({ ok: true, now: now, task: { id: t.id, group_id: t.group_id, group: gr.g.name, title: t.title, note: t.note, subject: t.subject, due_at: t.due_at, closed: !!(t.due_at && now > t.due_at), nq: qs.length, can_delete: boss, members: total,
+      questions: qs.map((q) => ({ q: q.q, o: q.o })), mine: mine || null },
+      results: rs.map((r) => ({ score: r.score, total: r.total, at: r.at, user: cardOf(r, now) })) }, 200, { 'cache-control': 'no-store' });
+  },
+  async 'POST /group/task/submit'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const t = await env.DB.prepare('SELECT * FROM group_tasks WHERE id = ?').bind(Number(b.id) | 0).first(); if (!t) return fail(404, 'Không có bài tập này.');
+    const gr = await groupRole(env, t.group_id, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
+    const now = Date.now(); if (t.due_at && now > t.due_at) return fail(400, 'Bài tập đã hết hạn.');
+    const qs = JSON.parse(t.questions || '[]'), ans = Array.isArray(b.answers) ? b.answers : [];
+    let score = 0; const key = qs.map((q, i) => { const ok = Number(ans[i]) === q.a; if (ok) score++; return q.a; });
+    const prev = await env.DB.prepare('SELECT score FROM group_task_runs WHERE task_id = ? AND user_id = ?').bind(t.id, a.user.id).first();
+    if (!prev) await env.DB.prepare('INSERT INTO group_task_runs (task_id, user_id, score, total, tries, at) VALUES (?,?,?,?,1,?)').bind(t.id, a.user.id, score, qs.length, now).run();
+    else await env.DB.prepare('UPDATE group_task_runs SET score = MAX(score, ?), total = ?, tries = tries + 1, at = CASE WHEN ? > score THEN ? ELSE at END WHERE task_id = ? AND user_id = ?').bind(score, qs.length, score, now, t.id, a.user.id).run();
+    await giveBadge(env, a.user.id, 'grp_task', t.id);
+    return json({ ok: true, score: score, total: qs.length, key: key, best: Math.max(score, prev ? prev.score : 0) });
+  },
+  async 'POST /group/task/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const t = await env.DB.prepare('SELECT id, group_id, created_by FROM group_tasks WHERE id = ?').bind(Number(b.id) | 0).first(); if (!t) return fail(404, 'Không có bài tập này.');
+    const gr = await groupRole(env, t.group_id, a.user); if (!gr.g) return fail(404, 'Không có nhóm này.');
+    if (t.created_by !== a.user.id && gr.role !== 'owner' && gr.role !== 'admin') return fail(403, 'Bạn không xoá được bài này.');
+    await env.DB.batch([env.DB.prepare('DELETE FROM group_task_runs WHERE task_id = ?').bind(t.id), env.DB.prepare('DELETE FROM group_tasks WHERE id = ?').bind(t.id)]);
+    return json({ ok: true });
   },
 
   async 'POST /groups/leave'({ request, env }) {
@@ -860,6 +969,7 @@ const routes = {
       env.DB.prepare("DELETE FROM contest_answers WHERE contest_id IN (SELECT id FROM contests WHERE kind = 'group' AND group_id = ?)").bind(id),
       env.DB.prepare("DELETE FROM contest_players WHERE contest_id IN (SELECT id FROM contests WHERE kind = 'group' AND group_id = ?)").bind(id),
       env.DB.prepare("DELETE FROM contests WHERE kind = 'group' AND group_id = ?").bind(id),
+      env.DB.prepare('DELETE FROM group_task_runs WHERE task_id IN (SELECT id FROM group_tasks WHERE group_id = ?)').bind(id), env.DB.prepare('DELETE FROM group_tasks WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM group_msgs WHERE group_id = ?').bind(id),
       env.DB.prepare('DELETE FROM group_posts WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM group_members WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM groups WHERE id = ?').bind(id)
     ]);
     return json({ ok: true });
