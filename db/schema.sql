@@ -177,3 +177,27 @@ CREATE TABLE IF NOT EXISTS reports (
   reporter INTEGER NOT NULL, target INTEGER NOT NULL, msg_id INTEGER NOT NULL,
   snippet TEXT NOT NULL, reason TEXT, created_at INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0
 );
+
+-- ===== NHÓM HỌC, THÁCH ĐẤU, HUY HIỆU =====
+ALTER TABLE contests ADD COLUMN kind TEXT NOT NULL DEFAULT 'open';   -- open | group | pvp
+ALTER TABLE contests ADD COLUMN group_id INTEGER;
+ALTER TABLE contests ADD COLUMN opp_id INTEGER;                      -- đối thủ (thách đấu 1-1)
+ALTER TABLE contests ADD COLUMN acc INTEGER NOT NULL DEFAULT 0;      -- 1 = đối thủ đã nhận lời
+ALTER TABLE contests ADD COLUMN done INTEGER NOT NULL DEFAULT 0;     -- 1 = đã trao huy hiệu
+ALTER TABLE contests ADD COLUMN winner INTEGER;
+CREATE TABLE IF NOT EXISTS groups (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, code TEXT NOT NULL UNIQUE,
+  owner INTEGER NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS group_members (
+  group_id INTEGER NOT NULL, user_id INTEGER NOT NULL, joined_at INTEGER NOT NULL,
+  PRIMARY KEY (group_id, user_id)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_gm_user ON group_members (user_id);
+CREATE TABLE IF NOT EXISTS group_posts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL, body TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS badges (
+  user_id INTEGER NOT NULL, code TEXT NOT NULL, earned_at INTEGER NOT NULL, ref INTEGER,
+  PRIMARY KEY (user_id, code)
+) WITHOUT ROWID;
