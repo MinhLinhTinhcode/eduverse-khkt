@@ -1,9 +1,11 @@
 /* EduVerse API trên Cloudflare Pages Functions + D1 (SQLite).
    Mọi đường dẫn /api/* đi qua file này.  Binding D1 tên "DB" (xem wrangler.toml).
-   Biến bí mật tuỳ chọn:  PEPPER  (chuỗi ngẫu nhiên dài, trộn thêm vào việc băm PIN). */
+   Biến bí mật tuỳ chọn:  PEPPER  (chuỗi ngẫu nhiên dài, trộn thêm vào việc băm mật khẩu). */
 
 const SESSION_DAYS = 30;
-const NAME_RE = /^[a-z0-9_]{3,20}$/, PIN_RE = /^\d{4}$/;
+const NAME_RE = /^[a-z0-9_]{3,20}$/;
+/* Mật khẩu mới: 6–64 kí tự, có ít nhất 1 chữ và 1 số. Đăng nhập vẫn nhận PIN 4 số cũ (đã lưu) để tài khoản cũ còn vào được. */
+const pwErr = (v) => { v = String(v || ''); if (v.length < 6 || v.length > 64) return 'Mật khẩu cần từ 6 đến 64 kí tự.'; if (!/[A-Za-z\u00C0-\u1EF9]/.test(v) || !/\d/.test(v)) return 'Mật khẩu cần có ít nhất 1 chữ cái và 1 chữ số.'; return ''; };
 const MAX_KEYS = 300, MAX_VALUE = 400000, MAX_TOTAL = 3000000;
 const NO_SYNC = new Set(['sgk.ai.cfg', 'sgk.ai.cache', 'sgk.board']);   // khoá API và bộ nhớ đệm không lưu lên máy chủ
 
@@ -50,7 +52,7 @@ async function checkPin(env, u, pin) {
   if (good) { if (u.failed_n) await env.DB.prepare('UPDATE users SET failed_n = 0, locked_until = 0 WHERE id = ?').bind(u.id).run(); return { ok: true }; }
   const n = u.failed_n + 1, lock = n % 5 === 0 ? now + Math.min(900000, 30000 * Math.pow(2, n / 5 - 1)) : 0;
   await env.DB.prepare('UPDATE users SET failed_n = ?, locked_until = ? WHERE id = ?').bind(n, lock, u.id).run();
-  return { ok: false, status: 401, error: 'Mã PIN chưa đúng.' };
+  return { ok: false, status: 401, error: 'Mật khẩu chưa đúng.' };
 }
 
 /* Rút kết quả từng bài từ sgk.prog -> bảng lesson_progress, và xp -> users */
@@ -109,6 +111,51 @@ async function needFriend(env, me, name) {
   return { t: t };
 }
 
+
+/* ---------- Huy hiệu, nhóm học, thách đấu ---------- */
+async function giveBadge(env, userId, code, ref) {
+  await env.DB.prepare('INSERT OR IGNORE INTO badges (user_id, code, earned_at, ref) VALUES (?,?,?,?)').bind(userId, code, Date.now(), ref || null).run();
+}
+/* Trao huy hiệu đúng một lần khi cuộc thi kết thúc (cột done làm khoá chống trao lặp). */
+async function awardContest(env, c, nq) {
+  const r = await env.DB.prepare('UPDATE contests SET done = 1 WHERE id = ? AND done = 0').bind(c.id).run();
+  if (!r.meta.changes) return;
+  const bd = ((await env.DB.prepare('SELECT p.user_id AS uid, COALESCE(SUM(x.pts),0) AS score, COALESCE(SUM(x.ok),0) AS correct, count(x.qi) AS n FROM contest_players p LEFT JOIN contest_answers x ON x.contest_id = p.contest_id AND x.user_id = p.user_id WHERE p.contest_id = ? GROUP BY p.user_id ORDER BY score DESC, correct DESC').bind(c.id).all()).results || []).filter((x) => x.n > 0);
+  if (c.kind === 'pvp') {
+    let win = null; if (bd.length === 2 && bd[0].score !== bd[1].score) win = bd[0].uid;
+    await env.DB.prepare('UPDATE contests SET winner = ? WHERE id = ?').bind(win, c.id).run();
+    for (const x of bd) {
+      await giveBadge(env, x.uid, 'pvp_first', c.id);
+      if (x.uid === win) { const w = await env.DB.prepare("SELECT count(*) AS n FROM contests WHERE kind = 'pvp' AND winner = ?").bind(x.uid).first(); const n = w ? w.n : 0; if (n >= 1) await giveBadge(env, x.uid, 'pvp_w1', c.id); if (n >= 5) await giveBadge(env, x.uid, 'pvp_w5', c.id); if (n >= 10) await giveBadge(env, x.uid, 'pvp_w10', c.id); }
+    }
+    return;
+  }
+  for (let i = 0; i < bd.length; i++) {
+    const x = bd[i]; await giveBadge(env, x.uid, 'ct_join', c.id);
+    if (bd.length >= 2 && i === 0 && x.score > 0) await giveBadge(env, x.uid, 'ct_win', c.id);
+    if (bd.length >= 3 && i < 3 && x.score > 0) await giveBadge(env, x.uid, 'ct_top3', c.id);
+    if (nq >= 5 && x.correct === nq) await giveBadge(env, x.uid, 'ct_perfect', c.id);
+    const k = await env.DB.prepare('SELECT count(DISTINCT x.contest_id) AS n FROM contest_answers x JOIN contests t ON t.id = x.contest_id AND t.done = 1 WHERE x.user_id = ?').bind(x.uid).first();
+    const n = k ? k.n : 0; if (n >= 5) await giveBadge(env, x.uid, 'ct_5', c.id); if (n >= 15) await giveBadge(env, x.uid, 'ct_15', c.id);
+  }
+}
+async function groupRole(env, gid, user) {
+  const g = await env.DB.prepare('SELECT * FROM groups WHERE id = ?').bind(gid).first(); if (!g) return { g: null };
+  if (g.owner === user.id) return { g: g, role: 'owner' };
+  if (user.is_admin) return { g: g, role: 'admin' };
+  const m = await env.DB.prepare('SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?').bind(gid, user.id).first();
+  return { g: g, role: m ? 'member' : null };
+}
+async function canSeeContest(env, c, user) {
+  if (c.kind === 'pvp') return c.creator_id === user.id || c.opp_id === user.id;
+  if (c.kind === 'group') { if (c.creator_id === user.id || user.is_admin) return true; return !!(await env.DB.prepare('SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?').bind(c.group_id, user.id).first()); }
+  return true;
+}
+const CODE_AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode = () => { const a = crypto.getRandomValues(new Uint8Array(6)); return [...a].map((n) => CODE_AL[n % CODE_AL.length]).join(''); };
+const cleanQs = (arr, max) => (Array.isArray(arr) ? arr : []).slice(0, max).map((q) => ({ q: String((q && q.q) || '').trim().slice(0, 300), o: (Array.isArray(q && q.o) ? q.o : []).slice(0, 4).map((x) => String(x || '').trim().slice(0, 150)), a: Number(q && q.a) }))
+  .filter((q) => q.q && q.o.length >= 2 && q.o.every((x) => x) && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length);
+
 async function adminOnly(request, env) {
   const a = await auth(request, env);
   if (!a) return { err: fail(401, 'Chưa đăng nhập hoặc phiên đã hết hạn.') };
@@ -125,7 +172,7 @@ const routes = {
     const role = 'student';   // tài khoản giáo viên chỉ do quản trị viên tạo
     if (name.length < 2 || name.length > 50) return fail(400, 'Họ và tên cần từ 2 đến 50 kí tự.');
     if (!NAME_RE.test(username)) return fail(400, 'Tên đăng nhập gồm 3–20 kí tự: chữ thường không dấu, số hoặc dấu gạch dưới.');
-    if (!PIN_RE.test(pin)) return fail(400, 'Mã PIN gồm đúng 4 chữ số.');
+    { const pe = pwErr(pin); if (pe) return fail(400, pe); }
     if (await env.DB.prepare('SELECT 1 FROM users WHERE username = ?').bind(username).first()) return fail(409, 'Tên đăng nhập này đã có. Hãy chọn tên khác.');
     const salt = randHex(16), now = Date.now();
     const r = await env.DB.prepare('INSERT INTO users (username, name, role, salt, pin_hash, nick, created_at, last_login) VALUES (?,?,?,?,?,?,?,?)')
@@ -166,7 +213,7 @@ const routes = {
   async 'POST /pin'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
-    if (!PIN_RE.test(String(b.newPin || ''))) return fail(400, 'Mã PIN mới gồm đúng 4 chữ số.');
+    { const pe = pwErr(b.newPin); if (pe) return fail(400, pe); }
     const c = await checkPin(env, a.user, b.oldPin); if (!c.ok) return fail(c.status, c.error);
     const salt = randHex(16);
     await env.DB.batch([
@@ -258,7 +305,7 @@ const routes = {
     const name = String(b.name || '').trim().replace(/\s+/g, ' '), username = String(b.username || '').trim().toLowerCase(), pin = String(b.pin || '');
     if (name.length < 2 || name.length > 50) return fail(400, 'Họ và tên cần từ 2 đến 50 kí tự.');
     if (!NAME_RE.test(username)) return fail(400, 'Tên đăng nhập gồm 3–20 kí tự: chữ thường không dấu, số hoặc dấu gạch dưới.');
-    if (!PIN_RE.test(pin)) return fail(400, 'Mã PIN gồm đúng 4 chữ số.');
+    { const pe = pwErr(pin); if (pe) return fail(400, pe); }
     if (await env.DB.prepare('SELECT 1 FROM users WHERE username = ?').bind(username).first()) return fail(409, 'Tên đăng nhập này đã có.');
     const salt = randHex(16), now = Date.now();
     await env.DB.prepare('INSERT INTO users (username, name, role, salt, pin_hash, nick, created_at, last_login) VALUES (?,?,?,?,?,?,?,?)')
@@ -281,7 +328,7 @@ const routes = {
     if (has('frame')) frame = /^[a-z]{2,12}$/.test(String(b.frame || '')) ? String(b.frame) : null;
     const st = [env.DB.prepare('UPDATE users SET name = ?, role = ?, avatar = ?, hue = ?, plate = ?, frame = ? WHERE id = ?').bind(name, role, avatar, hue, plate, frame, t.id)];
     if (has('pin') && b.pin !== '') {
-      if (!PIN_RE.test(String(b.pin))) return fail(400, 'Mã PIN gồm đúng 4 chữ số.');
+      { const pe = pwErr(b.pin); if (pe) return fail(400, pe); }
       const salt = randHex(16);
       st.push(env.DB.prepare('UPDATE users SET salt = ?, pin_hash = ?, failed_n = 0, locked_until = 0 WHERE id = ?').bind(salt, await hashPin(String(b.pin), salt, t.username, env), t.id));
       if (!self) st.push(env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(t.id));
@@ -312,7 +359,7 @@ const routes = {
      ========================================================= */
   async 'GET /contests'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
-    const rs = await env.DB.prepare('SELECT c.id, c.title, c.start_at, c.qsec, c.nq, (SELECT count(*) FROM contest_players p WHERE p.contest_id = c.id) AS players FROM contests c ORDER BY c.start_at DESC LIMIT 30').all();
+    const rs = await env.DB.prepare("SELECT c.id, c.title, c.start_at, c.qsec, c.nq, c.kind, (SELECT name FROM groups g WHERE g.id = c.group_id) AS gname, (SELECT count(*) FROM contest_players p WHERE p.contest_id = c.id) AS players FROM contests c WHERE c.kind = 'open' OR (c.kind = 'group' AND (c.creator_id = ? OR ? = 1 OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id = c.group_id AND m.user_id = ?))) ORDER BY c.start_at DESC LIMIT 30").bind(a.user.id, a.user.is_admin ? 1 : 0, a.user.id).all();
     return json({ ok: true, now: Date.now(), contests: rs.results || [] }, 200, { 'cache-control': 'no-store' });
   },
 
@@ -325,8 +372,9 @@ const routes = {
     const qs = (Array.isArray(b.questions) ? b.questions : []).slice(0, 40).map((q) => ({ q: String((q && q.q) || '').trim().slice(0, 300), o: (Array.isArray(q && q.o) ? q.o : []).slice(0, 4).map((x) => String(x || '').trim().slice(0, 150)), a: Number(q && q.a) }))
       .filter((q) => q.q && q.o.length >= 2 && q.o.every((x) => x) && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length);
     if (qs.length < 3) return fail(400, 'Cần ít nhất 3 câu hỏi hợp lệ (mỗi câu có 2–4 đáp án và một đáp án đúng).');
-    const now = Date.now();
-    const r = await env.DB.prepare('INSERT INTO contests (title, creator_id, start_at, qsec, nq, questions, created_at) VALUES (?,?,?,?,?,?,?)').bind(title, a.user.id, now + inMin * 60000, qsec, qs.length, JSON.stringify(qs), now).run();
+    const now = Date.now(); let gid = null;
+    if (b.group_id) { const gr = await groupRole(env, Number(b.group_id) | 0, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Bạn không phải chủ nhóm này.'); gid = gr.g.id; }
+    const r = await env.DB.prepare('INSERT INTO contests (title, creator_id, start_at, qsec, nq, questions, created_at, kind, group_id) VALUES (?,?,?,?,?,?,?,?,?)').bind(title, a.user.id, now + inMin * 60000, qsec, qs.length, JSON.stringify(qs), now, gid ? 'group' : 'open', gid).run();
     return json({ ok: true, id: r.meta.last_row_id });
   },
 
@@ -334,8 +382,11 @@ const routes = {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const id = Number(url.searchParams.get('id')) | 0;
     const c = await env.DB.prepare('SELECT * FROM contests WHERE id = ?').bind(id).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    if (!(await canSeeContest(env, c, a.user))) return fail(403, 'Bạn không có quyền vào phòng này.');
     const qs = JSON.parse(c.questions), now = Date.now(), ms = c.qsec * 1000, end = c.start_at + qs.length * ms;
+    if (c.kind === 'pvp' && !c.acc) return fail(400, 'Lời thách đấu này chưa được nhận.');
     const phase = now < c.start_at ? 'lobby' : now < end ? 'live' : 'ended';
+    if (phase === 'ended' && !c.done) await awardContest(env, c, qs.length);
     const qi = phase === 'live' ? Math.floor((now - c.start_at) / ms) : phase === 'ended' ? qs.length - 1 : -1;
     const mine = (await env.DB.prepare('SELECT qi, choice, ok, pts FROM contest_answers WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).all()).results || [];
     const joined = !!(await env.DB.prepare('SELECT 1 FROM contest_players WHERE contest_id = ? AND user_id = ?').bind(id, a.user.id).first());
@@ -350,13 +401,21 @@ const routes = {
     }
     if (phase === 'ended') out.review = qs.map((q, i) => { const my = mine.find((m) => m.qi === i); return { q: q.q, o: q.o, a: q.a, choice: my ? my.choice : null, pts: my ? my.pts : 0 }; });
     if (a.user.id === c.creator_id || a.user.is_admin) out.manage = true;
+    out.kind = c.kind;
+    if (c.kind === 'pvp') {
+      const oid = c.creator_id === a.user.id ? c.opp_id : c.creator_id, ou = await env.DB.prepare('SELECT ' + USER_COLS + ' FROM users WHERE id = ?').bind(oid).first();
+      if (ou) out.opp = cardOf(ou, now);
+      out.manage = false;
+      if (phase === 'ended') { const fresh = await env.DB.prepare('SELECT winner FROM contests WHERE id = ?').bind(c.id).first(); out.result = !fresh || !fresh.winner ? 'tie' : fresh.winner === a.user.id ? 'win' : 'lose'; }
+    }
     return json(out, 200, { 'cache-control': 'no-store' });
   },
 
   async 'POST /contest/join'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
-    const c = await env.DB.prepare('SELECT id, start_at, qsec, nq FROM contests WHERE id = ?').bind(Number(b.id) | 0).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    const c = await env.DB.prepare('SELECT id, start_at, qsec, nq, kind, group_id, creator_id, opp_id, acc FROM contests WHERE id = ?').bind(Number(b.id) | 0).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    if (!(await canSeeContest(env, c, a.user)) || (c.kind === 'pvp' && !c.acc)) return fail(403, 'Bạn không có quyền vào phòng này.');
     if (Date.now() >= c.start_at + c.nq * c.qsec * 1000) return fail(400, 'Cuộc thi đã kết thúc.');
     await env.DB.prepare('INSERT OR IGNORE INTO contest_players (contest_id, user_id, joined_at) VALUES (?,?,?)').bind(c.id, a.user.id, Date.now()).run();
     return json({ ok: true });
@@ -366,6 +425,7 @@ const routes = {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
     const c = await env.DB.prepare('SELECT * FROM contests WHERE id = ?').bind(Number(b.id) | 0).first(); if (!c) return fail(404, 'Không có cuộc thi này.');
+    if (!(await canSeeContest(env, c, a.user)) || (c.kind === 'pvp' && !c.acc)) return fail(403, 'Bạn không có quyền vào phòng này.');
     const qs = JSON.parse(c.questions), ms = c.qsec * 1000, now = Date.now();
     if (now < c.start_at) return fail(400, 'Cuộc thi chưa bắt đầu.');
     const qi = Math.floor((now - c.start_at) / ms); if (qi >= qs.length) return fail(400, 'Cuộc thi đã kết thúc.');
@@ -532,7 +592,8 @@ const routes = {
     const prog = get('sgk.prog') || {}, days = Array.isArray(prog.days) ? Array.from(new Set(prog.days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort() : [];
     let best = 0, run = 0, prev = null; days.forEach((d) => { const x = Date.parse(d + 'T00:00:00Z'); run = prev != null && x - prev === 864e5 ? run + 1 : 1; prev = x; if (run > best) best = run; });
     const coins = get('sgk.coins') || {}, badges = get('sgk.badges') || {};
-    return json({ ok: true, rel: rel, user: Object.assign(cardOf(t, Date.now()), { created: t.created_at }), stats: { days: days.length, streak: best, badges: badges, ach: Array.isArray(coins.ach) ? coins.ach.slice(0, 30) : [] } }, 200, { 'cache-control': 'no-store' });
+    const cb = (await env.DB.prepare('SELECT code FROM badges WHERE user_id = ?').bind(t.id).all()).results || [];
+    return json({ ok: true, rel: rel, user: Object.assign(cardOf(t, Date.now()), { created: t.created_at }), stats: { days: days.length, streak: best, badges: badges, ach: Array.isArray(coins.ach) ? coins.ach.slice(0, 30) : [], cbadges: cb.map((x) => x.code) } }, 200, { 'cache-control': 'no-store' });
   },
 
   async 'GET /friends'({ request, env }) {
@@ -551,7 +612,8 @@ const routes = {
     const me = a.user.id; await touch(env, a.user, Date.now());
     const un = await env.DB.prepare("SELECT count(*) AS n FROM messages WHERE (user_a = ? OR user_b = ?) AND sender <> ? AND id > COALESCE((SELECT last_read FROM dm_reads r WHERE r.user_id = ? AND r.other_id = messages.sender), 0) AND EXISTS (SELECT 1 FROM friendships f WHERE f.user_a = messages.user_a AND f.user_b = messages.user_b AND f.status = 'accepted')").bind(me, me, me, me).first();
     const rq = await env.DB.prepare("SELECT count(*) AS n FROM friendships WHERE (user_a = ? OR user_b = ?) AND status = 'pending' AND requester <> ?").bind(me, me, me).first();
-    return json({ ok: true, unread: un ? un.n : 0, requests: rq ? rq.n : 0 }, 200, { 'cache-control': 'no-store' });
+    const now = Date.now(), pv = await env.DB.prepare("SELECT count(*) AS n FROM contests WHERE kind = 'pvp' AND ((acc = 0 AND opp_id = ? AND start_at > ?) OR (acc = 1 AND (creator_id = ? OR opp_id = ?) AND start_at + nq * qsec * 1000 > ?))").bind(me, now, me, me, now).first();
+    return json({ ok: true, unread: un ? un.n : 0, requests: rq ? rq.n : 0, pvp: pv ? pv.n : 0 }, 200, { 'cache-control': 'no-store' });
   },
 
   async 'POST /friend/request'({ request, env }) {
@@ -657,6 +719,167 @@ const routes = {
     const a = await adminOnly(request, env); if (a.err) return a.err;
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
     await env.DB.prepare('UPDATE reports SET done = 1 WHERE id = ?').bind(Number(b.id) | 0).run();
+    return json({ ok: true });
+  },
+
+
+  /* =========================================================
+     HUY HIỆU CUỘC THI
+     ========================================================= */
+  async 'GET /badges'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const rs = (await env.DB.prepare('SELECT code, earned_at FROM badges WHERE user_id = ? ORDER BY earned_at').bind(a.user.id).all()).results || [];
+    const w = await env.DB.prepare("SELECT count(*) AS n FROM contests WHERE kind = 'pvp' AND winner = ?").bind(a.user.id).first();
+    const g = await env.DB.prepare("SELECT count(*) AS n FROM contests WHERE kind = 'pvp' AND done = 1 AND (creator_id = ? OR opp_id = ?)").bind(a.user.id, a.user.id).first();
+    return json({ ok: true, badges: rs, pvp: { wins: w ? w.n : 0, played: g ? g.n : 0 } }, 200, { 'cache-control': 'no-store' });
+  },
+
+  /* =========================================================
+     THÁCH ĐẤU 1–1 (chỉ giữa bạn bè). Một trận là một "cuộc thi riêng" có hai người.
+     ========================================================= */
+  async 'POST /pvp/challenge'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const f = await needFriend(env, a.user.id, b.to); if (f.err) return f.err;
+    const qs = cleanQs(b.questions, 10); if (qs.length < 5) return fail(400, 'Chưa có đủ câu hỏi để thách đấu.');
+    const now = Date.now();
+    const dup = await env.DB.prepare("SELECT id FROM contests WHERE kind = 'pvp' AND acc = 0 AND start_at > ? AND ((creator_id = ? AND opp_id = ?) OR (creator_id = ? AND opp_id = ?))").bind(now, a.user.id, f.t.id, f.t.id, a.user.id).first();
+    if (dup) return fail(400, 'Đang có một lời thách đấu chờ trả lời giữa hai bạn.');
+    const mine = await env.DB.prepare("SELECT count(*) AS n FROM contests WHERE kind = 'pvp' AND acc = 0 AND start_at > ? AND creator_id = ?").bind(now, a.user.id).first();
+    if (mine && mine.n >= 3) return fail(400, 'Bạn đang có quá nhiều lời thách đấu chờ trả lời.');
+    const r = await env.DB.prepare("INSERT INTO contests (title, creator_id, start_at, qsec, nq, questions, created_at, kind, opp_id, acc) VALUES (?,?,?,?,?,?,?,'pvp',?,0)").bind('Thách đấu', a.user.id, now + 600000, 15, qs.length, JSON.stringify(qs), now, f.t.id).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  },
+
+  async 'GET /pvp/inbox'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const me = a.user.id, now = Date.now();
+    const rows = (await env.DB.prepare("SELECT c.id, c.creator_id, c.opp_id, c.acc, c.start_at, c.nq, c.qsec, u.id AS uid, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen FROM contests c JOIN users u ON u.id = CASE WHEN c.creator_id = ? THEN c.opp_id ELSE c.creator_id END WHERE c.kind = 'pvp' AND (c.creator_id = ? OR c.opp_id = ?) AND ((c.acc = 0 AND c.start_at > ?) OR (c.acc = 1 AND c.start_at + c.nq * c.qsec * 1000 > ?)) ORDER BY c.created_at DESC LIMIT 20").bind(me, me, me, now, now).all()).results || [];
+    const card = (r) => cardOf({ id: r.uid, nick: r.nick, avatar: r.avatar, hue: r.hue, plate: r.plate, frame: r.frame, xp: r.xp, role: r.role, is_admin: r.is_admin, last_seen: r.last_seen }, now);
+    return json({ ok: true, incoming: rows.filter((r) => !r.acc && r.opp_id === me).map((r) => ({ id: r.id, from: card(r), nq: r.nq })), outgoing: rows.filter((r) => !r.acc && r.creator_id === me).map((r) => ({ id: r.id, to: card(r) })), active: rows.filter((r) => r.acc).map((r) => ({ id: r.id, with: card(r), start_at: r.start_at, live: now >= r.start_at })) }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /pvp/accept'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const now = Date.now();
+    const r = await env.DB.prepare("UPDATE contests SET acc = 1, start_at = ? WHERE id = ? AND kind = 'pvp' AND opp_id = ? AND acc = 0 AND start_at > ?").bind(now + 8000, Number(b.id) | 0, a.user.id, now).run();
+    return r.meta.changes ? json({ ok: true, id: Number(b.id) | 0 }) : fail(404, 'Lời thách đấu này đã hết hạn hoặc không còn.');
+  },
+
+  async 'POST /pvp/decline'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const id = Number(b.id) | 0;
+    const r = await env.DB.prepare("DELETE FROM contests WHERE id = ? AND kind = 'pvp' AND acc = 0 AND (creator_id = ? OR opp_id = ?)").bind(id, a.user.id, a.user.id).run();
+    return json({ ok: !!r.meta.changes });
+  },
+
+  /* =========================================================
+     NHÓM HỌC: giáo viên tạo nhóm có mã, học sinh vào bằng mã
+     ========================================================= */
+  async 'GET /groups'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const rs = (await env.DB.prepare("SELECT g.id, g.name, g.owner, g.code, g.created_at, (SELECT count(*) FROM group_members m WHERE m.group_id = g.id) AS members, COALESCE(o.nick, o.username) AS owner_nick FROM groups g JOIN users o ON o.id = g.owner WHERE g.owner = ? OR g.id IN (SELECT group_id FROM group_members WHERE user_id = ?) ORDER BY g.created_at DESC").bind(a.user.id, a.user.id).all()).results || [];
+    return json({ ok: true, groups: rs.map((g) => ({ id: g.id, name: g.name, members: g.members, owner_nick: g.owner_nick, mine: g.owner === a.user.id ? 'owner' : 'member', code: g.owner === a.user.id ? g.code : null })) }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /groups'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    if (a.user.role !== 'teacher' && !a.user.is_admin) return fail(403, 'Chỉ giáo viên hoặc quản trị viên được tạo nhóm.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 40); if (name.length < 3) return fail(400, 'Tên nhóm cần ít nhất 3 kí tự.');
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM groups WHERE owner = ?').bind(a.user.id).first(); if (n && n.n >= 20) return fail(400, 'Mỗi giáo viên tạo tối đa 20 nhóm.');
+    let code = newCode(); for (let i = 0; i < 5 && await env.DB.prepare('SELECT 1 FROM groups WHERE code = ?').bind(code).first(); i++) code = newCode();
+    const r = await env.DB.prepare('INSERT INTO groups (name, code, owner, created_at) VALUES (?,?,?,?)').bind(name, code, a.user.id, Date.now()).run();
+    return json({ ok: true, id: r.meta.last_row_id, code: code });
+  },
+
+  async 'POST /groups/join'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const code = String(b.code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    const g = code.length === 6 ? await env.DB.prepare('SELECT id, owner FROM groups WHERE code = ?').bind(code).first() : null;
+    if (!g) return fail(404, 'Mã nhóm chưa đúng. Hãy hỏi lại giáo viên.');
+    if (g.owner === a.user.id) return json({ ok: true, id: g.id });
+    const have = await env.DB.prepare('SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?').bind(g.id, a.user.id).first();
+    if (!have) {
+      const mine = await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE user_id = ?').bind(a.user.id).first(); if (mine && mine.n >= 10) return fail(400, 'Bạn chỉ vào được tối đa 10 nhóm.');
+      const size = await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE group_id = ?').bind(g.id).first(); if (size && size.n >= 200) return fail(400, 'Nhóm này đã đủ 200 thành viên.');
+      await env.DB.prepare('INSERT OR IGNORE INTO group_members (group_id, user_id, joined_at) VALUES (?,?,?)').bind(g.id, a.user.id, Date.now()).run();
+      await giveBadge(env, a.user.id, 'grp_join', g.id);
+    }
+    return json({ ok: true, id: g.id });
+  },
+
+  async 'GET /group'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const gid = Number(url.searchParams.get('id')) | 0, gr = await groupRole(env, gid, a.user);
+    if (!gr.g || !gr.role) return fail(404, 'Không có nhóm này hoặc bạn chưa là thành viên.');
+    const boss = gr.role === 'owner' || gr.role === 'admin', now = Date.now();
+    const ms = (await env.DB.prepare('SELECT u.id, u.username, COALESCE(u.nick, u.username) AS nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? ORDER BY u.xp DESC LIMIT 300').bind(gid).all()).results || [];
+    const ow = await env.DB.prepare('SELECT ' + USER_COLS + ' FROM users WHERE id = ?').bind(gr.g.owner).first();
+    const posts = (await env.DB.prepare('SELECT id, body, created_at FROM group_posts WHERE group_id = ? ORDER BY created_at DESC LIMIT 30').bind(gid).all()).results || [];
+    const cts = (await env.DB.prepare("SELECT id, title, start_at, qsec, nq FROM contests WHERE kind = 'group' AND group_id = ? ORDER BY start_at DESC LIMIT 10").bind(gid).all()).results || [];
+    const names = boss ? (await env.DB.prepare('SELECT m.user_id AS id, u.name FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = ?').bind(gid).all()).results || [] : [];
+    return json({ ok: true, now: now, group: { id: gr.g.id, name: gr.g.name, code: boss ? gr.g.code : null, mine: gr.role, owner: ow ? cardOf(ow, now) : null },
+      members: ms.map((u) => Object.assign(cardOf(u, now), boss ? { real: (names.find((x) => x.id === u.id) || {}).name || '' } : {})), posts: posts, contests: cts }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /groups/leave'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    await env.DB.prepare('DELETE FROM group_members WHERE group_id = ? AND user_id = ?').bind(Number(b.id) | 0, a.user.id).run();
+    return json({ ok: true });
+  },
+
+  async 'POST /groups/kick'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Bạn không phải chủ nhóm.');
+    const t = await findUser(env, b.user); if (!t) return fail(404, 'Không tìm thấy người này.');
+    await env.DB.prepare('DELETE FROM group_members WHERE group_id = ? AND user_id = ?').bind(gr.g.id, t.id).run();
+    return json({ ok: true });
+  },
+
+  async 'POST /groups/regen'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Bạn không phải chủ nhóm.');
+    let code = newCode(); for (let i = 0; i < 5 && await env.DB.prepare('SELECT 1 FROM groups WHERE code = ?').bind(code).first(); i++) code = newCode();
+    await env.DB.prepare('UPDATE groups SET code = ? WHERE id = ?').bind(code, gr.g.id).run();
+    return json({ ok: true, code: code });
+  },
+
+  async 'POST /groups/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Bạn không phải chủ nhóm.');
+    const id = gr.g.id;
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM contest_answers WHERE contest_id IN (SELECT id FROM contests WHERE kind = 'group' AND group_id = ?)").bind(id),
+      env.DB.prepare("DELETE FROM contest_players WHERE contest_id IN (SELECT id FROM contests WHERE kind = 'group' AND group_id = ?)").bind(id),
+      env.DB.prepare("DELETE FROM contests WHERE kind = 'group' AND group_id = ?").bind(id),
+      env.DB.prepare('DELETE FROM group_posts WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM group_members WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM groups WHERE id = ?').bind(id)
+    ]);
+    return json({ ok: true });
+  },
+
+  async 'POST /group/post'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const gr = await groupRole(env, Number(b.id) | 0, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Chỉ chủ nhóm được đăng thông báo.');
+    const text = String(b.body || '').trim().slice(0, 1500); if (text.length < 2) return fail(400, 'Hãy nhập nội dung thông báo.');
+    await env.DB.prepare('INSERT INTO group_posts (group_id, body, created_at) VALUES (?,?,?)').bind(gr.g.id, text, Date.now()).run();
+    return json({ ok: true });
+  },
+
+  async 'POST /group/post-delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const p = await env.DB.prepare('SELECT id, group_id FROM group_posts WHERE id = ?').bind(Number(b.id) | 0).first(); if (!p) return fail(404, 'Không có thông báo này.');
+    const gr = await groupRole(env, p.group_id, a.user); if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin')) return fail(403, 'Bạn không phải chủ nhóm.');
+    await env.DB.prepare('DELETE FROM group_posts WHERE id = ?').bind(p.id).run();
     return json({ ok: true });
   },
 
