@@ -904,12 +904,12 @@ const routes = {
     const gr = await groupRole(env, t.group_id, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
     const now = Date.now(), qs = JSON.parse(t.questions || '[]');
     const mine = await env.DB.prepare('SELECT score, total, tries FROM group_task_runs WHERE task_id = ? AND user_id = ?').bind(t.id, a.user.id).first();
-    const rs = (await env.DB.prepare('SELECT r.score, r.total, r.at, u.id, u.username, u.nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at FROM group_task_runs r JOIN users u ON u.id = r.user_id WHERE r.task_id = ? ORDER BY r.score DESC, r.at ASC LIMIT 100').bind(t.id).all()).results || [];
+    const rs = (await env.DB.prepare('SELECT r.score, r.total, r.at, r.leaves, u.id, u.username, u.nick, u.avatar, u.hue, u.plate, u.frame, u.xp, u.role, u.is_admin, u.last_seen, u.created_at FROM group_task_runs r JOIN users u ON u.id = r.user_id WHERE r.task_id = ? ORDER BY r.score DESC, r.at ASC LIMIT 100').bind(t.id).all()).results || [];
     const total = (await env.DB.prepare('SELECT count(*) AS n FROM group_members WHERE group_id = ?').bind(t.group_id).first()).n + 1;
     const boss = gr.role === 'owner' || gr.role === 'admin' || t.created_by === a.user.id;
     return json({ ok: true, now: now, task: { id: t.id, group_id: t.group_id, group: gr.g.name, title: t.title, note: t.note, subject: t.subject, due_at: t.due_at, closed: !!(t.due_at && now > t.due_at), nq: qs.length, can_delete: boss, members: total,
       questions: qs.map((q) => ({ q: q.q, o: q.o })), mine: mine || null },
-      results: rs.map((r) => ({ score: r.score, total: r.total, at: r.at, user: cardOf(r, now) })) }, 200, { 'cache-control': 'no-store' });
+      results: rs.map((r) => ({ score: r.score, total: r.total, at: r.at, leaves: boss ? r.leaves : 0, user: cardOf(r, now) })) }, 200, { 'cache-control': 'no-store' });
   },
   async 'POST /group/task/submit'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
@@ -918,12 +918,32 @@ const routes = {
     const gr = await groupRole(env, t.group_id, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
     const now = Date.now(); if (t.due_at && now > t.due_at) return fail(400, 'Bài tập đã hết hạn.');
     const qs = JSON.parse(t.questions || '[]'), ans = Array.isArray(b.answers) ? b.answers : [];
+    const st = await env.DB.prepare('SELECT start_at, leaves FROM group_task_starts WHERE task_id = ? AND user_id = ?').bind(t.id, a.user.id).first();
+    if (!st) return fail(400, 'Phiên làm bài chưa bắt đầu. Hãy tải lại trang bài tập rồi làm lại.');
+    if (now - st.start_at < qs.length * 1500) return fail(400, 'Bạn nộp bài quá nhanh. Hãy đọc kỹ từng câu rồi nộp lại.');
+    await env.DB.prepare('DELETE FROM group_task_starts WHERE task_id = ? AND user_id = ?').bind(t.id, a.user.id).run();
     let score = 0; const key = qs.map((q, i) => { const ok = Number(ans[i]) === q.a; if (ok) score++; return q.a; });
     const prev = await env.DB.prepare('SELECT score FROM group_task_runs WHERE task_id = ? AND user_id = ?').bind(t.id, a.user.id).first();
-    if (!prev) await env.DB.prepare('INSERT INTO group_task_runs (task_id, user_id, score, total, tries, at) VALUES (?,?,?,?,1,?)').bind(t.id, a.user.id, score, qs.length, now).run();
-    else await env.DB.prepare('UPDATE group_task_runs SET score = MAX(score, ?), total = ?, tries = tries + 1, at = CASE WHEN ? > score THEN ? ELSE at END WHERE task_id = ? AND user_id = ?').bind(score, qs.length, score, now, t.id, a.user.id).run();
+    if (!prev) await env.DB.prepare('INSERT INTO group_task_runs (task_id, user_id, score, total, tries, at, leaves) VALUES (?,?,?,?,1,?,?)').bind(t.id, a.user.id, score, qs.length, now, st.leaves).run();
+    else await env.DB.prepare('UPDATE group_task_runs SET score = MAX(score, ?), total = ?, tries = tries + 1, leaves = leaves + ?, at = CASE WHEN ? > score THEN ? ELSE at END WHERE task_id = ? AND user_id = ?').bind(score, qs.length, st.leaves, score, now, t.id, a.user.id).run();
     await giveBadge(env, a.user.id, 'grp_task', t.id);
     return json({ ok: true, score: score, total: qs.length, key: key, best: Math.max(score, prev ? prev.score : 0) });
+  },
+  async 'POST /group/task/start'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const t = await env.DB.prepare('SELECT id, group_id FROM group_tasks WHERE id = ?').bind(Number(b.id) | 0).first(); if (!t) return fail(404, 'Không có bài tập này.');
+    const gr = await groupRole(env, t.group_id, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
+    await env.DB.prepare('INSERT INTO group_task_starts (task_id, user_id, start_at, leaves) VALUES (?,?,?,0) ON CONFLICT(task_id, user_id) DO UPDATE SET start_at = excluded.start_at').bind(t.id, a.user.id, Date.now()).run();
+    return json({ ok: true });
+  },
+  async 'POST /group/task/leave'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const t = await env.DB.prepare('SELECT id, group_id FROM group_tasks WHERE id = ?').bind(Number(b.id) | 0).first(); if (!t) return fail(404, 'Không có bài tập này.');
+    const gr = await groupRole(env, t.group_id, a.user); if (!gr.g || !gr.role) return fail(403, 'Bạn chưa là thành viên nhóm này.');
+    await env.DB.prepare('INSERT INTO group_task_starts (task_id, user_id, start_at, leaves) VALUES (?,?,?,1) ON CONFLICT(task_id, user_id) DO UPDATE SET leaves = leaves + 1, start_at = excluded.start_at').bind(t.id, a.user.id, Date.now()).run();
+    return json({ ok: true });
   },
   async 'POST /group/task/delete'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
@@ -931,7 +951,7 @@ const routes = {
     const t = await env.DB.prepare('SELECT id, group_id, created_by FROM group_tasks WHERE id = ?').bind(Number(b.id) | 0).first(); if (!t) return fail(404, 'Không có bài tập này.');
     const gr = await groupRole(env, t.group_id, a.user); if (!gr.g) return fail(404, 'Không có nhóm này.');
     if (t.created_by !== a.user.id && gr.role !== 'owner' && gr.role !== 'admin') return fail(403, 'Bạn không xoá được bài này.');
-    await env.DB.batch([env.DB.prepare('DELETE FROM group_task_runs WHERE task_id = ?').bind(t.id), env.DB.prepare('DELETE FROM group_tasks WHERE id = ?').bind(t.id)]);
+    await env.DB.batch([env.DB.prepare('DELETE FROM group_task_starts WHERE task_id = ?').bind(t.id), env.DB.prepare('DELETE FROM group_task_runs WHERE task_id = ?').bind(t.id), env.DB.prepare('DELETE FROM group_tasks WHERE id = ?').bind(t.id)]);
     return json({ ok: true });
   },
 
@@ -969,7 +989,7 @@ const routes = {
       env.DB.prepare("DELETE FROM contest_answers WHERE contest_id IN (SELECT id FROM contests WHERE kind = 'group' AND group_id = ?)").bind(id),
       env.DB.prepare("DELETE FROM contest_players WHERE contest_id IN (SELECT id FROM contests WHERE kind = 'group' AND group_id = ?)").bind(id),
       env.DB.prepare("DELETE FROM contests WHERE kind = 'group' AND group_id = ?").bind(id),
-      env.DB.prepare('DELETE FROM group_task_runs WHERE task_id IN (SELECT id FROM group_tasks WHERE group_id = ?)').bind(id), env.DB.prepare('DELETE FROM group_tasks WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM group_msgs WHERE group_id = ?').bind(id),
+      env.DB.prepare('DELETE FROM group_task_starts WHERE task_id IN (SELECT id FROM group_tasks WHERE group_id = ?)').bind(id), env.DB.prepare('DELETE FROM group_task_runs WHERE task_id IN (SELECT id FROM group_tasks WHERE group_id = ?)').bind(id), env.DB.prepare('DELETE FROM group_tasks WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM group_msgs WHERE group_id = ?').bind(id),
       env.DB.prepare('DELETE FROM group_posts WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM group_members WHERE group_id = ?').bind(id), env.DB.prepare('DELETE FROM groups WHERE id = ?').bind(id)
     ]);
     return json({ ok: true });
