@@ -68,6 +68,19 @@ async function syncProg(env, userId, raw, now) {
   return st;
 }
 
+const MAT_SUBJ = new Set(['tin', 'toan', 'khtn', 'khac']);
+function matInput(b) {
+  if (!b) return { err: 'Dữ liệu không hợp lệ.' };
+  const title = String(b.title || '').trim().replace(/\s+/g, ' ').slice(0, 120), subject = String(b.subject || ''), grade = Number(b.grade) | 0, kind = b.kind === 'link' ? 'link' : 'text';
+  const text = String(b.body || '').trim().slice(0, 8000), url = String(b.url || '').trim().slice(0, 500);
+  if (title.length < 3) return { err: 'Tiêu đề cần ít nhất 3 kí tự.' };
+  if (!MAT_SUBJ.has(subject)) return { err: 'Hãy chọn môn.' };
+  if (grade !== 0 && !(grade >= 6 && grade <= 9)) return { err: 'Lớp không hợp lệ.' };
+  if (kind === 'link' && !/^https?:\/\/[^\s]+$/i.test(url)) return { err: 'Liên kết phải bắt đầu bằng http:// hoặc https://.' };
+  if (kind === 'text' && text.length < 10) return { err: 'Nội dung cần ít nhất 10 kí tự.' };
+  return { title: title, subject: subject, grade: grade, kind: kind, body: text, url: kind === 'link' ? url : null };
+}
+
 async function adminOnly(request, env) {
   const a = await auth(request, env);
   if (!a) return { err: fail(401, 'Chưa đăng nhập hoặc phiên đã hết hạn.') };
@@ -422,6 +435,58 @@ const routes = {
     const c = await env.DB.prepare('SELECT id, user_id, post_id FROM comments WHERE id = ?').bind(id).first(); if (!c) return fail(404, 'Không có bình luận này.');
     if (c.user_id !== a.user.id && !mod) return fail(403, 'Bạn không có quyền xoá bình luận này.');
     await env.DB.batch([env.DB.prepare('DELETE FROM comment_likes WHERE comment_id = ?').bind(id), env.DB.prepare('DELETE FROM comments WHERE id = ?').bind(id), env.DB.prepare('UPDATE posts SET ccount = MAX(0, ccount - 1) WHERE id = ?').bind(c.post_id)]);
+    return json({ ok: true });
+  },
+
+
+  /* =========================================================
+     HỌC LIỆU: giáo viên/quản trị viên đăng bài viết hoặc liên kết, phân loại theo môn và lớp.
+     ========================================================= */
+  async 'GET /materials'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const subj = String(url.searchParams.get('subject') || ''), grade = Number(url.searchParams.get('grade')) | 0;
+    let sql = "SELECT m.id, m.title, m.subject, m.grade, m.kind, m.created_at, m.updated_at, m.user_id, COALESCE(u.nick, u.username) AS nick FROM materials m JOIN users u ON u.id = m.user_id WHERE 1=1";
+    const p = [];
+    if (MAT_SUBJ.has(subj)) { sql += ' AND m.subject = ?'; p.push(subj); }
+    if (grade >= 6 && grade <= 9) { sql += ' AND (m.grade = ? OR m.grade = 0)'; p.push(grade); }
+    sql += ' ORDER BY m.updated_at DESC LIMIT 200';
+    const rs = await env.DB.prepare(sql).bind(...p).all();
+    return json({ ok: true, can: !!(a.user.is_admin || a.user.role === 'teacher'), me: a.user.id, items: (rs.results || []).map((x) => ({ id: x.id, title: x.title, subject: x.subject, grade: x.grade, kind: x.kind, created_at: x.created_at, updated_at: x.updated_at, nick: x.nick, mine: x.user_id === a.user.id })) }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'GET /material'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const m = await env.DB.prepare("SELECT m.*, COALESCE(u.nick, u.username) AS nick FROM materials m JOIN users u ON u.id = m.user_id WHERE m.id = ?").bind(Number(url.searchParams.get('id')) | 0).first();
+    if (!m) return fail(404, 'Không có học liệu này.');
+    return json({ ok: true, item: { id: m.id, title: m.title, subject: m.subject, grade: m.grade, kind: m.kind, body: m.body, url: m.url, created_at: m.created_at, updated_at: m.updated_at, nick: m.nick, mine: m.user_id === a.user.id, can: m.user_id === a.user.id || !!a.user.is_admin } }, 200, { 'cache-control': 'no-store' });
+  },
+
+  async 'POST /materials'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    if (a.user.role !== 'teacher' && !a.user.is_admin) return fail(403, 'Chỉ giáo viên hoặc quản trị viên được đăng học liệu.');
+    const v = matInput(await body(request)); if (v.err) return fail(400, v.err);
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM materials WHERE user_id = ?').bind(a.user.id).first();
+    if (n && n.n >= 300) return fail(400, 'Bạn đã đăng quá nhiều học liệu.');
+    const now = Date.now();
+    const r = await env.DB.prepare('INSERT INTO materials (user_id, title, subject, grade, kind, body, url, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(a.user.id, v.title, v.subject, v.grade, v.kind, v.body, v.url, now, now).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  },
+
+  async 'POST /material/update'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); const v = matInput(b); if (v.err) return fail(400, v.err);
+    const m = await env.DB.prepare('SELECT id, user_id FROM materials WHERE id = ?').bind(Number(b.id) | 0).first(); if (!m) return fail(404, 'Không có học liệu này.');
+    if (m.user_id !== a.user.id && !a.user.is_admin) return fail(403, 'Bạn không có quyền sửa học liệu này.');
+    await env.DB.prepare('UPDATE materials SET title = ?, subject = ?, grade = ?, kind = ?, body = ?, url = ?, updated_at = ? WHERE id = ?').bind(v.title, v.subject, v.grade, v.kind, v.body, v.url, Date.now(), m.id).run();
+    return json({ ok: true });
+  },
+
+  async 'POST /material/delete'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const m = await env.DB.prepare('SELECT id, user_id FROM materials WHERE id = ?').bind(Number(b.id) | 0).first(); if (!m) return fail(404, 'Không có học liệu này.');
+    if (m.user_id !== a.user.id && !a.user.is_admin) return fail(403, 'Bạn không có quyền xoá học liệu này.');
+    await env.DB.prepare('DELETE FROM materials WHERE id = ?').bind(m.id).run();
     return json({ ok: true });
   },
 
