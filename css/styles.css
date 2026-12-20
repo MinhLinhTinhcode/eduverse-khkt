@@ -2688,3 +2688,8 @@ body.en-off .duo__ot .en { display: none; }
 @keyframes frspin { to { transform: rotate(360deg); } }
 .plate__av[class*="fr-"], .acct__av[class*="fr-"] { margin: 5px; }
 @media (prefers-reduced-motion: reduce) { [class*="fr-"], .fr-spin::before { animation: none; } }
+/* Viền đặc biệt: neon đôi + cầu vồng xoay (không bán) */
+.fr-rbneon { box-shadow: 0 0 0 3px #0b1020, 0 0 0 5px #22d3ee, 0 0 0 8px #0b1020, 0 0 16px 8px rgba(232,121,249,.45); animation: frneon 1.6s ease-in-out infinite; }
+.fr-rbneon::before { content: ""; position: absolute; inset: -13px; border-radius: 50%; background: conic-gradient(#ff4b4b, #ff9600, #eab308, #58cc02, #1cb0f6, #ce82ff, #ff4b4b); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); animation: frspin 2.4s linear infinite; pointer-events: none; }
+.plate__av.fr-rbneon, .acct__av.fr-rbneon { margin: 9px; }
+@media (prefers-reduced-motion: reduce) { .fr-rbneon::before { animation: none; } }
