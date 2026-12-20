@@ -2757,3 +2757,16 @@ body.en-off .duo__ot .en { display: none; }
 .soc__rev { margin-top: 14px; } .soc__rev ul { list-style: none; padding-left: 10px; } .soc__rev li.is-ok { color: #166534; font-weight: 700; } .soc__rev li.is-bad { color: #b91c1c; }
 @media (prefers-reduced-motion: reduce) { .soc__chip.is-live { animation: none; } .soc__tb i { transition: none; } }
 .soc__room + p { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; } .soc__tabs { margin-bottom: 14px; }
+/* Học liệu */
+.soc__links { grid-template-columns: repeat(3, 1fr); } .soc__links b { font-size: 1.3rem; } .soc__links span { font-size: .9rem; }
+.soc__filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+.soc__f, .soc__filters select { font: inherit; font-weight: 800; padding: .4em 1em; border-radius: 99px; border: 2px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.soc__f.is-on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.soc__ml { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.soc__mi a { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); }
+.soc__mi a:hover { border-color: #93c5fd; background: #f8fbff; } .soc__mk { font-size: 1.5rem; } .soc__mt { display: grid; min-width: 0; } .soc__mt small { color: #64748b; }
+.soc__tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; } .soc__tools details { flex: 1; min-width: 260px; } .soc__tools summary { cursor: pointer; display: inline-block; list-style: none; margin-bottom: 10px; }
+.soc__badges { display: flex; gap: 8px; margin: 0 0 6px; } .soc__badges span { background: #e0e7ff; color: #3730a3; font-weight: 800; font-size: .78rem; padding: .2em .8em; border-radius: 99px; }
+.soc__mat h2 { margin: 4px 0; } .soc__body { line-height: 1.6; overflow-wrap: anywhere; } .soc__body h3 { margin: 14px 0 4px; } .soc__body ul { padding-left: 1.2em; }
+.soc__act { display: flex; gap: 8px; } .soc__host { color: #64748b; margin-left: 8px; }
+@media (max-width: 420px) { .soc__links small { display: none; } }
