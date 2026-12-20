@@ -275,8 +275,6 @@
     return '<form class="auth__form" data-auth-register autocomplete="off">' +
       field('auth-name', 'Họ và tên thật', '<input id="auth-name" name="name" type="text" maxlength="50" autocomplete="off" required>') +
       field('auth-user', 'Tên đăng nhập', '<input id="auth-user" name="username" type="text" maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="off" required>', 'Viết liền, không dấu: chữ thường, số hoặc dấu gạch dưới (3–20 kí tự).') +
-      '<fieldset class="auth__roles"><legend>Vai trò</legend>' +
-      '<label><input type="radio" name="role" value="student" checked><span>👨‍🎓 Học sinh</span></label><label><input type="radio" name="role" value="teacher"><span>👩‍🏫 Giáo viên</span></label></fieldset>' +
       field('auth-pin2', 'Mã PIN bảo vệ (4 chữ số)', '<input id="auth-pin2" name="pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off" required>', 'Chỉ để tránh dùng nhầm tài khoản trên máy dùng chung. Hãy nhớ mã này.') +
       (hasGuest ? '<label class="auth__chk"><input type="checkbox" name="migrate" checked><span>Chuyển điểm XP và tiến độ đang có trên máy này (Khách) vào tài khoản mới</span></label>' : '') +
       msg('auth-msg-r') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Tạo tài khoản</button></div></form>';
@@ -402,7 +400,7 @@
       if (r.ok) reload(); else { setMsg('auth-msg-l', r.error); f.elements.pin.value = ''; f.elements.pin.focus(); }
     } else if (f.matches && f.matches('[data-auth-register]')) {
       e.preventDefault();
-      const r = register({ name: f.elements.name.value, username: f.elements.username.value, role: f.elements.role.value, pin: f.elements.pin.value, migrate: !!(f.elements.migrate && f.elements.migrate.checked) });
+      const r = register({ name: f.elements.name.value, username: f.elements.username.value, pin: f.elements.pin.value, migrate: !!(f.elements.migrate && f.elements.migrate.checked) });
       if (r.ok) reload(); else setMsg('auth-msg-r', r.error);
     } else if (f.matches && f.matches('[data-auth-rename]')) {
       e.preventDefault();

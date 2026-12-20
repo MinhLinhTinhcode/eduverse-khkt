@@ -1060,6 +1060,7 @@
       '</div>' +
       '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + quests +
         '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
+        ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b><small>Tạo tài khoản giáo viên, chỉnh tài khoản</small></a>' : '') +
         '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
       '</aside>' +
       '</div>' +
@@ -1104,6 +1105,84 @@
   }
 
   /* ---------- Cửa hàng xu ---------- */
+  /* ---------- Trang quản trị (chỉ tài khoản admin; máy chủ kiểm tra lại mọi thao tác) ---------- */
+  function renderAdmin() {
+    setView('lessons', 'Quản trị | EduVerse');
+    const me = window.Auth && window.Auth.user && window.Auth.user(), C = window.Coins;
+    const shell = (inner) => { $app.innerHTML = navHTML(null) + '<main id="main" class="shop adm"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Quản trị</span></nav><h1 class="lessons__title"><span class="vi">Quản trị</span><span class="en" lang="en">Admin</span></h1></header>' + inner + '</main>'; window.scrollTo(0, 0); };
+    if (!me || !me.admin) { shell('<p class="shp__note">Trang này chỉ dành cho tài khoản quản trị.</p>'); return; }
+    if (!window.Cloud || !window.Cloud.enabled()) { shell('<p class="shp__note">Hãy bật ☁ (nút góc trái dưới) và đăng nhập đám mây bằng tài khoản quản trị để quản lý tài khoản.</p>'); return; }
+    shell('<p class="shp__note">Đang tải danh sách tài khoản…</p>');
+    let users = [], q = '';
+    const ago = (t) => { if (!t) return '—'; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'hôm nay' : d + ' ngày trước'; };
+    const roleVi = (u) => u.is_admin ? '🛠️ Quản trị' : u.role === 'teacher' ? '👩‍🏫 Giáo viên' : '👨‍🎓 Học sinh';
+    const msg = (t, bad) => { const m = $('[data-adm-msg]'); if (m) { m.textContent = t; m.className = 'adm__msg' + (bad ? ' is-bad' : ''); } };
+    function draw() {
+      const list = users.filter((u) => !q || (u.username + ' ' + u.name).toLowerCase().indexOf(q) >= 0);
+      const rows = list.map((u) => '<tr><td><b>' + esc(u.name) + '</b><br><small>@' + esc(u.username) + '</small></td><td>' + roleVi(u) + '</td><td>' + (u.xp | 0) + '</td><td>' + ago(u.last_login) + '</td><td><button type="button" class="btn btn--sm btn--ghost" data-adm-edit="' + esc(u.username) + '">Sửa</button></td></tr>').join('');
+      $app.querySelector('[data-adm-body]').innerHTML = rows || '<tr><td colspan="5">Không có tài khoản nào.</td></tr>';
+      $app.querySelector('[data-adm-n]').textContent = users.length + ' tài khoản (' + users.filter((u) => u.role === 'teacher').length + ' giáo viên)';
+    }
+    function load() {
+      window.Cloud.admin('GET', '/users').then((r) => {
+        if (!r.ok) { shell('<p class="shp__note">' + esc(r.error || 'Không tải được danh sách.') + '</p>'); return; }
+        users = r.users || [];
+        shell('<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tạo tài khoản giáo viên</span></h2><form class="adm__form" data-adm-new autocomplete="off">' +
+          '<label>Họ và tên<input name="name" type="text" maxlength="50" required></label><label>Tên đăng nhập<input name="username" type="text" maxlength="20" autocapitalize="off" spellcheck="false" required></label>' +
+          '<label>PIN (4 số)<input name="pin" type="text" inputmode="numeric" pattern="\\d{4}" maxlength="4" required></label><button type="submit" class="btn btn--primary">Tạo giáo viên</button></form><p class="adm__msg" data-adm-msg role="status"></p></section>' +
+          '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tài khoản</span><span class="en" lang="en" data-adm-n></span></h2><input class="adm__q" type="search" placeholder="Tìm theo tên hoặc tên đăng nhập" data-adm-q>' +
+          '<div class="adm__wrap"><table class="adm__t"><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>XP</th><th>Đăng nhập cuối</th><th></th></tr></thead><tbody data-adm-body></tbody></table></div></section>');
+        draw();
+      });
+    }
+    const opt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur == null ? '' : cur) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>';
+    function edit(un) {
+      const u = users.find((x) => x.username === un); if (!u) return;
+      const items = C ? C.items : [];
+      const av = (C ? C.freeAv : []).concat(items.filter((i) => i.kind === 'avatar').map((i) => i.val));
+      const pl = items.filter((i) => i.kind === 'plate'), fr = items.filter((i) => i.kind === 'frame');
+      const d = document.createElement('dialog'); d.className = 'rkmodal adm__dlg';
+      d.innerHTML = '<form method="dialog" class="adm__edit" data-adm-save><h3>Sửa @' + esc(u.username) + '</h3>' +
+        '<label>Họ và tên<input name="name" type="text" maxlength="50" value="' + esc(u.name) + '" required></label>' +
+        '<label>Vai trò<select name="role"' + (u.is_admin ? ' disabled' : '') + '>' + opt('student', 'Học sinh', u.role) + opt('teacher', 'Giáo viên', u.role) + '</select></label>' +
+        '<label>Ảnh đại diện<select name="avatar">' + opt('', '(chữ cái đầu)', u.avatar) + av.map((a) => opt(a, a, u.avatar)).join('') + '</select></label>' +
+        '<label>Màu nền ảnh<select name="hue">' + opt('', '(mặc định)', u.hue) + (C ? C.hueCss.map((c, i) => opt(i, 'Màu ' + (i + 1), u.hue)).join('') : '') + '</select></label>' +
+        '<label>Thanh tên<select name="plate">' + opt('', '(không có)', u.plate) + pl.map((i) => opt(i.val, i.vi, u.plate)).join('') + (C ? C.ach.filter((x) => x.plate).map((x) => opt(x.plate[0], x.plate[1] + ' (thành tích)', u.plate)).join('') : '') + opt('rainbow', 'Cầu vồng chảy', u.plate) + '</select></label>' +
+        '<label>Viền ảnh<select name="frame">' + opt('', '(không có)', u.frame) + fr.map((i) => opt(i.val, i.vi, u.frame)).join('') + opt('rbneon', 'Neon đôi cầu vồng (đặc biệt)', u.frame) + '</select></label>' +
+        '<label>Đặt lại PIN (bỏ trống nếu giữ nguyên)<input name="pin" type="text" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off"></label>' +
+        '<p class="adm__msg" data-adm-dmsg role="status"></p><div class="adm__act"><button type="submit" class="btn btn--primary">Lưu</button><button type="button" class="btn btn--ghost" data-adm-close>Đóng</button>' +
+        (u.is_admin ? '' : '<button type="button" class="btn btn--sm adm__del" data-adm-del>Xoá tài khoản</button>') + '</div></form>';
+      document.body.appendChild(d); d.showModal();
+      const dm = (t, bad) => { const m = d.querySelector('[data-adm-dmsg]'); m.textContent = t; m.className = 'adm__msg' + (bad ? ' is-bad' : ''); };
+      d.addEventListener('close', () => d.remove());
+      d.querySelector('[data-adm-close]').onclick = () => d.close();
+      d.querySelector('[data-adm-save]').onsubmit = (e) => {
+        e.preventDefault(); const f = e.target.elements;
+        const body = { username: u.username, name: f.name.value, avatar: f.avatar.value, hue: f.hue.value === '' ? null : Number(f.hue.value), plate: f.plate.value, frame: f.frame.value };
+        if (!u.is_admin) body.role = f.role.value;
+        if (f.pin.value) body.pin = f.pin.value;
+        window.Cloud.admin('POST', '/update', body).then((r) => { if (!r.ok) { dm(r.error || 'Không lưu được.', true); return; } d.close(); msg('Đã lưu @' + u.username + '.'); load(); });
+      };
+      const del = d.querySelector('[data-adm-del]');
+      if (del) del.onclick = () => { if (!window.confirm('Xoá hẳn tài khoản @' + u.username + ' cùng toàn bộ dữ liệu học? Không hoàn tác được.')) return; window.Cloud.admin('POST', '/delete', { username: u.username }).then((r) => { if (!r.ok) { dm(r.error || 'Không xoá được.', true); return; } d.close(); load(); }); };
+    }
+    if (!window.__admBound) {
+      window.__admBound = true;
+      document.addEventListener('submit', (e) => {
+        const f = e.target.closest && e.target.closest('[data-adm-new]'); if (!f) return;
+        e.preventDefault();
+        window.Cloud.admin('POST', '/create-teacher', { name: f.elements.name.value, username: f.elements.username.value, pin: f.elements.pin.value }).then((r) => {
+          if (!r.ok) { msg(r.error || 'Không tạo được.', true); return; }
+          msg('Đã tạo giáo viên @' + f.elements.username.value.toLowerCase() + '. Gửi tên đăng nhập và PIN cho thầy/cô để đăng nhập bằng ☁.'); f.reset(); window.__admReload && window.__admReload();
+        });
+      });
+      document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-adm-edit]'); if (b && window.__admEdit) window.__admEdit(b.dataset.admEdit); });
+      document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('[data-adm-q]') && window.__admQ) window.__admQ(e.target.value); });
+    }
+    window.__admReload = load; window.__admEdit = edit; window.__admQ = (v) => { q = v.trim().toLowerCase(); draw(); };
+    load();
+  }
+
   function renderShop() {
     setView('lessons', 'Cửa hàng xu | EduVerse');
     const C = window.Coins;
@@ -1302,6 +1381,7 @@
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
+    if (parts[0] === 'quan-tri') { renderAdmin(); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
     if (grp) { renderLevel(grp); return; }

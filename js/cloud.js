@@ -125,6 +125,7 @@
     if (typeof sv.hue === 'number' && sv.hue !== loc.hue) patch.hue = sv.hue;
     if (sv.plate && sv.plate !== me.plate) patch.plate = sv.plate;
     if (sv.frame && sv.frame !== me.frame) patch.frame = sv.frame;
+    if (!!sv.admin !== !!me.admin) patch.admin = !!sv.admin;
     if (Object.keys(patch).length && window.Auth.update) { applying = true; try { window.Auth.update(patch); } finally { applying = false; } }
     const me2 = window.Auth.user() || me;
     lastProf = profOf(me2);
@@ -259,6 +260,7 @@
     lessons: (subject) => api('GET', '/lessons' + (subject ? '?subject=' + encodeURIComponent(subject) : '')),
     lesson: (id) => api('GET', '/lessons/' + encodeURIComponent(id)),
     glossary: (q) => api('GET', '/glossary?q=' + encodeURIComponent(q || '')),
-    leaderboard: () => api('GET', '/leaderboard')
+    leaderboard: () => api('GET', '/leaderboard'),
+    admin: (method, path, body) => api(method, '/admin' + path, body)
   };
 })();
