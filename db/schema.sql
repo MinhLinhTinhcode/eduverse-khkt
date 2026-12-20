@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
   hue          INTEGER,
   plate        TEXT,
   frame        TEXT,
+  last_seen    INTEGER,                     -- lần hoạt động gần nhất (ms), để hiện chấm online
   is_admin     INTEGER NOT NULL DEFAULT 0,   -- 1 = quản trị viên (tạo giáo viên, sửa tài khoản)
   salt         TEXT    NOT NULL,            -- muối ngẫu nhiên cho PIN
   pin_hash     TEXT    NOT NULL,            -- PBKDF2-SHA256, không lưu PIN rõ
@@ -149,3 +150,30 @@ CREATE TABLE IF NOT EXISTS materials (
   updated_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_materials_sg ON materials (subject, grade, updated_at DESC);
+
+-- ===== BẠN BÈ, CHẶN, NHẮN TIN, BÁO CÁO =====
+CREATE TABLE IF NOT EXISTS friendships (
+  user_a INTEGER NOT NULL, user_b INTEGER NOT NULL,   -- luôn user_a < user_b
+  status TEXT NOT NULL,                               -- pending | accepted
+  requester INTEGER NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_a, user_b)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS blocks (
+  blocker INTEGER NOT NULL, blocked INTEGER NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY (blocker, blocked)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_a INTEGER NOT NULL, user_b INTEGER NOT NULL,   -- cuộc trò chuyện (user_a < user_b)
+  sender INTEGER NOT NULL, body TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_messages_conv ON messages (user_a, user_b, id);
+CREATE TABLE IF NOT EXISTS dm_reads (
+  user_id INTEGER NOT NULL, other_id INTEGER NOT NULL, last_read INTEGER NOT NULL,
+  PRIMARY KEY (user_id, other_id)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  reporter INTEGER NOT NULL, target INTEGER NOT NULL, msg_id INTEGER NOT NULL,
+  snippet TEXT NOT NULL, reason TEXT, created_at INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0
+);
