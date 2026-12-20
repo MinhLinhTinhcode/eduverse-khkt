@@ -56,14 +56,12 @@
       if (a.hidden && !done) return '<li class="prf__a is-lock"><span class="prf__ai">❓</span><div><b>Thành tích ẩn</b><small>Hãy khám phá!</small></div></li>';
       return '<li class="prf__a' + (done ? ' is-got' : ' is-lock') + '"><span class="prf__ai">' + (done ? a.ico : '🔒') + '</span><div><b>' + esc(a.vi) + '</b><small>' + esc(a.hint === 'Thành tích ẩn' ? a.secret : a.hint) + '</small>' + (done ? '' : '<span class="prf__pb prf__pb--s"><i style="width:' + pct + '%"></i></span>') + '</div></li>';
     }).join('') : '';
-    const badges = BG.map((b) => got[b.id]
-      ? '<li class="prf__b is-on" title="' + esc(b.vi + ' · ' + got[b.id]) + '"><span class="prf__hx">' + b.ico + '</span><small>' + esc(b.vi) + '</small></li>'
-      : '<li class="prf__b" title="Chưa mở: ' + esc(b.need) + '"><span class="prf__hx">🔒</span><small>' + esc(b.vi) + '</small></li>').join('');
+    const bItems = BG.map((b) => ({ id: b.id, ico: b.ico, vi: b.vi, need: b.need, on: !!got[b.id], date: got[b.id] && got[b.id] !== true ? String(got[b.id]) : '' }));
     const plate = C ? C.row({ nick: u.name, avatar: u.avatar, hue: u.hue, plate: u.plate, frame: u.frame, xp: s.xp }, { tag: 'div', me: true }) : '';
     const hueC = C ? C.hueCss[typeof u.hue === 'number' ? u.hue : 0] : '#1f46d0';
     const avLetter = u.avatar || String(u.name || '?').trim().split(/\s+/).pop().charAt(0).toUpperCase();
     shell('<section class="prf__hero"><div class="prf__ava ' + (/^[a-z]{2,12}$/.test(u.frame || '') ? 'fr-' + u.frame : '') + '" style="background:' + hueC + '" aria-hidden="true">' + esc(avLetter) + '</div>' +
-      '<div class="prf__id"><h1>' + esc(u.name) + (u.admin ? ' <i class="soc__gv">' + ((u.level | 0) >= 3 ? 'Chủ' : u.level == 2 ? 'Dev' : 'Admin') + '</i>' : u.role === 'teacher' ? ' <i class="soc__gv">GV</i>' : '') + '</h1><p>@' + esc(u.username) + ' · ' + (ROLE[u.role] || 'Học sinh') + (u.created ? ' · tham gia ' + dmy(u.created) : '') + '</p>' +
+      '<div class="prf__id"><h1>' + esc(u.name) + (u.admin ? ' <i class="soc__gv">' + ((u.level | 0) >= 3 ? 'Chủ' : u.level == 2 ? 'Dev' : 'Admin') + '</i>' : u.role === 'teacher' ? ' <i class="soc__gv">GV</i>' : '') + '</h1><span class="bx__pins" data-bx-pins></span><p>@' + esc(u.username) + ' · ' + (ROLE[u.role] || 'Học sinh') + (u.created ? ' · tham gia ' + dmy(u.created) : '') + '</p>' +
       '<div class="prf__lv"><b>Cấp ' + s.level + '</b><span class="prf__pb"><i style="width:' + lvPct + '%"></i></span><small>' + lvPct + '/100 XP</small></div>' +
       '<p class="prf__btns"><button type="button" class="btn btn--primary btn--sm" data-auth-open="profile" data-auth-direct>✏️ Sửa hồ sơ</button><a class="btn btn--ghost btn--sm" href="#/cua-hang">🛒 Cửa hàng</a>' + (u.admin ? '<a class="btn btn--ghost btn--sm" href="#/quan-tri">🛠️ Quản trị</a>' : '') + '<button type="button" class="btn btn--ghost btn--sm" data-auth-logout>Đăng xuất</button></p></div></section>' +
       '<section class="prf__stats">' + stat('⭐', s.xp, 'Điểm XP', 's-xp') + stat('🔥', s.streak, 'Chuỗi ngày (dài nhất ' + bd.streak + ')', 's-fire') + stat('✅', lessons, 'Bài hoàn thành', 's-ok') + stat('📝', tries, 'Lượt làm bài', 's-test') + stat('🪙', C ? C.balance() : 0, 'Xu hiện có', 's-coin') + stat('🎖️', nb + '/' + BG.length, 'Huy hiệu', 's-bdg') + '</section>' +
@@ -72,18 +70,20 @@
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tiến độ theo môn</span></h2><ul class="prf__subj">' + subj + '</ul></section>' +
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">' + (C ? C.ach.filter((a) => C.achGot().indexOf(a.id) >= 0 || C.achDone(a)).length : 0) + '/' + (C ? C.ach.length : 0) + '</span></h2><ul class="prf__al">' + ach + '</ul></section>' +
       '</div><div>' +
-        '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Bộ sưu tập huy hiệu</span><span class="en" lang="en">' + nb + '/' + BG.length + '</span></h2><ul class="prf__bg">' + badges + '</ul></section>' +
-        '<section class="adm__box" data-cb><h2 class="hm-sub"><span class="vi">Huy hiệu thi đấu</span></h2><div data-cb-body>' + (window.CBadges ? window.CBadges.html([]) : '') + '</div><p class="shp__note" data-cb-note></p></section>' +
+        '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Bộ sưu tập huy hiệu</span><span class="en" lang="en">Bấm vào huy hiệu để xem và ghim</span></h2><div data-bx></div><p class="shp__note" data-cb-note></p></section>' +
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Đang dùng</span></h2><p class="shp__note">Thanh tên của bạn trong bảng xếp hạng:</p>' + plate + '<p class="shp__note"><a href="#/cua-hang/vien">Đổi viền</a> · <a href="#/cua-hang/thanh-ten">Đổi thanh tên</a> · <a href="#/cua-hang/avatar">Đổi ảnh đại diện</a></p></section>' +
       '</div></div>');
-    /* Huy hiệu thi đấu do máy chủ trao: tải về rồi vẽ lại */
-    if (window.CBadges && window.Cloud && window.Cloud.enabled && window.Cloud.enabled()) {
+    /* Huy hiệu thi đấu do máy chủ trao: tải về rồi gộp vào bộ sưu tập */
+    const bx = window.BadgeUI ? window.BadgeUI.mount(document.querySelector('[data-bx]'), { items: bItems, pinsBox: document.querySelector('[data-bx-pins]') }) : null;
+    const CL = (window.CBadges && window.CBadges.list) || [];
+    const cItems = (codes) => CL.map((b) => ({ id: b[0], ico: b[1], vi: b[2], need: b[3], on: codes.indexOf(b[0]) >= 0 }));
+    if (bx && window.CBadges && window.Cloud && window.Cloud.enabled && window.Cloud.enabled()) {
       window.Cloud.call('GET', '/badges').then((r) => {
-        const box = document.querySelector('[data-cb-body]'); if (!box || !r || !r.ok) return;
-        box.innerHTML = window.CBadges.html(r.badges.map((b) => b.code));
+        if (!r || !r.ok) return;
+        bx.set(bItems.concat(cItems(r.badges.map((b) => b.code))));
         const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Thách đấu: thắng ' + r.pvp.wins + ' / ' + r.pvp.played + ' trận.';
       });
-    } else { const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Bật ☁ để nhận huy hiệu từ cuộc thi và thách đấu.'; }
+    } else { const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Bật ☁ để nhận thêm huy hiệu từ cuộc thi, thách đấu và nhóm học.'; }
   }
   window.Profile = { render: render };
 })();
