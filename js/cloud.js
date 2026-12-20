@@ -126,6 +126,7 @@
     if (sv.plate && sv.plate !== me.plate) patch.plate = sv.plate;
     if (sv.frame && sv.frame !== me.frame) patch.frame = sv.frame;
     if (!!sv.admin !== !!me.admin) patch.admin = !!sv.admin;
+    if ((sv.level | 0) !== (me.level | 0)) patch.level = sv.level | 0;
     if ((sv.role === 'teacher' || sv.role === 'student') && sv.role !== me.role) patch.role = sv.role;
     if (Object.keys(patch).length && window.Auth.update) { applying = true; try { window.Auth.update(patch); } finally { applying = false; } }
     const me2 = window.Auth.user() || me;
