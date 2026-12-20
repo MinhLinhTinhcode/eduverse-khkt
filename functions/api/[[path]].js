@@ -929,6 +929,24 @@ const routes = {
     await giveBadge(env, a.user.id, 'grp_task', t.id);
     return json({ ok: true, score: score, total: qs.length, key: key, best: Math.max(score, prev ? prev.score : 0) });
   },
+  /* ----- Cảnh báo gian lận gửi cho giáo viên ----- */
+  async 'POST /cheat/report'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
+    const now = Date.now(), last = await env.DB.prepare('SELECT max(at) AS t FROM cheat_events WHERE user_id = ?').bind(a.user.id).first();
+    if (last && last.t && now - last.t < 4000) return json({ ok: true });
+    await env.DB.prepare('INSERT INTO cheat_events (user_id, kind, ref, why, at) VALUES (?,?,?,?,?)').bind(a.user.id, String(b.kind || 'khác').slice(0, 30), String(b.ref || '').slice(0, 80), String(b.why || '').slice(0, 120), now).run();
+    return json({ ok: true });
+  },
+  async 'GET /group/alerts'({ request, env, url }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
+    const gr = await groupRole(env, Number(url.searchParams.get('id')) | 0, a.user);
+    if (!gr.g || (gr.role !== 'owner' && gr.role !== 'admin') || gr.g.kind === 'study') return fail(403, 'Chỉ giáo viên của lớp xem được cảnh báo này.');
+    const rs = (await env.DB.prepare("SELECT e.id, e.kind, e.ref, e.why, e.at, u.id AS uid, COALESCE(u.nick, CAST(u.id AS TEXT)) AS nick, u.name FROM cheat_events e JOIN group_members m ON m.user_id = e.user_id AND m.group_id = ? JOIN users u ON u.id = e.user_id ORDER BY e.at DESC LIMIT 60").bind(gr.g.id).all()).results || [];
+    const per = (await env.DB.prepare("SELECT u.id AS uid, count(*) AS n FROM cheat_events e JOIN group_members m ON m.user_id = e.user_id AND m.group_id = ? JOIN users u ON u.id = e.user_id GROUP BY u.id").bind(gr.g.id).all()).results || [];
+    return json({ ok: true, events: rs.map((e) => ({ id: e.id, kind: e.kind, ref: e.ref, why: e.why, at: e.at, nick: /^\d+$/.test(String(e.nick)) ? 'Bạn #' + e.uid : e.nick, real: e.name || '' })), counts: per }, 200, { 'cache-control': 'no-store' });
+  },
+
   async 'POST /group/task/start'({ request, env }) {
     const a = await auth(request, env); if (!a) return fail(401, 'Chưa đăng nhập.');
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu không hợp lệ.');
