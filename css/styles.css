@@ -2935,6 +2935,13 @@ html.is-exam input,html.is-exam textarea{-webkit-user-select:text;user-select:te
 .gd__toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);max-width:92vw;padding:.7rem 1.1rem;border-radius:12px;background:#b3261e;color:#fff;font-weight:700;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 @media print{html.is-exam body{display:none}}
 
+
+.gd__lock{position:fixed;inset:0;z-index:100000;background:#0f1730;display:flex;align-items:center;justify-content:center;padding:1rem}
+.gd__card{background:#fff;color:#1a2440;border-radius:18px;max-width:440px;width:100%;padding:1.6rem;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.gd__card h2{margin:0}.gd__card p{margin:0}.gd__card input{padding:.7rem .9rem;border:1.5px solid #cfd8ee;border-radius:12px;font:inherit}
+.gd__err{color:#b3261e;font-weight:700;min-height:1.2em}
+.tk__lv{color:#b3261e;font-weight:700;margin-left:.5rem}
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -3840,3 +3847,7 @@ html[data-theme="dark"] .gc__form textarea { border: 1.5px solid #2d3f6a; }
 html[data-theme="dark"] .tk__q { border: 1.5px solid #2a3b62; }
 html[data-theme="dark"] .tk__o:hover { background: #15213f; }
 html[data-theme="dark"] .tk__o.is-key { background: #1c5534; }
+html[data-theme="dark"] .gd__card { background: var(--paper); color: #d4dbee; }
+html[data-theme="dark"] .gd__card input { border: 1.5px solid #2d3f6a; }
+html[data-theme="dark"] .gd__err { color: #e87973; }
+html[data-theme="dark"] .tk__lv { color: #e87973; }
