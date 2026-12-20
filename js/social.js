@@ -30,7 +30,7 @@
   function shell(title, en, inner, tabs) {
     H.app.innerHTML = H.nav(null) + '<main id="main" class="shop soc"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(title) + '</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">' + esc(title) + '</span><span class="en" lang="en">' + esc(en) + '</span></h1>' +
-      '<p class="soc__tabs"><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a></p></header>' + inner + '</main>';
+      '<p class="soc__tabs"><a href="#/hoc-lieu" class="' + (tabs === 'm' ? 'is-on' : '') + '">📚 Học liệu</a><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a></p></header>' + inner + '</main>';
     window.scrollTo(0, 0);
   }
   function gate(title, en, tabs) {
@@ -229,9 +229,84 @@
     load();
   }
 
+
+  /* ======================================================================
+     HỌC LIỆU (phân loại theo môn và lớp; giáo viên/quản trị viên đăng)
+     ====================================================================== */
+  const MSUBJ = { tin: ['Tin học', '💻'], toan: ['Toán', '📐'], khtn: ['KHTN', '🔬'], khac: ['Khác', '📎'] };
+  /* Định dạng gọn: "## Tiêu đề", "- ý", **đậm**, dòng trống tách đoạn. Luôn thoát kí tự HTML trước. */
+  function fmtBody(t) {
+    const inl = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const out = []; let list = false;
+    String(t || '').split('\n').forEach((ln) => {
+      const l = ln.trim();
+      if (/^[-•] /.test(l)) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inl(l.slice(2)) + '</li>'); return; }
+      if (list) { out.push('</ul>'); list = false; }
+      if (/^##? /.test(l)) out.push('<h3>' + inl(l.replace(/^##? /, '')) + '</h3>'); else if (l) out.push('<p>' + inl(l) + '</p>');
+    });
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  function matForm(m) {
+    m = m || {};
+    const o = (v, l, cur) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>';
+    return '<form class="soc__new" data-mat-form autocomplete="off"><label>Tiêu đề<input name="title" maxlength="120" value="' + esc(m.title || '') + '" required></label>' +
+      '<div class="soc__row"><label>Môn<select name="subject">' + Object.keys(MSUBJ).map((k) => o(k, MSUBJ[k][0], m.subject || 'tin')).join('') + '</select></label>' +
+      '<label>Lớp<select name="grade">' + o(0, 'Chung', m.grade || 0) + [6, 7, 8, 9].map((g) => o(g, 'Lớp ' + g, m.grade || 0)).join('') + '</select></label>' +
+      '<label>Loại<select name="kind"><option value="text"' + (m.kind === 'link' ? '' : ' selected') + '>Bài viết</option><option value="link"' + (m.kind === 'link' ? ' selected' : '') + '>Liên kết (web, video, tài liệu)</option></select></label></div>' +
+      '<label data-mat-url>Liên kết (https://…)<input name="url" maxlength="500" value="' + esc(m.url || '') + '" placeholder="https://"></label>' +
+      '<label>Nội dung / mô tả <small>(dùng "## Tiêu đề", "- ý", **đậm**)</small><textarea name="body" rows="8" maxlength="8000">' + esc(m.body || '') + '</textarea></label>' +
+      '<p class="adm__msg" data-mat-msg role="status"></p><button type="submit" class="btn btn--primary">' + (m.id ? 'Lưu thay đổi' : 'Đăng học liệu') + '</button></form>';
+  }
+  function bindMatForm(id, done) {
+    const f = $('[data-mat-form]'); if (!f) return;
+    const sync = () => { $('[data-mat-url]').style.display = f.elements.kind.value === 'link' ? '' : 'none'; }; f.elements.kind.onchange = sync; sync();
+    f.onsubmit = (e) => {
+      e.preventDefault(); const m = $('[data-mat-msg]');
+      const b = { title: f.elements.title.value, subject: f.elements.subject.value, grade: Number(f.elements.grade.value), kind: f.elements.kind.value, url: f.elements.url.value, body: f.elements.body.value };
+      if (id) b.id = Number(id);
+      call('POST', id ? '/material/update' : '/materials', b).then((r) => { if (!r.ok) { m.textContent = r.error || 'Không lưu được.'; m.className = 'adm__msg is-bad'; return; } done(r.id || id); });
+    };
+  }
+  function matList(q) {
+    if (!gate('Học liệu', 'Study materials', 'm')) return;
+    q = q || { subject: '', grade: '' };
+    shell('Học liệu', 'Study materials', '<p class="shp__note">Đang tải…</p>', 'm');
+    call('GET', '/materials?subject=' + encodeURIComponent(q.subject) + '&grade=' + encodeURIComponent(q.grade)).then((r) => {
+      if (!r.ok) { shell('Học liệu', 'Study materials', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p>', 'm'); return; }
+      const chip = (k, l) => '<button type="button" class="soc__f' + (q.subject === k ? ' is-on' : '') + '" data-mat-subj="' + k + '">' + l + '</button>';
+      const by = {}; (r.items || []).forEach((x) => { (by[x.subject] = by[x.subject] || []).push(x); });
+      const card = (x) => '<li class="soc__mi"><a href="#/hoc-lieu/' + x.id + '"><span class="soc__mk">' + (x.kind === 'link' ? '🔗' : '📄') + '</span><span class="soc__mt"><b>' + esc(x.title) + '</b><small>' + (x.grade ? 'Lớp ' + x.grade : 'Chung') + ' · ' + esc(x.nick) + ' · ' + ago(x.updated_at) + '</small></span></a></li>';
+      const groups = Object.keys(MSUBJ).filter((k) => by[k]).map((k) => '<section class="adm__box"><h2 class="hm-sub"><span class="vi">' + MSUBJ[k][1] + ' ' + MSUBJ[k][0] + '</span><span class="en" lang="en">' + by[k].length + ' học liệu</span></h2><ul class="soc__ml">' + by[k].map(card).join('') + '</ul></section>').join('');
+      const tools = r.can ? '<section class="adm__box"><div class="soc__tools"><details data-mat-new><summary class="btn btn--primary btn--sm">+ Đăng học liệu</summary>' + matForm() + '</details><a class="btn btn--ghost btn--sm" href="#/cuoc-thi">🏁 Tạo cuộc thi</a></div></section>' : '';
+      shell('Học liệu', 'Study materials', tools + '<div class="soc__filters">' + chip('', 'Tất cả') + Object.keys(MSUBJ).map((k) => chip(k, MSUBJ[k][1] + ' ' + MSUBJ[k][0])).join('') +
+        '<select data-mat-grade aria-label="Lớp"><option value="">Mọi lớp</option>' + [6, 7, 8, 9].map((g) => '<option value="' + g + '"' + (String(q.grade) === String(g) ? ' selected' : '') + '>Lớp ' + g + '</option>').join('') + '</select></div>' +
+        (groups || '<p class="shp__note">Chưa có học liệu nào' + (q.subject || q.grade ? ' trong mục này' : '') + '.' + (r.can ? ' Hãy đăng học liệu đầu tiên!' : ' Thầy cô sẽ đăng thêm.') + '</p>'), 'm');
+      document.querySelectorAll('[data-mat-subj]').forEach((b) => { b.onclick = () => matList({ subject: b.dataset.matSubj, grade: q.grade }); });
+      $('[data-mat-grade]').onchange = (e) => matList({ subject: q.subject, grade: e.target.value });
+      bindMatForm(null, (id) => { window.location.hash = '#/hoc-lieu/' + id; });
+    });
+  }
+  function matView(id) {
+    if (!gate('Học liệu', 'Study materials', 'm')) return;
+    shell('Học liệu', 'Study materials', '<p class="shp__note">Đang tải…</p>', 'm');
+    call('GET', '/material?id=' + id).then((r) => {
+      if (!r.ok) { shell('Học liệu', 'Study materials', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p><p><a href="#/hoc-lieu">← Học liệu</a></p>', 'm'); return; }
+      const m = r.item, sj = MSUBJ[m.subject] || MSUBJ.khac;
+      const link = m.kind === 'link' && m.url ? '<p><a class="btn btn--primary" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Mở liên kết ↗</a> <small class="soc__host">' + esc((/^https?:\/\/([^\/]+)/i.exec(m.url) || [])[1] || '') + '</small></p><p class="shp__note">Liên kết dẫn tới trang bên ngoài EduVerse. Chỉ mở khi bạn tin tưởng trang đó.</p>' : '';
+      shell('Học liệu', 'Study materials', '<p><a class="btn btn--ghost btn--sm" href="#/hoc-lieu">← Học liệu</a></p><article class="adm__box soc__mat"><p class="soc__badges"><span>' + sj[1] + ' ' + sj[0] + '</span><span>' + (m.grade ? 'Lớp ' + m.grade : 'Chung') + '</span></p><h2>' + esc(m.title) + '</h2><p><small>' + esc(m.nick) + ' · cập nhật ' + ago(m.updated_at) + '</small></p>' + link + '<div class="soc__body">' + fmtBody(m.body) + '</div>' +
+        (m.can ? '<p class="soc__act"><button type="button" class="btn btn--ghost btn--sm" data-mat-edit>Sửa</button><button type="button" class="btn btn--sm adm__del" data-mat-del>Xoá</button></p><div data-mat-editor hidden>' + matForm(m) + '</div>' : '') + '</article>', 'm');
+      if (!m.can) return;
+      $('[data-mat-edit]').onclick = () => { $('[data-mat-editor]').hidden = false; };
+      $('[data-mat-del]').onclick = () => { if (window.confirm('Xoá học liệu này?')) call('POST', '/material/delete', { id: Number(id) }).then((z) => { if (z.ok) window.location.hash = '#/hoc-lieu'; else H.toast(z.error || 'Không xoá được.'); }); };
+      bindMatForm(id, () => matView(id));
+    });
+  }
+
   function render(parts, helpers) {
     H = helpers; stopAll();
-    if (parts[0] === 'cuoc-thi') { if (parts[1]) contestRoom(parts[1]); else contestList(); }
+    if (parts[0] === 'hoc-lieu') { if (parts[1]) matView(parts[1]); else matList(); }
+    else if (parts[0] === 'cuoc-thi') { if (parts[1]) contestRoom(parts[1]); else contestList(); }
     else if (parts[1]) forumPost(parts[1]); else forumList();
   }
   window.Social = { render: render, stop: stopAll };
