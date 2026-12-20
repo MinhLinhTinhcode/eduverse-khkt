@@ -44,7 +44,9 @@
     const ls = (g.topics || []).reduce((a, t) => a.concat(t.lessons), []).filter((l) => l.content && D.lessons[l.content]);
     return [ls.filter((l) => { const b = P.best(l.content); return !!(b && b['cuoi-tiet']); }).length, ls.length || 999];
   };
+  const firstLesson = () => { const D = window.TEXTBOOK, P = window.Practice; if (!D || !P) return [0, 1]; return [Object.keys(D.lessons || {}).some((k) => { const b = P.best(k); return !!(b && b['cuoi-tiet']); }) ? 1 : 0, 1]; };
   const ACH = [
+    { id: 'first', ico: '👣', vi: 'Bước đầu tiên', hint: 'Hoàn thành bài học đầu tiên', av: ['👟', 'Giày chạy'], hue: null, plate: null, prog: firstLesson },
     { id: 'tin9', ico: '💻', vi: 'Thạc sĩ Tin học', hint: 'Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], hue: 12, plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
     { id: 'run50', ico: '🎯', vi: 'Bách phát bách trúng', hint: 'Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], prog: () => [Math.min(st().best, 50), 50] },
     { id: 'toan9', ico: '📐', vi: 'Nhà toán học', hint: 'Hoàn thành toàn bộ sách Toán 9', av: ['🧮', 'Bàn tính'], hue: 14, plate: ['checker', 'Ca-rô chuyển động'], prog: () => bookOf('toan-9') },
@@ -151,6 +153,18 @@
     if (e > s.seen) { const d = e - s.seen; s.seen = e; save(s); toast('🪙 +' + d + ' xu · số dư ' + balance()); refresh(); }
     else if (e < s.seen) { s.seen = e; save(s); }
   }
+  /* Thanh kinh nghiệm ở trang chủ: chạy đầy rồi quay về 0 khi lên cấp */
+  let xbBusy = false;
+  function xpBar() {
+    const bar = document.querySelector('[data-xpb]'); if (!bar || xbBusy) return;
+    const x = breakdown().rawXp, lv = Math.floor(x / 100) + 1, pc = x % 100, old = Number(bar.dataset.lv) || lv;
+    const fill = bar.querySelector('.xpb__t i'), L = bar.querySelector('.xpb__l b'), R = bar.querySelector('.xpb__r b');
+    const set = () => { fill.style.width = pc + '%'; L.textContent = lv; R.textContent = pc; bar.dataset.lv = lv; };
+    if (lv > old) {
+      xbBusy = true; fill.style.width = '100%'; bar.classList.add('is-up');
+      window.setTimeout(() => { fill.style.transition = 'none'; fill.style.width = '0%'; void fill.offsetWidth; fill.style.transition = ''; set(); bar.classList.remove('is-up'); xbBusy = false; }, 900);
+    } else set();
+  }
   function refresh() { document.querySelectorAll('[data-coin-bal]').forEach((el) => { el.textContent = balance(); }); }
 
   function buy(id) {
@@ -167,7 +181,7 @@
     s.run = ok ? s.run + 1 : 0; if (s.run > s.best) s.best = s.run;
     save(s); window.setTimeout(notify, 80);
   });
-  document.addEventListener('sgk:progress', () => window.setTimeout(() => { xpFloat(); notify(); }, 60));
+  document.addEventListener('sgk:progress', () => window.setTimeout(() => { xpFloat(); notify(); xpBar(); }, 60));
   document.addEventListener('sgk:srs', (e) => { try { const h = new Date().getHours(); if (e.detail && e.detail.ok && h < 4) unlockHidden('owl'); } catch (x) { /* bỏ qua */ } });
   window.setTimeout(xpFloat, 400);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') notify(); });

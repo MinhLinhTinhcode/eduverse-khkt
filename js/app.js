@@ -1050,6 +1050,7 @@
         '</section>' +
         '<div class="hm4__stats">' +
           '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + sm.xp + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li>' + (window.Coins ? '<li class="coin"><a href="#/cua-hang"><b data-coin-bal>' + window.Coins.balance() + '</b><span>🪙 xu</span></a></li>' : '') + '</ul>' +
+          '<div class="xpb" data-xpb data-lv="' + sm.level + '" aria-label="Thanh kinh nghiệm"><span class="xpb__l">Cấp <b>' + sm.level + '</b></span><span class="xpb__t"><i style="width:' + (sm.xp % 100) + '%"></i></span><span class="xpb__r"><b>' + (sm.xp % 100) + '</b>/100 XP</span></div>' +
           '<ol class="hm3-week" aria-label="Tuần này">' + week + '</ol>' +
         '</div>' +
         path +
