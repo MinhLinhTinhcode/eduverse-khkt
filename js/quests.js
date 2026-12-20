@@ -33,6 +33,35 @@
     quick: { ico: '⚡', vi: 'Trả lời đúng 3 câu ở “Làm bài nhanh”', goal: 3, ctr: 'quick' },
     rain: { ico: '🌧️', vi: 'Chơi “Mưa thuật ngữ”', goal: 1, ctr: 'rain' }
   };
+  /* Nhiệm vụ tuần: đếm từ thứ Hai, +30 XP mỗi nhiệm vụ */
+  const WPOOL = [
+    { id: 'w-days', ico: '📅', vi: 'Học ít nhất 5 ngày trong tuần', goal: 5, ctr: 'days' },
+    { id: 'w-rev', ico: '🧠', vi: 'Ôn 60 lượt thuật ngữ', goal: 60, ctr: 'reviews' },
+    { id: 'w-test', ico: '📝', vi: 'Làm 5 bài tập trắc nghiệm', goal: 5, ctr: 'tests' },
+    { id: 'w-game', ico: '🎮', vi: 'Chơi 8 trò chơi', goal: 8, ctr: 'games' }
+  ];
+  const WREWARD = 30, KW = 'sgk.wquests';
+  const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function wstate() {
+    const w = read(KW, null), k = weekKey();
+    if (w && w.w === k) return w;
+    return { w: k, c: { days: 0, reviews: 0, tests: 0, games: 0 }, last: '', done: {} };
+  }
+  const wcur = (w, x) => Math.min(w.c[x.ctr] || 0, x.goal);
+  function wbump(field) {
+    const w = wstate();
+    if (field) w.c[field] = (w.c[field] || 0) + 1;
+    if (w.last !== ymd()) { w.last = ymd(); w.c.days = (w.c.days || 0) + 1; }
+    const gained = [];
+    WPOOL.forEach((x) => { if (!w.done[x.id] && wcur(w, x) >= x.goal) { w.done[x.id] = true; gained.push(x); } });
+    write(KW, w);
+    if (gained.length) {
+      P.award(WREWARD * gained.length);
+      if (window.Coins && window.Coins.addBonus) window.Coins.addBonus(10 * gained.length);
+      toast('Xong nhiệm vụ tuần: ' + gained.map((x) => x.vi).join(', ') + '. +' + WREWARD * gained.length + ' XP');
+    }
+  }
+
   const ROTATE = ['game', 'test', 'quick', 'rain'];
   const todayIds = () => { const n = dayNo(); return ['review', ROTATE[n % 4], ROTATE[(n + 2) % 4]]; };
 
@@ -78,6 +107,7 @@
   function bump(field) {
     const q = state();
     q.c[field] = (q.c[field] || 0) + 1;
+    wbump(field);
     const gained = [];
     todayIds().forEach((id) => { if (!q.done[id] && cur(q, id) >= POOL[id].goal) { q.done[id] = true; gained.push(id); } });
     saveState(q);
@@ -104,11 +134,16 @@
       return '<li class="qs__i' + (done ? ' is-done' : '') + '"><span class="qs__ico" aria-hidden="true">' + (done ? '✔' : x.ico) + '</span><span class="qs__t">' + esc(x.vi) +
         '<span class="qs__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + x.goal + '" aria-valuenow="' + c + '"><i style="width:' + (c / x.goal * 100) + '%"></i></span></span><span class="qs__n">' + c + '/' + x.goal + '</span></li>';
     }).join('');
+    const w = wstate(), wl = WPOOL.map((x) => {
+      const c = wcur(w, x), done = !!w.done[x.id];
+      return '<li class="qs__i' + (done ? ' is-done' : '') + '"><span class="qs__ico" aria-hidden="true">' + (done ? '✔' : x.ico) + '</span><span class="qs__t">' + esc(x.vi) +
+        '<span class="qs__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + x.goal + '" aria-valuenow="' + c + '"><i style="width:' + (c / x.goal * 100) + '%"></i></span></span><span class="qs__n">' + c + '/' + x.goal + '</span></li>';
+    }).join('');
     const n = BADGES.filter((b) => have[b.id]).length;
     const badges = BADGES.map((b) => have[b.id]
       ? '<li class="bd is-on" title="' + esc(b.vi + ' (' + have[b.id] + ')') + '"><span aria-hidden="true">' + b.ico + '</span><small>' + esc(b.vi) + '</small></li>'
       : '<li class="bd" title="Chưa mở: ' + esc(b.need) + '"><span aria-hidden="true">🔒</span><small>' + esc(b.vi) + '</small></li>').join('');
-    return '<ul class="qs">' + list + '</ul><p class="qs__h">Huy hiệu <b>' + n + '/' + BADGES.length + '</b></p><ul class="bds">' + badges + '</ul>';
+    return '<ul class="qs">' + list + '</ul><p class="qs__wk">Nhiệm vụ tuần <b>+' + WREWARD + ' XP · +10 xu</b></p><ul class="qs">' + wl + '</ul><p class="qs__h">Huy hiệu <b>' + n + '/' + BADGES.length + '</b></p><ul class="bds">' + badges + '</ul>';
   }
   function refresh() { const box = $('[data-quests]'); if (box) box.innerHTML = inner(); }
   function side() {
