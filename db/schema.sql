@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
   plate        TEXT,
   frame        TEXT,
   last_seen    INTEGER,                     -- lần hoạt động gần nhất (ms), để hiện chấm online
-  is_admin     INTEGER NOT NULL DEFAULT 0,   -- 1 = quản trị viên (tạo giáo viên, sửa tài khoản)
+  is_admin     INTEGER NOT NULL DEFAULT 0,   -- 1 = admin, 2 = dev, 3 = chủ (cấp bậc quản trị)
   salt         TEXT    NOT NULL,            -- muối ngẫu nhiên cho PIN
   pin_hash     TEXT    NOT NULL,            -- PBKDF2-SHA256, không lưu PIN rõ
   nick         TEXT,                        -- biệt danh hiện trên bảng xếp hạng
