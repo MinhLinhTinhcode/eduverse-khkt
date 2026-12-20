@@ -110,7 +110,7 @@
 
   function contestRoom(id) {
     if (!gate('Phòng thi', 'Contest room', 'c')) return;
-    if (window.Guard) window.Guard.exam(document.body, { leaveText: ' Hãy giữ nguyên màn hình trong lúc thi.', alive: () => (window.location.hash || '').indexOf('#/cuoc-thi/') === 0 });
+    if (window.Guard) window.Guard.exam(document.body, { kind: 'cuộc thi', ref: 'phòng ' + id, done: () => !!document.querySelector('.soc__end'), leaveText: ' Hãy giữ nguyên màn hình trong lúc thi.', alive: () => (window.location.hash || '').indexOf('#/cuoc-thi/') === 0 });
     let st = null, off = 0, chosen = {}, sig = '', joinedSent = false, finished = false, busy = false;
     const key = () => id + ':' + (st ? st.phase + ':' + st.qi + ':' + (chosen[st.qi] != null ? 1 : 0) : '');
     const board = (list) => '<ol class="soc__bd">' + list.map((x, i) => '<li class="' + (x.me ? 'is-me' : '') + '"><span class="soc__rk">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</span>' + av(x, 'soc__av--s') + '<b>' + esc(x.nick) + '</b><span class="soc__sc">' + x.score + '</span></li>').join('') + '</ol>';

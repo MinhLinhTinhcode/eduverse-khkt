@@ -20,6 +20,11 @@
   };
   document.addEventListener('keydown', (e) => { if (BAD(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
 
+  /* Toàn trang (như OLM, FSEL): không sao chép, không bôi đen, không chuột phải ngoài ô nhập. */
+  const typing_ = (t) => !!(t && t.closest && t.closest('input,textarea,[contenteditable="true"],select'));
+  ['copy', 'cut', 'dragstart', 'selectstart', 'contextmenu'].forEach((ev) => document.addEventListener(ev, (e) => { if (!typing_(e.target)) { e.preventDefault(); if (ev === 'copy' || ev === 'cut') toast('Nội dung trên EduVerse không cho sao chép.'); } }, true));
+  document.addEventListener('keydown', (e) => { const k = String(e.key || '').toLowerCase(); if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 's', 'p'].indexOf(k) >= 0 && !typing_(e.target)) { e.preventDefault(); } }, true);
+  const report = (kind, ref, why) => { try { if (window.Cloud && window.Cloud.enabled && window.Cloud.enabled() && window.Auth && window.Auth.user && window.Auth.user()) window.Cloud.call('POST', '/cheat/report', { kind: kind || 'khac', ref: String(ref || '').slice(0, 80), why: String(why || '').slice(0, 120) }); } catch (x) { /* bỏ qua */ } };
   let cur = null;
   const toast = (t) => { const n = document.createElement('div'); n.className = 'gd__toast'; n.setAttribute('role', 'alert'); n.textContent = t; document.body.appendChild(n); window.setTimeout(() => n.remove(), 4200); };
   const stopExam = () => {
@@ -41,6 +46,7 @@
     const left = (why) => {
       if (!cur || leaving || locked) return; leaving = 1;
       window.setTimeout(() => { leaving = 0; }, 800);
+      report(opt.kind, opt.ref, why);
       if (opt.onViolation) { try { opt.onViolation(why); } catch (x) { /* bỏ qua */ } }
       const U = window.Auth && window.Auth.user && window.Auth.user();
       if (opt.relock === false || !U || !window.Auth.checkPin) { toast(why + (opt.leaveText || ' Bài làm bị xoá, bạn phải làm lại từ đầu.')); if (opt.onLeave) opt.onLeave(why); return; }
@@ -55,11 +61,13 @@
     on(document, 'visibilitychange', () => { if (document.hidden) left('Bạn đã rời khỏi màn hình làm bài.'); });
     on(window, 'blur', () => { if (!document.hasFocus() && !(document.activeElement && document.activeElement.tagName === 'IFRAME')) left('Cửa sổ làm bài mất tiêu điểm.'); });
     const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    let lastDone = false;
     const tm = window.setInterval(() => {
+      try { lastDone = !!(opt.done && opt.done()); } catch (x) { /* bỏ qua */ }
       if (!touch && (window.outerWidth - window.innerWidth > 220 || window.outerHeight - window.innerHeight > 260)) left('Phát hiện công cụ nhà phát triển (F12) đang mở.');
       if (!document.getElementById('main') || (opt.alive && !opt.alive())) stopExam();
     }, 1000);
-    on(window, 'hashchange', stopExam);
+    on(window, 'hashchange', () => { if (!lastDone && cur && !locked) report(opt.kind, opt.ref, 'Thoát khỏi trang làm bài giữa chừng.'); stopExam(); });
     let fs = 0;
     if (!touch && document.fullscreenEnabled && opt.fullscreen !== false) {
       on(document, 'pointerdown', () => { if (!fs && !document.fullscreenElement && !locked) { const p = document.documentElement.requestFullscreen(); if (p && p.then) p.then(() => { fs = 1; }, () => {}); } }, true);
@@ -93,5 +101,5 @@
     if (!quiet) btn.textContent = lab + ' (' + n + ')';
   }
 
-  window.Guard = { exam: exam, stop: stopExam, typing: typing, cooldown: cooldown, toast: toast };
+  window.Guard = { report: report, exam: exam, stop: stopExam, typing: typing, cooldown: cooldown, toast: toast };
 })();

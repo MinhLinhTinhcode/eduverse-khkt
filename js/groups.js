@@ -91,6 +91,7 @@
       else inner = overview(r, g, boss, off);
       shell(g.name, 'Study group', head + inner);
       wire(r, g, boss, study);
+      if (!tab && boss && !study) alerts(g);
       if (tab === 'chat') chat(g);
       if (tab === 'bai-tap') taskForm(g);
     });
@@ -105,7 +106,7 @@
       const chip = (c) => { const n = Date.now() + off, end = c.start_at + c.nq * c.qsec * 1000; return n < c.start_at ? '<span class="soc__chip is-soon">Sắp diễn ra · ' + clock(c.start_at) + '</span>' : n < end ? '<span class="soc__chip is-live">Đang diễn ra</span>' : '<span class="soc__chip">Đã kết thúc</span>'; };
       const cts = r.contests.map((c) => '<li class="soc__ci"><div><b>' + esc(c.title) + '</b><small>' + c.nq + ' câu · ' + c.qsec + ' giây/câu</small></div>' + chip(c) + '<a class="btn btn--sm btn--primary" href="#/cuoc-thi/' + c.id + '">Vào phòng</a></li>').join('');
       const posts = r.posts.map((p) => '<li class="grp__post"><p>' + multi(p.body) + '</p><small>' + ago(p.created_at) + '</small>' + (boss ? ' <button type="button" class="soc__x" data-pdel="' + p.id + '">Xoá</button>' : '') + '</li>').join('');
-      return '<div class="grp__cols"><div><section class="adm__box"><h2 class="hm-sub"><span class="vi">Bảng xếp hạng nhóm</span><span class="en" lang="en">XP</span></h2><div class="grp__rank">' + (rows || '<p class="shp__note">Chưa có thành viên.</p>') + '</div></section></div>' +
+      return (seeReal ? '<section class="adm__box grp__alerts" data-alerts><h2 class="hm-sub"><span class="vi">⚠ Cảnh báo gian lận</span><span class="en" lang="en">Cheating alerts</span></h2><p class="shp__note">Đang tải…</p></section>' : '') + '<div class="grp__cols"><div><section class="adm__box"><h2 class="hm-sub"><span class="vi">Bảng xếp hạng nhóm</span><span class="en" lang="en">XP</span></h2><div class="grp__rank">' + (rows || '<p class="shp__note">Chưa có thành viên.</p>') + '</div></section></div>' +
         '<div><section class="adm__box"><h2 class="hm-sub"><span class="vi">Thông báo</span></h2>' +
         (boss ? '<form class="grp__pf" data-post autocomplete="off"><textarea name="body" rows="2" maxlength="1500" placeholder="Viết thông báo cho cả nhóm…" required></textarea><button type="submit" class="btn btn--primary btn--sm">Đăng</button></form><p class="adm__msg" data-pm role="status"></p>' : '') +
         '<ul class="grp__posts">' + (posts || '<li class="shp__note">Chưa có thông báo nào.</li>') + '</ul></section>' +
@@ -172,6 +173,15 @@
     load();
   }
 
+  function alerts(g) {
+    const box = $('[data-alerts]'); if (!box) return;
+    call('GET', '/group/alerts?id=' + g.id).then((r) => {
+      const b = $('[data-alerts]'); if (!b) return;
+      const rows = r.ok ? r.events.map((e) => '<li><b>' + esc(e.real || e.nick) + '</b> <small>(' + esc(e.nick) + ')</small> · ' + esc(e.kind) + (e.ref ? ' “' + esc(e.ref) + '”' : '') + '<br><span class="grp__why">' + esc(e.why) + '</span> <small>' + ago(e.at) + '</small></li>').join('') : '';
+      b.innerHTML = '<h2 class="hm-sub"><span class="vi">⚠ Cảnh báo gian lận</span><span class="en" lang="en">' + (r.ok ? r.events.length : 0) + ' gần đây</span></h2><p class="auth__hint">Khi học sinh trong lớp rời màn hình, thoát trang làm bài, thoát toàn màn hình hoặc mở F12 lúc đang làm bài, hệ thống ghi lại ở đây.</p><ul class="grp__alist">' + (rows || '<li class="shp__note">Chưa có cảnh báo nào.</li>') + '</ul>';
+    });
+  }
+
   function editDlg(g, done) {
     const d = document.createElement('dialog'); d.className = 'rkmodal adm__dlg';
     d.innerHTML = '<form class="adm__edit" autocomplete="off"><h3>Sửa nhóm</h3><label>Tên nhóm<input name="name" maxlength="40" required value="' + esc(g.name) + '"></label><label>Giới thiệu nhóm<textarea name="about" rows="4" maxlength="400">' + esc(g.about || '') + '</textarea></label>' +
@@ -225,7 +235,7 @@
       const del = $('[data-tdel]'); if (del) del.onclick = () => { if (window.confirm('Xoá bài tập này và kết quả của mọi người?')) call('POST', '/group/task/delete', { id: t.id }).then((z) => { if (z.ok) window.location.hash = linkOf(t.group_id, 'bai-tap'); }); };
       const f = $('[data-tk-do]'); if (!f) return;
       if (!t.closed) call('POST', '/group/task/start', { id: t.id });
-      if (window.Guard) window.Guard.exam(f, { onViolation: () => call('POST', '/group/task/leave', { id: t.id }), onLeave: () => { if (!$('[data-tk-do]')) return; f.reset(); f.hidden = true; window.scrollTo(0, 0); }, onRestart: () => { load(); }, alive: () => alive('#/bai-nhom/') && !!$('[data-tk-do]') && !$('[data-again]') });
+      if (window.Guard) window.Guard.exam(f, { kind: 'bài tập nhóm', ref: t.title, done: () => !!$('[data-again]'), onViolation: () => call('POST', '/group/task/leave', { id: t.id }), onLeave: () => { if (!$('[data-tk-do]')) return; f.reset(); f.hidden = true; window.scrollTo(0, 0); }, onRestart: () => { load(); }, alive: () => alive('#/bai-nhom/') && !!$('[data-tk-do]') && !$('[data-again]') });
       f.onsubmit = (e) => {
         e.preventDefault();
         const ans = t.questions.map((q, i) => { const c = f.querySelector('input[name="q' + i + '"]:checked'); return c ? Number(c.value) : -1; });
