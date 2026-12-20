@@ -110,6 +110,7 @@
 
   function contestRoom(id) {
     if (!gate('Phòng thi', 'Contest room', 'c')) return;
+    if (window.Guard) window.Guard.exam(document.body, { leaveText: ' Hãy giữ nguyên màn hình trong lúc thi.', alive: () => (window.location.hash || '').indexOf('#/cuoc-thi/') === 0 });
     let st = null, off = 0, chosen = {}, sig = '', joinedSent = false, finished = false, busy = false;
     const key = () => id + ':' + (st ? st.phase + ':' + st.qi + ':' + (chosen[st.qi] != null ? 1 : 0) : '');
     const board = (list) => '<ol class="soc__bd">' + list.map((x, i) => '<li class="' + (x.me ? 'is-me' : '') + '"><span class="soc__rk">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</span>' + av(x, 'soc__av--s') + '<b>' + esc(x.nick) + '</b><span class="soc__sc">' + x.score + '</span></li>').join('') + '</ol>';
@@ -320,7 +321,9 @@
     ['ct_join', '🎟️', 'Thí sinh', 'Hoàn thành 1 cuộc thi'], ['ct_5', '🔥', 'Chiến binh', 'Tham gia 5 cuộc thi'], ['ct_15', '⚔️', 'Dũng sĩ', 'Tham gia 15 cuộc thi'],
     ['ct_top3', '🥉', 'Top 3', 'Vào top 3 một cuộc thi (từ 3 người)'], ['ct_win', '🏆', 'Quán quân', 'Đứng nhất một cuộc thi'], ['ct_perfect', '💯', 'Điểm tuyệt đối', 'Đúng hết mọi câu trong một cuộc thi'],
     ['pvp_first', '🤺', 'Tay đấu mới', 'Hoàn thành 1 trận thách đấu'], ['pvp_w1', '🥊', 'Thắng trận đầu', 'Thắng 1 trận thách đấu'], ['pvp_w5', '🛡️', 'Đấu sĩ', 'Thắng 5 trận thách đấu'], ['pvp_w10', '👑', 'Huyền thoại PvP', 'Thắng 10 trận thách đấu'],
-    ['grp_join', '👥', 'Thành viên nhóm', 'Vào một nhóm học']
+    ['grp_join', '👥', 'Thành viên nhóm', 'Vào một nhóm học'],
+    ['grp_make', '🏗️', 'Người lập nhóm', 'Tự tạo một nhóm học tập'],
+    ['grp_task', '📝', 'Chăm bài nhóm', 'Nộp một bài tập nhóm']
   ];
   const CB = {
     list: BADGE_LIST,

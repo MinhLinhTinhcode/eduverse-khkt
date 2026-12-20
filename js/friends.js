@@ -209,13 +209,13 @@
       const inp = $('[data-dm-in]');
       if (inp) {
         const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(120, inp.scrollHeight) + 'px'; };
-        inp.oninput = grow;
+        inp.oninput = grow; if (window.Guard) window.Guard.typing(inp);
         inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('[data-dm-form]').requestSubmit(); } };
         $('[data-dm-eb]').onclick = () => { const t = $('[data-dm-emo]'); t.hidden = !t.hidden; };
         $('[data-dm-emo]').onclick = (e) => { const b = e.target.closest('[data-emo]'); if (b) { inp.value += b.dataset.emo; inp.focus(); } };
         $('[data-dm-form]').onsubmit = (e) => {
           e.preventDefault(); const text = inp.value.trim(); if (!text) return; inp.value = ''; grow(); $('[data-dm-emo]').hidden = true;
-          call('POST', '/dm/send', { to: peer.username, body: text }).then((r) => { if (!r.ok) { toast(r.error || 'Không gửi được.'); inp.value = text; return; } append([r.message]); });
+          call('POST', '/dm/send', { to: peer.username, body: text }).then((r) => { if (!r.ok) { toast(r.error || 'Không gửi được.'); inp.value = text; return; } append([r.message]); if (window.Guard) window.Guard.cooldown($('[data-dm-form] button[type=submit]'), 10, true); });
         };
         inp.focus();
       }
