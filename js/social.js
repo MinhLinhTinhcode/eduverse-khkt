@@ -1,0 +1,238 @@
+/* ==========================================================================
+   CUỘC THI THỜI GIAN THỰC VÀ DIỄN ĐÀN
+   --------------------------------------------------------------------------
+   - Cuộc thi: giáo viên/quản trị viên tạo (gõ câu hỏi hoặc lấy ngẫu nhiên từ ngân hàng
+     câu hỏi của sách). Đồng hồ do MÁY CHỦ giữ: tới giờ là tự chạy từng câu, máy học sinh
+     hỏi lại máy chủ mỗi ~2 giây để lấy câu hiện tại và bảng điểm. Đáp án đúng chỉ được
+     gửi sau khi hết giờ câu đó. Điểm: đúng được 100 + tối đa 50 điểm thưởng tốc độ.
+   - Diễn đàn: bài viết và bình luận; mỗi người thích mỗi bình luận đúng một lần
+     (máy chủ chặn bằng khoá chính, không tự thích bình luận của mình). Có bảng xếp
+     hạng theo lượt thích. Chỉ hiện biệt danh, không hiện họ tên.
+   Chỉ dùng được khi đã bật ☁ và đăng nhập tài khoản.
+   ========================================================================== */
+(function () {
+  'use strict';
+  let H = null, stopFns = [];
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const multi = (s) => esc(s).replace(/\n/g, '<br>');
+  const me = () => (window.Auth && window.Auth.user && window.Auth.user()) || null;
+  const isTeacher = () => { const u = me(); return !!(u && (u.role === 'teacher' || u.admin)); };
+  const call = (m, p, b) => window.Cloud.call(m, p, b);
+  const hueOf = (h) => (window.Coins && window.Coins.hueCss[h]) || '#1f46d0';
+  const av = (u, cls) => '<span class="soc__av ' + (cls || '') + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '" style="background:' + hueOf(u.hue) + '" aria-hidden="true">' + esc(u.avatar || String(u.nick || '?').trim().charAt(0).toUpperCase()) + '</span>';
+  const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const ago = (t) => { const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước'; if (s < 86400) return Math.floor(s / 3600) + ' giờ trước'; return Math.floor(s / 86400) + ' ngày trước'; };
+  const clock = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
+  const stopAll = () => { stopFns.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); stopFns = []; };
+  const every = (fn, ms) => { const id = window.setInterval(fn, ms); stopFns.push(() => window.clearInterval(id)); return id; };
+
+  function shell(title, en, inner, tabs) {
+    H.app.innerHTML = H.nav(null) + '<main id="main" class="shop soc"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(title) + '</span></nav>' +
+      '<h1 class="lessons__title"><span class="vi">' + esc(title) + '</span><span class="en" lang="en">' + esc(en) + '</span></h1>' +
+      '<p class="soc__tabs"><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a></p></header>' + inner + '</main>';
+    window.scrollTo(0, 0);
+  }
+  function gate(title, en, tabs) {
+    if (!me()) { shell(title, en, '<p class="shp__note">Hãy đăng nhập tài khoản để dùng tính năng này.</p>', tabs); return false; }
+    if (!window.Cloud || !window.Cloud.enabled()) { shell(title, en, '<p class="shp__note">Tính năng này cần đám mây. Bấm nút ☁ ở góc trái dưới và đăng nhập đám mây bằng tài khoản của bạn.</p>', tabs); return false; }
+    return true;
+  }
+  const alive = (prefix) => (window.location.hash || '').indexOf(prefix) === 0;
+
+  /* ======================================================================
+     CUỘC THI
+     ====================================================================== */
+  const bankItems = () => {
+    const D = window.TEXTBOOK, F = window.TextbookFmt, out = [];
+    if (!D || !F) return out;
+    Object.keys(D.lessons || {}).forEach((k) => {
+      const c = D.lessons[k]; if (!c || !c.pages) return;
+      const subj = (/^[a-z]+/.exec(k) || ['khac'])[0];
+      c.pages.forEach((p) => (p.blocks || []).forEach((b) => { if (b.t === 'quiz') (b.items || []).forEach((q) => {
+        if (!q.options || q.options.length < 2 || q.options.length > 4 || typeof q.answer !== 'number') return;
+        out.push({ subj: subj, q: F.plain(q.vi), o: q.options.map((o) => F.plain(o.vi)), a: q.answer });
+      }); }));
+    });
+    return out;
+  };
+  const SUBJ = { tin: 'Tin học', toan: 'Toán', khtn: 'KHTN', khac: 'Khác' };
+  const line = (q) => [q.q].concat(q.o).concat(['ABCD'[q.a]]).map((x) => String(x).replace(/\|/g, '/').replace(/\s+/g, ' ').trim()).join(' | ');
+  function parseQs(text) {
+    const qs = [];
+    String(text || '').split('\n').forEach((ln) => {
+      const p = ln.split('|').map((x) => x.trim()); if (p.length < 4) return;
+      const ans = p.pop().toUpperCase(), a = 'ABCD'.indexOf(ans) >= 0 ? 'ABCD'.indexOf(ans) : (Number(ans) - 1);
+      const q = p.shift(); if (!q || p.length < 2 || p.length > 4 || !(a >= 0 && a < p.length)) return;
+      qs.push({ q: q, o: p, a: a });
+    });
+    return qs;
+  }
+
+  function contestList() {
+    if (!gate('Cuộc thi', 'Live contest', 'c')) return;
+    shell('Cuộc thi', 'Live contest', '<p class="shp__note">Đang tải…</p>', 'c');
+    call('GET', '/contests').then((r) => {
+      if (!r.ok) { shell('Cuộc thi', 'Live contest', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p>', 'c'); return; }
+      const off = r.now - Date.now();
+      const chip = (c) => { const n = Date.now() + off, end = c.start_at + c.nq * c.qsec * 1000; return n < c.start_at ? '<span class="soc__chip is-soon">Sắp diễn ra · ' + clock(c.start_at) + '</span>' : n < end ? '<span class="soc__chip is-live">● Đang diễn ra</span>' : '<span class="soc__chip">Đã kết thúc</span>'; };
+      const rows = (r.contests || []).map((c) => '<li class="soc__ci"><div><b>' + esc(c.title) + '</b><small>' + c.nq + ' câu · ' + c.qsec + ' giây/câu · ' + c.players + ' người chơi</small></div>' + chip(c) + '<a class="btn btn--sm btn--primary" href="#/cuoc-thi/' + c.id + '">Vào phòng</a></li>').join('');
+      const subjOpts = Object.keys(bankItems().reduce((m, q) => { m[q.subj] = 1; return m; }, {})).map((k) => '<option value="' + k + '">' + esc(SUBJ[k] || k) + '</option>').join('');
+      const create = isTeacher() ? '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tạo cuộc thi</span></h2><form class="soc__new" data-soc-new autocomplete="off">' +
+        '<label>Tên cuộc thi<input name="title" maxlength="80" required></label>' +
+        '<div class="soc__row"><label>Giây mỗi câu<select name="qsec"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option></select></label><label>Bắt đầu sau (phút)<input name="in_min" type="number" min="1" max="1440" value="2"></label></div>' +
+        '<div class="soc__row soc__bank"><label>Lấy từ ngân hàng câu hỏi<select name="subj"><option value="">Tất cả môn</option>' + subjOpts + '</select></label><label>Số câu<input name="n" type="number" min="3" max="40" value="10"></label><button type="button" class="btn btn--ghost" data-soc-bank>🎲 Lấy ngẫu nhiên</button></div>' +
+        '<label>Câu hỏi (mỗi dòng một câu: <code>Câu hỏi | A | B | C | D | đáp án đúng (A-D)</code>)<textarea name="qs" rows="8" placeholder="Thủ đô của Việt Nam là? | Hà Nội | Huế | Đà Nẵng | Cần Thơ | A"></textarea></label>' +
+        '<p class="adm__msg" data-soc-msg role="status"></p><button type="submit" class="btn btn--primary">Tạo cuộc thi</button></form></section>' : '';
+      shell('Cuộc thi', 'Live contest', create + '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Các cuộc thi</span></h2><ul class="soc__cl">' + (rows || '<li class="shp__note">Chưa có cuộc thi nào.</li>') + '</ul></section>', 'c');
+      const f = $('[data-soc-new]'); if (!f) return;
+      const say = (t, bad) => { const m = $('[data-soc-msg]'); m.textContent = t; m.className = 'adm__msg' + (bad ? ' is-bad' : ''); };
+      $('[data-soc-bank]').onclick = () => {
+        const subj = f.elements.subj.value, n = Math.max(3, Math.min(40, Number(f.elements.n.value) || 10));
+        const pool = bankItems().filter((q) => !subj || q.subj === subj);
+        if (pool.length < 3) { say('Ngân hàng chưa có đủ câu hỏi.', true); return; }
+        for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+        f.elements.qs.value = pool.slice(0, n).map(line).join('\n'); say('Đã lấy ' + Math.min(n, pool.length) + ' câu ngẫu nhiên. Bạn có thể sửa trước khi tạo.');
+      };
+      f.onsubmit = (e) => {
+        e.preventDefault(); const qs = parseQs(f.elements.qs.value);
+        if (qs.length < 3) { say('Cần ít nhất 3 câu đúng định dạng (đang đọc được ' + qs.length + ' câu).', true); return; }
+        call('POST', '/contests', { title: f.elements.title.value, qsec: Number(f.elements.qsec.value), in_min: Number(f.elements.in_min.value), questions: qs }).then((x) => {
+          if (!x.ok) { say(x.error || 'Không tạo được.', true); return; }
+          window.location.hash = '#/cuoc-thi/' + x.id;
+        });
+      };
+    });
+  }
+
+  function contestRoom(id) {
+    if (!gate('Phòng thi', 'Contest room', 'c')) return;
+    let st = null, off = 0, chosen = {}, sig = '', joinedSent = false, finished = false, busy = false;
+    const key = () => id + ':' + (st ? st.phase + ':' + st.qi + ':' + (chosen[st.qi] != null ? 1 : 0) : '');
+    const board = (list) => '<ol class="soc__bd">' + list.map((x, i) => '<li class="' + (x.me ? 'is-me' : '') + '"><span class="soc__rk">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</span>' + av(x, 'soc__av--s') + '<b>' + esc(x.nick) + '</b><span class="soc__sc">' + x.score + '</span></li>').join('') + '</ol>';
+    function paintBoard() {
+      const b = $('[data-room-board]'); if (!b || !st) return;
+      b.innerHTML = '<h3>Bảng điểm trực tiếp <small>' + st.players + ' người chơi</small></h3>' + (st.board.length ? board(st.board) : '<p class="shp__note">Chưa có ai vào phòng.</p>') +
+        (st.me.rank && st.me.rank > 15 ? '<p class="soc__me">Hạng của bạn: <b>' + st.me.rank + '</b> · ' + st.me.score + ' điểm</p>' : '');
+    }
+    function paintTimer() {
+      if (!st || st.phase === 'ended') return;
+      const now = Date.now() + off, t = $('[data-room-timer]'), bar = $('[data-room-bar]');
+      if (st.phase === 'lobby') { if (t) t.textContent = mmss(st.start_at - now); }
+      else { const left = st.q_end - now; if (t) t.textContent = mmss(left); if (bar) bar.style.width = Math.max(0, Math.min(100, left / (st.qsec * 1000) * 100)) + '%'; if (left <= 0 && !busy) { busy = true; window.setTimeout(() => { busy = false; poll(); }, 350); } }
+    }
+    function paint() {
+      const body = $('[data-room]'); if (!body || !st) return;
+      let h = '';
+      if (st.phase === 'lobby') {
+        h = '<div class="soc__card soc__lobby"><p class="soc__big">Bắt đầu sau <b data-room-timer>' + mmss(st.start_at - (Date.now() + off)) + '</b></p><p>' + st.nq + ' câu · ' + st.qsec + ' giây mỗi câu · bắt đầu lúc ' + clock(st.start_at) + '</p><p class="shp__note">Giữ trang này mở. Khi tới giờ, câu hỏi sẽ tự hiện cho mọi người cùng lúc. Trả lời đúng và nhanh được nhiều điểm hơn.</p></div>';
+      } else if (st.phase === 'live') {
+        const my = chosen[st.qi] != null ? chosen[st.qi] : ((st.me.answers.find((a) => a.qi === st.qi) || {}).choice);
+        const rv = st.reveal ? '<p class="soc__rv ' + (st.reveal.ok ? 'is-ok' : 'is-bad') + '">Câu trước: ' + (st.reveal.choice == null ? 'bạn chưa trả lời' : st.reveal.ok ? 'ĐÚNG +' + st.reveal.pts + ' điểm' : 'sai') + ' · đáp án đúng: <b>' + 'ABCD'[st.reveal.a] + '. ' + esc(st.reveal.o[st.reveal.a]) + '</b></p>' : '';
+        h = rv + '<div class="soc__card"><div class="soc__qh"><span>Câu ' + (st.qi + 1) + '/' + st.nq + '</span><b class="soc__t" data-room-timer></b></div><div class="soc__tb"><i data-room-bar></i></div><p class="soc__q">' + esc(st.q.q) + '</p><div class="soc__opts">' +
+          st.q.o.map((o, i) => '<button type="button" class="soc__o soc__o--' + i + (my === i ? ' is-pick' : '') + '" data-room-pick="' + i + '"' + (my != null ? ' disabled' : '') + '><b>' + 'ABCD'[i] + '</b><span>' + esc(o) + '</span></button>').join('') + '</div>' +
+          (my != null ? '<p class="soc__wait">Đã chọn ' + 'ABCD'[my] + '. Chờ hết giờ để xem đáp án…</p>' : '') + '</div>';
+      } else {
+        const top = st.board.slice(0, 3), podium = top.map((x, i) => '<div class="soc__pd soc__pd--' + i + '">' + av(x, 'soc__av--l') + '<b>' + esc(x.nick) + '</b><span>' + x.score + ' điểm</span><i>' + ['🥇', '🥈', '🥉'][i] + '</i></div>').join('');
+        h = '<div class="soc__card soc__end"><h2>Cuộc thi đã kết thúc</h2><div class="soc__pod">' + podium + '</div><p class="soc__big">Bạn: hạng <b>' + (st.me.rank || '—') + '</b> · <b>' + st.me.score + '</b> điểm · đúng <b>' + st.me.correct + '/' + st.nq + '</b></p></div>' +
+          '<details class="soc__rev"><summary>Xem lại đáp án</summary><ol>' + (st.review || []).map((q) => '<li><p><b>' + esc(q.q) + '</b></p><ul>' + q.o.map((o, i) => '<li class="' + (i === q.a ? 'is-ok' : (i === q.choice ? 'is-bad' : '')) + '">' + 'ABCD'[i] + '. ' + esc(o) + (i === q.a ? ' ✔' : '') + (i === q.choice && i !== q.a ? ' ✘ (bạn chọn)' : '') + '</li>').join('') + '</ul></li>').join('') + '</ol></details>';
+      }
+      body.innerHTML = h; paintTimer();
+    }
+    function frame() {
+      shell(st.title, 'Contest room', '<div class="soc__room"><div data-room></div><aside class="soc__side" data-room-board></aside></div><p><a class="btn btn--ghost btn--sm" href="#/cuoc-thi">← Danh sách cuộc thi</a>' + (st.manage ? ' <button type="button" class="btn btn--sm adm__del" data-room-del>Xoá cuộc thi</button>' : '') + '</p>', 'c');
+    }
+    function finish() {
+      if (finished || st.phase !== 'ended') return; finished = true;
+      try {
+        const k = 'sgk.contest.' + id;
+        if (!window.localStorage.getItem(k) && st.me.answers.length) { window.localStorage.setItem(k, '1'); const xp = 10 + 5 * st.me.correct; if (window.Practice && window.Practice.award) window.Practice.award(xp); if (window.Fx) { if (st.me.rank && st.me.rank <= 3) window.Fx.confetti(120, 50, 40); window.Fx.xp(xp); } }
+      } catch (e) { /* bỏ qua */ }
+    }
+    function poll() {
+      if (!alive('#/cuoc-thi/')) { stopAll(); return; }
+      call('GET', '/contest?id=' + id).then((r) => {
+        if (!alive('#/cuoc-thi/')) return;
+        if (!r.ok) { shell('Phòng thi', 'Contest room', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p>', 'c'); stopAll(); return; }
+        const first = !st; st = r; off = r.now - Date.now();
+        if (first) frame();
+        if (!r.joined && r.phase !== 'ended' && !joinedSent) { joinedSent = true; call('POST', '/contest/join', { id: Number(id) }); }
+        const s = key(); if (s !== sig || first) { sig = s; paint(); }
+        paintBoard(); finish();
+      });
+    }
+    H.app.innerHTML = H.nav(null) + '<main id="main" class="shop soc"><p class="shp__note">Đang vào phòng…</p></main>';
+    if (!window.__socBound) {
+      window.__socBound = true;
+      document.addEventListener('click', (e) => {
+        const p = e.target.closest && e.target.closest('[data-room-pick]'); if (p && window.__socPick) { window.__socPick(Number(p.dataset.roomPick)); return; }
+        const d = e.target.closest && e.target.closest('[data-room-del]'); if (d && window.__socDel) window.__socDel();
+      });
+    }
+    window.__socPick = (i) => {
+      if (!st || st.phase !== 'live' || chosen[st.qi] != null) return;
+      const qi = st.qi; chosen[qi] = i; sig = ''; paint();
+      call('POST', '/contest/answer', { id: Number(id), qi: qi, choice: i }).then((r) => { if (!r.ok) { chosen[qi] = null; H.toast(r.error || 'Không gửi được đáp án.'); poll(); } });
+    };
+    window.__socDel = () => { if (!window.confirm('Xoá cuộc thi này cùng toàn bộ điểm?')) return; call('POST', '/contest/delete', { id: Number(id) }).then((r) => { if (r.ok) window.location.hash = '#/cuoc-thi'; else H.toast(r.error || 'Không xoá được.'); }); };
+    stopAll(); poll(); every(poll, 2000); every(paintTimer, 250);
+  }
+
+  /* ======================================================================
+     DIỄN ĐÀN
+     ====================================================================== */
+  function forumList() {
+    if (!gate('Diễn đàn', 'Forum', 'f')) return;
+    shell('Diễn đàn', 'Forum', '<p class="shp__note">Đang tải…</p>', 'f');
+    Promise.all([call('GET', '/forum/posts'), call('GET', '/forum/ranking')]).then((x) => {
+      const r = x[0], k = x[1];
+      if (!r.ok) { shell('Diễn đàn', 'Forum', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p>', 'f'); return; }
+      const rows = (r.posts || []).map((p) => '<li class="soc__pi">' + av(p) + '<div><a href="#/dien-dan/' + p.id + '"><b>' + esc(p.title) + '</b></a><small>' + esc(p.nick) + ' · ' + ago(p.created_at) + '</small></div><span class="soc__st">💬 ' + p.ccount + ' · ❤ ' + p.likes + '</span></li>').join('');
+      const rk = k.ok ? '<aside class="adm__box soc__rank"><h2 class="hm-sub"><span class="vi">Xếp hạng lượt thích</span></h2>' + ((k.users || []).length ? '<ol class="soc__bd">' + k.users.map((u, i) => '<li><span class="soc__rk">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</span>' + av(u, 'soc__av--s') + '<b>' + esc(u.nick) + '</b><span class="soc__sc">❤ ' + u.likes + '</span></li>').join('') + '</ol>' : '<p class="shp__note">Chưa có lượt thích nào. Hãy bình luận hay để được thích!</p>') +
+        ((k.comments || []).length ? '<h3>Bình luận được thích nhất</h3><ul class="soc__top">' + k.comments.slice(0, 5).map((c) => '<li><a href="#/dien-dan/' + c.post_id + '">“' + esc(c.body.length > 70 ? c.body.slice(0, 70) + '…' : c.body) + '”</a><small>' + esc(c.nick) + ' · ❤ ' + c.likes + '</small></li>').join('') + '</ul>' : '') + '</aside>' : '';
+      shell('Diễn đàn', 'Forum', '<div class="soc__forum"><div><section class="adm__box"><h2 class="hm-sub"><span class="vi">Đăng bài mới</span></h2><form class="soc__new" data-forum-new autocomplete="off"><label>Tiêu đề<input name="title" maxlength="100" required></label><label>Nội dung<textarea name="body" rows="4" maxlength="2000" required></textarea></label><p class="adm__msg" data-forum-msg role="status"></p><button type="submit" class="btn btn--primary">Đăng bài</button></form></section>' +
+        '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Bài mới nhất</span></h2><ul class="soc__pl">' + (rows || '<li class="shp__note">Chưa có bài nào. Hãy là người đầu tiên!</li>') + '</ul></section></div>' + rk + '</div>', 'f');
+      const f = $('[data-forum-new]');
+      f.onsubmit = (e) => {
+        e.preventDefault(); const m = $('[data-forum-msg]');
+        call('POST', '/forum/post', { title: f.elements.title.value, body: f.elements.body.value }).then((z) => { if (!z.ok) { m.textContent = z.error || 'Không đăng được.'; m.className = 'adm__msg is-bad'; return; } window.location.hash = '#/dien-dan/' + z.id; });
+      };
+    });
+  }
+
+  function forumPost(id) {
+    if (!gate('Diễn đàn', 'Forum', 'f')) return;
+    shell('Diễn đàn', 'Forum', '<p class="shp__note">Đang tải…</p>', 'f');
+    let data = null;
+    const draw = () => {
+      const d = data, p = d.post;
+      const cm = d.comments.map((c) => '<li class="soc__cm" data-cm="' + c.id + '">' + av(c) + '<div class="soc__cb"><p class="soc__ch"><b>' + esc(c.nick) + '</b>' + (c.teacher ? '<i class="soc__gv">GV</i>' : '') + '<small>' + ago(c.created_at) + '</small></p><p>' + multi(c.body) + '</p>' +
+        '<p class="soc__ca"><button type="button" class="soc__like' + (c.liked ? ' is-on' : '') + '" data-like="' + c.id + '"' + (c.liked || c.mine ? ' disabled' : '') + ' title="' + (c.mine ? 'Bạn không thể thích bình luận của mình' : c.liked ? 'Bạn đã thích bình luận này' : 'Thích bình luận này (mỗi người chỉ thích một lần)') + '">❤ <span data-lk>' + c.likes + '</span></button>' +
+        ((c.mine || d.mod) ? '<button type="button" class="soc__x" data-del-c="' + c.id + '">Xoá</button>' : '') + '</p></div></li>').join('');
+      const body = '<p><a class="btn btn--ghost btn--sm" href="#/dien-dan">← Diễn đàn</a></p><article class="adm__box soc__post"><div class="soc__ph">' + av(p, 'soc__av--l') + '<div><h2>' + esc(p.title) + '</h2><small>' + esc(p.nick) + (p.teacher ? ' <i class="soc__gv">GV</i>' : '') + ' · ' + ago(p.created_at) + '</small></div></div><p>' + multi(p.body) + '</p>' + ((p.mine || d.mod) ? '<p><button type="button" class="soc__x" data-del-p>Xoá bài</button></p>' : '') + '</article>' +
+        '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Bình luận (' + d.comments.length + ')</span></h2><ul class="soc__cl2">' + (cm || '<li class="shp__note">Chưa có bình luận.</li>') + '</ul>' +
+        '<form class="soc__new" data-cm-new autocomplete="off"><label>Viết bình luận<textarea name="body" rows="3" maxlength="1000" required></textarea></label><p class="adm__msg" data-cm-msg role="status"></p><button type="submit" class="btn btn--primary">Gửi bình luận</button></form></section>';
+      shell('Diễn đàn', 'Forum', body, 'f');
+      const f = $('[data-cm-new]');
+      f.onsubmit = (e) => { e.preventDefault(); call('POST', '/forum/comment', { post_id: Number(id), body: f.elements.body.value }).then((z) => { if (!z.ok) { const m = $('[data-cm-msg]'); m.textContent = z.error || 'Không gửi được.'; m.className = 'adm__msg is-bad'; return; } load(); }); };
+      $('.soc').addEventListener('click', (e) => {
+        const l = e.target.closest('[data-like]');
+        if (l && !l.disabled) { l.disabled = true; call('POST', '/forum/like', { comment_id: Number(l.dataset.like) }).then((z) => { if (!z.ok) { H.toast(z.error || 'Không thích được.'); l.disabled = false; return; } l.classList.add('is-on'); l.querySelector('[data-lk]').textContent = z.likes; l.title = 'Bạn đã thích bình luận này'; }); return; }
+        const dc = e.target.closest('[data-del-c]');
+        if (dc) { if (window.confirm('Xoá bình luận này?')) call('POST', '/forum/delete', { kind: 'comment', id: Number(dc.dataset.delC) }).then((z) => { if (z.ok) load(); else H.toast(z.error || 'Không xoá được.'); }); return; }
+        if (e.target.closest('[data-del-p]') && window.confirm('Xoá cả bài viết và mọi bình luận?')) call('POST', '/forum/delete', { kind: 'post', id: Number(id) }).then((z) => { if (z.ok) window.location.hash = '#/dien-dan'; else H.toast(z.error || 'Không xoá được.'); });
+      });
+    };
+    function load() {
+      call('GET', '/forum/post?id=' + id).then((r) => { if (!r.ok) { shell('Diễn đàn', 'Forum', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p><p><a href="#/dien-dan">← Diễn đàn</a></p>', 'f'); return; } data = r; draw(); });
+    }
+    load();
+  }
+
+  function render(parts, helpers) {
+    H = helpers; stopAll();
+    if (parts[0] === 'cuoc-thi') { if (parts[1]) contestRoom(parts[1]); else contestList(); }
+    else if (parts[1]) forumPost(parts[1]); else forumList();
+  }
+  window.Social = { render: render, stop: stopAll };
+})();

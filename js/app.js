@@ -1058,7 +1058,7 @@
         games +
         '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
       '</div>' +
-      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + quests +
+      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span><small>Thi trực tiếp, xếp hạng ngay</small></a><a href="#/dien-dan"><b>💬</b><span>Diễn đàn</span><small>Hỏi đáp, thích bình luận</small></a></div>' + quests +
         '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
         ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b><small>Tạo tài khoản giáo viên, chỉnh tài khoản</small></a>' : '') +
         '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
@@ -1382,6 +1382,7 @@
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'quan-tri') { renderAdmin(); return; }
+    if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
     if (grp) { renderLevel(grp); return; }
