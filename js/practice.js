@@ -365,6 +365,14 @@
   }
 
   function runMode(host, ctx) {
+    if (window.Guard && !RUNNERS[ctx.mode]) {
+      /* Bài kiểm tra: rời màn hình thì xoá bài và phải làm lại từ đầu (sau khi nhập lại mật khẩu). */
+      const again = () => { if (document.body.contains(host)) { host.innerHTML = ''; runMode2(host, ctx); } };
+      window.Guard.exam(host, { onLeave: () => { host.innerHTML = '<p class="prac__intro">Bài làm đã bị xoá vì bạn rời màn hình.</p>'; }, onRestart: again, fullscreen: false, alive: () => document.body.contains(host) && !host.querySelector('[data-retry]') });
+    }
+    runMode2(host, ctx);
+  }
+  function runMode2(host, ctx) {
     if (RUNNERS[ctx.mode]) RUNNERS[ctx.mode](host, ctx);
     else if (ctx.mode === 've-nha') runHomework(host, ctx);
     else runSteps(host, ctx);

@@ -474,6 +474,6 @@
     user: () => current, isLoggedIn: () => !!current, users: listUsers,
     register: register, login: login, logout: logout,
     exportToken: exportToken, importToken: importToken, changePin: changePin, update: updateUser, level: () => (current ? levelOf(current.username) : 0),
-    chip: chip, loginButton: loginButton, open: open, notice: notice
+    chip: chip, loginButton: loginButton, open: open, notice: notice, checkPin: (p) => (current ? checkPin(p) : { ok: true })
   };
 })();

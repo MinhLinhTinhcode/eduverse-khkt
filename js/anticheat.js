@@ -5,9 +5,10 @@
    là rào cản làm khó việc gian lận, không thể ngăn tuyệt đối. Phần chấm điểm vẫn
    nằm ở máy chủ nên không thể sửa điểm từ trình duyệt.
    • Cả trang: chặn F12, Ctrl+Shift+I/J/C, Ctrl+U.
-   • Guard.exam(vùng, {onLeave}): chế độ làm bài, cấm sao chép / bôi đen / dán / chuột phải
-     / in, và khi rời màn hình (đổi tab, thu nhỏ, mở công cụ nhà phát triển) thì gọi onLeave
-     để làm lại từ đầu.
+   • Guard.exam(vùng, {onLeave, onRestart, onViolation}): chế độ làm bài, cấm sao chép / bôi đen / dán /
+     chuột phải / in, bắt toàn màn hình (máy tính). Khi rời màn hình (đổi tab, thu nhỏ, thoát toàn
+     màn hình, mở công cụ nhà phát triển) thì xoá bài làm (onLeave), khoá màn hình bằng ô nhập lại
+     mật khẩu tài khoản, nhập đúng mới làm lại từ đầu (onRestart).
    • Guard.typing(ô nhập, {max}): chặn dán và chặn gõ quá 100 từ/phút (≈ 8,3 kí tự/giây).
    • Guard.cooldown(nút, giây): đếm ngược giữa hai lần gửi.
    ========================================================================== */
@@ -36,12 +37,20 @@
     ['copy', 'cut', 'paste', 'dragstart', 'selectstart', 'contextmenu'].forEach((ev) => on(document, ev, (e) => { e.preventDefault(); if (ev === 'copy' || ev === 'paste' || ev === 'cut') toast('Đang làm bài: không được sao chép hoặc dán.'); }, true));
     on(document, 'keydown', (e) => { const k = String(e.key || '').toLowerCase(); if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'v', 'a', 'p', 's'].indexOf(k) >= 0) { e.preventDefault(); toast('Đang làm bài: phím tắt này bị tắt.'); } }, true);
     on(window, 'beforeprint', (e) => { e.preventDefault(); });
-    let leaving = 0;
+    let leaving = 0, locked = 0;
     const left = (why) => {
-      if (!cur || leaving) return; leaving = 1;
+      if (!cur || leaving || locked) return; leaving = 1;
       window.setTimeout(() => { leaving = 0; }, 800);
-      toast(why + (opt.leaveText || ' Bài làm bị xoá, bạn phải làm lại từ đầu.'));
-      if (opt.onLeave) opt.onLeave(why);
+      if (opt.onViolation) { try { opt.onViolation(why); } catch (x) { /* bỏ qua */ } }
+      const U = window.Auth && window.Auth.user && window.Auth.user();
+      if (opt.relock === false || !U || !window.Auth.checkPin) { toast(why + (opt.leaveText || ' Bài làm bị xoá, bạn phải làm lại từ đầu.')); if (opt.onLeave) opt.onLeave(why); return; }
+      /* Khoá màn hình: che hết nội dung và bắt nhập lại mật khẩu tài khoản rồi mới làm lại từ đầu. */
+      locked = 1; if (opt.onLeave) opt.onLeave(why);
+      const ov = document.createElement('div'); ov.className = 'gd__lock'; ov.setAttribute('role', 'alertdialog'); ov.setAttribute('aria-modal', 'true');
+      ov.innerHTML = '<form class="gd__card" autocomplete="off"><h2>🔒 Bạn đã rời màn hình làm bài</h2><p>' + why + ' Bài làm đã bị xoá. Hãy nhập mật khẩu tài khoản <b>' + String(U.nick || U.name || U.username || '').replace(/[<>&]/g, '') + '</b> để làm lại từ đầu.</p><input type="password" name="pw" placeholder="Mật khẩu tài khoản" autocomplete="current-password" required><p class="gd__err" role="alert"></p><button type="submit" class="btn btn--primary">Mở khoá và làm lại</button></form>';
+      document.body.appendChild(ov); off.push(() => ov.remove());
+      const inp = ov.querySelector('input'); window.setTimeout(() => inp.focus(), 50);
+      ov.querySelector('form').onsubmit = (e) => { e.preventDefault(); const r = window.Auth.checkPin(inp.value); if (!r.ok) { ov.querySelector('.gd__err').textContent = r.error || 'Mật khẩu chưa đúng.'; inp.value = ''; inp.focus(); return; } ov.remove(); locked = 0; if (opt.onRestart) opt.onRestart(); };
     };
     on(document, 'visibilitychange', () => { if (document.hidden) left('Bạn đã rời khỏi màn hình làm bài.'); });
     on(window, 'blur', () => { if (!document.hasFocus() && !(document.activeElement && document.activeElement.tagName === 'IFRAME')) left('Cửa sổ làm bài mất tiêu điểm.'); });
@@ -51,6 +60,12 @@
       if (!document.getElementById('main') || (opt.alive && !opt.alive())) stopExam();
     }, 1000);
     on(window, 'hashchange', stopExam);
+    let fs = 0;
+    if (!touch && document.fullscreenEnabled && opt.fullscreen !== false) {
+      on(document, 'pointerdown', () => { if (!fs && !document.fullscreenElement && !locked) { const p = document.documentElement.requestFullscreen(); if (p && p.then) p.then(() => { fs = 1; }, () => {}); } }, true);
+      on(document, 'fullscreenchange', () => { if (fs && !document.fullscreenElement) { fs = 0; left('Bạn đã thoát chế độ toàn màn hình.'); } });
+    }
+    off.push(() => { fs = 0; if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); });
     cur = { off: off, tm: tm };
     return stopExam;
   }
