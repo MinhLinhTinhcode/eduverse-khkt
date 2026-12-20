@@ -33,9 +33,11 @@
       '<p class="soc__tabs"><a href="#/hoc-lieu" class="' + (tabs === 'm' ? 'is-on' : '') + '">📚 Học liệu</a><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a><a href="#/nhom">👥 Nhóm</a></p></header>' + inner + '</main>';
     window.scrollTo(0, 0);
   }
+  const VCARD = '<a class="soc__vocab" href="#/tu-vung-toan"><b>📐</b><span><b>Từ vựng Toán song ngữ</b><small>Hơn 1.100 thuật ngữ Việt – Anh, lớp 6–9, có nghe phát âm và kiểm tra nhanh</small></span></a>';
   function gate(title, en, tabs) {
-    if (!me()) { shell(title, en, '<p class="shp__note">Hãy đăng nhập tài khoản để dùng tính năng này.</p>', tabs); return false; }
-    if (!window.Cloud || !window.Cloud.enabled()) { shell(title, en, '<p class="shp__note">Tính năng này cần đám mây. Bấm nút ☁ ở góc trái dưới và đăng nhập đám mây bằng tài khoản của bạn.</p>', tabs); return false; }
+    const vc = tabs === 'm' ? VCARD : '';
+    if (!me()) { shell(title, en, vc + '<p class="shp__note">Hãy đăng nhập tài khoản để dùng tính năng này.</p>', tabs); return false; }
+    if (!window.Cloud || !window.Cloud.enabled()) { shell(title, en, vc + '<p class="shp__note">Tính năng này cần đám mây. Bấm nút ☁ ở góc trái dưới và đăng nhập đám mây bằng tài khoản của bạn.</p>', tabs); return false; }
     return true;
   }
   const alive = (prefix) => (window.location.hash || '').indexOf(prefix) === 0;
@@ -284,7 +286,7 @@
       const card = (x) => '<li class="soc__mi"><a href="#/hoc-lieu/' + x.id + '"><span class="soc__mk">' + (x.kind === 'link' ? '🔗' : '📄') + '</span><span class="soc__mt"><b>' + esc(x.title) + '</b><small>' + (x.grade ? 'Lớp ' + x.grade : 'Chung') + ' · ' + esc(x.nick) + ' · ' + ago(x.updated_at) + '</small></span></a></li>';
       const groups = Object.keys(MSUBJ).filter((k) => by[k]).map((k) => '<section class="adm__box"><h2 class="hm-sub"><span class="vi">' + MSUBJ[k][1] + ' ' + MSUBJ[k][0] + '</span><span class="en" lang="en">' + by[k].length + ' học liệu</span></h2><ul class="soc__ml">' + by[k].map(card).join('') + '</ul></section>').join('');
       const tools = r.can ? '<section class="adm__box"><div class="soc__tools"><details data-mat-new><summary class="btn btn--primary btn--sm">+ Đăng học liệu</summary>' + matForm() + '</details><a class="btn btn--ghost btn--sm" href="#/cuoc-thi">🏁 Tạo cuộc thi</a></div></section>' : '';
-      shell('Học liệu', 'Study materials', '<a class="soc__vocab" href="#/tu-vung-toan"><b>📐</b><span><b>Từ vựng Toán song ngữ</b><small>Hơn 1.100 thuật ngữ Việt – Anh, lớp 6–9, có nghe phát âm và kiểm tra nhanh</small></span></a>' + tools + '<div class="soc__filters">' + chip('', 'Tất cả') + Object.keys(MSUBJ).map((k) => chip(k, MSUBJ[k][1] + ' ' + MSUBJ[k][0])).join('') +
+      shell('Học liệu', 'Study materials', VCARD + tools + '<div class="soc__filters">' + chip('', 'Tất cả') + Object.keys(MSUBJ).map((k) => chip(k, MSUBJ[k][1] + ' ' + MSUBJ[k][0])).join('') +
         '<select data-mat-grade aria-label="Lớp"><option value="">Mọi lớp</option>' + [6, 7, 8, 9].map((g) => '<option value="' + g + '"' + (String(q.grade) === String(g) ? ' selected' : '') + '>Lớp ' + g + '</option>').join('') + '</select></div>' +
         (groups || '<p class="shp__note">Chưa có học liệu nào' + (q.subject || q.grade ? ' trong mục này' : '') + '.' + (r.can ? ' Hãy đăng học liệu đầu tiên!' : ' Thầy cô sẽ đăng thêm.') + '</p>'), 'm');
       document.querySelectorAll('[data-mat-subj]').forEach((b) => { b.onclick = () => matList({ subject: b.dataset.matSubj, grade: q.grade }); });
