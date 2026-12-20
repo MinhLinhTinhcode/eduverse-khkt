@@ -48,7 +48,59 @@
       if (!r || !r.ok) return;
       document.querySelectorAll('[data-fr-badge]').forEach((e) => { e.textContent = r.unread > 99 ? '99+' : r.unread; e.hidden = !r.unread; });
       document.querySelectorAll('[data-fr-req]').forEach((e) => { e.textContent = r.requests; e.hidden = !r.requests; });
+      if (r.pvp || document.querySelector('[data-pv]')) loadPvp();
       document.querySelectorAll('[data-fr-home]').forEach((e) => { const n = r.unread + r.requests; e.textContent = n > 99 ? '99+' : n; e.hidden = !n; });
+    });
+  }
+
+  /* ======================================================================
+     THÁCH ĐẤU 1–1
+     ====================================================================== */
+  const SUBJ_VI = { '': 'Tất cả môn', tin: 'Tin học', toan: 'Toán', khtn: 'KHTN' };
+  function openPvp(peer) {
+    const d = document.createElement('dialog'); d.className = 'rkmodal adm__dlg';
+    d.innerHTML = '<form class="adm__edit" autocomplete="off"><h3>⚔️ Thách đấu ' + esc(peer.nick) + '</h3><p class="auth__hint">10 câu trắc nghiệm, 15 giây mỗi câu. Ai đúng nhiều và nhanh hơn thì thắng. Đối thủ cần nhận lời trong 10 phút.</p>' +
+      '<label>Môn<select name="subj">' + Object.keys(SUBJ_VI).map((k) => '<option value="' + k + '">' + SUBJ_VI[k] + '</option>').join('') + '</select></label>' +
+      '<p class="adm__msg" data-pvm role="status"></p><div class="adm__act"><button type="submit" class="btn btn--primary">Gửi lời thách đấu</button><button type="button" class="btn btn--ghost" data-x>Đóng</button></div></form>';
+    document.body.appendChild(d); d.showModal(); d.addEventListener('close', () => d.remove());
+    d.querySelector('[data-x]').onclick = () => d.close();
+    d.querySelector('form').onsubmit = (e) => {
+      e.preventDefault(); const m = d.querySelector('[data-pvm]');
+      const bank = window.Social && window.Social.bank ? window.Social.bank() : [], sub = e.target.elements.subj.value, pool = bank.filter((q) => !sub || q.subj === sub);
+      if (pool.length < 5) { m.textContent = 'Chưa có đủ câu hỏi cho môn này.'; m.className = 'adm__msg is-bad'; return; }
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      const qs = pool.slice(0, 10).map((q) => ({ q: q.q, o: q.o, a: q.a }));
+      call('POST', '/pvp/challenge', { to: peer.username, questions: qs }).then((z) => {
+        if (!z.ok) { m.textContent = z.error || 'Không gửi được.'; m.className = 'adm__msg is-bad'; return; }
+        d.close(); toast('Đã gửi lời thách đấu. Chờ ' + peer.nick + ' nhận lời nhé!'); waiting[z.id] = 1; loadPvp();
+      });
+    };
+  }
+
+  const waiting = {};
+  let pvTimer = 0;
+  function loadPvp() {
+    if (!window.Cloud || !window.Cloud.enabled || !window.Cloud.enabled() || !me()) return;
+    call('GET', '/pvp/inbox').then((r) => {
+      if (!r || !r.ok) return;
+      let box = document.querySelector('[data-pv]');
+      const here = (id) => (window.location.hash || '').indexOf('#/cuoc-thi/' + id) === 0;
+      const act = r.active.filter((x) => !here(x.id));
+      Object.keys(waiting).forEach((id) => { const a = r.active.find((x) => String(x.id) === id); if (a) { delete waiting[id]; if (!here(a.id)) { toast(a.with.nick + ' đã nhận lời! Vào phòng thi đấu nào.'); window.location.hash = '#/cuoc-thi/' + a.id; } } else if (!r.outgoing.some((x) => String(x.id) === id)) delete waiting[id]; });
+      r.outgoing.forEach((x) => { waiting[x.id] = 1; });
+      const n = r.incoming.length + r.outgoing.length + act.length;
+      if (!n) { if (box) box.remove(); return; }
+      if (!box) { box = document.createElement('aside'); box.className = 'pv'; box.setAttribute('data-pv', ''); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+      box.innerHTML =
+        r.incoming.map((x) => '<div class="pv__c"><span class="pv__i">⚔️</span><p><b>' + esc(x.from.nick) + '</b> thách đấu bạn!<small>' + x.nq + ' câu · 15 giây mỗi câu</small></p><button type="button" class="btn btn--primary btn--sm" data-pv-yes="' + x.id + '">Nhận</button><button type="button" class="btn btn--ghost btn--sm" data-pv-no="' + x.id + '">Từ chối</button></div>').join('') +
+        act.map((x) => '<div class="pv__c is-live"><span class="pv__i">🔥</span><p>Trận với <b>' + esc(x.with.nick) + '</b><small>' + (x.live ? 'Đang diễn ra' : 'Sắp bắt đầu') + '</small></p><a class="btn btn--primary btn--sm" href="#/cuoc-thi/' + x.id + '">Vào phòng</a></div>').join('') +
+        r.outgoing.map((x) => '<div class="pv__c"><span class="pv__i">⏳</span><p>Đang chờ <b>' + esc(x.to.nick) + '</b> nhận lời…</p><button type="button" class="btn btn--ghost btn--sm" data-pv-no="' + x.id + '">Huỷ</button></div>').join('');
+      box.onclick = (e) => {
+        const y = e.target.closest('[data-pv-yes]'), no = e.target.closest('[data-pv-no]');
+        if (y) call('POST', '/pvp/accept', { id: Number(y.dataset.pvYes) }).then((z) => { if (z.ok) { window.location.hash = '#/cuoc-thi/' + z.id; loadPvp(); } else { toast(z.error || 'Không nhận được.'); loadPvp(); } });
+        else if (no) call('POST', '/pvp/decline', { id: Number(no.dataset.pvNo) }).then(() => { delete waiting[no.dataset.pvNo]; loadPvp(); });
+      };
+      window.clearTimeout(pvTimer); pvTimer = window.setTimeout(() => { if (!document.hidden) loadPvp(); else if (document.querySelector('[data-pv]')) pvTimer = window.setTimeout(loadPvp, 6000); }, 4000);
     });
   }
 
@@ -64,7 +116,7 @@
       const u = r.user, st = r.stats, Q = (window.Quests && window.Quests.badges) || [], A = (C() && C().ach) || [];
       const bd = Q.map((b) => st.badges[b.id] ? '<li class="prf__b is-on" title="' + esc(b.vi) + '"><span class="prf__hx">' + b.ico + '</span><small>' + esc(b.vi) + '</small></li>' : '<li class="prf__b"><span class="prf__hx">🔒</span><small>' + esc(b.vi) + '</small></li>').join('');
       const nb = Q.filter((b) => st.badges[b.id]).length, got = A.filter((a) => st.ach.indexOf(a.id) >= 0 && !a.hidden);
-      const act = { friend: '<a class="btn btn--primary" href="#/nhan-tin/' + encodeURIComponent(u.username) + '">💬 Nhắn tin</a><button type="button" class="btn btn--ghost" data-fr-act="remove">Huỷ kết bạn</button>',
+      const act = { friend: '<a class="btn btn--primary" href="#/nhan-tin/' + encodeURIComponent(u.username) + '">💬 Nhắn tin</a><button type="button" class="btn btn--ghost" data-fr-act="pvp">⚔️ Thách đấu</button><button type="button" class="btn btn--ghost" data-fr-act="remove">Huỷ kết bạn</button>',
         none: '<button type="button" class="btn btn--primary" data-fr-act="request">➕ Kết bạn</button>',
         out: '<button type="button" class="btn btn--ghost" data-fr-act="remove">Đã gửi lời mời · Huỷ</button>',
         in: '<button type="button" class="btn btn--primary" data-fr-act="accept">✔ Chấp nhận lời mời</button><button type="button" class="btn btn--ghost" data-fr-act="remove">Từ chối</button>',
@@ -75,8 +127,9 @@
         '<section class="prf__stats"><div class="prf__s s-xp"><span class="prf__si">⭐</span><div><b>' + (u.xp | 0) + '</b><small>Điểm XP</small></div></div><div class="prf__s s-fire"><span class="prf__si">🔥</span><div><b>' + st.streak + '</b><small>Chuỗi dài nhất</small></div></div><div class="prf__s s-ok"><span class="prf__si">📅</span><div><b>' + st.days + '</b><small>Ngày có học</small></div></div><div class="prf__s s-bdg"><span class="prf__si">🎖️</span><div><b>' + nb + '/' + Q.length + '</b><small>Huy hiệu</small></div></div></section>' +
         '<div class="prf__cols"><div><section class="adm__box"><h2 class="hm-sub"><span class="vi">Thanh tên</span></h2>' + plate + '</section><section class="adm__box"><h2 class="hm-sub"><span class="vi">Thành tích</span></h2>' + (got.length ? '<ul class="prf__al">' + got.map((a) => '<li class="prf__a is-got"><span class="prf__ai">' + a.ico + '</span><div><b>' + esc(a.vi) + '</b><small>' + esc(a.hint) + '</small></div></li>').join('') + '</ul>' : '<p class="shp__note">Chưa có thành tích công khai nào.</p>') + '</section></div>' +
         '<div><section class="adm__box"><h2 class="hm-sub"><span class="vi">Bộ sưu tập huy hiệu</span><span class="en" lang="en">' + nb + '/' + Q.length + '</span></h2><ul class="prf__bg">' + bd + '</ul></section>' +
+        '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Huy hiệu thi đấu</span></h2>' + (window.CBadges ? window.CBadges.html(st.cbadges) : '') + '</section>' +
         (r.rel === 'blocked' ? '' : '<p class="shp__note"><button type="button" class="soc__x" data-fr-act="block">🚫 Chặn người này</button></p>') + '</div></div>', null);
-      const run = (act2) => { const path = { request: '/friend/request', accept: '/friend/accept', remove: '/friend/remove', block: '/block', unblock: '/unblock' }[act2];
+      const run = (act2) => { if (act2 === 'pvp') { openPvp(u); return; } const path = { request: '/friend/request', accept: '/friend/accept', remove: '/friend/remove', block: '/block', unblock: '/unblock' }[act2];
         if (act2 === 'block' && !window.confirm('Chặn người này? Hai bạn sẽ không còn là bạn bè và không thấy nhau.')) return;
         call('POST', path, { name: u.username }).then((z) => { if (!z.ok) { toast(z.error || 'Không thực hiện được.'); return; } if (act2 === 'block') { window.location.hash = '#/ban-be'; return; } profile(name); }); };
       document.querySelectorAll('[data-fr-act]').forEach((b) => { b.onclick = () => run(b.dataset.frAct); });
@@ -147,7 +200,7 @@
     }
     function openPeer() {
       const main = $('[data-dm-main]');
-      main.innerHTML = '<header class="dm__hd"><a class="dm__back" href="#/nhan-tin" aria-label="Quay lại">←</a><a class="dm__who" href="' + link(peer) + '"><span class="fr__avw">' + ava(peer, 'fr__av--s') + dot(peer) + '</span><span><b>' + esc(peer.nick) + '</b><small data-dm-st>' + (peer.online ? 'Đang online' : 'Ngoại tuyến') + '</small></span></a></header>' +
+      main.innerHTML = '<header class="dm__hd"><a class="dm__back" href="#/nhan-tin" aria-label="Quay lại">←</a><a class="dm__who" href="' + link(peer) + '"><span class="fr__avw">' + ava(peer, 'fr__av--s') + dot(peer) + '</span><span><b>' + esc(peer.nick) + '</b><small data-dm-st>' + (peer.online ? 'Đang online' : 'Ngoại tuyến') + '</small></span></a>' + (friend ? '<button type="button" class="btn btn--ghost btn--sm dm__pvp" data-dm-pvp>⚔️ Thách đấu</button>' : '') + '</header>' +
         '<div class="dm__msgs" data-dm-msgs></div>' +
         (friend ? '<form class="dm__cmp" data-dm-form autocomplete="off"><div class="dm__emo" data-dm-emo hidden>' + EMO.map((e) => '<button type="button" data-emo="' + e + '">' + e + '</button>').join('') + '</div><button type="button" class="dm__eb" data-dm-eb title="Biểu tượng cảm xúc">😊</button><textarea rows="1" maxlength="500" placeholder="Nhắn cho ' + esc(peer.nick) + '… (Enter để gửi, Shift+Enter xuống dòng)" data-dm-in></textarea><button type="submit" class="dm__send" aria-label="Gửi">➤</button></form>' : '<p class="dm__off">Hai bạn không còn là bạn bè nên không nhắn tin được. <a href="' + link(peer) + '">Xem hồ sơ</a></p>');
       const info = $('[data-dm-info]'); const pl = C() ? C().row({ nick: peer.nick, avatar: peer.avatar, hue: peer.hue, plate: peer.plate, frame: peer.frame, xp: peer.xp }, { tag: 'div' }) : '';
@@ -166,6 +219,7 @@
         };
         inp.focus();
       }
+      const pb = $('[data-dm-pvp]'); if (pb) pb.onclick = () => openPvp(peer);
       $('[data-dm-rm]').onclick = () => { if (window.confirm('Huỷ kết bạn với ' + peer.nick + '?')) call('POST', '/friend/remove', { name: peer.username }).then(() => { window.location.hash = '#/ban-be'; }); };
       $('[data-dm-bl]').onclick = () => { if (window.confirm('Chặn ' + peer.nick + '?')) call('POST', '/block', { name: peer.username }).then(() => { window.location.hash = '#/ban-be'; }); };
       main.onclick = (e) => {
@@ -217,6 +271,6 @@
     window.location.hash = '#/nguoi-dung/' + encodeURIComponent(u);
   });
   window.addEventListener('hashchange', () => window.setTimeout(refreshBadge, 400));
-  window.setInterval(() => { if (!document.hidden) refreshBadge(); }, 25000); window.setTimeout(refreshBadge, 2500);
+  window.setInterval(() => { if (!document.hidden) refreshBadge(); }, 25000); window.setTimeout(refreshBadge, 2500); window.setTimeout(() => { if (window.CBadges) window.CBadges.check(); }, 3500);
   window.Friends = { render: render, refresh: refreshBadge };
 })();

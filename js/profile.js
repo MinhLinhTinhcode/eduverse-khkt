@@ -73,8 +73,17 @@
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">' + (C ? C.ach.filter((a) => C.achGot().indexOf(a.id) >= 0 || C.achDone(a)).length : 0) + '/' + (C ? C.ach.length : 0) + '</span></h2><ul class="prf__al">' + ach + '</ul></section>' +
       '</div><div>' +
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Bộ sưu tập huy hiệu</span><span class="en" lang="en">' + nb + '/' + BG.length + '</span></h2><ul class="prf__bg">' + badges + '</ul></section>' +
+        '<section class="adm__box" data-cb><h2 class="hm-sub"><span class="vi">Huy hiệu thi đấu</span></h2><div data-cb-body>' + (window.CBadges ? window.CBadges.html([]) : '') + '</div><p class="shp__note" data-cb-note></p></section>' +
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Đang dùng</span></h2><p class="shp__note">Thanh tên của bạn trong bảng xếp hạng:</p>' + plate + '<p class="shp__note"><a href="#/cua-hang/vien">Đổi viền</a> · <a href="#/cua-hang/thanh-ten">Đổi thanh tên</a> · <a href="#/cua-hang/avatar">Đổi ảnh đại diện</a></p></section>' +
       '</div></div>');
+    /* Huy hiệu thi đấu do máy chủ trao: tải về rồi vẽ lại */
+    if (window.CBadges && window.Cloud && window.Cloud.enabled && window.Cloud.enabled()) {
+      window.Cloud.call('GET', '/badges').then((r) => {
+        const box = document.querySelector('[data-cb-body]'); if (!box || !r || !r.ok) return;
+        box.innerHTML = window.CBadges.html(r.badges.map((b) => b.code));
+        const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Thách đấu: thắng ' + r.pvp.wins + ' / ' + r.pvp.played + ' trận.';
+      });
+    } else { const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Bật ☁ để nhận huy hiệu từ cuộc thi và thách đấu.'; }
   }
   window.Profile = { render: render };
 })();

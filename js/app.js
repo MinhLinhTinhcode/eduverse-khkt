@@ -913,6 +913,7 @@
       '<span class="brand__name">EduVerse<small class="en" lang="en">Bilingual digital textbook</small></span></a>' +
       '<nav class="gradenav" aria-label="Chọn khối lớp">' + pills + '</nav>' +
       (window.Roles ? window.Roles.switcher() : '') +
+      '<button type="button" class="btn btn--ghost btn--sm theme-btn" data-theme-toggle aria-label="Đổi chế độ sáng hoặc tối" title="Chế độ sáng / tối"><i class="theme-ico" aria-hidden="true"></i></button>' +
       '<button type="button" class="btn btn--ghost btn--sm" data-open-help>' + ICON.help + '<span>Cách dùng</span></button></header>';
   }
 
@@ -1058,7 +1059,7 @@
         games +
         '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
       '</div>' +
-      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span><small>Tài liệu theo môn</small></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span><small>Thi trực tiếp</small></a><a href="#/dien-dan"><b>💬</b><span>Diễn đàn</span><small>Hỏi đáp, trao đổi</small></a><a href="#/ban-be"><b>👥</b><span>Bạn bè</span><small>Kết bạn, lời mời</small><i class="fr__badge" data-fr-req hidden></i></a><a href="#/nhan-tin"><b>💬</b><span>Nhắn tin</span><small>Trò chuyện riêng</small><i class="fr__badge" data-fr-badge hidden></i></a></div>' + quests +
+      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span><small>Tài liệu theo môn</small></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span><small>Thi trực tiếp</small></a><a href="#/dien-dan"><b>💬</b><span>Diễn đàn</span><small>Hỏi đáp, trao đổi</small></a><a href="#/nhom"><b>🎓</b><span>Nhóm học</span><small>Lớp của thầy cô</small></a><a href="#/ban-be"><b>👥</b><span>Bạn bè</span><small>Kết bạn, lời mời</small><i class="fr__badge" data-fr-req hidden></i></a><a href="#/nhan-tin"><b>💬</b><span>Nhắn tin</span><small>Trò chuyện riêng</small><i class="fr__badge" data-fr-badge hidden></i></a></div>' + quests +
         '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
         ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b><small>Tạo tài khoản giáo viên, chỉnh tài khoản</small></a>' : '') +
         '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
@@ -1129,7 +1130,7 @@
         users = r.users || [];
         shell('<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tạo tài khoản giáo viên</span></h2><form class="adm__form" data-adm-new autocomplete="off">' +
           '<label>Họ và tên<input name="name" type="text" maxlength="50" required></label><label>Tên đăng nhập<input name="username" type="text" maxlength="20" autocapitalize="off" spellcheck="false" required></label>' +
-          '<label>PIN (4 số)<input name="pin" type="text" inputmode="numeric" pattern="\\d{4}" maxlength="4" required></label><button type="submit" class="btn btn--primary">Tạo giáo viên</button></form><p class="adm__msg" data-adm-msg role="status"></p></section>' +
+          '<label>Mật khẩu (từ 6 kí tự, có chữ và số)<input name="pin" type="text" minlength="6" maxlength="64" autocomplete="off" required></label><button type="submit" class="btn btn--primary">Tạo giáo viên</button></form><p class="adm__msg" data-adm-msg role="status"></p></section>' +
           '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tài khoản</span><span class="en" lang="en" data-adm-n></span></h2><input class="adm__q" type="search" placeholder="Tìm theo tên hoặc tên đăng nhập" data-adm-q>' +
           '<div class="adm__wrap"><table class="adm__t"><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>XP</th><th>Đăng nhập cuối</th><th></th></tr></thead><tbody data-adm-body></tbody></table></div></section>');
         draw();
@@ -1156,7 +1157,7 @@
         '<label>Màu nền ảnh<select name="hue">' + opt('', '(mặc định)', u.hue) + (C ? C.hueCss.map((c, i) => opt(i, 'Màu ' + (i + 1), u.hue)).join('') : '') + '</select></label>' +
         '<label>Thanh tên<select name="plate">' + opt('', '(không có)', u.plate) + pl.map((i) => opt(i.val, i.vi, u.plate)).join('') + (C ? C.ach.filter((x) => x.plate).map((x) => opt(x.plate[0], x.plate[1] + ' (thành tích)', u.plate)).join('') : '') + opt('rainbow', 'Cầu vồng chảy', u.plate) + '</select></label>' +
         '<label>Viền ảnh<select name="frame">' + opt('', '(không có)', u.frame) + fr.map((i) => opt(i.val, i.vi, u.frame)).join('') + opt('rbneon', 'Neon đôi cầu vồng (đặc biệt)', u.frame) + '</select></label>' +
-        '<label>Đặt lại PIN (bỏ trống nếu giữ nguyên)<input name="pin" type="text" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off"></label>' +
+        '<label>Đặt lại mật khẩu (bỏ trống nếu giữ nguyên)<input name="pin" type="text" minlength="6" maxlength="64" autocomplete="off"></label>' +
         '<p class="adm__msg" data-adm-dmsg role="status"></p><div class="adm__act"><button type="submit" class="btn btn--primary">Lưu</button><button type="button" class="btn btn--ghost" data-adm-close>Đóng</button>' +
         (u.is_admin ? '' : '<button type="button" class="btn btn--sm adm__del" data-adm-del>Xoá tài khoản</button>') + '</div></form>';
       document.body.appendChild(d); d.showModal();
@@ -1180,7 +1181,7 @@
         e.preventDefault();
         window.Cloud.admin('POST', '/create-teacher', { name: f.elements.name.value, username: f.elements.username.value, pin: f.elements.pin.value }).then((r) => {
           if (!r.ok) { msg(r.error || 'Không tạo được.', true); return; }
-          msg('Đã tạo giáo viên @' + f.elements.username.value.toLowerCase() + '. Gửi tên đăng nhập và PIN cho thầy/cô để đăng nhập bằng ☁.'); f.reset(); window.__admReload && window.__admReload();
+          msg('Đã tạo giáo viên @' + f.elements.username.value.toLowerCase() + '. Gửi tên đăng nhập và mật khẩu cho thầy/cô để đăng nhập bằng ☁.'); f.reset(); window.__admReload && window.__admReload();
         });
       });
       document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-adm-edit]'); if (b && window.__admEdit) window.__admEdit(b.dataset.admEdit); });
@@ -1396,6 +1397,7 @@
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'quan-tri') { renderAdmin(); return; }
     if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
+    if (parts[0] === 'nhom' && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
@@ -1448,6 +1450,7 @@
 
     const moreOpen = $('#more');
     if (moreOpen && moreOpen.open && !t.closest('#more')) moreOpen.open = false;
+    if (t.closest('[data-theme-toggle]')) { const dark = document.documentElement.getAttribute('data-theme') !== 'dark'; document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); try { window.localStorage.setItem('eduverse_theme', dark ? 'dark' : 'light'); } catch (er) { /* bỏ qua */ } const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', dark ? '#10152a' : '#1f46d0'); return; }
     if (t.closest('[data-open-help]')) { if (moreOpen) moreOpen.open = false; openHelp(); return; }
     if (t.closest('[data-hint-ok]')) {
       state.hintSeen = true; store.set('hintSeen', true);

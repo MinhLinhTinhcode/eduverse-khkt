@@ -30,7 +30,7 @@
   function shell(title, en, inner, tabs) {
     H.app.innerHTML = H.nav(null) + '<main id="main" class="shop soc"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(title) + '</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">' + esc(title) + '</span><span class="en" lang="en">' + esc(en) + '</span></h1>' +
-      '<p class="soc__tabs"><a href="#/hoc-lieu" class="' + (tabs === 'm' ? 'is-on' : '') + '">📚 Học liệu</a><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a></p></header>' + inner + '</main>';
+      '<p class="soc__tabs"><a href="#/hoc-lieu" class="' + (tabs === 'm' ? 'is-on' : '') + '">📚 Học liệu</a><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a><a href="#/nhom">👥 Nhóm</a></p></header>' + inner + '</main>';
     window.scrollTo(0, 0);
   }
   function gate(title, en, tabs) {
@@ -72,14 +72,17 @@
   function contestList() {
     if (!gate('Cuộc thi', 'Live contest', 'c')) return;
     shell('Cuộc thi', 'Live contest', '<p class="shp__note">Đang tải…</p>', 'c');
-    call('GET', '/contests').then((r) => {
+    Promise.all([call('GET', '/contests'), isTeacher() ? call('GET', '/groups') : Promise.resolve(null)]).then((both) => {
+      const r = both[0], mineG = ((both[1] && both[1].groups) || []).filter((g) => g.mine === 'owner');
+      let preG = ''; try { preG = window.sessionStorage.getItem('eduverse_ct_group') || ''; window.sessionStorage.removeItem('eduverse_ct_group'); } catch (e) { /* bỏ qua */ }
       if (!r.ok) { shell('Cuộc thi', 'Live contest', '<p class="shp__note">' + esc(r.error || 'Không tải được.') + '</p>', 'c'); return; }
       const off = r.now - Date.now();
       const chip = (c) => { const n = Date.now() + off, end = c.start_at + c.nq * c.qsec * 1000; return n < c.start_at ? '<span class="soc__chip is-soon">Sắp diễn ra · ' + clock(c.start_at) + '</span>' : n < end ? '<span class="soc__chip is-live">● Đang diễn ra</span>' : '<span class="soc__chip">Đã kết thúc</span>'; };
-      const rows = (r.contests || []).map((c) => '<li class="soc__ci"><div><b>' + esc(c.title) + '</b><small>' + c.nq + ' câu · ' + c.qsec + ' giây/câu · ' + c.players + ' người chơi</small></div>' + chip(c) + '<a class="btn btn--sm btn--primary" href="#/cuoc-thi/' + c.id + '">Vào phòng</a></li>').join('');
+      const rows = (r.contests || []).map((c) => '<li class="soc__ci"><div><b>' + esc(c.title) + '</b>' + (c.kind === 'group' ? ' <i class="soc__gv">' + esc(c.gname || 'Nhóm') + '</i>' : '') + '<small>' + c.nq + ' câu · ' + c.qsec + ' giây/câu · ' + c.players + ' người chơi</small></div>' + chip(c) + '<a class="btn btn--sm btn--primary" href="#/cuoc-thi/' + c.id + '">Vào phòng</a></li>').join('');
       const subjOpts = Object.keys(bankItems().reduce((m, q) => { m[q.subj] = 1; return m; }, {})).map((k) => '<option value="' + k + '">' + esc(SUBJ[k] || k) + '</option>').join('');
       const create = isTeacher() ? '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tạo cuộc thi</span></h2><form class="soc__new" data-soc-new autocomplete="off">' +
         '<label>Tên cuộc thi<input name="title" maxlength="80" required></label>' +
+        '<label>Dành cho<select name="group"><option value="">Mọi người trên EduVerse</option>' + mineG.map((g) => '<option value="' + g.id + '"' + (String(g.id) === preG ? ' selected' : '') + '>Chỉ nhóm: ' + esc(g.name) + '</option>').join('') + '</select></label>' +
         '<div class="soc__row"><label>Giây mỗi câu<select name="qsec"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option></select></label><label>Bắt đầu sau (phút)<input name="in_min" type="number" min="1" max="1440" value="2"></label></div>' +
         '<div class="soc__row soc__bank"><label>Lấy từ ngân hàng câu hỏi<select name="subj"><option value="">Tất cả môn</option>' + subjOpts + '</select></label><label>Số câu<input name="n" type="number" min="3" max="40" value="10"></label><button type="button" class="btn btn--ghost" data-soc-bank>🎲 Lấy ngẫu nhiên</button></div>' +
         '<label>Câu hỏi (mỗi dòng một câu: <code>Câu hỏi | A | B | C | D | đáp án đúng (A-D)</code>)<textarea name="qs" rows="8" placeholder="Thủ đô của Việt Nam là? | Hà Nội | Huế | Đà Nẵng | Cần Thơ | A"></textarea></label>' +
@@ -97,7 +100,7 @@
       f.onsubmit = (e) => {
         e.preventDefault(); const qs = parseQs(f.elements.qs.value);
         if (qs.length < 3) { say('Cần ít nhất 3 câu đúng định dạng (đang đọc được ' + qs.length + ' câu).', true); return; }
-        call('POST', '/contests', { title: f.elements.title.value, qsec: Number(f.elements.qsec.value), in_min: Number(f.elements.in_min.value), questions: qs }).then((x) => {
+        call('POST', '/contests', { title: f.elements.title.value, qsec: Number(f.elements.qsec.value), in_min: Number(f.elements.in_min.value), questions: qs, group_id: Number(f.elements.group.value) || undefined }).then((x) => {
           if (!x.ok) { say(x.error || 'Không tạo được.', true); return; }
           window.location.hash = '#/cuoc-thi/' + x.id;
         });
@@ -134,20 +137,21 @@
           (my != null ? '<p class="soc__wait">Đã chọn ' + 'ABCD'[my] + '. Chờ hết giờ để xem đáp án…</p>' : '') + '</div>';
       } else {
         const top = st.board.slice(0, 3), podium = top.map((x, i) => '<div class="soc__pd soc__pd--' + i + '">' + av(x, 'soc__av--l') + '<b>' + esc(x.nick) + '</b><span>' + x.score + ' điểm</span><i>' + ['🥇', '🥈', '🥉'][i] + '</i></div>').join('');
-        h = '<div class="soc__card soc__end"><h2>Cuộc thi đã kết thúc</h2><div class="soc__pod">' + podium + '</div><p class="soc__big">Bạn: hạng <b>' + (st.me.rank || '—') + '</b> · <b>' + st.me.score + '</b> điểm · đúng <b>' + st.me.correct + '/' + st.nq + '</b></p></div>' +
+        h = '<div class="soc__card soc__end"><h2>' + (st.kind === 'pvp' ? { win: '🏆 Bạn thắng!', lose: 'Bạn thua rồi, đấu lại nhé!', tie: '🤝 Hoà nhau!' }[st.result || 'tie'] : 'Cuộc thi đã kết thúc') + '</h2><div class="soc__pod">' + podium + '</div><p class="soc__big">Bạn: hạng <b>' + (st.me.rank || '—') + '</b> · <b>' + st.me.score + '</b> điểm · đúng <b>' + st.me.correct + '/' + st.nq + '</b></p></div>' +
           '<details class="soc__rev"><summary>Xem lại đáp án</summary><ol>' + (st.review || []).map((q) => '<li><p><b>' + esc(q.q) + '</b></p><ul>' + q.o.map((o, i) => '<li class="' + (i === q.a ? 'is-ok' : (i === q.choice ? 'is-bad' : '')) + '">' + 'ABCD'[i] + '. ' + esc(o) + (i === q.a ? ' ✔' : '') + (i === q.choice && i !== q.a ? ' ✘ (bạn chọn)' : '') + '</li>').join('') + '</ul></li>').join('') + '</ol></details>';
       }
       body.innerHTML = h; paintTimer();
     }
     function frame() {
-      shell(st.title, 'Contest room', '<div class="soc__room"><div data-room></div><aside class="soc__side" data-room-board></aside></div><p><a class="btn btn--ghost btn--sm" href="#/cuoc-thi">← Danh sách cuộc thi</a>' + (st.manage ? ' <button type="button" class="btn btn--sm adm__del" data-room-del>Xoá cuộc thi</button>' : '') + '</p>', 'c');
+      shell(st.kind === 'pvp' ? '⚔️ Thách đấu' + (st.opp ? ' · ' + st.opp.nick : '') : st.title, 'Contest room', '<div class="soc__room"><div data-room></div><aside class="soc__side" data-room-board></aside></div><p><a class="btn btn--ghost btn--sm" href="' + (st.kind === 'pvp' ? '#/nhan-tin' : '#/cuoc-thi') + '">' + (st.kind === 'pvp' ? '← Nhắn tin' : '← Danh sách cuộc thi') + '</a>' + (st.manage ? ' <button type="button" class="btn btn--sm adm__del" data-room-del>Xoá cuộc thi</button>' : '') + '</p>', 'c');
     }
     function finish() {
       if (finished || st.phase !== 'ended') return; finished = true;
       try {
         const k = 'sgk.contest.' + id;
-        if (!window.localStorage.getItem(k) && st.me.answers.length) { window.localStorage.setItem(k, '1'); const xp = 10 + 5 * st.me.correct; if (window.Practice && window.Practice.award) window.Practice.award(xp); if (window.Fx) { if (st.me.rank && st.me.rank <= 3) window.Fx.confetti(120, 50, 40); window.Fx.xp(xp); } }
+        if (!window.localStorage.getItem(k) && st.me.answers.length) { window.localStorage.setItem(k, '1'); const xp = 10 + 5 * st.me.correct; if (window.Practice && window.Practice.award) window.Practice.award(xp); if (window.Fx) { if ((st.me.rank && st.me.rank <= 3) || st.result === 'win') window.Fx.confetti(120, 50, 40); window.Fx.xp(xp); } }
       } catch (e) { /* bỏ qua */ }
+      window.setTimeout(() => CB.check(), 900);
     }
     function poll() {
       if (!alive('#/cuoc-thi/')) { stopAll(); return; }
@@ -309,5 +313,30 @@
     else if (parts[0] === 'cuoc-thi') { if (parts[1]) contestRoom(parts[1]); else contestList(); }
     else if (parts[1]) forumPost(parts[1]); else forumList();
   }
-  window.Social = { render: render, stop: stopAll };
+  /* ======================================================================
+     HUY HIỆU CUỘC THI / THÁCH ĐẤU / NHÓM (máy chủ trao; ở đây chỉ hiển thị)
+     ====================================================================== */
+  const BADGE_LIST = [
+    ['ct_join', '🎟️', 'Thí sinh', 'Hoàn thành 1 cuộc thi'], ['ct_5', '🔥', 'Chiến binh', 'Tham gia 5 cuộc thi'], ['ct_15', '⚔️', 'Dũng sĩ', 'Tham gia 15 cuộc thi'],
+    ['ct_top3', '🥉', 'Top 3', 'Vào top 3 một cuộc thi (từ 3 người)'], ['ct_win', '🏆', 'Quán quân', 'Đứng nhất một cuộc thi'], ['ct_perfect', '💯', 'Điểm tuyệt đối', 'Đúng hết mọi câu trong một cuộc thi'],
+    ['pvp_first', '🤺', 'Tay đấu mới', 'Hoàn thành 1 trận thách đấu'], ['pvp_w1', '🥊', 'Thắng trận đầu', 'Thắng 1 trận thách đấu'], ['pvp_w5', '🛡️', 'Đấu sĩ', 'Thắng 5 trận thách đấu'], ['pvp_w10', '👑', 'Huyền thoại PvP', 'Thắng 10 trận thách đấu'],
+    ['grp_join', '👥', 'Thành viên nhóm', 'Vào một nhóm học']
+  ];
+  const CB = {
+    list: BADGE_LIST,
+    html: (codes) => { const have = {}; (codes || []).forEach((c) => { have[c] = 1; }); return '<ul class="prf__bg cb__bg">' + BADGE_LIST.map((b) => have[b[0]] ? '<li class="prf__b is-on" title="' + esc(b[3]) + '"><span class="prf__hx">' + b[1] + '</span><small>' + esc(b[2]) + '</small></li>' : '<li class="prf__b" title="' + esc(b[3]) + '"><span class="prf__hx">🔒</span><small>' + esc(b[2]) + '</small></li>').join('') + '</ul>'; },
+    check: () => {
+      if (!window.Cloud || !window.Cloud.enabled || !window.Cloud.enabled() || !me()) return Promise.resolve(null);
+      return call('GET', '/badges').then((r) => {
+        if (!r || !r.ok) return null;
+        let seen = null; try { seen = JSON.parse(window.localStorage.getItem('sgk.cbadges')); } catch (e) { seen = null; }
+        const codes = r.badges.map((b) => b.code), fresh = Array.isArray(seen) ? codes.filter((c) => seen.indexOf(c) < 0) : codes;
+        try { window.localStorage.setItem('sgk.cbadges', JSON.stringify(codes)); } catch (e) { /* bỏ qua */ }
+        fresh.forEach((c, i) => { const b = BADGE_LIST.find((x) => x[0] === c); if (b && window.Fx) window.setTimeout(() => { window.Fx.popup({ kind: 'ach', icon: b[1], title: 'Huy hiệu mới: ' + b[2], sub: b[3] }); window.Fx.confetti(70, 50, 30); }, 700 * i); });
+        return r;
+      });
+    }
+  };
+  window.CBadges = CB;
+  window.Social = { render: render, stop: stopAll, bank: bankItems };
 })();

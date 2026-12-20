@@ -31,6 +31,9 @@
   const SHARED = { 'sgk.board': 1 };                          // dùng chung cả máy
   const NO_EXPORT = { 'sgk.ai.cfg': 1, 'sgk.ai.cache': 1 };   // khoá API và bộ nhớ đệm không đưa vào mã
   const NAME_RE = /^[a-z0-9_]{3,20}$/, PIN_RE = /^\d{4}$/, TOKEN = 'EVA1.';
+  /* Mật khẩu mới: 6–64 kí tự, có ít nhất 1 chữ và 1 số. PIN 4 số cũ vẫn đăng nhập được nhưng sẽ được nhắc đổi. */
+  const pwErr = (v) => { v = String(v || ''); if (v.length < 6 || v.length > 64) return 'Mật khẩu cần từ 6 đến 64 kí tự.'; if (!/[A-Za-z\u00C0-\u1EF9]/.test(v) || !/\d/.test(v)) return 'Mật khẩu cần có ít nhất 1 chữ cái và 1 chữ số.'; return ''; };
+  const UPG = 'eduverse_pw_old';
   const ROLE_VI = { student: 'Học sinh', teacher: 'Giáo viên' }, ROLE_SHORT = { student: 'HS', teacher: 'GV' };
 
   /* ---------- Truy cập localStorage nguyên bản (không qua bộ chặn) ---------- */
@@ -123,7 +126,7 @@
     const role = o.role === 'teacher' ? 'teacher' : 'student', pin = String(o.pin || '');
     if (name.length < 2 || name.length > 50) return { ok: false, error: 'Họ và tên cần từ 2 đến 50 kí tự.' };
     if (!NAME_RE.test(username)) return { ok: false, error: 'Tên đăng nhập gồm 3–20 kí tự: chữ thường không dấu, số hoặc dấu gạch dưới, viết liền.' };
-    if (!PIN_RE.test(pin)) return { ok: false, error: 'Mã PIN gồm đúng 4 chữ số.' };
+    { const pe = pwErr(pin); if (pe) return { ok: false, error: pe }; }
     if (findUser(username)) return { ok: false, error: 'Tên đăng nhập này đã có trên máy. Hãy chọn tên khác.' };
     const salt = makeSalt();
     const acc = { username: username, name: name, role: role, salt: salt, hash: hashPin(pin, salt, username), created: Date.now() };
@@ -146,8 +149,9 @@
     if (!acc) return { ok: false, error: 'Không tìm thấy tài khoản này.' };
     const left = lockLeft(acc.username);
     if (left) return { ok: false, error: 'Nhập sai nhiều lần. Hãy thử lại sau ' + left + ' giây.' };
-    if (hashPin(String(pin || ''), acc.salt, acc.username) !== acc.hash) { failPin(acc.username); return { ok: false, error: 'Mã PIN chưa đúng.' }; }
+    if (hashPin(String(pin || ''), acc.salt, acc.username) !== acc.hash) { failPin(acc.username); return { ok: false, error: 'Mật khẩu chưa đúng.' }; }
     okPin(acc.username);
+    try { if (PIN_RE.test(String(pin || ''))) window.sessionStorage.setItem(UPG, String(pin)); else window.sessionStorage.removeItem(UPG); } catch (e) { /* bỏ qua */ }
     rs(prefix(acc.username) + 'sgk.role', acc.role);
     rs(SESSION, acc.username);
     return { ok: true, user: acc };
@@ -168,13 +172,14 @@
   function checkPin(pin) {
     const left = lockLeft(current.username);
     if (left) return { ok: false, error: 'Nhập sai nhiều lần. Hãy thử lại sau ' + left + ' giây.' };
-    if (hashPin(String(pin || ''), current.salt, current.username) !== current.hash) { failPin(current.username); return { ok: false, error: 'Mã PIN hiện tại chưa đúng.' }; }
+    if (hashPin(String(pin || ''), current.salt, current.username) !== current.hash) { failPin(current.username); return { ok: false, error: 'Mật khẩu hiện tại chưa đúng.' }; }
     okPin(current.username); return { ok: true };
   }
   function changePin(oldPin, newPin) {
     if (!current) return { ok: false, error: 'Chưa đăng nhập.' };
     const c = checkPin(oldPin); if (!c.ok) return c;
-    if (!PIN_RE.test(String(newPin || ''))) return { ok: false, error: 'Mã PIN mới gồm đúng 4 chữ số.' };
+    { const pe = pwErr(newPin); if (pe) return { ok: false, error: pe }; }
+    if (String(newPin) === String(oldPin)) return { ok: false, error: 'Mật khẩu mới cần khác mật khẩu cũ.' };
     const salt = makeSalt();
     return updateUser({ salt: salt, hash: hashPin(String(newPin), salt, current.username) }) ? { ok: true } : { ok: false, error: 'Không lưu được, trình duyệt đang chặn.' };
   }
@@ -267,7 +272,7 @@
     const list = us.map((u, i) => '<label class="auth__acct"><input type="radio" name="auth-who" value="' + esc(u.username) + '"' + (i === 0 ? ' checked' : '') + '>' +
       avHTML(u) + '<span class="auth__who"><b>' + esc(u.name) + '</b><small>@' + esc(u.username) + ' · ' + ROLE_VI[u.role] + ' · Cấp ' + levelOf(u.username) + '</small></span></label>').join('');
     return '<form class="auth__form" data-auth-login autocomplete="off"><div class="auth__list" role="radiogroup" aria-label="Chọn tài khoản">' + list + '</div>' +
-      field('auth-pin', 'Mã PIN (4 chữ số)', '<input id="auth-pin" name="pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off" required>') +
+      field('auth-pin', 'Mật khẩu', '<input id="auth-pin" name="pin" type="password" maxlength="64" autocomplete="current-password" required>') +
       msg('auth-msg-l') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Đăng nhập</button><button type="button" class="btn btn--ghost" data-auth-close>Dùng với tư cách Khách</button></div></form>';
   }
   function panelRegister() {
@@ -275,7 +280,7 @@
     return '<form class="auth__form" data-auth-register autocomplete="off">' +
       field('auth-name', 'Họ và tên thật', '<input id="auth-name" name="name" type="text" maxlength="50" autocomplete="off" required>') +
       field('auth-user', 'Tên đăng nhập', '<input id="auth-user" name="username" type="text" maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="off" required>', 'Viết liền, không dấu: chữ thường, số hoặc dấu gạch dưới (3–20 kí tự).') +
-      field('auth-pin2', 'Mã PIN bảo vệ (4 chữ số)', '<input id="auth-pin2" name="pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" autocomplete="off" required>', 'Chỉ để tránh dùng nhầm tài khoản trên máy dùng chung. Hãy nhớ mã này.') +
+      field('auth-pin2', 'Mật khẩu', '<input id="auth-pin2" name="pin" type="password" minlength="6" maxlength="64" autocomplete="new-password" required>', 'Từ 6 kí tự, có ít nhất 1 chữ cái và 1 chữ số. Hãy nhớ mật khẩu này, mình không xem lại được.') +
       (hasGuest ? '<label class="auth__chk"><input type="checkbox" name="migrate" checked><span>Chuyển điểm XP và tiến độ đang có trên máy này (Khách) vào tài khoản mới</span></label>' : '') +
       msg('auth-msg-r') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Tạo tài khoản</button></div></form>';
   }
@@ -320,12 +325,12 @@
     const hues = HUES.map((h, i) => { const lock = FREE_HUE.indexOf(i) < 0 && !owned('hue:' + i); return '<button type="button" class="hue' + (u.hue === i ? ' is-on' : '') + (lock ? ' is-lock' : '') + '" style="background:' + h + '" data-auth-hue="' + i + '" aria-label="Màu ' + (i + 1) + (lock ? ', chưa mở' : '') + '"></button>'; }).join('');
     return '<section class="auth__sec auth__sec--first"><h3>Ảnh đại diện</h3><div class="avp__row">' + avs + '</div><div class="avp__row avp__row--c" aria-label="Màu nền">' + hues + '</div></section>' +
       '<section class="auth__sec"><h3>Tên hiển thị</h3><form class="auth__form" data-auth-rename>' + field('auth-rn', 'Họ và tên', '<input id="auth-rn" name="name" type="text" maxlength="50" value="' + esc(u.name) + '" required>') + msg('auth-msg-n') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Lưu tên</button></div></form></section>' +
-      '<section class="auth__sec"><h3>Đổi mã PIN</h3><form class="auth__form" data-auth-chpin autocomplete="off"><div class="auth__two">' +
-      field('auth-op', 'PIN hiện tại', '<input id="auth-op" name="oldpin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" required>') + field('auth-np', 'PIN mới', '<input id="auth-np" name="newpin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" required>') + '</div>' +
-      msg('auth-msg-p') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Đổi PIN</button></div></form></section>' +
+      '<section class="auth__sec"><h3>Đổi mật khẩu</h3><form class="auth__form" data-auth-chpin autocomplete="off"><div class="auth__two">' +
+      field('auth-op', 'Mật khẩu hiện tại', '<input id="auth-op" name="oldpin" type="password" maxlength="64" autocomplete="current-password" required>') + field('auth-np', 'Mật khẩu mới', '<input id="auth-np" name="newpin" type="password" minlength="6" maxlength="64" autocomplete="new-password" required>') + '</div>' +
+      msg('auth-msg-p') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Đổi mật khẩu</button></div></form></section>' +
       '<section class="auth__sec"><h3>Âm thanh</h3><label class="auth__chk"><input type="checkbox" data-auth-sound' + (soundOn ? ' checked' : '') + '><span>Phát âm thanh khi trả lời đúng, sai và khi hoàn thành bài</span></label></section>' +
       '<section class="auth__sec auth__danger"><h3>Khu vực nguy hiểm</h3><p class="auth__hint">Hai thao tác này không hoàn tác được. Nên xuất mã sao lưu ở tab “Chuyển máy” trước.</p>' +
-      '<form class="auth__form" data-auth-danger autocomplete="off">' + field('auth-dp', 'Nhập PIN để xác nhận', '<input id="auth-dp" name="pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" required>') + msg('auth-msg-d') +
+      '<form class="auth__form" data-auth-danger autocomplete="off">' + field('auth-dp', 'Nhập mật khẩu để xác nhận', '<input id="auth-dp" name="pin" type="password" maxlength="64" required>') + msg('auth-msg-d') +
       '<div class="auth__act"><button type="submit" class="btn btn--ghost btn--sm" value="reset">🧹 Xoá toàn bộ tiến độ</button><button type="submit" class="btn btn--sm auth__del" value="delete">🗑️ Xoá tài khoản</button></div></form></section>';
   }
   function tabMove() {
@@ -411,7 +416,7 @@
     } else if (f.matches && f.matches('[data-auth-chpin]')) {
       e.preventDefault();
       const r = changePin(f.elements.oldpin.value, f.elements.newpin.value);
-      if (r.ok) { open('profile', 'set'); notice('Đã đổi mã PIN. Mã chuyển máy cũ vẫn dùng PIN cũ, hãy xuất lại mã mới.'); }
+      if (r.ok) { open('profile', 'set'); notice('Đã đổi mật khẩu. Mã chuyển máy cũ vẫn dùng mật khẩu cũ, hãy xuất lại mã mới.'); }
       else { setMsg('auth-msg-p', r.error); f.elements.oldpin.value = ''; f.elements.newpin.value = ''; }
     } else if (f.matches && f.matches('[data-auth-danger]')) {
       e.preventDefault();
@@ -442,6 +447,28 @@
 
   /* Đổi tài khoản ở tab khác: tải lại để dữ liệu khớp. */
   window.addEventListener('storage', (e) => { if (e.key === SESSION) reload(); });
+
+  /* ---------- Nhắc đổi PIN 4 số cũ sang mật khẩu ---------- */
+  function upgradePrompt() {
+    let old = null; try { old = window.sessionStorage.getItem(UPG); } catch (e) { old = null; }
+    if (!current || !old || !PIN_RE.test(old) || document.getElementById('pwup')) return;
+    const d = document.createElement('dialog'); d.id = 'pwup'; d.className = 'rkmodal adm__dlg';
+    d.innerHTML = '<form class="adm__edit" data-pwup autocomplete="off"><h3>🔐 Đổi PIN 4 số sang mật khẩu</h3><p class="auth__hint">Tài khoản của bạn đang dùng PIN 4 số, rất dễ bị đoán. Hãy đặt mật khẩu mới (từ 6 kí tự, có chữ và số).</p>' +
+      '<label>Mật khẩu mới<input name="a" type="password" minlength="6" maxlength="64" autocomplete="new-password" required></label>' +
+      '<label>Nhập lại mật khẩu<input name="b" type="password" minlength="6" maxlength="64" autocomplete="new-password" required></label>' +
+      '<p class="adm__msg" data-pwup-m role="status"></p><div class="adm__act"><button type="submit" class="btn btn--primary">Đổi mật khẩu</button><button type="button" class="btn btn--ghost" data-pwup-x>Để sau</button></div></form>';
+    document.body.appendChild(d); d.showModal();
+    const m = (t) => { d.querySelector('[data-pwup-m]').textContent = t; d.querySelector('[data-pwup-m]').className = 'adm__msg is-bad'; };
+    d.querySelector('[data-pwup-x]').onclick = () => { try { window.sessionStorage.removeItem(UPG); } catch (x) { /* bỏ qua */ } d.close(); d.remove(); };
+    d.querySelector('form').onsubmit = (e) => {
+      e.preventDefault(); const f = e.target.elements;
+      if (f.a.value !== f.b.value) { m('Hai lần nhập chưa giống nhau.'); return; }
+      const r = changePin(old, f.a.value); if (!r.ok) { m(r.error); return; }
+      try { window.sessionStorage.removeItem(UPG); } catch (x) { /* bỏ qua */ }
+      d.close(); d.remove(); notice('Đã đổi sang mật khẩu mới.');
+    };
+  }
+  window.setTimeout(upgradePrompt, 1500);
 
   window.Auth = {
     user: () => current, isLoggedIn: () => !!current, users: listUsers,

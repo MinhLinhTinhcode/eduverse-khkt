@@ -174,6 +174,22 @@
     if (r && r.ok && !internal && isOn()) stash({ op: 'login', u: r.user.username, pin: String(pin || '') });
     return r;
   };
+  /* Đổi mật khẩu trên máy thì đổi luôn trên máy chủ (nếu tài khoản có trên đám mây), để hai nơi luôn khớp. */
+  const oChange = A.changePin;
+  A.changePin = function (oldPin, newPin) {
+    const r = oChange.apply(A, arguments);
+    if (r && r.ok && isOn()) serverPw(curUser(), String(oldPin || ''), String(newPin || ''));
+    return r;
+  };
+  async function serverPw(user, oldPin, newPin) {
+    try {
+      let tok = null; const s0 = sess();
+      if (s0 && s0.token && s0.username === user) tok = s0.token;
+      else { const lg = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: user, pin: oldPin }) }).then((x) => x.json()); if (lg && lg.ok) tok = lg.token; }
+      if (!tok) return;
+      await fetch('/api/pin', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok }, body: JSON.stringify({ oldPin: oldPin, newPin: newPin }) });
+    } catch (e) { /* bỏ qua */ }
+  }
   async function runPending() {
     let p = null;
     try { p = JSON.parse(window.sessionStorage.getItem(PEND)); window.sessionStorage.removeItem(PEND); } catch (e) { p = null; }
@@ -210,12 +226,12 @@
     const bt = (a, t, c) => '<button type="button" data-a="' + a + '" style="margin:4px 6px 0 0;padding:9px 14px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:' + (c || '#1cb0f6') + ';color:#fff">' + t + '</button>';
     let h = '<h2 style="margin:0 0 6px;font-size:20px">☁ Lưu trên đám mây</h2>';
     if (!on) {
-      h += '<p style="margin:0 0 10px;line-height:1.5">Khi bật, tên, mã PIN (đã mã hoá) và tiến độ học được lưu trên máy chủ để dùng ở nhiều thiết bị. Chỉ bật khi có sự đồng ý của học sinh và phụ huynh/giáo viên. Không nhập thông tin nhạy cảm.</p>' + bt('on', 'Bật lưu đám mây');
+      h += '<p style="margin:0 0 10px;line-height:1.5">Khi bật, tên, mật khẩu (đã mã hoá) và tiến độ học được lưu trên máy chủ để dùng ở nhiều thiết bị. Chỉ bật khi có sự đồng ý của học sinh và phụ huynh/giáo viên. Không nhập thông tin nhạy cảm.</p>' + bt('on', 'Bật lưu đám mây');
     } else {
       h += '<p id="cloud-st" style="margin:0 0 10px;color:#555">' + esc(is ? 'Đang liên kết với tài khoản đám mây "' + s.username + '".' : 'Chưa đăng nhập đám mây.') + '</p>';
       if (!is) {
         h += '<label>Tên đăng nhập<input data-f="u" autocomplete="username" value="' + esc(me ? me.username : '') + '" style="' + inp + '"></label>' +
-          '<label>Mã PIN (4 số)<input data-f="p" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" style="' + inp + '"></label>' +
+          '<label>Mật khẩu<input data-f="p" type="password" maxlength="64" autocomplete="current-password" style="' + inp + '"></label>' +
           '<label data-reg style="display:none">Họ và tên (chỉ khi tạo mới)<input data-f="n" value="' + esc(me ? me.name : '') + '" style="' + inp + '"></label>' +
           bt('login', 'Đăng nhập đám mây') + bt('reg', 'Tạo tài khoản đám mây', '#58cc02');
       } else { h += bt('sync', 'Đồng bộ ngay') + bt('out', 'Đăng xuất đám mây', '#ff9600'); }
@@ -242,7 +258,7 @@
     try {
       const have = window.Auth.users().some((x) => x.username === r.user.username);
       if (!have) { const g = oReg.call(A, { name: r.user.name, username: r.user.username, role: r.user.role, pin: p, migrate: false }); if (!g.ok) { internal = false; return setStatus(g.error); } }
-      else if (curUser() !== r.user.username) { const g = oLogin.call(A, r.user.username, p); if (!g.ok) { internal = false; return setStatus('Tài khoản trên máy này có mã PIN khác với đám mây: ' + g.error); } }
+      else if (curUser() !== r.user.username) { const g = oLogin.call(A, r.user.username, p); if (!g.ok) { internal = false; return setStatus('Tài khoản trên máy này có mật khẩu khác với đám mây: ' + g.error); } }
     } finally { internal = false; }
     stash({ op: a === 'reg' ? 'push' : 'pull', u: r.user.username });
     window.location.reload();
