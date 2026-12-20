@@ -18,7 +18,7 @@
   const hueOf = (h) => (C() && C().hueCss[h]) || '#1f46d0';
   const lvOf = (xp) => Math.floor((xp | 0) / 100) + 1;
   const stopAll = () => { stops.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); stops = []; };
-  const every = (fn, ms) => { const id = window.setInterval(fn, ms); stops.push(() => window.clearInterval(id)); };
+  const every = (fn, ms) => { const id = window.setInterval(() => { if (!document.hidden) fn(); }, ms); stops.push(() => window.clearInterval(id)); };
   const alive = (pre) => (window.location.hash || '').indexOf(pre) === 0;
   const ago = (t) => { if (!t) return ''; const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước'; if (s < 86400) return Math.floor(s / 3600) + ' giờ trước'; return Math.floor(s / 86400) + ' ngày trước'; };
   const hm = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
@@ -217,6 +217,6 @@
     window.location.hash = '#/nguoi-dung/' + encodeURIComponent(u);
   });
   window.addEventListener('hashchange', () => window.setTimeout(refreshBadge, 400));
-  window.setInterval(refreshBadge, 25000); window.setTimeout(refreshBadge, 2500);
+  window.setInterval(() => { if (!document.hidden) refreshBadge(); }, 25000); window.setTimeout(refreshBadge, 2500);
   window.Friends = { render: render, refresh: refreshBadge };
 })();

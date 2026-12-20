@@ -25,7 +25,7 @@
   const ago = (t) => { const s = Math.max(0, (Date.now() - t) / 1000); if (s < 60) return 'vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước'; if (s < 86400) return Math.floor(s / 3600) + ' giờ trước'; return Math.floor(s / 86400) + ' ngày trước'; };
   const clock = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
   const stopAll = () => { stopFns.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); stopFns = []; };
-  const every = (fn, ms) => { const id = window.setInterval(fn, ms); stopFns.push(() => window.clearInterval(id)); return id; };
+  const every = (fn, ms) => { const id = window.setInterval(() => { if (!document.hidden) fn(); }, ms); stopFns.push(() => window.clearInterval(id)); return id; };
 
   function shell(title, en, inner, tabs) {
     H.app.innerHTML = H.nav(null) + '<main id="main" class="shop soc"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(title) + '</span></nav>' +
