@@ -295,6 +295,14 @@ const routes = {
   },
 
 
+  /* ----- Hai bảng xếp hạng thêm: được yêu thích nhiều nhất (lượt thích bình luận) và đóng góp nhiều học liệu nhất ----- */
+  async 'GET /rank/more'({ env }) {
+    const sel = "COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.plate, u.frame, u.xp";
+    const likes = (await env.DB.prepare('SELECT ' + sel + ', SUM(c.likes) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY n DESC, u.xp DESC LIMIT 20').all()).results || [];
+    const mats = (await env.DB.prepare('SELECT ' + sel + ', COUNT(*) AS n FROM materials m JOIN users u ON u.id = m.user_id GROUP BY m.user_id ORDER BY n DESC, u.xp DESC LIMIT 20').all()).results || [];
+    return json({ ok: true, likes, materials: mats }, 200, { 'cache-control': 'public, max-age=60' });
+  },
+
   /* ----- Quản trị theo cấp bậc: chủ (is_admin=3) > admin (1) / dev (2) > giáo viên > học sinh.
          Cấp trên tạo, xem, sửa, xoá được cấp dưới; avatar, màu nền ảnh và viền chỉ dev / chủ được sửa. ----- */
   async 'GET /admin/users'({ request, env }) {
