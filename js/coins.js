@@ -50,21 +50,21 @@
   const firstLesson = () => { const D = window.TEXTBOOK, P = window.Practice; if (!D || !P) return [0, 1]; return [Object.keys(D.lessons || {}).some((k) => { const b = P.best(k); return !!(b && b['cuoi-tiet']); }) ? 1 : 0, 1]; };
   const sNum = (f) => { try { return f() | 0; } catch (e) { return 0; } };
   const ACH = [
-    { id: 'str14', ico: '🐲', vi: 'Rồng lửa', hint: 'Học liên tiếp 14 ngày', av: ['🐉', 'Rồng'], hue: null, plate: null, prog: () => [Math.min(breakdown().streak, 14), 14] },
-    { id: 'lv10', ico: '👑', vi: 'Vương giả', hint: 'Đạt cấp 10 (900 XP)', av: ['👑', 'Vương miện'], hue: null, plate: null, prog: () => [Math.min(breakdown().rawXp, 900), 900] },
-    { id: 'days30', ico: '🏆', vi: 'Chăm chỉ', hint: 'Học đủ 30 ngày (không cần liên tiếp)', av: ['🏆', 'Cúp vàng'], hue: null, plate: null, prog: () => [Math.min(breakdown().nDays, 30), 30] },
-    { id: 'rev500', ico: '🔭', vi: 'Nhà thiên văn', hint: 'Trả lời 500 lượt thuật ngữ', av: ['🪐', 'Hành tinh'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.SRS.totals().reviews), 500), 500] },
-    { id: 'perf10', ico: '💯', vi: 'Hoàn hảo', hint: 'Đạt điểm tối đa 10 bài', av: ['🦄', 'Kì lân'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.Practice.stats().perfect), 10), 10] },
-    { id: 'first', ico: '👣', vi: 'Bước đầu tiên', hint: 'Hoàn thành bài học đầu tiên', av: ['👟', 'Giày chạy'], hue: null, plate: null, prog: firstLesson },
-    { id: 'tin9', ico: '💻', vi: 'Thạc sĩ Tin học', hint: 'Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], hue: 12, plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
-    { id: 'run50', ico: '🎯', vi: 'Bách phát bách trúng', hint: 'Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], prog: () => [Math.min(st().best, 50), 50] },
-    { id: 'toan9', ico: '📐', vi: 'Nhà toán học', hint: 'Hoàn thành toàn bộ sách Toán 9', av: ['🧮', 'Bàn tính'], hue: 14, plate: ['checker', 'Ca-rô chuyển động'], prog: () => bookOf('toan-9') },
-    { id: 'str30', ico: '🔥', vi: 'Lửa không tắt', hint: 'Học liên tiếp 30 ngày', av: ['🦅', 'Đại bàng'], hue: 15, plate: ['rainbow', 'Cầu vồng chảy'], prog: () => [Math.min(breakdown().streak, 30), 30] },
-    { id: 'bdg20', ico: '🏅', vi: 'Nhà sưu tập', hint: 'Mở 20 huy hiệu', av: ['💎', 'Kim cương'], hue: 16, plate: ['gold', 'Vàng kim lấp lánh'], prog: () => [Math.min(breakdown().nBadges, 20), 20] },
-    { id: 'khtn9', ico: '🔬', vi: 'Nhà khoa học', hint: 'Hoàn thành toàn bộ sách KHTN 9', av: ['🧬', 'ADN'], hue: 17, plate: ['aurora', 'Cực quang'], prog: () => bookOf('khtn-9') },
-    { id: 'storm', ico: '⚡', vi: 'Tia chớp', hint: 'Thành tích ẩn', secret: 'Bắt được thứ gì đó rơi cực nhanh', hidden: true, av: ['🌠', 'Sao băng'], hue: null, plate: ['storm', 'Bão sét'], prog: () => [st().ach.indexOf('storm') >= 0 ? 1 : 0, 1] },
-    { id: 'owl', ico: '🌙', vi: 'Cú đêm', hint: 'Thành tích ẩn', secret: 'Trả lời đúng một câu trong khoảng 0–4 giờ sáng', hidden: true, av: ['🌙', 'Trăng khuyết'], hue: null, plate: ['midnight', 'Nửa đêm'], prog: () => [st().ach.indexOf('owl') >= 0 ? 1 : 0, 1] },
-    { id: 'xp5k', ico: '⭐', vi: 'Ngôi sao sáng', hint: 'Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
+    { id: 'str14', ico: '🐲', vi: 'Dragon Breath', hint: 'Rồng lửa · Học liên tiếp 14 ngày', av: ['🐉', 'Rồng'], hue: null, plate: null, prog: () => [Math.min(breakdown().streak, 14), 14] },
+    { id: 'lv10', ico: '👑', vi: 'The King', hint: 'Vương giả · Đạt cấp 10 (900 XP)', av: ['👑', 'Vương miện'], hue: null, plate: null, prog: () => [Math.min(breakdown().rawXp, 900), 900] },
+    { id: 'days30', ico: '🏆', vi: 'Grindset', hint: 'Chăm chỉ · Học đủ 30 ngày (không cần liên tiếp)', av: ['🏆', 'Cúp vàng'], hue: null, plate: null, prog: () => [Math.min(breakdown().nDays, 30), 30] },
+    { id: 'rev500', ico: '🔭', vi: 'Star Gazer', hint: 'Nhà thiên văn · Trả lời 500 lượt thuật ngữ', av: ['🪐', 'Hành tinh'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.SRS.totals().reviews), 500), 500] },
+    { id: 'perf10', ico: '💯', vi: 'Flawless', hint: 'Hoàn hảo · Đạt điểm tối đa 10 bài', av: ['🦄', 'Kì lân'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.Practice.stats().perfect), 10), 10] },
+    { id: 'first', ico: '👣', vi: 'Tutorial Complete', hint: 'Bước đầu tiên · Hoàn thành bài học đầu tiên', av: ['👟', 'Giày chạy'], hue: null, plate: null, prog: firstLesson },
+    { id: 'tin9', ico: '💻', vi: 'Hello, World', hint: 'Thạc sĩ Tin học · Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], hue: 12, plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
+    { id: 'run50', ico: '🎯', vi: 'Aimbot (Legit)', hint: 'Bách phát bách trúng · Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], prog: () => [Math.min(st().best, 50), 50] },
+    { id: 'toan9', ico: '📐', vi: 'Big Math Energy', hint: 'Nhà toán học · Hoàn thành toàn bộ sách Toán 9', av: ['🧮', 'Bàn tính'], hue: 14, plate: ['checker', 'Ca-rô chuyển động'], prog: () => bookOf('toan-9') },
+    { id: 'str30', ico: '🔥', vi: 'Eternal Flame', hint: 'Lửa không tắt · Học liên tiếp 30 ngày', av: ['🦅', 'Đại bàng'], hue: 15, plate: ['rainbow', 'Cầu vồng chảy'], prog: () => [Math.min(breakdown().streak, 30), 30] },
+    { id: 'bdg20', ico: '🏅', vi: 'Loot Goblin', hint: 'Nhà sưu tập · Mở 20 huy hiệu', av: ['💎', 'Kim cương'], hue: 16, plate: ['gold', 'Vàng kim lấp lánh'], prog: () => [Math.min(breakdown().nBadges, 20), 20] },
+    { id: 'khtn9', ico: '🔬', vi: 'Mad Scientist', hint: 'Nhà khoa học · Hoàn thành toàn bộ sách KHTN 9', av: ['🧬', 'ADN'], hue: 17, plate: ['aurora', 'Cực quang'], prog: () => bookOf('khtn-9') },
+    { id: 'storm', ico: '⚡', vi: 'Speedrunner', hint: 'Thành tích ẩn', secret: 'Tia chớp · Bắt được thứ gì đó rơi cực nhanh', hidden: true, av: ['🌠', 'Sao băng'], hue: null, plate: ['storm', 'Bão sét'], prog: () => [st().ach.indexOf('storm') >= 0 ? 1 : 0, 1] },
+    { id: 'owl', ico: '🌙', vi: '3AM Grind', hint: 'Thành tích ẩn', secret: 'Cú đêm · Trả lời đúng một câu trong khoảng 0–4 giờ sáng', hidden: true, av: ['🌙', 'Trăng khuyết'], hue: null, plate: ['midnight', 'Nửa đêm'], prog: () => [st().ach.indexOf('owl') >= 0 ? 1 : 0, 1] },
+    { id: 'xp5k', ico: '⭐', vi: 'Main Character', hint: 'Ngôi sao sáng · Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
   ];
   /* Thành tựu nhỏ: tên tiếng Anh kiểu meme, giải thích bằng tiếng Việt */
   const MINI = [
