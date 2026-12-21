@@ -1261,9 +1261,9 @@
     /* Thành tích: lưới biểu tượng (như huy hiệu Roblox / Discord); bấm một ô để xem chi tiết */
     const cells = C.ach.map((x) => {
       const p = x.prog(), got = C.achDone(x) || C.achGot().indexOf(x.id) >= 0, pct = Math.min(100, Math.round(p[0] / p[1] * 100));
-      const rew = items.filter((i) => i.ach === x.id).map((i) => i.kind === 'avatar' ? i.val : i.vi);
+      const rew = items.filter((i) => i.ach === x.id).map((i) => i.id);
       return { id: x.id, ico: x.ico, name: x.vi, hint: x.hint, hid: !!x.hidden, secret: x.secret, got: got, pct: got ? 100 : pct, p: p, tier: x.hidden ? 'l' : x.plate ? 'e' : 'r', rew: rew };
-    }).concat(C.mini.map((m) => { const got = C.miniGot().indexOf(m.id) >= 0; return { id: m.id, ico: m.ico, name: m.en, hint: m.vi + ' · ' + m.hint, hid: false, got: got, pct: got ? 100 : 0, p: [0, m.run], tier: 'c', rew: ['+' + m.xu + ' xu'] }; }));
+    }).concat(C.mini.map((m) => { const got = C.miniGot().indexOf(m.id) >= 0; return { id: m.id, ico: m.ico, name: m.en, hint: m.vi + ' · ' + m.hint, hid: false, got: got, pct: got ? 100 : 0, p: [0, m.run], tier: 'c', rew: items.filter((i) => i.ach === m.id).map((i) => i.id), xu: m.xu }; }));
     cells.sort((x, y) => (y.got - x.got) || (y.pct - x.pct));
     window.__achData = {}; cells.forEach((c) => { window.__achData[c.id] = c; });
     const achHTML = '<section class="shp__ach" aria-labelledby="sh-t"><h2 id="sh-t" class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">Achievements</span></h2>' +
@@ -1296,7 +1296,12 @@
     const d = document.createElement('dialog'); d.id = 'achdlg'; d.className = 'rkmodal bx__dlg';
     d.innerHTML = '<div class="rkmodal__in ac__card ac--' + c.tier + '"><p class="ac__big" aria-hidden="true">' + (lock ? '❓' : c.ico) + '</p><h2>' + (lock ? '???' : esc(c.name)) + '</h2><p>' + esc(lock ? 'Thành tích ẩn' : String(c.hint).split(' · ').slice(0, 2).join(' · ')) + '</p>' +
       (c.got ? '<p class="ac__ok">✓ Đã mở</p>' : (c.p[1] < 999 && !lock ? '<p class="ac__n">' + c.p[0] + '/' + c.p[1] + '</p>' : '')) +
-      (c.rew && c.rew.length && !lock ? '<p class="ac__rw">' + c.rew.map(esc).join(' · ') + '</p>' : '') + '<button type="button" class="btn btn--primary btn--sm" data-rkm-close>OK</button></div>';
+      (c.xu ? '<p class="ac__rw">+' + c.xu + ' xu</p>' : '') +
+      (c.rew && c.rew.length && !lock ? '<ul class="ac__rws">' + c.rew.map((id) => {
+        const it = window.Coins.items.find((x) => x.id === id); if (!it) return '';
+        const pv = it.kind === 'avatar' ? '<span class="shp__av" aria-hidden="true">' + esc(it.val) + '</span>' : it.kind === 'frame' ? '<span class="plate__av fr-' + esc(it.val) + '" style="background:#1f46d0" aria-hidden="true">A</span>' : it.kind === 'hue' ? '<span class="shp__av" style="background:' + esc(it.color) + '" aria-hidden="true"></span>' : window.Coins.row({ nick: 'Tên bạn', plate: it.val, xp: 0 }, { tag: 'div' });
+        return '<li class="ac__rw1">' + pv + '<b>' + esc(it.vi) + '</b>' + (c.got ? '<button type="button" class="btn btn--primary btn--sm" data-shop-use="' + esc(it.id) + '" data-rkm-close>Dùng</button>' : '<span class="ac__lk">🔒</span>') + '</li>';
+      }).join('') + '</ul>' : '') + '<button type="button" class="btn btn--ghost btn--sm" data-rkm-close>Đóng</button></div>';
     document.body.appendChild(d);
     d.addEventListener('click', (ev) => { if (ev.target === d || (ev.target.closest && ev.target.closest('[data-rkm-close]'))) d.close(); });
     d.addEventListener('close', () => d.remove());

@@ -40,7 +40,7 @@
 
   /* Thành tích mới */
   function achievement(a, hidden) {
-    window.setTimeout(() => mini({ ico: a.ico, en: a.vi, vi: String(a.hint || '').split(' · ')[0], hint: 'Phần thưởng ở Cửa hàng', xu: 0 }), 0);
+    window.setTimeout(() => mini({ ico: a.ico, en: a.vi, vi: String((hidden ? a.secret : a.hint) || '').split(' · ')[0], hint: 'Phần thưởng ở Cửa hàng', xu: 0, col: hidden ? '#f59e0b' : a.plate ? '#a855f7' : '#1cb0f6', confetti: hidden ? 90 : 0 }), 0);
   }
 
   /* Lên cấp: toàn màn hình */
@@ -97,12 +97,21 @@
   }
   function mini(m) {
     const l = layer(), el = $new('div', 'fxmn', '<div class="fxmn__tag">ACHIEVEMENT UNLOCKED</div><div class="fxmn__row"><span class="fxmn__ic" aria-hidden="true">' + esc(m.ico) + '</span><span class="fxmn__t"><b data-t="' + esc(m.en) + '">' + esc(m.en) + '</b><small>' + esc(m.vi) + ' · ' + esc(m.hint) + (m.xu ? ' · +' + m.xu + ' xu' : '') + '</small></span></div><i class="fxmn__bar" aria-hidden="true"></i>');
-    el.setAttribute('role', 'status'); el.tabIndex = 0;
-    if (!reduce) { const f = $new('div', 'fxmn__flash'); l.appendChild(f); window.setTimeout(() => f.remove(), 700); document.body.classList.add('fx-shake'); window.setTimeout(() => document.body.classList.remove('fx-shake'), 420); }
-    l.appendChild(el); thud();
+    el.setAttribute('role', 'status'); el.tabIndex = 0; if (m.col) el.style.setProperty('--tc', m.col);
+    if (!reduce) { const f = $new('div', 'fxmn__flash'); if (m.col) f.style.setProperty('--tc', m.col); l.appendChild(f); window.setTimeout(() => f.remove(), 700); document.body.classList.add('fx-shake'); window.setTimeout(() => document.body.classList.remove('fx-shake'), 420); }
+    l.appendChild(el); thud(); if (m.confetti && !reduce) confetti(m.confetti, window.innerWidth - 160, 120);
     const done = () => { if (!el.parentNode) return; el.classList.add('is-out'); window.setTimeout(() => el.remove(), 380); };
     el.addEventListener('click', done); window.setTimeout(done, 4300);
   }
+  /* Gợn sóng + bàn tay chạm khi bấm nút (chuột/cảm ứng) */
+  document.addEventListener('pointerdown', (e) => {
+    if (reduce || e.button > 0) return;
+    const t = e.target.closest && e.target.closest('.btn, .opt, .ac, .rkpg__t, .shp__tabs a'); if (!t || t.disabled) return;
+    const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
+    s.className = 'rip'; s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    t.appendChild(s); window.setTimeout(() => s.remove(), 600);
+    if (e.pointerType === 'touch' || e.pointerType === 'mouse') { const h = document.createElement('span'); h.className = 'hand'; h.setAttribute('aria-hidden', 'true'); h.textContent = '👆'; h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px'; document.body.appendChild(h); window.setTimeout(() => h.remove(), 520); }
+  }, true);
   schedule();
   window.Fx = { mini: mini, confetti: confetti, popup: popup, achievement: achievement, levelUp: levelUp, xp: xp, spawn: spawn, floatAt: floatAt, schedule: schedule };
 })();

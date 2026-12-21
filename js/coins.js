@@ -52,30 +52,35 @@
   const ACH = [
     { id: 'str14', ico: '🐲', vi: 'Dragon Breath', hint: 'Rồng lửa · Học liên tiếp 14 ngày', av: ['🐉', 'Rồng'], hue: null, plate: null, prog: () => [Math.min(breakdown().streak, 14), 14] },
     { id: 'lv10', ico: '👑', vi: 'The King', hint: 'Vương giả · Đạt cấp 10 (900 XP)', av: ['👑', 'Vương miện'], hue: null, plate: null, prog: () => [Math.min(breakdown().rawXp, 900), 900] },
-    { id: 'days30', ico: '🏆', vi: 'Grindset', hint: 'Chăm chỉ · Học đủ 30 ngày (không cần liên tiếp)', av: ['🏆', 'Cúp vàng'], hue: null, plate: null, prog: () => [Math.min(breakdown().nDays, 30), 30] },
+    { id: 'days30', ico: '🏆', vi: 'Grindset', hint: 'Chăm chỉ · Học đủ 30 ngày (không cần liên tiếp)', av: ['🏆', 'Cúp vàng'], hue: null, plate: null, frame: ['rkgold', 'Hạng Vàng'], prog: () => [Math.min(breakdown().nDays, 30), 30] },
     { id: 'rev500', ico: '🔭', vi: 'Star Gazer', hint: 'Nhà thiên văn · Trả lời 500 lượt thuật ngữ', av: ['🪐', 'Hành tinh'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.SRS.totals().reviews), 500), 500] },
     { id: 'perf10', ico: '💯', vi: 'Flawless', hint: 'Hoàn hảo · Đạt điểm tối đa 10 bài', av: ['🦄', 'Kì lân'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.Practice.stats().perfect), 10), 10] },
     { id: 'first', ico: '👣', vi: 'Tutorial Complete', hint: 'Bước đầu tiên · Hoàn thành bài học đầu tiên', av: ['👟', 'Giày chạy'], hue: null, plate: null, prog: firstLesson },
     { id: 'tin9', ico: '💻', vi: 'Hello, World', hint: 'Thạc sĩ Tin học · Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], hue: 12, plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
-    { id: 'run50', ico: '🎯', vi: 'Aimbot (Legit)', hint: 'Bách phát bách trúng · Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], prog: () => [Math.min(st().best, 50), 50] },
+    { id: 'run50', ico: '🎯', vi: 'Aimbot (Legit)', hint: 'Bách phát bách trúng · Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], frame: ['rkplat', 'Hạng Bạch kim'], prog: () => [Math.min(st().best, 50), 50] },
     { id: 'toan9', ico: '📐', vi: 'Big Math Energy', hint: 'Nhà toán học · Hoàn thành toàn bộ sách Toán 9', av: ['🧮', 'Bàn tính'], hue: 14, plate: ['checker', 'Ca-rô chuyển động'], prog: () => bookOf('toan-9') },
     { id: 'str30', ico: '🔥', vi: 'Eternal Flame', hint: 'Lửa không tắt · Học liên tiếp 30 ngày', av: ['🦅', 'Đại bàng'], hue: 15, plate: ['rainbow', 'Cầu vồng chảy'], prog: () => [Math.min(breakdown().streak, 30), 30] },
     { id: 'bdg20', ico: '🏅', vi: 'Loot Goblin', hint: 'Nhà sưu tập · Mở 20 huy hiệu', av: ['💎', 'Kim cương'], hue: 16, plate: ['gold', 'Vàng kim lấp lánh'], prog: () => [Math.min(breakdown().nBadges, 20), 20] },
     { id: 'khtn9', ico: '🔬', vi: 'Mad Scientist', hint: 'Nhà khoa học · Hoàn thành toàn bộ sách KHTN 9', av: ['🧬', 'ADN'], hue: 17, plate: ['aurora', 'Cực quang'], prog: () => bookOf('khtn-9') },
-    { id: 'storm', ico: '⚡', vi: 'Speedrunner', hint: 'Thành tích ẩn', secret: 'Tia chớp · Bắt được thứ gì đó rơi cực nhanh', hidden: true, av: ['🌠', 'Sao băng'], hue: null, plate: ['storm', 'Bão sét'], prog: () => [st().ach.indexOf('storm') >= 0 ? 1 : 0, 1] },
+    { id: 'storm', ico: '⚡', vi: 'Speedrunner', hint: 'Thành tích ẩn', secret: 'Tia chớp · Bắt được thứ gì đó rơi cực nhanh', hidden: true, av: ['🌠', 'Sao băng'], hue: null, plate: ['storm', 'Bão sét'], frame: ['rklegend', 'Hạng Huyền thoại'], prog: () => [st().ach.indexOf('storm') >= 0 ? 1 : 0, 1] },
     { id: 'owl', ico: '🌙', vi: '3AM Grind', hint: 'Thành tích ẩn', secret: 'Cú đêm · Trả lời đúng một câu trong khoảng 0–4 giờ sáng', hidden: true, av: ['🌙', 'Trăng khuyết'], hue: null, plate: ['midnight', 'Nửa đêm'], prog: () => [st().ach.indexOf('owl') >= 0 ? 1 : 0, 1] },
-    { id: 'xp5k', ico: '⭐', vi: 'Main Character', hint: 'Ngôi sao sáng · Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
+    { id: 'plot', ico: '🌀', vi: 'Plot Twist', hint: 'Thành tích ẩn', secret: 'Cú lật kèo · Sai liên tiếp 3 câu rồi đúng câu tiếp theo', hidden: true, av: ['🃏', 'Joker'], hue: null, plate: ['glitch', 'Nhiễu sóng'], prog: () => [st().ach.indexOf('plot') >= 0 ? 1 : 0, 1] },
+    { id: 'cheat', ico: '🎮', vi: 'Cheat Code', hint: 'Thành tích ẩn', secret: 'Mã bí mật · Gõ ↑↑↓↓←→←→BA hoặc chạm logo 7 lần liên tiếp', hidden: true, av: ['👾', 'Quái vật pixel'], hue: null, plate: ['matrix', 'Mã xanh'], prog: () => [st().ach.indexOf('cheat') >= 0 ? 1 : 0, 1] },
+    { id: 'grass', ico: '🌱', vi: 'Touch Grass', hint: 'Thành tích ẩn', secret: 'Hít cỏ · Quay lại học sau ít nhất 7 ngày vắng mặt', hidden: true, av: ['🌱', 'Mầm cỏ'], hue: null, plate: ['meadow', 'Đồng cỏ'], prog: () => [st().ach.indexOf('grass') >= 0 ? 1 : 0, 1] },
+    { id: 'xp5k', ico: '⭐', vi: 'Main Character', hint: 'Ngôi sao sáng · Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], frame: ['rkdiamond', 'Hạng Kim cương'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
   ];
   /* Thành tựu nhỏ: tên tiếng Anh kiểu meme, giải thích bằng tiếng Việt */
   const MINI = [
-    { id: 'cook3', ico: '🍳', en: 'LET HIM COOK', vi: 'Để cậu ấy nấu', hint: 'Đúng liên tiếp 3 câu', run: 3, xu: 5 },
-    { id: 'sigma10', ico: '🗿', en: 'SIGMA BRAIN', vi: 'Não Sigma', hint: 'Đúng liên tiếp 10 câu', run: 10, xu: 20 }
+    { id: 'cook3', ico: '🍳', en: 'LET HIM COOK', vi: 'Để cậu ấy nấu', hint: 'Đúng liên tiếp 3 câu', run: 3, xu: 5, frame: ['rkbronze', 'Hạng Đồng'] },
+    { id: 'sigma10', ico: '🗿', en: 'SIGMA BRAIN', vi: 'Não Sigma', hint: 'Đúng liên tiếp 10 câu', run: 10, xu: 20, frame: ['rksilver', 'Hạng Bạc'] }
   ];
   ACH.forEach((a) => {
     ITEMS.push({ id: 'av:' + a.av[0], kind: 'avatar', val: a.av[0], vi: a.av[1], price: 0, ach: a.id });
     if (a.plate) ITEMS.push({ id: 'plate:' + a.plate[0], kind: 'plate', val: a.plate[0], vi: a.plate[1], price: 0, ach: a.id });
+    if (a.frame) ITEMS.push({ id: 'frame:' + a.frame[0], kind: 'frame', val: a.frame[0], vi: a.frame[1], price: 0, ach: a.id });
     if (a.hue != null) ITEMS.push({ id: 'hue:' + a.hue, kind: 'hue', val: a.hue, color: SPECIAL[a.hue - 12][0], vi: SPECIAL[a.hue - 12][1], price: 0, ach: a.id });
   });
+  MINI.forEach((m) => { if (m.frame) ITEMS.push({ id: 'frame:' + m.frame[0], kind: 'frame', val: m.frame[0], vi: m.frame[1], price: 0, ach: m.id }); });
   const BYID = {}; ITEMS.forEach((i) => { BYID[i.id] = i; });
 
 
@@ -138,7 +143,7 @@
     } catch (e) { /* bỏ qua */ }
   }
   function unlockHidden(id) {
-    const a = ACH.find((x) => x.id === id), s = st(); if (!a || s.ach.indexOf(id) >= 0) { if (a && window.Fx) window.Fx.popup({ kind: 'info', icon: '⚡', title: 'Bạn đã bắt được tia chớp rồi!', sub: 'Phần thưởng đã ở trong Cửa hàng.' }); return false; }
+    const a = ACH.find((x) => x.id === id), s = st(); if (!a || s.ach.indexOf(id) >= 0) { if (a && id === 'storm' && window.Fx) window.Fx.popup({ kind: 'info', icon: '⚡', title: 'Bạn đã bắt được tia chớp rồi!', sub: 'Phần thưởng đã ở trong Cửa hàng.' }); return false; }
     s.ach.push(id); save(s);
     if (window.Fx) window.Fx.achievement(a, true); else toast('🏆 Thành tích ẩn: ' + a.vi);
     return true;
@@ -189,14 +194,24 @@
     s.own.push(id); save(s); refresh(); return { ok: true, item: it };
   }
 
+  let missRun = 0;
+  /* Cheat Code: gõ ↑↑↓↓←→←→BA hoặc chạm logo 7 lần trong 4 giây */
+  const KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let kp = 0;
+  document.addEventListener('keydown', (e) => { const k = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key; kp = k === KON[kp] ? kp + 1 : (k === KON[0] ? 1 : 0); if (kp === KON.length) { kp = 0; unlockHidden('cheat'); } });
+  let taps = [];
+  document.addEventListener('click', (e) => { if (!(e.target.closest && e.target.closest('.brand'))) return; const t = Date.now(); taps = taps.filter((x) => t - x < 4000); taps.push(t); if (taps.length >= 7) { taps = []; e.preventDefault(); unlockHidden('cheat'); } });
+  /* Touch Grass: quay lại sau ít nhất 7 ngày */
+  try { const last = +ls.getItem('sgk.lastvisit') || 0, now = Date.now(); if (last && now - last >= 7 * 864e5) window.setTimeout(() => unlockHidden('grass'), 2500); ls.setItem('sgk.lastvisit', String(now)); } catch (x) { /* bỏ qua */ }
   /* Chuỗi câu đúng liên tiếp: mọi câu trả lời đều đi qua sự kiện sgk:srs (ok = đúng/sai) */
   document.addEventListener('sgk:srs', (e) => {
     const ok = !!(e.detail && e.detail.ok), s = st();
+    let twist = false; if (!ok) missRun++; else { twist = missRun >= 3; missRun = 0; }
     s.run = ok ? s.run + 1 : 0; if (s.run > s.best) s.best = s.run;
     const fresh = MINI.filter((m) => s.run >= m.run && s.mini.indexOf(m.id) < 0);
-    fresh.forEach((m) => s.mini.push(m.id));
+    fresh.forEach((m) => { s.mini.push(m.id); if (s.ach.indexOf(m.id) < 0) s.ach.push(m.id); });
     save(s); window.setTimeout(notify, 80);
-    fresh.forEach((m, i) => window.setTimeout(() => { if (window.Fx) window.Fx.mini(m); if (m.xu) addBonus(m.xu); }, 700 + i * 900));
+    if (twist) window.setTimeout(() => unlockHidden('plot'), 0);
+    fresh.forEach((m, i) => window.setTimeout(() => { if (window.Fx) window.Fx.mini(Object.assign({ col: '#9aa3b5' }, m)); if (m.xu) addBonus(m.xu); }, 700 + i * 900));
   });
   document.addEventListener('sgk:progress', () => window.setTimeout(() => { xpFloat(); notify(); xpBar(); }, 60));
   /* Nhật ký hoạt động theo ngày (cho lịch học ở trang cá nhân): mỗi câu trả lời / bài làm cộng 1 */
@@ -217,6 +232,6 @@
   window.setInterval(notify, 5000);
   window.setTimeout(notify, 300);
 
-  (function () { const s = st(); let ch = false; MINI.forEach((m) => { if (s.best >= m.run && s.mini.indexOf(m.id) < 0) { s.mini.push(m.id); ch = true; } }); if (ch) save(s); })();
+  (function () { const s = st(); let ch = false; MINI.forEach((m) => { if (s.best >= m.run && s.mini.indexOf(m.id) < 0) { s.mini.push(m.id); ch = true; } if (s.mini.indexOf(m.id) >= 0 && s.ach.indexOf(m.id) < 0) { s.ach.push(m.id); ch = true; } }); if (ch) save(s); })();
   window.Coins = { mini: MINI, miniGot: () => st().mini, book: bookOf, unlockHidden: unlockHidden, addBonus: addBonus, row: row, hueCss: HUE_CSS, freeAv: FREE_AV, freeHue: FREE_HUE, items: ITEMS, ach: ACH, special: SPECIAL, hint: hintOf, run: () => { const s = st(); return { run: s.run, best: s.best }; }, achDone: achDone, achGot: () => st().ach, balance: balance, earned: earned, breakdown: breakdown, owns: owns, buy: buy, own: () => st().own, rules: MILE, notify: notify };
 })();
