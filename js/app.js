@@ -1338,7 +1338,7 @@
           const st = lessonStats(content);
           return '<li class="lesson is-ready"><a class="lesson__link" href="#/' + g.slug + '/' + l.slug + '">' +
             '<span class="lesson__n">' + esc(l.number) + '</span>' +
-            '<span class="lesson__body">' + titles + '<span class="lesson__meta">' + st.pages + ' trang, ' + st.words + ' từ vựng có phiên âm</span></span>' +
+            '<span class="lesson__body">' + titles + '</span>' +
             '<span class="btn btn--primary lesson__go"><span>Học ngay</span>' + ICON.right + '</span></a>' +
             '<a class="lesson__prac" href="#/' + g.slug + '/' + l.slug + '/luyen-tap" title="Khởi động, bài tập cuối tiết, bài tập về nhà">' + ICON.check + '<span>Luyện tập</span></a></li>';
         }
@@ -1356,7 +1356,7 @@
       '<header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>' + ICON.right + (window.Levels ? window.Levels.crumb(g).replace('<span aria-hidden="true">›</span>', ICON.right) : '') + '<span aria-current="page">' + esc(g.label || 'Lớp ' + g.id) + '</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">' + esc(g.subject) + '</span><span class="en" lang="en">' + esc(g.subjectEn || '') + '</span></h1>' +
-      '<p class="lessons__sum">' + all.length + ' bài trong ' + g.topics.length + ' chủ đề. ' + ready + ' bài đã sẵn sàng, các bài còn lại đang được cập nhật.</p>' + practiceBar(g) + '</header>' + viewSwitch +
+      practiceBar(g) + '</header>' + viewSwitch +
       (window.Duo ? '<div class="gpath" id="gpath">' + window.Duo.pathHTML(g) + '</div>' : '') +
       '<div class="glist">' + topics + '</div></main>';
     state.gradeCur = g;
