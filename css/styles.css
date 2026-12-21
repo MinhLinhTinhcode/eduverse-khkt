@@ -2313,7 +2313,7 @@ body.en-off .duo__ot .en { display: none; }
 .wk.is-today .wk__n { color: var(--pen); }
 
 .hero3 {
-  position: relative; display: grid; gap: 8px; align-content: space-between; min-height: 240px; padding: 22px 24px 26px; overflow: hidden;
+  position: relative; display: grid; gap: 8px; align-content: space-between; min-height: 190px; padding: 22px 24px 26px; overflow: hidden;
   text-decoration: none; color: #fff; border-radius: 24px;
   background: linear-gradient(150deg, #1f46d0 0%, #17338f 100%); box-shadow: 0 6px 0 #0f2260; transition: transform .08s, box-shadow .08s;
 }
@@ -2986,6 +2986,45 @@ html:not(.is-exam) input,html:not(.is-exam) textarea{-webkit-user-select:text;us
 html[data-theme="dark"] .bx__hx.is-on.bx--c{background:linear-gradient(160deg,#9fd0e6,#64a8c8)!important}html[data-theme="dark"] .bx__hx.is-on.bx--r{background:linear-gradient(160deg,#7aa0ff,#3b6cf5)!important}html[data-theme="dark"] .bx__hx.is-on.bx--e{background:linear-gradient(160deg,#e4c8ff,#9333ea 60%,#6b21a8)!important}html[data-theme="dark"] .bx__hx.is-on.bx--l{background:linear-gradient(160deg,#fff1b8,#f59e0b 55%,#d97706)!important}html[data-theme="dark"] .bx__hx:not(.is-on){background:#384b61!important}html[data-theme="dark"] .bx__bar{background:#2a3a52}html[data-theme="dark"] .bx__chip{background:#1b2640;border-color:#33466a}html[data-theme="dark"] .bx__chip.is-on{background:#3b6cf5;border-color:#3b6cf5}
 
 .prac__en{font-weight:700;font-size:1.15rem;margin:.2rem 0}.prac__vbtn{border:2px dashed #b6c3ee;background:#f3f6ff;color:#1d44d6;border-radius:99px;padding:.15rem .8rem;font-weight:700;font-size:.82rem;cursor:pointer;margin:.2rem 0 .4rem}.prac__vi{margin:.2rem 0 .6rem;color:#5b6786;font-style:italic}.opt__vi{display:block;font-size:.8rem;color:#5b6786;font-style:italic}.efbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:.8rem 0;padding:.6rem .9rem;border:2px solid #dfe5f5;border-radius:14px;background:#fff}.efbar__sw{display:inline-flex;gap:.5rem;align-items:center;font-weight:700;cursor:pointer}.efbar__sw input{width:18px;height:18px}
+
+
+/* ---- Điện thoại: nhận diện bằng html[data-device] (index.html) và màn hình hẹp ---- */
+.hero3__go { display: inline-grid; place-items: center; width: 52px; height: 46px; padding: 0; }
+.hero3__go i { margin: 0 0 0 .1em; font-size: 1.05rem; }
+html { -webkit-tap-highlight-color: transparent; }
+html[data-device="phone"] a, html[data-device="phone"] button, html[data-device="phone"] summary, html[data-device="phone"] label { touch-action: manipulation; }
+html[data-device="phone"] input, html[data-device="phone"] select, html[data-device="phone"] textarea { font-size: 16px; }
+@media (max-width: 720px) {
+  body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .bar--top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 6px; }
+  .bar--top .brand { flex: 1 1 auto; min-width: 0; }
+  .bar--top .brand__name small { display: none; }
+  .bar--top .btn { min-height: 40px; }
+  .bar--top .btn[data-open-help] span { display: none; }
+  .bar--top .role { order: 2; transform: scale(.92); transform-origin: right center; }
+  .bar--top .gradenav { order: 5; flex: 1 0 100%; display: flex; gap: 8px; overflow-x: auto; flex-wrap: nowrap; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bar--top .gradenav::-webkit-scrollbar { display: none; }
+  .bar--top .pill { flex: 0 0 auto; min-height: 40px; }
+  .bar--reader { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 6px; }
+  .bar--reader .bar__title { flex: 1 1 0; min-width: 0; }
+  .bar--reader .bar__title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar--reader .role, .bar--reader .jump { display: none; }
+  .bar--reader .bar__tools { order: 5; flex: 1 0 100%; display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bar--reader .bar__tools::-webkit-scrollbar { display: none; }
+  .bar--reader .bar__tools > * { flex: 0 0 auto; }
+  .bar--reader .btn, .bar--reader .switch, .bar--reader .more__btn { min-height: 42px; }
+  .more__pop { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .tip, .tipbar, .banner { font-size: .86rem; }
+  .hm3-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .hm3-stats li { padding: 10px 6px; } .hm3-stats b { font-size: 1.3rem; } .hm3-stats span { font-size: .68rem; line-height: 1.15; }
+  .cloudbtn { left: auto !important; right: 10px !important; bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
+  .tabbar { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .tabbar__a { min-height: 52px; }
+  .hero3, .hm4-top .hero3 { padding: 18px 18px 22px; min-height: 0; gap: 6px; }
+  .hero3__t { font-size: 1.35rem; }
+  .btn--sm, .pill, .chip, .opt { min-height: 42px; }
+  .opt { padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 720px) and (orientation: landscape) { .tabbar__a small, .tabbar__a span:last-child { display: none; } .tabbar__a { min-height: 44px; } }
 
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
