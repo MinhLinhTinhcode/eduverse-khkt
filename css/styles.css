@@ -3026,6 +3026,43 @@ html[data-device="phone"] input, html[data-device="phone"] select, html[data-dev
 }
 @media (max-width: 720px) and (orientation: landscape) { .tabbar__a small, .tabbar__a span:last-child { display: none; } .tabbar__a { min-height: 44px; } }
 
+
+/* ---- Thanh điều hướng bên trái ---- */
+.dsb { display: none; }
+@media (min-width: 900px) {
+  body.has-dsb { padding-left: 236px; }
+  .dsb { display: flex; flex-direction: column; position: fixed; z-index: 60; left: 0; top: 0; bottom: 0; width: 236px; padding: 16px 12px 12px; background: #fff; border-right: 2px solid #dfe5f5; overflow-y: auto; }
+  .dsb__brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; text-decoration: none; color: var(--pen-d, #17338f); }
+  .dsb__mark { display: inline-grid; width: 38px; height: 38px; flex: none; } .dsb__mark svg { width: 100%; height: 100%; }
+  .dsb__name { font-weight: 800; font-size: 1.35rem; letter-spacing: -.01em; }
+  .dsb__nav { display: grid; gap: 4px; align-content: start; flex: 1; }
+  .dsb__a { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border: 2px solid transparent; border-radius: 14px; text-decoration: none; color: #4a5a7a; font-weight: 800; font-size: .88rem; letter-spacing: .04em; text-transform: uppercase; }
+  .dsb__a svg { flex: none; }
+  .dsb__a:hover { background: #f1f5ff; }
+  .dsb__a.is-on { background: #ddeeff; border-color: #1d6fb5; color: #0f4c81; }
+  .dsb__a:focus-visible, .dsb__me:focus-visible, .dsb__login:focus-visible, .dsb__fold:focus-visible { outline: 3px solid #1d44d6; outline-offset: 2px; }
+  .dsb__foot { display: grid; gap: 8px; padding-top: 10px; border-top: 2px solid #eef1fb; }
+  .dsb__login { border: 0; background: none; text-align: left; padding: 8px 10px; font: inherit; font-size: .85rem; color: #4a5a7a; cursor: pointer; text-decoration: underline; }
+  .dsb__me { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; text-decoration: none; color: inherit; background: #f4f7ff; }
+  .dsb__av { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: #1d44d6; color: #fff; font-weight: 800; }
+  .dsb__mt { display: grid; min-width: 0; } .dsb__mt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; } .dsb__mt small { color: #5b6786; }
+  .dsb__fold { justify-self: end; border: 0; background: none; cursor: pointer; font-size: 1.2rem; color: #7a89aa; padding: 4px 10px; border-radius: 10px; } .dsb__fold:hover { background: #f1f5ff; }
+  .tabbar { display: none !important; }
+  body.has-dsb .bar--top .brand { display: none; }
+  body.has-dsb .hm4__side .soc__links { display: none; }
+  body.has-dsb .cloudbtn { left: auto !important; right: 16px !important; }
+  /* Thu gọn: chỉ còn biểu tượng. Tự thu gọn ở màn hình vừa và khi đang đọc bài. */
+  body.dsb-rail.has-dsb, body.is-reader.has-dsb { padding-left: 76px; }
+  body.dsb-rail .dsb, body.is-reader .dsb { width: 76px; padding-left: 8px; padding-right: 8px; }
+  body.dsb-rail .dsb__name, body.dsb-rail .dsb__a span, body.dsb-rail .dsb__mt, body.dsb-rail .dsb__login, body.is-reader .dsb__name, body.is-reader .dsb__a span, body.is-reader .dsb__mt, body.is-reader .dsb__login { display: none; }
+  body.dsb-rail .dsb__a, body.is-reader .dsb__a { justify-content: center; padding: 12px 0; }
+  body.dsb-rail .dsb__brand, body.is-reader .dsb__brand { justify-content: center; padding-left: 0; padding-right: 0; }
+  body.dsb-rail .dsb__me, body.is-reader .dsb__me { justify-content: center; padding: 6px 0; }
+  body.dsb-rail .dsb__fold span { display: inline-block; transform: rotate(180deg); }
+  body.is-reader .dsb__fold { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1179px) { body.has-dsb { padding-left: 76px; } .dsb { width: 76px; padding-left: 8px; padding-right: 8px; } .dsb__name, .dsb__a span, .dsb__mt, .dsb__login, .dsb__fold { display: none; } .dsb__a { justify-content: center; padding: 12px 0; } .dsb__brand, .dsb__me { justify-content: center; padding-left: 0; padding-right: 0; } }
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -3951,3 +3988,13 @@ html[data-theme="dark"] .prac__vbtn { border: 2px dashed #324174; background: #1
 html[data-theme="dark"] .prac__vi { color: #a7afc3; }
 html[data-theme="dark"] .opt__vi { color: #a7afc3; }
 html[data-theme="dark"] .efbar { border: 2px solid #293860; background: var(--paper); }
+html[data-theme="dark"] .dsb { background: var(--paper); border-right: 2px solid #293860; }
+html[data-theme="dark"] .dsb__a { color: #91a0bc; }
+html[data-theme="dark"] .dsb__a:hover { background: #141f3b; }
+html[data-theme="dark"] .dsb__a.is-on { background: #1a344e; color: #bbd5eb; }
+html[data-theme="dark"] .dsb__foot { border-top: 2px solid #253157; }
+html[data-theme="dark"] .dsb__login { color: #91a0bc; }
+html[data-theme="dark"] .dsb__me { background: #131d38; }
+html[data-theme="dark"] .dsb__mt small { color: #a7afc3; }
+html[data-theme="dark"] .dsb__fold { color: #bbc2d3; }
+html[data-theme="dark"] .dsb__fold:hover { background: #141f3b; }
