@@ -84,6 +84,25 @@
       e.stopPropagation();
     });
   }
+  /* Thành tựu nhỏ kiểu game kinh dị sinh tồn: bảng tối đập vào, rung màn hình, chữ giật nhiễu */
+  function thud() {
+    try {
+      if (window.localStorage.getItem('sgk.sound') === '0') return;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const c = new AC(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.28);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.36); window.setTimeout(() => c.close(), 600);
+    } catch (e) { /* bỏ qua */ }
+  }
+  function mini(m) {
+    const l = layer(), el = $new('div', 'fxmn', '<div class="fxmn__tag">ACHIEVEMENT UNLOCKED</div><div class="fxmn__row"><span class="fxmn__ic" aria-hidden="true">' + esc(m.ico) + '</span><span class="fxmn__t"><b data-t="' + esc(m.en) + '">' + esc(m.en) + '</b><small>' + esc(m.vi) + ' · ' + esc(m.hint) + (m.xu ? ' · +' + m.xu + ' xu' : '') + '</small></span></div><i class="fxmn__bar" aria-hidden="true"></i>');
+    el.setAttribute('role', 'status'); el.tabIndex = 0;
+    if (!reduce) { const f = $new('div', 'fxmn__flash'); l.appendChild(f); window.setTimeout(() => f.remove(), 700); document.body.classList.add('fx-shake'); window.setTimeout(() => document.body.classList.remove('fx-shake'), 420); }
+    l.appendChild(el); thud();
+    const done = () => { if (!el.parentNode) return; el.classList.add('is-out'); window.setTimeout(() => el.remove(), 380); };
+    el.addEventListener('click', done); window.setTimeout(done, 4300);
+  }
   schedule();
-  window.Fx = { confetti: confetti, popup: popup, achievement: achievement, levelUp: levelUp, xp: xp, spawn: spawn, floatAt: floatAt, schedule: schedule };
+  window.Fx = { mini: mini, confetti: confetti, popup: popup, achievement: achievement, levelUp: levelUp, xp: xp, spawn: spawn, floatAt: floatAt, schedule: schedule };
 })();

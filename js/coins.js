@@ -66,6 +66,11 @@
     { id: 'owl', ico: '🌙', vi: 'Cú đêm', hint: 'Thành tích ẩn', secret: 'Trả lời đúng một câu trong khoảng 0–4 giờ sáng', hidden: true, av: ['🌙', 'Trăng khuyết'], hue: null, plate: ['midnight', 'Nửa đêm'], prog: () => [st().ach.indexOf('owl') >= 0 ? 1 : 0, 1] },
     { id: 'xp5k', ico: '⭐', vi: 'Ngôi sao sáng', hint: 'Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
   ];
+  /* Thành tựu nhỏ: tên tiếng Anh kiểu meme, giải thích bằng tiếng Việt */
+  const MINI = [
+    { id: 'cook3', ico: '🍳', en: 'LET HIM COOK', vi: 'Để cậu ấy nấu', hint: 'Đúng liên tiếp 3 câu', run: 3, xu: 5 },
+    { id: 'sigma10', ico: '🗿', en: 'SIGMA BRAIN', vi: 'Não Sigma', hint: 'Đúng liên tiếp 10 câu', run: 10, xu: 20 }
+  ];
   ACH.forEach((a) => {
     ITEMS.push({ id: 'av:' + a.av[0], kind: 'avatar', val: a.av[0], vi: a.av[1], price: 0, ach: a.id });
     if (a.plate) ITEMS.push({ id: 'plate:' + a.plate[0], kind: 'plate', val: a.plate[0], vi: a.plate[1], price: 0, ach: a.id });
@@ -102,8 +107,8 @@
     const mile = MILE.filter((m) => strk >= m[0]).reduce((a, m) => a + m[1], 0);
     return { xp: Math.floor(xp / 2), days: days * 3, badges: badges * 20, mile: mile, bonus: st().bonus, streak: strk, nDays: days, nBadges: badges, rawXp: xp };
   }
-  const st = () => { const s = rd(KEY, {}); return { own: Array.isArray(s.own) ? s.own.filter((i) => BYID[i] && !BYID[i].ach) : [], seen: s.seen | 0, gift: Array.isArray(s.gift) ? s.gift : [], ach: Array.isArray(s.ach) ? s.ach : [], run: s.run | 0, best: s.best | 0, bonus: s.bonus | 0, lv: s.lv | 0 }; };
-  const save = (s) => { try { ls.setItem(KEY, JSON.stringify({ own: s.own, seen: s.seen, gift: s.gift, ach: s.ach, run: s.run, best: s.best, bonus: s.bonus, lv: s.lv })); } catch (e) { /* bỏ qua */ } };
+  const st = () => { const s = rd(KEY, {}); return { own: Array.isArray(s.own) ? s.own.filter((i) => BYID[i] && !BYID[i].ach) : [], seen: s.seen | 0, gift: Array.isArray(s.gift) ? s.gift : [], ach: Array.isArray(s.ach) ? s.ach : [], run: s.run | 0, best: s.best | 0, bonus: s.bonus | 0, lv: s.lv | 0, mini: Array.isArray(s.mini) ? s.mini : [] }; };
+  const save = (s) => { try { ls.setItem(KEY, JSON.stringify({ own: s.own, seen: s.seen, gift: s.gift, ach: s.ach, run: s.run, best: s.best, bonus: s.bonus, lv: s.lv, mini: s.mini })); } catch (e) { /* bỏ qua */ } };
   const earned = () => { const x = breakdown(); return x.xp + x.days + x.badges + x.mile + x.bonus; };
   const spent = (s) => s.own.reduce((a, i) => a + (BYID[i] && s.gift.indexOf(i) < 0 ? BYID[i].price : 0), 0);
   const balance = () => Math.max(0, earned() - spent(st()));
@@ -188,7 +193,10 @@
   document.addEventListener('sgk:srs', (e) => {
     const ok = !!(e.detail && e.detail.ok), s = st();
     s.run = ok ? s.run + 1 : 0; if (s.run > s.best) s.best = s.run;
+    const fresh = MINI.filter((m) => s.run >= m.run && s.mini.indexOf(m.id) < 0);
+    fresh.forEach((m) => s.mini.push(m.id));
     save(s); window.setTimeout(notify, 80);
+    fresh.forEach((m, i) => window.setTimeout(() => { if (window.Fx) window.Fx.mini(m); if (m.xu) addBonus(m.xu); }, 700 + i * 900));
   });
   document.addEventListener('sgk:progress', () => window.setTimeout(() => { xpFloat(); notify(); xpBar(); }, 60));
   /* Nhật ký hoạt động theo ngày (cho lịch học ở trang cá nhân): mỗi câu trả lời / bài làm cộng 1 */
@@ -209,5 +217,6 @@
   window.setInterval(notify, 5000);
   window.setTimeout(notify, 300);
 
-  window.Coins = { book: bookOf, unlockHidden: unlockHidden, addBonus: addBonus, row: row, hueCss: HUE_CSS, freeAv: FREE_AV, freeHue: FREE_HUE, items: ITEMS, ach: ACH, special: SPECIAL, hint: hintOf, run: () => { const s = st(); return { run: s.run, best: s.best }; }, achDone: achDone, achGot: () => st().ach, balance: balance, earned: earned, breakdown: breakdown, owns: owns, buy: buy, own: () => st().own, rules: MILE, notify: notify };
+  (function () { const s = st(); let ch = false; MINI.forEach((m) => { if (s.best >= m.run && s.mini.indexOf(m.id) < 0) { s.mini.push(m.id); ch = true; } }); if (ch) save(s); })();
+  window.Coins = { mini: MINI, miniGot: () => st().mini, book: bookOf, unlockHidden: unlockHidden, addBonus: addBonus, row: row, hueCss: HUE_CSS, freeAv: FREE_AV, freeHue: FREE_HUE, items: ITEMS, ach: ACH, special: SPECIAL, hint: hintOf, run: () => { const s = st(); return { run: s.run, best: s.best }; }, achDone: achDone, achGot: () => st().ach, balance: balance, earned: earned, breakdown: breakdown, owns: owns, buy: buy, own: () => st().own, rules: MILE, notify: notify };
 })();

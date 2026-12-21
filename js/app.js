@@ -1097,10 +1097,42 @@
         list.innerHTML = top.slice(0, 5).map((u, i) => C.row(u, { rank: i, me: mine(u) })).join('');
         const more = $('[data-rank-open]', box); more.hidden = false;
         const open = () => openRankModal(top, mine);
-        more.onclick = open; list.onclick = open;
+        more.onclick = () => { window.location.hash = '#/xep-hang'; }; list.onclick = more.onclick;
       }).catch(() => { list.innerHTML = '<li class="rk__empty">Chưa tải được bảng xếp hạng.</li>'; });
     })();
 
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Trang Xếp hạng: 3 bảng (XP, được yêu thích, đóng góp học liệu) ---------- */
+  function renderRank() {
+    setView('lessons', 'Xếp hạng | EduVerse');
+    const C = window.Coins, me = window.Auth && window.Auth.user && window.Auth.user();
+    const mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name));
+    const TABS = [['xp', '⭐', 'XP'], ['like', '❤️', 'Yêu thích'], ['mat', '📚', 'Đóng góp']];
+    let cur = 'xp', data = null;
+    $app.innerHTML = navHTML(null) + '<main id="main" class="home rkpg"><h1 class="hm-h"><span class="vi">Xếp hạng</span></h1>' +
+      '<div class="rkpg__tabs" role="tablist">' + TABS.map((t) => '<button type="button" role="tab" class="rkpg__t' + (t[0] === cur ? ' is-on' : '') + '" data-rk="' + t[0] + '">' + t[1] + ' ' + t[2] + '</button>').join('') + '</div>' +
+      '<p class="rkpg__d" data-rkd></p><ol class="rk rk--plates rk--big" data-rkl><li class="rk__empty">Đang tải…</li></ol></main>';
+    const paint = () => {
+      const list = $('[data-rkl]'), d = $('[data-rkd]');
+      if (!list || !C) return;
+      d.textContent = cur === 'xp' ? 'Xếp theo điểm XP.' : cur === 'like' ? 'Xếp theo số lượt thích ở bình luận.' : 'Xếp theo số học liệu đã đăng.';
+      const rows = !data ? null : cur === 'xp' ? data.top : cur === 'like' ? data.likes : data.materials;
+      if (!rows) { list.innerHTML = '<li class="rk__empty">Đang tải…</li>'; return; }
+      if (!rows.length) { list.innerHTML = '<li class="rk__empty">Chưa có ai trên bảng này.</li>'; return; }
+      list.innerHTML = rows.map((u, i) => C.row(u, { rank: i, me: mine(u), big: true, xpText: cur === 'xp' ? (u.xp | 0) + ' XP' : cur === 'like' ? '❤ ' + (u.n | 0) : '📚 ' + (u.n | 0) })).join('');
+    };
+    $('.rkpg').addEventListener('click', function (e) {
+      const b = e.target.closest && e.target.closest('[data-rk]'); if (!b) return;
+      cur = b.getAttribute('data-rk');
+      $$('.rkpg__t').forEach((x) => x.classList.toggle('is-on', x === b)); paint();
+    });
+    if (!window.Cloud || !window.Cloud.leaderboard) { const l = $('[data-rkl]'); if (l) l.innerHTML = '<li class="rk__empty">Bật ☁ để xem bảng xếp hạng chung.</li>'; return; }
+    Promise.all([window.Cloud.leaderboard(), window.Cloud.rankMore ? window.Cloud.rankMore() : null]).then((r) => {
+      data = { top: (r[0] && r[0].top) || [], likes: (r[1] && r[1].likes) || [], materials: (r[1] && r[1].materials) || [] };
+      paint();
+    }).catch(() => { const l = $('[data-rkl]'); if (l) l.innerHTML = '<li class="rk__empty">Chưa tải được bảng xếp hạng.</li>'; });
     window.scrollTo(0, 0);
   }
 
@@ -1236,6 +1268,9 @@
         return '<li class="ach__i' + (got ? ' is-got' : '') + (x.hidden ? ' ach__i--secret is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? x.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(x.vi) + '</b><small>' + esc(x.hidden ? 'Thành tích ẩn: ' + x.secret : x.hint) + '</small>' +
           (got ? '' : '<span class="ach__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p[1] + '" aria-valuenow="' + p[0] + '"><i style="width:' + pct + '%"></i></span><small>' + p[0] + '/' + (p[1] === 999 ? '?' : p[1]) + '</small>') + '</div>' +
           '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : i.kind === 'plate' ? '<span class="ach__pl pl-' + i.val + ' plate">' + esc(i.vi) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : (i.kind === 'plate' ? '' : '<small>' + esc(i.vi) + '</small>')) + '</span>').join('') + '</div></li>';
+      }).join('') + '</ul><h3 class="ach__mh">Thành tựu nhỏ</h3><ul class="ach ach--mini">' + C.mini.map((m) => {
+        const got = C.miniGot().indexOf(m.id) >= 0;
+        return '<li class="ach__i' + (got ? ' is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? m.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(m.en) + '</b><small>' + esc(m.vi) + ' · ' + esc(m.hint) + ' · +' + m.xu + ' xu</small></div></li>';
       }).join('') + '</ul></section>';
     const tab = (window.location.hash.split('/')[2] || 'all');
     const sec = (title, en, note, list, cls) => '<section class="shp__sec"><h2 class="hm-sub"><span class="vi">' + title + '</span><span class="en" lang="en">' + en + '</span></h2>' + (note ? '<p class="shp__note">' + note + '</p>' : '') + '<ul class="' + (cls || 'shp__cards') + '">' + list + '</ul></section>';
@@ -1397,6 +1432,7 @@
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
+    if (parts[0] === 'xep-hang') { renderRank(); return; }
     if (parts[0] === 'quan-tri') { renderAdmin(); return; }
     if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if ((parts[0] === 'nhom' || parts[0] === 'bai-nhom') && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
@@ -1553,7 +1589,7 @@
       ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
       ['🎮', 'Chơi', base + '/tro-choi', /tro-choi/.test(h)],
       ['📝', 'Luyện', '#/lop-9/luyen-tap', /luyen-tap/.test(h)],
-      ['🏆', 'Xếp hạng', base + '/xep-hang', /xep-hang/.test(h)],
+      ['🏆', 'Xếp hạng', '#/xep-hang', /xep-hang/.test(h)],
       ['🪙', 'Cửa hàng', '#/cua-hang', /cua-hang/.test(h)]
     ];
     bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
@@ -1580,7 +1616,7 @@
     const me = (window.Auth && window.Auth.user && window.Auth.user()) || null;
     const T = [
       ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
-      ['bars', 'Xếp hạng', base + '/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
+      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
       ['users', 'Bạn bè', '#/ban-be', /ban-be|nhan-tin|nguoi-dung/], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang/],
       ['user', 'Hồ sơ', '#/tai-khoan', /tai-khoan/]
     ];

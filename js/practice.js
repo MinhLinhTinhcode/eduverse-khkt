@@ -182,20 +182,20 @@
 
   /* ---------- Lời khen / động viên (nhiều kiểu, hơi "bựa" cho vui) ---------- */
   const OKS = [
-    'Chuẩn không cần chỉnh! 👌', 'Đúng rồi! Não bạn vừa bật 5G 📶', 'Ngon lành cành đào 🍑', 'Ê, có lén đọc sách đúng không? 👀',
-    'Quá dữ! Google cũng phải xin vía 😎', 'Đỉnh nóc, kịch trần, bay phấp phới! 🚀', 'Thầy cô mà thấy chắc rơi nước mắt 🥹', 'Mượt như CPU mới mua! ⚡',
-    'Cao thủ ẩn mình đây rồi! 🥷', 'Hết nước chấm! 🤌', 'Đúng! RAM trong đầu bạn còn trống nhiều ghê 🧠', 'Quá chuẩn! Cho bạn một điểm cộng… tinh thần 🎖️',
-    'Giỏi dữ vậy, chắc ăn nhiều cá! 🐟', 'Bạn là thiên tài hay do may? Thôi cứ là thiên tài đi 😏', 'Xịn xò con bò! 🐮', 'Đáp án vừa nhìn thấy bạn đã tự đứng dậy chào 🙇',
-    'Chính xác! Máy chấm điểm cũng phải gật đầu 🤖', 'Không phải bàn, đúng rồi! ✅', 'Đúng ý quá, ai dạy bạn vậy? 😆', 'Khen thật lòng: câu này làm đẹp lắm! 🌟'
+    'W rồi! Đúng 100%, no cap 🧢', 'Ez game, ez life 😎', 'GG! Câu này bạn ăn trọn 🏆', 'Cooked! Bạn đang nấu cực đỉnh 🍳',
+    'Gigachad energy! 🗿', 'Skill issue? Không, bạn là skill max 💪', 'Clutch quá bro! 😤', 'Não to như cái nồi cơm điện 🧠',
+    'Aura +100 ✨', 'Đúng chuẩn NPC không bao giờ làm được 🎮', 'Chill guy hả? Đúng luôn rồi 😌', 'Quá chuẩn, GOAT là đây 🐐',
+    'Cao thủ ẩn mình lộ diện! 🥷', 'Đáp án thấy bạn là tự đứng dậy chào 🙇', 'Hết nước chấm, +1 điểm tự hào! 🎖️', 'Bạn là main character của lớp 🎬',
+    'Không cần buff, vẫn thắng 😎', 'Pro player nhá! Câu sau nữa đi 🔥', 'Ngon như bát phở sáng 🍜', 'Căng đét! Đúng rồi nè 🤌'
   ];
   const COMBO = {
-    3: 'Combo x3! Bạn đang nóng máy rồi đó 🔥', 4: 'Bốn câu liền! Ai cản được bạn? 🚂', 5: 'x5! Bạn đang cháy phừng phừng! 🔥🔥', 6: 'x6! Đừng dừng lại, máy đang nóng ♨️',
-    7: 'x7! Thần đồng xuất hiện! 🧙', 8: 'x8! Cho em xin chữ kí 🖊️', 9: 'x9! Chỉ còn một bước nữa là huyền thoại 👑', 10: 'x10! Bạn là ChatGPT phiên bản người à? 🤯'
+    3: 'LET HIM COOK! x3 🍳', 4: 'x4! Bạn đang trên đà W 📈', 5: 'x5! Cháy phừng phừng, không ai cản nổi 🔥', 6: 'x6! Gigachad mode: ON 🗿',
+    7: 'x7! Aura +9999 ✨', 8: 'x8! Bạn không phải NPC, bạn là nhân vật chính 🎮', 9: 'x9! Còn đúng một câu nữa là Sigma 🗿', 10: 'x10! SIGMA BRAIN 🧠🗿'
   };
   const BADS = [
-    'Ối! Não đang buffering… 🌀', 'Sai 1 xíu thôi, não đang tải bản cập nhật ⏳', 'Thiên tài cũng có lúc lỗi 404 😅', 'Trật rồi, nhưng tinh thần vẫn đỉnh! 💪',
-    'Đáp án nó trốn kĩ quá, đúng không? 🙈', 'Không sao, coi như thu thập kinh nghiệm +1 📈', 'Hụt chân nhẹ thôi, đứng dậy đi tiếp! 🦵', 'Sai là để nhớ lâu mà 😌',
-    'Câu này khó tính thật, bỏ qua cho nó! 😤', 'Hơi lệch sóng, chỉnh lại là xong 📻', 'Nhầm rồi! Nhưng nhầm có phong cách 😎', 'Đừng buồn, máy tính còn bị treo nữa là 🖥️'
+    'L nhẹ thôi, câu sau W liền 💪', 'Lag một xíu, reconnect đi 📶', 'Câu này troll quá bro 🤡', 'Trượt tay như đạp phải lego 🧱',
+    'Sai là +1 EXP ngầm, đừng buồn 📈', 'NPC cũng có lúc sai mà 🙈', 'Thất bại là mẹ của… buff nhân phẩm 😌', 'Ủa sao nó lệch vậy? Thử lại nha 🤔',
+    'Hụt rồi, đứng dậy như boss 😤', 'Skill issue… đùa thôi, làm lại nào 😅', 'Đừng tilt, hít thở rồi chơi tiếp 🧘', 'Bug nhẹ, restart là xong 🔄'
   ];
   const RES = [
     { min: 100, icon: '🏆', t: 'Điểm tuyệt đối!', subs: ['Bạn chắc không phải AI đó chứ? 🤖', 'Thầy cô nghe tin chắc phát ngất vì vui 🥹', 'Chuẩn không cần chỉnh, cả bài!'] },
