@@ -993,7 +993,7 @@
       const k = SUBJ[g.slug] || ['info', '📘'];
       return '<li><a class="sj sj--' + k[0] + '" href="#/' + g.slug + '">' +
         '<span class="sj__ico" aria-hidden="true">' + k[1] + '</span>' +
-        '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b><small class="en" lang="en">' + esc(g.subjectEn || '') + '</small></span>' +
+        '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b></span>' +
         '<span class="ring" style="--p:' + pct + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Tiến độ"><b>' + pct + '%</b></span>' +
         '<span class="sj__n">' + (nxt ? 'Tiếp theo: Bài ' + esc(nxt.number) : 'Đã học hết') + '</span></a></li>';
     }).join('') + (true ? '' : '<li><button type="button" class="sj sj--add" data-nvtoggle><span class="sj__ico" aria-hidden="true">＋</span><span class="sj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
@@ -1007,7 +1007,7 @@
 
     const chips = [6, 7, 8, 9].map((n) => n === 9
       ? '<li><a class="gchip is-on" href="#/lop-9">Lớp 9</a></li>'
-      : '<li><a class="gchip" href="#/khoi-' + n + '">Lớp ' + n + '<small>khung sẵn</small></a></li>').join('');
+      : '<li><a class="gchip" href="#/khoi-' + n + '">Lớp ' + n + '</a></li>').join('');
 
     /* Con đường học: các bài kế tiếp của môn đang học, xếp lượn sóng (ý tưởng "đường học" của app học ngoại ngữ) */
     let path = '';
@@ -1032,8 +1032,8 @@
       const GC = ['#1cb0f6', '#ff9600', '#58cc02', '#ce82ff', '#ff4b4b', '#14b8a6', '#6c4be8'];
       const ids = Object.keys(P.modes).filter((m) => P.modes[m].game && !P.modes[m].hidden);
       if (ids.length) {
-        games = '<section aria-labelledby="gm-h"><h2 id="gm-h" class="hm-sub"><span class="vi">Học mà chơi</span><span class="en" lang="en">Play to learn</span></h2><ul class="gms">' +
-          ids.map((m, i) => '<li><a class="gm" style="--c:' + GC[i % GC.length] + '" href="#/' + anyL + '/' + m + '"><span class="gm__i" aria-hidden="true">' + (P.modes[m].icon || '🎮') + '</span><b>' + esc(P.modes[m].vi) + '</b><small class="en" lang="en">' + esc(P.modes[m].en || '') + '</small></a></li>').join('') + '</ul></section>';
+        games = '<section class="hm-games" aria-labelledby="gm-h"><h2 id="gm-h" class="hm-sub"><span class="vi">Học mà chơi</span><span class="en" lang="en">Play to learn</span></h2><ul class="gms">' +
+          ids.map((m, i) => '<li><a class="gm" style="--c:' + GC[i % GC.length] + '" href="#/' + anyL + '/' + m + '"><span class="gm__i" aria-hidden="true">' + (P.modes[m].icon || '🎮') + '</span><b>' + esc(P.modes[m].vi) + '</b></a></li>').join('') + '</ul></section>';
       }
     }
 
@@ -1056,11 +1056,11 @@
         path +
         '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Chọn môn học</span><span class="en" lang="en">Choose a subject</span></h2><ul class="sjs">' + tiles + '</ul></section>' +
         games +
-        '<section aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
+        '<section class="hm-shelf" aria-labelledby="shelf-h"><h2 id="shelf-h" class="hm-sub"><span class="vi">Các khối lớp</span><span class="en" lang="en">Grades</span></h2><ul class="gchips">' + chips + '</ul></section>' +
       '</div>' +
-      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span><small>Tài liệu theo môn</small></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span><small>Thi trực tiếp</small></a><a href="#/dien-dan"><b>💬</b><span>Diễn đàn</span><small>Hỏi đáp, trao đổi</small></a><a href="#/nhom"><b>🎓</b><span>Nhóm học</span><small>Lớp, nhóm, chat, bài tập</small></a><a href="#/ban-be"><b>👥</b><span>Bạn bè</span><small>Kết bạn, lời mời</small><i class="fr__badge" data-fr-req hidden></i></a><a href="#/nhan-tin"><b>💬</b><span>Nhắn tin</span><small>Trò chuyện riêng</small><i class="fr__badge" data-fr-badge hidden></i></a></div>' + quests +
+      '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span></a><a class="soc--x" href="#/dien-dan"><b>💬</b><span>Diễn đàn</span></a><a href="#/nhom"><b>🎓</b><span>Nhóm học</span></a><a href="#/ban-be"><b>👥</b><span>Bạn bè</span><i class="fr__badge" data-fr-req hidden></i></a><a class="soc--x" href="#/nhan-tin"><b>💬</b><span>Nhắn tin</span><i class="fr__badge" data-fr-badge hidden></i></a></div>' + quests +
         '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
-        ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b><small>Tạo tài khoản giáo viên, chỉnh tài khoản</small></a>' : '') +
+        ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b></a>' : '') +
         '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
       '</aside>' +
       '</div>' +
