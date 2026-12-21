@@ -979,11 +979,10 @@
     if (gg && ll) {
       const all = lessonsOf(gg), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
       hero = '<a class="hero3" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh">' +
-        '<span class="hero3__tag">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '<small class="en" lang="en">' + (resume ? 'Continue' : 'Start here') + '</small></span>' +
         '<span class="hero3__t">Bài ' + esc(ll.number) + '. ' + esc(ll.vi) + '</span>' +
         '<span class="hero3__en en" lang="en">' + esc(ll.en || '') + '</span>' +
         '<span class="hero3__foot"><span class="hero3__sub">' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + '</span>' +
-        '<span class="hero3__go">' + (resume ? 'Tiếp tục' : 'Bắt đầu') + ' <i aria-hidden="true">→</i></span></span>' +
+        '<span class="hero3__go" aria-label="' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '"><i aria-hidden="true">▶</i></span></span>' +
         '<span class="hero3__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></a>';
     }
 
@@ -1045,7 +1044,7 @@
       '<div class="hm4">' +
       '<div class="hm4__main">' +
         '<section class="hm3-top hm4-top">' +
-          '<div class="hm3-l"><p class="hm3-hello">' + hello + '</p>' +
+          '<div class="hm3-l">' +
           '<h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1></div>' +
           '<div class="hm3-r">' + hero + '</div>' +
         '</section>' +
