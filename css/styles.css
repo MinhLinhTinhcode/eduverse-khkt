@@ -3116,6 +3116,9 @@ body.fx-shake #app, body.fx-shake main { animation: fxmn-shake .4s steps(8); }
   body.is-lessons .bar--top .gradenav, body.is-lessons .bar--top .role, body.is-lessons .pbar__st, body.is-lessons .lessons__sum, body.is-lessons .gp__chip { display: none !important; }
 }
 
+html[data-device="phone"] body.is-lessons .bar--top .gradenav, html[data-device="phone"] body.is-lessons .bar--top .role, html[data-device="phone"] body.is-lessons .gp__chip { display: none !important; }
+@media (max-width: 900px) { body.is-lessons .bar--top .gradenav .pill--sub:not(.is-current) { display: none; } }
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
