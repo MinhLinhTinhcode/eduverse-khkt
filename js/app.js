@@ -1061,7 +1061,6 @@
       '<aside class="hm4__side" aria-label="Nhiệm vụ và xếp hạng">' + '<div class="soc__links"><a href="#/hoc-lieu"><b>📚</b><span>Học liệu</span></a><a href="#/cuoc-thi"><b>🏁</b><span>Cuộc thi</span></a><a class="soc--x" href="#/dien-dan"><b>💬</b><span>Diễn đàn</span></a><a href="#/nhom"><b>🎓</b><span>Nhóm học</span></a><a href="#/ban-be"><b>👥</b><span>Bạn bè</span><i class="fr__badge" data-fr-req hidden></i></a><a class="soc--x" href="#/nhan-tin"><b>💬</b><span>Nhắn tin</span><i class="fr__badge" data-fr-badge hidden></i></a></div>' + quests +
         '<section class="sw sw--rank" data-rank><h2 class="sw__h">Bảng xếp hạng<small class="en" lang="en">Leaderboard</small></h2><div data-rank-me></div><ol class="rk rk--plates" data-rank-list><li class="rk__empty">Đang tải…</li></ol><button type="button" class="btn btn--primary btn--sm rk__more" data-rank-open hidden>Xem bảng đầy đủ</button></section>' +
         ((window.Auth && window.Auth.user && window.Auth.user() && window.Auth.user().admin) ? '<a class="sw sw--admin" href="#/quan-tri">🛠️ <b>Quản trị</b></a>' : '') +
-        '<p class="hm-tip">Mẹo: trong bài, bấm vào từ gạch chân để xem phiên âm, nghĩa và nghe phát âm.</p>' +
       '</aside>' +
       '</div>' +
       '<footer class="foot"><p>EduVerse là học liệu số song ngữ phục vụ học tập. Nội dung bài học được biên soạn lại theo mục tiêu của chương trình, không phải bản sao của sách in.</p></footer>' +
@@ -1078,7 +1077,7 @@
         const box2 = $('[data-rank]'); const slot = box2 && $('[data-rank-me]', box2), m = window.Auth && window.Auth.user && window.Auth.user();
         if (!slot || !m || !C) return;
         const sm0 = P ? P.summary() : { xp: 0 };
-        slot.innerHTML = '<p class="rk__cap">Thanh tên của bạn</p>' + C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, frame: m.frame, xp: sm0.xp }, { tag: 'div', me: true }) + '<p class="rk__cap"><a href="#/cua-hang">Đổi thanh tên ở Cửa hàng</a></p>';
+        slot.innerHTML = C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, frame: m.frame, xp: sm0.xp }, { tag: 'div', me: true });
       };
       paintMe();
       /* Khi hồ sơ được kéo về từ máy chủ (sau khi trang đã vẽ), vẽ lại thẻ của bạn */
@@ -1259,37 +1258,50 @@
     };
     const items = C.items, rn = C.run();
     const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : it.kind === 'frame' ? cur.frame === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
+    /* Thành tích: lưới biểu tượng (như huy hiệu Roblox / Discord); bấm một ô để xem chi tiết */
+    const cells = C.ach.map((x) => {
+      const p = x.prog(), got = C.achDone(x) || C.achGot().indexOf(x.id) >= 0, pct = Math.min(100, Math.round(p[0] / p[1] * 100));
+      const rew = items.filter((i) => i.ach === x.id).map((i) => i.kind === 'avatar' ? i.val : i.vi);
+      return { id: x.id, ico: x.ico, name: x.vi, hint: x.hint, hid: !!x.hidden, secret: x.secret, got: got, pct: got ? 100 : pct, p: p, tier: x.hidden ? 'l' : x.plate ? 'e' : 'r', rew: rew };
+    }).concat(C.mini.map((m) => { const got = C.miniGot().indexOf(m.id) >= 0; return { id: m.id, ico: m.ico, name: m.en, hint: m.vi + ' · ' + m.hint, hid: false, got: got, pct: got ? 100 : 0, p: [0, m.run], tier: 'c', rew: ['+' + m.xu + ' xu'] }; }));
+    cells.sort((x, y) => (y.got - x.got) || (y.pct - x.pct));
+    window.__achData = {}; cells.forEach((c) => { window.__achData[c.id] = c; });
     const achHTML = '<section class="shp__ach" aria-labelledby="sh-t"><h2 id="sh-t" class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">Achievements</span></h2>' +
-      '<p class="shp__note">Phần thưởng đặc biệt, chỉ mở bằng thành tích, không mua được bằng xu. Chuỗi trả lời đúng hiện tại: <b>' + rn.run + '</b>, dài nhất: <b>' + rn.best + '</b>.</p><ul class="ach">' +
-      C.ach.map((x) => {
-        const p = x.prog(), got = C.achDone(x) || C.achGot().indexOf(x.id) >= 0, pct = Math.min(100, Math.round(p[0] / p[1] * 100));
-        const rew = items.filter((i) => i.ach === x.id);
-        if (x.hidden && !got) return '<li class="ach__i ach__i--secret"><span class="ach__ico" aria-hidden="true">❓</span><div class="ach__t"><b>Thành tích ẩn</b><small>Không ai nói trước điều kiện. Hãy khám phá!</small></div><div class="ach__rw"><span class="ach__r is-lock"><span class="shp__av">❓</span><small>Phần thưởng bí mật</small></span></div></li>';
-        return '<li class="ach__i' + (got ? ' is-got' : '') + (x.hidden ? ' ach__i--secret is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? x.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(x.vi) + '</b><small>' + esc(x.hidden ? 'Thành tích ẩn: ' + x.secret : x.hint) + '</small>' +
-          (got ? '' : '<span class="ach__bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p[1] + '" aria-valuenow="' + p[0] + '"><i style="width:' + pct + '%"></i></span><small>' + p[0] + '/' + (p[1] === 999 ? '?' : p[1]) + '</small>') + '</div>' +
-          '<div class="ach__rw">' + rew.map((i) => '<span class="ach__r' + (got ? '' : ' is-lock') + '">' + (i.kind === 'avatar' ? '<span class="shp__av">' + esc(i.val) + '</span>' : i.kind === 'plate' ? '<span class="ach__pl pl-' + i.val + ' plate">' + esc(i.vi) + '</span>' : '<span class="shp__av shp__av--c" style="background:' + i.color + '"></span>') + (got ? useBtn(i) : (i.kind === 'plate' ? '' : '<small>' + esc(i.vi) + '</small>')) + '</span>').join('') + '</div></li>';
-      }).join('') + '</ul><h3 class="ach__mh">Thành tựu nhỏ</h3><ul class="ach ach--mini">' + C.mini.map((m) => {
-        const got = C.miniGot().indexOf(m.id) >= 0;
-        return '<li class="ach__i' + (got ? ' is-got' : '') + '"><span class="ach__ico" aria-hidden="true">' + (got ? m.ico : '🔒') + '</span><div class="ach__t"><b>' + esc(m.en) + '</b><small>' + esc(m.vi) + ' · ' + esc(m.hint) + ' · +' + m.xu + ' xu</small></div></li>';
+      '<ul class="acg">' + cells.map((c) => {
+        const lock = c.hid && !c.got;
+        return '<li><button type="button" class="ac ac--' + c.tier + (c.got ? ' is-got' : ' is-lock') + '" data-ach="' + c.id + '"><span class="ac__i" aria-hidden="true">' + (lock ? '❓' : c.got ? c.ico : '🔒') + '</span><b>' + (lock ? '???' : esc(c.name)) + '</b>' + (c.got ? '' : '<span class="ac__b"><i style="width:' + c.pct + '%"></i></span>') + '</button></li>';
       }).join('') + '</ul></section>';
-    const tab = (window.location.hash.split('/')[2] || 'all');
+    const tab = (window.location.hash.split('/')[2] || 'avatar');
     const sec = (title, en, note, list, cls) => '<section class="shp__sec"><h2 class="hm-sub"><span class="vi">' + title + '</span><span class="en" lang="en">' + en + '</span></h2>' + (note ? '<p class="shp__note">' + note + '</p>' : '') + '<ul class="' + (cls || 'shp__cards') + '">' + list + '</ul></section>';
     const L = (k) => items.filter((i) => i.kind === k && !i.ach).map(card).join('');
-    const secAv = sec('Ảnh đại diện', 'Avatars', 'Một số ảnh đặc biệt chỉ mở bằng thành tích (xem mục Thành tích).', L('avatar'));
-    const secFr = sec('Viền ảnh đại diện', 'Avatar frames', 'Viền bao quanh ảnh đại diện, có màu và hiệu ứng riêng. Không có viền mặc định.', L('frame')) + '<p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="frame:none">Bỏ viền</button></p>';
-    const secPl = sec('Thanh tên', 'Name plates', 'Thanh tên hiện trong bảng xếp hạng, có màu, họa tiết và hiệu ứng riêng.', L('plate'), 'shp__plates') + '<p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="plate:none">Bỏ thanh tên</button></p>';
-    const secHue = sec('Màu nền', 'Colours', 'Màu nền của ảnh đại diện.', L('hue'));
+    const secAv = sec('Ảnh đại diện', 'Avatars', '', L('avatar'));
+    const secFr = sec('Viền ảnh đại diện', 'Avatar frames', '', L('frame')) + '<p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="frame:none">Bỏ viền</button></p>';
+    const secPl = sec('Thanh tên', 'Name plates', '', L('plate'), 'shp__plates') + '<p><button type="button" class="btn btn--ghost btn--sm" data-shop-use="plate:none">Bỏ thanh tên</button></p>';
+    const secHue = sec('Màu nền', 'Colours', '', L('hue'));
     const secEarn = '<section class="shp__sec"><h2 class="hm-sub"><span class="vi">Cách kiếm xu</span><span class="en" lang="en">How to earn</span></h2>' + earn + '</section>';
-    const TABS = [['all', 'Tất cả'], ['avatar', '🙂 Ảnh đại diện'], ['vien', '⭕ Viền'], ['thanh-ten', '🏷️ Thanh tên'], ['mau', '🎨 Màu nền'], ['thanh-tich', '🏆 Thành tích'], ['kiem-xu', '🪙 Kiếm xu']];
-    const bodyOf = { all: secAv + secFr + secPl + secHue + achHTML + secEarn, avatar: secAv, vien: secFr, 'thanh-ten': secPl, mau: secHue, 'thanh-tich': achHTML, 'kiem-xu': secEarn };
+    const TABS = [['avatar', '🙂 Ảnh'], ['vien', '⭕ Viền'], ['thanh-ten', '🏷️ Tên'], ['mau', '🎨 Màu'], ['thanh-tich', '🏆 Thành tích'], ['kiem-xu', '🪙 Kiếm xu']];
+    const bodyOf = { avatar: secAv, vien: secFr, 'thanh-ten': secPl, mau: secHue, 'thanh-tich': achHTML, 'kiem-xu': secEarn };
     $app.innerHTML = navHTML(null) + '<main id="main" class="shop"><header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cửa hàng</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">Cửa hàng xu</span><span class="en" lang="en">Coin shop</span></h1>' +
       '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p>' +
-      '<nav class="shp__tabs" aria-label="Danh mục">' + TABS.map((t) => '<a href="#/cua-hang' + (t[0] === 'all' ? '' : '/' + t[0]) + '" class="' + (t[0] === tab || (!bodyOf[tab] && t[0] === 'all') ? 'is-on' : '') + '">' + t[1] + '</a>').join('') + '</nav></header>' +
-      (me ? '' : '<p class="shp__note">Bạn chưa đăng nhập. Mua được, nhưng cần tài khoản để đặt làm ảnh đại diện.</p>') + (bodyOf[tab] || bodyOf.all) + '</main>';
+      '<nav class="shp__tabs" aria-label="Danh mục">' + TABS.map((t) => '<a href="#/cua-hang/' + t[0] + '" class="' + (t[0] === tab || (!bodyOf[tab] && t[0] === 'avatar') ? 'is-on' : '') + '">' + t[1] + '</a>').join('') + '</nav></header>' +
+      (me ? '' : '<p class="shp__note">Đăng nhập để dùng ảnh đại diện.</p>') + (bodyOf[tab] || bodyOf.avatar) + '</main>';
     window.scrollTo(0, 0);
   }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest ? e.target.closest('[data-ach]') : null; if (!b || !window.__achData) return;
+    const c = window.__achData[b.getAttribute('data-ach')]; if (!c) return;
+    const lock = c.hid && !c.got, old = document.getElementById('achdlg'); if (old) old.remove();
+    const d = document.createElement('dialog'); d.id = 'achdlg'; d.className = 'rkmodal bx__dlg';
+    d.innerHTML = '<div class="rkmodal__in ac__card ac--' + c.tier + '"><p class="ac__big" aria-hidden="true">' + (lock ? '❓' : c.ico) + '</p><h2>' + (lock ? '???' : esc(c.name)) + '</h2><p>' + esc(lock ? 'Thành tích ẩn' : String(c.hint).split(' · ').slice(0, 2).join(' · ')) + '</p>' +
+      (c.got ? '<p class="ac__ok">✓ Đã mở</p>' : (c.p[1] < 999 && !lock ? '<p class="ac__n">' + c.p[0] + '/' + c.p[1] + '</p>' : '')) +
+      (c.rew && c.rew.length && !lock ? '<p class="ac__rw">' + c.rew.map(esc).join(' · ') + '</p>' : '') + '<button type="button" class="btn btn--primary btn--sm" data-rkm-close>OK</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', (ev) => { if (ev.target === d || (ev.target.closest && ev.target.closest('[data-rkm-close]'))) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest ? e.target.closest('[data-shop-buy],[data-shop-use]') : null; if (!t || !window.Coins) return;
     if (t.dataset.shopBuy) {

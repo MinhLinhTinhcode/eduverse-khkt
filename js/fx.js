@@ -40,7 +40,7 @@
 
   /* Thành tích mới */
   function achievement(a, hidden) {
-    popup({ kind: hidden ? 'secret' : 'ach', icon: a.ico, title: (hidden ? 'Thành tích ẩn: ' : 'Thành tích mới: ') + a.vi, sub: 'Đã mở ảnh “' + a.av[1] + '”' + (a.plate ? ' và thanh tên “' + a.plate[1] + '”' : '') + '. Xem ở Cửa hàng.', confetti: hidden ? 120 : 80, ms: 5600 });
+    window.setTimeout(() => mini({ ico: a.ico, en: a.vi, vi: String(a.hint || '').split(' · ')[0], hint: 'Phần thưởng ở Cửa hàng', xu: 0 }), 0);
   }
 
   /* Lên cấp: toàn màn hình */
