@@ -1561,6 +1561,53 @@
   window.addEventListener('hashchange', tabBar);
   tabBar();
 
+  /* Thanh điều hướng bên trái (máy tính / máy tính bảng): hiện bằng CSS khi màn hình đủ rộng. */
+  const SI = {
+    home: 'M12 3 3 11h2v9h5v-6h4v6h5v-9h2z', bolt: 'M13 2 4 14h6l-1 8 9-12h-6z', bars: 'M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z',
+    user: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z', book: 'M4 4h7v16H4zm9 0h7v16h-7z',
+    pen: 'M4 20l1-5L16 4l4 4L9 19zM15 5l4 4', chat: 'M3 4h18v12H9l-5 4v-4H3z', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.6-7 4v3h14v-3c0-2.4-3.7-4-7-4zm9 1c-.5 0-1 .1-1.500.2 1.500 1 2.500 2.200 2.500 3.800V20h4v-2.500c0-1.800-2.500-3.500-5-3.500z',
+    group: 'M12 2 3 7v4c0 5.500 3.800 9.700 9 11 5.200-1.300 9-5.500 9-11V7z', coin: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4 1.800 3.600 4 .6-2.900 2.800.7 4L12 15l-3.600 1.900.7-4-2.900-2.800 4-.6z',
+    shield: 'M12 2 4 5v6c0 5 3.400 9.500 8 11 4.600-1.500 8-6 8-11V5z'
+  };
+  function sideBar() {
+    let bar = document.getElementById('dsb');
+    if (!bar) { bar = document.createElement('aside'); bar.id = 'dsb'; bar.className = 'dsb'; bar.setAttribute('aria-label', 'Điều hướng chính'); document.body.appendChild(bar); document.body.classList.add('has-dsb'); }
+    const ld = window.Duo && window.Duo.last();
+    let gg = ld && D.grades.find((x) => x.slug === ld.g), ll = gg && findLesson(gg, ld.l);
+    if (!(ll && ll.content && D.lessons[ll.content])) gg = D.grades.find((x) => x.slug === 'lop-9'), ll = gg && gg.topics.reduce((acc, t) => acc.concat(t.lessons), []).find((l) => l.content && D.lessons[l.content]);
+    const base = gg && ll ? '#/' + gg.slug + '/' + ll.slug : '#/lop-9';
+    const h = window.location.hash || '#/';
+    const me = (window.Auth && window.Auth.user && window.Auth.user()) || null;
+    const T = [
+      ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
+      ['bars', 'Xếp hạng', base + '/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
+      ['users', 'Bạn bè', '#/ban-be', /ban-be|nhan-tin|nguoi-dung/], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang/],
+      ['user', 'Hồ sơ', '#/tai-khoan', /tai-khoan/]
+    ];
+    if (me && me.admin) T.push(['shield', 'Quản trị', '#/quan-tri', /quan-tri/]);
+    let on = -1; T.forEach((t, i) => { if (t[3] && t[3].test(h)) on = i; });
+    if (on < 0) on = 0;
+    const ico = (k) => '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="' + SI[k] + '" fill="currentColor"/></svg>';
+    let foot;
+    if (me) {
+      const xp = (window.Practice && window.Practice.stats && window.Practice.stats().xp) || 0;
+      foot = '<a class="dsb__me" href="#/tai-khoan"><span class="dsb__av">' + esc(String(me.nick || me.name || me.username || '?').trim().charAt(0).toUpperCase()) + '</span><span class="dsb__mt"><b>' + esc(me.nick || me.name || me.username) + '</b><small>Cấp ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP</small></span></a>';
+    } else foot = '<button type="button" class="dsb__login" data-dsb-login>Đăng nhập để lưu tiến độ</button>';
+    bar.innerHTML = '<a class="dsb__brand" href="#/"><span class="dsb__mark">' + ICON.logo + '</span><span class="dsb__name">EduVerse</span></a>' +
+      '<nav class="dsb__nav">' + T.map((t, i) => '<a class="dsb__a' + (i === on ? ' is-on' : '') + '" href="' + t[2] + '"' + (i === on ? ' aria-current="page"' : '') + ' title="' + t[1] + '">' + ico(t[0]) + '<span>' + t[1] + '</span></a>').join('') + '</nav>' +
+      '<div class="dsb__foot">' + foot + '<button type="button" class="dsb__fold" data-dsb-fold aria-label="Thu gọn hoặc mở rộng thanh bên"><span aria-hidden="true">«</span></button></div>';
+    let rail = false; try { rail = window.localStorage.getItem('sgk.dsbrail') === '1'; } catch (e) { /* bỏ qua */ }
+    document.body.classList.toggle('dsb-rail', rail);
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('[data-dsb-fold]')) { const r = !document.body.classList.contains('dsb-rail'); document.body.classList.toggle('dsb-rail', r); try { window.localStorage.setItem('sgk.dsbrail', r ? '1' : '0'); } catch (er) { /* bỏ qua */ } }
+    if (e.target.closest && e.target.closest('[data-dsb-login]')) { const c = document.querySelector('.cloudbtn'); if (c) c.click(); }
+  });
+  window.addEventListener('hashchange', sideBar);
+  window.addEventListener('eduverse-profile', sideBar);
+  sideBar();
+  window.setTimeout(sideBar, 1500);
+
   /* ---------- Khởi động ---------- */
   window.TextbookFmt = { vi: vi, plain: plain, toc: tocItems };
 
