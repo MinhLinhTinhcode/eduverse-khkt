@@ -3063,6 +3063,17 @@ html[data-device="phone"] input, html[data-device="phone"] select, html[data-dev
 }
 @media (min-width: 900px) and (max-width: 1179px) { body.has-dsb { padding-left: 76px; } .dsb { width: 76px; padding-left: 8px; padding-right: 8px; } .dsb__name, .dsb__a span, .dsb__mt, .dsb__login, .dsb__fold { display: none; } .dsb__a { justify-content: center; padding: 12px 0; } .dsb__brand, .dsb__me { justify-content: center; padding-left: 0; padding-right: 0; } }
 
+/* Trang chủ trên điện thoại: gọn, ít lựa chọn */
+@media (max-width: 720px) {
+  .home--v4 .hm4__stats .hm3-week, .home--v4 .xpb, .home--v4 .hm-games, .home--v4 .hm-shelf,
+  .home--v4 .hm4__side .sw--rank, .home--v4 .qs__wk, .home--v4 .qs__wk ~ .qs, .home--v4 .hm4__side .bds,
+  .home--v4 .hm-tip, .home--v4 .soc--x, .home--v4 .hm-sub .en, .home--v4 .hm-h .en, .home--v4 .hero3 .en, .home--v4 .sj__n { display: none !important; }
+  .home--v4 .hm4__side .soc__links { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .home--v4 .hm4__side .soc__links a { min-height: 52px; }
+  .home--v4 .hm3-stats li:nth-child(3) { display: none; }
+  .home--v4 .hm4__side .soc__links small, .sj__t small, .gm small, .sw--admin small { display: none; }
+}
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
