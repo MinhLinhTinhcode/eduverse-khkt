@@ -88,7 +88,7 @@
         return '<li>' + (ok ? '<a href="#/' + g.slug + '/' + l.slug + '"><b>' + esc(l.number) + '</b> ' + esc(l.vi) + '</a>' : '<span class="lvl__soon"><b>' + esc(l.number) + '</b> ' + esc(l.vi) + ' <small>(đang cập nhật)</small></span>') + '</li>';
       }).join('') + '</ul></li>').join('');
     return '<article class="lvl__card lvl__card--' + (g.short === 'Toán' ? 'math' : g.short === 'KHTN' ? 'sci' : g.short === 'Ngữ văn' ? 'lit' : 'info') + '"><header class="lvl__head"><h3 class="lvl__name"><span class="vi">' + esc(g.subject) + '</span><span class="en" lang="en">' + esc(g.subjectEn || '') + '</span></h3>' +
-      '<p class="lvl__meta">' + (g.available ? s.topics + ' ' + (g.short === 'Toán' ? 'chương' : 'chủ đề') + ', ' + s.ready + '/' + s.lessons + ' bài đã sẵn sàng' : 'Sắp có') + '</p></header>' +
+      '<p class="lvl__meta">' + (g.available ? '' : 'Sắp có') + '</p></header>' +
       '<div class="lvl__act">' + (g.available ? '<a class="btn btn--primary btn--sm" href="#/' + g.slug + '">Mở danh sách bài</a>' : '<span class="lvl__wait">Khung đã sẵn sàng, đang cập nhật nội dung</span>') + '</div>' +
       (g.available ? '<details class="lvl__det"><summary>Xem các ' + (g.short === 'Toán' ? 'chương' : 'chủ đề') + ' và bài học</summary><ol class="lvl__topics">' + topics + '</ol></details>' : '') + '</article>';
   }

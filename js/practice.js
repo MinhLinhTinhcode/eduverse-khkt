@@ -20,7 +20,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
   const MODES = {
-    'khoi-dong': { vi: 'Khởi động', en: 'Warm-up', note: 'Làm quen thuật ngữ trước khi đọc bài (khoảng 3 phút).', xp: 2, icon: '🔥' },
+    'khoi-dong': { vi: 'Khởi động', en: 'Warm-up', note: 'Warm-up bằng tiếng Anh: làm quen thuật ngữ trước khi đọc bài.', xp: 2, icon: '🔥' },
     'cuoi-tiet': { vi: 'Bài tập cuối tiết', en: 'End-of-lesson test', note: 'Câu hỏi của bài và từ vựng, có giải thích từng câu.', xp: 5, icon: '✅' },
     've-nha': { vi: 'Bài tập về nhà', en: 'Homework', note: 'Gõ từ, điền từ, ôn câu hỏi. Nộp bài rồi lấy mã gửi giáo viên.', xp: 10, icon: '🏠' },
     /* Bài do giáo viên giao bằng mã (không hiện thành thẻ riêng trong trang luyện tập). */
@@ -155,10 +155,16 @@
     return { kind: 'type', sub: 'fill', key: k, sentence: e.ex.en.replace(re, '_____'), hintVi: e.ex.vi, answers: [norm(m[0]), norm(w), norm(wordOf(k))] };
   }
   function mcFromQuiz(q) {
-    return { kind: 'mc', quiz: true, pvi: q.vi, options: q.options.map((o) => ({ vi: o.vi, en: o.en })), answer: q.answer, whyVi: q.whyVi, whyEn: q.whyEn };
+    return { kind: 'mc', quiz: true, pvi: q.vi, pen: q.en, options: q.options.map((o) => ({ vi: o.vi, en: o.en })), answer: q.answer, whyVi: q.whyVi, whyEn: q.whyEn };
   }
 
+  /* Mức 2: chế độ English-first. Khởi động luôn bằng tiếng Anh; các bài khác theo công tắc ở trang luyện tập. */
+  const efOn = (mode) => mode === 'khoi-dong' || (function () { try { return window.localStorage.getItem('sgk.enfirst') === '1'; } catch (e) { return false; } })();
   function build(content, mode) {
+    const ef = efOn(mode);
+    return build0(content, mode).map((q) => { q.ef = ef; return q; });
+  }
+  function build0(content, mode) {
     const keys = vocabKeys(content);
     const qs = quizItems(content);
     if (mode === 'khoi-dong') return pick(keys, 6).map((k) => mcQuestion(k, keys, 'en2vi'));
@@ -215,10 +221,21 @@
   }
 
   /* ---------- Giao diện câu hỏi ---------- */
+  const viBtn = () => '<button type="button" class="prac__vbtn" data-vi>🇻🇳 Xem tiếng Việt</button>';
+  const revealVi = (root) => { $$('.prac__vi, .opt__vi', root || document).forEach((n) => { n.hidden = false; }); $$('[data-vi]', root || document).forEach((n) => { n.hidden = true; }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-vi]'); if (b) revealVi(b.closest('.prac, [data-prac]') || document); });
+  document.addEventListener('change', (e) => { const c = e.target && e.target.matches && e.target.matches('[data-ef]'); if (c) { try { window.localStorage.setItem('sgk.enfirst', e.target.checked ? '1' : '0'); } catch (er) { /* bỏ qua */ } } });
   function promptHTML(q, i, withNo) {
     const no = withNo ? '<b class="q__no">Câu ' + (i + 1) + '.</b> ' : '';
+    if (q.ef && q.kind === 'mc' && q.quiz && q.pen) return '<p class="prac__en" lang="en">' + no + esc(plain(q.pen)) + '</p>' + viBtn() + '<p class="prac__vi" hidden>' + fmt().vi(q.pvi) + '</p>';
     if (q.kind === 'mc' && q.quiz) return '<p class="vi">' + no + fmt().vi(q.pvi) + '</p>';
     const e = GLOSS[q.key];
+    if (q.ef) {
+      if (q.kind === 'mc' && q.dir === 'en2vi') return '<p class="prac__en" lang="en">' + no + 'Which Vietnamese meaning is correct?</p><p class="prac__word" lang="en"><span>' + esc(plain(e.word)) + '</span> <span class="prac__ipa">' + esc(e.ipa || '') + '</span> <button type="button" class="btn-icon prac__say" data-say="' + esc(plain(e.word)) + '" aria-label="Nghe phát âm">🔊</button></p>';
+      if (q.kind === 'mc') return '<p class="prac__en" lang="en">' + no + 'Choose the English word that means:</p><p class="prac__word"><span>' + esc(e.vi) + '</span></p>';
+      if (q.sub === 'word') return '<p class="prac__en" lang="en">' + no + 'Type the English word that means:</p><p class="prac__word"><span>' + esc(e.vi) + '</span> <span class="prac__ipa">' + esc(e.ipa || '') + '</span></p>';
+      return '<p class="prac__en" lang="en">' + no + 'Fill in the blank:</p><p class="prac__sent" lang="en">' + esc(q.sentence) + '</p><p class="en prac__hint" lang="en">Hint (Vietnamese): ' + esc(q.hintVi || e.vi) + '</p>';
+    }
     if (q.kind === 'mc' && q.dir === 'en2vi') {
       return '<p class="vi">' + no + 'Từ nào có nghĩa tiếng Việt đúng?</p><p class="prac__word" lang="en"><span>' + esc(plain(e.word)) + '</span> <span class="prac__ipa">' + esc(e.ipa || '') + '</span>' +
         ' <button type="button" class="btn-icon prac__say" data-say="' + esc(plain(e.word)) + '" aria-label="Nghe phát âm">🔊</button></p>';
@@ -228,7 +245,7 @@
     return '<p class="vi">' + no + 'Điền từ còn thiếu vào chỗ trống:</p><p class="prac__sent" lang="en">' + esc(q.sentence) + '</p><p class="en prac__hint">Gợi ý: ' + esc(q.hintVi || e.vi) + '</p>';
   }
   function optionHTML(q, o, oi) {
-    const body = q.quiz ? '<span class="vi">' + fmt().vi(o.vi) + '</span>' : '<span class="vi">' + esc(o) + '</span>';
+    const body = q.ef && q.quiz && o.en ? '<span lang="en">' + esc(plain(o.en)) + '</span><span class="opt__vi" hidden>' + esc(plain(o.vi)) + '</span>' : q.quiz ? '<span class="vi">' + fmt().vi(o.vi) + '</span>' : '<span class="vi">' + esc(o) + '</span>';
     return '<button type="button" class="opt" data-i="' + oi + '"><span class="opt__k" aria-hidden="true">' + 'ABCD'.charAt(oi) + '</span><span class="opt__body">' + body + '</span><span class="opt__mark" aria-hidden="true"></span></button>';
   }
   const whyHTML = (q) => (q.whyVi || q.whyEn) ?
@@ -263,6 +280,7 @@
         combo = ok ? combo + 1 : 0;
         mark(q.key, ok);
         log.push(ok);
+        revealVi(host);
         $$('.opt', host).forEach((x, xi) => { x.disabled = true; x.classList.toggle('is-right', xi === q.answer); x.classList.toggle('is-wrong', xi === v && !ok); });
         $('.prac__fb', host).innerHTML = '<div class="fbbar ' + (ok ? 'is-ok' : 'is-bad') + '"><div class="fbbar__in"><div class="fbbar__msg"><p class="prac__verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' + (ok ? '✔ ' + esc(cheer(true, combo)) : '✘ ' + esc(cheer(false, 0)) + '<span class="prac__ans">Đáp án đúng: <b>' + esc(answerText(q)) + '</b></span>') + '</p>' + whyHTML(q) + '</div>' +
           '<button type="button" class="btn btn--go btn--lg fbbar__btn" data-next>' + (i === qs.length - 1 ? 'XEM KẾT QUẢ' : 'TIẾP TỤC') + '</button></div></div>';
@@ -390,7 +408,7 @@
   const tokenForMode = (key, mode) => (MODES[mode] && MODES[mode].game ? '' : tokenFor(key, mode));
 
   /* ---------- Các trang ---------- */
-  const cell = (b, m) => b && b[m] ? '<span class="chip chip--ok">' + b[m].s + '/' + b[m].t + '</span>' : '<span class="chip">chưa làm</span>';
+  const cell = (b, m) => b && b[m] ? '<span class="chip chip--ok">' + b[m].s + '/' + b[m].t + '</span>' : '';
   const lessonTitle = (c) => 'Bài ' + c.number + '. ' + c.title.vi;
 
   /* Trang các phần luyện tập của một bài */
@@ -402,6 +420,22 @@
     return '<div class="join"><h2 class="prac__h prac__h--sm">Luyện thêm với câu hỏi AI</h2><p class="prac__note">Máy này có ' + n + ' câu do AI soạn cho bài này, duyệt bởi giáo viên.</p>' +
       sets.slice(0, 3).map((x) => '<a class="btn btn--ghost btn--sm" href="#/' + g.slug + '/' + meta.slug + '/bai-ai/' + esc(x.id) + '">🤖 ' + x.items.length + ' câu (' + esc(x.id) + ')</a>').join(' ') + '</div>';
   }
+  let hubCtx = null;
+  /* Phiếu bài tập tiếng Anh: mở cửa sổ in được, có phần đáp án riêng cho giáo viên. */
+  function worksheet(h) {
+    const content = h.content, qs = quizItems(content), keys = vocabKeys(content).slice(0, 12);
+    const title = (content && content.title && content.title.en) || '';
+    const L = 'ABCD';
+    const body = qs.map((q, i) => '<li><p>' + esc(plain(q.en || q.vi)) + '</p><ol type="A">' + q.options.map((o) => '<li>' + esc(plain(o.en || o.vi)) + '</li>').join('') + '</ol></li>').join('');
+    const key = qs.map((q, i) => (i + 1) + '. ' + L.charAt(q.answer)).join('  ·  ');
+    const vocab = keys.map((k) => '<tr><td lang="en">' + esc(wordOf(k)) + '</td><td>' + esc(GLOSS[k].ipa || '') + '</td><td></td></tr>').join('');
+    const w = window.open('', '_blank'); if (!w) { alert('Trình duyệt đang chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên rồi thử lại.'); return; }
+    w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Worksheet</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:2px;margin-top:22px}.f{display:flex;gap:24px;margin:14px 0}.f span{flex:1;border-bottom:1px solid #111;padding-bottom:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:5px 8px;text-align:left}ol{padding-left:22px}li p{margin:8px 0 2px;font-weight:600}li ol{font-weight:400}.k{page-break-before:always}button{padding:6px 14px;margin-bottom:10px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">🖨️ Print</button><h1>Worksheet: ' + esc(title) + '</h1><div class="f"><span>Name:</span><span>Class:</span><span>Date:</span></div>' +
+      (vocab ? '<h2>Part A. Key vocabulary — write the Vietnamese meaning</h2><table><tr><th>English</th><th>Pronunciation</th><th>Vietnamese</th></tr>' + vocab + '</table>' : '') +
+      (body ? '<h2>Part B. Choose the best answer</h2><ol>' + body + '</ol>' : '') + '<div class="k"><h2>Answer key (teacher)</h2><p>' + key + '</p></div></body></html>');
+    w.document.close();
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-ws-en]') && hubCtx) worksheet(hubCtx); });
   function hub(g, meta, content, key, ws, mode) {
     const b = prog.best[key] || {};
     const join = window.Classroom ? '<div class="join"><h2 class="prac__h prac__h--sm">Bài giáo viên giao</h2>' + window.Classroom.joinForm() + '</div>' : '';
@@ -409,13 +443,17 @@
       '<a class="hubcard hubcard--' + m + '" href="#/' + g.slug + '/' + meta.slug + '/' + m + '"><span class="hubcard__ico" aria-hidden="true">' + MODES[m].icon + '</span>' +
       '<span class="hubcard__t">' + MODES[m].vi + '<small class="en" lang="en">' + MODES[m].en + '</small></span><span class="hubcard__n">' + MODES[m].note + '</span>' + cell(b, m) + '</a>';
     const fast = window.Duo && window.Duo.hasQuestions(content) ? '<a class="btn btn--go btn--lg hubgo" href="#/' + g.slug + '/' + meta.slug + '/hoc-nhanh"><span>⚡ Học nhanh 10 câu</span></a>' : '';
+    hubCtx = { content: content, meta: meta, g: g };
+    const efOnNow = (function () { try { return window.localStorage.getItem('sgk.enfirst') === '1'; } catch (e) { return false; } })();
+    const hasQ = quizItems(content).length > 0 || vocabKeys(content).length > 0;
+    const efBar = hasQ ? '<div class="efbar"><label class="efbar__sw"><input type="checkbox" data-ef' + (efOnNow ? ' checked' : '') + '><span>🇬🇧 Làm bài bằng tiếng Anh</span></label><button type="button" class="btn btn--ghost btn--sm" data-ws-en>🖨️ Phiếu bài tập tiếng Anh</button></div>' : '';
     const games = shown(true);
     const gameSec = '<div class="hub hub--games">' + games.map(card).join('') + '</div>';
     if (mode === 'tro-choi') {
       return (ws ? '<h2 class="ws__h">Trò chơi khởi động<small class="en" lang="en">Warm-up games</small></h2>' : head(g, content, 'Trò chơi khởi động', meta)) +
         '<p class="prac__intro">Chơi vài phút trước khi đọc bài, hoặc ôn lại từ vựng đúng lúc sắp quên. Mỗi trò chơi đều tích điểm XP.</p>' + gameSec;
     }
-    return (ws ? '<h2 class="ws__h">Bài tập và trắc nghiệm<small class="en" lang="en">Exercises and quizzes</small></h2>' : head(g, content, 'Luyện tập', meta)) + fast + '<div class="hub">' + shown(false).map(card).join('') + '</div>' + extraAI(g, meta, key) + join;
+    return (ws ? '<h2 class="ws__h">Bài tập và trắc nghiệm<small class="en" lang="en">Exercises and quizzes</small></h2>' : head(g, content, 'Luyện tập', meta)) + fast + efBar + '<div class="hub">' + shown(false).map(card).join('') + '</div>' + extraAI(g, meta, key) + join;
   }
   function head(g, content, sub, meta) {
     return '<header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>›<a href="#/' + g.slug + '">' + esc(g.label || 'Lớp ' + g.id) + '</a>›' +
@@ -450,14 +488,14 @@
     }).join('');
     const stat = (n, l) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>';
     return head(g, null, 'Luyện tập') +
-      '<div class="stats stats--mini">' + stat(prog.xp, 'XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày liên tiếp') + stat(hwDone() + '/' + all.length, 'bài về nhà') + '</div>' +
+      '<div class="stats stats--mini">' + stat(prog.xp, 'XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày liên tiếp') + '</div>' +
       '<h2 class="prac__h">Chọn bài để luyện</h2><p class="prac__note pl__legend"><span class="pl__dot is-on"></span> đã làm: khởi động, cuối tiết, về nhà. Bấm ⚡ để học nhanh 10 câu.</p><ul class="pl__list">' + rows + '</ul>' +
       rankPanel(all.length, '', true);
   }
   /* Hồ sơ + bảng xếp hạng (dùng cho trang của khối lớp và cho tab "Bảng xếp hạng"). */
   function rankPanel(lessonCount, middle, folded) {
     const stat = (n, l) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>';
-    return '<section class="pracdash">' + (folded ? '<details class="rankfold"><summary>🏆 Hồ sơ và bảng xếp hạng lớp</summary>' : '<div class="stats">' + stat(prog.xp, 'điểm XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày học liên tiếp') + stat(hwDone() + '/' + lessonCount, 'bài về nhà đã nộp') + '</div>') +
+    return '<section class="pracdash">' + (folded ? '<details class="rankfold"><summary>🏆 Hồ sơ và bảng xếp hạng lớp</summary>' : '<div class="stats">' + stat(prog.xp, 'điểm XP') + stat('Cấp ' + level(), (100 - prog.xp % 100) + ' XP nữa lên cấp') + stat(streak(), 'ngày học liên tiếp') + '</div>') +
       '<h2 class="prac__h">Hồ sơ của bạn</h2><form class="nickform" data-nick><label>Biệt danh (không dùng họ tên thật)<input type="text" maxlength="20" value="' + esc(prog.nick) + '" placeholder="VD: CaoThuToan"></label><button class="btn btn--primary btn--sm" type="submit">Lưu</button></form>' +
       (middle || '') +
       '<h2 class="prac__h">Bảng xếp hạng lớp</h2><p class="prac__intro">Không cần máy chủ: mỗi bạn sao chép <b>mã hồ sơ</b> của mình gửi cho cả lớp (hoặc giáo viên), rồi dán các mã vào ô dưới để cùng xếp hạng.</p>' +

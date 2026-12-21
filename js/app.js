@@ -982,7 +982,7 @@
         '<span class="hero3__tag">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '<small class="en" lang="en">' + (resume ? 'Continue' : 'Start here') + '</small></span>' +
         '<span class="hero3__t">Bài ' + esc(ll.number) + '. ' + esc(ll.vi) + '</span>' +
         '<span class="hero3__en en" lang="en">' + esc(ll.en || '') + '</span>' +
-        '<span class="hero3__foot"><span class="hero3__sub">' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + ' · đã học ' + done + '/' + all.length + ' bài</span>' +
+        '<span class="hero3__foot"><span class="hero3__sub">' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + '</span>' +
         '<span class="hero3__go">' + (resume ? 'Tiếp tục' : 'Bắt đầu') + ' <i aria-hidden="true">→</i></span></span>' +
         '<span class="hero3__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></a>';
     }
@@ -996,7 +996,7 @@
         '<span class="sj__ico" aria-hidden="true">' + k[1] + '</span>' +
         '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b><small class="en" lang="en">' + esc(g.subjectEn || '') + '</small></span>' +
         '<span class="ring" style="--p:' + pct + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Tiến độ"><b>' + pct + '%</b></span>' +
-        '<span class="sj__n">' + all.length + ' bài' + (nxt ? ' · tiếp theo: Bài ' + esc(nxt.number) : ' · đã học hết') + '</span></a></li>';
+        '<span class="sj__n">' + (nxt ? 'Tiếp theo: Bài ' + esc(nxt.number) : 'Đã học hết') + '</span></a></li>';
     }).join('') + (true ? '' : '<li><button type="button" class="sj sj--add" data-nvtoggle><span class="sj__ico" aria-hidden="true">＋</span><span class="sj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
 
     const L9 = D.grades.find((x) => x.slug === 'lop-9'), anyL = (gg && ll) ? gg.slug + '/' + ll.slug : (L9 && lessonsOf(L9)[0] ? 'lop-9/' + lessonsOf(L9)[0].slug : 'lop-9');
@@ -1024,7 +1024,7 @@
           '<span class="pn__l"><b>Bài ' + esc(l.number) + '</b><small>' + esc(l.vi) + '</small></span></a></li>';
       }).join('');
       path = '<section class="pth" aria-labelledby="pth-h"><h2 id="pth-h" class="hm-sub"><span class="vi">Con đường học</span><span class="en" lang="en">Your path · ' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + '</span></h2><ol class="pth__l">' + nodes + '</ol>' +
-        '<p class="pth__more"><a href="#/' + gg.slug + '">Xem cả ' + all.length + ' bài →</a></p></section>';
+        '<p class="pth__more"><a href="#/' + gg.slug + '">Xem tất cả bài →</a></p></section>';
     }
 
     /* Trò chơi: dải thẻ màu (ý tưởng "học mà chơi") */
