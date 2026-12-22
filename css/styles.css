@@ -3254,6 +3254,42 @@ body.dsb-rail .dsb__bd { position: absolute; top: 2px; right: 4px; margin: 0; mi
 .tk__score { font-size: 2.4rem; font-weight: 900; margin: 0; }
 .tk__bonus { font-weight: 800; color: #b45309; }
 
+/* ===== Viền thành tựu vui: Vòng lửa, Vòng điện, Vương miện, Hoa anh đào ===== */
+.fr-rkflame::before, .fr-rkcyber::before, .fr-rkroyal::before, .fr-rksakura::before { content: ""; position: absolute; border-radius: 50%; pointer-events: none; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+.fr-rkflame::after, .fr-rkcyber::after, .fr-rkroyal::after, .fr-rksakura::after { position: absolute; left: 50%; transform: translateX(-50%); line-height: 1; pointer-events: none; }
+.fr-rkflame { box-shadow: 0 0 0 2px #fff, 0 0 14px 5px rgba(239,68,68,.65); --rk: #f97316; animation: rkpulse .9s ease-in-out infinite; }
+.fr-rkflame::before { inset: -9px; background: conic-gradient(#7f1d1d, #ef4444, #f97316, #fde047, #f97316, #ef4444, #7f1d1d); animation: frspin 1.5s linear infinite; }
+.fr-rkflame::after { content: "🔥"; top: -.95em; font-size: .62em; animation: rkspark .8s ease-in-out infinite; }
+.fr-rkcyber { box-shadow: 0 0 0 2px #0b1026, 0 0 14px 4px rgba(34,211,238,.7), 0 0 22px 6px rgba(217,70,239,.35); --rk: #22d3ee; animation: rkpulse 1.4s steps(6) infinite; }
+.fr-rkcyber::before { inset: -8px; background: conic-gradient(#22d3ee, #0b1026, #d946ef, #0b1026, #22d3ee, #a3e635, #22d3ee); animation: frspin 2.6s linear infinite; }
+.fr-rkcyber::after { content: "◉"; top: -.85em; font-size: .55em; color: #67e8f9; text-shadow: 0 0 6px #22d3ee, 0 0 12px #d946ef; animation: rkspark 1.2s steps(3) infinite; }
+.fr-rkroyal { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #fde68a, 0 0 0 6px #7e22ce, 0 0 16px 6px rgba(168,85,247,.6); --rk: #a855f7; animation: rkpulse 1.8s ease-in-out infinite; }
+.fr-rkroyal::before { inset: -11px; background: conic-gradient(#fde68a, #7e22ce, #c084fc, #fde68a, #7e22ce, #fff7ae, #fde68a); animation: frspin 4s linear infinite; }
+.fr-rkroyal::after { content: "♚"; top: -.95em; font-size: .72em; color: #fde68a; text-shadow: 0 0 6px #7e22ce, 0 0 12px #a855f7; animation: rkspark 1.6s ease-in-out infinite; }
+.fr-rksakura { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #fbcfe8, 0 0 0 6px #ec4899, 0 0 14px 4px rgba(244,114,182,.6); --rk: #f472b6; animation: rkpulse 2.4s ease-in-out infinite; }
+.fr-rksakura::before { inset: -9px; background: conic-gradient(#fbcfe8, #f472b6, #fff1f2, #ec4899, #fbcfe8); animation: frspin 6s linear infinite; }
+.fr-rksakura::after { content: "❀"; top: -.8em; font-size: .62em; color: #fda4af; text-shadow: 0 0 6px #be185d; animation: rkspark 2s ease-in-out infinite; }
+
+/* ===== Điện thoại: thanh bên trượt ra khi bấm logo, chỉ còn mục cần thiết ===== */
+@media (max-width: 899px) {
+  .dsb { display: flex; flex-direction: column; position: fixed; z-index: 220; left: 0; top: 0; bottom: 0; width: min(80vw, 300px); padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px)); background: #fff; border-right: 2px solid #dfe5f5; box-shadow: 8px 0 30px rgba(0,0,0,.25); transform: translateX(-108%); transition: transform .26s cubic-bezier(.2,.8,.2,1); overflow-y: auto; }
+  body.dsb-open .dsb { transform: none; }
+  body.dsb-open::after { content: ""; position: fixed; inset: 0; z-index: 210; background: rgba(8,12,30,.5); }
+  .dsb__brand { text-decoration: none; display: flex; gap: 10px; align-items: center; padding: 4px 6px 12px; }
+  .dsb__nav { display: grid; gap: 4px; }
+  .dsb__a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; text-decoration: none; color: inherit; font-weight: 800; }
+  .dsb__a.is-on { background: #e8efff; color: #1d4ed8; }
+  .dsb__a[href="#/"], .dsb__a[href="#/lop-9/luyen-tap"], .dsb__a[href="#/xep-hang"], .dsb__a[href="#/cua-hang"] { display: none; }
+  .dsb__fold, .dsb__login { display: none; }
+  .dsb__foot { display: grid; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 2px solid #eef1fb; }
+  .dsb__mark { display: inline-grid; width: 38px; height: 38px; flex: none; } .dsb__mark svg { width: 100%; height: 100%; }
+  .dsb__name { font-weight: 800; font-size: 1.35rem; letter-spacing: -.01em; color: inherit; }
+  .dsb__me { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; text-decoration: none; color: inherit; background: #f4f7ff; }
+  .dsb__av { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: #1d44d6; color: #fff; font-weight: 800; }
+  .dsb__mt { display: grid; min-width: 0; } .dsb__mt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; } .dsb__mt small { color: #5b6786; }
+  .dsb__a svg { flex: none; }
+}
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -3288,7 +3324,6 @@ html[data-theme="dark"] .art--transit,
 html[data-theme="dark"] .art--tri,
 html[data-theme="dark"] .art--yard,
 html[data-theme="dark"] .banner,
-html[data-theme="dark"] .banner::after,
 html[data-theme="dark"] .banner__band,
 html[data-theme="dark"] .banner__en,
 html[data-theme="dark"] .banner__lab,
@@ -3320,9 +3355,7 @@ html[data-theme="dark"] .box__tag .vi,
 html[data-theme="dark"] .bul,
 html[data-theme="dark"] .bul .bi + .bi,
 html[data-theme="dark"] .bul li,
-html[data-theme="dark"] .bul li::before,
 html[data-theme="dark"] .bul--tick li,
-html[data-theme="dark"] .bul--tick li::before,
 html[data-theme="dark"] .chem .chem__tbl,
 html[data-theme="dark"] .chem [data-zone="tube"],
 html[data-theme="dark"] .chem [data-zone="tube"].is-over,
@@ -3347,7 +3380,6 @@ html[data-theme="dark"] .demo__head b,
 html[data-theme="dark"] .demo__page,
 html[data-theme="dark"] .demo__page .bi .en,
 html[data-theme="dark"] .demo__page .bi .vi,
-html[data-theme="dark"] .demo__page::before,
 html[data-theme="dark"] .demo__skel,
 html[data-theme="dark"] .demo__skel i,
 html[data-theme="dark"] .demo__skel i:nth-child(1),
@@ -3394,7 +3426,6 @@ html[data-theme="dark"] .goals__list,
 html[data-theme="dark"] .goals__list .bi > .en,
 html[data-theme="dark"] .goals__list li,
 html[data-theme="dark"] .goals__list li + li,
-html[data-theme="dark"] .goals__list li::before,
 html[data-theme="dark"] .hd,
 html[data-theme="dark"] .hd .mascot,
 html[data-theme="dark"] .hd--extra,
@@ -3593,12 +3624,8 @@ html[data-theme="dark"] .olab__ticks,
 html[data-theme="dark"] .olab__water,
 html[data-theme="dark"] .olab__x,
 html[data-theme="dark"] .olist li,
-html[data-theme="dark"] .olist li::before,
-html[data-theme="dark"] .olist--alpha li::before,
-html[data-theme="dark"] .olist--num li::before,
 html[data-theme="dark"] .page,
 html[data-theme="dark"] .page .banner,
-html[data-theme="dark"] .page .banner::after,
 html[data-theme="dark"] .page .banner__en,
 html[data-theme="dark"] .page .banner__sub,
 html[data-theme="dark"] .page .banner__title,
@@ -3616,7 +3643,6 @@ html[data-theme="dark"] .page .box__tag,
 html[data-theme="dark"] .page .bul,
 html[data-theme="dark"] .page .bul .bi + .bi,
 html[data-theme="dark"] .page .bul li,
-html[data-theme="dark"] .page .bul li::before,
 html[data-theme="dark"] .page .cols,
 html[data-theme="dark"] .page .en,
 html[data-theme="dark"] .page .fig,
@@ -3639,12 +3665,10 @@ html[data-theme="dark"] .page .vi strong,
 html[data-theme="dark"] .page--blank,
 html[data-theme="dark"] .page--left,
 html[data-theme="dark"] .page--left .goals,
-html[data-theme="dark"] .page--left .page__foot::before,
 html[data-theme="dark"] .page--left .page__tab,
 html[data-theme="dark"] .page--left .pageno,
 html[data-theme="dark"] .page--right,
 html[data-theme="dark"] .page--right .page__foot,
-html[data-theme="dark"] .page--right .page__foot::before,
 html[data-theme="dark"] .page--right .page__head,
 html[data-theme="dark"] .page--right .page__tab,
 html[data-theme="dark"] .page--right .pageno,
@@ -3652,7 +3676,6 @@ html[data-theme="dark"] .page__body,
 html[data-theme="dark"] .page__body > * + *,
 html[data-theme="dark"] .page__body > .sub,
 html[data-theme="dark"] .page__foot,
-html[data-theme="dark"] .page__foot::before,
 html[data-theme="dark"] .pageno,
 html[data-theme="dark"] .prac .q__opts--2,
 html[data-theme="dark"] .pw .olab__sel,
@@ -3794,7 +3817,6 @@ html[data-theme="dark"] .sim__tick,
 html[data-theme="dark"] .sim__tri,
 html[data-theme="dark"] .sim__warn,
 html[data-theme="dark"] .spread,
-html[data-theme="dark"] .spread::after,
 html[data-theme="dark"] .sub,
 html[data-theme="dark"] .sub .en,
 html[data-theme="dark"] .sub .vi,
@@ -3804,11 +3826,9 @@ html[data-theme="dark"] .tblwrap,
 html[data-theme="dark"] .tip,
 html[data-theme="dark"] .tip > .mascot,
 html[data-theme="dark"] .tip--one .tip__list li,
-html[data-theme="dark"] .tip--one .tip__list li::before,
 html[data-theme="dark"] .tip__list,
 html[data-theme="dark"] .tip__list li,
 html[data-theme="dark"] .tip__list li + li,
-html[data-theme="dark"] .tip__list li::before,
 html[data-theme="dark"] .turn-next,
 html[data-theme="dark"] .vlist,
 html[data-theme="dark"] .vrow,
@@ -3836,7 +3856,6 @@ html[data-theme="dark"] .ws__main .page--right,
 html[data-theme="dark"] .ws__main .page--right .page__foot,
 html[data-theme="dark"] .ws__main .page--right .page__head,
 html[data-theme="dark"] .ws__main .spread,
-html[data-theme="dark"] .ws__main .spread::after,
 html[data-theme="dark"] .xc + .prac__fb:has(.fbbar),
 html[data-theme="dark"] .xc__slot,
 html[data-theme="dark"] .xc__slot.is-bad,
@@ -4042,24 +4061,12 @@ html[data-theme="dark"] .shp__c { background: var(--paper); }
 html[data-theme="dark"] .ach__i { background: var(--paper); }
 html[data-theme="dark"] .ach__i.is-got { background: #243c14; }
 html[data-theme="dark"] .ach__bar { background: #1c2949; }
-html[data-theme="dark"] .plate { background: var(--paper); }
-html[data-theme="dark"] .pl-sakura { border-color: #763257; }
-html[data-theme="dark"] .pl-mono .plate__tag { background: rgba(26, 32, 56, .2); }
-html[data-theme="dark"] .pl-checker .plate__nm { background: rgba(26, 32, 56, .92); }
-html[data-theme="dark"] .pl-checker .plate__xp { background: rgba(26, 32, 56, .92); }
-html[data-theme="dark"] .pl-rainbow { border-color: #383838; }
-html[data-theme="dark"] .pl-rainbow .plate__nm { background: rgba(26, 32, 56, .88); }
-html[data-theme="dark"] .pl-rainbow .plate__xp { background: rgba(26, 32, 56, .88); }
-html[data-theme="dark"] .pl-gold { color: #f3e3d7; }
-html[data-theme="dark"] .pl-aurora { border-color: #323e76; }
+html[data-theme="dark"] .plate.pl-plain { background: var(--paper); }
 html[data-theme="dark"] .rkmodal { background: #131a38; }
 html[data-theme="dark"] .rkmodal__h { background: var(--paper); }
 html[data-theme="dark"] .rkmodal__x { background: var(--paper); }
 html[data-theme="dark"] .rkmodal__f { background: var(--paper); }
 html[data-theme="dark"] .shp__p { background: var(--paper); }
-html[data-theme="dark"] .pl-mono .plate__tag { color: #dfe5f3; }
-html[data-theme="dark"] .pl-checker .plate__n { background: rgba(26, 32, 56, .9); color: #ededed; }
-html[data-theme="dark"] .pl-rainbow .plate__n { background: rgba(26, 32, 56, .9); color: #ededed; }
 html[data-theme="dark"] .fxpop { background: var(--paper); }
 html[data-theme="dark"] .fxlv__k { color: #e6c4aa; }
 html[data-theme="dark"] .fxlv__n { color: #8ba1ee; }
@@ -4195,8 +4202,63 @@ html[data-theme="dark"] .fxmn__t b::after { color: #97e7f7; }
 html[data-theme="dark"] .ac { background: var(--paper); }
 html[data-theme="dark"] .ac__b { background: #1c2949; }
 html[data-theme="dark"] .ac__ok { color: #cae9b3 !important; }
-html[data-theme="dark"] .pl-glitch::after { color: #97eaf7; }
-html[data-theme="dark"] .pl-matrix::after { color: #a0eebc; }
-html[data-theme="dark"] .fr-rkgold::after { color: #f7e397; }
 html[data-theme="dark"] .tk__b { color: #8fa8f0; }
 html[data-theme="dark"] .tk__bonus { color: #e6c4aa; }
+html[data-theme="dark"] .dsb__a.is-on { background: #162443; color: #8fa8f0; }
+html[data-theme="dark"] .acct__av.fr-rbneon,
+html[data-theme="dark"] .fr--wide,
+html[data-theme="dark"] .fr-fire,
+html[data-theme="dark"] .fr-gold,
+html[data-theme="dark"] .fr-ice,
+html[data-theme="dark"] .fr-mint,
+html[data-theme="dark"] .fr-neonf,
+html[data-theme="dark"] .fr-rbneon,
+html[data-theme="dark"] .fr-rkbronze,
+html[data-theme="dark"] .fr-rkcyber,
+html[data-theme="dark"] .fr-rkdiamond,
+html[data-theme="dark"] .fr-rkflame,
+html[data-theme="dark"] .fr-rkgold,
+html[data-theme="dark"] .fr-rklegend,
+html[data-theme="dark"] .fr-rkplat,
+html[data-theme="dark"] .fr-rkroyal,
+html[data-theme="dark"] .fr-rksakura,
+html[data-theme="dark"] .fr-rksilver,
+html[data-theme="dark"] .fr-rose,
+html[data-theme="dark"] .fr-royal,
+html[data-theme="dark"] .pl-aurora,
+html[data-theme="dark"] .pl-checker,
+html[data-theme="dark"] .pl-checker .plate__n,
+html[data-theme="dark"] .pl-checker .plate__nm,
+html[data-theme="dark"] .pl-checker .plate__xp,
+html[data-theme="dark"] .pl-comet,
+html[data-theme="dark"] .pl-flame,
+html[data-theme="dark"] .pl-forest,
+html[data-theme="dark"] .pl-galaxy,
+html[data-theme="dark"] .pl-glitch,
+html[data-theme="dark"] .pl-glitch *,
+html[data-theme="dark"] .pl-glitch .plate__nm b,
+html[data-theme="dark"] .pl-gold,
+html[data-theme="dark"] .pl-matrix,
+html[data-theme="dark"] .pl-matrix .plate__nm b,
+html[data-theme="dark"] .pl-meadow,
+html[data-theme="dark"] .pl-midnight,
+html[data-theme="dark"] .pl-mono,
+html[data-theme="dark"] .pl-mono .plate__tag,
+html[data-theme="dark"] .pl-mono .plate__xp,
+html[data-theme="dark"] .pl-neon,
+html[data-theme="dark"] .pl-neon .plate__nm b,
+html[data-theme="dark"] .pl-ocean,
+html[data-theme="dark"] .pl-rainbow,
+html[data-theme="dark"] .pl-rainbow .plate__n,
+html[data-theme="dark"] .pl-rainbow .plate__nm,
+html[data-theme="dark"] .pl-rainbow .plate__xp,
+html[data-theme="dark"] .pl-sakura,
+html[data-theme="dark"] .pl-stars,
+html[data-theme="dark"] .pl-storm,
+html[data-theme="dark"] .pl-sunset,
+html[data-theme="dark"] .plate__av.fr-rbneon {
+  --sun-l: #fff6bf; --sun-d: #8a6400; --teal: #0aa39a; --teal-d: #067b74; --teal-l: #d6f4ef; --violet: #6c4be8; --violet-d: #4e32c2; --violet-l: #e9e3ff;
+  --green: #17a05d; --green-l: #dcf5e4; --paper: #fdfeff; --line: #d3dcf3; --rule-en: #c9d5f6;
+}
+html[data-theme="dark"] :is(.pl-sakura, .pl-ocean, .pl-forest, .pl-sunset, .pl-meadow, .pl-mono) :is(.plate__nm, .plate__n) { color: #14224a; }
+html[data-theme="dark"] :is(.pl-sakura, .pl-ocean, .pl-forest, .pl-sunset, .pl-meadow) .plate__xp { color: #14224a; }
