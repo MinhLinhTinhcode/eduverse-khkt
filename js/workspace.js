@@ -87,7 +87,7 @@
   function xpCard() {
     const p = window.Practice ? window.Practice.summary() : { xp: 0, level: 1, streak: 0, hw: 0 };
     const into = p.xp % 100;
-    return '<div class="xpc"><p class="xpc__lv"><b>Cấp ' + p.level + '</b><span>' + p.xp + ' XP</span></p>' +
+    return '<div class="xpc"><p class="xpc__lv"><b>Cấp ' + p.level + '</b><span>' + window.Num.fmt(p.xp) + ' XP</span></p>' +
       '<span class="xpc__bar" role="progressbar" aria-label="Tiến độ lên cấp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + into + '"><i style="width:' + into + '%"></i></span>' +
       '<p class="xpc__n">Còn ' + (100 - into) + ' XP nữa lên cấp ' + (p.level + 1) + '</p>' +
       '<p class="xpc__s"><span><b>' + p.streak + '</b> ngày liên tiếp</span><span><b>' + p.hw + '</b> bài về nhà</span></p></div>';

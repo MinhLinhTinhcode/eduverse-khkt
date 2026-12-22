@@ -99,7 +99,7 @@
     return '<' + tag + (/^#\d{1,9}$/.test(u.username || '') ? ' data-user="' + u.username + '"' : '') + ' class="plate pl-' + pl + (o.me ? ' is-me' : '') + (o.big ? ' plate--big' : '') + (o.rank == null ? ' plate--norank' : '') + '">' + rank +
       '<span class="plate__av' + (/^[a-z]{2,12}$/.test(u.frame || '') ? ' fr-' + u.frame : '') + '" style="background:' + (HUE_CSS[u.hue] || '#1f46d0') + '" aria-hidden="true">' + escH(av) + '</span>' +
       '<span class="plate__nm"><b>' + escH(nick) + '</b><i class="plate__tag">Cấp ' + lv + '</i></span>' +
-      '<span class="plate__xp">' + (o.xpText != null ? o.xpText : (u.xp | 0) + ' XP') + '</span></' + tag + '>';
+      '<span class="plate__xp">' + (o.xpText != null ? o.xpText : window.Num.fmt(u.xp | 0) + ' XP') + '</span></' + tag + '>';
   }
 
   /* ---------- Tính xu ---------- */
@@ -155,7 +155,7 @@
   }
   function addBonus(n) {
     const s = st(); s.bonus += n; s.seen += n; save(s); refresh();
-    toast('🪙 +' + n + ' xu · số dư ' + balance());
+    toast('🪙 +' + n + ' xu · số dư ' + window.Num.fmt(balance()));
   }
   let xpMem = null, lvLock = false;
   function levelCheck() {
@@ -189,7 +189,7 @@
       window.setTimeout(() => { fill.style.transition = 'none'; fill.style.width = '0%'; void fill.offsetWidth; fill.style.transition = ''; set(); bar.classList.remove('is-up'); xbBusy = false; }, 900);
     } else set();
   }
-  function refresh() { document.querySelectorAll('[data-coin-bal]').forEach((el) => { el.textContent = balance(); }); }
+  function refresh() { document.querySelectorAll('[data-coin-bal]').forEach((el) => { el.textContent = window.Num.fmt(balance()); }); }
 
   function buy(id) {
     const it = BYID[id]; if (!it) return { ok: false, error: 'Không có món này.' };

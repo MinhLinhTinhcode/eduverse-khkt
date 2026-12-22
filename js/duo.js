@@ -274,7 +274,7 @@
     }).join('');
     const go = cur ? '<button type="button" class="gp__resume" data-gp="' + esc(cur.slug) + '">▶ Bài ' + esc(cur.number) + '</button>' : '';
     return '<div class="gp"><div class="gp__hud"><span class="gp__chip gp__chip--fire" title="Chuỗi ngày học liên tiếp">🔥 <b>' + sum.streak + '</b></span>' +
-      '<span class="gp__chip gp__chip--xp" title="Điểm kinh nghiệm">⚡ <b>' + sum.xp + '</b> XP</span><span class="gp__chip gp__chip--lv">Cấp <b>' + sum.level + '</b></span>' + go + '</div>' + secs + '</div>';
+      '<span class="gp__chip gp__chip--xp" title="Điểm kinh nghiệm">⚡ <b>' + window.Num.fmt(sum.xp) + '</b> XP</span><span class="gp__chip gp__chip--lv">Cấp <b>' + sum.level + '</b></span>' + go + '</div>' + secs + '</div>';
   }
 
   function sheet(g, slug, anchor) {

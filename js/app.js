@@ -1051,7 +1051,7 @@
           '<div class="hm3-r">' + hero + '</div>' +
         '</section>' +
         '<div class="hm4__stats">' +
-          '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + sm.xp + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li>' + (window.Coins ? '<li class="coin"><a href="#/cua-hang"><b data-coin-bal>' + window.Coins.balance() + '</b><span>🪙 xu</span></a></li>' : '') + '</ul>' +
+          '<ul class="hm3-stats" aria-label="Tiến độ của bạn"><li><b>' + sm.streak + '</b><span>🔥 ngày liên tiếp</span></li><li><b>' + window.Num.fmt(sm.xp) + '</b><span>⭐ điểm XP</span></li><li><b>' + sm.level + '</b><span>🏅 cấp độ</span></li>' + (window.Coins ? '<li class="coin"><a href="#/cua-hang"><b data-coin-bal>' + window.Coins.balance() + '</b><span>🪙 xu</span></a></li>' : '') + '</ul>' +
           '<div class="xpb" data-xpb data-lv="' + sm.level + '" aria-label="Thanh kinh nghiệm"><span class="xpb__l">Cấp <b>' + sm.level + '</b></span><span class="xpb__t"><i style="width:' + (sm.xp % 100) + '%"></i></span><span class="xpb__r"><b>' + (sm.xp % 100) + '</b>/100 XP</span></div>' +
           '<ol class="hm3-week" aria-label="Tuần này">' + week + '</ol>' +
         '</div>' +
@@ -1079,7 +1079,8 @@
         const box2 = $('[data-rank]'); const slot = box2 && $('[data-rank-me]', box2), m = window.Auth && window.Auth.user && window.Auth.user();
         if (!slot || !m || !C) return;
         const sm0 = P ? P.summary() : { xp: 0 };
-        slot.innerHTML = C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, frame: m.frame, xp: sm0.xp }, { tag: 'div', me: true });
+        if (window.__rkIn) { slot.innerHTML = ''; return; }      /* bạn đã có trong danh sách bên dưới: không vẽ thẻ trùng */
+        slot.innerHTML = '<p class="rk__melabel">Của bạn <small>· chưa nằm trong top 5</small></p>' + C.row({ nick: m.name, avatar: m.avatar, hue: m.hue, plate: m.plate, frame: m.frame, xp: sm0.xp }, { tag: 'div', me: true });
       };
       paintMe();
       /* Khi hồ sơ được kéo về từ máy chủ (sau khi trang đã vẽ), vẽ lại thẻ của bạn */
@@ -1096,6 +1097,9 @@
         } catch (e) { /* bỏ qua */ }
         const top = r.top.map(withLocal);
         list.innerHTML = top.slice(0, 5).map((u, i) => C.row(u, { rank: i, me: mine(u) })).join('');
+        window.__rkIn = top.slice(0, 5).some(mine);
+        Array.prototype.forEach.call(list.querySelectorAll('.is-me'), (el) => { const t = document.createElement('i'); t.className = 'rk__you'; t.textContent = 'Bạn'; el.appendChild(t); });
+        paintMe();
         const more = $('[data-rank-open]', box); more.hidden = false;
         const open = () => openRankModal(top, mine);
         more.onclick = () => { window.location.hash = '#/xep-hang'; }; list.onclick = more.onclick;
@@ -1122,7 +1126,7 @@
       const rows = !data ? null : cur === 'xp' ? data.top : cur === 'like' ? data.likes : data.materials;
       if (!rows) { list.innerHTML = '<li class="rk__empty">Đang tải…</li>'; return; }
       if (!rows.length) { list.innerHTML = '<li class="rk__empty">Chưa có ai trên bảng này.</li>'; return; }
-      list.innerHTML = rows.map((u, i) => C.row(u, { rank: i, me: mine(u), big: true, xpText: cur === 'xp' ? (u.xp | 0) + ' XP' : cur === 'like' ? '❤ ' + (u.n | 0) : '📚 ' + (u.n | 0) })).join('');
+      list.innerHTML = rows.map((u, i) => C.row(u, { rank: i, me: mine(u), big: true, xpText: cur === 'xp' ? window.Num.fmt(u.xp | 0) + ' XP' : cur === 'like' ? '❤ ' + window.Num.fmt(u.n | 0) : '📚 ' + window.Num.fmt(u.n | 0) })).join('');
     };
     $('.rkpg').addEventListener('click', function (e) {
       const b = e.target.closest && e.target.closest('[data-rk]'); if (!b) return;
@@ -1286,7 +1290,7 @@
     $app.innerHTML = navHTML(null) + '<main id="main" class="shop"><header class="lessons__head">' +
       '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cửa hàng</span></nav>' +
       '<h1 class="lessons__title"><span class="vi">Cửa hàng xu</span><span class="en" lang="en">Coin shop</span></h1>' +
-      '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + bal + '</b> xu</p>' +
+      '<p class="shp__bal"><span aria-hidden="true">🪙</span> <b data-coin-bal>' + window.Num.fmt(bal) + '</b> xu</p>' +
       '<nav class="shp__tabs" aria-label="Danh mục">' + TABS.map((t) => '<a href="#/cua-hang/' + t[0] + '" class="' + (t[0] === tab || (!bodyOf[tab] && t[0] === 'avatar') ? 'is-on' : '') + '">' + t[1] + '</a>').join('') + '</nav></header>' +
       (me ? '' : '<p class="shp__note">Đăng nhập để dùng ảnh đại diện.</p>') + (bodyOf[tab] || bodyOf.avatar) + '</main>';
     window.scrollTo(0, 0);
@@ -1341,7 +1345,7 @@
   function practiceBar(g) {
     if (!window.Practice) return '';
     const p = window.Practice.summary();
-    return '<p class="pbar"><span class="pbar__st"><b>' + p.xp + '</b> XP</span><span class="pbar__st">Cấp <b>' + p.level + '</b></span><span class="pbar__st"><b>' + p.streak + '</b> ngày liên tiếp</span>' +
+    return '<p class="pbar"><span class="pbar__st"><b>' + window.Num.fmt(p.xp) + '</b> XP</span><span class="pbar__st">Cấp <b>' + p.level + '</b></span><span class="pbar__st"><b>' + p.streak + '</b> ngày liên tiếp</span>' +
       '<a class="btn btn--primary btn--sm" href="#/' + g.slug + '/luyen-tap">' + ICON.check + '<span>Luyện tập và xếp hạng</span></a></p>';
   }
 
