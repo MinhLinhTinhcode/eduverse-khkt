@@ -1615,6 +1615,20 @@
   window.addEventListener('hashchange', tabBar);
   tabBar();
 
+  /* Điện thoại: bấm logo để mở/đóng thanh bên; bấm nền tối, chọn mục hoặc đổi trang thì đóng */
+  (function () {
+    const small = () => window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
+    const set = (on) => { document.body.classList.toggle('dsb-open', !!on); };
+    document.addEventListener('click', (e) => {
+      if (!small()) return;
+      const t = e.target;
+      if (t.closest && t.closest('.bar--top .brand, header .brand')) { e.preventDefault(); set(!document.body.classList.contains('dsb-open')); return; }
+      if (document.body.classList.contains('dsb-open') && (t === document.body || (t.closest && t.closest('#dsb a')))) set(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    window.addEventListener('hashchange', () => set(false));
+  })();
+
   /* Thanh điều hướng bên trái (máy tính / máy tính bảng): hiện bằng CSS khi màn hình đủ rộng. */
   const SI = {
     home: 'M12 3 3 11h2v9h5v-6h4v6h5v-9h2z', bolt: 'M13 2 4 14h6l-1 8 9-12h-6z', bars: 'M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z',

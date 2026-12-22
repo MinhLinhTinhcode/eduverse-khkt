@@ -67,6 +67,10 @@
     { id: 'plot', ico: '🌀', vi: 'Plot Twist', hint: 'Thành tích ẩn', secret: 'Cú lật kèo · Sai liên tiếp 3 câu rồi đúng câu tiếp theo', hidden: true, av: ['🃏', 'Joker'], hue: null, plate: ['glitch', 'Nhiễu sóng'], prog: () => [st().ach.indexOf('plot') >= 0 ? 1 : 0, 1] },
     { id: 'cheat', ico: '🎮', vi: 'Cheat Code', hint: 'Thành tích ẩn', secret: 'Mã bí mật · Gõ ↑↑↓↓←→←→BA hoặc chạm logo 7 lần liên tiếp', hidden: true, av: ['👾', 'Quái vật pixel'], hue: null, plate: ['matrix', 'Mã xanh'], prog: () => [st().ach.indexOf('cheat') >= 0 ? 1 : 0, 1] },
     { id: 'grass', ico: '🌱', vi: 'Touch Grass', hint: 'Thành tích ẩn', secret: 'Hít cỏ · Quay lại học sau ít nhất 7 ngày vắng mặt', hidden: true, av: ['🌱', 'Mầm cỏ'], hue: null, plate: ['meadow', 'Đồng cỏ'], prog: () => [st().ach.indexOf('grass') >= 0 ? 1 : 0, 1] },
+    { id: 'flash', ico: '💡', vi: 'Flashbang', hint: 'Thành tích ẩn', secret: 'Chói mắt · Đổi sáng/tối 5 lần trong 6 giây', hidden: true, av: ['🕶️', 'Kính râm'], hue: null, frame: ['rkcyber', 'Vòng điện'], prog: () => [st().ach.indexOf('flash') >= 0 ? 1 : 0, 1] },
+    { id: 'marathon', ico: '🏃', vi: 'Marathon', hint: 'Thành tích ẩn', secret: 'Chạy bền · Học tổng cộng 60 phút trong một ngày', hidden: true, av: ['🔥', 'Ngọn lửa bền'], hue: null, frame: ['rkflame', 'Vòng lửa'], prog: () => [st().ach.indexOf('marathon') >= 0 ? 1 : 0, 1] },
+    { id: 'smooth', ico: '🎤', vi: 'Smooth Talker', hint: 'Giao tiếp · Làm quiz Giao tiếp trong lớp đúng 8/8 câu', secret: 'Nói như người bản xứ · Quiz Giao tiếp đúng 8/8', av: ['🎤', 'Micro vàng'], hue: null, frame: ['rksakura', 'Hoa anh đào'], prog: () => [st().ach.indexOf('smooth') >= 0 ? 1 : 0, 1] },
+    { id: 'polyglot', ico: '🌍', vi: 'Polyglot', hint: 'Giao tiếp · Đánh dấu thuộc 50 câu giao tiếp', secret: 'Đa ngôn ngữ · Thuộc 50 câu giao tiếp', av: ['🌍', 'Vòng quanh thế giới'], hue: null, frame: ['rkroyal', 'Vương miện'], prog: () => { let n = 0; try { n = Object.keys((JSON.parse(ls.getItem('sgk.talk') || '{}').k) || {}).length; } catch (x) { /* bỏ qua */ } return [Math.min(50, n), 50]; } },
     { id: 'xp5k', ico: '⭐', vi: 'Main Character', hint: 'Ngôi sao sáng · Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], frame: ['rkdiamond', 'Hạng Kim cương'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
   ];
   /* Thành tựu nhỏ: tên tiếng Anh kiểu meme, giải thích bằng tiếng Việt */
@@ -200,6 +204,21 @@
   document.addEventListener('keydown', (e) => { const k = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key; kp = k === KON[kp] ? kp + 1 : (k === KON[0] ? 1 : 0); if (kp === KON.length) { kp = 0; unlockHidden('cheat'); } });
   let taps = [];
   document.addEventListener('click', (e) => { if (!(e.target.closest && e.target.closest('.brand'))) return; const t = Date.now(); taps = taps.filter((x) => t - x < 4000); taps.push(t); if (taps.length >= 7) { taps = []; e.preventDefault(); unlockHidden('cheat'); } });
+  /* Flashbang: đổi sáng/tối 5 lần trong 6 giây */
+  let flips = [];
+  document.addEventListener('click', (e) => { if (!(e.target.closest && e.target.closest('[data-theme-toggle]'))) return; const t = Date.now(); flips = flips.filter((x) => t - x < 6000); flips.push(t); if (flips.length >= 5) { flips = []; window.setTimeout(() => unlockHidden('flash'), 400); } });
+  /* Marathon: học tổng cộng 60 phút trong một ngày (chỉ tính lúc tab đang mở và có thao tác) */
+  let lastAct = Date.now();
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => document.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
+  window.setInterval(() => {
+    try {
+      if (document.visibilityState !== 'visible' || Date.now() - lastAct > 60000) return;
+      const day = new Date().toISOString().slice(0, 10); let o = {}; try { o = JSON.parse(ls.getItem('sgk.mar') || '{}'); } catch (x) { o = {}; }
+      if (o.d !== day) o = { d: day, s: 0 };
+      o.s += 30; ls.setItem('sgk.mar', JSON.stringify(o));
+      if (o.s >= 3600) unlockHidden('marathon');
+    } catch (x) { /* bỏ qua */ }
+  }, 30000);
   /* Touch Grass: quay lại sau ít nhất 7 ngày */
   try { const last = +ls.getItem('sgk.lastvisit') || 0, now = Date.now(); if (last && now - last >= 7 * 864e5) window.setTimeout(() => unlockHidden('grass'), 2500); ls.setItem('sgk.lastvisit', String(now)); } catch (x) { /* bỏ qua */ }
   /* Chuỗi câu đúng liên tiếp: mọi câu trả lời đều đi qua sự kiện sgk:srs (ok = đúng/sai) */

@@ -119,7 +119,10 @@
   const save = (o) => { try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
   const pid = (tab, gid, i) => tab + '.' + gid + '.' + i;
   const known = (tab, gid, i) => !!load().k[pid(tab, gid, i)];
-  function mark(tab, gid, i, on) { const o = load(); if (on) o.k[pid(tab, gid, i)] = 1; else delete o.k[pid(tab, gid, i)]; save(o); }
+  function mark(tab, gid, i, on) {
+    const o = load(); if (on) o.k[pid(tab, gid, i)] = 1; else delete o.k[pid(tab, gid, i)]; save(o);
+    if (on && Object.keys(o.k).length >= 50 && window.Coins && window.Coins.unlockHidden) window.setTimeout(() => window.Coins.unlockHidden('polyglot'), 300);
+  }
   const countKnown = (tab, g) => g.items.reduce((n, it, i) => n + (known(tab, g.id, i) ? 1 : 0), 0);
   const total = (T) => Object.keys(T).reduce((n, t) => n + T[t].g.reduce((m, g) => m + g.items.length, 0), 0);
   const totalKnown = (T) => Object.keys(T).reduce((n, t) => n + T[t].g.reduce((m, g) => m + countKnown(t, g), 0), 0);
@@ -214,6 +217,7 @@
     };
     function finish() {
       let bonus = '';
+      if (score === qs.length && qs.length >= 8 && window.Coins && window.Coins.unlockHidden) window.setTimeout(() => window.Coins.unlockHidden('smooth'), 600);
       if (score === qs.length && qs.length >= 5) {
         const o = load(), today = new Date().toISOString().slice(0, 10);
         if (o.d !== today && window.Coins && window.Coins.addBonus) { o.d = today; save(o); window.Coins.addBonus(5); bonus = '<p class="tk__bonus">+5 xu 🪙</p>'; }
