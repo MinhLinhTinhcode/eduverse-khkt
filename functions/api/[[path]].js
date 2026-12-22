@@ -169,6 +169,36 @@ async function adminOnly(request, env) {
 const routes = {
   async 'GET /ping'(ctx) { const r = await ctx.env.DB.prepare('SELECT count(*) AS n FROM lessons').first(); return json({ ok: true, lessons: r ? r.n : 0 }); },
 
+  /* Trợ lý AI giải thích thuật ngữ cho học sinh. Cần khoá Gemini miễn phí đặt ở Cloudflare (biến bí mật GEMINI_API_KEY);
+     chưa đặt thì trả off:true và web hiện "chưa bật". Chỉ cho người đã đăng nhập, giới hạn 25 lượt/ngày mỗi tài khoản (tính theo bộ nhớ máy chủ, đủ để chặn lạm dụng). */
+  async 'POST /ai/explain'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Hãy đăng nhập để hỏi trợ lý.');
+    if (!env.GEMINI_API_KEY) return json({ ok: false, off: true, error: 'Trợ lý AI chưa được bật.' });
+    const b = await body(request); if (!b) return fail(400, 'Dữ liệu gửi lên không hợp lệ.');
+    const word = String(b.word || '').slice(0, 80), vi = String(b.vi || '').slice(0, 120), ctx = String(b.ctx || '').slice(0, 400), q = String(b.q || '').slice(0, 300);
+    if (!word && !q) return fail(400, 'Thiếu nội dung cần giải thích.');
+    const day = new Date().toISOString().slice(0, 10), k = a.user.id + ':' + day;
+    globalThis.__aiUse = globalThis.__aiUse || {};
+    for (const x of Object.keys(globalThis.__aiUse)) if (x.slice(-10) !== day) delete globalThis.__aiUse[x];
+    if ((globalThis.__aiUse[k] || 0) >= 25) return fail(429, 'Hôm nay bạn đã hỏi 25 lần rồi. Mai hỏi tiếp nhé.');
+    globalThis.__aiUse[k] = (globalThis.__aiUse[k] || 0) + 1;
+    const prompt = 'Bạn là gia sư thân thiện cho học sinh lớp 9 Việt Nam, đang học SGK song ngữ Việt–Anh. ' +
+      'Trả lời bằng tiếng Việt, tối đa 90 từ, câu ngắn, dễ hiểu, có 1 ví dụ đời thường. Nếu là thuật ngữ tiếng Anh thì nêu nghĩa, cách nhớ, cách dùng. Không dùng tiêu đề, không dùng ký hiệu markdown.\n' +
+      (word ? 'Thuật ngữ: ' + word + (vi ? ' (nghĩa trong sách: ' + vi + ')' : '') + '\n' : '') + (ctx ? 'Ngữ cảnh trong bài: ' + ctx + '\n' : '') + (q ? 'Câu hỏi của học sinh: ' + q + '\n' : 'Hãy giải thích thuật ngữ này.\n');
+    try {
+      const model = env.GEMINI_MODEL || 'gemini-2.5-flash';
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 400 } })
+      });
+      if (!r.ok) return fail(502, 'Trợ lý đang bận, thử lại sau một lát.');
+      const j = await r.json();
+      const t = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts ? j.candidates[0].content.parts.map((x) => x.text || '').join('').trim() : '';
+      if (!t) return fail(502, 'Trợ lý chưa trả lời được, hãy thử lại.');
+      return json({ ok: true, text: t.replace(/[*#`]/g, '') });
+    } catch (e) { return fail(502, 'Không kết nối được trợ lý AI.'); }
+  },
+
   async 'POST /register'({ request, env }) {
     const b = await body(request); if (!b) return fail(400, 'Dữ liệu gửi lên không hợp lệ.');
     const name = String(b.name || '').trim().replace(/\s+/g, ' '), username = String(b.username || '').trim().toLowerCase(), pin = String(b.pin || '');
