@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "vn.eduverse.app",
+        "sha256_cert_fingerprints": ["B5:B4:CB:78:4A:AE:00:DD:20:ED:AC:E1:23:49:EF:4B:5D:82:83:49:B9:87:CF:DD:D6:A9:BD:1C:E5:A0:E0:D2"]
+      }
+    }]
