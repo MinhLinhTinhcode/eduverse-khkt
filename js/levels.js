@@ -40,10 +40,12 @@
   function nav(activeSlug) {
     const grp = groupOf(activeSlug);
     const done = {};
+    const pref = window.Grade && window.Grade.get() ? GROUPS.find((q) => String(q.id) === window.Grade.get()) : null;
     return D.grades.map((g) => {
       const x = GROUPS.find((q) => q.subjects.indexOf(g.slug) >= 0);
       if (x) {
         if (done[x.slug]) return '';
+        if (pref && x !== pref && x !== grp) return '';
         done[x.slug] = true;
         const on = grp === x;
         let html = '<a class="pill pill--group' + (activeSlug === x.slug ? ' is-current' : on ? ' is-on' : '') + '" href="#/' + x.slug + '"' + (activeSlug === x.slug ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>';

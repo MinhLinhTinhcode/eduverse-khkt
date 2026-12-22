@@ -974,7 +974,9 @@
     let gg = ld && D.grades.find((x) => x.slug === ld.g);
     let ll = gg && findLesson(gg, ld.l);
     const resume = !!(ll && ll.content && D.lessons[ll.content]);
-    if (!resume) { gg = D.grades.find((x) => x.slug === 'lop-9'); ll = gg && lessonsOf(gg)[0]; }
+    const GN = window.Grade ? window.Grade.cur() : '9';
+    if (!resume) { gg = D.grades.find((x) => x.slug === 'lop-' + GN) || D.grades.find((x) => x.slug === 'lop-9'); ll = gg && lessonsOf(gg)[0]; }
+    if (!(gg && ll)) { gg = D.grades.find((x) => x.slug === 'lop-9'); ll = gg && lessonsOf(gg)[0]; }
     let hero = '';
     if (gg && ll) {
       const all = lessonsOf(gg), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
@@ -986,16 +988,16 @@
         '<span class="hero3__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span></a>';
     }
 
-    const SUBJ = { 'lop-9': ['info', '💻'], 'toan-9': ['math', '📐'], 'khtn-9': ['sci', '🔬'], 'nv-9': ['lit', '📖'] };
-    const tiles = ['lop-9', 'toan-9', 'khtn-9', 'nv-9'].map((sl) => D.grades.find((x) => x.slug === sl)).filter((g) => g && (g.slug !== 'nv-9' || nvShown)).map((g) => {
+    const SUBJ = { 'lop-': ['info', '💻'], 'toan-': ['math', '📐'], 'khtn-': ['sci', '🔬'], 'nv-': ['lit', '📖'] };
+    const tiles = ['lop-' + GN, 'toan-' + GN, 'khtn-' + GN, 'nv-9'].filter((sl, i) => i < 3 || GN === '9').map((sl) => D.grades.find((x) => x.slug === sl)).filter((g) => g && (g.slug !== 'nv-9' || nvShown)).map((g) => {
       const all = lessonsOf(g), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
       const nxt = all.find((l) => !doneOf(l));
-      const k = SUBJ[g.slug] || ['info', '📘'];
+      const k = SUBJ[g.slug.replace(/\d+$/, '')] || ['info', '📘'];
       return '<li><a class="sj sj--' + k[0] + '" href="#/' + g.slug + '">' +
         '<span class="sj__ico" aria-hidden="true">' + k[1] + '</span>' +
         '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b></span>' +
         '<span class="ring" style="--p:' + pct + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Tiến độ"><b>' + pct + '%</b></span>' +
-        '<span class="sj__n">' + (nxt ? 'Tiếp theo: Bài ' + esc(nxt.number) : 'Đã học hết') + '</span></a></li>';
+        '<span class="sj__n">' + (!all.length ? 'Sắp có' : nxt ? 'Tiếp theo: Bài ' + esc(nxt.number) : 'Đã học hết') + '</span></a></li>';
     }).join('') + (true ? '' : '<li><button type="button" class="sj sj--add" data-nvtoggle><span class="sj__ico" aria-hidden="true">＋</span><span class="sj__t"><b>Ngữ văn 9</b><small>Thêm môn (thử nghiệm)</small></span></button></li>');
 
     const L9 = D.grades.find((x) => x.slug === 'lop-9'), anyL = (gg && ll) ? gg.slug + '/' + ll.slug : (L9 && lessonsOf(L9)[0] ? 'lop-9/' + lessonsOf(L9)[0].slug : 'lop-9');
@@ -1663,8 +1665,9 @@
       foot = '<a class="dsb__me" href="#/tai-khoan"><span class="dsb__av">' + esc(String(me.nick || me.name || me.username || '?').trim().charAt(0).toUpperCase()) + '</span><span class="dsb__mt"><b>' + esc(me.nick || me.name || me.username) + '</b><small>Cấp ' + (Math.floor(xp / 100) + 1) + ' · ' + xp + ' XP</small></span></a>';
     } else foot = '<button type="button" class="dsb__login" data-dsb-login>Đăng nhập để lưu tiến độ</button>';
     bar.innerHTML = '<a class="dsb__brand" href="#/"><span class="dsb__mark">' + ICON.logo + '</span><span class="dsb__name">EduVerse</span></a>' +
+      (window.Grade ? '<div class="dsb__grade"><small>Khối lớp của bạn</small>' + window.Grade.chips() + '</div>' : '') +
       '<nav class="dsb__nav">' + T.map((t, i) => '<a class="dsb__a' + (i === on ? ' is-on' : '') + '" href="' + t[2] + '"' + (i === on ? ' aria-current="page"' : '') + ' title="' + t[1] + '">' + ico(t[0]) + '<span>' + t[1] + '</span>' + bdg(t) + '</a>').join('') + '</nav>' +
-      '<div class="dsb__foot">' + foot + '<button type="button" class="dsb__fold" data-dsb-fold aria-label="Thu gọn hoặc mở rộng thanh bên"><span aria-hidden="true">«</span></button></div>';
+      '<div class="dsb__foot">' + foot + '<button type="button" class="dsb__help" data-theme-toggle>🌓 Sáng / tối</button><button type="button" class="dsb__help" data-open-help>❓ Cách dùng</button><button type="button" class="dsb__fold" data-dsb-fold aria-label="Thu gọn hoặc mở rộng thanh bên"><span aria-hidden="true">«</span></button></div>';
     let rail = false; try { rail = window.localStorage.getItem('sgk.dsbrail') === '1'; } catch (e) { /* bỏ qua */ }
     document.body.classList.toggle('dsb-rail', rail);
     if (window.FriendsBadge) window.FriendsBadge.apply();

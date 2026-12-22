@@ -47,7 +47,8 @@
     const hm = heat();
     const lvPct = s.xp % 100;
     const stat = (ico, v, l, cls) => '<div class="prf__s ' + (cls || '') + '"><span class="prf__si" aria-hidden="true">' + ico + '</span><div><b>' + v + '</b><small>' + l + '</small></div></div>';
-    const subj = [['💻', 'Tin học 9', 'lop-9'], ['📐', 'Toán 9', 'toan-9'], ['🔬', 'KHTN 9', 'khtn-9']].map((x) => {
+    const GN = window.Grade ? window.Grade.cur() : '9';
+    const subj = [['💻', 'Tin học ' + GN, 'lop-' + GN], ['📐', 'Toán ' + GN, 'toan-' + GN], ['🔬', 'KHTN ' + GN, 'khtn-' + GN]].map((x) => {
       const b = C ? C.book(x[2]) : [0, 999], tot = b[1] === 999 ? 0 : b[1], pct = tot ? Math.round(b[0] / tot * 100) : 0;
       return '<li><span class="prf__pn">' + x[0] + ' ' + x[1] + '</span><span class="prf__pb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span><span class="prf__pv">' + b[0] + '/' + (tot || '—') + ' bài</span></li>';
     }).join('');
@@ -67,6 +68,7 @@
       '<section class="prf__stats">' + stat('⭐', s.xp, 'Điểm XP', 's-xp') + stat('🔥', s.streak, 'Chuỗi ngày (dài nhất ' + bd.streak + ')', 's-fire') + stat('✅', lessons, 'Bài hoàn thành', 's-ok') + stat('📝', tries, 'Lượt làm bài', 's-test') + stat('🪙', C ? C.balance() : 0, 'Xu hiện có', 's-coin') + stat('🎖️', nb + '/' + BG.length, 'Huy hiệu', 's-bdg') + '</section>' +
       '<section class="adm__box"><h2 class="hm-sub"><span class="vi">' + hm.total + ' lượt học trong năm qua</span><span class="en" lang="en">' + hm.activeDays + ' ngày có học</span></h2>' + hm.html + '<p class="prf__lg">Ít <i class="prf__c l0"></i><i class="prf__c l1"></i><i class="prf__c l2"></i><i class="prf__c l3"></i><i class="prf__c l4"></i> Nhiều</p></section>' +
       '<div class="prf__cols"><div>' +
+        (window.Grade ? '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Khối lớp của bạn</span></h2>' + window.Grade.chips() + '</section>' : '') +
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tiến độ theo môn</span></h2><ul class="prf__subj">' + subj + '</ul></section>' +
         '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Thành tích</span><span class="en" lang="en">' + (C ? C.ach.filter((a) => C.achGot().indexOf(a.id) >= 0 || C.achDone(a)).length : 0) + '/' + (C ? C.ach.length : 0) + '</span></h2><ul class="prf__al">' + ach + '</ul></section>' +
       '</div><div>' +
