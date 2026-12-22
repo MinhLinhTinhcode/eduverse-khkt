@@ -3330,6 +3330,12 @@ body.dsb-rail .dsb__bd { position: absolute; top: 2px; right: 4px; margin: 0; mi
   .bar--top .acct__t b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 7.5rem; }
 }
 
+
+.rk__melabel { margin: 0 0 .3rem; font-weight: 800; font-size: .85rem; }
+.rk__melabel small { font-weight: 600; opacity: .7; }
+.rk--plates .is-me { position: relative; }
+.rk__you { position: absolute; top: 50%; right: 100px; transform: translateY(-50%); z-index: 2; padding: 1px 9px; border-radius: 999px; background: #fff; color: #1f46d0; font-style: normal; font-weight: 800; font-size: .72rem; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -4247,6 +4253,7 @@ html[data-theme="dark"] .tk__bonus { color: #e6c4aa; }
 html[data-theme="dark"] .dsb__a.is-on { background: #162443; color: #8fa8f0; }
 html[data-theme="dark"] .gsel__b { background: var(--paper); }
 html[data-theme="dark"] .gask { background: var(--paper); }
+html[data-theme="dark"] .rk__you { background: var(--paper); color: #8ba1ee; }
 html[data-theme="dark"] .acct__av.fr-rbneon,
 html[data-theme="dark"] .fr--wide,
 html[data-theme="dark"] .fr-fire,
