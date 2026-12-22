@@ -46,12 +46,18 @@
     if (!window.Cloud || !window.Cloud.enabled || !window.Cloud.enabled() || !me()) return;
     call('GET', '/summary').then((r) => {
       if (!r || !r.ok) return;
-      document.querySelectorAll('[data-fr-badge]').forEach((e) => { e.textContent = r.unread > 99 ? '99+' : r.unread; e.hidden = !r.unread; });
-      document.querySelectorAll('[data-fr-req]').forEach((e) => { e.textContent = r.requests; e.hidden = !r.requests; });
+      lastSum = r; applyBadge();
       if (r.pvp || document.querySelector('[data-pv]')) loadPvp();
-      document.querySelectorAll('[data-fr-home]').forEach((e) => { const n = r.unread + r.requests; e.textContent = n > 99 ? '99+' : n; e.hidden = !n; });
     });
   }
+  let lastSum = null;
+  function applyBadge() {
+    const r = lastSum; if (!r) return;
+    document.querySelectorAll('[data-fr-badge]').forEach((e) => { e.textContent = r.unread > 99 ? '99+' : r.unread; e.hidden = !r.unread; });
+    document.querySelectorAll('[data-fr-req]').forEach((e) => { e.textContent = r.requests; e.hidden = !r.requests; });
+    document.querySelectorAll('[data-fr-home]').forEach((e) => { const n = r.unread + r.requests; e.textContent = n > 99 ? '99+' : n; e.hidden = !n; });
+  }
+  window.FriendsBadge = { apply: applyBadge, refresh: refreshBadge };
 
   /* ======================================================================
      THÁCH ĐẤU 1–1
