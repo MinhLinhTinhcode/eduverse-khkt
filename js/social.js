@@ -33,7 +33,7 @@
       '<p class="soc__tabs"><a href="#/hoc-lieu" class="' + (tabs === 'm' ? 'is-on' : '') + '">📚 Học liệu</a><a href="#/cuoc-thi" class="' + (tabs === 'c' ? 'is-on' : '') + '">🏁 Cuộc thi</a><a href="#/dien-dan" class="' + (tabs === 'f' ? 'is-on' : '') + '">💬 Diễn đàn</a><a href="#/nhom">👥 Nhóm</a></p></header>' + inner + '</main>';
     window.scrollTo(0, 0);
   }
-  const VCARD = '<a class="soc__vocab" href="#/tu-vung-toan"><b>📐</b><span><b>Từ vựng Toán song ngữ</b><small>Hơn 1.100 thuật ngữ Việt – Anh, lớp 6–9, có nghe phát âm và kiểm tra nhanh</small></span></a>' + '<a class="soc__vocab" href="#/giao-tiep"><b>🗣️</b><span><b>Giao tiếp trong lớp</b><small>Câu tiếng Anh em và thầy cô hay dùng, có loa, thẻ học và quiz</small></span></a>';
+  const VCARD = '<a class="soc__vocab" href="#/tu-vung-toan"><b>📐</b><span><b>Từ vựng Toán song ngữ</b><small>Hơn 1.100 thuật ngữ Việt – Anh, lớp 6–9, có nghe phát âm và kiểm tra nhanh</small></span></a>' + '<a class="soc__vocab" href="#/giao-tiep"><b>🗣️</b><span><b>Giao tiếp trong lớp</b><small>Câu tiếng Anh em và thầy cô hay dùng, có loa, thẻ học và quiz</small></span></a>' + '<a class="soc__vocab" href="#/so-tu"><b>⭐</b><span><b>Sổ từ vựng của tôi</b><small>Từ đã lưu, từ hay sai, thêm từ riêng và ôn nhanh bằng thẻ lật</small></span></a>';
   function gate(title, en, tabs) {
     const vc = tabs === 'm' ? VCARD : '';
     if (!me()) { shell(title, en, vc + '<p class="shp__note">Hãy đăng nhập tài khoản để dùng tính năng này.</p>', tabs); return false; }

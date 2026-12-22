@@ -634,7 +634,7 @@
     return '<p class="vpop__ctx"><b>Trong ' + esc(subject) + ':</b> ' + esc(body) + '</p>';
   }
 
-  function popupHTML(e) {
+  function popupHTML(e, key) {
     const pos = POS[e.pos] || '';
     return '<span class="vpop__arrow" aria-hidden="true"></span>' +
       '<button type="button" class="vpop__x" data-close aria-label="Đóng">' + ICON.close + '</button>' +
@@ -642,13 +642,13 @@
       '<p class="vpop__word" id="vpop-title" lang="en">' + esc(e.word) + '</p>' +
       '<p class="vpop__meta"><span class="ipa">' + esc(e.ipa) + '</span>' + (pos ? '<span class="vpop__pos">' + pos + '</span>' : '') + '</p>' +
       '</div>' +
-      '<button type="button" class="say say--lg" data-say="' + esc(e.say || e.word) + '" aria-label="Nghe phát âm từ ' + esc(e.word) + '">' + ICON.speaker + '</button></div>' +
+      '<button type="button" class="say say--lg" data-say="' + esc(e.say || e.word) + '" aria-label="Nghe phát âm từ ' + esc(e.word) + '">' + ICON.speaker + '</button>' + (window.Notebook && key ? window.Notebook.starBtn(key) : '') + '</div>' +
       '<p class="vpop__vi">' + esc(e.vi) + '</p>' +
       ctxHTML(e.ctx) +
       '<div class="vpop__ex"><p class="vpop__ex-k">Ví dụ</p>' +
       '<div class="vpop__ex-row"><p class="vpop__ex-en" lang="en">' + esc(e.ex.en) + '</p>' +
       '<button type="button" class="say say--sm" data-say="' + esc(e.ex.en) + '" aria-label="Nghe câu ví dụ">' + ICON.speaker + '</button></div>' +
-      '<p class="vpop__ex-vi">' + esc(e.ex.vi) + '</p></div>';
+      '<p class="vpop__ex-vi">' + esc(e.ex.vi) + '</p></div>' + (window.Notebook && key ? window.Notebook.aiBlock(key) : '');
   }
 
   function openVocab(anchor, viaKeyboard) {
@@ -659,7 +659,7 @@
     pop.anchor = anchor;
     anchor.classList.add('is-active');
     anchor.setAttribute('aria-expanded', 'true');
-    pop.el.innerHTML = popupHTML(entry);
+    pop.el.innerHTML = popupHTML(entry, anchor.dataset.key);
     pop.el.hidden = false;
     placePopup();
     if (viaKeyboard) { const first = $('.say', pop.el); if (first) first.focus(); }
@@ -1460,6 +1460,7 @@
     if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if ((parts[0] === 'nhom' || parts[0] === 'bai-nhom') && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Giao tiếp trong lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
+    if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
@@ -1654,7 +1655,7 @@
     const me = (window.Auth && window.Auth.user && window.Auth.user()) || null;
     const T = [
       ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
-      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan/], ['talk', 'Giao tiếp', '#/giao-tiep', /giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
+      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan|so-tu/], ['talk', 'Giao tiếp', '#/giao-tiep', /giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
       ['msg', 'Tin nhắn', '#/nhan-tin', /nhan-tin/, 'fr-badge'], ['users', 'Bạn bè', '#/ban-be', /ban-be|nguoi-dung/, 'fr-req'], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['trophy', 'Thành tích', '#/cua-hang/thanh-tich', /cua-hang\/thanh-tich/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang(?!\/thanh-tich)/],
       ['user', 'Hồ sơ', '#/tai-khoan', /tai-khoan/]
     ];
