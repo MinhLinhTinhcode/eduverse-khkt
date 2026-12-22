@@ -268,10 +268,11 @@
   }
   function panelLogin() {
     const us = listUsers();
-    if (!us.length) return '<p class="auth__hint">Máy này chưa có tài khoản nào. Hãy <button type="button" class="auth__link" data-auth-tab="register">tạo tài khoản mới</button> hoặc <button type="button" class="auth__link" data-auth-tab="restore">khôi phục từ mã</button>.</p>';
     const list = us.map((u, i) => '<label class="auth__acct"><input type="radio" name="auth-who" value="' + esc(u.username) + '"' + (i === 0 ? ' checked' : '') + '>' +
       avHTML(u) + '<span class="auth__who"><b>' + esc(u.name) + '</b><small>@' + esc(u.username) + ' · ' + ROLE_VI[u.role] + ' · Cấp ' + levelOf(u.username) + '</small></span></label>').join('');
-    return '<form class="auth__form" data-auth-login autocomplete="off"><div class="auth__list" role="radiogroup" aria-label="Chọn tài khoản">' + list + '</div>' +
+    return '<form class="auth__form" data-auth-login autocomplete="off">' +
+      (us.length ? '<div class="auth__list" role="radiogroup" aria-label="Chọn tài khoản">' + list + '</div>' : '') +
+      field('auth-user-l', us.length ? 'Hoặc nhập tên đăng nhập khác (tài khoản ở máy khác)' : 'Tên đăng nhập', '<input id="auth-user-l" name="user" type="text" maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="username"' + (us.length ? '' : ' required') + '>', us.length ? 'Để trống nếu muốn dùng tài khoản đã chọn ở trên.' : 'Tên đăng nhập bạn đã tạo, ví dụ hocsinh01.') +
       field('auth-pin', 'Mật khẩu', '<input id="auth-pin" name="pin" type="password" maxlength="64" autocomplete="current-password" required>') +
       msg('auth-msg-l') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Đăng nhập</button><button type="button" class="btn btn--ghost" data-auth-close>Dùng với tư cách Khách</button></div></form>';
   }
@@ -328,6 +329,7 @@
       '<section class="auth__sec"><h3>Đổi mật khẩu</h3><form class="auth__form" data-auth-chpin autocomplete="off"><div class="auth__two">' +
       field('auth-op', 'Mật khẩu hiện tại', '<input id="auth-op" name="oldpin" type="password" maxlength="64" autocomplete="current-password" required>') + field('auth-np', 'Mật khẩu mới', '<input id="auth-np" name="newpin" type="password" minlength="6" maxlength="64" autocomplete="new-password" required>') + '</div>' +
       msg('auth-msg-p') + '<div class="auth__act"><button type="submit" class="btn btn--primary btn--sm">Đổi mật khẩu</button></div></form></section>' +
+      '<section class="auth__sec"><h3>Khối lớp</h3><p class="auth__hint">Chọn lớp bạn đang học. Trang chủ và tiến độ sẽ hiện đúng khối này.</p>' + (window.Grade ? window.Grade.chips() : '') + '</section>' +
       '<section class="auth__sec"><h3>Âm thanh</h3><label class="auth__chk"><input type="checkbox" data-auth-sound' + (soundOn ? ' checked' : '') + '><span>Phát âm thanh khi trả lời đúng, sai và khi hoàn thành bài</span></label></section>' +
       '<section class="auth__sec auth__danger"><h3>Khu vực nguy hiểm</h3><p class="auth__hint">Hai thao tác này không hoàn tác được. Nên xuất mã sao lưu ở tab “Chuyển máy” trước.</p>' +
       '<form class="auth__form" data-auth-danger autocomplete="off">' + field('auth-dp', 'Nhập mật khẩu để xác nhận', '<input id="auth-dp" name="pin" type="password" maxlength="64" required>') + msg('auth-msg-d') +
@@ -402,8 +404,14 @@
     const f = e.target;
     if (f.matches && f.matches('[data-auth-login]')) {
       e.preventDefault();
-      const who = f.querySelector('input[name=auth-who]:checked'), r = login(who ? who.value : '', f.elements.pin.value);
-      if (r.ok) reload(); else { setMsg('auth-msg-l', r.error); f.elements.pin.value = ''; f.elements.pin.focus(); }
+      const who = f.querySelector('input[name=auth-who]:checked'), typed = String(f.elements.user && f.elements.user.value || '').trim().toLowerCase();
+      const uname = typed || (who ? who.value : ''), pw = f.elements.pin.value;
+      const fail = (m) => { setMsg('auth-msg-l', m); f.elements.pin.value = ''; f.elements.pin.focus(); };
+      if (!uname) { fail('Hãy nhập tên đăng nhập.'); return; }
+      if (listUsers().some((x) => x.username === uname)) { const r = login(uname, pw); if (r.ok) reload(); else fail(r.error); return; }
+      if (!window.Cloud || !window.Cloud.remoteLogin) { fail('Tài khoản này chưa có trên máy. Hãy dùng "Khôi phục từ mã" hoặc kết nối mạng.'); return; }
+      setMsg('auth-msg-l', 'Đang đăng nhập…');
+      window.Cloud.remoteLogin(uname, pw).then((r) => { if (r.ok) reload(); else fail(r.error); });
     } else if (f.matches && f.matches('[data-auth-register]')) {
       e.preventDefault();
       const r = register({ name: f.elements.name.value, username: f.elements.username.value, pin: f.elements.pin.value, migrate: !!(f.elements.migrate && f.elements.migrate.checked) });

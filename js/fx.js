@@ -40,7 +40,7 @@
 
   /* Thành tích mới */
   function achievement(a, hidden) {
-    window.setTimeout(() => mini({ ico: a.ico, en: a.vi, vi: String((hidden ? a.secret : a.hint) || '').split(' · ')[0], hint: 'Phần thưởng ở Cửa hàng', xu: 0, col: hidden ? '#f59e0b' : a.plate ? '#a855f7' : '#1cb0f6', confetti: hidden ? 90 : 0 }), 0);
+    window.setTimeout(() => mini({ ico: a.ico, en: a.vi, vi: String((hidden ? a.secret : a.hint) || '').split(' · ')[0], hint: (a.av || a.plate || a.frame) ? 'Phần thưởng ở Cửa hàng' : '', xu: 0, col: hidden ? '#f59e0b' : a.plate ? '#a855f7' : '#1cb0f6', confetti: hidden ? 90 : 0 }), 0);
   }
 
   /* Lên cấp: toàn màn hình */

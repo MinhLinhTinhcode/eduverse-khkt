@@ -50,28 +50,28 @@
   const firstLesson = () => { const D = window.TEXTBOOK, P = window.Practice; if (!D || !P) return [0, 1]; return [Object.keys(D.lessons || {}).some((k) => { const b = P.best(k); return !!(b && b['cuoi-tiet']); }) ? 1 : 0, 1]; };
   const sNum = (f) => { try { return f() | 0; } catch (e) { return 0; } };
   const ACH = [
-    { id: 'str14', ico: '🐲', vi: 'Dragon Breath', hint: 'Rồng lửa · Học liên tiếp 14 ngày', av: ['🐉', 'Rồng'], hue: null, plate: null, prog: () => [Math.min(breakdown().streak, 14), 14] },
-    { id: 'lv10', ico: '👑', vi: 'The King', hint: 'Vương giả · Đạt cấp 10 (900 XP)', av: ['👑', 'Vương miện'], hue: null, plate: null, prog: () => [Math.min(breakdown().rawXp, 900), 900] },
-    { id: 'days30', ico: '🏆', vi: 'Grindset', hint: 'Chăm chỉ · Học đủ 30 ngày (không cần liên tiếp)', av: ['🏆', 'Cúp vàng'], hue: null, plate: null, frame: ['rkgold', 'Hạng Vàng'], prog: () => [Math.min(breakdown().nDays, 30), 30] },
-    { id: 'rev500', ico: '🔭', vi: 'Star Gazer', hint: 'Nhà thiên văn · Trả lời 500 lượt thuật ngữ', av: ['🪐', 'Hành tinh'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.SRS.totals().reviews), 500), 500] },
-    { id: 'perf10', ico: '💯', vi: 'Flawless', hint: 'Hoàn hảo · Đạt điểm tối đa 10 bài', av: ['🦄', 'Kì lân'], hue: null, plate: null, prog: () => [Math.min(sNum(() => window.Practice.stats().perfect), 10), 10] },
-    { id: 'first', ico: '👣', vi: 'Tutorial Complete', hint: 'Bước đầu tiên · Hoàn thành bài học đầu tiên', av: ['👟', 'Giày chạy'], hue: null, plate: null, prog: firstLesson },
-    { id: 'tin9', ico: '💻', vi: 'Hello, World', hint: 'Thạc sĩ Tin học · Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], hue: 12, plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
-    { id: 'run50', ico: '🎯', vi: 'Aimbot (Legit)', hint: 'Bách phát bách trúng · Trả lời đúng liên tiếp 50 câu', av: ['🧙', 'Pháp sư'], hue: 13, plate: ['galaxy', 'Dải ngân hà'], frame: ['rkplat', 'Hạng Bạch kim'], prog: () => [Math.min(st().best, 50), 50] },
-    { id: 'toan9', ico: '📐', vi: 'Big Math Energy', hint: 'Nhà toán học · Hoàn thành toàn bộ sách Toán 9', av: ['🧮', 'Bàn tính'], hue: 14, plate: ['checker', 'Ca-rô chuyển động'], prog: () => bookOf('toan-9') },
-    { id: 'str30', ico: '🔥', vi: 'Eternal Flame', hint: 'Lửa không tắt · Học liên tiếp 30 ngày', av: ['🦅', 'Đại bàng'], hue: 15, plate: ['rainbow', 'Cầu vồng chảy'], prog: () => [Math.min(breakdown().streak, 30), 30] },
-    { id: 'bdg20', ico: '🏅', vi: 'Loot Goblin', hint: 'Nhà sưu tập · Mở 20 huy hiệu', av: ['💎', 'Kim cương'], hue: 16, plate: ['gold', 'Vàng kim lấp lánh'], prog: () => [Math.min(breakdown().nBadges, 20), 20] },
-    { id: 'khtn9', ico: '🔬', vi: 'Mad Scientist', hint: 'Nhà khoa học · Hoàn thành toàn bộ sách KHTN 9', av: ['🧬', 'ADN'], hue: 17, plate: ['aurora', 'Cực quang'], prog: () => bookOf('khtn-9') },
-    { id: 'storm', ico: '⚡', vi: 'Speedrunner', hint: 'Thành tích ẩn', secret: 'Tia chớp · Bắt được thứ gì đó rơi cực nhanh', hidden: true, av: ['🌠', 'Sao băng'], hue: null, plate: ['storm', 'Bão sét'], frame: ['rklegend', 'Hạng Huyền thoại'], prog: () => [st().ach.indexOf('storm') >= 0 ? 1 : 0, 1] },
-    { id: 'owl', ico: '🌙', vi: '3AM Grind', hint: 'Thành tích ẩn', secret: 'Cú đêm · Trả lời đúng một câu trong khoảng 0–4 giờ sáng', hidden: true, av: ['🌙', 'Trăng khuyết'], hue: null, plate: ['midnight', 'Nửa đêm'], prog: () => [st().ach.indexOf('owl') >= 0 ? 1 : 0, 1] },
-    { id: 'plot', ico: '🌀', vi: 'Plot Twist', hint: 'Thành tích ẩn', secret: 'Cú lật kèo · Sai liên tiếp 3 câu rồi đúng câu tiếp theo', hidden: true, av: ['🃏', 'Joker'], hue: null, plate: ['glitch', 'Nhiễu sóng'], prog: () => [st().ach.indexOf('plot') >= 0 ? 1 : 0, 1] },
-    { id: 'cheat', ico: '🎮', vi: 'Cheat Code', hint: 'Thành tích ẩn', secret: 'Mã bí mật · Gõ ↑↑↓↓←→←→BA hoặc chạm logo 7 lần liên tiếp', hidden: true, av: ['👾', 'Quái vật pixel'], hue: null, plate: ['matrix', 'Mã xanh'], prog: () => [st().ach.indexOf('cheat') >= 0 ? 1 : 0, 1] },
-    { id: 'grass', ico: '🌱', vi: 'Touch Grass', hint: 'Thành tích ẩn', secret: 'Hít cỏ · Quay lại học sau ít nhất 7 ngày vắng mặt', hidden: true, av: ['🌱', 'Mầm cỏ'], hue: null, plate: ['meadow', 'Đồng cỏ'], prog: () => [st().ach.indexOf('grass') >= 0 ? 1 : 0, 1] },
-    { id: 'flash', ico: '💡', vi: 'Flashbang', hint: 'Thành tích ẩn', secret: 'Chói mắt · Đổi sáng/tối 5 lần trong 6 giây', hidden: true, av: ['🕶️', 'Kính râm'], hue: null, frame: ['rkcyber', 'Vòng điện'], prog: () => [st().ach.indexOf('flash') >= 0 ? 1 : 0, 1] },
-    { id: 'marathon', ico: '🏃', vi: 'Marathon', hint: 'Thành tích ẩn', secret: 'Chạy bền · Học tổng cộng 60 phút trong một ngày', hidden: true, av: ['🔥', 'Ngọn lửa bền'], hue: null, frame: ['rkflame', 'Vòng lửa'], prog: () => [st().ach.indexOf('marathon') >= 0 ? 1 : 0, 1] },
-    { id: 'smooth', ico: '🎤', vi: 'Smooth Talker', hint: 'Giao tiếp · Làm quiz Giao tiếp trong lớp đúng 8/8 câu', secret: 'Nói như người bản xứ · Quiz Giao tiếp đúng 8/8', av: ['🎤', 'Micro vàng'], hue: null, frame: ['rksakura', 'Hoa anh đào'], prog: () => [st().ach.indexOf('smooth') >= 0 ? 1 : 0, 1] },
-    { id: 'polyglot', ico: '🌍', vi: 'Polyglot', hint: 'Giao tiếp · Đánh dấu thuộc 50 câu giao tiếp', secret: 'Đa ngôn ngữ · Thuộc 50 câu giao tiếp', av: ['🌍', 'Vòng quanh thế giới'], hue: null, frame: ['rkroyal', 'Vương miện'], prog: () => { let n = 0; try { n = Object.keys((JSON.parse(ls.getItem('sgk.talk') || '{}').k) || {}).length; } catch (x) { /* bỏ qua */ } return [Math.min(50, n), 50]; } },
-    { id: 'xp5k', ico: '⭐', vi: 'Main Character', hint: 'Ngôi sao sáng · Đạt 5000 XP', av: ['🛸', 'Đĩa bay'], hue: null, plate: ['comet', 'Sao chổi'], frame: ['rkdiamond', 'Hạng Kim cương'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
+    { id: 'str14', ico: '🐲', vi: 'Dragon Breath', hint: 'Rồng lửa · Học liên tiếp 14 ngày', av: ['🐉', 'Rồng'], prog: () => [Math.min(breakdown().streak, 14), 14] },
+    { id: 'lv10', ico: '👑', vi: 'The King', hint: 'Vương giả · Đạt cấp 10 (900 XP)', av: ['👑', 'Vương miện'], prog: () => [Math.min(breakdown().rawXp, 900), 900] },
+    { id: 'days30', ico: '🏆', vi: 'Grindset', hint: 'Chăm chỉ · Học đủ 30 ngày (không cần liên tiếp)', frame: ['rkgold', 'Hạng Vàng'], xu: 50, prog: () => [Math.min(breakdown().nDays, 30), 30] },
+    { id: 'rev500', ico: '🔭', vi: 'Star Gazer', hint: 'Nhà thiên văn · Trả lời 500 lượt thuật ngữ', xu: 40, prog: () => [Math.min(sNum(() => window.SRS.totals().reviews), 500), 500] },
+    { id: 'perf10', ico: '💯', vi: 'Flawless', hint: 'Hoàn hảo · Đạt điểm tối đa 10 bài', xu: 40, prog: () => [Math.min(sNum(() => window.Practice.stats().perfect), 10), 10] },
+    { id: 'first', ico: '👣', vi: 'Tutorial Complete', hint: 'Bước đầu tiên · Hoàn thành bài học đầu tiên', xu: 10, prog: firstLesson },
+    { id: 'tin9', ico: '💻', vi: 'Hello, World', hint: 'Thạc sĩ Tin học · Hoàn thành toàn bộ sách Tin học 9', av: ['🤖', 'Rô-bốt'], plate: ['mono', 'Đen – Trắng'], prog: () => bookOf('lop-9') },
+    { id: 'run50', ico: '🎯', vi: 'Aimbot (Legit)', hint: 'Bách phát bách trúng · Trả lời đúng liên tiếp 50 câu', plate: ['galaxy', 'Dải ngân hà'], frame: ['rkplat', 'Hạng Bạch kim'], prog: () => [Math.min(st().best, 50), 50] },
+    { id: 'toan9', ico: '📐', vi: 'Big Math Energy', hint: 'Nhà toán học · Hoàn thành toàn bộ sách Toán 9', av: ['🧮', 'Bàn tính'], plate: ['checker', 'Ca-rô chuyển động'], prog: () => bookOf('toan-9') },
+    { id: 'str30', ico: '🔥', vi: 'Eternal Flame', hint: 'Lửa không tắt · Học liên tiếp 30 ngày', av: ['🦅', 'Đại bàng'], plate: ['rainbow', 'Cầu vồng chảy'], prog: () => [Math.min(breakdown().streak, 30), 30] },
+    { id: 'bdg20', ico: '🏅', vi: 'Loot Goblin', hint: 'Nhà sưu tập · Mở 20 huy hiệu', plate: ['gold', 'Vàng kim lấp lánh'], xu: 30, prog: () => [Math.min(breakdown().nBadges, 20), 20] },
+    { id: 'khtn9', ico: '🔬', vi: 'Mad Scientist', hint: 'Nhà khoa học · Hoàn thành toàn bộ sách KHTN 9', av: ['🧬', 'ADN'], plate: ['aurora', 'Cực quang'], prog: () => bookOf('khtn-9') },
+    { id: 'storm', ico: '⚡', vi: 'Speedrunner', hint: 'Thành tích ẩn', secret: 'Tia chớp · Bắt được thứ gì đó rơi cực nhanh', hidden: true, av: ['🌠', 'Sao băng'], plate: ['storm', 'Bão sét'], prog: () => [st().ach.indexOf('storm') >= 0 ? 1 : 0, 1] },
+    { id: 'owl', ico: '🌙', vi: '3AM Grind', hint: 'Thành tích ẩn', secret: 'Cú đêm · Trả lời đúng một câu trong khoảng 0–4 giờ sáng', hidden: true, av: ['🌙', 'Trăng khuyết'], prog: () => [st().ach.indexOf('owl') >= 0 ? 1 : 0, 1] },
+    { id: 'plot', ico: '🌀', vi: 'Plot Twist', hint: 'Thành tích ẩn', secret: 'Cú lật kèo · Sai liên tiếp 3 câu rồi đúng câu tiếp theo', hidden: true, plate: ['glitch', 'Nhiễu sóng'], prog: () => [st().ach.indexOf('plot') >= 0 ? 1 : 0, 1] },
+    { id: 'cheat', ico: '🎮', vi: 'Cheat Code', hint: 'Thành tích ẩn', secret: 'Mã bí mật · Gõ ↑↑↓↓←→←→BA hoặc chạm logo 7 lần liên tiếp', hidden: true, av: ['👾', 'Quái vật pixel'], xu: 20, prog: () => [st().ach.indexOf('cheat') >= 0 ? 1 : 0, 1] },
+    { id: 'grass', ico: '🌱', vi: 'Touch Grass', hint: 'Thành tích ẩn', secret: 'Hít cỏ · Quay lại học sau ít nhất 7 ngày vắng mặt', hidden: true, plate: ['meadow', 'Đồng cỏ'], prog: () => [st().ach.indexOf('grass') >= 0 ? 1 : 0, 1] },
+    { id: 'flash', ico: '💡', vi: 'Flashbang', hint: 'Thành tích ẩn', secret: 'Chói mắt · Đổi sáng/tối 5 lần trong 6 giây', hidden: true, frame: ['rkcyber', 'Vòng điện'], xu: 20, prog: () => [st().ach.indexOf('flash') >= 0 ? 1 : 0, 1] },
+    { id: 'marathon', ico: '🏃', vi: 'Marathon', hint: 'Thành tích ẩn', secret: 'Chạy bền · Học tổng cộng 60 phút trong một ngày', hidden: true, frame: ['rkflame', 'Vòng lửa'], xu: 30, prog: () => [st().ach.indexOf('marathon') >= 0 ? 1 : 0, 1] },
+    { id: 'smooth', ico: '🎤', vi: 'Smooth Talker', hint: 'Giao tiếp · Làm quiz Giao tiếp trong lớp đúng 8/8 câu', secret: 'Nói như người bản xứ · Quiz Giao tiếp đúng 8/8', frame: ['rksakura', 'Hoa anh đào'], xu: 30, prog: () => [st().ach.indexOf('smooth') >= 0 ? 1 : 0, 1] },
+    { id: 'polyglot', ico: '🌍', vi: 'Polyglot', hint: 'Giao tiếp · Đánh dấu thuộc 50 câu giao tiếp', secret: 'Đa ngôn ngữ · Thuộc 50 câu giao tiếp', av: ['🌍', 'Vòng quanh thế giới'], frame: ['rkroyal', 'Vương miện'], prog: () => { let n = 0; try { n = Object.keys((JSON.parse(ls.getItem('sgk.talk') || '{}').k) || {}).length; } catch (x) { /* bỏ qua */ } return [Math.min(50, n), 50]; } },
+    { id: 'xp5k', ico: '⭐', vi: 'Main Character', hint: 'Ngôi sao sáng · Đạt 5000 XP', plate: ['comet', 'Sao chổi'], frame: ['rkdiamond', 'Hạng Kim cương'], prog: () => [Math.min(breakdown().rawXp, 5000), 5000] }
   ];
   /* Thành tựu nhỏ: tên tiếng Anh kiểu meme, giải thích bằng tiếng Việt */
   const MINI = [
@@ -79,7 +79,7 @@
     { id: 'sigma10', ico: '🗿', en: 'SIGMA BRAIN', vi: 'Não Sigma', hint: 'Đúng liên tiếp 10 câu', run: 10, xu: 20, frame: ['rksilver', 'Hạng Bạc'] }
   ];
   ACH.forEach((a) => {
-    ITEMS.push({ id: 'av:' + a.av[0], kind: 'avatar', val: a.av[0], vi: a.av[1], price: 0, ach: a.id });
+    if (a.av) ITEMS.push({ id: 'av:' + a.av[0], kind: 'avatar', val: a.av[0], vi: a.av[1], price: 0, ach: a.id });
     if (a.plate) ITEMS.push({ id: 'plate:' + a.plate[0], kind: 'plate', val: a.plate[0], vi: a.plate[1], price: 0, ach: a.id });
     if (a.frame) ITEMS.push({ id: 'frame:' + a.frame[0], kind: 'frame', val: a.frame[0], vi: a.frame[1], price: 0, ach: a.id });
     if (a.hue != null) ITEMS.push({ id: 'hue:' + a.hue, kind: 'hue', val: a.hue, color: SPECIAL[a.hue - 12][0], vi: SPECIAL[a.hue - 12][1], price: 0, ach: a.id });
@@ -133,8 +133,9 @@
   function checkAch() {
     const s = st(), got = [];
     ACH.forEach((a) => { if (s.ach.indexOf(a.id) < 0 && achDone(a)) { s.ach.push(a.id); got.push(a); } });
-    if (got.length && window.Fx) { save(s); got.forEach((a) => window.Fx.achievement(a, false)); }
-    else if (got.length) { save(s); got.forEach((a, i) => window.setTimeout(() => toast('🏆 Thành tích: ' + a.vi + '! Đã mở ảnh “' + a.av[1] + '”' + (a.hue != null ? ', màu “' + SPECIAL[a.hue - 12][1] + '”' : '') + ' và thanh tên “' + a.plate[1] + '”' + '. Xem ở Cửa hàng.'), 3400 * (i + 1))); }
+    if (got.length) { save(s); got.forEach((a) => { if (a.xu) addBonus(a.xu); }); }
+    if (got.length && window.Fx) { got.forEach((a) => window.Fx.achievement(a, false)); }
+    else if (got.length) { got.forEach((a, i) => window.setTimeout(() => toast('🏆 Thành tích: ' + a.vi + '!' + (a.xu ? ' +' + a.xu + ' xu.' : '') + ' Xem phần thưởng ở Cửa hàng.'), 3400 * (i + 1))); }
   }
   function grandfather() {
     try {
@@ -148,7 +149,7 @@
   }
   function unlockHidden(id) {
     const a = ACH.find((x) => x.id === id), s = st(); if (!a || s.ach.indexOf(id) >= 0) { if (a && id === 'storm' && window.Fx) window.Fx.popup({ kind: 'info', icon: '⚡', title: 'Bạn đã bắt được tia chớp rồi!', sub: 'Phần thưởng đã ở trong Cửa hàng.' }); return false; }
-    s.ach.push(id); save(s);
+    s.ach.push(id); save(s); if (a.xu) addBonus(a.xu);
     if (window.Fx) window.Fx.achievement(a, true); else toast('🏆 Thành tích ẩn: ' + a.vi);
     return true;
   }

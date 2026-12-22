@@ -273,7 +273,25 @@
     runPending().catch(() => false).then((did) => { if (!did && isOn() && linked()) pull(); syncProfile(); });
   });
 
+  /* Đăng nhập tài khoản chỉ có trên đám mây (máy này chưa có): trả về {ok} hoặc {ok:false,error}, thành công thì tải lại trang. */
+  async function remoteLogin(u, p) {
+    u = String(u || '').trim().toLowerCase();
+    if (!available) return { ok: false, error: 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
+    const r = await api('POST', '/login', { username: u, pin: p });
+    if (!r.ok) return { ok: false, error: r.status === 404 ? 'Không tìm thấy tên đăng nhập này.' : (r.error || 'Sai tên đăng nhập hoặc mật khẩu.') };
+    setSess({ token: r.token, username: r.user.username });
+    internal = true;
+    try {
+      const have = window.Auth.users().some((x) => x.username === r.user.username);
+      const g = have ? oLogin.call(A, r.user.username, p) : oReg.call(A, { name: r.user.name, username: r.user.username, role: r.user.role, pin: p, migrate: false });
+      if (!g.ok) return { ok: false, error: g.error };
+      if (!have) { const g2 = oLogin.call(A, r.user.username, p); if (g2 && !g2.ok && curUser() !== r.user.username) return { ok: false, error: g2.error }; }
+    } finally { internal = false; }
+    stash({ op: 'pull', u: r.user.username });
+    return { ok: true };
+  }
   window.Cloud = {
+    remoteLogin: remoteLogin,
     available: () => available, enabled: () => isOn() && linked(), sync: pull,
     lessons: (subject) => api('GET', '/lessons' + (subject ? '?subject=' + encodeURIComponent(subject) : '')),
     lesson: (id) => api('GET', '/lessons/' + encodeURIComponent(id)),
