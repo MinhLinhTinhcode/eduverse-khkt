@@ -1619,7 +1619,7 @@
   const SI = {
     home: 'M12 3 3 11h2v9h5v-6h4v6h5v-9h2z', bolt: 'M13 2 4 14h6l-1 8 9-12h-6z', bars: 'M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z',
     user: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z', book: 'M4 4h7v16H4zm9 0h7v16h-7z',
-    msg: 'M12 3C6.500 3 2 6.600 2 11c0 2.400 1.300 4.500 3.400 6L4.500 21l4.200-2.100c1 .2 2.100.3 3.300.3 5.500 0 10-3.600 10-8s-4.500-8.200-10-8.200z', trophy: 'M6 3h12v3h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15.900V18h3v3H8v-3h3v-2.100A5 5 0 0 1 7.300 13H7a4 4 0 0 1-4-4V6h3z', pen: 'M4 20l1-5L16 4l4 4L9 19zM15 5l4 4', chat: 'M3 4h18v12H9l-5 4v-4H3z', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.6-7 4v3h14v-3c0-2.4-3.7-4-7-4zm9 1c-.5 0-1 .1-1.500.2 1.500 1 2.500 2.200 2.500 3.800V20h4v-2.500c0-1.800-2.500-3.500-5-3.500z',
+    talk: 'M4 5h9v2h-3.200c.6 1.800 1.700 3.300 3.200 4.500l-1 1.500C10.200 11.700 9 10.100 8.400 8.500 7.700 10.200 6.500 11.700 4.800 13L3.800 11.500C5.300 10.300 6.500 8.800 7 7H4zM16 10h2l4 11h-2.200l-.9-2.600h-4L14 21h-2.200zm-.4 6.400h2.800L17 12.300z', msg: 'M12 3C6.500 3 2 6.600 2 11c0 2.400 1.300 4.500 3.400 6L4.500 21l4.200-2.100c1 .2 2.100.3 3.300.3 5.500 0 10-3.600 10-8s-4.500-8.200-10-8.200z', trophy: 'M6 3h12v3h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15.900V18h3v3H8v-3h3v-2.100A5 5 0 0 1 7.300 13H7a4 4 0 0 1-4-4V6h3z', pen: 'M4 20l1-5L16 4l4 4L9 19zM15 5l4 4', chat: 'M3 4h18v12H9l-5 4v-4H3z', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.6-7 4v3h14v-3c0-2.4-3.7-4-7-4zm9 1c-.5 0-1 .1-1.500.2 1.500 1 2.500 2.200 2.500 3.800V20h4v-2.500c0-1.800-2.500-3.500-5-3.500z',
     group: 'M12 2 3 7v4c0 5.500 3.800 9.700 9 11 5.200-1.300 9-5.500 9-11V7z', coin: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4 1.800 3.600 4 .6-2.900 2.800.7 4L12 15l-3.600 1.900.7-4-2.900-2.800 4-.6z',
     shield: 'M12 2 4 5v6c0 5 3.400 9.500 8 11 4.600-1.500 8-6 8-11V5z'
   };
@@ -1634,7 +1634,7 @@
     const me = (window.Auth && window.Auth.user && window.Auth.user()) || null;
     const T = [
       ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
-      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan|giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
+      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan/], ['talk', 'Giao tiếp', '#/giao-tiep', /giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
       ['msg', 'Tin nhắn', '#/nhan-tin', /nhan-tin/, 'fr-badge'], ['users', 'Bạn bè', '#/ban-be', /ban-be|nguoi-dung/, 'fr-req'], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['trophy', 'Thành tích', '#/cua-hang/thanh-tich', /cua-hang\/thanh-tich/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang(?!\/thanh-tich)/],
       ['user', 'Hồ sơ', '#/tai-khoan', /tai-khoan/]
     ];
