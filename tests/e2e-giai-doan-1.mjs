@@ -1,5 +1,4 @@
-/* Kiểm thử giao diện Giai đoạn 1 (Playwright + Chrome). Cần máy chủ thử ở http://localhost:8788 phục vụ bản đã build.
-   Chạy: node tests/e2e-giai-doan-1.mjs  → in PASS/FAIL từng mục, chụp ảnh vào /tmp/dev/shots. */
+/* Kiểm thử giao diện Giai đoạn 1 (Playwright + Chrome). Cần máy chủ thử ở http://localhost:8788. */
 import { chromium } from 'playwright';
 const B='http://localhost:8788/';
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
@@ -23,7 +22,7 @@ ok('Menu đã ẩn Diễn đàn, Tin nhắn, Bạn bè, Cửa hàng', dr && !dr.
 await p.screenshot({path:'/tmp/dev/shots/360-menu.png'});
 await p.evaluate(()=>localStorage.setItem('sgk.grade','9'));
 await go(p,'#/',1200);
-const enVis=await p.$$eval('.home--v4 .hero3 .en, .home--v4 .hm-h .en', els=>els.filter(e=>getComputedStyle(e).display!=='none'&&e.textContent.trim()).length).catch(()=>0);
+const enVis=await p.$$eval('.home--v5 .hm-h .en, .home--v5 .hero3 .en', els=>els.filter(e=>getComputedStyle(e).display!=='none'&&e.textContent.trim()).length).catch(()=>0);
 ok('Trang chủ 360 px: dòng tiếng Anh của tiêu đề vẫn hiện', enVis>0, 'số dòng: '+enVis);
 await p.screenshot({path:'/tmp/dev/shots/360-trang-chu.png'});
 // mục 3: bài tập nhanh

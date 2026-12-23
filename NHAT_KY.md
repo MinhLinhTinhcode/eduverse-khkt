@@ -40,3 +40,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Kết quả thử:** `npm test` 20/20 đạt; `tests/e2e-sua-loi-23-12.mjs` 9/9 đạt; `tests/e2e-giai-doan-1.mjs` 26/26 đạt; mở 223 trang không lỗi.
 
 **Chưa làm (để giai đoạn sau):** lối vào Góc giáo viên và nghe câu trong ≤ 3 chạm; lọc bài theo môn khi giao bài; câu tiếng Anh > 15 từ; câu tự kiểm tra cho Toán 9; tự lưu phông chữ; giảm dung lượng tải.
+
+## 23/12/2026 — Mỗi màn hình một việc
+
+- **Học sinh quyết định:** bỏ Bạn bè, Nhóm, Thử thách; bỏ Luyện tập khỏi thanh dưới; lộ trình phải nằm trong sách (Học → mục lục chương → đọc bài), không nhảy thẳng vào làm bài.
+- **AI hỗ trợ:** trang Học chỉ còn "Đọc tiếp" + "Sách của bạn"; mục lục môn chỉ còn danh sách chương/bài với một nút "Đọc bài" (bỏ chế độ Lộ trình kiểu trò chơi, bỏ thanh Luyện tập và xếp hạng); trang bài bỏ dải Khởi động và tab Trò chơi/Xếp hạng; thanh dưới: Học, Giao tiếp, Xếp hạng, Tôi; chặn #/nhom, #/cuoc-thi, #/ban-be. Thêm Góc giáo viên (2 việc: Nói tiếng Anh trong lớp; Giao bài và chấm điểm), giao bài lọc theo lớp và theo môn.
+- **Kết quả thử:** npm test 20/20; e2e Giai đoạn 1 26/26; e2e sửa lỗi 9/9; e2e mỗi màn một việc 16/16; quét 112 trang không lỗi; xem ảnh 360 px và 1280 px.
+- **Còn mở:** Xếp hạng theo lớp đang dựa vào nhóm (đã tắt) nên chỉ còn hiện bản thân — chờ quyết định giữ hay bỏ.

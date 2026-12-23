@@ -136,10 +136,17 @@
 
   const plain = (s) => fmt().plain(s);
   const lessonName = (key) => { const L = D.lessons[key]; return L ? 'Bài ' + L.number + '. ' + L.title.vi : key; };
-  function lessonOptions(selected) {
+  /* Khối lớp của một bài (theo catalog), để danh sách giao bài chỉ hiện bài của lớp đó. */
+  function gradeOfKey(key) {
+    const g = D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === key)));
+    return g ? String(g.id) : '';
+  }
+  function lessonOptions(selected, gid, slug) {
     let html = '';
     D.grades.forEach((g) => {
       if (!g.available || !g.topics) return;
+      if (gid && String(g.id) !== String(gid)) return;
+      if (slug && g.slug !== slug) return;
       let opts = '';
       g.topics.forEach((t) => t.lessons.forEach((l) => {
         if (l.content && D.lessons[l.content] && items(l.content).length) {
@@ -223,10 +230,13 @@
       return '<section class="tdash tdash--off"><h2 class="prac__h">Quản lý lớp học</h2><p class="prac__intro">Khu vực này dành cho giáo viên: tạo mã bài tập, chấm điểm bằng mã kết quả, dùng trợ lí AI và góc giao tiếp tiếng Anh. Bạn đang ở chế độ Học sinh.</p>' +
         '<button type="button" class="btn btn--primary" data-role-set="teacher">👩‍🏫 Chuyển sang chế độ Giáo viên</button></section>';
     }
-    const first = preKey && items(preKey).length ? preKey : (Object.keys(D.lessons).find((k) => items(k).length) || '');
+    const gid = (preKey && gradeOfKey(preKey)) || (window.Grade ? window.Grade.cur() : '9');
+    const pg = preKey && D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === preKey)));   /* mở từ một bài: chỉ môn đó */
+    const inGrade = (k) => gradeOfKey(k) === String(gid);
+    const first = preKey && items(preKey).length ? preKey : (Object.keys(D.lessons).find((k) => items(k).length && inGrade(k)) || Object.keys(D.lessons).find((k) => items(k).length) || '');
     return '<section class="tdash">' + subNav() +
       '<div class="tcard"><h2 class="prac__h">1. Tạo bài tập nhanh</h2>' +
-      '<label class="tfilter">Bài học <select data-asg-lesson>' + lessonOptions(first) + '</select></label>' +
+      '<label class="tfilter">Bài học (' + esc(pg ? pg.subject : 'lớp ' + gid) + ') <select data-asg-lesson>' + lessonOptions(first, gid, pg ? pg.slug : '') + '</select></label>' +
       '<div class="tbtns"><button type="button" class="btn btn--ghost btn--sm" data-q-all>Chọn tất cả</button><button type="button" class="btn btn--ghost btn--sm" data-q-none>Bỏ chọn</button><span class="prac__note" data-q-count></span></div>' +
       '<div class="qlist" data-qlist>' + qPicker(first) + '</div>' +
       '<div class="tbtns"><button type="button" class="btn btn--primary" data-make>Tạo mã bài tập</button></div>' +
