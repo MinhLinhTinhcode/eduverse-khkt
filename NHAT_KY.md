@@ -60,3 +60,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **Học sinh quyết định:** giao diện tối xấu cần sửa; Cài đặt thêm chọn âm thanh, giọng, tốc độ; đưa Hồ sơ vào Cài đặt; bỏ bảng Yêu thích và Đóng góp ở Xếp hạng.
 - **AI hỗ trợ:** tìm ra nguyên nhân chế độ tối hỏng: công cụ `tools/dark.py` tách bộ chọn `.page :is(p, li, …)` theo dấu phẩy làm hỏng cả khối CSS tối (lỗi có từ bản d6af555). Sửa công cụ tách đúng, thêm luật nền màu đậm + chữ trắng, nền mực + chữ trắng (thông báo). Thêm `js/prefs.js` (kiểu âm thanh, âm lượng, giọng đọc, tốc độ) và trang `#/cai-dat` 4 tab: Hồ sơ, Âm thanh, Giọng đọc, Giao diện. Thanh bên: "Hồ sơ" đổi thành "Cài đặt"; #/tai-khoan cũ vẫn mở được.
 - **Kết quả thử:** dò tương phản chế độ tối ở 10 trang: chỉ còn biểu tượng cảm xúc (không phải chữ); e2e Cài đặt 19/19; các bộ e2e cũ vẫn đạt.
+
+## 23/12/2026 — Giai đoạn 3: Thang song ngữ 4 bậc và luyện nói
+
+- **Học sinh quyết định:** làm tiếp Giai đoạn 3 theo tệp đánh giá cho 3 bài mẫu (Bài 6, 11, 19).
+- **AI hỗ trợ:** thêm 3 bước Từ khoá, Nói, Kiểm tra nhanh vào khung thí nghiệm; thang 4 bậc; 8 từ khoá/bài có hình tự vẽ, phiên âm, câu mẫu; ghép câu theo số liệu; ghi âm trên máy và nghe lại cạnh câu mẫu; tự đánh giá 3 tiêu chí; nhận dạng giọng nói tuỳ chọn; gói phát âm; 3 lỗi thường gặp/bài; điểm môn học và tiếng Anh lưu riêng; gợi ý lên bậc. Chi tiết và phiếu phản biện: `docs/GIAI_DOAN_3.md`.
+- **Kết quả thử:** npm test 35/35; e2e Giai đoạn 3 31/31 (Bậc 1 từ chối micro học trọn bằng cách viết; Bậc 4 học trọn bằng cách nói); e2e Giai đoạn 1, 2, mỗi màn một việc, Cài đặt vẫn đạt; quét 113 trang không lỗi.
+- **Chưa thử được:** micro, loa, giọng đọc và nhận dạng giọng nói thật trên điện thoại.

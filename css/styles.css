@@ -3432,6 +3432,10 @@ a.dsb__help { text-decoration: none; }
 .ilab-vi, .ilab-en { display: block; }
 .ilab-en--sub, .ilab-vi--sub { color: var(--muted); font-size: .92em; }
 .ilab-en--sub { font-style: italic; }
+.ilab-trb { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: 6px; border-radius: 10px; color: var(--pen-d); font-size: .8rem; font-weight: 800; cursor: pointer; vertical-align: middle; }
+.ilab-trb::before { content: ''; position: absolute; }
+.ilab-trb[aria-expanded="true"] { background: var(--pen-xl); }
+.ilab-trv { display: block; }
 .ilab-tr summary { min-height: 32px; color: var(--pen); font-size: .9em; cursor: pointer; }
 .ilab-vars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 0; }
 .ilab-vars > div { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
@@ -3444,8 +3448,8 @@ a.dsb__help { text-decoration: none; }
 .ilab-opt { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .ilab-opt input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
 .ilab-opt:has(input:checked) { border-color: var(--pen); background: var(--pen-xl); }
-.ilab-opt.is-right { border-color: var(--green); background: var(--green-l); }
-.ilab-opt.is-wrong { border-color: var(--red); background: var(--red-l); }
+.ilab-opt.is-right, .ilab-opt.is-right:has(input:checked) { border-color: var(--green); background: var(--green-l); }
+.ilab-opt.is-wrong, .ilab-opt.is-wrong:has(input:checked) { border-color: var(--red); background: var(--red-l); }
 .ilab-frame { display: grid; gap: 4px; }
 .ilab-frame textarea { width: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
 .ilab-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -3527,6 +3531,51 @@ a.dsb__help { text-decoration: none; }
 .ilab-bub { fill: #fff; stroke: #6a9cc9; stroke-width: 1.5; }
 @media (prefers-reduced-motion: no-preference) { .ilab-bub { animation: ilab-rise 1.6s ease-in infinite; } }
 @keyframes ilab-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-40px); opacity: 0; } }
+
+/* Giai đoạn 3: thang song ngữ, từ khoá, luyện nói, kiểm tra nhanh */
+.ilab-lv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.ilab-lvt { font-weight: 800; color: var(--teal-d); margin-right: 2px; }
+.ilab-lv button { min-width: 44px; min-height: 44px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.ilab-lv button[aria-pressed="true"] { border-color: var(--pen); background: var(--pen); color: #fff; }
+.ilab-lv .ilab-peek { padding: 0 12px; font-weight: 700; }
+.ilab-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 760px) { .ilab-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ilab-steps button { font-size: .92rem; padding: 4px 6px; }
+.ilab-kw { padding: 0 4px; border-radius: 6px; background: var(--sun-l); color: var(--ink); font-weight: 700; }
+.ilab-gl { color: var(--teal-d); font-weight: 700; font-style: normal; }
+.ilab-words { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.ilab-word { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.ilab-wico { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--pen-xl); color: var(--pen-d); }
+.ilab-wbody { flex: 1; min-width: 0; }
+.ilab-wbody p { margin: 0; }
+.ilab-wen b { font-size: 1.05rem; }
+.ilab-wen small { color: var(--muted); }
+.ilab-ipa { color: var(--muted); font-family: "Gentium Plus", "Noto Serif", serif; }
+.ilab-wvi { font-weight: 700; color: var(--teal-d); }
+.ilab-wex { font-style: italic; }
+.ilab-say { flex: none; min-width: 44px; min-height: 44px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer; font-size: 1.1rem; }
+.ilab-kwqs { display: grid; gap: 8px; }
+.ilab-kwq { display: flex; flex-wrap: wrap; gap: 6px; }
+.ilab-kwq legend { width: 100%; }
+.ilab-chip.is-right, .ilab-chip.is-right:has(input:checked) { border-color: var(--green); background: var(--green-l); }
+.ilab-chip.is-wrong, .ilab-chip.is-wrong:has(input:checked) { border-color: var(--red); background: var(--red-l); }
+.ilab-box { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.ilab-box h4 { margin: 0; font-size: 1rem; }
+.ilab-builder { margin: 0; line-height: 2.6; }
+.ilab-builder select { min-height: 44px; max-width: 100%; padding: 4px 8px; border: 2px solid var(--pen-l); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+.ilab-built { margin: 0; }
+.ilab-models { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.ilab-cmp2 { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.ilab-cmp2 audio { width: 100%; }
+.ilab-self { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.ilab-self legend { width: 100%; margin-bottom: 4px; }
+.ilab-pron summary, .ilab-asr summary { min-height: 44px; display: flex; align-items: center; font-weight: 800; color: var(--pen-d); cursor: pointer; }
+.ilab-pron ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.ilab-pw { min-height: 44px; margin: 2px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.ilab-why { margin: 4px 0 0; color: var(--ink); font-size: .95em; }
+.ilab-score p { margin: 0; }
+.ilab-done { font-weight: 800; color: var(--green); }
+.ilab-sug { padding: 8px; border-radius: 10px; background: var(--sun-l); }
 
 /* ---------- Trang Cài đặt (#/cai-dat) ---------- */
 .stt__h { margin-top: 4px; }
@@ -4523,6 +4572,9 @@ html[data-theme="dark"] .ilab-chip { background: var(--paper); }
 html[data-theme="dark"] .ilab-tbl { background: var(--paper); }
 html[data-theme="dark"] .ilab-del { color: #ee6368; }
 html[data-theme="dark"] .ilab-result { background: #143d24; }
+html[data-theme="dark"] .ilab-lv button[aria-pressed="true"] { background-color: #3452d1; }
+html[data-theme="dark"] .ilab-builder select { background: var(--paper); }
+html[data-theme="dark"] .ilab-pw { background: var(--paper); }
 html[data-theme="dark"] .acct__av.fr-rbneon,
 html[data-theme="dark"] .fr--wide,
 html[data-theme="dark"] .fr-fire,

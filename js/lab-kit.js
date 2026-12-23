@@ -19,15 +19,43 @@
   const $ = (s, r) => r.querySelector(s), $$ = (s, r) => Array.from(r.querySelectorAll(s));
   const fmt = (x, d) => (x == null || !isFinite(x) ? '—' : M.round(x, d == null ? 2 : d).toLocaleString('vi-VN', { maximumFractionDigits: d == null ? 2 : d }));
   const STATE = {};                    // giữ số liệu khi trang sách vẽ lại (không lưu vào localStorage)
-  let defaultLevel = 1;
+  const LV_KEY = 'sgk.supportLevel';                                   /* khoá mới: bậc hỗ trợ song ngữ 1–4 */
+  let defaultLevel = (() => { try { const v = Number(window.localStorage.getItem(LV_KEY)); return v >= 1 && v <= 4 ? v : 1; } catch (e) { return 1; } })();
 
-  /* ---------- hiển thị song ngữ theo bậc hỗ trợ (supportLevel 1–4) ---------- */
-  function bi(level, vi, en, tag) {
+  /* ---------- hiển thị song ngữ theo thang 4 bậc (supportLevel) ----------
+     Bậc 1 Làm quen: tiếng Việt, từ khoá tiếng Anh nổi bật ngay sau từ tiếng Việt.
+     Bậc 2 Song ngữ: tiếng Anh trước, bấm để mở tiếng Việt từng câu.
+     Bậc 3 Có hỗ trợ: tiếng Anh, chú giải nghĩa Việt ngay sau mỗi từ khoá.
+     Bậc 4 Tự tin: chỉ tiếng Anh; nút "Tiếng Việt khi cần" mở lại tiếng Việt cho cả thí nghiệm. */
+  const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function markTerms(text, terms, from, make) {
+    if (!terms || !terms.length || !text) return text;
+    const parts = text.split(/(<[^>]+>)/);                       // không đụng vào thẻ HTML
+    const used = {};
+    const list = terms.slice().sort((a, b) => b[from].length - a[from].length);
+    return parts.map((seg) => {
+      if (!seg || seg.charAt(0) === '<') return seg;
+      const keep = [];
+      list.forEach((t, k) => {
+        if (used[k]) return;
+        const re = new RegExp('(^|[^\\p{L}])(' + escRe(t[from]) + ')(?![\\p{L}])', 'iu');
+        const m = seg.match(re);
+        if (!m) return;
+        used[k] = 1;
+        const tok = '\u0001' + keep.length + '\u0001';
+        keep.push(make(m[2], t));
+        seg = seg.slice(0, m.index + m[1].length) + tok + seg.slice(m.index + m[1].length + m[2].length);
+      });
+      return seg.replace(/\u0001(\d+)\u0001/g, (_, i) => keep[Number(i)]);
+    }).join('');
+  }
+  function bi(level, vi, en, tag, terms, peek) {
     tag = tag || 'span';
     if (en == null || en === '') return '<' + tag + ' class="ilab-vi">' + vi + '</' + tag + '>';
-    if (level >= 4) return '<' + tag + ' class="ilab-en" lang="en">' + en + '</' + tag + '>';
-    if (level >= 2) return '<' + tag + ' class="ilab-en" lang="en">' + en + '</' + tag + '>' +
-      (level === 2 ? '<details class="ilab-tr"><summary>Tiếng Việt</summary><span class="ilab-vi">' + vi + '</span></details>' : '<span class="ilab-vi ilab-vi--sub">' + vi + '</span>');
+    if (level >= 4) return '<' + tag + ' class="ilab-en" lang="en">' + en + '</' + tag + '>' + (peek ? '<span class="ilab-vi ilab-vi--sub">' + vi + '</span>' : '');
+    if (level === 3) return '<' + tag + ' class="ilab-en" lang="en">' + markTerms(en, terms, 'en', (w, t) => w + '<small class="ilab-gl" lang="vi"> (' + t.vi + ')</small>') + '</' + tag + '>';
+    if (level === 2) return '<' + tag + ' class="ilab-en" lang="en">' + en + '</' + tag + '><span role="button" tabindex="0" class="ilab-trb" data-tr aria-expanded="false" aria-label="Xem tiếng Việt">VI</span><span class="ilab-vi ilab-vi--sub ilab-trv" hidden>' + vi + '</span>';
+    if (terms && terms.length) return '<' + tag + ' class="ilab-vi">' + markTerms(vi, terms, 'vi', (w, t) => w + ' <mark class="ilab-kw" lang="en">' + t.en + '</mark>') + '</' + tag + '>';
     return '<' + tag + ' class="ilab-vi">' + vi + '</' + tag + '><span class="ilab-en ilab-en--sub" lang="en">' + en + '</span>';
   }
   /* Nhãn ngắn (nút, cột): bậc 1 tiếng Việt; bậc 2–4 tiếng Anh. */
@@ -99,11 +127,15 @@
     function fresh() {
       const setup = {};
       spec.controls.forEach((c) => { setup[c.key] = c.value; });
-      return { step: 1, predict: null, predictText: '', setup, rows: [], noise: false, seed: 2026, law: null, explainText: '', burned: false };
+      return { step: 1, predict: null, predictText: '', setup, rows: [], noise: false, seed: 2026, law: null, lawFirst: null, explainText: '', burned: false,
+        kw: {}, frame: {}, spoke: false, self: {}, fix: {}, asr: '', peek: false };
     }
     let el = null, level = defaultLevel, onClick = null, onInput = null, onChange = null;
-    const T = (vi, en, tag) => bi(level, vi, en, tag);
+    const C = spec.clil || { terms: [] };
+    const T = (vi, en, tag) => bi(level, vi, en, tag, C.terms, S.peek);
     const t1 = (vi, en) => lab1(level, vi, en);
+    /* An toàn và cảnh báo thiết bị luôn hiện ĐỦ hai ngôn ngữ, ở mọi bậc. */
+    const T2 = (vi, en) => '<span class="ilab-vi">' + vi + '</span><span class="ilab-en ilab-en--sub" lang="en">' + en + '</span>';
     const enough = () => S.rows.length >= minRows;
     const rngFor = (k) => (S.noise && spec.noise ? M.seeded(S.seed * 1000 + k) : null);
     const current = () => spec.measure(Object.assign({}, S.setup, { burned: S.burned }), rngFor(S.rows.length + 1));
@@ -135,12 +167,12 @@
         '<div><dt>' + t1('Biến đo', 'Dependent variable') + '</dt><dd>' + T(v.measure.vi, v.measure.en) + '</dd></div>' +
         '<div><dt>' + t1('Biến giữ nguyên', 'Control variables') + '</dt><dd>' + v.keep.map((k) => T(k.vi, k.en)).join('<br>') + '</dd></div>' +
         '<div><dt>' + t1('Dụng cụ', 'Equipment') + '</dt><dd>' + spec.tools.map((k) => T(k.vi, k.en)).join('<br>') + '</dd></div></dl>' +
-        (spec.safety ? '<p class="ilab-safe" role="note">⚠ ' + T(spec.safety.vi, spec.safety.en) + '</p>' : '') +
+        (spec.safety ? '<p class="ilab-safe" role="note">⚠ ' + T2(spec.safety.vi, spec.safety.en) + '</p>' : '') +
         '<fieldset class="ilab-pred"><legend>' + T('Em dự đoán thế nào?', 'What do you predict?') + '</legend>' +
         spec.predict.options.map((o) => '<label class="ilab-opt"><input type="radio" name="' + spec.id + '-pred" value="' + o.id + '"' + (S.predict === o.id ? ' checked' : '') + '><span>' + T(o.vi, o.en) + '</span></label>').join('') +
         '<label class="ilab-frame"><span>' + T('Viết lí do (không bắt buộc):', 'Give a reason (optional):') + ' <i lang="en">I predict that … because …</i></span>' +
         '<textarea rows="2" data-txt="predictText" lang="en" placeholder="I predict that … because …">' + esc(S.predictText) + '</textarea></label></fieldset>' +
-        '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="go2"' + (S.predict ? '' : ' disabled') + '>' + t1('Làm thí nghiệm', 'Do the experiment') + ' →</button>' +
+        '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="gowords"' + (S.predict ? '' : ' disabled') + '>' + t1('Học từ khoá', 'Key words') + ' →</button>' +
         (S.predict ? '' : '<span class="ilab-hint">' + t1('Chọn một dự đoán trước.', 'Choose a prediction first.') + '</span>') + '</div></div>';
     }
 
@@ -159,7 +191,7 @@
         '<label class="ilab-chk"><input type="checkbox" data-noise' + (S.noise ? ' checked' : '') + (S.rows.length ? ' disabled' : '') + '> ' + t1('Bật sai số đo ngẫu nhiên', 'Add random measurement error') + '</label>' +
         '<label class="ilab-ctl ilab-seed"><span class="ilab-cl">' + t1('Hạt giống (giáo viên đặt để cả lớp có cùng số liệu)', 'Seed (the teacher sets it so the class gets the same data)') + '</span><input type="number" data-seed value="' + S.seed + '" min="1" max="999999" step="1"' + (S.rows.length ? ' disabled' : '') + '></label>' +
         (S.rows.length ? '<p class="ilab-hint">' + t1('Đặt lại thí nghiệm để đổi tuỳ chọn này.', 'Reset the experiment to change this option.') + '</p>' : '') + '</details>' : '';
-      return '<div class="ilab-panel" data-panel="2">' +
+      return '<div class="ilab-panel" data-panel="3">' +
         '<div class="ilab-cols"><div class="ilab-app" data-app>' + spec.apparatus(S.setup, res, level) + '</div>' +
         '<div class="ilab-side"><div class="ilab-read" role="status" aria-live="polite" data-read>' + readHTML(res) + '</div>' +
         spec.controls.map(controlHTML).join('') +
@@ -172,7 +204,7 @@
         (enough() ? '' : '<span class="ilab-hint">' + t1('Cần ghi ít nhất ' + minRows + ' lần đo (đã có ' + S.rows.length + ').', 'Record at least ' + minRows + ' readings (' + S.rows.length + ' so far).') + '</span>') + '</div></div>';
     }
     function readHTML(res) {
-      const warn = res.ok ? '' : '<p class="ilab-warn">' + T(res.note.vi, res.note.en) + '</p>';
+      const warn = res.ok ? '' : '<p class="ilab-warn">' + T2(res.note.vi, res.note.en) + '</p>';
       return spec.readout(res, level) + (res.ok ? '<p class="ilab-note">' + T(res.note.vi, res.note.en) + '</p>' : warn);
     }
     function graphHTML() {
@@ -182,10 +214,10 @@
 
     /* ---------- BƯỚC 3 ---------- */
     function step3() {
-      if (!enough()) return '<div class="ilab-panel" data-panel="3"><p class="ilab-hint">' + t1('Cần ghi ít nhất ' + minRows + ' lần đo trước.', 'Record at least ' + minRows + ' readings first.') + '</p><div class="ilab-nav"><button type="button" class="btn" data-act="go2">← ' + t1('Quay lại đo', 'Back to measuring') + '</button></div></div>';
+      if (!enough()) return '<div class="ilab-panel" data-panel="4"><p class="ilab-hint">' + t1('Cần ghi ít nhất ' + minRows + ' lần đo trước.', 'Record at least ' + minRows + ' readings first.') + '</p><div class="ilab-nav"><button type="button" class="btn" data-act="go2">← ' + t1('Quay lại đo', 'Back to measuring') + '</button></div></div>';
       const L = spec.law, done = S.law != null, right = S.law === L.answer;
       const pred = spec.predict.options.find((o) => o.id === S.predict);
-      return '<div class="ilab-panel" data-panel="3">' +
+      return '<div class="ilab-panel" data-panel="4">' +
         '<div class="ilab-graph ilab-graph--big" data-graph>' + graphHTML() + '</div>' +
         '<fieldset class="ilab-pred"><legend>' + T(L.q.vi, L.q.en) + '</legend>' +
         L.options.map((o) => '<label class="ilab-opt' + (done && o.id === L.answer ? ' is-right' : done && o.id === S.law ? ' is-wrong' : '') + '"><input type="radio" name="' + spec.id + '-law" value="' + o.id + '"' + (S.law === o.id ? ' checked' : '') + '><span>' + T(o.vi, o.en) + '</span></label>').join('') + '</fieldset>' +
@@ -193,27 +225,163 @@
           '<p><b>' + (right ? t1('Đúng với số liệu.', 'This matches the data.') : t1('Chưa khớp số liệu, xem lại đồ thị.', 'This does not match the data. Look at the graph again.')) + '</b></p>' +
           '<div class="ilab-law">' + (function () { const ex = typeof L.explain === 'function' ? L.explain(S.rows, S.setup) : L.explain; return T(ex.vi, ex.en, 'div'); })() + '</div>' +
           (pred ? '<p class="ilab-cmp">' + t1('Dự đoán của em: ', 'Your prediction: ') + T(pred.vi, pred.en) + ' — ' + (pred.id === spec.predict.answer ? t1('khớp với kết quả.', 'it matches the result.') : t1('khác kết quả; điều này bình thường, nhà khoa học cũng sửa dự đoán theo số liệu.', 'it is different. That is normal: scientists change their ideas when the data disagree.')) + '</p>' : '') +
-          '<label class="ilab-frame"><span>' + T('Viết kết luận bằng tiếng Anh (không chấm ngữ pháp):', 'Write your conclusion in English (grammar is not marked):') + ' <i lang="en">We observed that … This happens because …</i></span>' +
-          '<textarea rows="3" data-txt="explainText" lang="en" placeholder="We observed that … This happens because …">' + esc(S.explainText) + '</textarea></label></div>' : '') +
-        '<div class="ilab-nav"><button type="button" class="btn" data-act="go2">← ' + t1('Quay lại đo', 'Back to measuring') + '</button></div></div>';
+          '</div>' : '') +
+        '<div class="ilab-nav"><button type="button" class="btn" data-act="go2">← ' + t1('Quay lại đo', 'Back to measuring') + '</button>' +
+        (done ? '<button type="button" class="btn btn--primary" data-act="gospeak">' + t1('Nói kết luận', 'Say your conclusion') + ' →</button>' : '') + '</div></div>';
+    }
+
+
+    /* ---------- BƯỚC 2: TỪ KHOÁ (6–8 từ: hình, từ loại, phiên âm, nghĩa, câu mẫu trong thí nghiệm) ---------- */
+    const POS = { n: ['danh từ', 'noun'], v: ['động từ', 'verb'], adj: ['tính từ', 'adjective'], adv: ['trạng từ', 'adverb'], phr: ['cụm từ', 'phrase'] };
+    function kwQuiz() {
+      const ts = C.terms || [];
+      if (ts.length < 3) return [];
+      return [1, 3, 5].filter((i) => i < ts.length).map((i, q) => {
+        const t = ts[i], a = ts[(i + 2) % ts.length], b = ts[(i + 4) % ts.length];
+        const opts = [t, a, b], rot = q % 3;                                     /* đáp án không luôn ở cùng một chỗ */
+        return { id: 'k' + i, vi: t.vi, answer: t.en, options: opts.slice(rot).concat(opts.slice(0, rot)).map((x) => x.en) };
+      });
+    }
+    function stepWords() {
+      const ts = C.terms || [];
+      const cards = ts.map((t) => '<li class="ilab-word">' + (t.icon ? '<span class="ilab-wico" aria-hidden="true">' + t.icon + '</span>' : '') +
+        '<div class="ilab-wbody"><p class="ilab-wen"><b lang="en">' + esc(t.en) + '</b> <small>' + (POS[t.pos] ? t1(POS[t.pos][0], POS[t.pos][1]) : esc(t.pos || '')) + '</small></p>' +
+        '<p class="ilab-ipa" lang="en">' + esc(t.ipa) + '</p>' +
+        (level >= 4 && !S.peek ? '' : '<p class="ilab-wvi">' + esc(t.vi) + '</p>') +
+        '<p class="ilab-wex" lang="en">' + esc(t.ex) + '</p></div>' +
+        '<button type="button" class="say ilab-say" data-say="' + esc(t.en + '. ' + t.ex) + '" aria-label="' + esc('Nghe: ' + t.en) + '">🔊</button></li>').join('');
+      const qz = kwQuiz();
+      const quiz = qz.map((q) => {
+        const got = S.kw[q.id];
+        return '<fieldset class="ilab-pred ilab-kwq"><legend>' + t1('Từ nào nghĩa là “' + esc(q.vi) + '”?', 'Which word means “' + esc(q.vi) + '”?') + '</legend>' +
+          q.options.map((o) => '<label class="ilab-chip' + (got && o === q.answer ? ' is-right' : got === o && o !== q.answer ? ' is-wrong' : '') + '"><input type="radio" name="' + spec.id + '-' + q.id + '" data-kw="' + q.id + '" value="' + esc(o) + '"' + (got === o ? ' checked' : '') + '><span lang="en">' + esc(o) + '</span></label>').join('') + '</fieldset>';
+      }).join('');
+      return '<div class="ilab-panel" data-panel="2">' +
+        '<p class="ilab-q">' + T('Học các từ khoá em sẽ dùng khi làm và nói về thí nghiệm.', 'Learn the key words for this experiment.', 'b') + '</p>' +
+        '<ul class="ilab-words">' + cards + '</ul>' +
+        (quiz ? '<div class="ilab-kwqs"><p class="ilab-cl">' + t1('Thử nhanh', 'Quick try') + '</p>' + quiz + '</div>' : '') +
+        '<div class="ilab-nav"><button type="button" class="btn" data-act="step" data-n="1">← ' + t1('Dự đoán', 'Predict') + '</button><button type="button" class="btn btn--primary" data-act="go2">' + t1('Làm thí nghiệm', 'Do the experiment') + ' →</button></div></div>';
+    }
+
+    /* ---------- BƯỚC 5: NÓI KẾT LUẬN (ghép câu → nghe mẫu → ghi âm → nghe lại cạnh mẫu → tự đánh giá; hoặc viết) ---------- */
+    let rec = null, recChunks = [], recUrl = null, recErr = '';
+    /* Khung câu: C.frame = { parts: ['When', {k, opts}, 'increases,', …], check(vals) → true/false } */
+    function frameSentence() {
+      const F = C.frame; if (!F) return '';
+      let ok = true;
+      const out = F.parts.map((x) => { if (typeof x === 'string') return x; const v = S.frame[x.k]; if (!v) ok = false; return v; });
+      return ok ? out.join(' ').replace(/\s+([,.])/g, '$1') : '';
+    }
+    function stepSpeak() {
+      const W = C.frame;
+      const sel = (x) => '<select data-frame="' + x.k + '" aria-label="' + esc(x.label || 'Chọn từ') + '"><option value="">…</option>' + x.opts.map((o) => '<option' + (S.frame[x.k] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+      const built = frameSentence();
+      const fits = built && W.check ? W.check(S.frame, S.rows) : true;
+      const builder = W ? '<section class="ilab-box"><h4>' + t1('1. Ghép câu từ số liệu của em', '1. Build a sentence from your data') + '</h4>' +
+        '<p class="ilab-builder" lang="en">' + W.parts.map((x) => (typeof x === 'string' ? esc(x) : sel(x))).join(' ') + '</p>' +
+        (built ? '<p class="ilab-built"><b lang="en">' + esc(built) + '</b> <button type="button" class="say ilab-say" data-say="' + esc(built) + '" aria-label="Nghe câu em vừa ghép">🔊</button>' +
+          (fits ? '' : '<br><small class="ilab-warn">' + T('Câu này chưa khớp số liệu của em. Xem lại đồ thị hoặc bảng.', 'This does not match your data. Check the graph or table.') + '</small>') + '</p>' : '') + '</section>' : '';
+      const models = (C.model || []).map((m) => '<li><span lang="en">' + esc(m) + '</span> <button type="button" class="say ilab-say" data-say="' + esc(m) + '" aria-label="' + esc('Nghe câu mẫu: ' + m) + '">🔊</button></li>').join('');
+      const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+      const mic = '<section class="ilab-box"><h4>' + t1('3. Ghi âm và so sánh', '3. Record and compare') + '</h4>' +
+        (canRec ? '<label class="ilab-chk"><input type="checkbox" data-micok' + (S.micOk ? ' checked' : '') + '> ' + t1('Em đồng ý dùng micro. Bản ghi chỉ nằm trên máy này, không tải lên mạng.', 'I agree to use the microphone. The recording stays on this device.') + '</label>' +
+          '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="recstart"' + (S.micOk && !rec ? '' : ' disabled') + '>🎙 ' + t1('Ghi âm', 'Record') + '</button>' +
+          '<button type="button" class="btn" data-act="recstop"' + (rec ? '' : ' disabled') + '>⏹ ' + t1('Dừng', 'Stop') + '</button></div>' +
+          (rec ? '<p class="ilab-hint" role="status">' + t1('Đang ghi… đọc to câu kết luận.', 'Recording… say your conclusion.') + '</p>' : '') +
+          (recUrl ? '<div class="ilab-cmp2"><div><p class="ilab-cl">' + t1('Câu mẫu', 'Model') + '</p><button type="button" class="btn btn--sm" data-say="' + esc((C.model || [])[0] || '') + '">🔊 ' + t1('Nghe mẫu', 'Play model') + '</button></div>' +
+            '<div><p class="ilab-cl">' + t1('Bản ghi của em', 'Your recording') + '</p><audio controls src="' + recUrl + '"></audio></div></div>' : '')
+          : '') +
+        (recErr || !canRec ? '<p class="ilab-warn" role="status">' + (recErr || T('Máy này không ghi âm được trong trình duyệt.', 'This browser cannot record audio.')) + ' ' + T('Em vẫn học được: hãy viết câu kết luận ở ô bên dưới.', 'You can still learn: write your conclusion below.') + '</p>' : '') + asrHTML() + '</section>';
+      const selfQ = [['k', 'Em nói rõ các từ khoá', 'I said the key words clearly'], ['s', 'Em nói đủ câu (có chủ ngữ, động từ)', 'I said full sentences (subject + verb)'], ['f', 'Em nói trôi chảy, ít ngập ngừng', 'I spoke smoothly']];
+      const self = (S.spoke || recUrl) ? '<section class="ilab-box"><h4>' + t1('4. Tự đánh giá', '4. Check yourself') + '</h4>' + selfQ.map((q) =>
+        '<fieldset class="ilab-self"><legend>' + T(q[1], q[2]) + '</legend>' + [1, 2, 3].map((v) => '<label class="ilab-chip"><input type="radio" name="' + spec.id + '-self-' + q[0] + '" data-self="' + q[0] + '" value="' + v + '"' + (S.self[q[0]] === v ? ' checked' : '') + '><span>' + ['', t1('Chưa', 'Not yet'), t1('Gần được', 'Almost'), t1('Tốt', 'Good')][v] + '</span></label>').join('') + '</fieldset>').join('') + '</section>' : '';
+      const pron = (C.pron || []).length ? '<details class="ilab-box ilab-pron"><summary>' + t1('Mẹo phát âm cho người Việt', 'Pronunciation tips') + '</summary><ul>' + C.pron.map((x) =>
+        '<li><b>' + esc(x.vi) + '</b> ' + x.words.map((w) => '<button type="button" class="ilab-pw" data-say="' + esc(w.replace(/[\/·]/g, '').toLowerCase()) + '" lang="en">' + esc(w) + ' 🔊</button>').join(' ') + (x.tip ? '<br><small>' + esc(x.tip) + '</small>' : '') + '</li>').join('') + '</ul></details>' : '';
+      return '<div class="ilab-panel" data-panel="5">' +
+        '<p class="ilab-q">' + T('Nói hoặc viết kết luận bằng tiếng Anh. Không chấm ngữ pháp vào điểm môn học.', 'Say or write your conclusion in English. Grammar does not change your science score.', 'b') + '</p>' +
+        builder +
+        '<section class="ilab-box"><h4>' + t1('2. Nghe câu mẫu', '2. Listen to the model') + '</h4><ul class="ilab-models">' + models + '</ul></section>' +
+        mic + self + pron +
+        '<label class="ilab-frame ilab-box"><span>' + T('Viết câu kết luận (thay cho nói nếu không dùng được micro):', 'Write your conclusion (instead of speaking if you cannot use a microphone):') + ' <i lang="en">The results show that …</i></span>' +
+        '<textarea rows="3" data-txt="explainText" lang="en" placeholder="The results show that …">' + esc(S.explainText) + '</textarea></label>' +
+        '<div class="ilab-nav"><button type="button" class="btn" data-act="step" data-n="4">← ' + t1('Rút quy luật', 'Pattern') + '</button><button type="button" class="btn btn--primary" data-act="gocheck">' + t1('Kiểm tra nhanh', 'Quick check') + ' →</button></div></div>';
+    }
+    function asrHTML() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return '';
+      const heard = S.asr ? (C.terms || []).filter((t) => S.asr.toLowerCase().indexOf(t.en.toLowerCase()) >= 0).map((t) => t.en) : [];
+      return '<details class="ilab-asr"' + (S.asrOn ? ' open' : '') + '><summary>' + t1('Tuỳ chọn: thử nhận dạng giọng nói', 'Option: try speech recognition') + '</summary>' +
+        '<p class="ilab-hint">' + T('Trình duyệt có thể gửi giọng nói lên máy chủ của hãng để nhận dạng. Chỉ bật khi em và thầy cô đồng ý. Kết quả không dùng để chấm điểm.', 'The browser may send your voice to its company server. Turn it on only if you and your teacher agree. It is not used for marks.') + '</p>' +
+        '<label class="ilab-chk"><input type="checkbox" data-asrok' + (S.asrOn ? ' checked' : '') + '> ' + t1('Đồng ý thử nhận dạng', 'I agree to try it') + '</label>' +
+        '<div class="ilab-nav"><button type="button" class="btn btn--sm" data-act="asr"' + (S.asrOn ? '' : ' disabled') + '>🗣 ' + t1('Nói để nhận dạng', 'Speak now') + '</button></div>' +
+        (S.asr ? '<p lang="en">“' + esc(S.asr) + '”</p><p class="ilab-hint">' + t1('Từ khoá nghe được: ', 'Key words heard: ') + (heard.length ? heard.map(esc).join(', ') : '—') + '</p>' : '') + '</details>';
+    }
+
+    /* ---------- BƯỚC 6: KIỂM TRA NHANH (lỗi thường gặp) + điểm môn học và mức tiến bộ tiếng Anh, tách riêng ---------- */
+    function stepCheck() {
+      const E = C.errors || [];
+      const items = E.map((x, i) => {
+        const got = S.fix[i], opts = i % 2 ? [x.right, x.wrong] : [x.wrong, x.right];
+        return '<fieldset class="ilab-pred"><legend>' + t1('Câu nào đúng?', 'Which sentence is correct?') + ' <small>(' + esc(x.type) + ')</small></legend>' +
+          opts.map((o) => '<label class="ilab-opt' + (got != null && o === x.right ? ' is-right' : got === o && o !== x.right ? ' is-wrong' : '') + '"><input type="radio" name="' + spec.id + '-fix-' + i + '" data-fix="' + i + '" value="' + esc(o) + '"' + (got === o ? ' checked' : '') + '><span lang="en">' + esc(o) + '</span></label>').join('') +
+          (got != null ? '<p class="ilab-why">' + esc(x.why) + '</p>' : '') + '</fieldset>';
+      }).join('');
+      const sc = scores();
+      const sug = suggest(sc);
+      return '<div class="ilab-panel" data-panel="6">' + items +
+        '<section class="ilab-box ilab-score" role="status"><h4>' + t1('Kết quả của em', 'Your results') + '</h4>' +
+        '<p><b>' + t1('Môn học', 'Science') + ':</b> ' + (sc.subject == null ? '—' : sc.subject ? t1('rút đúng quy luật ngay lần đầu ✓', 'pattern found on the first try ✓') : t1('đã sửa lại quy luật sau khi xem đồ thị', 'pattern corrected after checking the graph')) + '</p>' +
+        '<p><b>' + t1('Tiếng Anh (mức tiến bộ, không xếp hạng)', 'English (progress only, no ranking)') + ':</b> ' + t1('từ khoá', 'key words') + ' ' + sc.kw[0] + '/' + sc.kw[1] + ' · ' + t1('sửa câu', 'sentences') + ' ' + sc.fix[0] + '/' + sc.fix[1] + ' · ' + (sc.spoke ? t1('đã nói', 'spoke') + ' ✓' : sc.wrote ? t1('đã viết', 'wrote') + ' ✓' : t1('chưa nói hoặc viết', 'not yet spoken or written')) + '</p>' +
+        (sc.done ? '<p class="ilab-done">🎉 ' + t1('Em đã học trọn bài thí nghiệm này.', 'You finished this experiment lesson.') + '</p>' : '<p class="ilab-hint">' + t1('Để hoàn thành: làm hết các câu trên và nói hoặc viết kết luận.', 'To finish: answer all items above and say or write your conclusion.') + '</p>') +
+        (sug ? '<p class="ilab-sug">' + t1('Em làm đúng từ 80% ở 2 bài liên tiếp. Thử lên Bậc ' + sug + '?', 'You scored 80% or more in 2 lessons in a row. Try level ' + sug + '?') + ' <button type="button" class="btn btn--sm" data-act="lvl" data-n="' + sug + '">' + t1('Lên Bậc ' + sug, 'Go to level ' + sug) + '</button></p>' : '') + '</section>' +
+        '<div class="ilab-nav"><button type="button" class="btn" data-act="step" data-n="5">← ' + t1('Nói kết luận', 'Conclusion') + '</button></div></div>';
+    }
+    function scores() {
+      const qz = kwQuiz(), E = C.errors || [];
+      const kw = [qz.filter((q) => S.kw[q.id] === q.answer).length, qz.length];
+      const fix = [E.filter((x, i) => S.fix[i] === x.right).length, E.length];
+      const wrote = (S.explainText || '').trim().split(/\s+/).filter(Boolean).length >= 3 || !!frameSentence();
+      const answered = E.every((x, i) => S.fix[i] != null);          /* phần Thử nhanh ở bước Từ khoá không bắt buộc */
+      return { subject: S.lawFirst == null ? null : S.lawFirst === spec.law.answer, kw, fix, spoke: !!S.spoke, wrote, done: S.law != null && answered && (S.spoke || wrote), level };
+    }
+    /* Lưu điểm môn học và tiếng Anh RIÊNG (khoá mới sgk.labScores), không cộng vào bảng xếp hạng. */
+    function saveScores() {
+      const sc = scores();
+      try {
+        const all = JSON.parse(window.localStorage.getItem('sgk.labScores') || '{}') || {};
+        const en = sc.kw[1] + sc.fix[1] ? (sc.kw[0] + sc.fix[0]) / (sc.kw[1] + sc.fix[1]) : 0;
+        all[spec.id] = { subject: sc.subject, english: { kw: sc.kw, fix: sc.fix, pct: Math.round(en * 100), spoke: sc.spoke, wrote: sc.wrote, self: S.self }, level, done: sc.done, t: Date.now() };
+        window.localStorage.setItem('sgk.labScores', JSON.stringify(all));
+      } catch (e) { /* bỏ qua */ }
+    }
+    function suggest(sc) {
+      if (!sc.done || level >= 4) return 0;
+      try {
+        const all = JSON.parse(window.localStorage.getItem('sgk.labScores') || '{}') || {};
+        const done = Object.keys(all).map((k) => all[k]).filter((x) => x.done && x.level === level).sort((a, b) => b.t - a.t).slice(0, 2);
+        return done.length === 2 && done.every((x) => x.english.pct >= 80) ? level + 1 : 0;
+      } catch (e) { return 0; }
     }
 
     /* ---------- vẽ ---------- */
     function render() {
       if (!el) return;
-      const steps = [['1', 'Dự đoán', 'Predict'], ['2', 'Đo và ghi', 'Observe'], ['3', 'Rút quy luật', 'Explain']];
-      const can = (n) => n === 1 || (n === 2 && !!S.predict) || (n === 3 && !!S.predict && enough());
-      el.innerHTML = '<div class="ilab" data-ilab="' + spec.id + '" data-step="' + S.step + '">' +
-        '<ol class="ilab-steps">' + steps.map((s) => {
-          const n = Number(s[0]);
-          return '<li><button type="button" data-act="step" data-n="' + n + '"' + (S.step === n ? ' aria-current="step"' : '') + (can(n) ? '' : ' disabled') + '><b>' + n + '</b> ' + t1(s[1], s[2]) + '</button></li>';
+      const steps = [['Dự đoán', 'Predict'], ['Từ khoá', 'Words'], ['Đo và ghi', 'Observe'], ['Quy luật', 'Explain'], ['Nói', 'Speak'], ['Kiểm tra', 'Check']];
+      const can = (n) => n === 1 || ((n === 2 || n === 3) && !!S.predict) || (n === 4 && !!S.predict && enough()) || (n >= 5 && S.law != null);
+      const lv = '<div class="ilab-lv" role="group" aria-label="Bậc song ngữ"><span class="ilab-lvt" aria-hidden="true">' + t1('Bậc', 'Level') + '</span>' +
+        [1, 2, 3, 4].map((n) => '<button type="button" data-act="lvl" data-n="' + n + '" aria-pressed="' + (level === n) + '" title="' + ['', 'Làm quen: tiếng Việt, từ khoá tiếng Anh', 'Song ngữ: tiếng Anh trước, bấm mở tiếng Việt', 'Có hỗ trợ: tiếng Anh kèm nghĩa từ khoá', 'Tự tin: chỉ tiếng Anh'][n] + '">' + n + '</button>').join('') +
+        (level === 4 ? '<button type="button" class="ilab-peek" data-act="peek" aria-pressed="' + !!S.peek + '">' + (S.peek ? 'Ẩn tiếng Việt' : 'Tiếng Việt khi cần') + '</button>' : '') + '</div>';
+      el.innerHTML = '<div class="ilab" data-ilab="' + spec.id + '" data-step="' + S.step + '" data-level="' + level + '">' + lv +
+        '<ol class="ilab-steps">' + steps.map((s, i) => {
+          const n = i + 1;
+          return '<li><button type="button" data-act="step" data-n="' + n + '"' + (S.step === n ? ' aria-current="step"' : '') + (can(n) ? '' : ' disabled') + '><b>' + n + '</b> <span>' + t1(s[0], s[1]) + '</span></button></li>';
         }).join('') + '</ol>' +
-        (S.step === 1 ? step1() : S.step === 2 ? step2() : step3()) +
-        (spec.disclaimer ? '<p class="ilab-disc">' + T(spec.disclaimer.vi, spec.disclaimer.en) + '</p>' : '') + '</div>';
+        [null, step1, stepWords, step2, step3, stepSpeak, stepCheck][S.step]() +
+        (spec.disclaimer ? '<p class="ilab-disc">' + T2(spec.disclaimer.vi, spec.disclaimer.en) + '</p>' : '') + '</div>';
     }
     /* Chỉ cập nhật phần đổi theo thanh trượt (giữ tiêu điểm bàn phím trên thanh trượt). */
     function live() {
-      if (!el || S.step !== 2) return;
+      if (!el || S.step !== 3) return;
       const res = current();
       const app = $('[data-app]', el), rd = $('[data-read]', el), rec = $('[data-act="rec"]', el);
       if (app) app.innerHTML = spec.apparatus(S.setup, res, level);
@@ -221,7 +389,7 @@
       if (rec) rec.disabled = !res.ok;
       if (res.flags.indexOf('burn') >= 0 && !S.burned) { S.burned = true; live(); }
     }
-    function go(n) { S.step = n; render(); const b = el && $('[data-act="step"][data-n="' + n + '"]', el); if (b) b.focus(); }
+    function go(n) { S.step = n; if (n === 6) saveScores(); render(); const b = el && $('[data-act="step"][data-n="' + n + '"]', el); if (b) b.focus(); }
     function setVal(k, v) {
       const c = spec.controls.find((x) => x.key === k); if (!c || locked(c)) return;
       if (c.type === 'range') {
@@ -233,15 +401,54 @@
       live();
     }
 
+    /* Ghi âm chỉ trên máy (MediaRecorder → Blob URL trong bộ nhớ), không lưu, không tải lên. */
+    function startRec() {
+      recErr = '';
+      if (!S.micOk) return;
+      navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+        recChunks = [];
+        rec = new window.MediaRecorder(stream);
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+        rec.onstop = () => {
+          stream.getTracks().forEach((tr) => tr.stop());
+          if (recUrl) URL.revokeObjectURL(recUrl);
+          recUrl = recChunks.length ? URL.createObjectURL(new Blob(recChunks, { type: rec.mimeType || 'audio/webm' })) : null;
+          rec = null; S.spoke = !!recUrl; render();
+        };
+        rec.start(); render();
+        setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 30000);    /* tối đa 30 giây */
+      }).catch(() => { recErr = T('Không dùng được micro (bị từ chối hoặc không có).', 'The microphone is blocked or missing.'); rec = null; render(); });
+    }
+    function stopRec() { if (rec && rec.state === 'recording') rec.stop(); }
+    function listen() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || !S.asrOn) return;
+      try {
+        const r = new SR(); r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 1;
+        r.onresult = (ev) => { S.asr = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || ''; render(); };
+        r.onerror = () => { S.asr = ''; render(); };
+        r.start();
+      } catch (e) { /* bỏ qua */ }
+    }
+
     const api = {
       mount(target) {
         el = target;
         onClick = (e) => {
+          const tr = e.target.closest('[data-tr]');
+          if (tr && el.contains(tr)) { e.preventDefault(); const v = tr.nextElementSibling; const open = v.hidden; v.hidden = !open; tr.setAttribute('aria-expanded', String(open)); return; }
           const b = e.target.closest('[data-act]'); if (!b || !el.contains(b) || b.disabled) return;
           const a = b.dataset.act;
           if (a === 'step') go(Number(b.dataset.n));
-          else if (a === 'go2') go(2);
-          else if (a === 'go3') go(3);
+          else if (a === 'gowords') go(2);
+          else if (a === 'go2') go(3);
+          else if (a === 'go3') go(4);
+          else if (a === 'gospeak') go(5);
+          else if (a === 'gocheck') go(6);
+          else if (a === 'lvl') { api.setLanguageLevel(Number(b.dataset.n)); try { window.localStorage.setItem(LV_KEY, String(level)); } catch (er) { /* bỏ qua */ } defaultLevel = level; const nb = $('[data-act="lvl"][data-n="' + level + '"]', el); if (nb) nb.focus(); }
+          else if (a === 'peek') { S.peek = !S.peek; render(); const pb = $('[data-act="peek"]', el); if (pb) pb.focus(); }
+          else if (a === 'recstart') startRec();
+          else if (a === 'recstop') stopRec();
+          else if (a === 'asr') listen();
           else if (a === 'rec') {
             const res = current(); if (!res.ok) return;
             const row = spec.row(S.setup, res);
@@ -264,22 +471,32 @@
         onChange = (e) => {
           const t = e.target;
           if (t.name === spec.id + '-pred') { S.predict = t.value; render(); const r = $('input[name="' + spec.id + '-pred"]:checked', el); if (r) r.focus(); }
-          else if (t.name === spec.id + '-law') { S.law = t.value; render(); const r = $('input[name="' + spec.id + '-law"]:checked', el); if (r) r.focus(); }
+          else if (t.name === spec.id + '-law') { if (S.lawFirst == null) S.lawFirst = t.value; S.law = t.value; render(); const r = $('input[name="' + spec.id + '-law"]:checked', el); if (r) r.focus(); }
           else if (t.dataset.k && (t.tagName === 'SELECT' || t.type === 'radio')) setVal(t.dataset.k, t.value);
+          else if (t.dataset.kw) { S.kw[t.dataset.kw] = t.value; render(); const r = $('input[name="' + t.name + '"]:checked', el); if (r) r.focus(); }
+          else if (t.dataset.fix != null) { S.fix[Number(t.dataset.fix)] = t.value; saveScores(); render(); const r = $('input[name="' + t.name + '"]:checked', el); if (r) r.focus(); }
+          else if (t.dataset.self) { S.self[t.dataset.self] = Number(t.value); }
+          else if (t.dataset.frame) { S.frame[t.dataset.frame] = t.value; render(); const f = $('[data-frame="' + t.dataset.frame + '"]', el); if (f) f.focus(); }
+          else if (t.hasAttribute('data-micok')) { S.micOk = t.checked; render(); const c = $('[data-micok]', el); if (c) c.focus(); }
+          else if (t.hasAttribute('data-asrok')) { S.asrOn = t.checked; render(); const c = $('[data-asrok]', el); if (c) c.focus(); }
           else if (t.hasAttribute('data-noise')) { S.noise = t.checked; live(); }
           else if (t.hasAttribute('data-seed')) { const n = Math.round(Number(t.value)); if (n >= 1) S.seed = n; live(); }
           else if (t.dataset.k && t.type === 'number') { setVal(t.dataset.k, t.value); t.value = S.setup[t.dataset.k]; }
         };
+        el.addEventListener('keydown', (e) => { const tr = e.target.closest && e.target.closest('[data-tr]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); } });
         el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onChange);
         render();
         return api;
       },
       setLanguageLevel(n) { n = Math.round(Number(n)); if (n >= 1 && n <= 4) { level = n; render(); } return level; },
       getObservations() {
-        return { id: spec.id, prediction: S.predict, predictText: S.predictText, rows: S.rows.map((r) => Object.assign({}, r)), law: S.law, lawCorrect: S.law == null ? null : S.law === spec.law.answer, explainText: S.explainText, noise: S.noise, seed: S.noise ? S.seed : null };
+        return { id: spec.id, prediction: S.predict, predictText: S.predictText, rows: S.rows.map((r) => Object.assign({}, r)), law: S.law, lawCorrect: S.law == null ? null : S.law === spec.law.answer, explainText: S.explainText, noise: S.noise, seed: S.noise ? S.seed : null,
+          english: { level, kw: Object.assign({}, S.kw), fix: Object.assign({}, S.fix), frame: frameSentence(), spoke: !!S.spoke, self: Object.assign({}, S.self) } };
       },
-      reset() { const keepSeed = S.seed; Object.assign(S, fresh(), { seed: keepSeed }); render(); return api; },
+      reset() { const keepSeed = S.seed; Object.assign(S, fresh(), { seed: keepSeed }); if (recUrl) URL.revokeObjectURL(recUrl); recUrl = null; recErr = ''; render(); return api; },
+      getScores() { return scores(); },
       destroy() {
+        if (rec && rec.state === 'recording') rec.stop();
         if (el) { el.removeEventListener('click', onClick); el.removeEventListener('input', onInput); el.removeEventListener('change', onChange); el.innerHTML = ''; }
         el = null;
       },
@@ -289,12 +506,13 @@
   }
 
   const LabSims = (window.LabSims = window.LabSims || {});
-  const running = {};
+  const running = {}, specs = {};
   function register(id, spec, meta) {
+    specs[id] = spec;
     LabSims[id] = { fn: (body) => { if (running[id]) running[id].destroy(); running[id] = create(spec).mount(body); }, vi: meta.vi, en: meta.en, intro: meta.intro };
   }
   window.LabKit = {
-    create, register, bi, scatterSVG, barSVG, fmt, esc, instances: running,
+    create, register, specs, bi, markTerms, scatterSVG, barSVG, fmt, esc, instances: running,
     setDefaultLevel(n) { if (n >= 1 && n <= 4) defaultLevel = n; Object.keys(running).forEach((k) => running[k].setLanguageLevel(n)); }
   };
 })();

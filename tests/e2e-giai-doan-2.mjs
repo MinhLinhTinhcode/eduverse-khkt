@@ -28,8 +28,8 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
     const L = await open(p, url, id);
     const html = await L.innerHTML();
     ok(/ilab-q/.test(html) && /ilab-vars/.test(html) && /ilab-pred/.test(html), id + ': bước 1 có câu hỏi nghiên cứu, 4 ô biến/dụng cụ, ô dự đoán', await L.locator('.ilab-vars > div').count());
-    ok(await L.locator('[data-act="go2"]').isDisabled(), id + ': chưa dự đoán thì chưa làm thí nghiệm');
-    ok(await L.locator('[data-act="step"][data-n="3"]').isDisabled(), id + ': bước 3 khoá khi chưa có số liệu');
+    ok(await L.locator('[data-act="gowords"]').isDisabled(), id + ': chưa dự đoán thì chưa sang bước sau');
+    ok(await L.locator('[data-act="step"][data-n="4"]').isDisabled(), id + ': bước Rút quy luật khoá khi chưa có số liệu');
   }
   await p.close();
 }
@@ -39,7 +39,7 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
   const p = await page({ hasTouch: true, isMobile: true });
   const L = await open(p, LABS[1][0], 'inq-ohm');
   await L.locator('.ilab-opt').first().tap();
-  await L.locator('[data-act="go2"]').tap();
+  await L.locator('[data-act="gowords"]').tap(); await L.locator('[data-act="go2"]').tap();
   for (const U of [2, 4, 6]) {
     await L.locator('input.ilab-num[data-k="U"]').fill(String(U)); await L.locator('input.ilab-num[data-k="U"]').press('Tab');
     const htmlBefore = await L.innerHTML();
@@ -61,7 +61,7 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
   /* quá thang + cháy */
   await L.locator('[data-act="reset"]').tap().catch(() => {});
   await p.evaluate(() => window.LabKit.instances['inq-ohm'].reset());
-  await L.locator('.ilab-opt').first().tap(); await L.locator('[data-act="go2"]').tap();
+  await L.locator('.ilab-opt').first().tap(); await L.locator('[data-act="gowords"]').tap(); await L.locator('[data-act="go2"]').tap();
   await L.locator('select[data-k="R"]').selectOption('10');
   await L.locator('.ilab-chip', { hasText: '0–0,6 A' }).tap();
   await L.locator('input.ilab-num[data-k="U"]').fill('7'); await L.locator('input.ilab-num[data-k="U"]').press('Tab');
@@ -83,6 +83,8 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
   async function tabTo(pred, back) { for (let k = 0; k < 25; k++) { if (pred(await focused())) return true; await p.keyboard.press(back ? 'Shift+Tab' : 'Tab'); } return false; }
   await L.locator('input[name="inq-tir-pred"]').first().focus();
   await p.keyboard.press('Space');
+  ok(await tabTo((f) => f.startsWith('gowords|')), 'TIR: dùng Tab tới nút Học từ khoá');
+  await p.keyboard.press('Enter');
   ok(await tabTo((f) => f.startsWith('go2|')), 'TIR: dùng Tab tới nút Làm thí nghiệm');
   await p.keyboard.press('Enter');
   for (const [k, v] of ['20', '41.9', '60'].entries()) {
@@ -113,7 +115,7 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
   async function runOnce(seed) {
     await p.evaluate(() => window.LabKit.instances['inq-ohm'].reset());
     await L.locator('.ilab-opt').first().tap().catch(() => L.locator('.ilab-opt').first().click());
-    await L.locator('[data-act="go2"]').click();
+    await L.locator('[data-act="gowords"]').click(); await L.locator('[data-act="go2"]').click();
     await L.locator('.ilab-noise summary').click();
     if (seed) { await L.locator('[data-noise]').check(); await L.locator('[data-seed]').fill(String(seed)); await L.locator('[data-seed]').press('Tab'); }
     for (const U of [2, 4, 6]) { await L.locator('input.ilab-num[data-k="U"]').fill(String(U)); await L.locator('input.ilab-num[data-k="U"]').press('Tab'); await L.locator('[data-act="rec"]').click(); }
@@ -134,7 +136,7 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
   const s1 = await L.locator('.ilab-safe').innerText();
   ok(/kính/.test(s1) && /glasses/.test(s1), 'Hoá: cảnh báo an toàn hai ngôn ngữ', s1.slice(0, 60));
   ok(/mô phỏng/.test(await L.innerText()), 'Hoá: ghi rõ mô phỏng không thay thế thực hành thật');
-  await L.locator('.ilab-opt').first().tap(); await L.locator('[data-act="go2"]').tap();
+  await L.locator('.ilab-opt').first().tap(); await L.locator('[data-act="gowords"]').tap(); await L.locator('[data-act="go2"]').tap();
   const pairs = [['Cu', 'HCl'], ['Mg', 'HCl'], ['Fe', 'CuSO4'], ['Fe', 'CuSO4']];
   for (const [m, s] of pairs) {
     await L.locator('input[data-k="metal"][value="' + m + '"]').tap({ force: true });
@@ -154,7 +156,7 @@ const obs = (p, id) => p.evaluate((id) => window.LabKit.instances[id].getObserva
   const p = await page();
   for (const [url, id] of LABS) {
     const L = await open(p, url, id);
-    await L.locator('.ilab-opt').first().click(); await L.locator('[data-act="go2"]').click();
+    await L.locator('.ilab-opt').first().click(); await L.locator('[data-act="gowords"]').click(); await L.locator('[data-act="go2"]').click();
     const w = await L.evaluate((e) => [e.scrollWidth, e.clientWidth]);
     ok(w[0] <= w[1] + 1, id + ': 360 px không tràn ngang', w);
     const small = await L.evaluate((e) => Array.from(e.querySelectorAll('button, select, input[type="number"], .ilab-chip, .ilab-opt')).filter((x) => x.offsetParent && x.getBoundingClientRect().height < 43.5).map((x) => x.className || x.tagName));

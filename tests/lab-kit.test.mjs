@@ -111,3 +111,48 @@ test('CSV: có BOM, đầu tệp, bọc ô có dấu phẩy và ngoặc kép', (
   assert.equal(s.charCodeAt(0), 0xFEFF);
   assert.match(s, /Hạt giống,2026\r\n\r\nU \(V\),Ghi chú\r\n2,"a, ""b"""\r\n$/);
 });
+
+/* ---------------- Giai đoạn 3: thang song ngữ và nội dung CLIL ---------------- */
+const w3 = load(['js/lab-models.js', 'js/lab-kit.js', 'js/lab-specs.js']);
+const K = w3.LabKit;
+test('Thang 4 bậc: bậc 1 tiếng Việt + từ khoá nổi bật; bậc 3 chú giải; bậc 4 chỉ tiếng Anh', () => {
+  const terms = [{ en: 'critical angle', vi: 'góc tới hạn' }, { en: 'angle of incidence', vi: 'góc tới' }];
+  const vi = 'Khi góc tới lớn hơn góc tới hạn', en = 'When the angle of incidence is above the critical angle';
+  const l1 = K.bi(1, vi, en, 'span', terms), l3 = K.bi(3, vi, en, 'span', terms), l4 = K.bi(4, vi, en, 'span', terms);
+  assert.match(l1, /góc tới <mark class="ilab-kw" lang="en">angle of incidence<\/mark>/);
+  assert.match(l1, /góc tới hạn <mark class="ilab-kw" lang="en">critical angle<\/mark>/);   // cụm dài được ưu tiên, không bị "góc tới" ăn mất
+  assert.doesNotMatch(l1, /When the/);
+  assert.match(l3, /critical angle<small class="ilab-gl" lang="vi"> \(góc tới hạn\)<\/small>/);
+  assert.doesNotMatch(l4, /góc/);
+  assert.match(K.bi(4, vi, en, 'span', terms, true), /góc tới hạn/);                     // "Tiếng Việt khi cần"
+  assert.match(K.bi(2, vi, en, 'span', terms), /data-tr[^>]*>VI<\/span><span class="ilab-vi[^"]*" hidden>Khi/);
+});
+test('Mỗi thí nghiệm có 6–8 từ khoá đủ thông tin, khung câu, ≥ 3 câu mẫu, 5 mẹo phát âm, 3 lỗi thường gặp', () => {
+  for (const id of ['inq-tir', 'inq-ohm', 'inq-series']) {
+    const c = K.specs[id].clil;
+    assert.ok(c.terms.length >= 6 && c.terms.length <= 8, id);
+    c.terms.forEach((t) => { assert.ok(t.en && t.vi && t.pos && /^\/.+\/$/.test(t.ipa) && t.ex.split(' ').length >= 4 && t.icon, id + ' ' + t.en); assert.ok(new RegExp(t.en.split(' ')[0], 'i').test(t.ex), id + ': câu mẫu có chứa từ ' + t.en); });
+    assert.ok(c.model.length >= 3 && c.frame && c.frame.parts.length >= 3);
+    assert.equal(c.pron.length, 5);
+    assert.equal(JSON.stringify(c.errors.map((e) => e.type)), JSON.stringify(['thiếu -s ngôi thứ ba', 'thiếu động từ to be', 'thiếu mạo từ']));
+    c.errors.forEach((e) => { assert.ok(e.why.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length <= 2, id + ' why ≤ 2 câu: ' + e.why); assert.notEqual(e.wrong, e.right); });
+  }
+});
+test('Câu tiếng Anh của 3 thí nghiệm (đề, phương án, câu mẫu, từ khoá) tối đa 15 từ', () => {
+  const long = [];
+  const chk = (t, where) => String(t).replace(/<\/p>|<br>/g, '. ').replace(/<[^>]+>/g, ' ').split(/(?<=[.!?])\s+/).forEach((s) => { const n = s.split(/\s+/).filter((x) => /[A-Za-z0-9]/.test(x)).length; if (n > 15) long.push(where + ': ' + s); });
+  const walk = (o, path) => {
+    if (o == null) return;
+    if (typeof o === 'function') { try { walk(o([{ U: 2, I: 0.1, R: 20, n: 1.5, dir: 'out', eq: 'X' }], {}), path + '()'); } catch (e) { /* bỏ qua */ } return; }
+    if (Array.isArray(o)) { o.forEach((x, i) => walk(x, path + '[' + i + ']')); return; }
+    if (typeof o === 'object') { for (const k in o) { if (k === 'en' || k === 'ex') chk(o[k], path + '.' + k); if (k === 'model') o[k].forEach((m) => chk(m, path + '.model')); walk(o[k], path + '.' + k); } }
+  };
+  for (const id in K.specs) walk(K.specs[id], id);
+  assert.equal(JSON.stringify(long), '[]');
+});
+test('Ghép câu: kiểm tra khớp số liệu (Ohm tăng; dãy hoạt động đúng thứ tự)', () => {
+  assert.equal(K.specs['inq-ohm'].clil.frame.check({ c: 'increases' }), true);
+  assert.equal(K.specs['inq-ohm'].clil.frame.check({ c: 'decreases' }), false);
+  assert.equal(K.specs['inq-series'].clil.frame.check({ a: 'Magnesium', b: 'copper' }), true);
+  assert.equal(K.specs['inq-series'].clil.frame.check({ a: 'Silver', b: 'zinc' }), false);
+});
