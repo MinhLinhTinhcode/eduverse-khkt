@@ -943,7 +943,7 @@
     const gg = D.grades.find((x) => x.slug === ld.g);
     const ll = gg && findLesson(gg, ld.l);
     if (!ll || !ll.content || !D.lessons[ll.content]) return '';
-    return '<a class="btn btn--lg btn--go" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh"><span>▶ Học tiếp: ' + esc(gg.short || gg.subject) + ' · Bài ' + esc(ll.number) + '</span></a> ';
+    return '<a class="btn btn--lg btn--go" href="#/' + gg.slug + '/' + ll.slug + '"><span>▶ Học tiếp: ' + esc(gg.short || gg.subject) + ' · Bài ' + esc(ll.number) + '</span></a> ';
   }
   function renderHome() {
     setView('home', 'EduVerse – Học liệu số song ngữ Việt – Anh');
@@ -980,7 +980,7 @@
     let hero = '';
     if (gg && ll) {
       const all = lessonsOf(gg), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
-      hero = '<a class="hero3" href="#/' + gg.slug + '/' + ll.slug + '/hoc-nhanh">' +
+      hero = '<a class="hero3" href="#/' + gg.slug + '/' + ll.slug + '">' +
         '<span class="hero3__t">Bài ' + esc(ll.number) + '. ' + esc(ll.vi) + '</span>' +
         '<span class="hero3__en en" lang="en">' + esc(ll.en || '') + '</span>' +
         '<span class="hero3__foot"><span class="hero3__sub">' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + '</span>' +
@@ -1019,7 +1019,7 @@
       const nodes = all.slice(from, from + 5).map((l, i) => {
         const cur = from + i === at, dn = doneOf(l);
         const st = cur ? 'is-cur' : dn ? 'is-done' : 'is-next';
-        return '<li class="pn ' + st + '" style="--sw:' + SW[i % 8] + 'px"><a class="pn__a" href="#/' + gg.slug + '/' + l.slug + '/hoc-nhanh" aria-label="Bài ' + esc(l.number) + ': ' + esc(l.vi) + (dn ? ' (đã học)' : '') + '">' +
+        return '<li class="pn ' + st + '" style="--sw:' + SW[i % 8] + 'px"><a class="pn__a" href="#/' + gg.slug + '/' + l.slug + '" aria-label="Bài ' + esc(l.number) + ': ' + esc(l.vi) + (dn ? ' (đã học)' : '') + '">' +
           (cur ? '<span class="pn__tip" aria-hidden="true">BẮT ĐẦU</span>' : '') +
           '<span class="pn__c" aria-hidden="true">' + (dn ? '✓' : cur ? '▶' : esc(l.number)) + '</span>' +
           '<span class="pn__l"><b>Bài ' + esc(l.number) + '</b><small>' + esc(l.vi) + '</small></span></a></li>';
@@ -1454,6 +1454,17 @@
   /* Công tắc tính năng của bản dự thi. Đổi thành false để bật lại. */
   const OFF = { social: true, shop: true };
   document.body.classList.toggle('no-shop', OFF.shop);
+  /* Gỡ mọi liên kết tới tính năng đang tắt ở bất kì trang nào (trang chủ, Học liệu, hồ sơ…), không chỉ ở menu. */
+  const OFF_RE = new RegExp('^#/(' + [OFF.social ? 'dien-dan|ban-be|nhan-tin|nguoi-dung' : '', OFF.shop ? 'cua-hang/?$|cua-hang/(avatar|vien|thanh-ten|mau|kiem-xu)' : ''].filter(Boolean).join('|') + ')');
+  function stripOff(root) {
+    if (!OFF.social && !OFF.shop) return;
+    (root || document).querySelectorAll('a[href^="#/"]').forEach((a) => {
+      if (!OFF_RE.test(a.getAttribute('href'))) return;
+      const li = a.closest('li'); a.remove();
+      if (li && !li.textContent.trim()) li.remove();
+    });
+  }
+  new MutationObserver(() => stripOff(document.getElementById('app'))).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
 
   function route() {
     document.body.classList.remove('bar-hidden');

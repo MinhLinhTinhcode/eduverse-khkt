@@ -5,7 +5,7 @@
      zyg(pair)       "hom-dom" | "het" | "hom-rec";  isPure(gt)
      gametes(gt)     danh sách giao tử (đa tập, 2^k mục) ; gametesDistinct(gt) → [{g, n}] ; combine(ga, gb)
      cross(p1, p2)   ô Punnett: {rows, cols, cells[r][c], geno:{kiểu gene:số ô}, pheno:{kiểu hình:số ô}, total}
-     ratio(counts)   chuỗi tỉ lệ tối giản "3 : 1", "9 : 3 : 3 : 1"
+     ratio(counts, keepOrder)   chuỗi tỉ lệ tối giản "3 : 1", "9 : 3 : 3 : 1"
      testCross(gt)   lai phân tích với cơ thể đồng hợp lặn;  infer(nDom, nRec)  suy kiểu gene từ đời con
      sample(p1,p2,n,seed)  mô phỏng ngẫu nhiên (PRNG có hạt giống → tái lập được)
      MENDEL          Bảng 37.1 và thí nghiệm hai tính trạng (556 hạt), tỉ lệ làm tròn 2 chữ số, số lượng lí thuyết
@@ -74,8 +74,10 @@
     rows.forEach((r) => { const line = []; cols.forEach((c) => { const g = combine(r.g, c.g), w = r.n * c.n, ph = phenoKey(parse(g)); line.push({ geno: g, pheno: ph, w }); geno[g] = (geno[g] || 0) + w; pheno[ph] = (pheno[ph] || 0) + w; total += w; }); cells.push(line); });
     return { rows, cols, cells, geno, pheno, total };
   }
-  function ratio(counts) {
-    const v = (Array.isArray(counts) ? counts : Object.keys(counts).map((k) => counts[k])).map((x) => Math.round(+x || 0)).filter((x) => x > 0).sort((a, b) => b - a);
+  /* keepOrder = true: giữ đúng thứ tự đầu vào (ví dụ AA : Aa : aa → 1 : 2 : 1). Mặc định xếp giảm dần (kiểu hình 3 : 1). */
+  function ratio(counts, keepOrder) {
+    let v = (Array.isArray(counts) ? counts : Object.keys(counts).map((k) => counts[k])).map((x) => Math.round(+x || 0)).filter((x) => x > 0);
+    if (!keepOrder) v = v.sort((a, b) => b - a);
     if (!v.length) return '';
     const g = v.reduce((x, y) => gcd(x, y));
     return v.map((x) => x / g).join(' : ');
@@ -134,7 +136,7 @@
     const T = [], add = (n, ok, got) => T.push({ name: n, ok: !!ok, got }), E = GL;
     const near = (a, b, e) => Math.abs(a - b) <= e;
     add('AA × aa → 100% Aa, kiểu hình 100% trội', (() => { const x = E.cross('AA', 'aa'); return x.total === 4 && x.geno.Aa === 4 && x.pheno.D === 4 && E.ratio(x.pheno) === '1'; })(), '');
-    add('Aa × Aa → 1 AA : 2 Aa : 1 aa, kiểu hình 3 : 1, đúng 4 ô', (() => { const x = E.cross('Aa', 'Aa'); return x.total === 4 && x.geno.AA === 1 && x.geno.Aa === 2 && x.geno.aa === 1 && E.ratio(x.pheno) === '3 : 1' && E.ratio(x.geno) === '2 : 1 : 1'; })(), '');
+    add('Aa × Aa → 1 AA : 2 Aa : 1 aa, kiểu hình 3 : 1, đúng 4 ô', (() => { const x = E.cross('Aa', 'Aa'); return x.total === 4 && x.geno.AA === 1 && x.geno.Aa === 2 && x.geno.aa === 1 && E.ratio(x.pheno) === '3 : 1' && E.ratio(Object.keys(x.geno).sort().map((k) => x.geno[k]), true) === '1 : 2 : 1'; })(), '');
     add('AaBb × AaBb → 16 ô, kiểu hình 9 : 3 : 3 : 1, 9 loại kiểu gene tỉ lệ 1:2:1:2:4:2:1:2:1', (() => { const x = E.cross('AaBb', 'AaBb'); const v = Object.keys(x.geno).map((k) => x.geno[k]).sort((a, b) => a - b).join(','); return x.total === 16 && Object.keys(x.geno).length === 9 && E.ratio(x.pheno) === '9 : 3 : 3 : 1' && v === '1,1,1,1,2,2,2,2,4' && x.rows.length === 4 && x.cols.length === 4; })(), '');
     add('AaBb cho 4 loại giao tử AB, Ab, aB, ab (tỉ lệ bằng nhau); AABb chỉ 2 loại', (() => { const a = E.gametesDistinct(E.parse('AaBb')).map((o) => o.g).sort().join(','), b = E.gametesDistinct(E.parse('AABb')).map((o) => o.g).sort().join(','); return a === 'AB,Ab,aB,ab' && b === 'AB,Ab' && E.gametesDistinct(E.parse('AaBb')).every((o) => o.n === 1); })(), '');
     add('lai phân tích: Aa × aa → 1 : 1; AA × aa → 100%; AaBb × aabb → 1 : 1 : 1 : 1', (() => { const a = E.testCross('Aa'), b = E.testCross('AA'), c = E.testCross('AaBb'); return E.ratio(a.pheno) === '1 : 1' && E.ratio(b.pheno) === '1' && E.ratio(c.pheno) === '1 : 1 : 1 : 1' && a.total === 4; })(), '');

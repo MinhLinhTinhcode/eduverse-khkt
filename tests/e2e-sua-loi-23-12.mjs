@@ -1,0 +1,34 @@
+/* Kiểm thử giao diện cho các lỗi sửa theo báo cáo kiểm thử 23/12/2026. Cần máy chủ thử ở http://localhost:8788. */
+import { chromium } from 'playwright';
+const B='http://localhost:8788/';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const res=[]; const ok=(n,c,x='')=>res.push((c?'PASS ':'FAIL ')+n+(x?' — '+x:''));
+const p=await b.newPage({viewport:{width:360,height:740}}); await p.route('**/fonts.g*/**',r=>r.abort());
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto(B); await p.evaluate(()=>{localStorage.setItem('sgk.gradeAsk','1');localStorage.setItem('sgk.grade','9');});
+await p.goto(B+'#/'); await p.waitForTimeout(1500);
+const home=await p.evaluate(()=>({sw:document.documentElement.scrollWidth, bad:[...document.querySelectorAll('#app a[href]')].map(a=>a.getAttribute('href')).filter(h=>/^#\/(dien-dan|ban-be|nhan-tin|nguoi-dung|cua-hang\/?$)/.test(h)), quick:[...document.querySelectorAll('#app a[href*="hoc-nhanh"]')].length}));
+ok('Trang chủ 360 px không tràn ngang', home.sw===360, 'scrollWidth '+home.sw);
+ok('Trang chủ không còn liên kết tới tính năng đã tắt', home.bad.length===0, home.bad.join(','));
+ok('Thẻ bài trên trang chủ mở trang đọc, không mở Học nhanh', home.quick===0, 'số liên kết hoc-nhanh: '+home.quick);
+await p.screenshot({path:'/tmp/dev/shots/k2-360-home.png'});
+await p.evaluate(()=>{const d=document.createElement('div');document.body.prepend(d);window.LabSims['punnett-mono'].fn(d);window.__pd=d;});
+ok('Punnett hiện (1 : 2 : 1)', await p.evaluate(()=>/1 AA : 2 Aa : 1 aa \(1 : 2 : 1\)/.test(window.__pd.innerText)));
+const zn=await p.evaluate(()=>{const d=document.createElement('div');document.body.prepend(d);window.LabSims['chem-zn'].fn(d);const S=(k,v)=>{const x=d.querySelector('input[data-k="'+k+'"]');x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}));};S('m',2);S('v',60);const a=!!d.querySelector('.olab__over');S('m',0.5);S('v',15);return [a,!!d.querySelector('.olab__over')];});
+ok('Bình hứng khí báo vượt vạch khi > 300 mL và hết báo khi < 300 mL', zn[0]&&!zn[1], JSON.stringify(zn));
+const dna=await p.evaluate(()=>{const d=document.createElement('div');document.body.prepend(d);window.LabSims['dna-build'].fn(d);return [...d.querySelectorAll('svg text')].map(t=>t.textContent).join(' ')+' | '+/3′ → 5′/.test(d.innerText);});
+ok('Lắp mạch bổ sung có nhãn 5′ 3′ hai đầu và chú thích ngược chiều', /5′ 3′ 3′ 5′/.test(dna)&&/true$/.test(dna), dna.slice(0,60));
+await p.goto(B+'#/lop-9/bai-1/hoc-nhanh'); await p.waitForTimeout(1500);
+let wrong=0; for(let i=0;i<8;i++){ const opt=await p.$('.duo__opt'); if(!opt) break; const all=await p.$$('.duo__opt'); await all[all.length-1].click(); await p.waitForTimeout(150); const chk=await p.$('[data-check]'); if(chk) await chk.click(); await p.waitForTimeout(200); if(await p.$('.duo__foot.is-bad')) wrong++; const nx=await p.$('[data-next]'); if(nx) await nx.click(); await p.waitForTimeout(200);}
+const duo=await p.evaluate(()=>({out:/Hết tim/.test(document.body.innerText), heart:/♥/.test((document.querySelector('.duo__hearts')||{}).textContent||''), open:!!document.querySelector('.duo')}));
+ok('Học nhanh: trả lời sai nhiều lần không mất tim, không dừng phiên', !duo.out && !duo.heart, 'sai '+wrong+' lần, '+JSON.stringify(duo));
+await p.goto(B+'#/khtn-9/bai-6'); await p.waitForTimeout(1500);
+const fs=await p.evaluate(()=>{const t=[...document.querySelectorAll('.page p, .page li, .page td, .page .vi, .page .en')].filter(e=>e.getBoundingClientRect().width>0); return [t.length, t.filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).length];});
+ok('Bài KHTN 6 ở 360 px: chữ nội dung ≥ 16 px', fs[1]===0, fs[1]+'/'+fs[0]+' đoạn nhỏ hơn 16 px');
+await p.screenshot({path:'/tmp/dev/shots/k2-360-bai6.png'});
+const q=await b.newPage({viewport:{width:1280,height:860}}); await q.route('**/fonts.g*/**',r=>r.abort()); q.on('pageerror',e=>errs.push(e.message));
+await q.goto(B); await q.evaluate(()=>{localStorage.setItem('sgk.gradeAsk','1');localStorage.setItem('sgk.grade','9');});
+await q.goto(B+'#/khtn-9/bai-6'); await q.waitForTimeout(1500); await q.screenshot({path:'/tmp/dev/shots/k2-1280-bai6.png'});
+await q.goto(B+'#/'); await q.waitForTimeout(1200); await q.screenshot({path:'/tmp/dev/shots/k2-1280-home.png'});
+ok('Không lỗi trang (360 px và 1280 px)', errs.length===0, errs.slice(0,3).join(' | '));
+console.log(res.join('\n')); await b.close();

@@ -28,11 +28,12 @@
     const lab = $('[data-lab]', body), area = $('[data-area]', lab), st = $('[data-st]', lab);
     const comp = N.comp(T0, 'DNA');
     const draw = () => {
-      let svg = `<svg viewBox="0 0 ${T0.length * 26 + 10} 90" class="mol__board" role="img" aria-label="${aria('Mạch gốc và mạch bổ sung', 'Template and complementary strand')}">`;
-      for (let i = 0; i < T0.length; i++) { const x = 6 + i * 26; svg += base(T0[i], x, 6, 22) + `<line x1="${x + 11}" y1="30" x2="${x + 11}" y2="58" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>`; if (S.fill[i]) svg += base(S.fill[i], x, 60, 22); else svg += `<rect x="${x}" y="60" width="22" height="22" rx="5" fill="none" stroke="#64748b" stroke-dasharray="3 2"/>`; }
+      let svg = `<svg viewBox="0 0 ${T0.length * 26 + 54} 90" class="mol__board" role="img" aria-label="${aria('Mạch gốc và mạch bổ sung', 'Template and complementary strand')}">`;
+      const W0 = T0.length * 26 + 28; svg += `<text x="4" y="22" font-size="12" font-weight="700">5′</text><text x="${W0 + 4}" y="22" font-size="12" font-weight="700">3′</text><text x="4" y="76" font-size="12" font-weight="700">3′</text><text x="${W0 + 4}" y="76" font-size="12" font-weight="700">5′</text>`;
+      for (let i = 0; i < T0.length; i++) { const x = 28 + i * 26; svg += base(T0[i], x, 6, 22) + `<line x1="${x + 11}" y1="30" x2="${x + 11}" y2="58" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>`; if (S.fill[i]) svg += base(S.fill[i], x, 60, 22); else svg += `<rect x="${x}" y="60" width="22" height="22" rx="5" fill="none" stroke="#64748b" stroke-dasharray="3 2"/>`; }
       svg += '</svg>';
       let zs = '<div style="display:flex;flex-wrap:wrap;gap:3px">' + [...T0].map((b, i) => O.zone('p' + i, S.fill[i] ? '✓' + S.fill[i] : String(i + 1), aria('Vị trí ' + (i + 1) + ' đối diện ' + b, 'Position ' + (i + 1) + ' opposite ' + b), S.fill[i] ? 'is-ok' : '')).join('') + '</div>';
-      area.innerHTML = svg + `<div>${['A', 'T', 'G', 'C'].map((b) => O.chip('b' + b, b, b)).join('')}</div>` + zs + `<p><small>${pr('Mạch gốc 5′ → 3′ ở trên; mạch bổ sung viết theo vị trí tương ứng, không đảo chiều (Hình 38.2).', 'Template on top; the complementary strand is written position by position, not reversed (Figure 38.2).')}</small></p>`;
+      area.innerHTML = svg + `<div>${['A', 'T', 'G', 'C'].map((b) => O.chip('b' + b, b, b)).join('')}</div>` + zs + `<p><small>${pr('Mạch gốc ở trên chạy 5′ → 3′; mạch bổ sung ở dưới chạy ngược chiều 3′ → 5′. Ta vẫn viết các nucleotide theo vị trí tương ứng, không đảo thứ tự (Hình 38.2).', 'The template strand on top runs 5′ → 3′; the complementary strand below runs the opposite way, 3′ → 5′. We still write the bases position by position, without reversing them (Figure 38.2).')}</small></p>`;
     };
     const place = (cid, zid) => {
       const i = +String(zid).slice(1), b = String(cid).slice(1);

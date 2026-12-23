@@ -21,3 +21,22 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Trị số R1, R2, R3 trong SGK chưa được xác nhận (đang dùng 24, 36, 48 Ω theo đề xuất trong tệp đánh giá).
 - Chưa thử trên điện thoại thật và trên trang thật sau khi gộp.
 - Service worker: trình duyệt nhúng trong ứng dụng Claude không đăng ký được (lỗi của trình duyệt đó); chưa thử lại trên Chrome điện thoại.
+
+## 23/12/2026 (chiều) — Sửa lỗi theo "Báo cáo kiểm thử EduVerse 23/12/2026"
+
+**Học sinh quyết định:** làm tiếp và cho AI tự đẩy lên GitHub.
+
+**AI hỗ trợ (Claude):** sửa các lỗi ở mục 2.2 của báo cáo:
+- Bảng Punnett: tỉ lệ kiểu gene giữ thứ tự AA : Aa : aa → (1 : 2 : 1) (`js/gen-lab.js`, `js/mol-w37.js`).
+- Tính lượng kẽm và HCl: báo "vượt vạch chia 300 mL" hai thứ tiếng (`js/chem-lab.js`).
+- Chì với HCl, H₂SO₄ loãng: mô tả phản ứng gần như dừng do lớp muối ít tan [CẦN GIÁO VIÊN DUYỆT] (`js/chem-lab.js`).
+- Công suất định mức: quá 1,2 lần định mức thì báo thiết bị đã cháy (`js/circuit-power.js`).
+- Học nhanh: bỏ trừ tim, câu sai được hỏi lại một lần, không dừng phiên (`js/duo.js`).
+- Gỡ mọi liên kết tới diễn đàn, tin nhắn, bạn bè, cửa hàng ở mọi trang khi công tắc OFF bật (`js/app.js`).
+- Thẻ bài ở trang chủ mở trang đọc bài, không mở thẳng Học nhanh (`js/app.js`).
+- 360 px: trang chủ hết tràn ngang; chữ nội dung bài ≥ 16 px; nút trong bài và thí nghiệm cao ≥ 44 px (`css/styles.css`).
+- Lắp mạch bổ sung DNA: nhãn 5′/3′ hai đầu, chú thích hai mạch ngược chiều (`js/mol-w38.js`).
+
+**Kết quả thử:** `npm test` 20/20 đạt; `tests/e2e-sua-loi-23-12.mjs` 9/9 đạt; `tests/e2e-giai-doan-1.mjs` 26/26 đạt; mở 223 trang không lỗi.
+
+**Chưa làm (để giai đoạn sau):** lối vào Góc giáo viên và nghe câu trong ≤ 3 chạm; lọc bài theo môn khi giao bài; câu tiếng Anh > 15 từ; câu tự kiểm tra cho Toán 9; tự lưu phông chữ; giảm dung lượng tải.

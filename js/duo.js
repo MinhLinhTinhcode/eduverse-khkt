@@ -1,6 +1,6 @@
 /* ==========================================================================
    HỌC NHANH (kiểu Duolingo): mỗi màn hình một câu, nút to, đúng sai báo ngay,
-   câu sai được hỏi lại ở cuối, có tim, thanh tiến độ, XP và chuỗi ngày.
+   câu sai được hỏi lại ở cuối, không trừ tim, thanh tiến độ, XP và chuỗi ngày.
    + LỘ TRÌNH: các bài của một môn xếp thành đường đi, bấm một cái là học.
    Câu hỏi lấy từ Practice.build (câu trắc nghiệm trong bài + từ điển thuật ngữ),
    nên bài nào có dữ liệu là học nhanh được ngay, không cần soạn thêm.
@@ -86,7 +86,8 @@
     if (!silent && cb) cb(completed);
   }
 
-  const heartsHTML = () => '<span class="duo__hearts" aria-label="Còn ' + S.hearts + ' tim">♥ ' + S.hearts + '</span>';
+  /* Không trừ tim, không dừng phiên khi sai (CLAUDE.md mục 10): chỉ hiện số câu đã đúng. */
+  const heartsHTML = () => '<span class="duo__hearts duo__hearts--count" aria-label="Đã đúng ' + S.done + ' câu">✓ ' + S.done + '</span>';
   function head() {
     const pct = Math.round(S.done / S.total * 100);
     return '<header class="duo__top"><button type="button" class="duo__x" data-exit aria-label="Thoát">✕</button>' +
@@ -136,9 +137,7 @@
     S.combo = ok ? (S.combo || 0) + 1 : 0;
     if (ok) { S.done++; if (!q._retry) S.firstTry.add(q._id); }
     else {
-      S.hearts = Math.max(0, S.hearts - 1);
-      const again = Object.assign({}, q, { _retry: true });
-      S.queue.push(again);
+      if (!q._retry) S.queue.push(Object.assign({}, q, { _retry: true }));   /* làm lại một lần ở cuối, không phạt */
     }
     const foot = $('[data-foot]', root);
     foot.className = 'duo__foot ' + (ok ? 'is-ok' : 'is-bad');
@@ -146,7 +145,7 @@
     foot.innerHTML = '<div class="duo__foot-in duo__foot-in--fb"><div class="duo__fb"><p class="duo__verdict"><span class="duo__ico" aria-hidden="true">' + (ok ? '✓' : '✕') + '</span> ' +
       (ok ? esc(P.cheer(true, S.combo)) : esc(P.cheer(false, 0)) + '<span class="duo__ans">Đáp án đúng: <b>' + esc(P.answerText(q)) + '</b></span>') + '</p>' + (why ? '<div class="duo__why">' + why + '</div>' : '') + '</div>' +
       '<button type="button" class="duo__go" data-next autofocus>TIẾP TỤC</button></div>';
-    const hs = $('.duo__hearts', root); if (hs) { hs.outerHTML = heartsHTML(); if (!ok) { const h2 = $('.duo__hearts', root); h2.classList.add('is-hit'); } }
+    const hs = $('.duo__hearts', root); if (hs) { hs.outerHTML = heartsHTML();  }
     const nb = $('[data-next]', root); if (nb) nb.focus();
   }
   const OKS = ['Chính xác!', 'Giỏi lắm!', 'Tuyệt vời!', 'Đúng rồi!', 'Quá đỉnh!'];
@@ -154,7 +153,6 @@
 
   function next() {
     if (!root || S.phase !== 'fb') return;
-    if (S.hearts <= 0) { S.phase = 'out'; return render(); }
     S.i++;
     if (S.i >= S.queue.length) { S.phase = 'result'; return render(); }
     render();

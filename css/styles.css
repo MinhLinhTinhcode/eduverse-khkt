@@ -3394,6 +3394,16 @@ body.no-shop .shp__tabs, body.no-shop .rkmodal__f { display: none; }
 a.dsb__help { text-decoration: none; }
 .dlg__src { margin: 12px 0 0; }
 
+.duo__hearts--count { color: #1f7a3a; }
+
+/* Màn hẹp: đường bài học zig-zag không đẩy thẻ ra ngoài màn hình */
+@media (max-width: 420px) { .pn { transform: translateX(calc(var(--sw) * .35)); } .pn__l { max-width: min(190px, calc(100vw - 150px)); } }
+/* Chữ nội dung bài học tối thiểu 16 px ở mọi cỡ màn hình (CLAUDE.md mục 8) */
+.page { font-size: calc(16px * var(--scale, 1)); }
+.page :is(p, li, td, th, dd, dt, figcaption, blockquote, .vi, .en) { font-size: max(16px, 1em); }
+
+.page .btn, .olab .btn, .olab button:not(.olab__dot), .flip button { min-height: 44px; }
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -3601,8 +3611,10 @@ html[data-theme="dark"] .mol__tray,
 html[data-theme="dark"] .mol__tube,
 html[data-theme="dark"] .nc,
 html[data-theme="dark"] .olab,
+html[data-theme="dark"] .olab .btn,
 html[data-theme="dark"] .olab .btn--primary,
 html[data-theme="dark"] .olab .btn--primary *,
+html[data-theme="dark"] .olab button:not(.olab__dot),
 html[data-theme="dark"] .olab__I,
 html[data-theme="dark"] .olab__arc,
 html[data-theme="dark"] .olab__arc--i,
@@ -3748,6 +3760,7 @@ html[data-theme="dark"] .page .box--sum,
 html[data-theme="dark"] .page .box--sum .box__tag,
 html[data-theme="dark"] .page .box--vocab,
 html[data-theme="dark"] .page .box__tag,
+html[data-theme="dark"] .page .btn,
 html[data-theme="dark"] .page .bul,
 html[data-theme="dark"] .page .bul .bi + .bi,
 html[data-theme="dark"] .page .bul li,
@@ -3770,6 +3783,7 @@ html[data-theme="dark"] .page .sub .vi,
 html[data-theme="dark"] .page .tip .m,
 html[data-theme="dark"] .page .vi,
 html[data-theme="dark"] .page .vi strong,
+html[data-theme="dark"] .page :is(p,
 html[data-theme="dark"] .page--blank,
 html[data-theme="dark"] .page--left,
 html[data-theme="dark"] .page--left .goals,
@@ -4326,6 +4340,7 @@ html[data-theme="dark"] .nb__lv--2 { background: #1b3c52; }
 html[data-theme="dark"] .nb__lv--3 { background: #1f5e2d; }
 html[data-theme="dark"] .nb__card { background: var(--paper); }
 html[data-theme="dark"] .phr__lvb { background: var(--paper); }
+html[data-theme="dark"] .duo__hearts--count { color: #b8eac7; }
 html[data-theme="dark"] .acct__av.fr-rbneon,
 html[data-theme="dark"] .fr--wide,
 html[data-theme="dark"] .fr-fire,

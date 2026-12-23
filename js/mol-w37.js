@@ -37,7 +37,7 @@
   };
   const summary = (X, tr) => {
     const gk = Object.keys(X.geno).sort(), pk = Object.keys(X.pheno).sort((a, b) => X.pheno[b] - X.pheno[a]);
-    return `<p><b>${pr('Kiểu gene', 'Genotype')}:</b> ${gk.map((k) => X.geno[k] + ' ' + k).join(' : ')} (${G.ratio(X.geno)})</p><p><b>${pr('Kiểu hình', 'Phenotype')}:</b> ${pk.map((k) => X.pheno[k] + ' ' + (tr && k.length === 1 ? strip(pName(tr, k)[0]) : (k.split('').map((c) => (c === 'D' ? '▲' : '▽')).join('')))).join(' : ')} (${G.ratio(X.pheno)})${tr ? '' : `<br><small>▲ = ${pr('trội', 'dominant')}, ▽ = ${pr('lặn', 'recessive')}</small>`}</p>`;
+    return `<p><b>${pr('Kiểu gene', 'Genotype')}:</b> ${gk.map((k) => X.geno[k] + ' ' + k).join(' : ')} (${G.ratio(gk.map((k) => X.geno[k]), true)})</p><p><b>${pr('Kiểu hình', 'Phenotype')}:</b> ${pk.map((k) => X.pheno[k] + ' ' + (tr && k.length === 1 ? strip(pName(tr, k)[0]) : (k.split('').map((c) => (c === 'D' ? '▲' : '▽')).join('')))).join(' : ')} (${G.ratio(X.pheno)})${tr ? '' : `<br><small>▲ = ${pr('trội', 'dominant')}, ▽ = ${pr('lặn', 'recessive')}</small>`}</p>`;
   };
   function punnettMono(body) {
     const P = { a: 1, b: 1, t: 0 };

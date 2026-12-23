@@ -93,6 +93,10 @@
   const salt = (M, n, A) => ionic2(M, n, A, ANION[A][0], ANION[A][1]);
   const HOT = { H2SO4: '', ZnNO32: '', CuNO32: '', O2: 't°', Cl2: 't°', S: 't°', steam: 't° cao', H2O: '', HCl: '', CuSO4: '', AgNO3: '', FeSO4: '' };
   const OBS = {
+    /* Chì đứng trước H nên về lí thuyết có phản ứng, nhưng PbCl₂ và PbSO₄ rất ít tan bám lên bề mặt nên phản ứng gần như dừng ngay.
+       [CẦN GIÁO VIÊN DUYỆT] cách diễn đạt cho học sinh lớp 9. */
+    'Pb|HCl': ['Lúc đầu có rất ít bọt khí rồi gần như dừng: lớp PbCl₂ ít tan phủ lên bề mặt chì, ngăn acid tiếp xúc.', 'A few bubbles at first, then almost nothing: a layer of slightly soluble PbCl₂ covers the lead and blocks the acid.'],
+    'Pb|H2SO4': ['Gần như không quan sát được bọt khí: lớp PbSO₄ không tan phủ lên bề mặt chì, phản ứng dừng ngay.', 'Almost no bubbles: an insoluble PbSO₄ layer covers the lead, so the reaction stops at once.'],
     'Fe|O2': ['Dây sắt nóng đỏ cháy sáng trong bình oxygen, tạo khói màu nâu đỏ (oxide sắt từ Fe₃O₄).', 'The red-hot iron wire burns brightly in oxygen, forming reddish-brown fumes (iron oxide Fe₃O₄).'],
     'Al|O2': ['Bột nhôm rắc lên ngọn lửa cháy sáng, tạo chất rắn màu trắng Al₂O₃.', 'Aluminium powder sprinkled in a flame burns brightly and forms white solid Al₂O₃.'],
     'Na|Cl2': ['Natri nóng chảy cháy trong khí chlorine (màu vàng lục), tạo tinh thể muối ăn màu trắng NaCl.', 'Molten sodium burns in chlorine (yellow-green) forming white crystals of table salt NaCl.'],
@@ -587,7 +591,7 @@
       for (let k = 0; k <= 300; k += 50) { const yy = 260 - k / 300 * 200; s += '<line x1="280" y1="' + yy + '" x2="292" y2="' + yy + '" stroke="#333"/><text x="296" y="' + (yy + 4) + '" font-size="11">' + k + '</text>'; }
       s += '<line x1="213" y1="' + (260 - S.goal / 300 * 200) + '" x2="277" y2="' + (260 - S.goal / 300 * 200) + '" stroke="var(--red)" stroke-dasharray="4 3"/><text x="214" y="42" font-size="12">V(H₂) mL</text>';
       q('svg').innerHTML = s;
-      q('read').innerHTML = '<table class="olab__tbl olab__tbl--read"><tbody><tr><th scope="row">n(Zn)</th><td>' + fmt(h.nZn, 4) + ' mol</td></tr><tr><th scope="row">n(HCl)</th><td>' + fmt(h.nHCl, 4) + ' mol</td></tr><tr><th scope="row">' + pr('Chất hết', 'Limiting') + '</th><td>' + h.limiting + '</td></tr><tr><th scope="row">V(H₂)</th><td><b>' + fmt(V, 1) + ' mL</b></td></tr></tbody></table>';
+      q('read').innerHTML = '<table class="olab__tbl olab__tbl--read"><tbody><tr><th scope="row">n(Zn)</th><td>' + fmt(h.nZn, 4) + ' mol</td></tr><tr><th scope="row">n(HCl)</th><td>' + fmt(h.nHCl, 4) + ' mol</td></tr><tr><th scope="row">' + pr('Chất hết', 'Limiting') + '</th><td>' + h.limiting + '</td></tr><tr><th scope="row">V(H₂)</th><td><b>' + fmt(V, 1) + ' mL</b></td></tr>' + (V > 300 ? '<tr><td colspan="2" class="olab__over" role="alert">' + pr('Vượt vạch chia 300 mL của bình hứng: khí tràn ra ngoài, không đọc được thể tích. Giảm lượng chất hoặc dùng bình lớn hơn.', 'Above the 300 mL mark of the gas jar: gas escapes and the volume cannot be read. Use less reactant or a bigger jar.') + '</td></tr>' : '') + '</tbody></table>';
       $$('[data-k]', lab).forEach((e) => { e.value = S[e.dataset.k]; $('[data-out="' + e.dataset.k + '"]', lab).textContent = fmt(S[e.dataset.k], e.dataset.k === 'm' ? 2 : 1); }); $('[data-vm]', lab).value = String(S.Vm);
     }
     lab.addEventListener('input', (e) => { const k = e.target.dataset && e.target.dataset.k; if (k) { S[k] = +e.target.value; render(); } if (e.target.matches && e.target.matches('[data-vm]')) { S.Vm = +e.target.value; render(); } });
