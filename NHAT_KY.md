@@ -54,3 +54,9 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** viết khung thí nghiệm dùng chung (`js/lab-kit.js`), hàm tính thuần (`js/lab-models.js`), 3 thí nghiệm mẫu (`js/lab-specs.js`) thay cho bản cũ ở Bài 6, 11, 19; kiểm thử; phiếu phản biện bộ môn trong `docs/GIAI_DOAN_2.md`.
 - **Kết quả thử:** npm test 31/31; e2e Giai đoạn 2 36/36 (cảm ứng, bàn phím, CSV, hạt giống, 360 px); e2e Giai đoạn 1 26/26; e2e sửa lỗi 9/9; e2e mỗi màn một việc 16/16; quét 113 trang không lỗi.
 - **Chờ giáo viên duyệt:** chiết suất "thuỷ tinh crown" (1,5 hay 1,52); bộ điện trở 10/20/40 Ω – 5 W; phương trình Fe + AgNO₃.
+
+## 23/12/2026 — Sửa chế độ tối; Cài đặt có Âm thanh, Giọng đọc; bỏ Xếp hạng Yêu thích/Đóng góp
+
+- **Học sinh quyết định:** giao diện tối xấu cần sửa; Cài đặt thêm chọn âm thanh, giọng, tốc độ; đưa Hồ sơ vào Cài đặt; bỏ bảng Yêu thích và Đóng góp ở Xếp hạng.
+- **AI hỗ trợ:** tìm ra nguyên nhân chế độ tối hỏng: công cụ `tools/dark.py` tách bộ chọn `.page :is(p, li, …)` theo dấu phẩy làm hỏng cả khối CSS tối (lỗi có từ bản d6af555). Sửa công cụ tách đúng, thêm luật nền màu đậm + chữ trắng, nền mực + chữ trắng (thông báo). Thêm `js/prefs.js` (kiểu âm thanh, âm lượng, giọng đọc, tốc độ) và trang `#/cai-dat` 4 tab: Hồ sơ, Âm thanh, Giọng đọc, Giao diện. Thanh bên: "Hồ sơ" đổi thành "Cài đặt"; #/tai-khoan cũ vẫn mở được.
+- **Kết quả thử:** dò tương phản chế độ tối ở 10 trang: chỉ còn biểu tượng cảm xúc (không phải chữ); e2e Cài đặt 19/19; các bộ e2e cũ vẫn đạt.

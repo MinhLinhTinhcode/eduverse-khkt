@@ -52,8 +52,9 @@
   let actx = null;
   function tone(f, t0, dur, type, vol) {
     const o = actx.createOscillator(), g = actx.createGain();
-    o.type = type || 'sine'; o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    const PF = window.Prefs, k = PF ? PF.vol() / 0.7 : 1;            /* âm lượng và kiểu âm thanh chọn ở Cài đặt */
+    o.type = PF ? PF.wave(type || 'sine') : (type || 'sine'); o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, (vol || 0.15) * k), t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
   }
   function sfx(name) {

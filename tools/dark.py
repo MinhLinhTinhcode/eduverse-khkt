@@ -26,6 +26,17 @@ def parse_blocks(t):
     return out
 rules = parse_blocks(txt)
 
+def split_top(sel):
+    # tách danh sách bộ chọn theo dấu phẩy NGOÀI ngoặc: ".page :is(p, li)" là MỘT bộ chọn
+    out, depth, cur = [], 0, ''
+    for ch in sel:
+        if ch in '([': depth += 1
+        elif ch in ')]': depth -= 1
+        if ch == ',' and depth == 0: out.append(cur); cur = ''
+        else: cur += ch
+    out.append(cur)
+    return out
+
 def hex2rgb(h):
     h = h.lstrip('#')
     if len(h) == 3: h = ''.join(c*2 for c in h)
@@ -69,7 +80,7 @@ class _Isl:
 ISLAND = _Isl()
 out = []; islands = set()
 for sel, body in rules:
-    sels = [s.strip() for s in sel.split(',') if s.strip()]
+    sels = [s.strip() for s in split_top(sel) if s.strip()]
     if any(ISLAND.search(s) for s in sels):
         for s in sels:
             if ISLAND.search(s): islands.add(s)
@@ -98,6 +109,13 @@ for sel, body in rules:
                 if c: new.append(p + ': ' + v0.replace(m.group(0), c) + imp)
         elif p == 'fill' or p == 'stroke':
             pass
+    # nền màu đậm + chữ trắng: ở chế độ tối biến màu sáng lên, chữ trắng mất tương phản → dùng màu đậm cố định
+    DEEP = {'pen': '#3452d1', 'teal': '#0b7f78', 'green': '#15834b', 'violet': '#5b3fd0', 'red': '#c4373c'}
+    mdeep = re.match(r'^var\(--(pen|teal|green|violet|red)\)$', bgval or '')
+    if (bgval or '').strip() == 'var(--ink)' and any(re.match(r'^\s*color\s*:\s*(#fff\b|#ffffff|white)', d, re.I) for d in decls):
+        new.append('color: #10152a')
+    if mdeep and any(re.match(r'^\s*color\s*:\s*(#fff\b|#ffffff|white)', d, re.I) for d in decls):
+        new.append('background-color: ' + DEEP[mdeep.group(1)])
     # drop text color change if the rule keeps a mid-tone background (e.g. saturated badge)
     if bgval and HEX.match(bgval or ''):
         H, S, L = hsl(bgval)

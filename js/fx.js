@@ -91,7 +91,7 @@
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       const c = new AC(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
       o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.28);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.35 * (window.Prefs ? window.Prefs.vol() / 0.7 : 1)), t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
       o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.36); window.setTimeout(() => c.close(), 600);
     } catch (e) { /* bỏ qua */ }
   }

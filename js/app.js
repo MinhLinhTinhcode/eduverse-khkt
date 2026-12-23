@@ -735,6 +735,8 @@
 
     /* Chọn giọng: đúng vùng (en-GB / en-US) trước, giọng "Natural"/"Google" chất lượng hơn. */
     function pick(accent) {
+      const chosen = window.Prefs && window.Prefs.voiceName();             /* giọng chọn ở Cài đặt → Giọng đọc */
+      if (chosen) { const hit = voices.find((v) => v.name === chosen); if (hit) return hit; }
       const want = accent.toLowerCase();
       const exact = voices.filter((v) => lang(v) === want);
       const pool = exact.length ? exact : voices.filter((v) => lang(v).indexOf('en') === 0);
@@ -765,7 +767,7 @@
       const v = pick(state.accent);
       if (v) u.voice = v;
       u.lang = v ? v.lang : state.accent;
-      u.rate = rate || 0.9;
+      u.rate = Math.min(2, Math.max(0.3, (rate || 0.9) * (window.Prefs ? window.Prefs.rateMul() : 1)));
       u.pitch = 1;
 
       const finish = () => { if (current !== u) return; mark(btn, false); current = null; activeBtn = null; };
@@ -788,7 +790,7 @@
       window.setTimeout(() => { if (current === u) window.speechSynthesis.speak(u); }, 60);
     }
 
-    return { supported: supported, speak: speak, stop: stop, voiceName: (accent) => { const v = pick(accent); return v ? v.name : ''; } };
+    return { supported: supported, speak: speak, stop: stop, voiceName: (accent) => { const v = pick(accent); return v ? v.name : ''; }, voices: () => { refresh(); return voices.filter((v) => lang(v).indexOf('en') === 0); } };
   })();
 
   /* ======================================================================
@@ -960,6 +962,76 @@
   }
 
   /* #/giao-vien/giao-bai: công cụ giao bài, chỉ liệt kê bài của khối lớp đang chọn. */
+  /* ---------- Cài đặt: Hồ sơ · Âm thanh · Giọng đọc · Giao diện (mỗi tab một việc) ---------- */
+  const SET_TABS = [['ho-so', '👤', 'Hồ sơ'], ['am-thanh', '🔊', 'Âm thanh'], ['giong-doc', '🗣️', 'Giọng đọc'], ['giao-dien', '🎨', 'Giao diện']];
+  function setTabsHTML(cur) {
+    return '<nav class="stt" aria-label="Mục cài đặt">' + SET_TABS.map((t) => '<a class="stt__a' + (t[0] === cur ? ' is-on' : '') + '" href="#/cai-dat/' + t[0] + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + t[1] + '</span> ' + t[2] + '</a>').join('') + '</nav>';
+  }
+  function renderSettings(tab) {
+    if (!SET_TABS.some((t) => t[0] === tab)) tab = 'ho-so';
+    setView('lessons', 'Cài đặt | EduVerse');
+    if (tab === 'ho-so') {
+      if (window.Profile) window.Profile.render({ app: $app, nav: navHTML, toast: toast });
+      const head = $('main .lessons__head');
+      $$('main h1:not(.stt__h)').forEach((h) => { h.outerHTML = h.outerHTML.replace(/^<h1/, '<h2').replace(/h1>$/, 'h2>'); });   /* một trang một tiêu đề chính */
+      if (head) head.insertAdjacentHTML('afterend', '<h1 class="lessons__title stt__h"><span class="vi">Cài đặt</span><span class="en" lang="en">Settings</span></h1>' + setTabsHTML(tab));
+      window.scrollTo(0, 0);
+      return;
+    }
+    const P = window.Prefs;
+    let body = '';
+    if (tab === 'am-thanh') {
+      const on = P ? P.soundOn() : true, kind = P ? P.kind() : 'soft', vol = P ? Math.round(P.vol() * 100) : 70;
+      body = '<section class="adm__box stg"><h2 class="hm-sub"><span class="vi">Âm thanh hiệu ứng</span><span class="en" lang="en">Sound effects</span></h2>' +
+        '<label class="stg__row"><input type="checkbox" data-stg="sound"' + (on ? ' checked' : '') + '> <span>Bật âm thanh khi trả lời đúng, sai và hoàn thành</span></label>' +
+        '<fieldset class="stg__fs"><legend>Kiểu âm thanh</legend>' + Object.keys(P ? P.KINDS : { soft: { vi: 'Nhẹ nhàng' } }).map((k) => '<label class="stg__chip"><input type="radio" name="stg-kind" value="' + k + '" data-stg="kind"' + (k === kind ? ' checked' : '') + '> <span>' + (P ? P.KINDS[k].vi : k) + '</span></label>').join('') + '</fieldset>' +
+        '<label class="stg__range"><span>Âm lượng: <output data-stg-out="vol">' + vol + '%</output></span><input type="range" min="0" max="100" step="5" value="' + vol + '" data-stg="vol"></label>' +
+        '<p><button type="button" class="btn btn--primary" data-stg-test="sfx">▶ Nghe thử</button></p></section>';
+    } else if (tab === 'giong-doc') {
+      const vs = Speech.voices ? Speech.voices() : [], chosen = P ? P.voiceName() : '', rate = P ? P.rateMul() : 1;
+      const opt = (v) => '<option value="' + esc(v.name) + '"' + (v.name === chosen ? ' selected' : '') + '>' + esc(v.name.replace(/^Microsoft\s+/i, '')) + ' (' + esc(v.lang) + ')</option>';
+      body = '<section class="adm__box stg"><h2 class="hm-sub"><span class="vi">Giọng đọc tiếng Anh</span><span class="en" lang="en">English voice</span></h2>' +
+        '<fieldset class="stg__fs"><legend>Giọng</legend>' +
+        '<label class="stg__chip"><input type="radio" name="stg-acc" value="en-GB" data-stg="accent"' + (state.accent === 'en-GB' ? ' checked' : '') + '> <span>Anh – Anh</span></label>' +
+        '<label class="stg__chip"><input type="radio" name="stg-acc" value="en-US" data-stg="accent"' + (state.accent === 'en-US' ? ' checked' : '') + '> <span>Anh – Mỹ</span></label></fieldset>' +
+        '<label class="stg__sel"><span>Giọng đọc trên máy</span><select data-stg="voice"><option value="">Tự chọn giọng tốt nhất</option>' + vs.map(opt).join('') + '</select></label>' +
+        (Speech.supported ? (vs.length ? '' : '<p class="shp__note">Máy chưa báo danh sách giọng tiếng Anh. Mở lại trang này sau vài giây, hoặc thêm giọng trong cài đặt của máy.</p>') : '<p class="shp__note">Trình duyệt này chưa hỗ trợ đọc thành tiếng. Hãy dùng Chrome, Edge hoặc Safari.</p>') +
+        '<label class="stg__range"><span>Tốc độ đọc: <output data-stg-out="rate">' + String(rate).replace('.', ',') + '×</output></span><input type="range" min="0.5" max="1.5" step="0.1" value="' + rate + '" data-stg="rate"></label>' +
+        '<p class="shp__note">1× là tốc độ bình thường. Chọn 0,7× để nghe rõ từng âm.</p>' +
+        '<p><button type="button" class="btn btn--primary" data-say="Welcome to EduVerse. Let us learn science in English.">▶ Nghe thử</button></p></section>';
+    } else {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      body = '<section class="adm__box stg"><h2 class="hm-sub"><span class="vi">Giao diện</span><span class="en" lang="en">Appearance</span></h2>' +
+        '<fieldset class="stg__fs"><legend>Chế độ màu</legend>' +
+        '<label class="stg__chip"><input type="radio" name="stg-theme" value="light" data-stg="theme"' + (dark ? '' : ' checked') + '> <span>☀️ Sáng</span></label>' +
+        '<label class="stg__chip"><input type="radio" name="stg-theme" value="dark" data-stg="theme"' + (dark ? ' checked' : '') + '> <span>🌙 Tối</span></label></fieldset>' +
+        '<fieldset class="stg__fs"><legend>Cỡ chữ khi đọc sách</legend>' + SCALES.map((x) => '<label class="stg__chip"><input type="radio" name="stg-scale" value="' + x + '" data-stg="scale"' + (state.scale === x ? ' checked' : '') + '> <span>' + Math.round(x * 100) + '%</span></label>').join('') + '</fieldset></section>';
+    }
+    $app.innerHTML = navHTML(null) + '<main id="main" class="shop stgpg"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cài đặt</span></nav></header>' +
+      '<h1 class="lessons__title stt__h"><span class="vi">Cài đặt</span><span class="en" lang="en">Settings</span></h1>' + setTabsHTML(tab) + body + '</main>';
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('input', (e) => {
+    const t = e.target; if (!t.dataset || !t.dataset.stg || !window.Prefs) return;
+    if (t.dataset.stg === 'vol') { window.Prefs.setVol(t.value); const o = $('[data-stg-out="vol"]'); if (o) o.textContent = t.value + '%'; }
+    if (t.dataset.stg === 'rate') { window.Prefs.setRateMul(t.value); const o = $('[data-stg-out="rate"]'); if (o) o.textContent = String(window.Prefs.rateMul()).replace('.', ',') + '×'; }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target; if (!t.dataset || !t.dataset.stg) return;
+    const P = window.Prefs, k = t.dataset.stg;
+    if (k === 'sound' && P) { P.setSound(t.checked); $$('[data-sfx]').forEach((x) => { x.textContent = t.checked ? '🔊' : '🔇'; x.setAttribute('aria-pressed', String(t.checked)); }); toast(t.checked ? 'Đã bật âm thanh.' : 'Đã tắt âm thanh.'); }
+    else if (k === 'kind' && P) { P.setKind(t.value); P.test(); }
+    else if (k === 'vol' && P) P.test();
+    else if (k === 'voice' && P) { P.setVoiceName(t.value); toast(t.value ? 'Giọng đọc: ' + t.value.replace(/^Microsoft\s+/i, '') + '.' : 'Tự chọn giọng tốt nhất.'); }
+    else if (k === 'accent') { setAccent(t.value); if (P) P.setVoiceName(''); const sel = $('[data-stg="voice"]'); if (sel) sel.value = ''; }
+    else if (k === 'theme') { const dark = t.value === 'dark'; document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); try { window.localStorage.setItem('eduverse_theme', dark ? 'dark' : 'light'); } catch (er) { /* bỏ qua */ } }
+    else if (k === 'scale') { state.scale = Number(t.value); store.set('scale', state.scale); document.documentElement.style.setProperty('--scale', String(state.scale)); toast('Cỡ chữ: ' + Math.round(state.scale * 100) + '%.'); }
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-stg-test="sfx"]'); if (!b) return;
+    if (!window.Prefs || !window.Prefs.test()) toast('Âm thanh đang tắt hoặc máy chặn phát âm thanh.');
+  });
+
   function renderTeacherAssign() {
     setView('lessons', 'Giao bài | EduVerse');
     const c = window.Classroom && window.Classroom.page(null);
@@ -1124,10 +1196,10 @@
     setView('lessons', 'Xếp hạng | EduVerse');
     const C = window.Coins, me = window.Auth && window.Auth.user && window.Auth.user();
     const mine = (u) => !!(me && (u.nick === me.username || u.nick === me.nick || u.nick === me.name));
-    const TABS = [['xp', '⭐', 'XP'], ['like', '❤️', 'Yêu thích'], ['mat', '📚', 'Đóng góp']];
+    const TABS = [['xp', '⭐', 'XP']];   /* 23/12: bỏ bảng Yêu thích và Đóng góp */
     let cur = 'xp', data = null;
     $app.innerHTML = navHTML(null) + '<main id="main" class="home rkpg"><h1 class="hm-h"><span class="vi">Xếp hạng</span></h1>' +
-      '<div class="rkpg__tabs" role="tablist">' + TABS.map((t) => '<button type="button" role="tab" class="rkpg__t' + (t[0] === cur ? ' is-on' : '') + '" data-rk="' + t[0] + '">' + t[1] + ' ' + t[2] + '</button>').join('') + '</div>' +
+      '<div class="rkpg__tabs" role="tablist" hidden>' + TABS.map((t) => '<button type="button" role="tab" class="rkpg__t' + (t[0] === cur ? ' is-on' : '') + '" data-rk="' + t[0] + '">' + t[1] + ' ' + t[2] + '</button>').join('') + '</div>' +
       '<p class="rkpg__d" data-rkd></p><ol class="rk rk--plates rk--big" data-rkl><li class="rk__empty">Đang tải…</li></ol></main>';
     const paint = () => {
       const list = $('[data-rkl]'), d = $('[data-rkd]');
@@ -1493,7 +1565,7 @@
     if (parts[0] === 'nguon-hoc-lieu' && window.Sources) { setView('lessons', 'Nguồn học liệu | EduVerse'); window.Sources.render(parts, { app: $app, nav: navHTML }); return; }
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
-    if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
+    if (parts[0] === 'tai-khoan' || parts[0] === 'cai-dat') { renderSettings(parts[1] || 'ho-so'); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
@@ -1653,7 +1725,7 @@
       ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
       ['🗣️', 'Giao tiếp', '#/giao-tiep', /giao-tiep/.test(h)],
       ['🏆', 'Xếp hạng', '#/xep-hang', /xep-hang/.test(h)],
-      ['🙂', 'Tôi', '#/tai-khoan', /tai-khoan/.test(h)]   /* Cửa hàng nằm trong menu bên và trang Tôi, không chiếm chỗ của Tôi */
+      ['🙂', 'Tôi', '#/cai-dat', /tai-khoan|cai-dat/.test(h)]   /* Cửa hàng nằm trong menu bên và trang Tôi, không chiếm chỗ của Tôi */
     ];
     bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
   }
@@ -1676,6 +1748,7 @@
 
   /* Thanh điều hướng bên trái (máy tính / máy tính bảng): hiện bằng CSS khi màn hình đủ rộng. */
   const SI = {
+    gear: 'M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z',
     home: 'M12 3 3 11h2v9h5v-6h4v6h5v-9h2z', bolt: 'M13 2 4 14h6l-1 8 9-12h-6z', bars: 'M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z',
     user: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z', book: 'M4 4h7v16H4zm9 0h7v16h-7z',
     talk: 'M4 5h9v2h-3.200c.6 1.800 1.700 3.300 3.200 4.500l-1 1.500C10.200 11.700 9 10.100 8.400 8.500 7.700 10.200 6.500 11.700 4.800 13L3.800 11.500C5.300 10.300 6.500 8.800 7 7H4zM16 10h2l4 11h-2.200l-.9-2.600h-4L14 21h-2.200zm-.4 6.400h2.800L17 12.300z', msg: 'M12 3C6.500 3 2 6.600 2 11c0 2.400 1.300 4.500 3.400 6L4.500 21l4.200-2.100c1 .2 2.100.3 3.300.3 5.500 0 10-3.600 10-8s-4.500-8.200-10-8.200z', trophy: 'M6 3h12v3h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15.900V18h3v3H8v-3h3v-2.100A5 5 0 0 1 7.300 13H7a4 4 0 0 1-4-4V6h3z', pen: 'M4 20l1-5L16 4l4 4L9 19zM15 5l4 4', chat: 'M3 4h18v12H9l-5 4v-4H3z', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.6-7 4v3h14v-3c0-2.4-3.7-4-7-4zm9 1c-.5 0-1 .1-1.500.2 1.500 1 2.500 2.200 2.500 3.800V20h4v-2.500c0-1.800-2.500-3.500-5-3.500z',
@@ -1695,7 +1768,7 @@
       ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
       ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan|so-tu/], ['talk', 'Giao tiếp', '#/giao-tiep', /giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
       ['msg', 'Tin nhắn', '#/nhan-tin', /nhan-tin/, 'fr-badge'], ['users', 'Bạn bè', '#/ban-be', /ban-be|nguoi-dung/, 'fr-req'], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['trophy', 'Thành tích', '#/cua-hang/thanh-tich', /cua-hang\/thanh-tich/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang(?!\/thanh-tich)/],
-      ['user', 'Hồ sơ', '#/tai-khoan', /tai-khoan/]
+      ['gear', 'Cài đặt', '#/cai-dat', /tai-khoan|cai-dat/]   /* Hồ sơ nằm trong Cài đặt (tab đầu tiên) */
     ];
     /* Thanh bên chỉ giữ việc chính; bỏ Luyện tập, Thử thách, Nhóm học, Bạn bè, Tin nhắn, Diễn đàn, Cửa hàng. */
     for (let i = T.length - 1; i >= 0; i--) if (/^#\/(lop-9\/luyen-tap|cuoc-thi|nhom)$/.test(T[i][2]) || (OFF.social && /^#\/(dien-dan|nhan-tin|ban-be)$/.test(T[i][2])) || (OFF.shop && T[i][2] === '#/cua-hang')) T.splice(i, 1);
