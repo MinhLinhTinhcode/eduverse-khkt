@@ -40,6 +40,7 @@ async function finish(p, key, L, how) {
   await L.locator('[data-act="go3"]').click();
   await L.locator('input[name="' + id + '-law"][value="' + await p.evaluate((id) => window.LabKit.specs[id].law.answer, id) + '"]').check();
   await L.locator('[data-act="gospeak"]').click();
+  await L.locator('.ilab-sub [data-n="write"]').click();                     /* bước Nói: việc nhỏ "Viết" */
   if (how === 'write') await L.locator('textarea[data-txt="explainText"]').fill('The results show that the pattern is clear.');
   await L.locator('[data-act="gocheck"]').click();
   for (let i = 0; i < 3; i++) {
@@ -88,7 +89,11 @@ async function finish(p, key, L, how) {
 
 /* ---------- 3. Bậc 1, cảm ứng, TỪ CHỐI micro → vẫn học trọn bài bằng cách viết ---------- */
 {
-  const deny = () => { if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); };
+  /* Micro bị chặn: cả ghi âm lẫn nhận dạng giọng nói đều báo not-allowed */
+  const deny = () => {
+    if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('denied', 'NotAllowedError'));
+    window.SpeechRecognition = function () { const r = this; r.start = () => setTimeout(() => r.onerror && r.onerror({ error: 'not-allowed' }), 30); r.stop = () => {}; };
+  };
   const p = await page({ hasTouch: true, isMobile: true }, deny);
   const L = await open(p, 'ohm', 1);
   await L.locator('.ilab-opt').first().tap();
@@ -104,10 +109,14 @@ async function finish(p, key, L, how) {
   ok(/chưa khớp số liệu/.test(await L.innerText()), 'Ghép câu sai với số liệu thì được nhắc xem lại đồ thị');
   await L.locator('select[data-frame="c"]').selectOption('increases');
   ok(/When the voltage increases, the current increases\./.test(await L.innerText()) && !/chưa khớp số liệu/.test(await L.innerText()), 'Ghép câu đúng: "When the voltage increases, the current increases."');
-  await L.locator('[data-micok]').check();
-  await L.locator('[data-act="recstart"]').tap(); await p.waitForTimeout(400);
+  ok(await L.locator('textarea[data-txt="explainText"]').count() === 0 && await L.locator('[data-sc-say], [data-act="recstart"]').count() === 0, 'Bước Nói: màn Ghép câu chỉ có việc ghép câu');
+  await L.locator('[data-act="sub"][data-n="say"]').last().tap();
+  ok(await L.locator('[data-sc-say]').isDisabled() && /đồng ý/.test(await L.innerText()), 'Màn Nói: phải đồng ý trước khi dùng nhận dạng giọng nói');
+  await L.locator('[data-sc-ok]').check();
+  await L.locator('[data-sc-say]').tap(); await p.waitForTimeout(400);
   const t = await L.innerText();
-  ok(/Không dùng được micro/.test(t) && /viết câu kết luận/.test(t), 'Từ chối micro: báo rõ và chỉ cách học bằng cách viết');
+  ok(/Micro đang bị chặn/.test(t), 'Từ chối micro: báo rõ lí do', t.match(/Micro[^.]*\./) && t.match(/Micro[^.]*\./)[0]);
+  await L.locator('[data-act="sub"][data-n="write"]').last().tap();
   await L.locator('textarea[data-txt="explainText"]').fill('The results show that the current is directly proportional to the voltage.');
   await L.locator('[data-act="gocheck"]').tap();
   for (let i = 0; i < 3; i++) { const right = await p.evaluate((i) => window.LabKit.specs['inq-ohm'].clil.errors[i].right, i); await pick(L, 'input[data-fix="' + i + '"][value="' + right + '"]'); }
@@ -126,7 +135,7 @@ async function finish(p, key, L, how) {
 
 /* ---------- 4. Bậc 4, có micro (giả lập): ghi âm → nghe lại cạnh mẫu → tự đánh giá ---------- */
 {
-  const p = await page({ viewport: { width: 1280, height: 900 } });
+  const p = await page({ viewport: { width: 1280, height: 900 } }, () => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; });   /* trình duyệt không nhận dạng được → ghi âm tự so */
   const L = await open(p, 'tir', 4);
   await L.locator('.ilab-opt').first().click(); await L.locator('[data-act="gowords"]').click();
   ok(!(await L.locator('.ilab-wvi').count()), 'Bậc 4: thẻ từ khoá ẩn nghĩa Việt');
@@ -134,6 +143,7 @@ async function finish(p, key, L, how) {
   for (const v of [20, 30, 60]) { await L.locator('input.ilab-num[data-k="i"]').fill(String(v)); await L.locator('input.ilab-num[data-k="i"]').press('Tab'); await L.locator('[data-act="rec"]').click(); }
   await L.locator('[data-act="go3"]').click(); await L.locator('input[name="inq-tir-law"][value="both"]').check();
   await L.locator('[data-act="gospeak"]').click();
+  await L.locator('.ilab-sub [data-n="say"]').click();
   ok(!/[ăâđêôơư]/i.test(await L.locator('.ilab-q').innerText()), 'Bậc 4: màn Nói chỉ có tiếng Anh');
   await L.locator('[data-micok]').check();
   await L.locator('[data-act="recstart"]').click(); await p.waitForTimeout(1500);
@@ -170,7 +180,9 @@ async function finish(p, key, L, how) {
   const L = await open(p, 'ser', 1);
   await finish(p, 'ser', L, 'write');
   await L.locator('.ilab-steps [data-act="step"][data-n="5"]').click();
+  await L.locator('.ilab-sub [data-n="say"]').click();
   await L.locator('.ilab-pron summary').click();
+  await L.locator('details.ilab-box:not(.ilab-pron) summary').click();
   const items = await L.locator('.ilab-pron li').allInnerTexts();
   ok(items.length === 5 && /Âm cuối/.test(items[0]) && /Cụm phụ âm/.test(items[1]) && /Trọng âm/.test(items[2]) && /-s và -ed/.test(items[3]) && /sh|th|ch/.test(items[4]), 'Gói phát âm: âm cuối, cụm phụ âm, trọng âm, đuôi -s/-ed, âm th/sh/ch', items.length);
   ok(await L.locator('.ilab-models [data-say]').count() >= 3, 'Có ít nhất 3 câu mẫu, mỗi câu có nút nghe');

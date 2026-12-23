@@ -221,7 +221,7 @@
      5. MINH CHỨNG
      ====================================================================== */
   const YEAR_TARGET = 35;
-  const MC = { subj: null };
+  const MC = { subj: null, tab: 'tong-hop' };   /* Minh chứng chia 3 tab, mỗi tab một việc */
   function tlog() { return rd('sgk.tlog', []); }
   function schoolYear(d) { const t = new Date(d); const y = t.getMonth() >= 7 ? t.getFullYear() : t.getFullYear() - 1; return y + '–' + (y + 1); }
   function summary(rows) {
@@ -237,16 +237,16 @@
     if (!MC.subj) MC.subj = (gs.find((g) => g.slug === 'khtn-9') || gs[0] || {}).slug;
     const g = gs.find((x) => x.slug === MC.subj), ls = g ? lessonsOf(g) : [];
     const today = new Date().toISOString().slice(0, 10);
-    app.innerHTML = nav(null) + '<main id="main" class="lessons mcpg">' +
-      '<header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Góc giáo viên</a></nav><h1 class="lessons__title"><span class="vi">Minh chứng</span></h1></header>' +
-      '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Năm học ' + yr + '</span></h2>' +
+    const TABS = [['tong-hop', '📊 Tổng hợp'], ['ghi', '✍️ Ghi tiết'], ['shcm', '👥 Sinh hoạt tổ']];
+    const secSum = '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Năm học ' + yr + '</span></h2>' +
       (S.length ? '<ul class="mc-s">' + S.map((s) => '<li class="mc-row"><p class="mc-k"><b>' + esc(s.cls) + '</b> · ' + esc(s.subj) + '</p>' +
           '<p class="mc-n"><b>' + s.n + '/' + YEAR_TARGET + '</b> tiết dạy bằng tiếng Anh</p><span class="mc-bar" role="progressbar" aria-label="' + esc(s.cls + ' ' + s.subj) + '" aria-valuemin="0" aria-valuemax="' + YEAR_TARGET + '" aria-valuenow="' + s.n + '"><i style="width:' + Math.min(100, Math.round(s.n / YEAR_TARGET * 100)) + '%"></i></span>' +
           '<p class="mc-d">' + s.nLessons + ' bài · ' + s.labs + ' thí nghiệm · ' + s.prod + ' sản phẩm nói/viết</p></li>').join('') + '</ul>'
         : '<p class="shp__note">Chưa có tiết nào được xác nhận trong năm học này.</p>') +
       '<p class="shp__note">Chỉ tính tiết thầy cô đã xác nhận. Không lưu tên học sinh. Mốc 35 tiết/năm và Tiêu chí 2.1, 2.2 lấy theo Thông tư 94/2026/TT-BGDĐT [CẦN ĐỐI CHIẾU VĂN BẢN].</p>' +
       (cur.length ? '<p><button type="button" class="btn btn--sm" data-mc-csv>⬇ Xuất CSV</button></p>' : '') + '</section>' +
-      '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Ghi một tiết vừa dạy</span></h2><form class="mc-f" data-mc-form autocomplete="off">' +
+      (cur.length ? '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Các tiết đã ghi</span></h2><ul class="mc-l">' + cur.slice().reverse().map((r) => '<li><span>' + esc(r.date) + ' · ' + esc(r.cls) + ' · ' + esc(r.subj) + ' · ' + esc(r.lesson) + ' · ' + r.mode + '</span><button type="button" class="ilab-del" data-mc-del="' + r.id + '" aria-label="Xoá tiết này">✕</button></li>').join('') + '</ul></section>' : '');
+    const secForm = '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Ghi một tiết vừa dạy</span></h2><form class="mc-f" data-mc-form autocomplete="off">' +
       '<label class="stg__sel"><span>Lớp</span><input name="cls" maxlength="12" required placeholder="Ví dụ: 9A" pattern="[0-9A-Za-zÀ-ỹ .\\-]{1,12}"></label>' +
       '<label class="stg__sel"><span>Môn</span><select name="subj" data-mc-subj>' + gs.map((x) => '<option value="' + x.slug + '"' + (x.slug === MC.subj ? ' selected' : '') + '>' + esc(x.subject) + '</option>').join('') + '</select></label>' +
       '<label class="stg__sel"><span>Bài</span><select name="key">' + ls.map((l) => '<option value="' + esc(l.content) + '">Bài ' + esc(l.number) + '. ' + esc(l.vi) + '</option>').join('') + '</select></label>' +
@@ -255,9 +255,12 @@
       '<label class="stg__sel"><span>Số thí nghiệm đã làm</span><input type="number" name="labs" min="0" max="20" value="0" inputmode="numeric"></label>' +
       '<label class="stg__sel"><span>Số sản phẩm nói/viết tiếng Anh của lớp</span><input type="number" name="prod" min="0" max="60" value="0" inputmode="numeric"></label>' +
       '<label class="stg__row"><input type="checkbox" name="ok" required> <span>Tôi xác nhận đã dạy tiết này có dùng tiếng Anh.</span></label>' +
-      '<p class="ilab-warn" data-mc-msg role="status"></p><button type="submit" class="btn btn--primary">Lưu tiết</button></form></section>' +
-      (cur.length ? '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Các tiết đã ghi</span></h2><ul class="mc-l">' + cur.slice().reverse().map((r) => '<li><span>' + esc(r.date) + ' · ' + esc(r.cls) + ' · ' + esc(r.subj) + ' · ' + esc(r.lesson) + ' · ' + r.mode + '</span><button type="button" class="ilab-del" data-mc-del="' + r.id + '" aria-label="Xoá tiết này">✕</button></li>').join('') + '</ul></section>' : '') +
-      '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Câu mẫu sinh hoạt tổ chuyên môn</span><span class="en" lang="en">Team meeting phrases</span></h2><ul class="nn-list">' + SHCM.map((it) => card({ en: it[0], vi: it[1], lv: it[2] })).join('') + '</ul></section></main>';
+      '<p class="ilab-warn" data-mc-msg role="status"></p><button type="submit" class="btn btn--primary">Lưu tiết</button></form></section>';
+    const secShcm = '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Câu mẫu sinh hoạt tổ chuyên môn</span><span class="en" lang="en">Team meeting phrases</span></h2><ul class="nn-list">' + SHCM.map((it) => card({ en: it[0], vi: it[1], lv: it[2] })).join('') + '</ul></section>';
+    app.innerHTML = nav(null) + '<main id="main" class="lessons mcpg">' +
+      '<header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Góc giáo viên</a></nav><h1 class="lessons__title"><span class="vi">Minh chứng</span></h1></header>' +
+      '<nav class="mct" aria-label="Phần của Minh chứng">' + TABS.map((t) => '<button type="button" class="nn-lvb" data-mc-tab="' + t[0] + '" aria-pressed="' + (MC.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</nav>' +
+      (MC.tab === 'ghi' ? secForm : MC.tab === 'shcm' ? secShcm : secSum) + '</main>';
   }
   function csvOf(rows) {
     const c = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
@@ -304,6 +307,7 @@
     const sh = t.closest('[data-show]'); if (sh) { openShow(sh.dataset.show); return; }
     if (t.closest('[data-pres-close]')) { closeShow(); return; }
     if (t.closest('[data-mc-csv]')) { const yr = schoolYear(Date.now()); const blob = new Blob([csvOf(tlog().filter((r) => r.year === yr))], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'minh-chung-tieng-anh-' + yr + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); return; }
+    const mt = t.closest('[data-mc-tab]'); if (mt) { MC.tab = mt.dataset.mcTab; window.dispatchEvent(new HashChangeEvent('hashchange')); return; }
     const del = t.closest('[data-mc-del]'); if (del) { if (window.confirm && !window.confirm('Xoá tiết này khỏi minh chứng?')) return; wr('sgk.tlog', tlog().filter((r) => r.id !== del.dataset.mcDel)); window.dispatchEvent(new HashChangeEvent('hashchange')); }
   });
   document.addEventListener('change', (e) => {
@@ -325,7 +329,7 @@
     const g = grades().find((x) => x.slug === v('subj')), L = D.lessons[v('key')];
     const mode = (f.querySelector('input[name="mode"]:checked') || {}).value || 'M1';
     const row = { id: Date.now().toString(36), cls, subj: g ? g.subject : v('subj'), key: v('key'), lesson: L ? 'Bài ' + L.number : v('key'), date: v('date'), year: schoolYear(v('date')), mode, labs: Math.max(0, Math.min(20, Number(v('labs')) | 0)), prod: Math.max(0, Math.min(60, Number(v('prod')) | 0)), ok: true };
-    const rows = tlog(); rows.push(row); wr('sgk.tlog', rows);
+    const rows = tlog(); rows.push(row); wr('sgk.tlog', rows); MC.tab = 'tong-hop';
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pres) { e.stopPropagation(); closeShow(); } }, true);

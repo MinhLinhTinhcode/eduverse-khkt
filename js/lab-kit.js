@@ -276,49 +276,54 @@
       const out = F.parts.map((x) => { if (typeof x === 'string') return x; const v = S.frame[x.k]; if (!v) ok = false; return v; });
       return ok ? out.join(' ').replace(/\s+([,.])/g, '$1') : '';
     }
+    /* Bước 5 chia 3 việc nhỏ, mỗi lúc một việc: Ghép câu → Nói (máy kiểm tra từ nào nghe rõ) → Viết (thay cho nói). */
     function stepSpeak() {
-      const W = C.frame;
-      const sel = (x) => '<select data-frame="' + x.k + '" aria-label="' + esc(x.label || 'Chọn từ') + '"><option value="">…</option>' + x.opts.map((o) => '<option' + (S.frame[x.k] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+      const W = C.frame, SCk = window.SpeakCheck;
+      const sub = S.sub || (W ? 'build' : 'say');
+      const subs = [['build', 'Ghép câu', 'Build'], ['say', 'Nói', 'Say'], ['write', 'Viết', 'Write']].filter((x) => x[0] !== 'build' || W);
+      const nav = '<div class="ilab-sub" role="group" aria-label="' + esc('Việc nhỏ của bước Nói') + '">' + subs.map((x, k) => '<button type="button" data-act="sub" data-n="' + x[0] + '" aria-pressed="' + (sub === x[0]) + '"><b>' + (k + 1) + '</b> ' + t1(x[1], x[2]) + '</button>').join('') + '</div>';
       const built = frameSentence();
-      const fits = built && W.check ? W.check(S.frame, S.rows) : true;
-      const builder = W ? '<section class="ilab-box"><h4>' + t1('1. Ghép câu từ số liệu của em', '1. Build a sentence from your data') + '</h4>' +
-        '<p class="ilab-builder" lang="en">' + W.parts.map((x) => (typeof x === 'string' ? esc(x) : sel(x))).join(' ') + '</p>' +
-        (built ? '<p class="ilab-built"><b lang="en">' + esc(built) + '</b> <button type="button" class="say ilab-say" data-say="' + esc(built) + '" aria-label="Nghe câu em vừa ghép">🔊</button>' +
-          (fits ? '' : '<br><small class="ilab-warn">' + T('Câu này chưa khớp số liệu của em. Xem lại đồ thị hoặc bảng.', 'This does not match your data. Check the graph or table.') + '</small>') + '</p>' : '') + '</section>' : '';
-      const models = (C.model || []).map((m) => '<li><span lang="en">' + esc(m) + '</span> <button type="button" class="say ilab-say" data-say="' + esc(m) + '" aria-label="' + esc('Nghe câu mẫu: ' + m) + '">🔊</button></li>').join('');
-      const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-      const mic = '<section class="ilab-box"><h4>' + t1('3. Ghi âm và so sánh', '3. Record and compare') + '</h4>' +
-        (canRec ? '<label class="ilab-chk"><input type="checkbox" data-micok' + (S.micOk ? ' checked' : '') + '> ' + t1('Em đồng ý dùng micro. Bản ghi chỉ nằm trên máy này, không tải lên mạng.', 'I agree to use the microphone. The recording stays on this device.') + '</label>' +
-          '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="recstart"' + (S.micOk && !rec ? '' : ' disabled') + '>🎙 ' + t1('Ghi âm', 'Record') + '</button>' +
-          '<button type="button" class="btn" data-act="recstop"' + (rec ? '' : ' disabled') + '>⏹ ' + t1('Dừng', 'Stop') + '</button></div>' +
-          (rec ? '<p class="ilab-hint" role="status">' + t1('Đang ghi… đọc to câu kết luận.', 'Recording… say your conclusion.') + '</p>' : '') +
-          (recUrl ? '<div class="ilab-cmp2"><div><p class="ilab-cl">' + t1('Câu mẫu', 'Model') + '</p><button type="button" class="btn btn--sm" data-say="' + esc((C.model || [])[0] || '') + '">🔊 ' + t1('Nghe mẫu', 'Play model') + '</button></div>' +
-            '<div><p class="ilab-cl">' + t1('Bản ghi của em', 'Your recording') + '</p><audio controls src="' + recUrl + '"></audio></div></div>' : '')
-          : '') +
-        (recErr || !canRec ? '<p class="ilab-warn" role="status">' + (recErr || T('Máy này không ghi âm được trong trình duyệt.', 'This browser cannot record audio.')) + ' ' + T('Em vẫn học được: hãy viết câu kết luận ở ô bên dưới.', 'You can still learn: write your conclusion below.') + '</p>' : '') + asrHTML() + '</section>';
-      const selfQ = [['k', 'Em nói rõ các từ khoá', 'I said the key words clearly'], ['s', 'Em nói đủ câu (có chủ ngữ, động từ)', 'I said full sentences (subject + verb)'], ['f', 'Em nói trôi chảy, ít ngập ngừng', 'I spoke smoothly']];
-      const self = (S.spoke || recUrl) ? '<section class="ilab-box"><h4>' + t1('4. Tự đánh giá', '4. Check yourself') + '</h4>' + selfQ.map((q) =>
-        '<fieldset class="ilab-self"><legend>' + T(q[1], q[2]) + '</legend>' + [1, 2, 3].map((v) => '<label class="ilab-chip"><input type="radio" name="' + spec.id + '-self-' + q[0] + '" data-self="' + q[0] + '" value="' + v + '"' + (S.self[q[0]] === v ? ' checked' : '') + '><span>' + ['', t1('Chưa', 'Not yet'), t1('Gần được', 'Almost'), t1('Tốt', 'Good')][v] + '</span></label>').join('') + '</fieldset>').join('') + '</section>' : '';
-      const pron = (C.pron || []).length ? '<details class="ilab-box ilab-pron"><summary>' + t1('Mẹo phát âm cho người Việt', 'Pronunciation tips') + '</summary><ul>' + C.pron.map((x) =>
-        '<li><b>' + esc(x.vi) + '</b> ' + x.words.map((w) => '<button type="button" class="ilab-pw" data-say="' + esc(w.replace(/[\/·]/g, '').toLowerCase()) + '" lang="en">' + esc(w) + ' 🔊</button>').join(' ') + (x.tip ? '<br><small>' + esc(x.tip) + '</small>' : '') + '</li>').join('') + '</ul></details>' : '';
-      return '<div class="ilab-panel" data-panel="5">' +
-        '<p class="ilab-q">' + T('Nói hoặc viết kết luận bằng tiếng Anh. Không chấm ngữ pháp vào điểm môn học.', 'Say or write your conclusion in English. Grammar does not change your science score.', 'b') + '</p>' +
-        builder +
-        '<section class="ilab-box"><h4>' + t1('2. Nghe câu mẫu', '2. Listen to the model') + '</h4><ul class="ilab-models">' + models + '</ul></section>' +
-        mic + self + pron +
-        '<label class="ilab-frame ilab-box"><span>' + T('Viết câu kết luận (thay cho nói nếu không dùng được micro):', 'Write your conclusion (instead of speaking if you cannot use a microphone):') + ' <i lang="en">The results show that …</i></span>' +
-        '<textarea rows="3" data-txt="explainText" lang="en" placeholder="The results show that …">' + esc(S.explainText) + '</textarea></label>' +
-        '<div class="ilab-nav"><button type="button" class="btn" data-act="step" data-n="4">← ' + t1('Rút quy luật', 'Pattern') + '</button><button type="button" class="btn btn--primary" data-act="gocheck">' + t1('Kiểm tra nhanh', 'Quick check') + ' →</button></div></div>';
+      let body = '';
+      if (sub === 'build') {
+        const sel = (x) => '<select data-frame="' + x.k + '" aria-label="' + esc(x.label || 'Chọn từ') + '"><option value="">…</option>' + x.opts.map((o) => '<option' + (S.frame[x.k] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+        const fits = built && W.check ? W.check(S.frame, S.rows) : true;
+        body = '<p class="ilab-q">' + T('Ghép một câu nói về kết quả của em.', 'Build a sentence about your results.', 'b') + '</p>' +
+          '<p class="ilab-builder" lang="en">' + W.parts.map((x) => (typeof x === 'string' ? esc(x) : sel(x))).join(' ') + '</p>' +
+          (built ? '<p class="ilab-built"><b lang="en">' + esc(built) + '</b>' + (fits ? '' : '<br><small class="ilab-warn">' + T('Câu này chưa khớp số liệu của em. Xem lại đồ thị hoặc bảng.', 'This does not match your data. Check the graph or table.') + '</small>') + '</p>' : '') +
+          '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="sub" data-n="say"' + (built ? '' : ' disabled') + '>' + t1('Nói câu này', 'Say this sentence') + ' →</button></div>';
+      } else if (sub === 'say') {
+        const target = built || (C.model || [])[0] || '';
+        const canSC = SCk && SCk.supported(), ok = SCk && SCk.consent();
+        const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        body = '<p class="ilab-q">' + T('Nghe mẫu, rồi bấm micro và nói to câu này.', 'Listen, then press the microphone and say this sentence.', 'b') + '</p>' +
+          '<p class="ilab-say-t" lang="en">' + esc(target) + '</p>' +
+          '<div class="ilab-nav"><button type="button" class="btn" data-say="' + esc(target) + '" data-rate="0.6">🐢 ' + t1('Mẫu chậm', 'Slow') + '</button><button type="button" class="btn" data-say="' + esc(target) + '" data-rate="0.9">🔊 ' + t1('Nghe mẫu', 'Listen') + '</button></div>' +
+          (canSC
+            ? (ok || S.scLocal ? '' : SCk.consentHTML()) +
+              '<button type="button" class="btn btn--primary ilab-mic" data-sc-say data-sc-target="' + esc(target) + '"' + (ok || S.scLocal ? '' : ' disabled') + '>🎙 ' + t1('Bấm rồi nói', 'Press and speak') + '</button>' +
+              '<div class="ln-out" data-sc-out aria-live="polite">' + (S.sayRes && S.sayRes.target === target ? SCk.resultHTML(S.sayRes.r) : '') + '</div>'
+            : (canRec ? '<p class="ilab-hint">' + T('Trình duyệt này chưa nhận dạng giọng nói. Em ghi âm rồi tự so với mẫu.', 'This browser cannot recognise speech. Record yourself and compare.') + '</p>' +
+                '<label class="ilab-chk"><input type="checkbox" data-micok' + (S.micOk ? ' checked' : '') + '> ' + t1('Em đồng ý dùng micro. Bản ghi chỉ nằm trên máy này.', 'I agree to use the microphone. The recording stays on this device.') + '</label>' +
+                '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="recstart"' + (S.micOk && !rec ? '' : ' disabled') + '>🎙 ' + t1('Ghi âm', 'Record') + '</button><button type="button" class="btn" data-act="recstop"' + (rec ? '' : ' disabled') + '>⏹ ' + t1('Dừng', 'Stop') + '</button></div>' +
+                (recUrl ? '<div class="ilab-cmp2"><div><p class="ilab-cl">' + t1('Câu mẫu', 'Model') + '</p><button type="button" class="btn btn--sm" data-say="' + esc(target) + '">🔊 ' + t1('Nghe mẫu', 'Play model') + '</button></div><div><p class="ilab-cl">' + t1('Bản ghi của em', 'Your recording') + '</p><audio controls src="' + recUrl + '"></audio></div></div>' : '')
+              : '')) +
+          (recErr ? '<p class="ilab-warn" role="status">' + recErr + ' ' + T('Em vẫn học được: hãy viết câu kết luận.', 'You can still learn: write your conclusion.') + '</p>' : '') +
+          (S.spoke ? selfHTML() : '') +
+          ((C.pron || []).length ? '<details class="ilab-box ilab-pron"><summary>' + t1('Mẹo phát âm cho người Việt', 'Pronunciation tips') + '</summary><ul>' + C.pron.map((x) =>
+            '<li><b>' + esc(x.vi) + '</b> ' + x.words.map((w) => '<button type="button" class="ilab-pw" data-say="' + esc(w.replace(/[\/·]/g, '').toLowerCase()) + '" lang="en">' + esc(w) + ' 🔊</button>').join(' ') + (x.tip ? '<br><small>' + esc(x.tip) + '</small>' : '') + '</li>').join('') + '</ul></details>' : '') +
+          ((C.model || []).length > 1 ? '<details class="ilab-box"><summary>' + t1('Câu mẫu khác', 'More model sentences') + '</summary><ul class="ilab-models">' + C.model.map((m) => '<li><span lang="en">' + esc(m) + '</span> <button type="button" class="say ilab-say" data-say="' + esc(m) + '" aria-label="' + esc('Nghe câu mẫu: ' + m) + '">🔊</button></li>').join('') + '</ul></details>' : '') +
+          '<div class="ilab-nav"><button type="button" class="btn" data-act="sub" data-n="write">' + t1('Viết thay cho nói', 'Write instead') + '</button><button type="button" class="btn btn--primary" data-act="gocheck">' + t1('Kiểm tra nhanh', 'Quick check') + ' →</button></div>';
+      } else {
+        body = '<label class="ilab-frame"><span>' + T('Viết câu kết luận bằng tiếng Anh (không chấm ngữ pháp):', 'Write your conclusion in English (grammar is not marked):') + ' <i lang="en">The results show that …</i></span>' +
+          '<textarea rows="4" data-txt="explainText" lang="en" placeholder="The results show that …">' + esc(S.explainText) + '</textarea></label>' +
+          '<div class="ilab-nav"><button type="button" class="btn btn--primary" data-act="gocheck">' + t1('Kiểm tra nhanh', 'Quick check') + ' →</button></div>';
+      }
+      return '<div class="ilab-panel" data-panel="5">' + nav + body + '</div>';
     }
-    function asrHTML() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return '';
-      const heard = S.asr ? (C.terms || []).filter((t) => S.asr.toLowerCase().indexOf(t.en.toLowerCase()) >= 0).map((t) => t.en) : [];
-      return '<details class="ilab-asr"' + (S.asrOn ? ' open' : '') + '><summary>' + t1('Tuỳ chọn: thử nhận dạng giọng nói', 'Option: try speech recognition') + '</summary>' +
-        '<p class="ilab-hint">' + T('Trình duyệt có thể gửi giọng nói lên máy chủ của hãng để nhận dạng. Chỉ bật khi em và thầy cô đồng ý. Kết quả không dùng để chấm điểm.', 'The browser may send your voice to its company server. Turn it on only if you and your teacher agree. It is not used for marks.') + '</p>' +
-        '<label class="ilab-chk"><input type="checkbox" data-asrok' + (S.asrOn ? ' checked' : '') + '> ' + t1('Đồng ý thử nhận dạng', 'I agree to try it') + '</label>' +
-        '<div class="ilab-nav"><button type="button" class="btn btn--sm" data-act="asr"' + (S.asrOn ? '' : ' disabled') + '>🗣 ' + t1('Nói để nhận dạng', 'Speak now') + '</button></div>' +
-        (S.asr ? '<p lang="en">“' + esc(S.asr) + '”</p><p class="ilab-hint">' + t1('Từ khoá nghe được: ', 'Key words heard: ') + (heard.length ? heard.map(esc).join(', ') : '—') + '</p>' : '') + '</details>';
+    function selfHTML() {
+      const selfQ = [['k', 'Em nói rõ các từ khoá', 'I said the key words clearly'], ['s', 'Em nói đủ câu (có chủ ngữ, động từ)', 'I said full sentences (subject + verb)'], ['f', 'Em nói trôi chảy, ít ngập ngừng', 'I spoke smoothly']];
+      return '<section class="ilab-box"><h4>' + t1('Tự đánh giá', 'Check yourself') + '</h4>' + selfQ.map((q) =>
+        '<fieldset class="ilab-self"><legend>' + T(q[1], q[2]) + '</legend>' + [1, 2, 3].map((v) => '<label class="ilab-chip"><input type="radio" name="' + spec.id + '-self-' + q[0] + '" data-self="' + q[0] + '" value="' + v + '"' + (S.self[q[0]] === v ? ' checked' : '') + '><span>' + ['', t1('Chưa', 'Not yet'), t1('Gần được', 'Almost'), t1('Tốt', 'Good')][v] + '</span></label>').join('') + '</fieldset>').join('') + '</section>';
     }
 
     /* ---------- BƯỚC 6: KIỂM TRA NHANH (lỗi thường gặp) + điểm môn học và mức tiến bộ tiếng Anh, tách riêng ---------- */
@@ -424,16 +429,6 @@
       }).catch(() => { recErr = T('Không dùng được micro (bị từ chối hoặc không có).', 'The microphone is blocked or missing.'); rec = null; render(); });
     }
     function stopRec() { if (rec && rec.state === 'recording') rec.stop(); }
-    function listen() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || !S.asrOn) return;
-      try {
-        const r = new SR(); r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 1;
-        r.onresult = (ev) => { S.asr = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || ''; render(); };
-        r.onerror = () => { S.asr = ''; render(); };
-        r.start();
-      } catch (e) { /* bỏ qua */ }
-    }
-
     const api = {
       mount(target) {
         el = target;
@@ -453,7 +448,7 @@
           else if (a === 'peek') { S.peek = !S.peek; render(); const pb = $('[data-act="peek"]', el); if (pb) pb.focus(); }
           else if (a === 'recstart') startRec();
           else if (a === 'recstop') stopRec();
-          else if (a === 'asr') listen();
+          else if (a === 'sub') { S.sub = b.dataset.n; render(); const nb = $('[data-act="sub"][data-n="' + S.sub + '"]', el); if (nb) nb.focus(); }
           else if (a === 'rec') {
             const res = current(); if (!res.ok) return;
             const row = spec.row(S.setup, res);
@@ -490,6 +485,11 @@
         };
         el.addEventListener('keydown', (e) => { const tr = e.target.closest && e.target.closest('[data-tr]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); } });
         el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onChange);
+        if (window.SpeakCheck) {
+          window.SpeakCheck.bind(el);                                              /* nút micro [data-sc-say] trong bước Nói */
+          el.addEventListener('sc:result', (ev) => { S.spoke = true; S.sayRes = ev.detail; render(); });
+          window.SpeakCheck.localMode('en-US').then((m) => { if (m === 'available') { S.scLocal = true; if (S.step === 5) render(); } });
+        }
         render();
         return api;
       },

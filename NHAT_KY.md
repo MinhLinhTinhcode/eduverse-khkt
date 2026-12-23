@@ -81,3 +81,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** Góc giáo viên 5 việc (`js/teacher.js`): Nói ngay (tìm không dấu, lọc A2/B1/B2, 6 tình huống, câu hay dùng, nghe chậm/thường), Thẻ tiết dạy M1/M2 (in A4, xuất Word, thẻ cặp đôi A/B), Trình chiếu (ẩn đáp án tới khi giáo viên bấm), Giao bài chọn môn trước, Minh chứng (tiết đã xác nhận / 35, không tên học sinh, câu mẫu sinh hoạt tổ). Gỡ trợ lí AI dùng khoá API trên trình duyệt. Chi tiết: `docs/GIAI_DOAN_5.md`.
 - **Kết quả thử:** npm test 45/45; e2e Giai đoạn 5 41/41 (tìm và phát một câu < 10 giây; Nói ngay chạy khi mất mạng); các bộ e2e cũ vẫn đạt.
 - **Chờ duyệt:** mức A2/B1/B2 của câu mới; số hiệu tiêu chí Thông tư 94; có giữ trợ lí AI (chạy qua máy chủ) hay không.
+
+## 23/12/2026 — Luyện nói có micro kiểm tra phát âm; chỉnh "mỗi màn hình một việc"
+
+- **Học sinh quyết định:** thêm tính năng nói vào micro để biết nói có chuẩn không; nhắc lại nguyên tắc mỗi màn hình một việc.
+- **AI hỗ trợ:** `js/speak-check.js` (so khớp từng từ câu mẫu với câu máy nghe được, tô xanh/vàng/đỏ, % "máy nghe được", không chấm điểm cứng; ưu tiên nhận dạng ngay trên máy, nếu phải gửi tới hãng trình duyệt thì hỏi đồng ý); trang `#/luyen-noi` (màn 1 chọn bộ câu, màn 2 một câu) thay "Giao tiếp" trên thanh dưới; bước Nói trong thí nghiệm chia 3 việc nhỏ Ghép câu · Nói · Viết; Minh chứng chia 3 tab; Cài đặt → Giọng đọc có công tắc nhận dạng giọng nói.
+- **Kết quả thử:** npm test 50/50; e2e Luyện nói 21/21 (giả lập bộ nhận dạng); e2e Giai đoạn 2, 3, 5 vẫn đạt.
+- **Chưa thử được:** micro và nhận dạng giọng nói thật (máy thử không có micro); độ chính xác của dịch vụ nhận dạng với giọng học sinh Việt Nam.

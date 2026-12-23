@@ -1,0 +1,32 @@
+/* So khớp câu mẫu với câu máy nghe được (js/speak-check.js). Chạy: npm test */
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { load } from './_load.mjs';
+const SC = load(['js/speak-check.js']).SpeakCheck;
+
+test('Tách từ: bỏ dấu câu, chữ thường, số đếm thành chữ số', () => {
+  assert.equal(SC.words('When the voltage increases, the current increases.').join(' '), 'when the voltage increases the current increases');
+  assert.equal(SC.words("I don't understand!").join(' '), "i don't understand");
+  assert.equal(SC.words('Repeat it three times').join(' '), 'repeat it 3 times');
+  assert.equal(SC.words('').length, 0);
+});
+test('Nghe đúng hết → 100%, "Rất rõ"', () => {
+  const r = SC.compare('The critical angle is 41.8 degrees.', 'the critical angle is 41.8 degrees');
+  assert.equal(r.pct, 100); assert.equal(SC.verdict(r).level, 3);
+});
+test('Thiếu đuôi -s: tính nửa từ, tô vàng; thiếu từ: tô đỏ', () => {
+  const r = SC.compare('When the voltage increases, the current increases.', 'when the voltage increase the current');
+  assert.equal(r.words.find((w) => w.w === 'increases').ok, 'near');
+  assert.equal(r.words[r.words.length - 1].ok, false);
+  assert.ok(r.pct > 60 && r.pct < 100, String(r.pct));
+  assert.equal(SC.verdict(r).level, 2);
+});
+test('Nói sai hết hoặc không nói → mức thấp, không lỗi', () => {
+  assert.equal(SC.compare('Iron displaces copper.', 'hello world').pct, 0);
+  assert.equal(SC.verdict(SC.compare('Iron displaces copper.', 'hello world')).level, 1);
+  assert.equal(SC.verdict(SC.compare('', '')).level, 0);
+});
+test('Thứ tự từ quan trọng; chọn bản nghe khớp nhất trong nhiều bản', () => {
+  assert.ok(SC.compare('magnesium is more reactive than copper', 'copper is more reactive than magnesium').pct < 100);
+  const b = SC.best('Work in pairs.', ['work in peers', 'work in pairs']);
+  assert.equal(b.pct, 100);
+});

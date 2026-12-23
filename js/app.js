@@ -987,7 +987,9 @@
         (Speech.supported ? (vs.length ? '' : '<p class="shp__note">Máy chưa báo danh sách giọng tiếng Anh. Mở lại trang này sau vài giây, hoặc thêm giọng trong cài đặt của máy.</p>') : '<p class="shp__note">Trình duyệt này chưa hỗ trợ đọc thành tiếng. Hãy dùng Chrome, Edge hoặc Safari.</p>') +
         '<label class="stg__range"><span>Tốc độ đọc: <output data-stg-out="rate">' + String(rate).replace('.', ',') + '×</output></span><input type="range" min="0.5" max="1.5" step="0.1" value="' + rate + '" data-stg="rate"></label>' +
         '<p class="shp__note">1× là tốc độ bình thường. Chọn 0,7× để nghe rõ từng âm.</p>' +
-        '<p><button type="button" class="btn btn--primary" data-say="Welcome to EduVerse. Let us learn science in English.">▶ Nghe thử</button></p></section>';
+        '<p><button type="button" class="btn btn--primary" data-say="Welcome to EduVerse. Let us learn science in English.">▶ Nghe thử</button></p>' +
+        '<h2 class="hm-sub"><span class="vi">Nhận dạng giọng nói (Luyện nói)</span></h2>' +
+        '<label class="stg__row"><input type="checkbox" data-stg="asr"' + (window.SpeakCheck && window.SpeakCheck.consent() ? ' checked' : '') + '> <span>Cho phép trình duyệt nhận dạng giọng nói để kiểm tra em nói có rõ không. Trên nhiều máy, giọng nói được gửi tới dịch vụ của hãng trình duyệt; EduVerse không ghi âm, không lưu.</span></label></section>';
     } else {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       body = '<section class="adm__box stg"><h2 class="hm-sub"><span class="vi">Giao diện</span><span class="en" lang="en">Appearance</span></h2>' +
@@ -1011,6 +1013,7 @@
     if (k === 'sound' && P) { P.setSound(t.checked); $$('[data-sfx]').forEach((x) => { x.textContent = t.checked ? '🔊' : '🔇'; x.setAttribute('aria-pressed', String(t.checked)); }); toast(t.checked ? 'Đã bật âm thanh.' : 'Đã tắt âm thanh.'); }
     else if (k === 'kind' && P) { P.setKind(t.value); P.test(); }
     else if (k === 'vol' && P) P.test();
+    else if (k === 'asr' && window.SpeakCheck) { window.SpeakCheck.setConsent(t.checked); toast(t.checked ? 'Đã cho phép nhận dạng giọng nói.' : 'Đã tắt nhận dạng giọng nói.'); }
     else if (k === 'voice' && P) { P.setVoiceName(t.value); toast(t.value ? 'Giọng đọc: ' + t.value.replace(/^Microsoft\s+/i, '') + '.' : 'Tự chọn giọng tốt nhất.'); }
     else if (k === 'accent') { setAccent(t.value); if (P) P.setVoiceName(''); const sel = $('[data-stg="voice"]'); if (sel) sel.value = ''; }
     else if (k === 'theme') { const dark = t.value === 'dark'; document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); try { window.localStorage.setItem('eduverse_theme', dark ? 'dark' : 'light'); } catch (er) { /* bỏ qua */ } }
@@ -1549,6 +1552,7 @@
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' || parts[0] === 'cai-dat') { renderSettings(parts[1] || 'ho-so'); return; }
+    if (parts[0] === 'luyen-noi' && window.SpeakPage) { setView('lessons', 'Luyện nói | EduVerse'); window.SpeakPage.render(parts, $app, navHTML); window.scrollTo(0, 0); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
@@ -1708,7 +1712,7 @@
     const h = window.location.hash || '#/';
     const T = [
       ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
-      ['🗣️', 'Giao tiếp', '#/giao-tiep', /giao-tiep/.test(h)],
+      ['🎙️', 'Luyện nói', '#/luyen-noi', /luyen-noi|giao-tiep/.test(h)],
       ['🏆', 'Xếp hạng', '#/xep-hang', /xep-hang/.test(h)],
       ['🙂', 'Tôi', '#/cai-dat', /tai-khoan|cai-dat/.test(h)]   /* Cửa hàng nằm trong menu bên và trang Tôi, không chiếm chỗ của Tôi */
     ];
@@ -1751,7 +1755,7 @@
     const me = (window.Auth && window.Auth.user && window.Auth.user()) || null;
     const T = [
       ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
-      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan|so-tu/], ['talk', 'Giao tiếp', '#/giao-tiep', /giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
+      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan|so-tu/], ['talk', 'Luyện nói', '#/luyen-noi', /luyen-noi|giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
       ['msg', 'Tin nhắn', '#/nhan-tin', /nhan-tin/, 'fr-badge'], ['users', 'Bạn bè', '#/ban-be', /ban-be|nguoi-dung/, 'fr-req'], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['trophy', 'Thành tích', '#/cua-hang/thanh-tich', /cua-hang\/thanh-tich/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang(?!\/thanh-tich)/],
       ['gear', 'Cài đặt', '#/cai-dat', /tai-khoan|cai-dat/]   /* Hồ sơ nằm trong Cài đặt (tab đầu tiên) */
     ];
