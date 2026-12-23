@@ -14,10 +14,10 @@ ok('Thanh dưới: Học, Giao tiếp, Xếp hạng, Tôi', h.tab.join(',')==='H
 ok('Trang Học 360 px không tràn ngang', h.sw===360, ''+h.sw);
 await p.screenshot({path:'/tmp/dev/shots/k3-360-hoc.png'});
 await p.click('a[href="#/khtn-9"]'); await p.waitForTimeout(900);
-const toc=await p.evaluate(()=>({h:location.hash, prac:document.querySelectorAll('.lesson__prac').length, first:(document.querySelector('.lesson__link')||{}).getAttribute?.('href'), ch:document.querySelectorAll('main h2, main h3').length}));
-ok('Bấm sách mở mục lục theo chương, mỗi bài một nút Đọc bài (không có nút Luyện tập)', toc.h==='#/khtn-9'&&toc.prac===0&&/^#\/khtn-9\/bai-\d+$/.test(toc.first), JSON.stringify(toc));
+const toc=await p.evaluate(()=>({h:location.hash, prac:document.querySelectorAll('.lesson__prac').length, topics:document.querySelectorAll('.tpc').length, lessons:document.querySelectorAll('.lsn').length}));
+ok('Bấm sách mở danh sách chủ đề (chưa hiện bài, không có nút Luyện tập)', toc.h==='#/khtn-9'&&toc.prac===0&&toc.topics>=5&&toc.lessons===0, JSON.stringify(toc));
 await p.screenshot({path:'/tmp/dev/shots/k3-360-mucluc.png'});
-const ll=await p.$('.lesson__link >> visible=true'); if(ll) await ll.click(); else { await p.click('summary >> visible=true').catch(()=>{}); await p.waitForTimeout(300); await p.click('.lesson__link >> visible=true'); } await p.waitForTimeout(1200);
+await p.click('a.tpc'); await p.waitForTimeout(500); await p.click('a.lsn'); await p.waitForTimeout(1200);
 const rd=await p.evaluate(()=>({h:location.hash, duo:!!document.querySelector('.duo'), book:!!document.querySelector('.book .page'), warm:!!document.querySelector('.warm'), tabs:[...document.querySelectorAll('.ws__tabs a, .wstab a, [class*="ws__tab"] a')].map(a=>a.textContent.trim().replace(/\s+/g,' ')).slice(0,8)}));
 ok('Bấm bài mở trang đọc sách, không mở bài tập, không có dải khởi động', rd.book&&!rd.duo&&!rd.warm, JSON.stringify(rd));
 // menu trượt

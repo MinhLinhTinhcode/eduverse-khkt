@@ -473,7 +473,6 @@
       (window.Roles ? window.Roles.switcher('compact') : '') +
       '<div class="bar__tools">' +
       '<button type="button" class="btn btn--ghost btn--sm" id="toc-btn" aria-expanded="false" aria-controls="toc" title="Mục lục của bài">' + ICON.list + '<span>Mục lục</span></button>' +
-      '<a class="btn btn--ghost btn--sm" href="#/' + r.path + '/luyen-tap" title="Khởi động, bài tập cuối tiết, bài tập về nhà">' + ICON.check + '<span>Luyện tập</span></a>' +
       '<label class="jump"><span class="sr-only">Chuyển đến trang</span><select id="jump">' + options + '</select></label>' +
       '<button type="button" class="switch" id="toggle-en" role="switch" aria-checked="' + state.showEn + '" title="Ẩn hoặc hiện phần tiếng Anh (phím E)">' +
       '<span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span class="switch__label">Tiếng Anh</span></button>' +
@@ -525,12 +524,11 @@
     $('#flip-info').textContent = 'Trang ' + (a === b ? a : a + '–' + b) + ' / ' + r.content.pages[r.content.pages.length - 1].number;
     $('#flip-prev').disabled = idx === 0;
     const atEnd = idx === r.spreads.length - 1;
-    const canDuo = atEnd && window.Duo && window.Duo.hasQuestions(r.content);
     const nb = $('#flip-next');
-    nb.disabled = atEnd && !canDuo;
-    nb.classList.toggle('btn--go', !!canDuo);
-    const nl = $('span', nb); if (nl) nl.textContent = canDuo ? 'Học nhanh ⚡' : 'Trang sau';
-    nb.setAttribute('aria-label', canDuo ? 'Học nhanh bài này' : 'Trang sau');
+    nb.disabled = false;
+    nb.classList.toggle('btn--go', atEnd);
+    const nl = $('span', nb); if (nl) nl.textContent = atEnd ? 'Luyện tập ✏️' : 'Trang sau';
+    nb.setAttribute('aria-label', atEnd ? 'Đọc xong, sang luyện tập của bài này' : 'Trang sau');
     $('#jump').value = String(idx);
     const fp = $('#flip-prog');
     if (fp) fp.style.width = Math.round(((idx + 1) / r.spreads.length) * 100) + '%';
@@ -578,7 +576,7 @@
     if (!state.hintSeen) { state.hintSeen = true; store.set('hintSeen', true); const h = $('.hint'); if (h) h.remove(); }
     const rr = state.reader;
     if (dir > 0 && rr.idx === rr.spreads.length - 1) {
-      if (window.Duo && window.Duo.hasQuestions(rr.content)) window.Duo.open(rr.grade, rr.meta, (done) => { if (done) window.location.hash = '#/' + rr.grade.slug; });
+      window.location.hash = '#/' + rr.path + '/luyen-tap';      /* đọc xong → luyện tập ngay trong bài */
       return;
     }
     showSpread(rr.idx + dir, dir);
@@ -1144,7 +1142,7 @@
         '<section class="h5-top"><h1 class="hm-h"><span class="vi">Hôm nay học gì nào?</span><span class="en" lang="en">What shall we learn today?</span></h1>' +
           (hero ? '<p class="h5-lab">' + (resume ? 'Đọc tiếp bài đang học' : 'Bắt đầu từ bài đầu tiên') + '</p>' + hero : '') + '</section>' +
         '<section aria-labelledby="subj-h"><h2 id="subj-h" class="hm-sub"><span class="vi">Sách của bạn</span><span class="en" lang="en">Your books</span></h2>' +
-          '<p class="h5-note">Mở sách để xem mục lục theo chương và bài, rồi chọn bài để đọc.</p><ul class="sjs">' + tiles + '</ul></section>' +
+          '<ul class="sjs">' + tiles + '</ul></section>' +
         '<footer class="foot"><p>EduVerse là học liệu số song ngữ phục vụ học tập. Nội dung bài học được biên soạn lại theo mục tiêu của chương trình, không phải bản sao của sách in.</p></footer>' +
       '</main>';
     void week; void tools; void chips; void path; void games; void quests; void hello; void sm;
@@ -1464,42 +1462,35 @@
     window.scrollTo(0, 0);
   }
 
-  function renderGrade(g) {
+  /* Sách: MÀN 1 = danh sách chủ đề (ít chữ); bấm một chủ đề → MÀN 2 = các bài của chủ đề đó; bấm bài → đọc. */
+  function renderGrade(g, ti) {
     setView('lessons', g.subject + ' | EduVerse');
-    const all = g.topics.reduce((acc, t) => acc.concat(t.lessons), []);
-    const ready = all.filter((l) => l.content && D.lessons[l.content]).length;
-    const viewSwitch = window.Duo ? '<div class="gview" role="group" aria-label="Cách xem các bài"><button type="button" data-gview="path" aria-pressed="true">🗺️ Lộ trình</button><button type="button" data-gview="list" aria-pressed="false">☰ Danh sách</button></div>' : '';
-
-    const topics = g.topics.map((t, ti) => {
-      const rows = t.lessons.map((l) => {
-        const content = l.content && D.lessons[l.content];
-        const titles = '<span class="lesson__t vi">' + esc(l.vi) + '</span><span class="lesson__en en" lang="en">' + esc(l.en) + '</span>';
-        if (content) {
-          const st = lessonStats(content);
-          return '<li class="lesson is-ready"><a class="lesson__link" href="#/' + g.slug + '/' + l.slug + '">' +
-            '<span class="lesson__n">' + esc(l.number) + '</span>' +
-            '<span class="lesson__body">' + titles + '</span>' +
-            '<span class="btn btn--primary lesson__go"><span>Đọc bài</span>' + ICON.right + '</span></a></li>';   /* mục lục: một việc là mở bài để đọc; bài tập nằm cuối bài */
-        }
-        return '<li class="lesson is-soon"><span class="lesson__n">' + esc(l.number) + '</span>' +
-          '<span class="lesson__body">' + titles + '</span>' +
-          '<span class="soon">' + ICON.clock + '<span>Đang cập nhật</span></span></li>';
-      }).join('');
-      return '<section class="topic" aria-labelledby="topic-' + ti + '"><h2 class="topic__h" id="topic-' + ti + '">' +
-        '<span class="topic__n">Chủ đề ' + (ti + 1) + '</span><span class="topic__t"><span class="vi">' + esc(t.vi) + '</span><span class="en" lang="en">' + esc(t.en) + '</span></span></h2>' +
-        '<ol class="lesson-list">' + rows + '</ol></section>';
-    }).join('');
-
-    $app.innerHTML = navHTML(g.slug) +
-      '<main id="main" class="lessons">' +
-      '<header class="lessons__head">' +
-      '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>' + ICON.right + (window.Levels ? window.Levels.crumb(g).replace('<span aria-hidden="true">›</span>', ICON.right) : '') + '<span aria-current="page">' + esc(g.label || 'Lớp ' + g.id) + '</span></nav>' +
-      '<h1 class="lessons__title"><span class="vi">' + esc(g.subject) + '</span><span class="en" lang="en">' + esc(g.subjectEn || '') + '</span></h1>' +
-      '<p class="h5-note">Mục lục theo chương. Chọn một bài để đọc; bài tập nằm ở cuối mỗi bài.</p></header>' +
-      '<div class="glist">' + topics + '</div></main>';   /* lộ trình = mục lục của sách, không còn chế độ "Lộ trình" kiểu trò chơi */
     state.gradeCur = g;
-    const mm = $('main.lessons'); if (mm) mm.classList.add('lessons--list');
-    void viewSwitch; void practiceBar;
+    const ready = (l) => !!(l.content && D.lessons[l.content]);
+    const crumbs = (extra) => '<nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>' + ICON.right +
+      (extra ? '<a href="#/' + g.slug + '">' + esc(g.subject) + '</a>' : '<span aria-current="page">' + esc(g.subject) + '</span>') + '</nav>';
+    if (ti == null || !g.topics[ti]) {
+      const items = g.topics.map((t, k) => {
+        const n = t.lessons.length, r = t.lessons.filter(ready).length;
+        return '<li><a class="tpc" href="#/' + g.slug + '/chu-de-' + (k + 1) + '"' + (r ? '' : ' aria-disabled="true"') + '>' +
+          '<span class="tpc__n">' + (k + 1) + '</span><span class="tpc__t">' + esc(t.vi) + '</span>' +
+          '<span class="tpc__c">' + (r === n ? n + ' bài' : r + '/' + n + ' bài') + '</span>' + ICON.right + '</a></li>';
+      }).join('');
+      $app.innerHTML = navHTML(g.slug) + '<main id="main" class="lessons lessons--topics"><header class="lessons__head">' + crumbs() +
+        '<h1 class="lessons__title"><span class="vi">' + esc(g.subject) + '</span></h1></header>' +
+        '<ol class="tpcs">' + items + '</ol></main>';
+      window.scrollTo(0, 0);
+      return;
+    }
+    const t = g.topics[ti];
+    const rows = t.lessons.map((l) => ready(l)
+      ? '<li><a class="lsn" href="#/' + g.slug + '/' + l.slug + '"><span class="lsn__n">' + esc(l.number) + '</span><span class="lsn__t">' + esc(l.vi) + '</span><span class="btn btn--primary btn--sm lsn__go">Đọc</span></a></li>'
+      : '<li><span class="lsn is-soon"><span class="lsn__n">' + esc(l.number) + '</span><span class="lsn__t">' + esc(l.vi) + '</span><span class="lsn__soon">Sắp có</span></span></li>').join('');
+    const prev = ti > 0 ? '<a class="btn btn--ghost btn--sm" href="#/' + g.slug + '/chu-de-' + ti + '">' + ICON.left + '<span>Chủ đề ' + ti + '</span></a>' : '';
+    const next = ti < g.topics.length - 1 ? '<a class="btn btn--ghost btn--sm" href="#/' + g.slug + '/chu-de-' + (ti + 2) + '"><span>Chủ đề ' + (ti + 2) + '</span>' + ICON.right + '</a>' : '';
+    $app.innerHTML = navHTML(g.slug) + '<main id="main" class="lessons lessons--topic"><header class="lessons__head">' + crumbs('Chủ đề ' + (ti + 1)) +
+      '<p class="tpc__kick">Chủ đề ' + (ti + 1) + '</p><h1 class="lessons__title"><span class="vi">' + esc(t.vi) + '</span></h1></header>' +
+      '<ol class="lsns">' + rows + '</ol><nav class="tpc__nav" aria-label="Chủ đề khác">' + prev + next + '</nav></main>';
     window.scrollTo(0, 0);
   }
   /* Môn học có hai cách xem: Lộ trình (kiểu Duolingo, mặc định) và Danh sách bài. */
@@ -1576,6 +1567,8 @@
       return;
     }
     if (!parts[1]) { renderGrade(g); return; }
+    const mt = /^chu-de-(\d+)$/.exec(parts[1]);
+    if (mt) { renderGrade(g, Number(mt[1]) - 1); return; }
     if (parts[1] === 'luyen-tap' && window.Practice) { renderPractice(g, null, null); return; }
 
     const lesson = findLesson(g, parts[1]);

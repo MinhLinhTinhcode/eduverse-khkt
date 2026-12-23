@@ -775,7 +775,11 @@
     { lesson: 'khtn9-bai40', page: 177, after: 'activity', nth: 1, id: 'ch11-review2' },
     { lesson: 'khtn9-bai41', page: 178, after: 'activity', nth: 1, id: 'gene-mut' },
     { lesson: 'khtn9-bai41', page: 179, after: 'activity', nth: 1, id: 'abo-blood' },
-    { lesson: 'khtn9-bai41', page: 180, after: 'activity', nth: 1, id: 'mut-effect' }
+    { lesson: 'khtn9-bai41', page: 180, after: 'activity', nth: 1, id: 'mut-effect' },
+    /* Giai đoạn 4: mô hình 3D (tải Three.js khi bấm Xem 3D) */
+    { lesson: 'khtn9-bai14', page: 71, after: 'activity', nth: 9, id: 'm3d-gen' },
+    { lesson: 'khtn9-bai23', page: 108, after: 'activity', nth: 9, id: 'm3d-alkane' },
+    { lesson: 'khtn9-bai38', page: 167, after: 'activity', nth: 9, id: 'm3d-dna' }
   ];
   function inject() {
     PLACE.forEach((p) => {

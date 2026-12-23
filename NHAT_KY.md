@@ -67,3 +67,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** thêm 3 bước Từ khoá, Nói, Kiểm tra nhanh vào khung thí nghiệm; thang 4 bậc; 8 từ khoá/bài có hình tự vẽ, phiên âm, câu mẫu; ghép câu theo số liệu; ghi âm trên máy và nghe lại cạnh câu mẫu; tự đánh giá 3 tiêu chí; nhận dạng giọng nói tuỳ chọn; gói phát âm; 3 lỗi thường gặp/bài; điểm môn học và tiếng Anh lưu riêng; gợi ý lên bậc. Chi tiết và phiếu phản biện: `docs/GIAI_DOAN_3.md`.
 - **Kết quả thử:** npm test 35/35; e2e Giai đoạn 3 31/31 (Bậc 1 từ chối micro học trọn bằng cách viết; Bậc 4 học trọn bằng cách nói); e2e Giai đoạn 1, 2, mỗi màn một việc, Cài đặt vẫn đạt; quét 113 trang không lỗi.
 - **Chưa thử được:** micro, loa, giọng đọc và nhận dạng giọng nói thật trên điện thoại.
+
+## 23/12/2026 — Sách chia chủ đề → bài; luyện tập trong bài; Giai đoạn 4: Mô hình 3D
+
+- **Học sinh quyết định:** phân luồng rõ, ít chữ: mở sách chỉ thấy chủ đề, bấm chủ đề mới thấy bài; luyện tập nằm trong bài. Làm tiếp Giai đoạn 4.
+- **AI hỗ trợ:** trang sách 2 màn (chủ đề → bài, địa chỉ `#/khtn-9/chu-de-N`); tab bài đổi thành "Đọc bài" / "Luyện tập"; trang cuối của bài có nút "Luyện tập ✏️". Giai đoạn 4: trình xem 3D dùng chung (tải Three.js rút gọn khi bấm), 3 mô hình dựng bằng mã (máy phát điện Bài 14, lắp alkane Bài 23, DNA Bài 38), bản 2D thay thế, giải phóng bộ nhớ khi đóng. Sửa lỗi phép đặt trục làm DNA thành xoắn trái (phát hiện khi soát, đã có kiểm thử). Chi tiết: `docs/GIAI_DOAN_4.md`.
+- **Kết quả thử:** npm test 40/40; e2e Giai đoạn 4 42/42 (60 khung/giây, < 2 MB, giải phóng bộ nhớ, bản 2D khi không có WebGL); e2e luồng sách 17/17; các bộ e2e cũ vẫn đạt.
+- **Chờ giáo viên duyệt:** nội dung từng mô hình (phiếu trong `docs/GIAI_DOAN_4.md`).

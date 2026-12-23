@@ -19,7 +19,8 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 | Mọi hình minh hoạ và thí nghiệm ảo (`js/illustrations*.js`, `js/*-lab.js`, …) | Nhóm dự án, vẽ bằng mã SVG/canvas | Của nhóm |
 | Âm thanh hiệu ứng | Tạo bằng Web Audio trong mã | Của nhóm |
 | Giọng đọc | Bộ đọc của trình duyệt (Web Speech API) | Không kèm tệp âm thanh |
-| Mô hình 3D | Chưa có | — |
+| Mô hình 3D: máy phát điện, phân tử alkane, DNA (`js/model3d.js`) | Nhóm dự án, dựng hình bằng mã (không dùng tệp mô hình ngoài, không glTF) | Của nhóm |
+| Hình nhỏ thẻ từ khoá (`js/lab-specs.js`) | Nhóm dự án, vẽ bằng mã SVG | Của nhóm |
 
 ## Thư viện và phông chữ
 
@@ -29,5 +30,6 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 | Literata | TypeTogether | https://fonts.google.com/specimen/Literata | SIL OFL 1.1 |
 | Gentium Plus | SIL International | https://fonts.google.com/specimen/Gentium+Plus | SIL OFL 1.1 |
 | esbuild (chỉ dùng khi đóng gói, không chạy trên máy học sinh) | Evan Wallace | https://esbuild.github.io | MIT |
+| three.js r170 — bản rút gọn `js/vendor/three-lite.js` (chỉ tải khi bấm Xem 3D; dựng lại bằng `tools/build-three.mjs`) | three.js authors | https://threejs.org · https://github.com/mrdoob/three.js | MIT (giữ nguyên dòng giấy phép đầu tệp) |
 
 Dịch vụ: Cloudflare Pages + D1 (máy chủ), Google Gemini API (trợ lí giải thích, chỉ khi nhà trường bật).
