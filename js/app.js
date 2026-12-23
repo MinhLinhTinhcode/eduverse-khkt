@@ -167,6 +167,11 @@
       return vocabSpan(k, shown);
     }));
 
+  /* Cách đọc gần đúng kiểu Việt (morning → mo-ninh) cạnh phiên âm; không có thì bỏ trống. */
+  function vnRead(word) {
+    const v = window.SpeakCheck && window.SpeakCheck.vietOnly ? window.SpeakCheck.vietOnly(word) : '';
+    return v ? ' <span class="vn-read" title="Đọc gần giống (kiểu tiếng Việt)">(' + esc(v) + ')</span>' : '';
+  }
   function vocabSpan(key, shown) {
     return '<span class="vocab" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" data-key="' +
       esc(key) + '">' + shown + '</span>';
@@ -361,7 +366,7 @@
           '<button type="button" class="say say--sm" data-say="' + esc(e.say || e.word) + '" aria-label="Nghe phát âm từ ' + esc(e.word) + '">' + ICON.speaker + '</button>' +
           '<span class="vrow__w" lang="en">' + vocabSpan(k, esc(e.word)) + '</span>' +
           '<span class="vrow__ipa ipa">' + esc(e.ipa) + '</span>' +
-          '<span class="vrow__vi">' + esc(e.vi) + '</span></li>';
+          '<span class="vrow__vi">' + esc(e.vi) + vnRead(e.word) + '</span></li>';
       }).join('');
       return '<section class="box box--vocab">' + tag('book', b.title) +
         '<p class="box__hint">' + esc(b.hint || '') + '</p><ul class="vlist">' + rows + '</ul></section>';
@@ -638,7 +643,7 @@
       '<button type="button" class="vpop__x" data-close aria-label="Đóng">' + ICON.close + '</button>' +
       '<div class="vpop__head"><div>' +
       '<p class="vpop__word" id="vpop-title" lang="en">' + esc(e.word) + '</p>' +
-      '<p class="vpop__meta"><span class="ipa">' + esc(e.ipa) + '</span>' + (pos ? '<span class="vpop__pos">' + pos + '</span>' : '') + '</p>' +
+      '<p class="vpop__meta"><span class="ipa">' + esc(e.ipa) + '</span>' + vnRead(e.word) + (pos ? '<span class="vpop__pos">' + pos + '</span>' : '') + '</p>' +
       '</div>' +
       '<button type="button" class="say say--lg" data-say="' + esc(e.say || e.word) + '" aria-label="Nghe phát âm từ ' + esc(e.word) + '">' + ICON.speaker + '</button>' + (window.Notebook && key ? window.Notebook.starBtn(key) : '') + '</div>' +
       '<p class="vpop__vi">' + esc(e.vi) + '</p>' +

@@ -95,3 +95,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** bài đo trước – sau ẩn danh (mã DO1, giáo viên dán mã ra bảng và CSV); 5 chỉ số học tập trên máy, chỉ tạo mã gửi khi đồng ý; tab Ngoại tuyến (tải trước theo phần, dung lượng, báo bản mới); công cụ kiểm tra nội dung; trình soạn bài 6 bước cho giáo viên; 3 bài mẫu KHTN lớp 6, 7, 8 (chờ duyệt). Chi tiết: `docs/GIAI_DOAN_6.md`, `docs/HUONG_DAN_SOAN_BAI.md`.
 - **Kết quả thử:** npm test 56/56; e2e Giai đoạn 6 34/34; các bộ e2e cũ vẫn đạt.
 - **Chưa thử được:** bài đo với lớp thật; ngoại tuyến trên điện thoại thật.
+
+## 23/12/2026 — Luyện nói bớt khắt khe, có màu độ chuẩn và cách đọc kiểu Việt
+
+- **Học sinh quyết định:** phần nghe phát âm quá khắt khe; muốn hiện độ chuẩn bằng màu (≥ 80% xanh lá, 60–79% vàng, < 60% đỏ "chưa chuẩn"), có phiên âm kiểu tiếng Việt (morning → mo-ninh), cho nói lâu hơn (3–5 giây mỗi từ), không ra kết quả quá sớm.
+- **AI hỗ trợ:** `js/speak-check.js` so khớp nới lỏng (từ na ná, thiếu đuôi, nghe tách đôi như "car rent" ~ "current" được tính gần đúng; the/a/is… nhẹ hơn); thanh độ chuẩn 3 màu + chú thích; nghe liên tục khoảng 4 giây mỗi từ (6–40 giây), đếm ngược, nút "Em nói xong", tự bật nghe lại nếu trình duyệt dừng sớm, chỉ trả sớm khi đã nghe đúng hết; "Đọc lại" các từ chưa chuẩn kèm cách đọc kiểu Việt. `tools/tao-phien-am-viet.py` sinh `js/data/doc-viet.js` (2347 từ, 47 KB) từ CMU Pronouncing Dictionary; hiện dưới câu luyện nói, bước Nói, thẻ từ khoá thí nghiệm, bảng từ vựng của bài. Sửa lỗi bảng từ vựng trên điện thoại: phiên âm dài đè lên từ.
+- **Kết quả thử:** npm test 61/61; e2e Luyện nói 26/26; Giai đoạn 2, 3, 5, 6, Cài đặt, Sách chủ đề vẫn đạt; quét 178 trang (học sinh) + 190 trang (giáo viên) ở 360 px: không lỗi, không tràn ngang.
+- **Chưa thử được:** micro thật; cách đọc kiểu Việt cần giáo viên tiếng Anh duyệt (theo giọng Mỹ của từ điển, bỏ âm r cuối).

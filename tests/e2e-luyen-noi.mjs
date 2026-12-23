@@ -41,14 +41,20 @@ const fits = async (p, label) => {
   ok(await p.locator('[data-sc-say]').isDisabled() && await p.locator('.sc-consent').count() === 1, 'Chưa đồng ý thì nút micro bị khoá, có giải thích giọng nói có thể gửi tới hãng trình duyệt');
   await p.locator('[data-sc-ok]').check();
   ok(!(await p.locator('[data-sc-say]').isDisabled()) && await p.evaluate(() => localStorage.getItem('sgk.asrConsent')) === '1', 'Đồng ý xong thì bấm micro được (lưu lựa chọn, tắt lại ở Cài đặt)');
+  ok(/Đọc gần giống: vôn-tơ-gi/.test(await p.locator('.sc-vn').innerText()), 'Có cách đọc kiểu tiếng Việt dưới từ mẫu (voltage → vôn-tơ-gi)', await p.locator('.sc-vn').innerText());
   await p.evaluate(() => { window.__heard = 'voltage'; });
-  await p.locator('[data-sc-say]').tap(); await p.waitForTimeout(300);
-  ok(/100%/.test(await p.locator('[data-sc-out]').innerText()) && /Rất rõ/.test(await p.locator('[data-sc-out]').innerText()) && await p.locator('.sc-w.is-ok').count() === 1, 'Nói đúng: 100%, "Rất rõ", từ tô xanh');
+  await p.locator('[data-sc-say]').tap(); await p.waitForTimeout(400);
+  const live = await p.locator('[data-sc-out]').innerText();
+  ok(/Còn [56] giây/.test(live) && await p.locator('[data-sc-stop]').count() === 1 && await p.locator('.sc-v').count() === 0, 'Đang nghe: đếm ngược ~4 giây mỗi từ (tối thiểu 6 giây), có nút "Em nói xong", chưa ra kết quả sớm', live.replace(/\n/g, ' '));
+  await p.waitForSelector('.sc-v', { timeout: 4000 });
+  ok(/100%/.test(await p.locator('[data-sc-out]').innerText()) && await p.locator('.sc-v.is-green').count() === 1 && /Chuẩn/.test(await p.locator('.sc-v').innerText()) && await p.locator('.sc-w.is-ok').count() === 1, 'Nói đúng hết: 100%, nhãn "Chuẩn" màu xanh lá, từ tô xanh');
   await p.locator('a.btn', { hasText: 'Câu sau' }).tap(); await p.waitForTimeout(300);
-  await p.evaluate(() => { window.__heard = 'car rent'; });
-  await p.locator('[data-sc-say]').tap(); await p.waitForTimeout(300);
-  const out = await p.locator('[data-sc-out]').innerText();
-  ok(/0%/.test(out) && /chưa nghe rõ/.test(out) && await p.locator('.sc-w.is-miss').count() === 1 && /car rent/.test(out), 'Nói chưa chuẩn ("car rent" thay vì "current"): từ tô đỏ, nhắc nghe mẫu rồi nói chậm', out.split('\n')[1]);
+  const say = async (h) => { await p.evaluate((x) => { window.__heard = x; }, h); await p.locator('[data-sc-say]').tap(); await p.waitForTimeout(250); await p.locator('[data-sc-stop]').tap(); await p.waitForSelector('.sc-v, .ilab-warn', { timeout: 3000 }); return p.locator('[data-sc-out]').innerText(); };
+  let out = await say('car rent');
+  ok(/75%/.test(out) && /Gần chuẩn/.test(out) && await p.locator('.sc-v.is-yellow').count() === 1 && await p.locator('.sc-w.is-near').count() === 1 && /car rent/.test(out), 'Không quá khắt khe: "car rent" thay "current" → 75% Gần chuẩn (vàng)', out.split('\n')[1]);
+  out = await say('apple');
+  ok(/0%/.test(out) && /Chưa chuẩn/.test(out) && await p.locator('.sc-v.is-red').count() === 1 && await p.locator('.sc-w.is-miss').count() === 1 && /Đọc lại:\s*current \(cơn-t\)/.test(out), 'Sai hẳn → dưới 60% Chưa chuẩn (đỏ), gợi ý đọc lại kèm cách đọc kiểu Việt', out.replace(/\n/g, ' | '));
+  ok(/≥ 80% chuẩn/.test(out) && /60–79% gần chuẩn/.test(out) && /< 60% chưa chuẩn/.test(out), 'Có chú thích 3 màu');
   await p.locator('button', { hasText: 'Mẫu chậm' }).tap(); await p.waitForTimeout(200);
   ok((await p.evaluate(() => window.__said)).some((x) => x[0] === 'current' && Math.abs(x[1] - 0.6) < 1e-6), 'Có nút nghe mẫu chậm');
   ok(await p.evaluate(() => Object.keys(localStorage).filter((k) => /audio|record|voice-rec/i.test(k)).length) === 0, 'Không lưu giọng nói của học sinh');
@@ -63,7 +69,7 @@ const fits = async (p, label) => {
   await p.goto(BASE + '#/luyen-noi/hoc-sinh/2'); await p.waitForTimeout(800);
   ok(await p.locator('.sc-consent').count() === 0 && !(await p.locator('[data-sc-say]').isDisabled()), 'Nhận dạng trên máy: không cần hộp đồng ý gửi giọng nói');
   await p.evaluate(() => { window.__heard = "I don't understand"; });
-  await p.locator('[data-sc-say]').tap(); await p.waitForTimeout(300);
+  await p.locator('[data-sc-say]').tap(); await p.waitForSelector('.sc-v', { timeout: 4000 });
   ok(/100%/.test(await p.locator('[data-sc-out]').innerText()) && /không rời máy/.test(await p.locator('[data-sc-out]').innerText()) && await p.evaluate(() => window.__srLocal) === true, 'Bật chế độ nhận dạng trên máy (processLocally)');
   await ctx.close();
 }
@@ -91,8 +97,9 @@ const fits = async (p, label) => {
   await L.locator('.ilab-panel [data-act="sub"][data-n="say"]').last().click();
   ok(/When the voltage increases, the current increases\./.test(await L.locator('.ilab-say-t').innerText()) && !(await L.locator('.ilab-self').count()), 'Màn Nói hiện câu em vừa ghép; chưa nói thì chưa tự đánh giá');
   await p.evaluate(() => { window.__heard = 'when the voltage increase the current'; });
-  await L.locator('[data-sc-say]').click(); await p.waitForTimeout(400);
-  ok(await L.locator('.sc-w.is-near').count() === 1 && await L.locator('.sc-w.is-miss').count() === 1 && /Khá rõ/.test(await L.innerText()) && await L.locator('.ilab-self').count() === 3, 'Thiếu đuôi -s (tô vàng) và thiếu một từ (tô đỏ): "Khá rõ"; sau khi nói mới hiện 3 tiêu chí tự đánh giá');
+  ok(/Đọc gần giống: .*vôn-tơ-gi/.test(await L.locator('.sc-vn').innerText()), 'Màn Nói trong thí nghiệm có cách đọc kiểu Việt');
+  await L.locator('[data-sc-say]').click(); await p.waitForTimeout(300); await L.locator('[data-sc-stop]').click(); await L.locator('.sc-v').waitFor({ timeout: 3000 });
+  ok(await L.locator('.sc-w.is-near').count() === 1 && await L.locator('.sc-w.is-miss').count() === 1 && /Gần chuẩn/.test(await L.innerText()) && await L.locator('.ilab-self').count() === 3, 'Thiếu đuôi -s (tô vàng) và thiếu một từ (tô đỏ): "Gần chuẩn"; sau khi nói mới hiện 3 tiêu chí tự đánh giá');
   ok((await p.evaluate(() => window.LabKit.instances['inq-ohm'].getObservations().english.spoke)) === true, 'Nói qua micro được tính là "đã nói" (mức tiến bộ tiếng Anh)');
   await p.screenshot({ path: '/tmp/dev/shots/ln-lab.png' });
   await ctx.close();

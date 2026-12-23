@@ -250,7 +250,7 @@
       const ts = C.terms || [];
       const cards = ts.map((t) => '<li class="ilab-word">' + (t.icon ? '<span class="ilab-wico" aria-hidden="true">' + t.icon + '</span>' : '') +
         '<div class="ilab-wbody"><p class="ilab-wen"><b lang="en">' + esc(t.en) + '</b> <small>' + (POS[t.pos] ? t1(POS[t.pos][0], POS[t.pos][1]) : esc(t.pos || '')) + '</small></p>' +
-        '<p class="ilab-ipa" lang="en">' + esc(t.ipa) + '</p>' +
+        '<p class="ilab-ipa" lang="en">' + esc(t.ipa) + '</p>' + (window.SpeakCheck && window.SpeakCheck.vietOnly(t.en) ? '<p class="vn-read" title="Đọc gần giống (kiểu tiếng Việt)">(' + esc(window.SpeakCheck.vietOnly(t.en)) + ')</p>' : '') +
         (level >= 4 && !S.peek ? '' : '<p class="ilab-wvi">' + esc(t.vi) + '</p>') +
         '<p class="ilab-wex" lang="en">' + esc(t.ex) + '</p></div>' +
         '<button type="button" class="say ilab-say" data-say="' + esc(t.en + '. ' + t.ex) + '" aria-label="' + esc('Nghe: ' + t.en) + '">🔊</button></li>').join('');
@@ -296,7 +296,7 @@
         const canSC = SCk && SCk.supported(), ok = SCk && SCk.consent();
         const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
         body = '<p class="ilab-q">' + T('Nghe mẫu, rồi bấm micro và nói to câu này.', 'Listen, then press the microphone and say this sentence.', 'b') + '</p>' +
-          '<p class="ilab-say-t" lang="en">' + esc(target) + '</p>' +
+          '<p class="ilab-say-t" lang="en">' + esc(target) + '</p>' + (SCk && SCk.vietHTML ? SCk.vietHTML(target) : '') +
           '<div class="ilab-nav"><button type="button" class="btn" data-say="' + esc(target) + '" data-rate="0.6">🐢 ' + t1('Mẫu chậm', 'Slow') + '</button><button type="button" class="btn" data-say="' + esc(target) + '" data-rate="0.9">🔊 ' + t1('Nghe mẫu', 'Listen') + '</button></div>' +
           (canSC
             ? (ok || S.scLocal ? '' : SCk.consentHTML()) +

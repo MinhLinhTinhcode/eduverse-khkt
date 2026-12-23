@@ -631,10 +631,10 @@ body.en-off .book .bi > .vi { line-height: 1.65; }
 .vrow__vi { font-size: .9em; font-weight: 500; color: var(--ink-2); line-height: 1.35; }
 /* Bảng hẹp (laptop nhỏ, điện thoại): nghĩa tiếng Việt xuống dòng dưới từ và phiên âm cho đủ chỗ */
 @container (max-width: 480px) {
-  .vrow { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .vrow .say { grid-row: 1 / span 2; }
-  .vrow__ipa { text-align: right; }
-  .vrow__vi { grid-column: 2 / -1; }
+  .vrow { grid-template-columns: auto minmax(0, 1fr); gap: .1em .7em; }
+  .vrow .say { grid-row: 1 / span 3; }
+  .vrow__ipa { grid-column: 2; text-align: left; overflow-wrap: anywhere; }   /* phiên âm dài (total internal reflection) không đè lên từ */
+  .vrow__vi { grid-column: 2; }
 }
 
 /* Nút loa */
@@ -3754,6 +3754,32 @@ button.tch__a { width: 100%; border: 0; font: inherit; text-align: left; cursor:
 .upd { position: fixed; left: 50%; top: 10px; z-index: 300; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: min(94vw, 560px); padding: 10px 12px; transform: translateX(-50%); border: 2px solid var(--pen); border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 10px 30px rgba(20, 34, 74, .25); }
 .upd .btn { min-height: 44px; }
 
+
+/* ---------- Độ chuẩn phát âm: ≥ 80% xanh lá · 60–79% vàng · < 60% đỏ ---------- */
+.sc-meter { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 6px 0 2px; }
+.sc-meter span { display: block; height: 100%; border-radius: inherit; background: currentColor; }
+.sc-meter.is-green, .sc-v.is-green, .sc-key .is-green { color: #13803f; }
+.sc-meter.is-yellow, .sc-v.is-yellow, .sc-key .is-yellow { color: #8a6100; }
+.sc-meter.is-red, .sc-v.is-red, .sc-key .is-red { color: #b4232a; }
+.sc-meter.is-yellow span { background: #f0b400; }
+.sc-v strong { padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.sc-key { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 4px 0 0; font-size: .85rem; }
+.sc-key span::before { content: "●"; margin-right: 4px; }
+.sc-fix { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sc-pw { min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; cursor: pointer; }
+.sc-vn { margin: 2px 0 6px; font-size: 1.05rem; }
+.vn-read { font-family: inherit; font-style: normal; font-size: .9em; color: var(--pen); }
+.vrow__vi .vn-read { display: block; }
+.ilab-word p.vn-read { margin: 0; }
+.sc-vn b { color: var(--pen); letter-spacing: .02em; }
+.sc-vn small { color: var(--muted); }
+.sc-rec { display: grid; gap: 6px; }
+.sc-time { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sc-time span { display: block; height: 100%; background: #c4373c; transition: width .25s linear; }
+.sc-now { margin: 0; min-height: 1.4em; font-style: italic; color: var(--muted); }
+.sc-rec .btn { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .sc-time span { transition: none; } }
+
 /* ---------- Trang Cài đặt (#/cai-dat) ---------- */
 .stt__h { margin-top: 4px; }
 .stt { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
@@ -4327,6 +4353,7 @@ html[data-theme="dark"] .vrow,
 html[data-theme="dark"] .vrow:last-child,
 html[data-theme="dark"] .vrow__ipa,
 html[data-theme="dark"] .vrow__vi,
+html[data-theme="dark"] .vrow__vi .vn-read,
 html[data-theme="dark"] .vrow__w,
 html[data-theme="dark"] .vtbl,
 html[data-theme="dark"] .vtbl .en,
@@ -4774,6 +4801,15 @@ html[data-theme="dark"] .sc-w.is-near { color: #eee1c4; }
 html[data-theme="dark"] .sc-w.is-miss { color: #e7abad; }
 html[data-theme="dark"] .sc-live { color: #e4a0a3; }
 html[data-theme="dark"] .ed-err li { color: #e7abad; }
+html[data-theme="dark"] .sc-meter.is-green { color: #baebce; }
+html[data-theme="dark"] .sc-v.is-green { color: #baebce; }
+html[data-theme="dark"] .sc-key .is-green { color: #baebce; }
+html[data-theme="dark"] .sc-meter.is-yellow { color: #ecdebe; }
+html[data-theme="dark"] .sc-v.is-yellow { color: #ecdebe; }
+html[data-theme="dark"] .sc-key .is-yellow { color: #ecdebe; }
+html[data-theme="dark"] .sc-meter.is-red { color: #e57b80; }
+html[data-theme="dark"] .sc-v.is-red { color: #e57b80; }
+html[data-theme="dark"] .sc-key .is-red { color: #e57b80; }
 html[data-theme="dark"] .acct__av.fr-rbneon,
 html[data-theme="dark"] .fr--wide,
 html[data-theme="dark"] .fr-fire,

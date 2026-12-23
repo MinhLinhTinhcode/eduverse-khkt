@@ -53,7 +53,7 @@
     app.innerHTML = head(nav, set.vi, ['#/luyen-noi', 'Luyện nói']) +
       '<section class="ln" data-ln>' +
       '<p class="ln-k">' + n + ' / ' + total + '</p>' +
-      '<p class="ln-en" lang="en">' + esc(it.en) + '</p>' + (it.ipa ? '<p class="ln-ipa">' + esc(it.ipa) + '</p>' : '') + (it.vi ? '<p class="ln-vi">' + esc(it.vi) + '</p>' : '') +
+      '<p class="ln-en" lang="en">' + esc(it.en) + '</p>' + SC.vietHTML(it.en) + (it.ipa ? '<p class="ln-ipa">' + esc(it.ipa) + '</p>' : '') + (it.vi ? '<p class="ln-vi">' + esc(it.vi) + '</p>' : '') +
       (it.ex ? '<p class="ln-ex" lang="en">' + esc(it.ex) + '</p>' : '') +
       '<div class="ln-b"><button type="button" class="btn" data-say="' + esc(it.en) + '" data-rate="0.6">🐢 Mẫu chậm</button><button type="button" class="btn" data-say="' + esc(it.en) + '" data-rate="0.9">🔊 Nghe mẫu</button></div>' +
       (can ? (consented ? '' : '<div data-ln-consent>' + SC.consentHTML() + '</div>') +

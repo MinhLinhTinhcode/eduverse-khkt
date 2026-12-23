@@ -11,6 +11,7 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 | Từ vựng Toán 6–9 (`js/data/vocab-toan.js`) | Tài liệu hướng dẫn dạy học Toán bằng tiếng Anh cấp THCS, Bộ GD&ĐT (2026), phần Key Vocabulary | Chưa có văn bản cho phép đăng công khai. |
 | Câu giáo viên nhóm "Phụ lục", nhãn A2/B1/B2 (`js/phrases.js`) | Appendix – Common Classroom English (tài liệu tập huấn, 2026) | Chưa có văn bản cho phép đăng công khai. |
 | Câu giao tiếp khác, thuật ngữ, câu ví dụ, lời giải | Nhóm dự án | Của nhóm. |
+| Cách đọc gần đúng kiểu tiếng Việt (`js/data/doc-viet.js`, morning → mo-ninh) | Sinh bằng `tools/tao-phien-am-viet.py` từ CMU Pronouncing Dictionary, Carnegie Mellon University — https://github.com/cmusphinx/cmudict | BSD 2 điều khoản (cho phép dùng, ghi nguồn). Quy tắc chuyển sang chữ Việt do nhóm viết. |
 
 ## Hình, thí nghiệm, âm thanh
 
