@@ -47,3 +47,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** trang Học chỉ còn "Đọc tiếp" + "Sách của bạn"; mục lục môn chỉ còn danh sách chương/bài với một nút "Đọc bài" (bỏ chế độ Lộ trình kiểu trò chơi, bỏ thanh Luyện tập và xếp hạng); trang bài bỏ dải Khởi động và tab Trò chơi/Xếp hạng; thanh dưới: Học, Giao tiếp, Xếp hạng, Tôi; chặn #/nhom, #/cuoc-thi, #/ban-be. Thêm Góc giáo viên (2 việc: Nói tiếng Anh trong lớp; Giao bài và chấm điểm), giao bài lọc theo lớp và theo môn.
 - **Kết quả thử:** npm test 20/20; e2e Giai đoạn 1 26/26; e2e sửa lỗi 9/9; e2e mỗi màn một việc 16/16; quét 112 trang không lỗi; xem ảnh 360 px và 1280 px.
 - **Còn mở:** Xếp hạng theo lớp đang dựa vào nhóm (đã tắt) nên chỉ còn hiện bản thân — chờ quyết định giữ hay bỏ.
+
+## 23/12/2026 — Giai đoạn 2: Khung thí nghiệm ảo; bật lại Cửa hàng
+
+- **Học sinh quyết định:** bật lại Cửa hàng (mục menu bên và trang #/cua-hang; thanh dưới vẫn giữ "Tôi"); làm tiếp Giai đoạn 2 theo tệp đánh giá.
+- **AI hỗ trợ:** viết khung thí nghiệm dùng chung (`js/lab-kit.js`), hàm tính thuần (`js/lab-models.js`), 3 thí nghiệm mẫu (`js/lab-specs.js`) thay cho bản cũ ở Bài 6, 11, 19; kiểm thử; phiếu phản biện bộ môn trong `docs/GIAI_DOAN_2.md`.
+- **Kết quả thử:** npm test 31/31; e2e Giai đoạn 2 36/36 (cảm ứng, bàn phím, CSV, hạt giống, 360 px); e2e Giai đoạn 1 26/26; e2e sửa lỗi 9/9; e2e mỗi màn một việc 16/16; quét 113 trang không lỗi.
+- **Chờ giáo viên duyệt:** chiết suất "thuỷ tinh crown" (1,5 hay 1,52); bộ điện trở 10/20/40 Ω – 5 W; phương trình Fe + AgNO₃.

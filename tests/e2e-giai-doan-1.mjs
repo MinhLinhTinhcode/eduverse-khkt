@@ -18,7 +18,7 @@ await p.evaluate(()=>{const b=document.querySelector('[data-open-drawer], .bar--
 const dr=await p.$eval('#dsb', el=>({role: !!el.querySelector('.dsb__role [data-role-set="teacher"]'), note: (el.querySelector('.gsel__note')||{}).textContent||'', nav:[...el.querySelectorAll('.dsb__a span')].map(s=>s.textContent)})).catch(()=>null);
 ok('Menu trên điện thoại có nút Học sinh/Giáo viên', dr && dr.role);
 ok('Chọn lớp 7: có dòng dẫn sang từ vựng Toán', dr && /từ vựng Toán/.test(dr.note), dr && dr.note);
-ok('Menu đã ẩn Diễn đàn, Tin nhắn, Bạn bè, Cửa hàng', dr && !dr.nav.some(t=>/Diễn đàn|Tin nhắn|Bạn bè|Cửa hàng/.test(t)), dr && dr.nav.join(','));
+ok('Menu đã ẩn Diễn đàn, Tin nhắn, Bạn bè; Cửa hàng bật lại (23/12)', dr && !dr.nav.some(t=>/Diễn đàn|Tin nhắn|Bạn bè/.test(t)) && dr.nav.some(t=>/Cửa hàng/.test(t)), dr && dr.nav.join(','));
 await p.screenshot({path:'/tmp/dev/shots/360-menu.png'});
 await p.evaluate(()=>localStorage.setItem('sgk.grade','9'));
 await go(p,'#/',1200);
@@ -35,7 +35,7 @@ await go(p,'#/lop-9/bai-1/hoc-nhanh',1200); await go(p,'#/khtn-9',800);
 ok('Đổi sang trang khác: hộp học nhanh không còn che màn hình', !(await p.$('.duo')));
 // mục 7: trang bị tắt
 await go(p,'#/dien-dan',800); ok('#/dien-dan bị chặn, về trang chủ', (await p.evaluate(()=>location.hash))==='#/');
-await go(p,'#/cua-hang',800); ok('#/cua-hang chuyển sang Thành tích', (await p.evaluate(()=>location.hash))==='#/cua-hang/thanh-tich');
+await go(p,'#/cua-hang',800); ok('#/cua-hang mở Cửa hàng xu (bật lại 23/12)', /Cửa hàng xu/.test(await p.$eval('h1',h=>h.textContent).catch(()=>'')));
 await go(p,'#/xep-hang',1200); const rk=await p.evaluate(()=>document.body.innerText);
 ok('Xếp hạng khi chưa đăng nhập: mời đăng nhập và vào lớp', /xem bảng xếp hạng của lớp/.test(rk));
 // mục 11
@@ -78,7 +78,7 @@ if(await q.$('[data-act="rec"]')){ const r=await q.$('[data-act="rec"]'); await 
   await q.screenshot({path:'/tmp/dev/shots/1280-bai6-ghi-ket-qua.png'}); }
 await go(q,'#/giao-tiep/thay/pl-mo',800); await q.screenshot({path:'/tmp/dev/shots/1280-cau-giao-vien.png'});
 await go(q,'#/nguon-hoc-lieu',800); await q.screenshot({path:'/tmp/dev/shots/1280-nguon.png'});
-const nav=await q.$$eval('#dsb .dsb__a span',e=>e.map(x=>x.textContent)); ok('Menu máy tính đã ẩn 4 mục', !nav.some(t=>/Diễn đàn|Tin nhắn|Bạn bè|Cửa hàng/.test(t)), nav.join(','));
+const nav=await q.$$eval('#dsb .dsb__a span',e=>e.map(x=>x.textContent)); ok('Menu máy tính đã ẩn 3 mục mạng xã hội', !nav.some(t=>/Diễn đàn|Tin nhắn|Bạn bè/.test(t)), nav.join(','));
 const roleDesk=await q.$('.bar--top .role [data-role-set="teacher"], .role [data-role-set="teacher"]'); ok('Máy tính: vẫn có nút Học sinh/Giáo viên', !!roleDesk);
 ok('Không lỗi trong bảng điều khiển (1280 px)', q.errs.length===0, q.errs.slice(0,3).join(' | '));
 console.log(res.join('\n'));

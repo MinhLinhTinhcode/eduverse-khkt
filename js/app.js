@@ -1460,7 +1460,7 @@
 
   /* Địa chỉ dạng  #/lop-9/bai-1/6  = lớp 9, bài 1, mở cặp trang chứa trang 6. */
   /* Công tắc tính năng của bản dự thi. Đổi thành false để bật lại. */
-  const OFF = { social: true, shop: true, groups: true, contest: true };
+  const OFF = { social: true, shop: false, groups: true, contest: true };   /* 23/12: bật lại Cửa hàng theo yêu cầu */
   document.body.classList.toggle('no-shop', OFF.shop);
   /* Gỡ mọi liên kết tới tính năng đang tắt ở bất kì trang nào (trang chủ, Học liệu, hồ sơ…), không chỉ ở menu. */
   const OFF_RE = new RegExp('^#/(' + [OFF.social ? 'dien-dan|ban-be|nhan-tin|nguoi-dung' : '', OFF.groups ? 'nhom|bai-nhom' : '', OFF.contest ? 'cuoc-thi' : '', OFF.shop ? 'cua-hang/?$|cua-hang/(avatar|vien|thanh-ten|mau|kiem-xu)' : ''].filter(Boolean).join('|') + ')');
@@ -1653,7 +1653,7 @@
       ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
       ['🗣️', 'Giao tiếp', '#/giao-tiep', /giao-tiep/.test(h)],
       ['🏆', 'Xếp hạng', '#/xep-hang', /xep-hang/.test(h)],
-      OFF.shop ? ['🙂', 'Tôi', '#/tai-khoan', /tai-khoan/.test(h)] : ['🪙', 'Cửa hàng', '#/cua-hang', /cua-hang/.test(h)]
+      ['🙂', 'Tôi', '#/tai-khoan', /tai-khoan/.test(h)]   /* Cửa hàng nằm trong menu bên và trang Tôi, không chiếm chỗ của Tôi */
     ];
     bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
   }

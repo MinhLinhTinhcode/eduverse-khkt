@@ -544,7 +544,7 @@
     { lesson: 'khtn9-bai5', page: 27, after: 'fig', id: 'olab-pins' },
     { lesson: 'khtn9-bai5', page: 28, after: 'fig', id: 'olab-media' },
     { lesson: 'khtn9-bai5', page: 29, after: 'ex', id: 'olab-task5' },
-    { lesson: 'khtn9-bai6', page: 30, after: 'fig', id: 'olab-tir' },
+    { lesson: 'khtn9-bai6', page: 30, after: 'fig', id: 'inq-tir' },
     { lesson: 'khtn9-bai6', page: 32, after: 'ex', id: 'olab-water' },
     { lesson: 'khtn9-bai6', page: 33, after: 'ask', id: 'olab-mirage' },
     { lesson: 'khtn9-bai6', page: 33, after: 'fig', nth: 2, id: 'olab-fiber' },
@@ -567,7 +567,7 @@
     /* Đợt 4 — Bài 11 (điện trở, định luật Ohm) */
     { lesson: 'khtn9-bai11', page: 53, after: 'activity', id: 'circ-h111' },
     { lesson: 'khtn9-bai11', page: 54, after: 'activity', id: 'circ-ohm' },
-    { lesson: 'khtn9-bai11', page: 56, after: 'activity', id: 'circ-ohmlaw' },
+    { lesson: 'khtn9-bai11', page: 56, after: 'activity', id: 'inq-ohm' },
     { lesson: 'khtn9-bai11', page: 57, after: 'activity', id: 'circ-wire' },
     { lesson: 'khtn9-bai11', page: 58, after: 'activity', id: 'circ-bands' },
     /* Bài 12 (đoạn mạch nối tiếp, song song) */
@@ -625,7 +625,7 @@
     { lesson: 'khtn9-bai19', page: 92, after: 'activity', nth: 1, id: 'ser-water' },
     { lesson: 'khtn9-bai19', page: 92, after: 'activity', nth: 2, id: 'ser-acid' },
     { lesson: 'khtn9-bai19', page: 93, after: 'activity', nth: 1, id: 'ser-salt' },
-    { lesson: 'khtn9-bai19', page: 93, after: 'activity', nth: 2, id: 'ser-order' },
+    { lesson: 'khtn9-bai19', page: 93, after: 'activity', nth: 2, id: 'inq-series' },
     { lesson: 'khtn9-bai19', page: 93, after: 'activity', nth: 3, id: 'ser-pos' },
     { lesson: 'khtn9-bai19', page: 94, after: 'activity', nth: 1, id: 'ser-predict' },
     { lesson: 'khtn9-bai20', page: 95, after: 'activity', nth: 1, id: 'ind-method' },

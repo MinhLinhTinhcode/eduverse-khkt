@@ -24,7 +24,7 @@ ok('Bấm bài mở trang đọc sách, không mở bài tập, không có dải
 await p.goto(B+'#/'); await p.waitForTimeout(900);
 await p.evaluate(()=>{const b=document.querySelector('.bar--top .brand, [data-open-drawer]'); b&&b.click();}); await p.waitForTimeout(500);
 const nav=await p.$$eval('#dsb .dsb__a span',e=>e.map(x=>x.textContent));
-ok('Menu không còn Luyện tập, Thử thách, Nhóm học, Bạn bè, Tin nhắn, Diễn đàn, Cửa hàng', !nav.some(t=>/Luyện tập|Thử thách|Nhóm|Bạn bè|Tin nhắn|Diễn đàn|Cửa hàng/.test(t)), nav.join(','));
+ok('Menu không còn Luyện tập, Thử thách, Nhóm học, Bạn bè, Tin nhắn, Diễn đàn (Cửa hàng bật lại)', !nav.some(t=>/Luyện tập|Thử thách|Nhóm|Bạn bè|Tin nhắn|Diễn đàn/.test(t)), nav.join(','));
 for (const r of ['#/nhom','#/cuoc-thi','#/ban-be']) { await p.goto(B+r); await p.waitForTimeout(500); ok(r+' bị chặn', await p.evaluate(()=>location.hash)==='#/'); }
 // Vai giáo viên: đếm chạm
 await p.goto(B); await p.evaluate(()=>{localStorage.clear();}); await p.goto(B+'#/'); await p.waitForTimeout(2400);

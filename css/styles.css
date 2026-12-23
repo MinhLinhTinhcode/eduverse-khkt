@@ -3418,6 +3418,116 @@ a.dsb__help { text-decoration: none; }
 .tch__t b { font-size: 1.2rem; }
 .tch__t small { font-size: 1rem; color: var(--ink-2, #4a5272); }
 
+/* ---------- Khung thí nghiệm ảo (lab-kit.js, Giai đoạn 2) ---------- */
+.ilab { font-size: 1rem; }
+.ilab-steps { display: flex; gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
+.ilab-steps li { flex: 1; }
+.ilab-steps button { width: 100%; min-height: 44px; padding: 6px 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.ilab-steps button b { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 4px; border-radius: 50%; background: var(--pen-l); color: var(--pen-d); }
+.ilab-steps button[aria-current="step"] { border-color: var(--pen); background: var(--pen-xl); }
+.ilab-steps button[aria-current="step"] b { background: var(--pen); color: #fff; }
+.ilab-steps button:disabled { color: var(--muted); cursor: not-allowed; opacity: .75; }
+.ilab-panel { display: grid; gap: 12px; }
+.ilab-q { margin: 0; font-size: 1.08rem; }
+.ilab-vi, .ilab-en { display: block; }
+.ilab-en--sub, .ilab-vi--sub { color: var(--muted); font-size: .92em; }
+.ilab-en--sub { font-style: italic; }
+.ilab-tr summary { min-height: 32px; color: var(--pen); font-size: .9em; cursor: pointer; }
+.ilab-vars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 0; }
+.ilab-vars > div { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.ilab-vars dt { color: var(--teal-d); font-weight: 800; }
+.ilab-vars dd { margin: 2px 0 0; }
+.ilab-safe { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--sun-l); color: var(--ink); border: 1px solid #e1a800; }
+.ilab-disc { margin: 12px 0 0; color: var(--muted); font-size: .92em; }
+.ilab-pred { display: grid; gap: 6px; margin: 0; padding: 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); }
+.ilab-pred legend { padding: 0 4px; font-weight: 800; }
+.ilab-opt { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.ilab-opt input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.ilab-opt:has(input:checked) { border-color: var(--pen); background: var(--pen-xl); }
+.ilab-opt.is-right { border-color: var(--green); background: var(--green-l); }
+.ilab-opt.is-wrong { border-color: var(--red); background: var(--red-l); }
+.ilab-frame { display: grid; gap: 4px; }
+.ilab-frame textarea { width: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.ilab-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ilab-nav--end { justify-content: flex-start; }
+.ilab-hint { color: var(--muted); font-size: .95em; }
+.ilab-cols { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .ilab-cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.ilab-app, .ilab-graph { padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.ilab-svg, .ilab-chart { display: block; width: 100%; height: auto; max-height: 300px; }
+.ilab-side { display: grid; gap: 10px; align-content: start; }
+.ilab-read { padding: 8px 10px; border-radius: 12px; background: var(--pen-xl); border: 1px solid var(--pen-l); }
+.ilab-big { margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--pen-d); }
+.ilab-big--warn, .ilab-warn { color: #b3141a; }
+.ilab-warn { margin: 6px 0 0; font-weight: 700; }
+.ilab-note { margin: 4px 0 0; }
+.ilab-ctl { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; }
+.ilab-ctl select, .ilab-num, .ilab-seed input { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+.ilab-cl { font-weight: 700; }
+.ilab-keep { padding: 1px 6px; border-radius: 6px; background: var(--teal-l); color: var(--teal-d); font-weight: 700; }
+.ilab-rrow { display: flex; gap: 8px; align-items: center; }
+.ilab-rrow input[type="range"] { flex: 1; min-width: 0; height: 44px; accent-color: var(--pen); }
+.ilab-num { width: 5.5em; }
+.ilab-unit { min-width: 1.2em; }
+.ilab-choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.ilab-choice legend { width: 100%; margin-bottom: 4px; }
+.ilab-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border: 2px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; }
+.ilab-chip input { width: 20px; height: 20px; }
+.ilab-chip:has(input:checked) { border-color: var(--pen); background: var(--pen-xl); font-weight: 700; }
+.ilab-choice:disabled .ilab-chip { opacity: .6; cursor: not-allowed; }
+.ilab-noise summary { min-height: 44px; display: flex; align-items: center; color: var(--pen-d); font-weight: 700; cursor: pointer; }
+.ilab-chk { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.ilab-chk input { width: 22px; height: 22px; }
+.ilab-tbl { width: 100%; border-collapse: collapse; background: #fff; }
+.ilab-tbl caption { text-align: left; font-weight: 800; padding: 4px 0; }
+.ilab-tbl th, .ilab-tbl td { padding: 6px 8px; border: 1px solid var(--line); text-align: left; }
+.ilab-tbl th { background: var(--pen-xl); }
+.ilab-empty { color: var(--muted); }
+.ilab-del { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #b3141a; font-size: 1.1rem; cursor: pointer; }
+.ilab-del:hover, .ilab-del:focus-visible { background: var(--red-l); }
+.ilab-result { display: grid; gap: 8px; padding: 10px 12px; border: 2px solid var(--green); border-radius: 12px; background: #f3fbf6; }
+.ilab-result p { margin: 0; }
+.ilab-law { display: grid; gap: 6px; }
+.ilab-law p { margin: 0; }
+.ilab-formula { font-size: 1.15rem; font-weight: 800; color: var(--pen-d); }
+.ilab-eqs { margin: 0; padding-left: 1.2em; }
+.ilab-cap { margin: 4px 0 0; color: var(--muted); font-size: .92em; }
+.ilab-cmp { color: var(--ink); }
+.ilab-g { stroke: #e3e9f8; stroke-width: 1; }
+.ilab-axis { stroke: var(--ink); stroke-width: 1.5; }
+.ilab-tick { fill: #45557a; font-size: 11px; }
+.ilab-tick--mark { fill: #b3141a; font-weight: 700; }
+.ilab-axl { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.ilab-pt { fill: var(--pen); stroke: #fff; stroke-width: 1.5; }
+.ilab-pt.is-b { fill: var(--teal); }
+.ilab-pt.is-tir { fill: #fff; stroke: #b3141a; stroke-width: 2.5; }
+.ilab-fit { stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 4; }
+.ilab-mark { stroke: #b3141a; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ilab-bar { fill: var(--teal); }
+.ilab-air { fill: #f2f8ff; }
+.ilab-glass { fill: #cfe6f7; stroke: #6a9cc9; stroke-width: 2; }
+.ilab-normal { stroke: #7a86a8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ilab-ray { stroke: #e0393e; stroke-width: 3; stroke-linecap: round; }
+.ilab-ray--weak { stroke-opacity: .3; }
+.ilab-lbl { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.ilab-wire { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.ilab-bat { fill: var(--sun); stroke: var(--ink); stroke-width: 2; }
+.ilab-res { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.ilab-res.is-hot { fill: #ffb27a; }
+.ilab-res.is-burned { fill: #3b3b3b; }
+.ilab-x { stroke: #e0393e; stroke-width: 3; }
+.ilab-meter { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.ilab-meter.is-over { stroke: #b3141a; fill: #ffe3e4; }
+.ilab-msym { fill: var(--ink); font-size: 16px; font-weight: 800; }
+.ilab-mval { fill: var(--pen-d); font-size: 13px; font-weight: 800; }
+.ilab-mval.is-over { fill: #b3141a; }
+.ilab-tube { fill: #fff; stroke: #7a86a8; stroke-width: 3; }
+.ilab-sol { stroke: none; }
+.ilab-strip { fill: #9aa3ad; stroke: #5c6570; stroke-width: 1.5; }
+.ilab-bub { fill: #fff; stroke: #6a9cc9; stroke-width: 1.5; }
+@media (prefers-reduced-motion: no-preference) { .ilab-bub { animation: ilab-rise 1.6s ease-in infinite; } }
+@keyframes ilab-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-40px); opacity: 0; } }
+
 /* ===== CHẾ ĐỘ TỐI (sinh tự động từ các luật màu ở trên bằng bld/dark.py; chạy lại mỗi khi sửa màu) ===== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -4356,6 +4466,17 @@ html[data-theme="dark"] .nb__card { background: var(--paper); }
 html[data-theme="dark"] .phr__lvb { background: var(--paper); }
 html[data-theme="dark"] .duo__hearts--count { color: #b8eac7; }
 html[data-theme="dark"] .tch__a { background: var(--paper); }
+html[data-theme="dark"] .ilab-app { background: var(--paper); }
+html[data-theme="dark"] .ilab-graph { background: var(--paper); }
+html[data-theme="dark"] .ilab-big--warn { color: #ee6368; }
+html[data-theme="dark"] .ilab-warn { color: #ee6368; }
+html[data-theme="dark"] .ilab-ctl select { background: var(--paper); }
+html[data-theme="dark"] .ilab-num { background: var(--paper); }
+html[data-theme="dark"] .ilab-seed input { background: var(--paper); }
+html[data-theme="dark"] .ilab-chip { background: var(--paper); }
+html[data-theme="dark"] .ilab-tbl { background: var(--paper); }
+html[data-theme="dark"] .ilab-del { color: #ee6368; }
+html[data-theme="dark"] .ilab-result { background: #143d24; }
 html[data-theme="dark"] .acct__av.fr-rbneon,
 html[data-theme="dark"] .fr--wide,
 html[data-theme="dark"] .fr-fire,
