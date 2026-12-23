@@ -10,7 +10,7 @@ await p.goto(B); await p.evaluate(()=>{localStorage.clear();localStorage.setItem
 await p.goto(B+'#/'); await p.waitForTimeout(1500);
 const h=await p.evaluate(()=>({links:[...document.querySelectorAll('main a[href]')].map(a=>a.getAttribute('href')), tab:[...document.querySelectorAll('#tabbar a span:last-child')].map(s=>s.textContent), sw:document.documentElement.scrollWidth}));
 ok('Trang Học chỉ có: Học tiếp + các cuốn sách (không trò chơi, xếp hạng, luyện tập)', h.links.every(l=>/^#\/(lop|toan|khtn)-\d+(\/bai-[\w-]+)?$/.test(l)), h.links.join(' '));
-ok('Thanh dưới: Học, Luyện nói, Xếp hạng, Tôi', h.tab.join(',')==='Học,Luyện nói,Xếp hạng,Tôi', h.tab.join(','));
+ok('Thanh dưới đúng CLAUDE.md: Học, Thí nghiệm, Luyện nói, Tôi', h.tab.join(',')==='Học,Thí nghiệm,Luyện nói,Tôi', h.tab.join(','));
 ok('Trang Học 360 px không tràn ngang', h.sw===360, ''+h.sw);
 await p.screenshot({path:'/tmp/dev/shots/k3-360-hoc.png'});
 await p.click('a[href="#/khtn-9"]'); await p.waitForTimeout(900);

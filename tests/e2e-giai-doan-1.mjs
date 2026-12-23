@@ -50,10 +50,10 @@ await p.screenshot({path:'/tmp/dev/shots/360-tu-vung.png'});
 await go(p,'#/tu-vung-toan/6',1000); const v6=await p.evaluate(()=>document.body.innerText);
 ok('Từ vựng Toán 6: "$400" hiện đúng (không bị coi là công thức)', /\$400/.test(v6));
 // mục 10
-await go(p,'#/giao-tiep/thay/pl-nv',900);
-const lv=await p.evaluate(()=>{const vis=[...document.querySelectorAll('.tk__i')].filter(e=>getComputedStyle(e).display!=='none');return {n:vis.length, lv:[...new Set(vis.map(e=>e.dataset.lv))], pairs: vis.some(e=>/Work in pairs\./.test(e.textContent))};});
-ok('Câu giáo viên: mặc định chỉ hiện A2', lv.lv.length===1 && lv.lv[0]==='A2', JSON.stringify(lv));
-ok('Có câu "Work in pairs." trong nhóm Giao nhiệm vụ', lv.pairs);
+await go(p,'#/giao-tiep/thay/nhom',900);   /* Luyện nói bản 3.0: thẻ tình huống, 6 mẫu câu cơ bản trước, rồi A2/B1/B2 */
+const lv=await p.evaluate(()=>({h:[...document.querySelectorAll('.tk__h2')].map(e=>e.textContent), pairs:[...document.querySelectorAll('.cn__t b')].some(e=>/^Work in pairs\.$/.test(e.textContent))}));
+ok('Câu giáo viên: 6 mẫu câu cơ bản hiện trước, câu khó xếp theo mức', /Mẫu câu cơ bản/.test(lv.h[0]||'') && lv.h.some(t=>/mức B1/.test(t)), JSON.stringify(lv.h));
+ok('Có câu "Work in pairs." trong nhóm Làm nhóm', lv.pairs);
 await p.screenshot({path:'/tmp/dev/shots/360-cau-giao-vien.png'});
 ok('Không lỗi trong bảng điều khiển (360 px)', p.errs.length===0, p.errs.slice(0,3).join(' | '));
 
@@ -62,7 +62,7 @@ const q=await page(1280,860);
 await q.goto(B,{waitUntil:'domcontentloaded'}); await q.evaluate(()=>{localStorage.clear();localStorage.setItem('sgk.grade','9');localStorage.setItem('sgk.gradeAsk','1');});
 await go(q,'#/',1500); await q.screenshot({path:'/tmp/dev/shots/1280-trang-chu.png'});
 // tìm trang có thí nghiệm Hình 11.1
-await go(q,'#/khtn-9/bai-11',1200);
+await go(q,'#/khtn-9/bai-11/53',1200);   /* #/khtn-9/bai-11 là trang đi kèm SGK; sách trong app ở …/53 */
 for(let i=0;i<6 && !(await q.$('[data-lab="circ-h111"], .cl'));i++){ await q.keyboard.press('ArrowRight'); await q.waitForTimeout(400); }
 const st=await q.evaluate(()=>{const o=document.querySelector('.cl'); if(!o) return null; return {status:(o.querySelector('.olab__status')||{}).textContent||'', gauges:(o.querySelector('[data-r="gauges"]')||{}).textContent||''};});
 ok('Bài 11: mạch Hình 11.1 có ampe kế đã nối, đèn sáng bình thường', st && /0,6/.test(st.gauges) && !/cháy|Quá thang|Cảnh báo/.test(st.status), JSON.stringify(st));

@@ -80,8 +80,11 @@
      \mathbb{R}, \neq, \in, \cdot, \Delta, \le, \ge, \to, \text{...}.
      Các đoạn $...$ được tách ra trước, nên dấu { } của LaTeX không bị nhầm
      với dấu {từ|khoá} của từ vựng. */
-  const SYMBOLS = { cdot: '·', neq: '≠', ne: '≠', in: '∈', Delta: 'Δ', le: '≤', leq: '≤', ge: '≥', geq: '≥', to: '→', rightarrow: '→', Rightarrow: '⇒', times: '×', approx: '≈', pm: '±', quad: ' ', ',': ' ', ';': ' ', ' ': ' ', '%': '%' };
+  const SYMBOLS = { cdot: '·', neq: '≠', ne: '≠', in: '∈', Delta: 'Δ', le: '≤', leq: '≤', ge: '≥', geq: '≥', to: '→', rightarrow: '→', Rightarrow: '⇒', times: '×', approx: '≈', pm: '±', parallel: '∥', perp: '⊥', quad: ' ', ',': ' ', ';': ' ', ' ': ' ', '%': '%' };
   const BB = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ' };
+  /* Thiếu một kí hiệu ở đây thì công thức mất chữ đó mà không báo lỗi (trước đây Ω, ρ, 𝒫, η, ε bị mất). Học từ bản remix 2.0. */
+  const GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', pi: 'π', rho: 'ρ', theta: 'θ', eta: 'η', varepsilon: 'ε', lambda: 'λ', varphi: 'φ' };
+  const UPRIGHT = { Omega: 'Ω', dots: '…', ldots: '…', sum: '∑', infty: '∞', circ: '°' };
   function tex(src) {
     const cases = (body) =>
       '<span class="sys"><span class="sys__brace" aria-hidden="true"></span><span class="sys__rows">' +
@@ -104,7 +107,7 @@
         const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i));
         const name = m[1];
         i += m[0].length;
-        if (name === 'frac') { const a = group(); const b = group(); out += '<span class="frac"><span class="frac__n">' + tex(a) + '</span><span class="frac__d">' + tex(b) + '</span></span>'; }
+        if (name === 'frac' || name === 'tfrac') { const a = group(); const b = group(); out += '<span class="frac"><span class="frac__n">' + tex(a) + '</span><span class="frac__d">' + tex(b) + '</span></span>'; }
         else if (name === 'begin') {
           const env = group();
           const end = '\\end{' + env + '}';
@@ -119,9 +122,13 @@
           const g = group();
           out += '<span class="sqrt' + (idx ? ' sqrt--n' : '') + '">' + (idx ? '<sup class="sqrt__i">' + esc(idx) + '</sup>' : '') + '<span class="sqrt__s">√</span><span class="sqrt__r">' + tex(g) + '</span></span>';
         }
-        else if (name === 'alpha' || name === 'beta' || name === 'gamma' || name === 'pi') out += '<i>' + ({ alpha: 'α', beta: 'β', gamma: 'γ', pi: 'π' })[name] + '</i>';
+        else if (GREEK[name]) out += '<i>' + GREEK[name] + '</i>';
+        else if (UPRIGHT[name]) out += '<span class="rm">' + UPRIGHT[name] + '</span>';
+        else if (name === 'mathcal') { const g = group(); out += '<span class="rm">' + (g === 'P' ? '𝒫' : esc(g)) + '</span>'; }
+        else if (name === 'mathrm') out += '<span class="rm">' + esc(group()) + '</span>';
+        else if (name === 'bar') out += '<span style="text-decoration:overline">' + tex(group()) + '</span>';
         else if (name === 'triangle') out += '<span class="rm">△</span>';
-        else if (name === 'sin' || name === 'cos' || name === 'tan' || name === 'cot') out += '<span class="fn">' + name + '</span>';
+        else if (name === 'sin' || name === 'cos' || name === 'tan' || name === 'cot' || name === 'arcsin') out += '<span class="fn">' + name + '</span>';
         else if (name === 'text') out += '<span class="rm">' + esc(group()) + '</span>';
         else if (name === 'mathbb') { const g = group(); out += '<span class="bb">' + (BB[g] || esc(g)) + '</span>'; }
         else if (name === 'left' || name === 'right') { /* bỏ qua, giữ nguyên dấu ngoặc theo sau */ }
@@ -1078,7 +1085,8 @@
     let hero = '';
     if (gg && ll) {
       const all = lessonsOf(gg), done = all.filter(doneOf).length, pct = all.length ? Math.round(done / all.length * 100) : 0;
-      hero = '<a class="hero3" href="#/' + gg.slug + '/' + ll.slug + '">' +
+      hero = '<a class="hero3 hero3--fish" href="#/' + gg.slug + '/' + ll.slug + '">' + (window.HinhVe ? window.HinhVe.canh('linhvat', 'hero3__fish') : '') +
+        (resume ? '<span class="hero3__hi">Học tiếp bài đang dở</span>' : '') +
         '<span class="hero3__t">Bài ' + esc(ll.number) + '. ' + esc(ll.vi) + '</span>' +
         '<span class="hero3__en en" lang="en">' + esc(ll.en || '') + '</span>' +
         '<span class="hero3__foot"><span class="hero3__sub">' + esc(gg.short || gg.subject) + ' ' + esc(gg.id) + '</span>' +
@@ -1092,7 +1100,7 @@
       const nxt = all.find((l) => !doneOf(l));
       const k = SUBJ[g.slug.replace(/\d+$/, '')] || ['info', '📘'];
       return '<li><a class="sj sj--' + k[0] + '" href="#/' + g.slug + '">' +
-        '<span class="sj__ico" aria-hidden="true">' + k[1] + '</span>' +
+        '<span class="sj__ico" aria-hidden="true">' + (window.HinhVe ? window.HinhVe.mon({ info: 'tin', math: 'toan', sci: 'hoa' }[k[0]] || 'tin') : k[1]) + '</span>' +
         '<span class="sj__t"><b>' + esc(g.subject.replace(/\s*\d+$/, '')) + ' ' + g.id + '</b></span>' +
         '<span class="ring" style="--p:' + pct + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Tiến độ"><b>' + pct + '%</b></span>' +
         '<span class="sj__n">' + (!all.length ? 'Sắp có' : nxt ? 'Tiếp theo: Bài ' + esc(nxt.number) : 'Đã học hết') + '</span></a></li>';
@@ -1555,7 +1563,10 @@
     if (parts[0] === 'quan-tri') { renderAdmin(); return; }
     if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if ((parts[0] === 'nhom' || parts[0] === 'bai-nhom') && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
-    if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Giao tiếp trong lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
+    if (parts[0] === 'thi-nghiem' && window.ThiNghiem) { setView('lessons', 'Thí nghiệm | EduVerse'); window.ThiNghiem.render(parts, { app: $app, nav: navHTML }); return; }
+    if (parts[0] === 'kiem-tra-sgk' && window.KemSach) { setView('lessons', 'Kiểm tra đường dẫn SGK | EduVerse'); $app.innerHTML = navHTML(null) + window.KemSach.kiemTra(); window.scrollTo(0, 0); return; }
+    if (parts[0] === 'toi' && window.Toi) { setView('lessons', 'Tôi | EduVerse'); window.Toi.render(parts, { app: $app, nav: navHTML }); return; }
+    if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Luyện nói | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'giao-vien' && parts[1] === 'giao-bai') { renderTeacherAssign(); return; }
     if (parts[0] === 'giao-vien' && parts[1] && window.Teacher) { setView('lessons', 'Góc giáo viên | EduVerse'); if (window.Teacher.render(parts[1], $app, navHTML)) return; }
     if (parts[0] === 'giao-vien') { setView('home', 'Góc giáo viên | EduVerse'); renderTeacherHome(); return; }
@@ -1585,6 +1596,8 @@
       toast('Bài này đang được cập nhật.');
       return;
     }
+    /* Bài có phần "đi kèm SGK" (js/data/kem-*.js): Sách · Từ và câu · Thí nghiệm · Luyện tập · Dạy bài này. Trang số (…/56) vẫn mở sách trong app. */
+    if (window.KemSach && window.KemSach.route(g, lesson, parts.slice(2), { app: $app, view: (t) => { setView('lessons', t); document.body.classList.add('is-inlesson'); } })) return;
     if (parts[2] === 'hoc-nhanh' && window.Duo) {
       renderGrade(g);   /* giữ nguyên địa chỉ …/hoc-nhanh để Quay lại / đổi trang đóng đúng hộp bài tập */
       window.Duo.open(g, lesson);
@@ -1724,10 +1737,11 @@
     const base = gg && ll ? '#/' + gg.slug + '/' + ll.slug : '#/lop-9';
     const h = window.location.hash || '#/';
     const T = [
-      ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === ''],
-      ['🎙️', 'Luyện nói', '#/luyen-noi', /luyen-noi|giao-tiep/.test(h)],
-      ['🏆', 'Xếp hạng', '#/xep-hang', /xep-hang/.test(h)],
-      ['🙂', 'Tôi', '#/cai-dat', /tai-khoan|cai-dat/.test(h)]   /* Cửa hàng nằm trong menu bên và trang Tôi, không chiếm chỗ của Tôi */
+      /* Đúng 4 mục theo CLAUDE.md mục 10. Xếp hạng, thành tích, cửa hàng, cài đặt nằm trong Tôi. */
+      ['🏠', 'Học', '#/', h === '#/' || h === '#' || h === '' || /^#\/(lop|toan|khtn|khoi)-/.test(h)],
+      ['🧪', 'Thí nghiệm', '#/thi-nghiem', /^#\/thi-nghiem/.test(h)],
+      ['🎙️', 'Luyện nói', '#/giao-tiep', /luyen-noi|giao-tiep/.test(h)],
+      ['🙂', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|cai-dat|xep-hang|cua-hang|so-tu|tu-vung-toan|bai-do|nguon-hoc-lieu)/.test(h)]
     ];
     bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
   }
@@ -1755,7 +1769,8 @@
     user: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z', book: 'M4 4h7v16H4zm9 0h7v16h-7z',
     talk: 'M4 5h9v2h-3.200c.6 1.800 1.700 3.300 3.200 4.500l-1 1.500C10.200 11.700 9 10.100 8.400 8.500 7.700 10.200 6.500 11.700 4.800 13L3.800 11.500C5.300 10.300 6.500 8.800 7 7H4zM16 10h2l4 11h-2.200l-.9-2.600h-4L14 21h-2.200zm-.4 6.400h2.800L17 12.300z', msg: 'M12 3C6.500 3 2 6.600 2 11c0 2.400 1.300 4.500 3.400 6L4.500 21l4.200-2.100c1 .2 2.100.3 3.300.3 5.500 0 10-3.600 10-8s-4.500-8.200-10-8.200z', trophy: 'M6 3h12v3h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15.900V18h3v3H8v-3h3v-2.100A5 5 0 0 1 7.300 13H7a4 4 0 0 1-4-4V6h3z', pen: 'M4 20l1-5L16 4l4 4L9 19zM15 5l4 4', chat: 'M3 4h18v12H9l-5 4v-4H3z', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.6-7 4v3h14v-3c0-2.4-3.7-4-7-4zm9 1c-.5 0-1 .1-1.500.2 1.500 1 2.500 2.200 2.500 3.800V20h4v-2.500c0-1.800-2.500-3.500-5-3.500z',
     group: 'M12 2 3 7v4c0 5.500 3.800 9.700 9 11 5.200-1.300 9-5.500 9-11V7z', coin: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4 1.800 3.600 4 .6-2.900 2.800.7 4L12 15l-3.600 1.900.7-4-2.900-2.800 4-.6z',
-    shield: 'M12 2 4 5v6c0 5 3.400 9.500 8 11 4.600-1.500 8-6 8-11V5z'
+    shield: 'M12 2 4 5v6c0 5 3.400 9.500 8 11 4.600-1.500 8-6 8-11V5z',
+    flask: 'M9 2h6v2h-1v5.300l5.600 9.400A2 2 0 0 1 17.900 22H6.100a2 2 0 0 1-1.700-3.300L10 9.300V4H9zm3 9.500L8.300 18h7.400z'
   };
   function sideBar() {
     let bar = document.getElementById('dsb');
@@ -1767,13 +1782,13 @@
     const h = window.location.hash || '#/';
     const me = (window.Auth && window.Auth.user && window.Auth.user()) || null;
     const T = [
-      ['home', 'Học', '#/', null], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
-      ['bars', 'Xếp hạng', '#/xep-hang', /xep-hang/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu|tu-vung-toan|so-tu/], ['talk', 'Luyện nói', '#/luyen-noi', /luyen-noi|giao-tiep/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
+      ['home', 'Học', '#/', null], ['flask', 'Thí nghiệm', '#/thi-nghiem', /thi-nghiem/], ['pen', 'Luyện tập', '#/lop-9/luyen-tap', /luyen-tap|hoc-nhanh|tro-choi/], ['bolt', 'Thử thách', '#/cuoc-thi', /cuoc-thi/],
+      ['talk', 'Luyện nói', '#/giao-tiep', /luyen-noi|giao-tiep/], ['user', 'Tôi', '#/toi', /^#\/(toi|xep-hang|so-tu|tu-vung-toan|bai-do)/], ['book', 'Học liệu', '#/hoc-lieu', /hoc-lieu/], ['chat', 'Diễn đàn', '#/dien-dan', /dien-dan/],
       ['msg', 'Tin nhắn', '#/nhan-tin', /nhan-tin/, 'fr-badge'], ['users', 'Bạn bè', '#/ban-be', /ban-be|nguoi-dung/, 'fr-req'], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['trophy', 'Thành tích', '#/cua-hang/thanh-tich', /cua-hang\/thanh-tich/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang(?!\/thanh-tich)/],
       ['gear', 'Cài đặt', '#/cai-dat', /tai-khoan|cai-dat/]   /* Hồ sơ nằm trong Cài đặt (tab đầu tiên) */
     ];
     /* Thanh bên chỉ giữ việc chính; bỏ Luyện tập, Thử thách, Nhóm học, Bạn bè, Tin nhắn, Diễn đàn, Cửa hàng. */
-    for (let i = T.length - 1; i >= 0; i--) if (/^#\/(lop-9\/luyen-tap|cuoc-thi|nhom)$/.test(T[i][2]) || (OFF.social && /^#\/(dien-dan|nhan-tin|ban-be)$/.test(T[i][2])) || (OFF.shop && T[i][2] === '#/cua-hang')) T.splice(i, 1);
+    for (let i = T.length - 1; i >= 0; i--) if (/^#\/(lop-9\/luyen-tap|cuoc-thi|nhom|hoc-lieu|cua-hang\/thanh-tich)$/.test(T[i][2]) || (OFF.social && /^#\/(dien-dan|nhan-tin|ban-be)$/.test(T[i][2])) || (OFF.shop && T[i][2] === '#/cua-hang')) T.splice(i, 1);
     if (me && me.admin) T.push(['shield', 'Quản trị', '#/quan-tri', /quan-tri/]);
     let on = -1; T.forEach((t, i) => { if (t[3] && t[3].test(h)) on = i; });
     const bdg = (t) => t[4] ? '<i class="dsb__bd" data-' + t[4] + ' hidden></i>' : '';

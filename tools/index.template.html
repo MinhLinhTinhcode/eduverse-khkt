@@ -16,11 +16,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f46d0'/%3E%3Cpath d='M16 11.2c-2-1.5-4.8-2-8-1.6v12.4c3.2-.4 6 .1 8 1.6 2-1.5 4.8-2 8-1.6V9.6c-3.2-.4-6 .1-8 1.6z' fill='white'/%3E%3Cpath d='M8.5 26.6h15' stroke='%23ffe24a' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='3.2 3'/%3E%3C/svg%3E">
 
   <!-- Phông chữ lấy từ Google Fonts khi có mạng; mất mạng thì tự dùng phông có sẵn trong máy (Segoe UI, Georgia…). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Literata:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <!-- Phông Nunito đặt trong thư mục fonts/, khai báo ở đầu css/styles.css -->
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ban-moi.css">
+  <link rel="stylesheet" href="css/kem-sach.css">
   <script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(e){console.warn("EduVerse: không đăng ký được service worker:",e&&e.message||e)})}</script>
 </head>
 <body>
@@ -73,6 +75,7 @@
   <script src="js/auth.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/icons.js"></script>
+  <script src="js/hinh-ve.js"></script>
   <script src="js/data/catalog.js"></script>
   <script src="js/data/glossary.js"></script>
   <script src="js/data/lesson-tin9-bai1.js"></script>
@@ -225,6 +228,7 @@
   <script src="js/groups.js"></script>
   <script src="js/data/vocab-toan.js"></script>
   <script src="js/vocab.js"></script>
+  <script src="js/data/cau-lop.js"></script>
   <script src="js/talk.js"></script>
   <script src="js/notebook.js"></script>
 <script src="js/sources.js"></script>
@@ -238,6 +242,12 @@
   <script src="js/data/doc-viet.js"></script>
   <script src="js/speak-check.js"></script>
   <script src="js/speak-page.js"></script>
+  <script src="js/thi-nghiem.js"></script>
+  <script src="js/toi.js"></script>
+  <script src="js/data/sgk-links.js"></script>
+  <script src="js/data/kem-khtn9-bai11.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/kem-sach.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

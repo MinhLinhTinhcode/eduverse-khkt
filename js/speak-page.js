@@ -40,17 +40,17 @@
   }
   /* Màn 1: chọn bộ câu */
   function list(app, nav) {
-    const S = sets();
-    app.innerHTML = head(nav, 'Luyện nói', ['#/', 'Trang chủ']) +
-      '<p class="shp__note">Chọn một bộ câu. Nghe mẫu, bấm micro và nói — máy cho biết từ nào nghe rõ.</p>' +
-      '<ul class="tch">' + S.map((s) => '<li><a class="tch__a" href="#/luyen-noi/' + s.id + '/1"><span class="tch__i" aria-hidden="true">' + s.ico + '</span><span class="tch__t"><b>' + esc(s.vi) + '</b><small>' + s.items.length + ' câu</small></span></a></li>').join('') +
-      '<li><a class="tch__a" href="#/giao-tiep"><span class="tch__i" aria-hidden="true">🃏</span><span class="tch__t"><b>Thẻ học câu giao tiếp</b><small>Lật thẻ, quiz</small></span></a></li></ul></main>';
+    /* Câu giao tiếp trong lớp nằm ở #/giao-tiep (thẻ tình huống); trang này chỉ còn câu của thí nghiệm. */
+    const S = sets().filter((s) => /^(tu-|ket-luan)/.test(s.id));
+    app.innerHTML = head(nav, 'Nói về thí nghiệm', ['#/giao-tiep', 'Luyện nói']) +
+      '<p class="shp__note">Chọn một bộ câu. Nghe mẫu, bấm micro và nói — máy cho biết em nói chuẩn đến đâu.</p>' +
+      '<ul class="tch">' + S.map((s) => '<li><a class="tch__a" href="#/luyen-noi/' + s.id + '/1"><span class="tch__i" aria-hidden="true">' + s.ico + '</span><span class="tch__t"><b>' + esc(s.vi) + '</b><small>' + s.items.length + ' câu</small></span></a></li>').join('') + '</ul></main>';
   }
   /* Màn 2: một câu */
   function one(app, nav, set, n) {
     const it = set.items[n - 1], total = set.items.length;
     const can = SC.supported(), consented = SC.consent();
-    app.innerHTML = head(nav, set.vi, ['#/luyen-noi', 'Luyện nói']) +
+    app.innerHTML = head(nav, set.vi, /^(tu-|ket-luan)/.test(set.id) ? ['#/luyen-noi', 'Nói về thí nghiệm'] : ['#/giao-tiep', 'Luyện nói']) +
       '<section class="ln" data-ln>' +
       '<p class="ln-k">' + n + ' / ' + total + '</p>' +
       '<p class="ln-en" lang="en">' + esc(it.en) + '</p>' + SC.vietHTML(it.en) + (it.ipa ? '<p class="ln-ipa">' + esc(it.ipa) + '</p>' : '') + (it.vi ? '<p class="ln-vi">' + esc(it.vi) + '</p>' : '') +

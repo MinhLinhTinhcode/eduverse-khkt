@@ -32,9 +32,11 @@ const fits = async (p, label) => {
   const { p, ctx } = await page();
   await p.goto(BASE + '#/'); await p.waitForTimeout(700);
   ok(await p.locator('.tabbar__a', { hasText: 'Luyện nói' }).count() === 1, 'Thanh dưới có mục Luyện nói');
-  await p.locator('.tabbar__a', { hasText: 'Luyện nói' }).tap(); await p.waitForTimeout(400);
+  await p.locator('.tabbar__a', { hasText: 'Luyện nói' }).tap(); await p.waitForTimeout(500);
+  ok(/#\/giao-tiep$/.test(p.url()) && await p.locator('.tk__tabs a').count() === 2 && await p.locator('.tk__lab[href="#/luyen-noi"]').count() === 1, 'Thanh dưới → Luyện nói: tab Học sinh/Giáo viên, có lối vào "Nói về thí nghiệm"');
+  await p.locator('.tk__lab').tap(); await p.waitForTimeout(400);
   const sets = await p.locator('.tch__a b').allInnerTexts();
-  ok(/#\/luyen-noi$/.test(p.url()) && sets.length >= 5 && await p.locator('[data-sc-say]').count() === 0, 'Màn 1 chỉ để chọn bộ câu', sets);
+  ok(/#\/luyen-noi$/.test(p.url()) && sets.length >= 4 && await p.locator('[data-sc-say]').count() === 0, 'Màn 1 chỉ để chọn bộ câu thí nghiệm', sets);
   await fits(p, 'Luyện nói – chọn bộ');
   await p.locator('.tch__a', { hasText: 'Từ khoá: Định luật Ohm' }).tap(); await p.waitForTimeout(400);
   ok(/luyen-noi\/tu-ohm\/1$/.test(p.url()) && await p.locator('.ln-en').count() === 1 && /voltage/.test(await p.locator('.ln-en').innerText()), 'Màn 2: một câu duy nhất ("voltage"), có phiên âm', await p.locator('.ln-ipa').innerText());
