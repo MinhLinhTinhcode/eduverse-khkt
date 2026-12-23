@@ -1,0 +1,8 @@
+{
+  "ghiChu": "Danh sách bài do giáo viên soạn (không cần sửa mã). Thêm một dòng tên tệp trong thư mục content/lessons/ rồi lưu.",
+  "lessons": [
+    "khtn6-mau-do-chieu-dai.json",
+    "khtn7-mau-toc-do.json",
+    "khtn8-mau-khoi-luong-rieng.json"
+  ]
+}

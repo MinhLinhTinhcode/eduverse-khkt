@@ -88,3 +88,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** `js/speak-check.js` (so khớp từng từ câu mẫu với câu máy nghe được, tô xanh/vàng/đỏ, % "máy nghe được", không chấm điểm cứng; ưu tiên nhận dạng ngay trên máy, nếu phải gửi tới hãng trình duyệt thì hỏi đồng ý); trang `#/luyen-noi` (màn 1 chọn bộ câu, màn 2 một câu) thay "Giao tiếp" trên thanh dưới; bước Nói trong thí nghiệm chia 3 việc nhỏ Ghép câu · Nói · Viết; Minh chứng chia 3 tab; Cài đặt → Giọng đọc có công tắc nhận dạng giọng nói.
 - **Kết quả thử:** npm test 50/50; e2e Luyện nói 21/21 (giả lập bộ nhận dạng); e2e Giai đoạn 2, 3, 5 vẫn đạt.
 - **Chưa thử được:** micro và nhận dạng giọng nói thật (máy thử không có micro); độ chính xác của dịch vụ nhận dạng với giọng học sinh Việt Nam.
+
+## 23/12/2026 — Giai đoạn 6: Kiểm chứng và mở rộng
+
+- **Học sinh quyết định:** làm tiếp theo prompt dự án (Giai đoạn 6), giữ mỗi màn hình một việc.
+- **AI hỗ trợ:** bài đo trước – sau ẩn danh (mã DO1, giáo viên dán mã ra bảng và CSV); 5 chỉ số học tập trên máy, chỉ tạo mã gửi khi đồng ý; tab Ngoại tuyến (tải trước theo phần, dung lượng, báo bản mới); công cụ kiểm tra nội dung; trình soạn bài 6 bước cho giáo viên; 3 bài mẫu KHTN lớp 6, 7, 8 (chờ duyệt). Chi tiết: `docs/GIAI_DOAN_6.md`, `docs/HUONG_DAN_SOAN_BAI.md`.
+- **Kết quả thử:** npm test 56/56; e2e Giai đoạn 6 34/34; các bộ e2e cũ vẫn đạt.
+- **Chưa thử được:** bài đo với lớp thật; ngoại tuyến trên điện thoại thật.

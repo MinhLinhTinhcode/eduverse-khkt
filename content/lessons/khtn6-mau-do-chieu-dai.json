@@ -1,0 +1,49 @@
+{
+  "id": "khtn6-mau-do-chieu-dai",
+  "grade": 6,
+  "subject": "khtn",
+  "lesson": { "number": "mẫu", "vi": "Đo chiều dài", "en": "Measuring length" },
+  "objectives": {
+    "vi": ["Nêu được đơn vị đo chiều dài và dụng cụ đo chiều dài.", "Biết cách đo chiều dài đúng: chọn thước, đặt thước, đặt mắt và đọc kết quả."],
+    "en": ["Name the unit and the tools for measuring length.", "Measure length correctly: choose, place and read the ruler."]
+  },
+  "terms": [
+    { "en": "length", "ipa": "/leŋθ/", "vi": "chiều dài", "example": "The length of my pencil is 15 cm." },
+    { "en": "metre", "ipa": "/ˈmiːtə(r)/", "vi": "mét", "example": "The metre is the SI unit of length." },
+    { "en": "ruler", "ipa": "/ˈruːlə(r)/", "vi": "thước kẻ", "example": "Put the zero mark of the ruler at one end." },
+    { "en": "tape measure", "ipa": "/ˈteɪp ˌmeʒə(r)/", "vi": "thước dây", "example": "We used a tape measure to measure the door." },
+    { "en": "measuring range", "ipa": "/ˈmeʒərɪŋ reɪndʒ/", "vi": "giới hạn đo", "example": "The measuring range of this ruler is 30 cm." },
+    { "en": "smallest division", "ipa": "/ˈsmɔːlɪst dɪˈvɪʒn/", "vi": "độ chia nhỏ nhất", "example": "The smallest division of this ruler is 1 mm." },
+    { "en": "estimate", "ipa": "/ˈestɪmeɪt/", "vi": "ước lượng", "example": "First, estimate the length of the table." }
+  ],
+  "steps": [
+    { "title": { "vi": "Đơn vị đo chiều dài", "en": "The unit of length" },
+      "text": { "vi": "Đơn vị đo chiều dài trong hệ đơn vị đo lường quốc tế (SI) là mét (m). Ta còn dùng milimét, xentimét và kilômét.", "en": "The SI unit of length is the metre (m). We also use millimetres, centimetres and kilometres." } },
+    { "title": { "vi": "Thước đo", "en": "Measuring tools" },
+      "text": { "vi": "Mỗi thước có giới hạn đo (độ dài lớn nhất ghi trên thước) và độ chia nhỏ nhất (khoảng cách giữa hai vạch liên tiếp).", "en": "Every ruler has a measuring range and a smallest division. The smallest division is the gap between two marks." } },
+    { "title": { "vi": "Cách đo", "en": "How to measure" },
+      "text": { "vi": "Ước lượng chiều dài, chọn thước phù hợp, đặt vạch số 0 ngang một đầu vật, đặt mắt nhìn vuông góc với thước ở đầu kia, đọc và ghi kết quả theo vạch gần nhất.", "en": "Estimate the length. Choose a suitable ruler. Put the zero mark at one end. Look straight down at the other end. Read the nearest mark and write it down." } }
+  ],
+  "labs": [],
+  "models3d": [],
+  "sentenceFrames": ["The length of … is … cm.", "The smallest division of this ruler is …", "I estimate that … is about … long."],
+  "quiz": {
+    "content": [
+      { "q": { "vi": "Đơn vị đo chiều dài trong hệ SI là gì?", "en": "What is the SI unit of length?" }, "options": [{ "vi": "Mét", "en": "Metre" }, { "vi": "Xentimét", "en": "Centimetre" }, { "vi": "Kilôgam", "en": "Kilogram" }, { "vi": "Giây", "en": "Second" }], "answer": 0, "why": { "vi": "Mét là đơn vị chuẩn của chiều dài trong hệ SI.", "en": "The metre is the standard SI unit of length." } },
+      { "q": { "vi": "Thước có vạch chia cách nhau 1 mm thì độ chia nhỏ nhất là bao nhiêu?", "en": "The marks on a ruler are 1 mm apart. What is its smallest division?" }, "options": [{ "vi": "1 cm", "en": "1 cm" }, { "vi": "1 mm", "en": "1 mm" }, { "vi": "30 cm", "en": "30 cm" }, { "vi": "1 m", "en": "1 m" }], "answer": 1, "why": { "vi": "Độ chia nhỏ nhất là khoảng cách giữa hai vạch liên tiếp.", "en": "The smallest division is the gap between two marks." } },
+      { "q": { "vi": "Khi đọc kết quả, mắt đặt thế nào?", "en": "Where should your eye be when you read the ruler?" }, "options": [{ "vi": "Nhìn xiên từ bên trái", "en": "At an angle from the left" }, { "vi": "Nhìn vuông góc với thước tại đầu vật", "en": "Straight down at the end of the object" }, { "vi": "Nhìn xiên từ bên phải", "en": "At an angle from the right" }], "answer": 1, "why": { "vi": "Nhìn xiên làm đọc sai vạch (sai số do đặt mắt).", "en": "Looking at an angle gives the wrong mark." } }
+    ],
+    "language": [
+      { "q": { "vi": "“ruler” nghĩa là gì?", "en": "What does “ruler” mean?" }, "options": [{ "vi": "thước kẻ", "en": "ruler" }, { "vi": "chiều dài", "en": "length" }, { "vi": "mét", "en": "metre" }], "answer": 0, "why": { "vi": "ruler = thước kẻ.", "en": "A ruler is a measuring tool." } }
+    ]
+  },
+  "teachingMode": "M1",
+  "usefulExpressions": [{ "en": "Put the zero mark at one end.", "vi": "Đặt vạch số 0 ngang một đầu vật." }, { "en": "Read the nearest mark.", "vi": "Đọc theo vạch gần nhất." }],
+  "pairCards": [],
+  "aiPolicy": "khong-dung-ai",
+  "digitalSafetyCodes": [],
+  "printable": true,
+  "sources": [{ "title": "Chương trình giáo dục phổ thông 2018, môn Khoa học tự nhiên (ban hành kèm Thông tư 32/2018/TT-BGDĐT)", "note": "Đối chiếu yêu cầu cần đạt. Nội dung bài do nhóm EduVerse tự biên soạn, không chép sách giáo khoa." }],
+  "reviewStatus": "draft",
+  "reviewedBy": ""
+}

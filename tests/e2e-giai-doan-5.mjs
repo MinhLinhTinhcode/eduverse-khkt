@@ -35,7 +35,7 @@ const fits = async (p, label) => {
   await p.evaluate(() => { if (window.Roles) window.Roles.set('teacher'); });
   await p.goto(BASE + '#/'); await p.waitForTimeout(700);
   const cards = await p.$$eval('.tch__a b', (x) => x.map((e) => e.textContent));
-  ok(JSON.stringify(cards) === JSON.stringify(['Nói ngay', 'Thẻ tiết dạy', 'Trình chiếu', 'Giao bài', 'Minh chứng']), 'Góc giáo viên: 5 việc, mỗi việc một thẻ lớn', cards);
+  ok(JSON.stringify(cards.slice(0, 5)) === JSON.stringify(['Nói ngay', 'Thẻ tiết dạy', 'Trình chiếu', 'Giao bài', 'Minh chứng']), 'Góc giáo viên: mỗi việc một thẻ lớn (5 việc của Giai đoạn 5 đứng đầu)', cards);
   const t0 = Date.now();
   await p.locator('.tch__a', { hasText: 'Nói ngay' }).tap();                          /* chạm 1 */
   await p.locator('[data-nn-q]').fill('vang');                                         /* gõ tìm, không dấu */

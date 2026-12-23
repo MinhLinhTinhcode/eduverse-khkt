@@ -7,7 +7,7 @@ for (const [W, H] of [[360, 780], [1280, 860]]) {
   const p = await b.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', (e) => errs.push(e.message));
   await p.route(/fonts\.g/, (r) => r.abort());
   await p.goto('http://localhost:8788/#/cai-dat'); await p.waitForTimeout(800);
-  ok(/Cài đặt/.test(await p.locator('h1').first().innerText()) && await p.locator('.stt__a').count() === 4, W + ': #/cai-dat có 4 tab Hồ sơ, Âm thanh, Giọng đọc, Giao diện', await p.$$eval('.stt__a', (a) => a.map((x) => x.textContent.trim())));
+  ok(/Cài đặt/.test(await p.locator('h1').first().innerText()) && await p.locator('.stt__a').count() === 6, W + ': #/cai-dat có 6 tab Hồ sơ, Âm thanh, Giọng đọc, Giao diện, Ngoại tuyến, Dữ liệu', await p.$$eval('.stt__a', (a) => a.map((x) => x.textContent.trim())));
   await p.screenshot({ path: '/tmp/dev/shots/stg-' + W + '-hoso.png' });
   await p.goto('http://localhost:8788/#/tai-khoan'); await p.waitForTimeout(500);
   ok(await p.locator('.stt__a.is-on').innerText().then((t) => /Hồ sơ/.test(t)), W + ': #/tai-khoan cũ mở tab Hồ sơ trong Cài đặt');

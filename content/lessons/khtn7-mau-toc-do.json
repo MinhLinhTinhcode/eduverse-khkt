@@ -1,0 +1,48 @@
+{
+  "id": "khtn7-mau-toc-do",
+  "grade": 7,
+  "subject": "khtn",
+  "lesson": { "number": "mẫu", "vi": "Tốc độ chuyển động", "en": "Speed" },
+  "objectives": {
+    "vi": ["Nêu được ý nghĩa và công thức tính tốc độ.", "Đổi được đơn vị tốc độ giữa m/s và km/h."],
+    "en": ["Explain what speed means and how to calculate it.", "Change speed units between m/s and km/h."]
+  },
+  "terms": [
+    { "en": "speed", "ipa": "/spiːd/", "vi": "tốc độ", "example": "The speed of the cyclist is 5 m/s." },
+    { "en": "distance", "ipa": "/ˈdɪstəns/", "vi": "quãng đường", "example": "The distance from home to school is 2 km." },
+    { "en": "time", "ipa": "/taɪm/", "vi": "thời gian", "example": "We measured the time with a stopwatch." },
+    { "en": "stopwatch", "ipa": "/ˈstɒpwɒtʃ/", "vi": "đồng hồ bấm giây", "example": "Start the stopwatch when the ball moves." },
+    { "en": "metre per second", "ipa": "/ˈmiːtə pə ˈsekənd/", "vi": "mét trên giây (m/s)", "example": "Speed can be measured in metres per second." },
+    { "en": "kilometre per hour", "ipa": "/ˈkɪləmiːtə pər ˈaʊə(r)/", "vi": "kilômét trên giờ (km/h)", "example": "The bus moves at 36 kilometres per hour." }
+  ],
+  "steps": [
+    { "title": { "vi": "Tốc độ là gì?", "en": "What is speed?" },
+      "text": { "vi": "Tốc độ cho biết vật chuyển động nhanh hay chậm. Tốc độ bằng quãng đường đi được chia cho thời gian đi hết quãng đường đó: v = s / t.", "en": "Speed tells us how fast an object moves. Speed equals distance divided by time: v = s / t." } },
+    { "title": { "vi": "Đơn vị tốc độ", "en": "Units of speed" },
+      "text": { "vi": "Đơn vị thường dùng là m/s và km/h. Vì 1 km = 1000 m và 1 h = 3600 s nên 36 km/h = 10 m/s.", "en": "Common units are m/s and km/h. 1 km is 1000 m and 1 h is 3600 s. So 36 km/h equals 10 m/s." } },
+    { "title": { "vi": "Đo tốc độ", "en": "Measuring speed" },
+      "text": { "vi": "Đo quãng đường bằng thước, đo thời gian bằng đồng hồ bấm giây, rồi tính v = s / t.", "en": "Measure the distance with a tape measure. Measure the time with a stopwatch. Then calculate v = s / t." } }
+  ],
+  "labs": [],
+  "models3d": [],
+  "sentenceFrames": ["The speed of … is … m/s.", "It took … seconds to travel … metres.", "… is faster than … because …"],
+  "quiz": {
+    "content": [
+      { "q": { "vi": "Công thức tính tốc độ là gì?", "en": "Which formula gives speed?" }, "options": [{ "vi": "v = s / t", "en": "v = s / t" }, { "vi": "v = s · t", "en": "v = s × t" }, { "vi": "v = t / s", "en": "v = t / s" }], "answer": 0, "why": { "vi": "Tốc độ bằng quãng đường chia thời gian.", "en": "Speed is distance divided by time." } },
+      { "q": { "vi": "Bạn An chạy 100 m hết 20 s. Tốc độ của An là bao nhiêu?", "en": "An runs 100 m in 20 s. What is An's speed?" }, "options": [{ "vi": "2000 m/s", "en": "2000 m/s" }, { "vi": "5 m/s", "en": "5 m/s" }, { "vi": "0,2 m/s", "en": "0.2 m/s" }], "answer": 1, "why": { "vi": "v = 100 m : 20 s = 5 m/s.", "en": "v = 100 m ÷ 20 s = 5 m/s." } },
+      { "q": { "vi": "72 km/h bằng bao nhiêu m/s?", "en": "72 km/h equals how many m/s?" }, "options": [{ "vi": "20 m/s", "en": "20 m/s" }, { "vi": "72 m/s", "en": "72 m/s" }, { "vi": "7,2 m/s", "en": "7.2 m/s" }], "answer": 0, "why": { "vi": "72 000 m : 3600 s = 20 m/s.", "en": "72 000 m ÷ 3600 s = 20 m/s." } }
+    ],
+    "language": [
+      { "q": { "vi": "“distance” nghĩa là gì?", "en": "What does “distance” mean?" }, "options": [{ "vi": "thời gian", "en": "time" }, { "vi": "quãng đường", "en": "distance" }, { "vi": "tốc độ", "en": "speed" }], "answer": 1, "why": { "vi": "distance = quãng đường.", "en": "Distance is how far something goes." } }
+    ]
+  },
+  "teachingMode": "M1",
+  "usefulExpressions": [{ "en": "Start the stopwatch.", "vi": "Bấm cho đồng hồ chạy." }, { "en": "Calculate the speed.", "vi": "Tính tốc độ." }],
+  "pairCards": [],
+  "aiPolicy": "khong-dung-ai",
+  "digitalSafetyCodes": [],
+  "printable": true,
+  "sources": [{ "title": "Chương trình giáo dục phổ thông 2018, môn Khoa học tự nhiên (ban hành kèm Thông tư 32/2018/TT-BGDĐT)", "note": "Đối chiếu yêu cầu cần đạt. Nội dung bài do nhóm EduVerse tự biên soạn, không chép sách giáo khoa." }],
+  "reviewStatus": "draft",
+  "reviewedBy": ""
+}

@@ -456,7 +456,9 @@
               const rd = $('[data-read]', el); if (rd) rd.insertAdjacentHTML('beforeend', '<p class="ilab-warn">' + T('Cặp này đã ghi rồi. Hãy thử cặp khác.', 'You already recorded this pair. Try another one.') + '</p>');
               return;
             }
-            S.rows.push(row); render(); const r2 = $('[data-act="rec"]', el); if (r2) r2.focus();
+            S.rows.push(row);
+            if (!opts.present) { try { const k = 'sgk.labRows'; window.localStorage.setItem(k, String((Number(window.localStorage.getItem(k)) || 0) + 1)); } catch (er) { /* bỏ qua */ } }   /* chỉ số: số lần đo (Giai đoạn 6) */
+            render(); const r2 = $('[data-act="rec"]', el); if (r2) r2.focus();
           } else if (a === 'del') { S.rows.splice(Number(b.dataset.i), 1); if (!enough()) S.law = null; render(); }
           else if (a === 'csv') {
             const meta = [['EduVerse', spec.title.vi], ['Câu hỏi', spec.question.vi], ['Sai số đo', S.noise ? 'bật' : 'tắt'], ['Hạt giống', S.noise ? S.seed : '']];

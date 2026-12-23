@@ -10,7 +10,7 @@ await p.goto(B); await p.evaluate(()=>{localStorage.clear();localStorage.setItem
 await p.goto(B+'#/'); await p.waitForTimeout(1500);
 const h=await p.evaluate(()=>({links:[...document.querySelectorAll('main a[href]')].map(a=>a.getAttribute('href')), tab:[...document.querySelectorAll('#tabbar a span:last-child')].map(s=>s.textContent), sw:document.documentElement.scrollWidth}));
 ok('Trang Học chỉ có: Học tiếp + các cuốn sách (không trò chơi, xếp hạng, luyện tập)', h.links.every(l=>/^#\/(lop|toan|khtn)-\d+(\/bai-[\w-]+)?$/.test(l)), h.links.join(' '));
-ok('Thanh dưới: Học, Giao tiếp, Xếp hạng, Tôi', h.tab.join(',')==='Học,Giao tiếp,Xếp hạng,Tôi', h.tab.join(','));
+ok('Thanh dưới: Học, Luyện nói, Xếp hạng, Tôi', h.tab.join(',')==='Học,Luyện nói,Xếp hạng,Tôi', h.tab.join(','));
 ok('Trang Học 360 px không tràn ngang', h.sw===360, ''+h.sw);
 await p.screenshot({path:'/tmp/dev/shots/k3-360-hoc.png'});
 await p.click('a[href="#/khtn-9"]'); await p.waitForTimeout(900);
@@ -32,7 +32,7 @@ let taps=0; const tap=async(sel)=>{const el=await p.$(sel+' >> visible=true'); i
 await tap('#gask [data-role-set="teacher"]'); await tap('#gask [data-set-grade="9"]'); taps=0;   /* chọn vai ở màn chào lần đầu, không tính */
 await p.goto(B+'#/'); await p.waitForTimeout(900);
 const th=await p.evaluate(()=>[...document.querySelectorAll('.tch__a b')].map(b=>b.textContent));
-ok('Chế độ Giáo viên: trang Học thành Góc giáo viên, 5 việc (Giai đoạn 5)', th.length===5, th.join(' | '));
+ok('Chế độ Giáo viên: trang Học thành Góc giáo viên, mỗi việc một thẻ', th.length>=5 && th[0]==='Nói ngay', th.join(' | '));
 await p.screenshot({path:'/tmp/dev/shots/k3-360-gocgv.png'});
 await tap('a.tch__a[href="#/giao-vien/noi-ngay"]'); await tap('[data-nn-sit="vao-lop"]');
 let said=false; await p.exposeFunction('__said',()=>{said=true;}).catch(()=>{});

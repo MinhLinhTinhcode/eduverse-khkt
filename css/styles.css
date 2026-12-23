@@ -3727,6 +3727,33 @@ button.tch__a { width: 100%; border: 0; font: inherit; text-align: left; cursor:
 .sc-consent p { margin: 0 0 6px; }
 .mct { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 
+/* ---------- Giai đoạn 6: soạn bài, bài đo, ngoại tuyến ---------- */
+.ed-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+@media (min-width: 760px) { .ed-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ed-steps button { width: 100%; min-height: 48px; padding: 4px 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
+.ed-steps button[aria-current="step"] { border-color: var(--pen); background: var(--pen-xl); }
+.ed-steps b { color: var(--pen-d); margin-right: 2px; }
+.ed-body { display: grid; gap: 12px; max-width: 720px; }
+.ed-f input, .ed-f textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-weight: 400; background: var(--paper); color: var(--ink); }
+.ed-row { display: grid; gap: 8px; margin: 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); }
+.ed-row legend { display: flex; align-items: center; gap: 6px; padding: 0 4px; font-weight: 800; }
+.ed-chk { padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); }
+.ed-chk h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ed-err li { color: #a3171c; }
+.edpg .btn, .ppg .btn, .ppg-t .btn { min-height: 48px; }
+.edpg label.btn { display: inline-flex; align-items: center; cursor: pointer; }
+.pp-opts { display: grid; gap: 8px; }
+.pp-o { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.pp-o[aria-pressed="true"] { border-color: var(--pen); background: var(--pen-xl); font-weight: 800; }
+.ppg .stg__sel input, .ppg-t textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-weight: 400; }
+.off-l, .off-m { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.off-l li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.off-l .btn { min-height: 44px; flex: none; }
+.stg__sel input, .stg__sel select, .ilab-nav .btn, .stg a.btn, main a.btn[href="#/bai-do"], .pp-o, .ed-steps button { min-height: 44px; }
+.off-m li { padding: 6px 10px; border-radius: 10px; background: var(--pen-xl); }
+.upd { position: fixed; left: 50%; top: 10px; z-index: 300; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: min(94vw, 560px); padding: 10px 12px; transform: translateX(-50%); border: 2px solid var(--pen); border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 10px 30px rgba(20, 34, 74, .25); }
+.upd .btn { min-height: 44px; }
+
 /* ---------- Trang Cài đặt (#/cai-dat) ---------- */
 .stt__h { margin-top: 4px; }
 .stt { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
@@ -4746,6 +4773,7 @@ html[data-theme="dark"] .sc-w.is-ok { color: #c4eed8; }
 html[data-theme="dark"] .sc-w.is-near { color: #eee1c4; }
 html[data-theme="dark"] .sc-w.is-miss { color: #e7abad; }
 html[data-theme="dark"] .sc-live { color: #e4a0a3; }
+html[data-theme="dark"] .ed-err li { color: #e7abad; }
 html[data-theme="dark"] .acct__av.fr-rbneon,
 html[data-theme="dark"] .fr--wide,
 html[data-theme="dark"] .fr-fire,

@@ -952,7 +952,7 @@
 
   /* #/giao-vien/giao-bai: công cụ giao bài, chỉ liệt kê bài của khối lớp đang chọn. */
   /* ---------- Cài đặt: Hồ sơ · Âm thanh · Giọng đọc · Giao diện (mỗi tab một việc) ---------- */
-  const SET_TABS = [['ho-so', '👤', 'Hồ sơ'], ['am-thanh', '🔊', 'Âm thanh'], ['giong-doc', '🗣️', 'Giọng đọc'], ['giao-dien', '🎨', 'Giao diện']];
+  const SET_TABS = [['ho-so', '👤', 'Hồ sơ'], ['am-thanh', '🔊', 'Âm thanh'], ['giong-doc', '🗣️', 'Giọng đọc'], ['giao-dien', '🎨', 'Giao diện'], ['ngoai-tuyen', '📶', 'Ngoại tuyến'], ['du-lieu', '📊', 'Dữ liệu học tập']];
   function setTabsHTML(cur) {
     return '<nav class="stt" aria-label="Mục cài đặt">' + SET_TABS.map((t) => '<a class="stt__a' + (t[0] === cur ? ' is-on' : '') + '" href="#/cai-dat/' + t[0] + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + t[1] + '</span> ' + t[2] + '</a>').join('') + '</nav>';
   }
@@ -990,6 +990,10 @@
         '<p><button type="button" class="btn btn--primary" data-say="Welcome to EduVerse. Let us learn science in English.">▶ Nghe thử</button></p>' +
         '<h2 class="hm-sub"><span class="vi">Nhận dạng giọng nói (Luyện nói)</span></h2>' +
         '<label class="stg__row"><input type="checkbox" data-stg="asr"' + (window.SpeakCheck && window.SpeakCheck.consent() ? ' checked' : '') + '> <span>Cho phép trình duyệt nhận dạng giọng nói để kiểm tra em nói có rõ không. Trên nhiều máy, giọng nói được gửi tới dịch vụ của hãng trình duyệt; EduVerse không ghi âm, không lưu.</span></label></section>';
+    } else if (tab === 'ngoai-tuyen' && window.Offline) {
+      body = window.Offline.panelOffline();
+    } else if (tab === 'du-lieu' && window.Offline) {
+      body = window.Offline.panelData();
     } else {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       body = '<section class="adm__box stg"><h2 class="hm-sub"><span class="vi">Giao diện</span><span class="en" lang="en">Appearance</span></h2>' +
@@ -1000,6 +1004,7 @@
     }
     $app.innerHTML = navHTML(null) + '<main id="main" class="shop stgpg"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Cài đặt</span></nav></header>' +
       '<h1 class="lessons__title stt__h"><span class="vi">Cài đặt</span><span class="en" lang="en">Settings</span></h1>' + setTabsHTML(tab) + body + '</main>';
+    if (tab === 'ngoai-tuyen' && window.Offline) window.Offline.fillOffline($('[data-off]'));
     window.scrollTo(0, 0);
   }
   document.addEventListener('input', (e) => {
@@ -1532,6 +1537,7 @@
   new MutationObserver(() => stripOff(document.getElementById('app'))).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
 
   function route() {
+    if (window.Authored) window.Authored.refresh();                         /* bài giáo viên soạn: ẩn/hiện theo vai */
     document.body.classList.remove('bar-hidden');
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     /* Bản dự thi tắt diễn đàn, nhắn tin, kết bạn, cửa hàng (CLAUDE.md mục 9). Dữ liệu cũ vẫn giữ, chỉ không mở trang. */
@@ -1552,6 +1558,7 @@
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' || parts[0] === 'cai-dat') { renderSettings(parts[1] || 'ho-so'); return; }
+    if (parts[0] === 'bai-do' && window.PrePost) { setView('lessons', 'Bài đo | EduVerse'); window.PrePost.student($app, navHTML); return; }
     if (parts[0] === 'luyen-noi' && window.SpeakPage) { setView('lessons', 'Luyện nói | EduVerse'); window.SpeakPage.render(parts, $app, navHTML); window.scrollTo(0, 0); return; }
     if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
@@ -1694,6 +1701,7 @@
     resizeTimer = window.setTimeout(() => { if (pop.anchor) placePopup(); }, 120);
   });
   window.addEventListener('hashchange', route);
+  if (window.Authored) window.Authored.load().then((ls) => { if (ls.length || window.Authored.locals().length) route(); });
 
   /* Thanh tab dưới cùng cho điện thoại (CSS chỉ hiện khi màn hình hẹp) */
   function tabBar() {

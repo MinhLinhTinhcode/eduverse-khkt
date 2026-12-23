@@ -1,0 +1,48 @@
+{
+  "id": "khtn8-mau-khoi-luong-rieng",
+  "grade": 8,
+  "subject": "khtn",
+  "lesson": { "number": "mẫu", "vi": "Khối lượng riêng", "en": "Density" },
+  "objectives": {
+    "vi": ["Nêu được định nghĩa khối lượng riêng và công thức D = m / V.", "Tính được khối lượng riêng từ khối lượng và thể tích đo được."],
+    "en": ["Define density and use D = m / V.", "Calculate density from a measured mass and volume."]
+  },
+  "terms": [
+    { "en": "density", "ipa": "/ˈdensəti/", "vi": "khối lượng riêng", "example": "The density of water is about 1000 kg/m³." },
+    { "en": "mass", "ipa": "/mæs/", "vi": "khối lượng", "example": "We measured the mass with a balance." },
+    { "en": "volume", "ipa": "/ˈvɒljuːm/", "vi": "thể tích", "example": "The volume of the stone is 20 cm³." },
+    { "en": "balance", "ipa": "/ˈbæləns/", "vi": "cân", "example": "Put the stone on the balance." },
+    { "en": "measuring cylinder", "ipa": "/ˈmeʒərɪŋ ˈsɪlɪndə(r)/", "vi": "ống đong", "example": "Read the water level in the measuring cylinder." },
+    { "en": "cubic metre", "ipa": "/ˈkjuːbɪk ˈmiːtə(r)/", "vi": "mét khối", "example": "Volume can be measured in cubic metres." }
+  ],
+  "steps": [
+    { "title": { "vi": "Khối lượng riêng là gì?", "en": "What is density?" },
+      "text": { "vi": "Khối lượng riêng của một chất là khối lượng của một đơn vị thể tích chất đó: D = m / V. Đơn vị là kg/m³.", "en": "Density is the mass of one unit of volume of a substance. D = m / V. The unit is kg/m³." } },
+    { "title": { "vi": "Đo khối lượng riêng của hòn đá", "en": "Measuring the density of a stone" },
+      "text": { "vi": "Dùng cân đo khối lượng m. Thả hòn đá vào ống đong có nước, phần thể tích nước dâng lên là thể tích V của hòn đá. Tính D = m / V.", "en": "Measure the mass m with a balance. Put the stone in a measuring cylinder with water. The rise in water level is the volume V. Calculate D = m / V." } },
+    { "title": { "vi": "An toàn", "en": "Safety" },
+      "text": { "vi": "Ống đong bằng thuỷ tinh dễ vỡ: thả vật nhẹ nhàng, nghiêng ống cho vật trượt theo thành ống.", "en": "Glass cylinders break easily. Lower the stone gently. Let it slide down the side." } }
+  ],
+  "labs": [],
+  "models3d": [],
+  "sentenceFrames": ["The density of … is … kg/m³.", "The mass is … and the volume is …", "… floats in water because its density is …"],
+  "quiz": {
+    "content": [
+      { "q": { "vi": "Công thức tính khối lượng riêng là gì?", "en": "Which formula gives density?" }, "options": [{ "vi": "D = m / V", "en": "D = m / V" }, { "vi": "D = m · V", "en": "D = m × V" }, { "vi": "D = V / m", "en": "D = V / m" }], "answer": 0, "why": { "vi": "Khối lượng riêng bằng khối lượng chia thể tích.", "en": "Density is mass divided by volume." } },
+      { "q": { "vi": "Một vật có m = 2 kg, V = 0,001 m³. Khối lượng riêng của vật là bao nhiêu?", "en": "An object has m = 2 kg and V = 0.001 m³. What is its density?" }, "options": [{ "vi": "2000 kg/m³", "en": "2000 kg/m³" }, { "vi": "0,002 kg/m³", "en": "0.002 kg/m³" }, { "vi": "200 kg/m³", "en": "200 kg/m³" }], "answer": 0, "why": { "vi": "D = 2 : 0,001 = 2000 kg/m³.", "en": "D = 2 ÷ 0.001 = 2000 kg/m³." } },
+      { "q": { "vi": "Đơn vị của khối lượng riêng trong hệ SI là gì?", "en": "What is the SI unit of density?" }, "options": [{ "vi": "kg/m³", "en": "kg/m³" }, { "vi": "kg", "en": "kg" }, { "vi": "m³/kg", "en": "m³/kg" }], "answer": 0, "why": { "vi": "Khối lượng (kg) chia thể tích (m³).", "en": "Mass (kg) divided by volume (m³)." } }
+    ],
+    "language": [
+      { "q": { "vi": "“volume” nghĩa là gì?", "en": "What does “volume” mean?" }, "options": [{ "vi": "khối lượng", "en": "mass" }, { "vi": "thể tích", "en": "volume" }, { "vi": "âm lượng", "en": "loudness" }], "answer": 1, "why": { "vi": "Trong môn KHTN, volume = thể tích (không phải âm lượng).", "en": "In science, volume means how much space something takes up." } }
+    ]
+  },
+  "teachingMode": "M1",
+  "usefulExpressions": [{ "en": "Read the water level at eye level.", "vi": "Đọc mực nước, mắt ngang mực nước." }, { "en": "Calculate the density.", "vi": "Tính khối lượng riêng." }],
+  "pairCards": [],
+  "aiPolicy": "khong-dung-ai",
+  "digitalSafetyCodes": [],
+  "printable": true,
+  "sources": [{ "title": "Chương trình giáo dục phổ thông 2018, môn Khoa học tự nhiên (ban hành kèm Thông tư 32/2018/TT-BGDĐT)", "note": "Đối chiếu yêu cầu cần đạt. Nội dung bài do nhóm EduVerse tự biên soạn, không chép sách giáo khoa." }],
+  "reviewStatus": "draft",
+  "reviewedBy": ""
+}

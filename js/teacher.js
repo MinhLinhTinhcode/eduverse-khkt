@@ -275,7 +275,9 @@
     ['the-tiet', '🗂️', 'Thẻ tiết dạy', 'Một trang cho mỗi bài: từ khoá, câu lệnh, câu hỏi. In A4, xuất Word'],
     ['trinh-chieu', '📽️', 'Trình chiếu', 'Thí nghiệm toàn màn hình, ẩn đáp án'],
     ['giao-bai', '📋', 'Giao bài', 'Chọn lớp, môn rồi bài'],
-    ['minh-chung', '📊', 'Minh chứng', 'Số tiết dạy bằng tiếng Anh theo lớp và môn']
+    ['minh-chung', '📊', 'Minh chứng', 'Số tiết dạy bằng tiếng Anh theo lớp và môn'],
+    ['soan-bai', '✍️', 'Soạn bài', 'Soạn bài mới cho lớp 6–8, không cần lập trình'],
+    ['do-truoc-sau', '📈', 'Đo trước – sau', 'Tổng hợp bài đo của lớp, ẩn danh']
   ];
   function homeHTML() {
     return '<section class="h5-top"><h1 class="hm-h"><span class="vi">Góc giáo viên</span><span class="en" lang="en">Teacher corner</span></h1></section>' +
@@ -286,6 +288,8 @@
     else if (sub === 'the-tiet') theTiet(app, nav);
     else if (sub === 'trinh-chieu') trinhChieu(app, nav);
     else if (sub === 'minh-chung') minhChung(app, nav);
+    else if (sub === 'soan-bai' && window.LessonEditor) window.LessonEditor.render(app, nav);
+    else if (sub === 'do-truoc-sau' && window.PrePost) window.PrePost.teacher(app, nav);
     else return false;
     window.scrollTo(0, 0);
     return true;
