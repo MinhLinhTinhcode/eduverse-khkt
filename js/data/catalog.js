@@ -26,7 +26,23 @@ window.TEXTBOOK.grades = [
   { id: 7, slug: 'toan-7', subject: 'Toán 7', label: 'Toán 7', short: 'Toán', subjectEn: 'Mathematics 7', available: false, topics: [] },
   { id: 7, slug: 'khtn-7', subject: 'Khoa học tự nhiên 7', label: 'KHTN 7', short: 'KHTN', subjectEn: 'Natural Science 7', available: false, topics: [] },
   { id: 8, slug: 'lop-8', subject: 'Tin học 8', label: 'Tin 8', short: 'Tin học', subjectEn: 'Informatics 8', available: false, topics: [] },
-  { id: 8, slug: 'toan-8', subject: 'Toán 8', label: 'Toán 8', short: 'Toán', subjectEn: 'Mathematics 8', available: false, topics: [] },
+  {
+    id: 8, slug: 'toan-8', subject: 'Toán 8', label: 'Toán 8', short: 'Toán', subjectEn: 'Mathematics 8', available: true,
+    topics: [
+      {
+        vi: 'Chương I. Đa thức', en: 'Chapter I. Polynomials',
+        lessons: [
+          { slug: 'bai-1', number: '1', vi: 'Đơn thức', en: 'Monomials', content: 'toan8-bai1' },
+          { slug: 'bai-2', number: '2', vi: 'Đa thức', en: 'Polynomials', content: 'toan8-bai2' },
+          { slug: 'bai-3', number: '3', vi: 'Phép cộng, phép trừ đa thức', en: 'Adding and subtracting polynomials', content: 'toan8-bai3' },
+          { slug: 'bai-4', number: '4', vi: 'Phép nhân đa thức', en: 'Multiplying polynomials', content: 'toan8-bai4' },
+          { slug: 'bai-5', number: '5', vi: 'Phép chia đa thức cho đơn thức', en: 'Dividing a polynomial by a monomial', content: 'toan8-bai5' },
+          { slug: 'luyen-tap-chung', number: 'LT', vi: 'Luyện tập chung', en: 'General practice', content: 'toan8-ltc1' },
+          { slug: 'bai-tap-cuoi-chuong', number: 'BT', vi: 'Bài tập cuối chương I', en: 'End-of-chapter exercises', content: 'toan8-btcc1' }
+        ]
+      }
+    ]
+  },
   { id: 8, slug: 'khtn-8', subject: 'Khoa học tự nhiên 8', label: 'KHTN 8', short: 'KHTN', subjectEn: 'Natural Science 8', available: false, topics: [] },
   {
     id: 9,

@@ -115,6 +115,7 @@
   const tabs = () => ({ em: { vi: 'Em nói', g: STUDENT }, thay: { vi: 'Thầy cô nói', g: teacher() } });
 
   let H = null;
+  let tkLevel = 'A2';   /* câu của thầy cô: mặc định lọc A2 */
   const load = () => { try { const o = JSON.parse(window.localStorage.getItem(KEY) || '{}'); return { k: o.k || {}, d: o.d || '' }; } catch (e) { return { k: {}, d: '' }; } };
   const save = (o) => { try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
   const pid = (tab, gid, i) => tab + '.' + gid + '.' + i;
@@ -144,12 +145,14 @@
 
   function group(tab, gid) {
     const T = tabs(), g = T[tab].g.find((x) => x.id === gid);
+    const LVF = tab === 'thay' && window.Phrases && window.Phrases.levelOf;
     if (!g) { window.location.hash = '#/giao-tiep/' + tab; return; }
     const base = '#/giao-tiep/' + tab + '/' + gid;
     shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + g.ico + ' ' + esc(g.vi) + '</h1><p class="tk__s" data-tk-n>' + countKnown(tab, g) + '/' + g.items.length + ' câu đã thuộc</p>' + '<label class="tk__hide"><input type="checkbox" data-tk-hide> Ẩn nghĩa tiếng Việt</label></header>' +
-      '<ul class="tk__l">' + g.items.map((it, i) => '<li class="tk__i' + (known(tab, gid, i) ? ' is-k' : '') + '" data-i="' + i + '"><div class="tk__tx"><b class="en" lang="en">' + esc(it[0]) + '</b><span class="tk__vi">' + esc(it[1]) + '</span></div>' +
+      (LVF ? '<div class="phr__lvs" role="radiogroup" aria-label="Lọc theo mức tiếng Anh">' + ['A2', 'B1', 'B2', 'all'].map((l) => '<button type="button" class="phr__lvb' + (l === tkLevel ? ' is-on' : '') + '" role="radio" aria-checked="' + (l === tkLevel) + '" data-tk-lv="' + l + '">' + (l === 'all' ? 'Tất cả' : l) + '</button>').join('') + '</div>' : '') +
+      '<ul class="tk__l" data-want="' + (LVF ? tkLevel : 'all') + '">' + g.items.map((it, i) => { const L = LVF ? LVF(it) : null; return '<li class="tk__i' + (known(tab, gid, i) ? ' is-k' : '') + '" data-i="' + i + '"' + (L ? ' data-lv="' + L.lv + '"' : '') + '><div class="tk__tx"><b class="en" lang="en">' + esc(it[0]) + (L ? ' <i class="phr__lv' + (L.est ? ' phr__lv--est' : '') + '" title="' + (L.est ? 'Mức ước lượng, chờ giáo viên duyệt' : 'Mức theo Phụ lục Common Classroom English') + '">' + L.lv + (L.est ? '*' : '') + '</i>' : '') + '</b><span class="tk__vi">' + esc(it[1]) + '</span></div>' +
         '<button type="button" class="tk__b" data-say="' + esc(it[0]) + '" aria-label="Nghe câu này">' + SPK + '</button>' +
-        '<button type="button" class="tk__b tk__ok" data-ok aria-pressed="' + known(tab, gid, i) + '" aria-label="Đã thuộc">✓</button></li>').join('') + '</ul>' +
+        '<button type="button" class="tk__b tk__ok" data-ok aria-pressed="' + known(tab, gid, i) + '" aria-label="Đã thuộc">✓</button></li>'; }).join('') + '</ul>' +
       '<div class="tk__bar"><a class="btn" href="' + base + '/the">🃏 Thẻ học</a><a class="btn btn--primary" href="' + base + '/quiz">🎯 Quiz</a></div>');
     const ul = $('.tk__l');
     ul.onclick = (e) => {
@@ -162,6 +165,10 @@
       const v = e.target.closest('.tk__vi'); if (v) v.classList.toggle('is-show');
     };
     $('[data-tk-hide]').onchange = (e) => ul.classList.toggle('is-hide', e.target.checked);
+    document.querySelectorAll('[data-tk-lv]').forEach((b) => { b.onclick = () => {
+      tkLevel = b.getAttribute('data-tk-lv'); ul.setAttribute('data-want', tkLevel);
+      document.querySelectorAll('[data-tk-lv]').forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
+    }; });
   }
 
   function cards(tab, gid) {

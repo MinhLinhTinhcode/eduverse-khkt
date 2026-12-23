@@ -1087,9 +1087,10 @@
       if (window.__rkMe) window.removeEventListener('eduverse-profile', window.__rkMe);
       window.__rkMe = paintMe; window.addEventListener('eduverse-profile', paintMe);
       const list = $('[data-rank-list]', box);
-      if (!window.Cloud || !window.Cloud.leaderboard || !C) { list.innerHTML = '<li class="rk__empty">Bật ☁ (nút góc trái dưới) để xem bảng xếp hạng chung.</li>'; return; }
+      if (!window.Cloud || !window.Cloud.leaderboard || !C) { list.innerHTML = '<li class="rk__empty">Đăng nhập và vào lớp (Nhóm học) để xem bảng xếp hạng của lớp.</li>'; return; }
       window.Cloud.leaderboard().then((r) => {
-        if (!r || !r.ok || !r.top || !r.top.length) { list.innerHTML = '<li class="rk__empty">Chưa có ai trên bảng. Bật ☁ và làm bài để lên bảng.</li>'; return; }
+        if (r && r.status === 401) { list.innerHTML = '<li class="rk__empty">Đăng nhập và vào lớp (Nhóm học) để xem bảng xếp hạng của lớp.</li>'; return; }
+        if (!r || !r.ok || !r.top || !r.top.length) { list.innerHTML = '<li class="rk__empty">Lớp của bạn chưa có ai trên bảng. Làm bài để lên bảng.</li>'; return; }
         /* Máy chủ có thanh tên/viền của bạn mà máy chưa có (chưa kéo hồ sơ về): lấy về để thẻ của bạn và ảnh trên thanh đầu trang cũng hiện */
         try {
           const sv = r.top.find(mine), cu = window.Auth && window.Auth.user && window.Auth.user(), pt = {};
@@ -1133,8 +1134,9 @@
       cur = b.getAttribute('data-rk');
       $$('.rkpg__t').forEach((x) => x.classList.toggle('is-on', x === b)); paint();
     });
-    if (!window.Cloud || !window.Cloud.leaderboard) { const l = $('[data-rkl]'); if (l) l.innerHTML = '<li class="rk__empty">Bật ☁ để xem bảng xếp hạng chung.</li>'; return; }
+    if (!window.Cloud || !window.Cloud.leaderboard) { const l = $('[data-rkl]'); if (l) l.innerHTML = '<li class="rk__empty">Đăng nhập và vào lớp (Nhóm học) để xem bảng xếp hạng của lớp.</li>'; return; }
     Promise.all([window.Cloud.leaderboard(), window.Cloud.rankMore ? window.Cloud.rankMore() : null]).then((r) => {
+      if (r[0] && r[0].status === 401) { const l = $('[data-rkl]'); if (l) l.innerHTML = '<li class="rk__empty">Đăng nhập và vào lớp (Nhóm học) để xem bảng xếp hạng của lớp.</li>'; return; }
       data = { top: (r[0] && r[0].top) || [], likes: (r[1] && r[1].likes) || [], materials: (r[1] && r[1].materials) || [] };
       paint();
     }).catch(() => { const l = $('[data-rkl]'); if (l) l.innerHTML = '<li class="rk__empty">Chưa tải được bảng xếp hạng.</li>'; });
@@ -1449,9 +1451,16 @@
   }
 
   /* Địa chỉ dạng  #/lop-9/bai-1/6  = lớp 9, bài 1, mở cặp trang chứa trang 6. */
+  /* Công tắc tính năng của bản dự thi. Đổi thành false để bật lại. */
+  const OFF = { social: true, shop: true };
+  document.body.classList.toggle('no-shop', OFF.shop);
+
   function route() {
     document.body.classList.remove('bar-hidden');
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    /* Bản dự thi tắt diễn đàn, nhắn tin, kết bạn, cửa hàng (CLAUDE.md mục 9). Dữ liệu cũ vẫn giữ, chỉ không mở trang. */
+    if (OFF.social && /^(dien-dan|nhan-tin|ban-be|nguoi-dung)$/.test(parts[0] || '')) { toast('Tính năng này đang tắt để bảo vệ học sinh.'); try { window.history.replaceState(null, '', '#/'); } catch (e) { /* bỏ qua */ } parts.length = 0; }
+    if (OFF.shop && parts[0] === 'cua-hang' && parts[1] !== 'thanh-tich') { try { window.history.replaceState(null, '', '#/cua-hang/thanh-tich'); } catch (e) { /* bỏ qua */ } parts[1] = 'thanh-tich'; }
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
@@ -1460,6 +1469,7 @@
     if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if ((parts[0] === 'nhom' || parts[0] === 'bai-nhom') && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Giao tiếp trong lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
+    if (parts[0] === 'nguon-hoc-lieu' && window.Sources) { setView('lessons', 'Nguồn học liệu | EduVerse'); window.Sources.render(parts, { app: $app, nav: navHTML }); return; }
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
@@ -1482,14 +1492,22 @@
       return;
     }
     if (parts[2] === 'hoc-nhanh' && window.Duo) {
-      renderGrade(g);
-      try { window.history.replaceState(null, '', '#/' + g.slug); } catch (e) { /* bỏ qua */ }
+      renderGrade(g);   /* giữ nguyên địa chỉ …/hoc-nhanh để Quay lại / đổi trang đóng đúng hộp bài tập */
       window.Duo.open(g, lesson);
       return;
     }
     if (parts[2] && !/^\d+$/.test(parts[2]) && window.Practice) { renderPractice(g, lesson, parts[2], parts[3]); return; }
     openReader(g, lesson, parts[2]);
   }
+
+  /* Đang thao tác trong thí nghiệm ảo: ẩn thanh Trang trước / Trang sau cho khỏi che dụng cụ và bảng số liệu. */
+  (function () {
+    let tm = 0;
+    const on = (e) => { if (e.target.closest && e.target.closest('.olab')) { document.body.classList.add('lab-use'); window.clearTimeout(tm); tm = window.setTimeout(() => document.body.classList.remove('lab-use'), 4000); } else document.body.classList.remove('lab-use'); };
+    document.addEventListener('pointerdown', on, true);
+    document.addEventListener('focusin', on, true);
+    window.addEventListener('hashchange', () => document.body.classList.remove('lab-use'));
+  })();
 
   function openHelp() {
     const d = $('#help');
@@ -1615,7 +1633,7 @@
       ['🎮', 'Chơi', base + '/tro-choi', /tro-choi/.test(h)],
       ['📝', 'Luyện', '#/lop-9/luyen-tap', /luyen-tap/.test(h)],
       ['🏆', 'Xếp hạng', '#/xep-hang', /xep-hang/.test(h)],
-      ['🪙', 'Cửa hàng', '#/cua-hang', /cua-hang/.test(h)]
+      OFF.shop ? ['🙂', 'Tôi', '#/tai-khoan', /tai-khoan/.test(h)] : ['🪙', 'Cửa hàng', '#/cua-hang', /cua-hang/.test(h)]
     ];
     bar.innerHTML = T.map((t) => '<a class="tabbar__a' + (t[3] ? ' is-on' : '') + '" href="' + t[2] + '"' + (t[3] ? ' aria-current="page"' : '') + '><span class="tabbar__i" aria-hidden="true">' + t[0] + '</span><span>' + t[1] + '</span></a>').join('');
   }
@@ -1659,6 +1677,7 @@
       ['msg', 'Tin nhắn', '#/nhan-tin', /nhan-tin/, 'fr-badge'], ['users', 'Bạn bè', '#/ban-be', /ban-be|nguoi-dung/, 'fr-req'], ['group', 'Nhóm học', '#/nhom', /^#\/(nhom|bai-nhom)/], ['trophy', 'Thành tích', '#/cua-hang/thanh-tich', /cua-hang\/thanh-tich/], ['coin', 'Cửa hàng', '#/cua-hang', /cua-hang(?!\/thanh-tich)/],
       ['user', 'Hồ sơ', '#/tai-khoan', /tai-khoan/]
     ];
+    for (let i = T.length - 1; i >= 0; i--) if ((OFF.social && /^#\/(dien-dan|nhan-tin|ban-be)$/.test(T[i][2])) || (OFF.shop && T[i][2] === '#/cua-hang')) T.splice(i, 1);
     if (me && me.admin) T.push(['shield', 'Quản trị', '#/quan-tri', /quan-tri/]);
     let on = -1; T.forEach((t, i) => { if (t[3] && t[3].test(h)) on = i; });
     const bdg = (t) => t[4] ? '<i class="dsb__bd" data-' + t[4] + ' hidden></i>' : '';
@@ -1671,8 +1690,9 @@
     } else foot = '<button type="button" class="dsb__login" data-dsb-login>Đăng nhập để lưu tiến độ</button>';
     bar.innerHTML = '<a class="dsb__brand" href="#/"><span class="dsb__mark">' + ICON.logo + '</span><span class="dsb__name">EduVerse</span></a>' +
       (window.Grade ? '<div class="dsb__grade"><small>Khối lớp của bạn</small>' + window.Grade.chips() + '</div>' : '') +
+      ((window.Roles && !me) ? '<div class="dsb__role"><small>Bạn dùng với vai trò</small>' + window.Roles.switcher() + '</div>' : '') +
       '<nav class="dsb__nav">' + T.map((t, i) => '<a class="dsb__a' + (i === on ? ' is-on' : '') + '" href="' + t[2] + '"' + (i === on ? ' aria-current="page"' : '') + ' title="' + t[1] + '">' + ico(t[0]) + '<span>' + t[1] + '</span>' + bdg(t) + '</a>').join('') + '</nav>' +
-      '<div class="dsb__foot">' + foot + '<button type="button" class="dsb__help" data-theme-toggle>🌓 Sáng / tối</button><button type="button" class="dsb__help" data-open-help>❓ Cách dùng</button><button type="button" class="dsb__fold" data-dsb-fold aria-label="Thu gọn hoặc mở rộng thanh bên"><span aria-hidden="true">«</span></button></div>';
+      '<div class="dsb__foot">' + foot + '<button type="button" class="dsb__help" data-theme-toggle>🌓 Sáng / tối</button><button type="button" class="dsb__help" data-open-help>❓ Cách dùng</button><a class="dsb__help" href="#/nguon-hoc-lieu">📚 Nguồn học liệu</a><button type="button" class="dsb__fold" data-dsb-fold aria-label="Thu gọn hoặc mở rộng thanh bên"><span aria-hidden="true">«</span></button></div>';
     let rail = false; try { rail = window.localStorage.getItem('sgk.dsbrail') === '1'; } catch (e) { /* bỏ qua */ }
     document.body.classList.toggle('dsb-rail', rail);
     if (window.FriendsBadge) window.FriendsBadge.apply();

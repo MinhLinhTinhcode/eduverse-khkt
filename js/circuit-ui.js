@@ -34,7 +34,18 @@
   function solveBoard(S) {
     const ids = {}; S.parts.forEach((p) => { ids[p.id] = 1; });
     const wires = S.wires.filter((w) => ids[w[0].split('.')[0]] && ids[w[1].split('.')[0]]);
-    const r = E.solve({ elements: S.parts.map(elOf), wires });
+    let r = E.solve({ elements: S.parts.map(elOf), wires });
+    /* Bóng vượt quá ngưỡng cháy: đứt dây tóc (điện trở rất lớn) rồi giải lại mạch. Bấm "Đặt lại" để thay bóng mới. */
+    const burned = [];
+    for (let k = 0; k < S.parts.length && r.ok; k++) {
+      const p = S.parts.find((x) => x.type === 'lamp' && !x.burnt && r.el[x.id] && r.el[x.id].burn);
+      if (!p) break;
+      burned.push({ name: p.name || 'Đ', V: Math.abs(r.el[p.id].V), vr: p.vr });
+      p.burnt = true; p.value = 1e9;
+      r = E.solve({ elements: S.parts.map(elOf), wires });
+    }
+    r.burned = burned;
+    r.overRated = S.parts.filter((x) => x.type === 'lamp' && !x.burnt && r.el[x.id] && r.el[x.id].overRated).map((x) => ({ name: x.name || 'Đ', V: Math.abs(r.el[x.id].V), vr: x.vr }));
     // phát hiện mạch hở: có nguồn nhưng dòng nguồn ≈ 0 và không có cảnh báo khác
     const srcs = S.parts.filter((p) => p.type === 'src');
     r.open = r.ok && srcs.length > 0 && srcs.every((s) => Math.abs(r.el[s.id].I) < 1e-6);
@@ -47,6 +58,7 @@
     vols: ['Vôn kế đang mắc nối tiếp nên gần như không có dòng điện chạy trong mạch. Hãy mắc vôn kế song song với phần cần đo.', 'The voltmeter is in series, so almost no current flows. Connect it in parallel across the part you measure.'],
     open: ['Mạch hở: chưa có đường kín từ cực dương qua các linh kiện về cực âm (hoặc công tắc đang mở), nên I = 0.', 'Open circuit: there is no closed path from the + terminal through the parts back to the − terminal (or the switch is open), so I = 0.'],
     empty: ['Hãy kéo một nguồn điện vào bảng, rồi nối dây.', 'Drag a power source onto the board, then connect wires.'],
+    range: ['Quá thang đo! Dòng điện hoặc hiệu điện thế vượt giới hạn của đồng hồ, kim có thể hỏng. Hãy chọn thang lớn hơn hoặc kiểm tra lại mạch.', 'Over range! The current or voltage is beyond the meter’s limit and the needle could be damaged. Choose a larger range or check the circuit.'],
     over: ['Dòng điện quá lớn! Hãy kiểm tra lại cách mắc.', 'The current is far too large! Check the wiring.'],
     ok: ['Mạch kín: dòng điện chạy từ cực dương của nguồn qua các linh kiện về cực âm.', 'Closed circuit: current flows from the + terminal of the source through the parts back to the − terminal.']
   };
@@ -55,6 +67,8 @@
     if (r.warn.some((w) => w.startsWith('amm-parallel'))) return MSG.ammp;
     if (r.warn.some((w) => w.startsWith('vol-series'))) return MSG.vols;
     if (r.warn.includes('overload') || !r.ok) return MSG.over;
+    if (r.burned && r.burned.length) { const b = r.burned[0], n = (v) => String(Math.round(v * 100) / 100).replace('.', ','); return ['Bóng đèn ' + b.name + ' đã cháy: hiệu điện thế ' + n(b.V) + ' V vượt quá định mức ' + n(b.vr) + ' V. Bấm “Đặt lại” để thay bóng mới.', 'Bulb ' + b.name + ' has burnt out: ' + String(Math.round(b.V * 100) / 100) + ' V is above its rating of ' + b.vr + ' V. Press “Reset” to fit a new bulb.']; }
+    if (r.overRated && r.overRated.length) { const b = r.overRated[0]; return ['Cảnh báo: bóng ' + b.name + ' đang chịu hiệu điện thế lớn hơn định mức ' + String(b.vr).replace('.', ',') + ' V, có thể sắp cháy.', 'Warning: bulb ' + b.name + ' is above its rated ' + b.vr + ' V and may burn out.']; }
     if (r.empty) return MSG.empty;
     if (r.open) return MSG.open;
     return MSG.ok;
@@ -96,14 +110,16 @@
 
   /* ------------------------------------------------------------ MẠCH CÓ SẴN */
   let pid = 0;
-  const mk = (type, x, y, o) => Object.assign({ id: (o && o.id) || type + (++pid), type, x, y, value: type === 'src' ? 12 : type === 'lamp' ? 6.25 : type === 'rheo' ? 30 : type === 'amm' ? 0 : type === 'vol' ? 0 : 6, frac: 0.5, closed: true, range: type === 'amm' ? 3 : type === 'vol' ? 15 : undefined, vr: 12 }, o || {});
+  const mk = (type, x, y, o) => Object.assign({ id: (o && o.id) || type + (++pid), type, x, y, value: type === 'src' ? 12 : type === 'lamp' ? 12 : type === 'rheo' ? 30 : type === 'amm' ? 0 : type === 'vol' ? 0 : 6, frac: 0.5, closed: true, range: type === 'amm' ? 3 : type === 'vol' ? 15 : undefined, vr: type === 'lamp' ? 6 : undefined }, o || {});   /* đèn khay: 6 V – 0,5 A */
   const PRESETS = {
     blank: () => ({ parts: [], wires: [] }),
     /* Hình 11.1: nguồn + bóng đèn + R1 (đã nối); R2, R3 để rời bên dưới */
     h111: () => ({
-      parts: [mk('src', 90, 70, { id: 's', value: 12 }), mk('sw', 200, 70, { id: 'k' }), mk('lamp', 320, 70, { id: 'l', vr: 7 }), mk('res', 440, 70, { id: 'r1', value: 6, name: 'R1' }),
-        mk('res', 160, 220, { id: 'r2', value: 10, name: 'R2' }), mk('res', 320, 220, { id: 'r3', value: 16, name: 'R3' }), mk('amm', 500, 220, { id: 'a', name: 'A', range: 0.6 })],
-      wires: [['s.a', 'k.a'], ['k.b', 'l.a'], ['l.b', 'r1.a'], ['r1.b', 's.b']]
+      /* Bóng 2,5 V – 0,4 A (R = 6,25 Ω). Ampe kế (thang 0,6 A) đã nối tiếp. R1 = 24 Ω đã nối: I ≈ 0,40 A, U đèn ≈ 2,48 V (sáng bình thường).
+         R2 = 36 Ω, R3 = 48 Ω để rời: đèn sáng yếu hơn. Bỏ hết điện trở thì đèn chịu 12 V và cháy. [CẦN GIÁO VIÊN DUYỆT trị số R1–R3 so với SGK] */
+      parts: [mk('src', 90, 70, { id: 's', value: 12 }), mk('sw', 190, 70, { id: 'k' }), mk('lamp', 290, 70, { id: 'l', vr: 2.5, value: 6.25 }), mk('amm', 390, 70, { id: 'a', name: 'A', range: 0.6 }), mk('res', 490, 70, { id: 'r1', value: 24, name: 'R1' }),
+        mk('res', 200, 220, { id: 'r2', value: 36, name: 'R2' }), mk('res', 360, 220, { id: 'r3', value: 48, name: 'R3' })],
+      wires: [['s.a', 'k.a'], ['k.b', 'l.a'], ['l.b', 'a.a'], ['a.b', 'r1.a'], ['r1.b', 's.b']]
     }),
     /* Hình 11.2: nguồn, công tắc, biến trở, ampe kế nối tiếp với R; vôn kế song song với R */
     h112: () => ({
@@ -122,9 +138,9 @@
     }),
     ex1: () => ({ parts: [mk('src', 80, 190, { id: 's', value: 5 }), mk('res', 300, 60, { id: 'r1', value: 2, name: 'R1' }), mk('res', 430, 60, { id: 'r2', value: 3, name: 'R2' }), mk('amm', 300, 280, { id: 'a', name: 'A', range: 3 })], wires: [] }),
     ex2: () => ({ parts: [mk('src', 80, 190, { id: 's', value: 24 }), mk('res', 400, 100, { id: 'r1', value: 20, name: 'R1' }), mk('res', 400, 230, { id: 'r2', value: 40, name: 'R2' }), mk('amm', 260, 60, { id: 'a', name: 'A', range: 3 })], wires: [] }),
-    design: () => ({ parts: [mk('src', 80, 190, { id: 's', value: 12 }), mk('lamp', 300, 60, { id: 'l1', name: 'Đ1' }), mk('lamp', 300, 130, { id: 'l2', name: 'Đ2' }), mk('lamp', 300, 200, { id: 'l3', name: 'Đ3' }), mk('lamp', 300, 270, { id: 'l4', name: 'Đ4' }), mk('sw', 190, 60, { id: 'k' })], wires: [] })
+    design: () => ({ parts: [mk('src', 80, 190, { id: 's', value: 12 }), mk('lamp', 300, 60, { id: 'l1', name: 'Đ1', vr: 3, value: 6 }), mk('lamp', 300, 130, { id: 'l2', name: 'Đ2', vr: 3, value: 6 }), mk('lamp', 300, 200, { id: 'l3', name: 'Đ3', vr: 3, value: 6 }), mk('lamp', 300, 270, { id: 'l4', name: 'Đ4', vr: 3, value: 6 }), mk('sw', 190, 60, { id: 'k' })], wires: [] })
   };
-  const TRAY = [['src', 'Nguồn 6 V', 'Source 6 V', { value: 6 }], ['src', 'Nguồn 12 V', 'Source 12 V', { value: 12 }], ['sw', 'Công tắc', 'Switch', {}], ['lamp', 'Bóng đèn', 'Bulb', {}],
+  const TRAY = [['src', 'Nguồn 6 V', 'Source 6 V', { value: 6 }], ['src', 'Nguồn 12 V', 'Source 12 V', { value: 12 }], ['sw', 'Công tắc', 'Switch', {}], ['lamp', 'Bóng đèn 6 V', 'Bulb 6 V', {}],
     ['res', 'R = 6 Ω', 'R = 6 Ω', { value: 6 }], ['res', 'R = 10 Ω', 'R = 10 Ω', { value: 10 }], ['res', 'R = 16 Ω', 'R = 16 Ω', { value: 16 }], ['rheo', 'Biến trở', 'Rheostat', {}], ['amm', 'Ampe kế', 'Ammeter', {}], ['vol', 'Vôn kế', 'Voltmeter', {}]];
 
   /* ------------------------------------------------------------ BẢNG LẮP MẠCH */
@@ -161,7 +177,7 @@
       // đồng hồ
       const ms = S.parts.filter((p) => p.type === 'amm' || p.type === 'vol');
       q('gauges').innerHTML = ms.map((p) => '<figure class="cl__gfig' + (S.sel === p.id ? ' is-sel' : '') + '" data-gauge="' + p.id + '">' + gaugeSVG(p, p.type === 'amm' ? sol.el[p.id].I : sol.el[p.id].V, S.exact) + '</figure>').join('');
-      const st = statusOf(sol), stEl = q('status'); stEl.innerHTML = pr(st[0], st[1]); stEl.classList.toggle('olab__status--warn', !sol.ok || sol.open);
+      let st = statusOf(sol); if (sol.ok && !sol.open && !sol.empty && ms.some((p) => Math.abs(p.type === 'amm' ? sol.el[p.id].I : sol.el[p.id].V) > p.range * 1.001)) st = MSG.range; const stEl = q('status'); stEl.innerHTML = pr(st[0], st[1]); stEl.classList.toggle('olab__status--warn', !sol.ok || sol.open || st === MSG.range || !!(sol.burned && sol.burned.length) || !!(sol.overRated && sol.overRated.length));
       readout(); extra();
     }
     function readout() {
@@ -442,5 +458,5 @@
     'circ-ex2': { fn: (b) => board(b, { preset: 'ex2', tray: false, table: 'none', task: T.ex2 }), vi: 'Bài tập: hai điện trở song song', en: 'Exercise: two resistors in parallel', intro: 'Tự lắp mạch rồi kiểm tra kết quả.' },
     'circ-design': { fn: (b) => board(b, { preset: 'design', tray: true, burn: true, table: 'none', hint: pr('Thiết kế dây đèn trang trí “cành đào, cành mai”: nối bốn bóng đèn theo cách em chọn (nối tiếp, song song hoặc hỗn hợp), đóng công tắc rồi bấm “Một bóng cháy” để xem các bóng còn lại.', 'Design the “peach and apricot branch” string lights: wire the four bulbs your way (series, parallel or mixed), close the switch, then press “One bulb burns out” to see the others.') }), vi: 'Thiết kế dây đèn trang trí', en: 'Design a string of lights', intro: 'Tự thiết kế mạch đèn và thử khi một bóng hỏng.' }
   });
-  window.CircuitUI = { board, ohmLab, wireLab, bandsLab, compareLab, PRESETS };
+  window.CircuitUI = { board, ohmLab, wireLab, bandsLab, compareLab, PRESETS, solveBoard, statusOf, MSG };
 })();

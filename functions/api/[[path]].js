@@ -70,6 +70,11 @@ async function syncProg(env, userId, raw, now) {
   return st;
 }
 
+/* Bạn cùng lớp = người cùng ít nhất một nhóm học với ?1 (là thành viên hoặc chủ nhóm). */
+const CLASSMATES = 'SELECT gm2.user_id FROM group_members gm1 JOIN group_members gm2 ON gm2.group_id = gm1.group_id WHERE gm1.user_id = ?1 '
+  + 'UNION SELECT gm.user_id FROM groups g JOIN group_members gm ON gm.group_id = g.id WHERE g.owner = ?1 '
+  + 'UNION SELECT g.owner FROM groups g JOIN group_members gm ON gm.group_id = g.id WHERE gm.user_id = ?1';
+
 const MAT_SUBJ = new Set(['tin', 'toan', 'khtn', 'khac']);
 function matInput(b) {
   if (!b) return { err: 'Dữ liệu không hợp lệ.' };
@@ -318,19 +323,23 @@ const routes = {
     return json({ ok: true, words: rs.results || [] }, 200, { 'cache-control': 'public, max-age=300' });
   },
 
-  /* ----- Bảng xếp hạng: chỉ biệt danh (mặc định = tên đăng nhập) và XP, không lộ họ tên ----- */
-  async 'GET /leaderboard'({ env }) {
-    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, ('#' || id) AS username, avatar, hue, plate, frame, xp FROM users WHERE role = 'student' AND xp > 0 ORDER BY xp DESC LIMIT 20").all();
-    return json({ ok: true, top: rs.results || [] }, 200, { 'cache-control': 'public, max-age=60' });
+  /* ----- Bảng xếp hạng: chỉ trong lớp (nhóm học) của người đang đăng nhập, chỉ biệt danh và XP, không lộ họ tên.
+     Chưa đăng nhập: 401. Không cho lưu đệm công khai (an toàn trẻ em, CLAUDE.md mục 9). ----- */
+  async 'GET /leaderboard'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Hãy đăng nhập để xem bảng xếp hạng của lớp.');
+    const rs = await env.DB.prepare("SELECT COALESCE(nick, username) AS nick, ('#' || id) AS username, avatar, hue, plate, frame, xp FROM users WHERE role = 'student' AND xp > 0 AND (id = ?1 OR id IN (" + CLASSMATES + ")) ORDER BY xp DESC LIMIT 20").bind(a.user.id).all();
+    return json({ ok: true, scope: 'class', top: rs.results || [] }, 200, { 'cache-control': 'private, no-store' });
   },
 
 
-  /* ----- Hai bảng xếp hạng thêm: được yêu thích nhiều nhất (lượt thích bình luận) và đóng góp nhiều học liệu nhất ----- */
-  async 'GET /rank/more'({ env }) {
+  /* ----- Hai bảng xếp hạng thêm (lượt thích, học liệu): cũng chỉ trong lớp ----- */
+  async 'GET /rank/more'({ request, env }) {
+    const a = await auth(request, env); if (!a) return fail(401, 'Hãy đăng nhập để xem bảng xếp hạng của lớp.');
     const sel = "COALESCE(u.nick, 'Bạn #' || u.id) AS nick, ('#' || u.id) AS username, u.avatar, u.hue, u.plate, u.frame, u.xp";
-    const likes = (await env.DB.prepare('SELECT ' + sel + ', SUM(c.likes) AS n FROM comments c JOIN users u ON u.id = c.user_id GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY n DESC, u.xp DESC LIMIT 20').all()).results || [];
-    const mats = (await env.DB.prepare('SELECT ' + sel + ', COUNT(*) AS n FROM materials m JOIN users u ON u.id = m.user_id GROUP BY m.user_id ORDER BY n DESC, u.xp DESC LIMIT 20').all()).results || [];
-    return json({ ok: true, likes, materials: mats }, 200, { 'cache-control': 'public, max-age=60' });
+    const inClass = ' (u.id = ?1 OR u.id IN (' + CLASSMATES + ')) ';
+    const likes = (await env.DB.prepare('SELECT ' + sel + ', SUM(c.likes) AS n FROM comments c JOIN users u ON u.id = c.user_id WHERE' + inClass + 'GROUP BY c.user_id HAVING SUM(c.likes) > 0 ORDER BY n DESC, u.xp DESC LIMIT 20').bind(a.user.id).all()).results || [];
+    const mats = (await env.DB.prepare('SELECT ' + sel + ', COUNT(*) AS n FROM materials m JOIN users u ON u.id = m.user_id WHERE' + inClass + 'GROUP BY m.user_id ORDER BY n DESC, u.xp DESC LIMIT 20').bind(a.user.id).all()).results || [];
+    return json({ ok: true, scope: 'class', likes, materials: mats }, 200, { 'cache-control': 'private, no-store' });
   },
 
   /* ----- Quản trị theo cấp bậc: chủ (is_admin=3) > admin (1) / dev (2) > giáo viên > học sinh.

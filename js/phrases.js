@@ -105,6 +105,7 @@
       ['Read the question carefully.', '(Các) em hãy đọc kỹ đề bài.', 'A2'],
       ['Write your answer.', '(Các) em hãy viết câu trả lời của mình.', 'A2'],
       ['Work individually.', 'Các em hãy làm việc cá nhân.', 'A2'],
+      ['Work in pairs.', 'Các em hãy làm việc theo cặp.', 'A2'],
       ['Work in groups.', 'Các em hãy làm việc theo nhóm.', 'A2'],
       ['Discuss your answers with your partner.', 'Các em hãy trao đổi đáp án với bạn cùng cặp.', 'B1'],
       ['Compare your answers.', 'Các em hãy so sánh các đáp án.', 'B1'],
@@ -193,24 +194,35 @@
       ['Let\'s check today\'s homework.', 'Chúng ta cùng xem bài tập về nhà nhé.', 'B1'],
       ['Don\'t forget your homework.', 'Đừng quên làm bài tập về nhà.', 'B1'],
       ['Please review today\'s lesson.', 'Hãy ôn lại bài học hôm nay.', 'B1'],
-      ['Before next lesson, I\'d like you to think about...', 'Trước buổi học tới$, thầy/cô muốn các em suy nghĩ về...', 'B2'],
+      ['Before next lesson, I\'d like you to think about...', 'Trước buổi học tới, thầy/cô muốn các em suy nghĩ về...', 'B2'],
       ['Next lesson, we\'ll continue with...', 'Buổi học sau chúng ta sẽ tiếp tục với...', 'B2'],
       ['Thank you for your participation today.', 'Cảm ơn các em đã tham gia tích cực trong buổi học hôm nay.', 'B2']
     ] }
   ];
 
   const total = () => GROUPS.reduce((n, g) => n + g.items.length, 0);
+  /* Mức tiếng Anh của câu: lấy theo Phụ lục Common Classroom English (A2/B1/B2). Câu ngoài phụ lục chưa có nhãn:
+     ước lượng theo độ dài (≤ 6 từ: A2, ≤ 10 từ: B1, dài hơn: B2), hiện kèm dấu * và chờ giáo viên duyệt. */
+  const LV = {}; GROUPS.forEach((g) => g.items.forEach((it) => { if (it[2]) LV[norm(it[0])] = it[2]; }));
+  function lvOf(it) {
+    if (it[2]) return { lv: it[2], est: false };
+    if (LV[norm(it[0])]) return { lv: LV[norm(it[0])], est: false };
+    const n = it[0].replace(/\.\.\./g, ' ').trim().split(/\s+/).length;
+    return { lv: n <= 6 ? 'A2' : n <= 10 ? 'B1' : 'B2', est: true };
+  }
+  const LEVELS = ['A2', 'B1', 'B2'];
+  let level = 'A2';   /* mặc định lọc A2 cho giáo viên hạn chế tiếng Anh */
 
-  function listHTML(group, q) {
-    const key = norm(q || '');
+  function listHTML(group, q, lvl) {
+    const key = norm(q || ''), want = lvl === undefined ? level : lvl;
     let out = '', n = 0;
     GROUPS.forEach((g) => {
       if (group && group !== 'all' && g.id !== group) return;
-      const rows = g.items.filter((it) => !key || norm(it[0]).indexOf(key) >= 0 || norm(it[1]).indexOf(key) >= 0);
+      const rows = g.items.filter((it) => (!key || norm(it[0]).indexOf(key) >= 0 || norm(it[1]).indexOf(key) >= 0) && (!want || want === 'all' || lvOf(it).lv === want));
       if (!rows.length) return;
       n += rows.length;
       out += '<h3 class="phr__g">' + esc(g.vi) + '</h3><ul class="phr__l">' + rows.map((it) =>
-        '<li class="phr__i"><div class="phr__t"><span class="en" lang="en">' + esc(it[0]) + (it[2] ? '<i class="phr__lv" title="Mức độ tiếng Anh (CEFR)">' + esc(it[2]) + '</i>' : '') + '</span><span class="vi">' + esc(it[1]) + '</span></div>' +
+        '<li class="phr__i"><div class="phr__t"><span class="en" lang="en">' + esc(it[0]) + (() => { const L = lvOf(it); return '<i class="phr__lv' + (L.est ? ' phr__lv--est' : '') + '" title="' + (L.est ? 'Mức ước lượng, chờ giáo viên duyệt' : 'Mức độ tiếng Anh theo Phụ lục Common Classroom English') + '">' + esc(L.lv) + (L.est ? '*' : '') + '</i>'; })() + '</span><span class="vi">' + esc(it[1]) + '</span></div>' +
         '<button type="button" class="btn-icon prac__say" data-say="' + esc(it[0].replace(/\.\.\./g, ' ')) + '" aria-label="Nghe câu: ' + esc(it[0]) + '">🔊</button></li>').join('') + '</ul>';
     });
     return out || '<p class="prac__note">Không tìm thấy câu nào. Thử từ khoá khác.</p>';
@@ -221,6 +233,8 @@
       '<p class="prac__intro">' + total() + ' câu thường dùng khi dạy song ngữ. Bấm 🔊 để nghe mẫu (giọng Anh hoặc Mỹ chọn ở thanh công cụ), dấu “...” là chỗ thầy cô tự điền.</p>' +
       '<div class="phr__bar"><input type="search" class="sw__in" data-phr-q placeholder="Tìm câu (tiếng Anh hoặc tiếng Việt)" aria-label="Tìm câu giao tiếp" autocomplete="off">' +
       '<select data-phr-g aria-label="Chọn tình huống"><option value="all">Tất cả tình huống</option>' + GROUPS.map((g) => '<option value="' + g.id + '">' + esc(g.vi) + '</option>').join('') + '</select></div>' +
+      '<div class="phr__lvs" role="radiogroup" aria-label="Lọc theo mức tiếng Anh">' + LEVELS.concat(['all']).map((l) => '<button type="button" class="phr__lvb' + (l === level ? ' is-on' : '') + '" role="radio" aria-checked="' + (l === level) + '" data-phr-lv="' + l + '">' + (l === 'all' ? 'Tất cả' : l) + '</button>').join('') + '</div>' +
+      '<p class="prac__note">Nhãn A2/B1/B2 theo Phụ lục Common Classroom English (tài liệu tập huấn dạy học bằng tiếng Anh, 2026). Dấu * là mức ước lượng, chờ giáo viên duyệt.</p>' +
       '<div data-phr-list aria-live="polite">' + listHTML('all', '') + '</div></div>';
   }
 
@@ -231,7 +245,13 @@
     const draw = () => { out.innerHTML = listHTML(g.value, q.value); };
     q.addEventListener('input', draw);
     g.addEventListener('change', draw);
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-phr-lv]'); if (!b) return;
+      level = b.getAttribute('data-phr-lv');
+      $$('[data-phr-lv]', box).forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', String(on)); });
+      draw();
+    });
   }
 
-  window.Phrases = { groups: GROUPS, panel: panel, mount: mount, total: total };
+  window.Phrases = { groups: GROUPS, panel: panel, mount: mount, total: total, levelOf: lvOf };
 })();

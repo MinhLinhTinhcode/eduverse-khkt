@@ -16,6 +16,9 @@
 
   /* ------------------------------------------------------------------ ENGINE */
   const GMIN = 1e-9, R_WIRE = 1e-4, R_VOLT = 1e7, R_AMM = 1e-4;
+  /* Giả thiết mô hình bóng đèn: chịu được tới 5 % trên hiệu điện thế định mức; quá 20 % thì dây tóc đứt (bóng cháy, mạch hở).
+     Hai ngưỡng này là quy ước mô phỏng cho dễ quan sát. [CẦN GIÁO VIÊN DUYỆT] */
+  const LAMP_OK = 1.05, LAMP_BURN = 1.2;
   const pinsOf = (t) => (t === 'rheo' ? ['a', 'b', 'c'] : ['a', 'b']);
   function solveLinear(A, b) {
     const n = b.length;
@@ -69,7 +72,7 @@
       const o = out.el[e.id];
       if (e.type === 'amm' && Math.abs(o.I) > 20) { out.warn.push('amm-parallel:' + e.id); o.over = true; }
       if (e.type === 'vol' && Math.abs(o.V) > 1e-6) { /* bình thường */ }
-      if (e.type === 'lamp') { const P = o.V * o.I, Pr = (e.vr || 2.5) * (e.vr || 2.5) / e.value; o.P = P; o.bright = clamp(P / Pr, 0, 2); o.burn = o.V > 1.6 * (e.vr || 2.5); }
+      if (e.type === 'lamp') { const P = o.V * o.I, Pr = (e.vr || 2.5) * (e.vr || 2.5) / e.value; o.P = P; o.bright = clamp(P / Pr, 0, 2); o.overRated = Math.abs(o.V) > LAMP_OK * (e.vr || 2.5); o.burn = Math.abs(o.V) > LAMP_BURN * (e.vr || 2.5); }
       if (e.type === 'res') o.P = o.V * o.I;
     });
     const ms = srcs.map((s) => Math.abs(out.el[s.id].I)); if (ms.some((i) => i > 20)) { out.warn.push('overload'); out.ok = false; }

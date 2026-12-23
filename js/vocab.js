@@ -32,7 +32,7 @@
         if (s.value !== '' && Number(s.value) !== i) return;
         const rows = l.items.filter((it) => !k || norm(it[0]).indexOf(k) >= 0 || norm(it[1]).indexOf(k) >= 0);
         if (!rows.length) return; n += rows.length;
-        html += '<h3 class="phr__g">Bài ' + esc(l.n) + '. ' + esc(l.t) + '</h3><ul class="phr__l">' + rows.map((it) => '<li class="phr__i"><div class="phr__t"><span class="en" lang="en"><b>' + esc(it[0]) + '</b></span><span class="vi vc__vi' + (h.checked ? ' is-hid' : '') + '">' + esc(it[1]) + '</span>' + (it[2] ? '<small class="vc__ex en" lang="en">' + esc(it[2]) + '</small>' : '') + '</div><button type="button" class="btn-icon prac__say" data-say="' + esc(it[0]) + '" aria-label="Nghe từ ' + esc(it[0]) + '">🔊</button></li>').join('') + '</ul>';
+        html += '<h3 class="phr__g">Bài ' + esc(l.n) + '. ' + esc(l.t) + '</h3><ul class="phr__l">' + rows.map((it) => '<li class="phr__i"><div class="phr__t"><span class="en" lang="en"><b>' + esc(it[0]) + '</b></span><span class="vi vc__vi' + (h.checked ? ' is-hid' : '') + '">' + esc(it[1]) + '</span>' + (it[2] ? '<small class="vc__ex en" lang="en">' + (window.TextbookFmt ? window.TextbookFmt.vi(it[2]) : esc(it[2])) + '</small>' : '') + '</div><button type="button" class="btn-icon prac__say" data-say="' + esc(it[0]) + '" aria-label="Nghe từ ' + esc(it[0]) + '">🔊</button></li>').join('') + '</ul>';
       });
       out.innerHTML = html || '<p class="prac__note">Không tìm thấy từ nào.</p>';
     };

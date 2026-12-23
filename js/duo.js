@@ -68,12 +68,18 @@
     document.body.classList.add('duo-open');
     root.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey, true);
+    window.addEventListener('hashchange', onHash);
     render();
   }
+  /* Địa chỉ đổi sang trang khác (nút Quay lại, bấm liên kết): đóng hộp bài tập. */
+  function onHash() { if (!/\/hoc-nhanh(\/|$)/.test(window.location.hash)) close(true); }
   function close(silent) {
     if (!root) return;
     document.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('hashchange', onHash);
+    const wasQuick = /\/hoc-nhanh(\/|$)/.test(window.location.hash), gs = S && S.g && S.g.slug;
     root.remove(); root = null;
+    if (wasQuick && gs) { try { window.history.replaceState(null, '', '#/' + gs); } catch (e) { /* bỏ qua */ } }
     document.body.classList.remove('duo-open');
     const cb = onClose, completed = !!(S && S.phase === 'result'); onClose = null; S = null;
     if (!silent) { try { document.dispatchEvent(new CustomEvent('duo:closed')); } catch (e) { /* trình duyệt cũ */ } }
