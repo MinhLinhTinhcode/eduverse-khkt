@@ -947,16 +947,7 @@
   }
   /* Góc giáo viên: hai việc, mỗi việc một nút lớn. Nói câu tiếng Anh: Nói (1) → tình huống (2) → loa (3). */
   function renderTeacherHome() {
-    const GN = window.Grade ? window.Grade.cur() : '9';
-    $app.innerHTML = navHTML(null) +
-      '<main id="main" class="home home--v5 home--teacher">' +
-        '<section class="h5-top"><h1 class="hm-h"><span class="vi">Góc giáo viên</span><span class="en" lang="en">Teacher corner</span></h1>' +
-        '<p class="h5-note">Chọn một việc.</p></section>' +
-        '<ul class="tch">' +
-          '<li><a class="tch__a" href="#/giao-tiep/thay"><span class="tch__i" aria-hidden="true">🗣️</span><span class="tch__t"><b>Nói tiếng Anh trong lớp</b><small>Chọn tình huống, bấm loa để nghe câu mẫu</small></span></a></li>' +
-          '<li><a class="tch__a" href="#/giao-vien/giao-bai"><span class="tch__i" aria-hidden="true">📋</span><span class="tch__t"><b>Giao bài và chấm điểm</b><small>Bài của lớp ' + esc(GN) + ', lọc theo môn</small></span></a></li>' +
-        '</ul>' +
-      '</main>';
+    $app.innerHTML = navHTML(null) + '<main id="main" class="home home--v5 home--teacher">' + (window.Teacher ? window.Teacher.homeHTML() : '') + '</main>';
   }
 
   /* #/giao-vien/giao-bai: công cụ giao bài, chỉ liệt kê bài của khối lớp đang chọn. */
@@ -1552,6 +1543,7 @@
     if ((parts[0] === 'nhom' || parts[0] === 'bai-nhom') && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Giao tiếp trong lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'giao-vien' && parts[1] === 'giao-bai') { renderTeacherAssign(); return; }
+    if (parts[0] === 'giao-vien' && parts[1] && window.Teacher) { setView('lessons', 'Góc giáo viên | EduVerse'); if (window.Teacher.render(parts[1], $app, navHTML)) return; }
     if (parts[0] === 'giao-vien') { setView('home', 'Góc giáo viên | EduVerse'); renderTeacherHome(); return; }
     if (parts[0] === 'nguon-hoc-lieu' && window.Sources) { setView('lessons', 'Nguồn học liệu | EduVerse'); window.Sources.render(parts, { app: $app, nav: navHTML }); return; }
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
@@ -1609,7 +1601,7 @@
     if (word) { e.preventDefault(); openVocab(word, false); return; }
 
     const say = t.closest('[data-say]');
-    if (say) { Speech.speak(say.dataset.say, say, say.classList.contains('say--lg') ? 0.82 : 0.92); return; }
+    if (say) { Speech.speak(say.dataset.say, say, say.dataset.rate ? Number(say.dataset.rate) : say.classList.contains('say--lg') ? 0.82 : 0.92); return; }
 
     if (t.closest('[data-close]')) { closeVocab(true); return; }
 

@@ -74,3 +74,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** trang sách 2 màn (chủ đề → bài, địa chỉ `#/khtn-9/chu-de-N`); tab bài đổi thành "Đọc bài" / "Luyện tập"; trang cuối của bài có nút "Luyện tập ✏️". Giai đoạn 4: trình xem 3D dùng chung (tải Three.js rút gọn khi bấm), 3 mô hình dựng bằng mã (máy phát điện Bài 14, lắp alkane Bài 23, DNA Bài 38), bản 2D thay thế, giải phóng bộ nhớ khi đóng. Sửa lỗi phép đặt trục làm DNA thành xoắn trái (phát hiện khi soát, đã có kiểm thử). Chi tiết: `docs/GIAI_DOAN_4.md`.
 - **Kết quả thử:** npm test 40/40; e2e Giai đoạn 4 42/42 (60 khung/giây, < 2 MB, giải phóng bộ nhớ, bản 2D khi không có WebGL); e2e luồng sách 17/17; các bộ e2e cũ vẫn đạt.
 - **Chờ giáo viên duyệt:** nội dung từng mô hình (phiếu trong `docs/GIAI_DOAN_4.md`).
+
+## 23/12/2026 — Giai đoạn 5: Giáo viên dùng một tay trên điện thoại
+
+- **Học sinh quyết định:** làm tiếp theo prompt dự án (Giai đoạn 5).
+- **AI hỗ trợ:** Góc giáo viên 5 việc (`js/teacher.js`): Nói ngay (tìm không dấu, lọc A2/B1/B2, 6 tình huống, câu hay dùng, nghe chậm/thường), Thẻ tiết dạy M1/M2 (in A4, xuất Word, thẻ cặp đôi A/B), Trình chiếu (ẩn đáp án tới khi giáo viên bấm), Giao bài chọn môn trước, Minh chứng (tiết đã xác nhận / 35, không tên học sinh, câu mẫu sinh hoạt tổ). Gỡ trợ lí AI dùng khoá API trên trình duyệt. Chi tiết: `docs/GIAI_DOAN_5.md`.
+- **Kết quả thử:** npm test 45/45; e2e Giai đoạn 5 41/41 (tìm và phát một câu < 10 giây; Nói ngay chạy khi mất mạng); các bộ e2e cũ vẫn đạt.
+- **Chờ duyệt:** mức A2/B1/B2 của câu mới; số hiệu tiêu chí Thông tư 94; có giữ trợ lí AI (chạy qua máy chủ) hay không.

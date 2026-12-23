@@ -32,12 +32,12 @@ let taps=0; const tap=async(sel)=>{const el=await p.$(sel+' >> visible=true'); i
 await tap('#gask [data-role-set="teacher"]'); await tap('#gask [data-set-grade="9"]'); taps=0;   /* chọn vai ở màn chào lần đầu, không tính */
 await p.goto(B+'#/'); await p.waitForTimeout(900);
 const th=await p.evaluate(()=>[...document.querySelectorAll('.tch__a b')].map(b=>b.textContent));
-ok('Chế độ Giáo viên: trang Học thành Góc giáo viên, đúng 2 việc', th.length===2, th.join(' | '));
+ok('Chế độ Giáo viên: trang Học thành Góc giáo viên, 5 việc (Giai đoạn 5)', th.length===5, th.join(' | '));
 await p.screenshot({path:'/tmp/dev/shots/k3-360-gocgv.png'});
-await tap('a.tch__a[href="#/giao-tiep/thay"]'); await tap('a[href^="#/giao-tiep/thay/"]');
+await tap('a.tch__a[href="#/giao-vien/noi-ngay"]'); await tap('[data-nn-sit="vao-lop"]');
 let said=false; await p.exposeFunction('__said',()=>{said=true;}).catch(()=>{});
 await p.evaluate(()=>{window.speechSynthesis && (window.speechSynthesis.speak=function(){window.__said();});});
-const okTap=await tap('.tk__b[data-say]');
+const okTap=await tap('.nn-c .btn--primary[data-say]');
 ok('Giáo viên nghe 1 câu tiếng Anh trong ≤ 3 chạm', okTap && taps<=3, taps+' chạm');
 await p.screenshot({path:'/tmp/dev/shots/k3-360-noi.png'});
 await p.goto(B+'#/giao-vien/giao-bai'); await p.waitForTimeout(1000);

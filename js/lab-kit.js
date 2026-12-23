@@ -121,9 +121,12 @@
   /* ======================================================================
      TẠO MỘT THÍ NGHIỆM TỪ SPEC
      ====================================================================== */
-  function create(spec) {
+  function create(spec, opts) {
+    opts = opts || {};
     const minRows = spec.minRows || 3;
-    const S = STATE[spec.id] || (STATE[spec.id] = fresh());
+    const SKEY = spec.id + (opts.present ? '@chieu' : '');                    /* trình chiếu có số liệu riêng, không lẫn với bài của học sinh */
+    const S = STATE[SKEY] || (STATE[SKEY] = fresh());
+    const hideAns = () => !!opts.present && !S.reveal;                           /* trình chiếu: ẩn đáp án tới khi giáo viên bấm */
     function fresh() {
       const setup = {};
       spec.controls.forEach((c) => { setup[c.key] = c.value; });
@@ -208,19 +211,20 @@
       return spec.readout(res, level) + (res.ok ? '<p class="ilab-note">' + T(res.note.vi, res.note.en) + '</p>' : warn);
     }
     function graphHTML() {
-      const g = spec.graph(S.rows, { level, enough: enough(), lawShown: !!S.law });
+      const g = spec.graph(S.rows, { level, enough: enough(), lawShown: !!S.law && !hideAns() });
       return (g.kind === 'bar' ? barSVG(g.bars, g) : scatterSVG(g.points, g)) + (g.caption ? '<p class="ilab-cap">' + g.caption + '</p>' : '');
     }
 
     /* ---------- BƯỚC 3 ---------- */
     function step3() {
       if (!enough()) return '<div class="ilab-panel" data-panel="4"><p class="ilab-hint">' + t1('Cần ghi ít nhất ' + minRows + ' lần đo trước.', 'Record at least ' + minRows + ' readings first.') + '</p><div class="ilab-nav"><button type="button" class="btn" data-act="go2">← ' + t1('Quay lại đo', 'Back to measuring') + '</button></div></div>';
-      const L = spec.law, done = S.law != null, right = S.law === L.answer;
+      const L = spec.law, done = S.law != null && !hideAns(), right = S.law === L.answer;
       const pred = spec.predict.options.find((o) => o.id === S.predict);
       return '<div class="ilab-panel" data-panel="4">' +
         '<div class="ilab-graph ilab-graph--big" data-graph>' + graphHTML() + '</div>' +
         '<fieldset class="ilab-pred"><legend>' + T(L.q.vi, L.q.en) + '</legend>' +
         L.options.map((o) => '<label class="ilab-opt' + (done && o.id === L.answer ? ' is-right' : done && o.id === S.law ? ' is-wrong' : '') + '"><input type="radio" name="' + spec.id + '-law" value="' + o.id + '"' + (S.law === o.id ? ' checked' : '') + '><span>' + T(o.vi, o.en) + '</span></label>').join('') + '</fieldset>' +
+        (S.law != null && hideAns() ? '<div class="ilab-result"><p>' + t1('Lớp đã chọn câu trả lời.', 'The class has chosen an answer.') + '</p><button type="button" class="btn btn--primary" data-act="reveal">' + t1('Hiện đáp án', 'Show the answer') + '</button></div>' : '') +
         (done ? '<div class="ilab-result" role="status">' +
           '<p><b>' + (right ? t1('Đúng với số liệu.', 'This matches the data.') : t1('Chưa khớp số liệu, xem lại đồ thị.', 'This does not match the data. Look at the graph again.')) + '</b></p>' +
           '<div class="ilab-law">' + (function () { const ex = typeof L.explain === 'function' ? L.explain(S.rows, S.setup) : L.explain; return T(ex.vi, ex.en, 'div'); })() + '</div>' +
@@ -439,6 +443,7 @@
           const b = e.target.closest('[data-act]'); if (!b || !el.contains(b) || b.disabled) return;
           const a = b.dataset.act;
           if (a === 'step') go(Number(b.dataset.n));
+          else if (a === 'reveal') { S.reveal = true; render(); const r = $('.ilab-result', el); if (r) r.setAttribute('tabindex', '-1'), r.focus(); }
           else if (a === 'gowords') go(2);
           else if (a === 'go2') go(3);
           else if (a === 'go3') go(4);

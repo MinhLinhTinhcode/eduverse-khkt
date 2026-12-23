@@ -141,6 +141,13 @@
     const g = D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === key)));
     return g ? String(g.id) : '';
   }
+  /* Giao bài: chọn môn TRƯỚC, danh sách bài chỉ của môn đó (không trộn bài của mọi môn). */
+  function subjOf(key) { const g = D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === key))); return g ? g.slug : ''; }
+  function subjOptions(gid, key) {
+    const cur = subjOf(key);
+    return D.grades.filter((g) => g.available && g.topics && String(g.id) === String(gid) && g.topics.some((t) => t.lessons.some((l) => l.content && D.lessons[l.content] && items(l.content).length)))
+      .map((g) => '<option value="' + esc(g.slug) + '"' + (g.slug === cur ? ' selected' : '') + '>' + esc(g.subject) + '</option>').join('');
+  }
   function lessonOptions(selected, gid, slug) {
     let html = '';
     D.grades.forEach((g) => {
@@ -236,7 +243,8 @@
     const first = preKey && items(preKey).length ? preKey : (Object.keys(D.lessons).find((k) => items(k).length && inGrade(k)) || Object.keys(D.lessons).find((k) => items(k).length) || '');
     return '<section class="tdash">' + subNav() +
       '<div class="tcard"><h2 class="prac__h">1. Tạo bài tập nhanh</h2>' +
-      '<label class="tfilter">Bài học (' + esc(pg ? pg.subject : 'lớp ' + gid) + ') <select data-asg-lesson>' + lessonOptions(first, gid, pg ? pg.slug : '') + '</select></label>' +
+      (pg ? '' : '<label class="tfilter">Môn <select data-asg-subj>' + subjOptions(gid, first) + '</select></label>') +
+      '<label class="tfilter">Bài học (' + esc(pg ? pg.subject : 'lớp ' + gid) + ') <select data-asg-lesson>' + lessonOptions(first, gid, pg ? pg.slug : subjOf(first)) + '</select></label>' +
       '<div class="tbtns"><button type="button" class="btn btn--ghost btn--sm" data-q-all>Chọn tất cả</button><button type="button" class="btn btn--ghost btn--sm" data-q-none>Bỏ chọn</button><span class="prac__note" data-q-count></span></div>' +
       '<div class="qlist" data-qlist>' + qPicker(first) + '</div>' +
       '<div class="tbtns"><button type="button" class="btn btn--primary" data-make>Tạo mã bài tập</button></div>' +
@@ -247,7 +255,7 @@
       '<p class="prac__intro">Học sinh làm xong sẽ nhận một <b>mã kết quả</b> (bắt đầu bằng KQ1.). Dán các mã vào ô dưới, mỗi mã một dòng.</p>' +
       '<textarea rows="4" data-paste class="tarea" placeholder="KQ1.eyJ2Ijox…" aria-label="Dán mã kết quả của học sinh"></textarea>' +
       '<div class="tbtns"><button type="button" class="btn btn--primary" data-add>Ghi nhận kết quả</button><button type="button" class="btn btn--ghost btn--sm" data-csv>Xuất CSV (Excel)</button><button type="button" class="btn btn--ghost btn--sm" data-clear>Xoá danh sách</button></div>' +
-      '<p class="prac__msg" data-msg aria-live="polite"></p><div data-results>' + resultHTML('') + '</div></div>' + (window.AI ? window.AI.panel(first) : '') + (window.Phrases ? window.Phrases.panel() : '') + '</section>';
+      '<p class="prac__msg" data-msg aria-live="polite"></p><div data-results>' + resultHTML('') + '</div></div>' + '</section>';   /* 23/12: bỏ trợ lí AI (khoá API nằm trên trình duyệt, trái CLAUDE.md) và bảng câu giao tiếp (đã có ở Nói ngay) */
   }
   function mountDashboard(root) {
     if (!$('.tdash', root)) return;
@@ -262,6 +270,12 @@
     };
     count();
     sel.addEventListener('change', () => { $('[data-qlist]', root).innerHTML = qPicker(sel.value); $('[data-codebox]', root).hidden = true; count(); });
+    const subj = $('[data-asg-subj]', root);
+    if (subj) subj.addEventListener('change', () => {
+      const gid = gradeOfKey(sel.value) || (window.Grade ? window.Grade.cur() : '9');
+      sel.innerHTML = lessonOptions('', gid, subj.value);
+      sel.dispatchEvent(new Event('change'));
+    });
     root.addEventListener('change', (e) => { if (e.target.matches('[data-q]')) count(); });
     $('[data-q-all]', root).addEventListener('click', () => { $$('[data-q]', root).forEach((c) => { c.checked = true; }); count(); });
     $('[data-q-none]', root).addEventListener('click', () => { $$('[data-q]', root).forEach((c) => { c.checked = false; }); count(); });
