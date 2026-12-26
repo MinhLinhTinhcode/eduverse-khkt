@@ -14,7 +14,9 @@ Phiên bản hiện tại và các thay đổi: [`PHIEN_BAN.md`](PHIEN_BAN.md). 
 | Toán 8 | Chương I |
 
 - Hơn 1 300 thuật ngữ có phiên âm, nghĩa theo môn và câu ví dụ; gần 400 thí nghiệm và mô phỏng.
+- Luyện nói có nút **Nói thử** chấm độ chuẩn phát âm; **Bài đo trước – sau** ẩn danh (chủ đề Điện) để biết lớp tiến bộ thế nào.
 - Nội dung chưa được giáo viên bộ môn duyệt có nhãn "bản nháp" hoặc "chưa đối chiếu".
+- Việc cần làm để đạt các yêu cầu phản biện: [`docs/HUONG_DAN_DAT_YEU_CAU.md`](docs/HUONG_DAN_DAT_YEU_CAU.md).
 
 ## Mở app
 

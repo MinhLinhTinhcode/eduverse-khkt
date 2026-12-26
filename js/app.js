@@ -1139,6 +1139,7 @@
     if (parts[0] === 'thi-nghiem') { renderLabs(parts[1]); return; }
     if (parts[0] === 'kiem-tra-sgk') { show('Kiểm tra đường dẫn SGK', window.KemSach.kiemTra()); return; }
     if (parts[0] === 'toi') { show('Tôi', window.Gd.me()); return; }
+    if ((parts[0] === 'bai-do' || parts[0] === 'do-truoc-sau') && window.BaiDo) { show(parts[0] === 'bai-do' ? 'Bài đo trước – sau' : 'Đo trước – sau', window.BaiDo.render(parts)); return; }
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'xep-hang') { renderRank(); return; }

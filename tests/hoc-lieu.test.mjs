@@ -55,5 +55,5 @@ test('Đúng khi hỏi lại bằng tiếng Việt vẫn đủ điểm môn họ
 });
 test('Tệp kiểu dáng trong index.html mang đúng dấu nội dung hiện tại', async () => {
   const fs = await import('node:fs'), { createHash } = await import('node:crypto'), l = [...fs.readFileSync('index.html', 'utf8').matchAll(/href="(css\/[^"?]+)\?v=([0-9a-f]{8})"/g)];
-  assert.equal(l.length, 4); l.forEach((m) => assert.equal(createHash('sha1').update(fs.readFileSync(m[1], 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8), m[2], m[1] + ': cần dựng lại app'));
+  assert.equal(l.length, (fs.readFileSync('tools/index.template.html', 'utf8').match(/rel="stylesheet"/g) || []).length); l.forEach((m) => assert.equal(createHash('sha1').update(fs.readFileSync(m[1], 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8), m[2], m[1] + ': cần dựng lại app'));
 });

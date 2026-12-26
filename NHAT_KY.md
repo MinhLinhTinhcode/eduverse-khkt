@@ -210,3 +210,10 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Bản 2.12, cùng ngày**
 - Chạy `npm test` trên máy Windows của nhóm thì hỏng 7 tệp kiểm thử, do mã AI viết lấy sai đường dẫn. AI đã sửa; thử lại trên Linux với Node 22, Node 26 và kiểu xuống dòng của Windows. Chờ nhóm chạy lại trên Windows.
+
+## 26/12/2026 — Bản 2.13: theo góp ý phản biện
+
+- **Học sinh quyết định:** nhờ AI kiểm tra repo theo 3 yêu cầu của phản biện (giá trị thật và học liệu đúng chương trình; công cụ quản lí cho giáo viên; bảo mật, dữ liệu, đồng bộ), làm phần nào được thì làm, phần nào không làm được thì hướng dẫn.
+- **AI hỗ trợ:** kiểm tra: 103/103 kiểm thử đạt, luồng giao bài 132/132 bước đạt trên máy chủ thử, không thấy khoá bí mật trong repo. Đã làm: bài đo trước – sau ẩn danh chủ đề Điện (`js/bai-do.js`), trang tổng hợp cho giáo viên; nút Nói thử chấm độ chuẩn phát âm trong Luyện nói (`js/speak-check.js`, lấy từ repo chính bản 3.0); cách đọc kiểu Việt tự sinh cho mọi câu; dọn 64 tệp thừa ở thư mục gốc. Tạo sẵn cơ sở dữ liệu D1 `eduverse-trinh-dien` (đã chạy đủ 5 tệp migrations) cho máy chủ trình diễn.
+- **Kết quả thử:** npm test 118/118; e2e bài đo 26/26, phát âm 19/19, giao bài 132/132, tài khoản 69/69, giao diện 7941/7941 (360 px và 1280 px).
+- **Còn phải làm (người thật):** tạo trang Cloudflare Pages nối repo và đặt khoá bí mật; giáo viên duyệt câu hỏi; đo trước – sau với một lớp; chép yêu cầu cần đạt các chủ đề khác. Hướng dẫn: `docs/HUONG_DAN_DAT_YEU_CAU.md`.

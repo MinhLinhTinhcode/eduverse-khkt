@@ -2,6 +2,16 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.13 — 26/12/2026
+
+Theo góp ý phản biện: cần giá trị thật cho người học, bằng chứng tiến bộ, repo gọn. Không đổi cơ sở dữ liệu.
+
+- **Bài đo trước – sau** chủ đề Điện KHTN 9 (`#/bai-do`, mục Tôi): 10 câu kiến thức (mỗi yêu cầu cần đạt một câu, lấy từ bộ câu gắn yêu cầu cần đạt), 8 câu thuật ngữ, nói 30 giây chấm bằng 4 tiêu chí. Không ghi tên: chỉ lớp và một mã bí mật em tự giữ để so em với chính em. Chạy được cả khi không có máy chủ; kết quả là mã `DO1.…` em gửi thầy cô.
+- **Giáo viên** (`#/do-truoc-sau`): dán các mã, xem Trước → Sau theo lớp và mức tiến bộ của những em có đủ hai lần; tải CSV ẩn danh. Bỏ mã trùng, mã hỏng.
+- **Luyện nói:** nút **Nói thử** chấm độ chuẩn phát âm (từ 80% xanh lá, 60–79% vàng, dưới 60% đỏ), nghe khoảng 4 giây mỗi từ, gợi ý đọc lại từ chưa chuẩn kèm cách đọc kiểu Việt (morning → mo-ninh). Nói chuẩn thì tự đánh dấu đã thuộc. Nhận dạng ngay trên máy khi trình duyệt hỗ trợ; nếu phải gửi tới dịch vụ của hãng trình duyệt thì em phải đánh dấu đồng ý, bỏ dấu là tắt.
+- Câu chưa có cách đọc soạn tay thì lấy cách đọc tự sinh từ từ điển phát âm CMU (`js/data/doc-viet.js`, chờ giáo viên tiếng Anh duyệt).
+- Dọn 64 tệp thừa ở thư mục gốc (bản sao cũ lúc remix, trang không dùng).
+
 ## 2.12 — 26/12/2026
 
 - Sửa lỗi `npm test` và `tools/dong-goi.mjs` không chạy trên Windows (đường dẫn, kiểu xuống dòng). Không đổi tính năng.
