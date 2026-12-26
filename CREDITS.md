@@ -47,3 +47,10 @@ Phụ lục Common Classroom English và bộ câu Halo Class do giáo viên hư
 ## Phông chữ (fonts/)
 
 Nunito (The Nunito Project Authors) và Andika (SIL International), giấy phép SIL Open Font License 1.1, lấy từ gói Fontsource.
+
+## Cách đọc gần đúng kiểu tiếng Việt và micro chấm độ chuẩn (bản 2.13)
+
+| Mục | Nguồn | Giấy phép |
+|---|---|---|
+| `js/data/doc-viet.js` (morning → mo-ninh) | Sinh bằng `tools/tao-phien-am-viet.py` từ CMU Pronouncing Dictionary, Carnegie Mellon University — https://github.com/cmusphinx/cmudict | BSD 2 điều khoản. Quy tắc chuyển sang chữ Việt do dự án viết; chờ giáo viên tiếng Anh duyệt |
+| `js/speak-check.js` | Dự án tự viết (repo MinhLinhTinhcode/eduverse-khkt bản 3.0), dùng Web Speech API có sẵn trong trình duyệt | Của dự án |
