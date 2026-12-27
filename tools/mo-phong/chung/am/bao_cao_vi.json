@@ -1,0 +1,52 @@
+{
+ "v_y0": {
+  "doc": "Tuyệt vời!",
+  "nghe_lai": "tuyệt vời",
+  "khop": 1.0
+ },
+ "v_y1": {
+  "doc": "Giỏi lắm!",
+  "nghe_lai": "giỏi lắm",
+  "khop": 1.0
+ },
+ "v_y2": {
+  "doc": "Làm tốt lắm!",
+  "nghe_lai": "làm tốt lắm",
+  "khop": 1.0
+ },
+ "v_n": {
+  "doc": "Chưa đúng rồi. Không sao, em nhìn lại mô hình nhé.",
+  "nghe_lai": "chưa đúng rồi không sao em nhìn lại mô hình nhá",
+  "khop": 0.97
+ },
+ "chon": {
+  "doc": "Để xem em đoán đúng không nhé! Em bấm nút màu cam đi nào.",
+  "nghe_lai": "để xem em đoán đúng không nhé em bấm nút màu cam đi nào",
+  "khop": 1.0
+ },
+ "tiep": {
+  "doc": "Em bấm Tiếp nhé.",
+  "nghe_lai": "em bấm tiếp nhá",
+  "khop": 0.92
+ },
+ "s_no": {
+  "doc": "Chưa đúng chỗ. Em đọc gợi ý bên dưới nhé.",
+  "nghe_lai": "chưa đúng chỗ em đọc gợi ý bên dưới nhá",
+  "khop": 0.97
+ },
+ "nvok0": {
+  "doc": "Đúng rồi! Nhiệm vụ tiếp theo nhé.",
+  "nghe_lai": "đúng rồi nhiệm vụ tiếp theo nhá",
+  "khop": 0.96
+ },
+ "nvok1": {
+  "doc": "Tuyệt vời! Chỉ còn một nhiệm vụ nữa thôi.",
+  "nghe_lai": "tuyệt vời chỉ còn một nhiệm vụ nữa thôi",
+  "khop": 1.0
+ },
+ "nvhet": {
+  "doc": "Xuất sắc! Em đã xong cả ba nhiệm vụ. Giờ em cứ tự do khám phá nhé.",
+  "nghe_lai": "xuất sắc em đã xong cả ba nhiệm vụ giờ em cứ tự do khám phá nhé",
+  "khop": 1.0
+ }
+}

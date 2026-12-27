@@ -1,73 +1,73 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
-  "Hạt gạo chứa rất nhiều tinh bột."
+  "Trong mỗi hạt gạo có rất nhiều tinh bột."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Nón lá làm từ lá cây, chứa nhiều cellulose."
+  "Chiếc nón lá làm từ lá cây, lại chứa nhiều cellulose."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
-  "Cả hai chất đều xây từ glucose."
+  "Vậy mà cả hai chất đều được xây từ glucose!"
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Cơm và giấy đều xây từ glucose. Theo em, vì sao ta tiêu hoá được cơm mà không tiêu hoá được giấy?"
+  "Cơm và giấy đều xây từ glucose. Thế mà ta ăn được cơm, còn giấy thì không tiêu hoá nổi! Theo em, vì sao?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Đây là các đơn vị glucose. Em so hai hàng trên và dưới nhé."
+  "Đây là các đơn vị glucose. Em so hai hàng nhé: chúng có khác gì nhau không?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Các glucose nối lại với nhau. Em nhìn những phân tử nước tách ra."
+  "Các glucose nắm tay nhau, nối thành mạch! Em nhìn những phân tử nước tách ra kìa."
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Hai mạch bắt đầu khác nhau. Em quan sát hình dạng của từng mạch nhé."
+  "Từ đây, hai mạch bắt đầu khác nhau. Em nhìn xem, mạch nào xoắn, mạch nào thẳng?"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Ta nhỏ iodine vào cả hai. Em nhìn màu của từng hàng."
+  "Nhỏ vài giọt iodine nào! Em đoán xem, hàng nào sẽ đổi màu?"
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Enzyme trong cơ thể người gặp cả hai chất. Em xem chuyện gì xảy ra."
+  "Enzyme trong cơ thể người đến rồi! Em xem nó xử lí được chất nào."
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Tinh bột bị thuỷ phân thành glucose nhờ enzyme trong cơ thể người. Cơ thể người không có enzyme thuỷ phân cellulose."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Tinh bột và cellulose đều tạo từ glucose. Cơ thể người có enzyme thuỷ phân tinh bột, nhưng không có enzyme thuỷ phân cellulose."
  ],
@@ -139,9 +139,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -256,5 +256,23 @@
   "",
   "vi",
   "Cùng tạo nên từ glucose, nhưng mạch khác nhau nên tính chất khác nhau."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc mạch xoắn lại, rồi chạm vào tinh bột."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc tinh bột chuyển màu xanh tím."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Tìm enzyme trong cơ thể người."
  ]
 ]

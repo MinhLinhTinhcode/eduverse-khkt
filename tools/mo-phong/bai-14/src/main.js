@@ -1,5 +1,5 @@
 /* Giữ nguyên hình, màu, lời văn, giọng đọc và trình tự của tệp mẫu do giáo viên gửi; phần sửa thêm ghi ở PHIEN_BAN.md (2.18). */
-import { taiAm, veBai, nho, chua } from '../../chung/mau.js';
+import { taiAm, veBai, nho, chua, nhiemVu } from '../../chung/mau.js';
 import { ROWS, COLS, W, dong, xuyen } from './vatly.js';
 const THREE=window.THREE,{VOICE,WORDS}=taiAm();
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,TAU=2*PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -13,7 +13,7 @@ const PARTS=[['coil','coil','khung dây','/kɔɪl/'],['magnet','magnet','nam ch�
 /* ---------- Giọng đọc ---------- */
 const au=new Audio();let queue=[],after=null,tm=0;
 let dangDoc=false;function next(){clearTimeout(tm);const k=queue.shift();dangDoc=!!k;if(!k){$('sub').hidden=true;const f=after;after=null;f&&f();return}
- $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp)/.test(k);
+ $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp|nv\d)/.test(k);
  const wait=()=>{tm=setTimeout(next,1200+WORDS[k].length*45)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
  au.src=VOICE[k];au.play().catch(e=>{if(e.name!=='AbortError')wait()})}
 au.onended=()=>{tm=setTimeout(next,180)};
@@ -159,8 +159,8 @@ function go(n){S.step=n;name(null);tween=null;hush();setPlay(false);chrome();con
  if(n===0){S.th=-PI/4;s.innerHTML=head('When is the current zero?','Khi nào dòng điện bằng 0?')+'<div class="opts">'+['Khung vuông góc','Khung song song','Không khi nào'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
  if(n===1)S.sum?summary():obs();
  if(n===2){sen();say(['exp'])}
- if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá','Kéo tay quay màu cam, hoặc dùng thanh trượt.')+'<button class="go" id="play">Quay</button><label><span class="v">Góc</span><input type="range" id="ang" min="0" max="359"></label><label><span class="v">Tốc độ</span><input type="range" id="spd" min="1" max="4" value="'+S.f*4+'"></label>';
-  say(['kp']);$('play').onclick=()=>{ding(2);setPlay(!S.play);say([S.play?'quay':'dung'])};$('ang').value=Math.round(((S.th%TAU)+TAU)%TAU*180/PI)%360;$('ang').oninput=e=>{const a=e.target.value*PI/180;hush();setPlay(false);S.th=a};$('ang').onchange=noiGoc;$('spd').oninput=e=>{const f=S.f;S.f=e.target.value/4;graph(true);dirty=true;if(S.f!==f)say([S.f>f?'nhanh':'cham'])};setPlay(!calm)}}
+ if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá',NHV.chu())+'<button class="go" id="play">Quay</button><label><span class="v">Góc</span><input type="range" id="ang" min="0" max="359"></label><label><span class="v">Tốc độ</span><input type="range" id="spd" min="1" max="4" value="'+S.f*4+'"></label>';
+  say(NHV.doc());$('play').onclick=()=>{ding(2);setPlay(!S.play);say([S.play?'quay':'dung'])};$('ang').value=Math.round(((S.th%TAU)+TAU)%TAU*180/PI)%360;$('ang').oninput=e=>{const a=e.target.value*PI/180;hush();setPlay(false);S.th=a};$('ang').onchange=noiGoc;$('spd').oninput=e=>{const f=S.f;S.f=e.target.value/4;graph(true);dirty=true;if(S.f!==f)say([S.f>f?'nhanh':'cham'])};setPlay(!calm)}}
 /* dừng tay ở đâu thì thuyết minh vị trí đó */
 function noiGoc(){const d=((S.th/PI*180)%180+180)%180;say([d<8||d>172?'goc0':Math.abs(d-90)<8?'goc90':'dung'])}
 function obs(){const k=S.pos,par=k%2;S.ans=[-1,-1];$('scr').innerHTML='<div class="dots" role="img" aria-label="Vị trí '+(k+1)+' trên 4">'+[0,1,2,3].map(i=>'<i class="'+(i<k?'done':i===k?'on':'')+'"></i>').join('')+'</div>'+head(par?'Parallel':'Perpendicular',par?'Khung song song với đường sức':'Khung vuông góc với đường sức')+
@@ -187,5 +187,6 @@ $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();
 $('inf').onclick=()=>{hush();setPlay(false);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(au.src&&!au.ended&&(queue.length||after))au.play().catch(()=>{})});
 function start(d){if(d&&d.begun){Object.assign(S,d,{play:false});$('start').hidden=true}sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop);(document.fonts?document.fonts.load('900 40px Nunito').catch(()=>{}):Promise.resolve()).then(()=>{letters();dirty=true})}
+const NHV=nhiemVu([[()=>Math.abs(Math.sin(S.th))<.09&&!S.play,'Xoay khung tới lúc đèn tắt.'],[()=>Math.abs(Math.cos(S.th))<.09&&!S.play,'Xoay khung tới lúc đèn sáng nhất.'],[()=>S.play&&S.f>=.9,'Bấm quay, rồi cho khung quay thật nhanh.']],{mo:()=>S.step===3&&S.begun&&!intro,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{14:71});
-window.__d={cur,crosses,get tween(){return !!tween},S,G,C};
+window.__d={NHV,sel:()=>null,cur,crosses,get tween(){return !!tween},S,G,C};

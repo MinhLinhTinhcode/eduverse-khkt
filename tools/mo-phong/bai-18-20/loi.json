@@ -1,109 +1,109 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
   "Máy bay cần vật liệu vừa nhẹ, vừa bền."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Nhôm nguyên chất thì nhẹ, nhưng lại mềm."
+  "Nhôm nguyên chất thì nhẹ, nhưng tiếc là lại mềm."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
   "Vì vậy, người ta dùng hợp kim của nhôm."
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Hợp kim thường cứng hơn kim loại nguyên chất. Theo em, vì sao?"
+  "Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! Theo em, vì sao hợp kim thường cứng hơn kim loại nguyên chất?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Đây là nhôm nguyên chất, được phóng to rất nhiều lần. Em nhìn các nguyên tử nhé."
+  "Mình phóng to miếng nhôm lên rất nhiều lần nhé. Em nhìn các nguyên tử: chúng có giống nhau không?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Viên bi thép ấn xuống mặt nhôm. Em nhìn các lớp nguyên tử, rồi nhìn mặt nhôm."
+  "Viên bi thép ấn xuống! Em nhìn các lớp nguyên tử, rồi nhìn mặt nhôm nhé."
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Người ta thêm đồng và một số nguyên tố khác vào nhôm. Em nhìn các nguyên tử mới."
+  "Giờ mình thêm đồng và một số nguyên tố khác. Em tìm những nguyên tử mới xem!"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, hai viên bi ấn xuống với lực bằng nhau. Em so sánh hai bên nhé."
+  "So tài nào! Hai viên bi ấn xuống với lực bằng nhau. Bên nào lõm sâu hơn?"
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Đây là thép, một hợp kim rất quen thuộc. Em tìm các nguyên tử nhỏ màu đen."
+  "Đây là thép, một hợp kim rất quen thuộc. Em tìm những nguyên tử nhỏ xíu màu đen nhé."
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Trong kim loại nguyên chất, các lớp nguyên tử dễ trượt lên nhau. Trong hợp kim, các lớp khó trượt hơn, nên hợp kim thường cứng hơn."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Trong hợp kim, các nguyên tử có kích thước khác nhau làm các lớp khó trượt. Vì vậy, hợp kim thường cứng hơn kim loại nguyên chất."
  ],
  [
   "g0",
-  "mau",
+  "",
   "vi",
   "Trong nhôm nguyên chất, các nguyên tử giống nhau, xếp thành từng lớp đều đặn."
  ],
  [
   "g1",
-  "mau",
+  "",
   "vi",
   "Khi có lực ấn, các lớp trượt lên nhau. Mặt nhôm lõm xuống mà không vỡ. Đó là tính dẻo của kim loại."
  ],
  [
   "g2",
-  "mau",
+  "",
   "vi",
   "Người ta nấu chảy nhôm, rồi thêm đồng và một số nguyên tố khác. Hợp kim này gọi là đuy-ra. Nhôm là kim loại cơ bản."
  ],
  [
   "g3",
-  "mau",
+  "",
   "vi",
   "Lực ấn hai bên bằng nhau. Các nguyên tử to nhỏ khác nhau làm các lớp khó trượt. Vết lõm trên hợp kim nông hơn hẳn."
  ],
  [
   "g4",
-  "mau",
+  "",
   "vi",
   "Thép là hợp kim của sắt với carbon và một số nguyên tố khác. Nguyên tử carbon rất nhỏ, nằm trong khe giữa các nguyên tử sắt."
  ],
  [
   "g5",
-  "mau",
+  "",
   "vi",
   "Hợp kim này nhẹ gần như nhôm, nhưng bền và cứng hơn nhiều, nên được dùng để chế tạo máy bay."
  ],
@@ -199,9 +199,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -321,6 +321,24 @@
   "toan",
   "",
   "vi",
-  "Em nhìn tất cả các khối kim loại nhé."
+  "Cả ba khối kim loại đây rồi. Em so sánh thử nhé."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc các lớp nguyên tử nhôm trượt đi."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Tìm một nguyên tử đồng trong hợp kim."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Tìm nguyên tử carbon trong thép."
  ]
 ]

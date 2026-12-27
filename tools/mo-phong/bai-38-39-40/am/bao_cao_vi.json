@@ -1,0 +1,212 @@
+{
+ "i1": {
+  "doc": "Tóc của em được làm từ gì? Từ một loại prô tê in tên là kê ra tin đấy!",
+  "nghe_lai": "tóc của em được làm từ gì từ một loại prote in tên là ke tin đấy",
+  "khop": 0.98
+ },
+ "i2": {
+  "doc": "Tế bào tạo ra prô tê in theo thông tin di truyền trong nhân.",
+  "nghe_lai": "tế bào tạo ra prote in theo thông tin di chuyển trong nhân",
+  "khop": 0.96
+ },
+ "i3": {
+  "doc": "Thông tin ấy nằm trên gen, một đoạn của phân tử đê en a.",
+  "nghe_lai": "thông tin ấy nằm trên gen một đoạn của phân tử dna",
+  "khop": 0.97
+ },
+ "pred": {
+  "doc": "Gen nằm trong nhân, còn prô tê in lại được tổng hợp ở ri bô xôm, tận bên ngoài nhân. Theo em, thông tin đi ra ngoài bằng cách nào?",
+  "nghe_lai": "gen nằm trong nhân còn prote in lại được tổng hợp ở riboxm tận bên ngoài nhân theo em thông tin đi ra ngoài bằng cách nào",
+  "khop": 0.99
+ },
+ "o0": {
+  "doc": "Đây là phân tử đê en a. Đoạn màu vàng kia có gì đặc biệt nhỉ?",
+  "nghe_lai": "đây là phân tử dna đoạn màu vàng kia có gì đặc biệt nhé",
+  "khop": 0.95
+ },
+ "o1": {
+  "doc": "A rờ en a pô li mê ra bắt đầu làm việc! Nó tách hai mạch đê en a và tổng hợp phân tử em a rờ en a. Em đếm số mạch, và xem các nu clê ô tít liên kết với nhau thế nào.",
+  "nghe_lai": "a dnapoli bắt đầu làm việc nó tách hai mạch dna và tổng hợp phân tử mar em đếm số mạch và xem các nu letit liên kết với nhau thế nào",
+  "khop": 0.93
+ },
+ "o2": {
+  "doc": "em a rờ en a đi tới lỗ trên màng nhân rồi! Em xem nhé: phân tử nào đi ra, phân tử nào ở lại?",
+  "nghe_lai": "a r a đi tới lỗ trên màng nhân rồi em xem nhá phân tử nào đi ra phân tử nào ở lại",
+  "khop": 0.94
+ },
+ "o3": {
+  "doc": "Dịch mã bắt đầu ở ri bô xôm! Em đếm xem mỗi cô đon gồm mấy nu clê ô tít, và tê a rờ en a mang gì tới.",
+  "nghe_lai": "dịch mã bắt đầu ở ri bo som em đếm xem mỗi côn gồm mấy nu letit và tia ena mang gì tới",
+  "khop": 0.94
+ },
+ "o4": {
+  "doc": "Chuỗi pô li pép tít đang dài ra. Em nhìn xem, hình dạng của nó thay đổi thế nào?",
+  "nghe_lai": "chuỗi poly peptit đang dài ra em nhìn xem hình dạng của nó thay đổi thế nào",
+  "khop": 1.0
+ },
+ "sum": {
+  "doc": "Phiên mã là quá trình tổng hợp a rờ en a dựa trên gen. Dịch mã là quá trình tổng hợp chuỗi pô li pép tít dựa trên em a rờ en a.",
+  "nghe_lai": "phiên mã là quá trình tổng hợp a ea dựa trên gen dịch mã là quá trình tổng hợp chuỗi poly pepit dựa trên marna",
+  "khop": 0.96
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0
+ },
+ "fin": {
+  "doc": "Gen được phiên mã thành em a rờ en a. em a rờ en a được dịch mã thành chuỗi pô li pép tít, tạo nên prô tê in.",
+  "nghe_lai": "gen được phiên mã thành marna được dịch mã thành chuỗi poly peptit tạo nên protein",
+  "khop": 0.92
+ },
+ "g0": {
+  "doc": "Gen là một đoạn của phân tử đê en a, mang thông tin di truyền. Trong hình, gen là đoạn màu vàng.",
+  "nghe_lai": "gen là một đoạn của phân tử dna mang thông tin di truyền trong hình gen là đoạn màu vàng",
+  "khop": 0.99
+ },
+ "g1": {
+  "doc": "A rờ en a pô li mê ra tách hai mạch đê en a, dùng một mạch làm khuôn để tổng hợp em a rờ en a. Các nu clê ô tít liên kết theo nguyên tắc bổ sung. Đây là phiên mã.",
+  "nghe_lai": "a polymer tách hai mạch dna dùng một mạch làm khuôn để tổng hợp marna các nu letit liên kết theo nguyên tắc bổ sung đây là phiên mã",
+  "khop": 0.94
+ },
+ "g2": {
+  "doc": "em a rờ en a đi ra tế bào chất, nơi có ri bô xôm. đê en a ở lại trong nhân.",
+  "nghe_lai": "em a r a đi ra tế bào chất nơi có riboxom d a ở lại trong nhân",
+  "khop": 0.94
+ },
+ "g3": {
+  "doc": "Mỗi bộ ba nu clê ô tít liền kề trên em a rờ en a là một cô đon. tê a rờ en a mang a mi nô a xít tương ứng tới. Các a mi nô a xít nối nhau thành chuỗi pô li pép tít. Đây là dịch mã.",
+  "nghe_lai": "mỗi bộ ba nu letit liền kề trên marna là một coon eng aminoxit tương ứng tới các aminoxit nối nhau thành chuỗi poly petit đây là dịch mã",
+  "khop": 0.92
+ },
+ "g4": {
+  "doc": "Gặp cô đon kết thúc, chuỗi pô li pép tít rời ra, rồi cuộn xoắn thành prô tê in. Ví dụ, kê ra tin cấu tạo nên tóc.",
+  "nghe_lai": "gặp côn kết thúc chuỗi poly peptit rời cuộn xoắn thành protein ví dụ kê ra tin cấu tạo nên tóc",
+  "khop": 0.95
+ },
+ "g5": {
+  "doc": "Như vậy, gen quy định em a rờ en a, em a rờ en a quy định prô tê in, và prô tê in biểu hiện thành tính trạng.",
+  "nghe_lai": "như vậy gen quy định marna quy định protein và protein biểu hiện thành tính tràng",
+  "khop": 0.92
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Gen là một đoạn của phân tử đê en a.",
+  "nghe_lai": "gen là một đoạn của phân tử dna",
+  "khop": 0.96
+ },
+ "y10": {
+  "doc": "A rờ en a chỉ có một mạch.",
+  "nghe_lai": "a giờ ena chỉ có một mạch",
+  "khop": 1.0
+ },
+ "y11": {
+  "doc": "A rờ en a không có tê. A liên kết với u.",
+  "nghe_lai": "a giờ a không có tề a liên kết với u",
+  "khop": 0.96
+ },
+ "y20": {
+  "doc": "em a rờ en a truyền đạt thông tin di truyền.",
+  "nghe_lai": "a giờ a truyền đạt thông tin di chuyển",
+  "khop": 0.87
+ },
+ "y21": {
+  "doc": "Đê en a nằm trong nhân tế bào.",
+  "nghe_lai": "dna nằm trong nhân tế bào",
+  "khop": 0.95
+ },
+ "y30": {
+  "doc": "Cô đon là bộ ba nu clê ô tít liền kề trên em a rờ en a.",
+  "nghe_lai": "coon là bộ ba nu letit liền kề trên a rna",
+  "khop": 0.9
+ },
+ "y31": {
+  "doc": "tê a rờ en a vận chuyển a mi nô a xít tương ứng.",
+  "nghe_lai": "tia vận chuyển amino axit tương ứng",
+  "khop": 0.89
+ },
+ "y40": {
+  "doc": "Phần cuộn xoắn là kiến thức mở rộng.",
+  "nghe_lai": "phần cuộn xoắn là kiến thức mở rộng",
+  "khop": 1.0
+ },
+ "h00": {
+  "doc": "Em nhìn đoạn màu vàng, nó nằm trên phân tử nào?",
+  "nghe_lai": "em nhìn đoạn màu vàng nó nằm trên phân tử nào",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "Em đếm số sợi màu đỏ.",
+  "nghe_lai": "em đếm số sợi màu đỏ",
+  "khop": 1.0
+ },
+ "h11": {
+  "doc": "Em tìm chữ A ở mạch dưới, rồi nhìn chữ ngay trên nó.",
+  "nghe_lai": "em tìm chữ a ở mạch dưới rồi nhìn chữ ngay trên nó",
+  "khop": 1.0
+ },
+ "h20": {
+  "doc": "Em nhìn sợi màu đỏ đang nằm ở đâu.",
+  "nghe_lai": "em nhìn sợi màu đỏ đang nằm ở đâu",
+  "khop": 1.0
+ },
+ "h21": {
+  "doc": "Em nhìn sợi màu vàng đang nằm ở đâu.",
+  "nghe_lai": "em nhìn sợi màu vàng đang nằm ở đâu",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Em đếm số nu clê ô tít trong ô màu vàng.",
+  "nghe_lai": "em đếm số nu letit trong ô màu vàng",
+  "khop": 0.96
+ },
+ "h31": {
+  "doc": "Em nhìn quả cầu gắn trên đầu mỗi tê a rờ en a.",
+  "nghe_lai": "em nhìn quả cầu gắn trên đầu mỗi tia",
+  "khop": 0.89
+ },
+ "h40": {
+  "doc": "Em so hình dạng lúc đầu và lúc sau.",
+  "nghe_lai": "em so hình dạng lúc đầu và lúc sau",
+  "khop": 1.0
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. A trên mạch khuôn liên kết với gì?",
+  "nghe_lai": "câu tiếp theo trên mạch khuôn liên kết với gì",
+  "khop": 0.99
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. đê en a ở đâu?",
+  "nghe_lai": "câu tiếp theo dna ở đâu",
+  "khop": 0.95
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. Mỗi cô đon mã hoá cho cái gì?",
+  "nghe_lai": "câu tiếp theo mỗi côn mã hóa cho cái gì",
+  "khop": 0.97
+ },
+ "toan": {
+  "doc": "Đây là cả tế bào. Nhân ở bên trái, tế bào chất ở bên phải.",
+  "nghe_lai": "đây là cả tế bào nhân ở bên trái tế bào chất ở bên phải",
+  "khop": 1.0
+ },
+ "nv0": {
+  "doc": "Tìm gen trên phân tử đê en a.",
+  "nghe_lai": "tìm gen trên phân tử dna",
+  "khop": 0.95
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc em a rờ en a ra khỏi nhân.",
+  "nghe_lai": "kéo tới lúc em a d a ra khỏi nhân",
+  "khop": 0.94
+ },
+ "nv2": {
+  "doc": "Tìm một a mi nô a xít.",
+  "nghe_lai": "tìm một ami no axit",
+  "khop": 1.0
+ }
+}

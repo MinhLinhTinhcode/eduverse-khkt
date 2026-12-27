@@ -118,5 +118,5 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | three.js r170 — dùng chung (tệp mẫu dùng 0.188) | https://threejs.org | MIT |
 | Hình dạng ethylene, ethylic alcohol, acetic acid, nước, oxygen, glucose | RDKit — https://www.rdkit.org | BSD 3 điều khoản |
 | Giọng tiếng Anh – Anh, cả Bài 42 và lời khen chung | Kokoro-82M v1.0, giọng bf_emma — https://huggingface.co/hexgrad/Kokoro-82M | Apache 2.0 |
-| Giọng tiếng Việt: câu có sẵn trong tệp mẫu (giữ nguyên) và câu thu thêm | Supertonic 3, giọng nữ đầu tiên — https://github.com/supertone-inc/supertonic | Mã MIT; mô hình OpenRAIL-M |
+| Giọng tiếng Việt: thu lại toàn bộ ở bản 2.20 | Supertonic 3, giọng nữ thứ ba (F3) — https://github.com/supertone-inc/supertonic | Mã MIT; mô hình OpenRAIL-M |
 | Phông Nunito; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |

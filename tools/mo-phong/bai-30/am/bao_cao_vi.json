@@ -1,0 +1,177 @@
+{
+ "i1": {
+  "doc": "Trong mỗi hạt gạo có rất nhiều tinh bột.",
+  "nghe_lai": "trong mỗi hạt gạo có rất nhiều tinh bột",
+  "khop": 1.0
+ },
+ "i2": {
+  "doc": "Chiếc nón lá làm từ lá cây, lại chứa nhiều xen lu lốt.",
+  "nghe_lai": "chiếc nón lá làm từ lá cây lại chứa nhiều sen lu lốt",
+  "khop": 1.0
+ },
+ "i3": {
+  "doc": "Vậy mà cả hai chất đều được xây từ glu cốt!",
+  "nghe_lai": "vậy mà cả hai chất đều được xây từ glu cốt",
+  "khop": 1.0
+ },
+ "pred": {
+  "doc": "Cơm và giấy đều xây từ glu cốt. Thế mà ta ăn được cơm, còn giấy thì không tiêu hoá nổi! Theo em, vì sao?",
+  "nghe_lai": "cơm và giấy đều xây từ glu cốt thế mà ta ăn được cơm còn giấy thì không tiêu hóa nổi theo em vì sao",
+  "khop": 1.0
+ },
+ "o0": {
+  "doc": "Đây là các đơn vị glu cốt. Em so hai hàng nhé: chúng có khác gì nhau không?",
+  "nghe_lai": "đây là các đơn vị glos em so hai hàng nhá chúng có khác gì nhau không",
+  "khop": 0.94
+ },
+ "o1": {
+  "doc": "Các glu cốt nắm tay nhau, nối thành mạch! Em nhìn những phân tử nước tách ra kìa.",
+  "nghe_lai": "các gu cốt nắm tay nhau nối thành mạch em nhìn những phân tử nước tách ra kìa",
+  "khop": 0.99
+ },
+ "o2": {
+  "doc": "Từ đây, hai mạch bắt đầu khác nhau. Em nhìn xem, mạch nào xoắn, mạch nào thẳng?",
+  "nghe_lai": "từ đây hai mạch bắt đầu khác nhau em nhìn xem mạch nào xoắn mạch nào thắng",
+  "khop": 1.0
+ },
+ "o3": {
+  "doc": "Nhỏ vài giọt ai ô đin nào! Em đoán xem, hàng nào sẽ đổi màu?",
+  "nghe_lai": "nhỏ vài giọt ioin nào em đoán xem hàng nào sẽ đổi màu",
+  "khop": 0.98
+ },
+ "o4": {
+  "doc": "En zim trong cơ thể người đến rồi! Em xem nó xử lí được chất nào.",
+  "nghe_lai": "enzim trong cơ thể người đến rồi em xem nó xử lý được chất nào",
+  "khop": 1.0
+ },
+ "sum": {
+  "doc": "Tinh bột bị thuỷ phân thành glu cốt nhờ en zim trong cơ thể người. Cơ thể người không có en zim thuỷ phân xen lu lốt.",
+  "nghe_lai": "tinh bột bị thủy phần thành lưu cốt nhờ enzim trong cơ thể người cơ thể người không có enzim thủy phân xen lu lot",
+  "khop": 0.99
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0
+ },
+ "fin": {
+  "doc": "Tinh bột và xen lu lốt đều tạo từ glu cốt. Cơ thể người có en zim thuỷ phân tinh bột, nhưng không có en zim thuỷ phân xen lu lốt.",
+  "nghe_lai": "tinh bột và sen lu lốt đều tạo từ glu cốt cơ thể người có enzim thủy phân tinh bột nhưng không có enzim thủy phân sen lu lốt",
+  "khop": 1.0
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Đều xây từ glu cốt.",
+  "nghe_lai": "đều xây từ glot",
+  "khop": 0.92
+ },
+ "y10": {
+  "doc": "Mỗi chỗ nối tách ra một phân tử nước.",
+  "nghe_lai": "mỗi chỗ nối tách ra một phân tử nước",
+  "khop": 1.0
+ },
+ "y20": {
+  "doc": "Mạch tinh bột xoắn như lò xo.",
+  "nghe_lai": "mạch tinh bột xoắn như lò xo",
+  "khop": 1.0
+ },
+ "y21": {
+  "doc": "Các mạch thẳng nằm sát nhau nên rất bền.",
+  "nghe_lai": "các mạch thẳng nằm sát nhau nên rất bền",
+  "khop": 1.0
+ },
+ "y30": {
+  "doc": "Ai ô đin chui vào lòng xoắn của tinh bột.",
+  "nghe_lai": "ion chui vào lòng xoắn của tinh bột",
+  "khop": 0.95
+ },
+ "y40": {
+  "doc": "Cơ thể người chỉ có en zim thuỷ phân tinh bột.",
+  "nghe_lai": "cơ thể người chỉ có enzim thủy phân tinh bột",
+  "khop": 1.0
+ },
+ "h00": {
+  "doc": "So hai hàng, hình và màu có khác không?",
+  "nghe_lai": "so hai hàng hình và màu có khác không",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "Em dò từ glu cốt đầu đến glu cốt cuối.",
+  "nghe_lai": "em dò từ gu cốt đầu đến gu cốt cuối",
+  "khop": 0.96
+ },
+ "h20": {
+  "doc": "Em nhìn hàng nào giống lò xo.",
+  "nghe_lai": "em nhìn hàng nào giống lò xo",
+  "khop": 1.0
+ },
+ "h21": {
+  "doc": "Em xoay mô hình để nhìn các mạch xen lu lốt.",
+  "nghe_lai": "em xoay mô hình để nhìn các mạch sen lu lốt",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Em nhìn màu của từng hàng.",
+  "nghe_lai": "em nhìn màu của từng hàng",
+  "khop": 1.0
+ },
+ "h40": {
+  "doc": "Em nhìn hàng nào có glu cốt rời ra.",
+  "nghe_lai": "em nhìn hàng nào có glo rời ra",
+  "khop": 0.94
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. xen lu lốt xếp thế nào?",
+  "nghe_lai": "câu tiếp theo sen lu lốt xếp thế nào",
+  "khop": 1.0
+ },
+ "g0": {
+  "doc": "Tinh bột và xen lu lốt đều được tạo nên từ các đơn vị glu cốt.",
+  "nghe_lai": "tinh bột và sen lu lốt đều được tạo nên từ các đơn vị glot",
+  "khop": 0.98
+ },
+ "g1": {
+  "doc": "Các glu cốt nối với nhau thành mạch dài.",
+  "nghe_lai": "các gu cốt nối với nhau thành mạch dài",
+  "khop": 0.98
+ },
+ "g2": {
+  "doc": "Mạch tinh bột xoắn lại. Mạch xen lu lốt thẳng, xếp thành bó.",
+  "nghe_lai": "mạch tinh bột xoắn lại mạch sen lu lốt thẳng xếp thành bó",
+  "khop": 1.0
+ },
+ "g3": {
+  "doc": "Nhỏ ai ô đin. Chỉ tinh bột chuyển sang màu xanh tím.",
+  "nghe_lai": "nhỏ io đin chỉ tinh bột chuyển sang màu xanh tím",
+  "khop": 0.99
+ },
+ "g4": {
+  "doc": "Thêm en zim vào. Trong cơ thể người, en zim chỉ thuỷ phân tinh bột thành glu cốt.",
+  "nghe_lai": "thêm enzim vào trong cơ thể người enzim chỉ thủy phân tinh bột thành glu cốt",
+  "khop": 1.0
+ },
+ "gx": {
+  "doc": "Cùng tạo nên từ glu cốt, nhưng mạch khác nhau nên tính chất khác nhau.",
+  "nghe_lai": "cùng tạo nên từ gu cốt nhưng mạch khác nhau nên tính chất khác nhau",
+  "khop": 0.99
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc mạch xoắn lại, rồi chạm vào tinh bột.",
+  "nghe_lai": "kéo tới lúc mạch xoắn lại rồi chạm vào tinh bột",
+  "khop": 1.0
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc tinh bột chuyển màu xanh tím.",
+  "nghe_lai": "kéo tới lúc tinh bột chuyển màu xanh tím",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Tìm en zim trong cơ thể người.",
+  "nghe_lai": "tìm enzim trong cơ thể người",
+  "khop": 1.0
+ }
+}

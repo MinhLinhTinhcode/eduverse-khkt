@@ -1,109 +1,109 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
   "Quả trứng gà lúc đầu chỉ chứa một tế bào hợp tử."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Vậy mà gà con nở ra có hàng tỉ tế bào."
+  "Vậy mà gà con nở ra có tới hàng tỉ tế bào!"
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
-  "Đó là nhờ tế bào biết phân chia."
+  "Bí quyết là đây: tế bào biết phân chia."
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Khi một tế bào phân chia, nhiễm sắc thể được chia cho tế bào con như thế nào?"
+  "Khi một tế bào phân chia, các nhiễm sắc thể phải được chia cho tế bào con. Theo em, chia thế nào?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Đây là một tế bào mẹ. Em đếm các nhiễm sắc thể trong nhân nhé."
+  "Đây là một tế bào mẹ. Em đếm thử xem, trong nhân có mấy nhiễm sắc thể?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Tế bào chuẩn bị phân chia. Em nhìn từng nhiễm sắc thể, rồi xem chúng xếp ở đâu."
+  "Tế bào chuẩn bị phân chia rồi! Em nhìn từng nhiễm sắc thể, rồi xem chúng xếp ở đâu."
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Các nhiễm sắc thể đi về hai phía. Em đếm số tế bào, và số nhiễm sắc thể."
+  "Các nhiễm sắc thể đi về hai phía. Tách đôi rồi! Em đếm số tế bào, và số nhiễm sắc thể nhé."
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Đây là một tế bào khác, tham gia tạo giao tử. Em nhìn xem, lần này cái gì tách nhau ra."
+  "Đây là một tế bào khác, tham gia tạo giao tử. Em nhìn kĩ nhé: lần này, cái gì tách nhau ra?"
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Hai tế bào này phân chia thêm một lần nữa. Em đếm số tế bào, và số nhiễm sắc thể."
+  "Chưa hết đâu! Hai tế bào này còn phân chia thêm một lần nữa. Em đếm lại số tế bào, và số nhiễm sắc thể nhé."
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
  ],
  [
   "g0",
-  "mau",
+  "",
   "vi",
   "Tế bào mẹ này có bốn nhiễm sắc thể, xếp thành hai cặp tương đồng."
  ],
  [
   "g1",
-  "mau",
+  "",
   "vi",
   "Trước khi phân chia, mỗi nhiễm sắc thể nhân đôi, thành nhiễm sắc thể kép. Ở kì đầu, chúng co ngắn lại. Ở kì giữa, chúng xếp thành một hàng ở giữa tế bào."
  ],
  [
   "g2",
-  "mau",
+  "",
   "vi",
   "Ở kì sau, hai chromatid tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân."
  ],
  [
   "g3",
-  "mau",
+  "",
   "vi",
   "Giảm phân diễn ra ở tế bào tham gia sinh sản hữu tính. Nhiễm sắc thể cũng nhân đôi một lần. Lần phân chia thứ nhất, hai nhiễm sắc thể của mỗi cặp tương đồng tách nhau ra."
  ],
  [
   "g4",
-  "mau",
+  "",
   "vi",
   "Lần phân chia thứ hai, các chromatid tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
  ],
  [
   "g5",
-  "mau",
+  "",
   "vi",
   "Nguyên phân giúp cơ thể lớn lên. Giảm phân tạo ra giao tử."
  ],
@@ -181,9 +181,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -303,6 +303,24 @@
   "toan",
   "",
   "vi",
-  "Em so sánh nguyên phân và giảm phân nhé."
+  "Hai cách phân chia đứng cạnh nhau. Em so sánh thử nhé."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc nhiễm sắc thể xếp thành một hàng."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc nguyên phân xong."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc có bốn tế bào con."
  ]
 ]

@@ -1,109 +1,109 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
-  "Protein cấu tạo nên tóc của em. Tóc được làm từ protein keratin."
+  "Tóc của em được làm từ gì? Từ một loại protein tên là keratin đấy!"
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
   "Tế bào tạo ra protein theo thông tin di truyền trong nhân."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
   "Thông tin ấy nằm trên gene, một đoạn của phân tử DNA."
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Gene nằm trong nhân, còn protein được tổng hợp ở ribosome ngoài nhân. Theo em, thông tin đi ra ngoài bằng cách nào?"
+  "Gene nằm trong nhân, còn protein lại được tổng hợp ở ribosome, tận bên ngoài nhân. Theo em, thông tin đi ra ngoài bằng cách nào?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Đây là phân tử DNA. Em nhìn đoạn màu vàng nhé."
+  "Đây là phân tử DNA. Đoạn màu vàng kia có gì đặc biệt nhỉ?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "RNA polymerase tách hai mạch DNA và tổng hợp phân tử mRNA. Em đếm số mạch, và xem các nucleotide liên kết với nhau thế nào."
+  "RNA polymerase bắt đầu làm việc! Nó tách hai mạch DNA và tổng hợp phân tử mRNA. Em đếm số mạch, và xem các nucleotide liên kết với nhau thế nào."
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "mRNA đi tới lỗ trên màng nhân. Em xem phân tử nào đi ra, phân tử nào ở lại."
+  "mRNA đi tới lỗ trên màng nhân rồi! Em xem nhé: phân tử nào đi ra, phân tử nào ở lại?"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Quá trình dịch mã đang diễn ra ở ribosome. Em xem mỗi codon gồm mấy nucleotide, và tRNA mang gì tới."
+  "Dịch mã bắt đầu ở ribosome! Em đếm xem mỗi codon gồm mấy nucleotide, và tRNA mang gì tới."
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Chuỗi polypeptide dài thêm. Em nhìn hình dạng của chuỗi thay đổi thế nào."
+  "Chuỗi polypeptide đang dài ra. Em nhìn xem, hình dạng của nó thay đổi thế nào?"
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Phiên mã là quá trình tổng hợp RNA dựa trên gene. Dịch mã là quá trình tổng hợp chuỗi polypeptide dựa trên mRNA."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Gene được phiên mã thành mRNA. mRNA được dịch mã thành chuỗi polypeptide, tạo nên protein."
  ],
  [
   "g0",
-  "mau",
+  "",
   "vi",
   "Gene là một đoạn của phân tử DNA, mang thông tin di truyền. Trong hình, gene là đoạn màu vàng."
  ],
  [
   "g1",
-  "mau",
+  "",
   "vi",
   "RNA polymerase tách hai mạch DNA, dùng một mạch làm khuôn để tổng hợp mRNA. Các nucleotide liên kết theo nguyên tắc bổ sung. Đây là phiên mã."
  ],
  [
   "g2",
-  "mau",
+  "",
   "vi",
   "mRNA đi ra tế bào chất, nơi có ribosome. DNA ở lại trong nhân."
  ],
  [
   "g3",
-  "mau",
+  "",
   "vi",
   "Mỗi bộ ba nucleotide liền kề trên mRNA là một codon. tRNA mang amino acid tương ứng tới. Các amino acid nối nhau thành chuỗi polypeptide. Đây là dịch mã."
  ],
  [
   "g4",
-  "mau",
+  "",
   "vi",
   "Gặp codon kết thúc, chuỗi polypeptide rời ra, rồi cuộn xoắn thành protein. Ví dụ, keratin cấu tạo nên tóc."
  ],
  [
   "g5",
-  "mau",
+  "",
   "vi",
   "Như vậy, gene quy định mRNA, mRNA quy định protein, và protein biểu hiện thành tính trạng."
  ],
@@ -193,9 +193,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -316,5 +316,23 @@
   "",
   "vi",
   "Đây là cả tế bào. Nhân ở bên trái, tế bào chất ở bên phải."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Tìm gene trên phân tử DNA."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc mRNA ra khỏi nhân."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Tìm một amino acid."
  ]
 ]

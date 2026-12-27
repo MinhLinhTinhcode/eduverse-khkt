@@ -1,5 +1,5 @@
 /* Giữ nguyên hình, màu, lời văn, giọng đọc và trình tự của tệp mẫu do giáo viên gửi; phần sửa thêm ghi ở PHIEN_BAN.md (2.19). */
-import { taiAm, veBai, nhay, nho, chua, thanh, anhThay, tranh } from '../../chung/mau.js';
+import { taiAm, veBai, nhay, nho, chua, thanh, anhThay, tranh, nhiemVu } from '../../chung/mau.js';
 const THREE=window.THREE,{VOICE,WORDS}=taiAm();
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
 /* p: 0 DNA duỗi · 1 quấn histone · 2 sợi nhiễm sắc · 3 nhiễm sắc thể. e: 0 đơn, 1 kép */
@@ -124,7 +124,7 @@ function label(){if(!sel)return;if(!avail().includes(sel)){name(null);return}con
 /* ---------- Giọng đọc và phụ đề ---------- */
 const au=new Audio();let queue=[],after=null,tm=0;
 let dangDoc=false;function next(){clearTimeout(tm);const k=queue.shift();dangDoc=!!k;if(!k){$('sub').hidden=true;const f=after;after=null;f&&f();return}
- $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
+ $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp|nv\d)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
  au.src=VOICE[k];au.play().catch(e=>{if(e.name!=='AbortError')wait()})}
 au.onended=()=>{tm=setTimeout(next,220)};
 function hush(){dangDoc=false;clearTimeout(tm);au.pause();queue=[];after=null;$('sub').hidden=true}
@@ -165,8 +165,8 @@ function go(n){stopPlay();S.step=n;name(null);tween=null;hush();chrome();const s
  if(n===0){S.e=S.dup=0;to([{p:0,d:1.6}]);s.innerHTML=head('How does long DNA fit in a tiny nucleus?','DNA rất dài nằm gọn trong nhân rất nhỏ bằng cách nào?')+'<div class="opts">'+['Bị cắt ngắn','Cuộn xoắn lại','Tự co lại'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
  if(n===1)S.sum?summary():obs();
  if(n===2){sen();if(S.order.length<5)say(['exp'])}
- if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá','Kéo thanh Duỗi – Cuộn, hoặc chạm vào mô hình.')+'<div class="opts"><button class="o" id="tg" aria-pressed="'+S.gene+'">Tô sáng gene</button><button class="o" id="td" aria-pressed="'+!!S.dup+'">Nhân đôi DNA</button></div><button class="go" id="pl">Cuộn từ đầu</button>';
-  say(['kp']);$('tg').onclick=()=>{S.gene=!S.gene;$('tg').setAttribute('aria-pressed',S.gene);ding(2);dirty=true;if(!playing)say([S.gene?'gen1':'gen0'])};$('td').onclick=()=>{const v=S.dup?0:1;$('td').setAttribute('aria-pressed',!!v);ding(2);dupTo(v);say([v?'doi1':'doi0'])};$('pl').onclick=()=>playing?stopPlay():startPlay();
+ if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá',NHV.chu())+'<div class="opts"><button class="o" id="tg" aria-pressed="'+S.gene+'">Tô sáng gene</button><button class="o" id="td" aria-pressed="'+!!S.dup+'">Nhân đôi DNA</button></div><button class="go" id="pl">Cuộn từ đầu</button>';
+  say(NHV.doc());$('tg').onclick=()=>{S.gene=!S.gene;$('tg').setAttribute('aria-pressed',S.gene);ding(2);dirty=true;if(!playing)say([S.gene?'gen1':'gen0'])};$('td').onclick=()=>{const v=S.dup?0:1;$('td').setAttribute('aria-pressed',!!v);ding(2);dupTo(v);say([v?'doi1':'doi0'])};$('pl').onclick=()=>playing?stopPlay():startPlay();
   goal=null;const P=Math.round(S.p);if(Math.abs(S.p-P)>.01||Math.abs(S.e-S.dup)>.01)to([{p:P,e:S.dup,d:.9}])}}
 const HINT=[['Em nhìn thước Độ dài: đang đầy hay ngắn?'],['So thước Độ dài với lúc trước nhé.','Em dò theo sợi: có chỗ nào hở không?'],['So thước Độ dài với lúc trước nhé.','Kéo thanh Duỗi thử xem, sợi có rời ra không?'],['Thước Độ dài còn lại bao nhiêu?','Kéo thanh Duỗi thử xem, sợi có rời ra không?'],['Kéo thanh Duỗi rồi đếm số sợi nhé.']],YES=[['Sợi đang duỗi thẳng.'],['Sợi quấn vào hạt nên ngắn lại.','DNA vẫn là một sợi liền.'],['Chuỗi hạt cuộn lại thành sợi dày.','DNA vẫn là một sợi liền.'],['Cuộn thêm nhiều mức nên rất gọn.','DNA vẫn là một sợi liền.'],['Mỗi chromatid có một phân tử DNA.']];
 function obs(){const k=S.pos;S.ans=[-1,-1];const q=k===4?[['Có mấy phân tử DNA?',['1','2'],1]]:[['Sợi trông thế nào?',['Mảnh và dài','Dày, ngắn hơn'],k?1:0],...(k?[['DNA có bị đứt không?',['Vẫn liền','Bị đứt'],0]]:[])];S.q=q.map(x=>x[2]);
@@ -191,5 +191,6 @@ const sicon=()=>{$('snd').setAttribute('aria-pressed',S.sound);$('snd').innerHTM
 $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();clearTimeout(tm);tm=setTimeout(next,1500)}};$('cc').onclick=()=>{S.cc=!S.cc;$('cc').setAttribute('aria-pressed',S.cc);if(!S.cc)$('sub').hidden=true};
 $('inf').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else S.p=1.0;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
+const gan=r=>Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(1),'Kéo tới lúc DNA quấn quanh hạt histone.'],[()=>gan(3),'Cuộn sợi thật gọn thành nhiễm sắc thể.'],[()=>S.dup&&S.e>.9&&gan(3),'Làm ra nhiễm sắc thể có hai chromatid.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{42:181});
-window.__d={nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,U,at,frame:(p,e=0)=>{tween=null;S.p=p;S.e=e;dirty=true}};
+window.__d={NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,U,at,frame:(p,e=0)=>{tween=null;S.p=p;S.e=e;dirty=true}};

@@ -1,0 +1,227 @@
+{
+ "i1": {
+  "doc": "Đây là một tế bào.",
+  "nghe_lai": "đây là một tế bào",
+  "khop": 1.0
+ },
+ "i2": {
+  "doc": "Bên trong có nhân tế bào, nhỏ xíu.",
+  "nghe_lai": "bên trong có nhân tế bào nhỏ xíu",
+  "khop": 1.0
+ },
+ "i3": {
+  "doc": "Trong nhân có các nhiễm sắc thể.",
+  "nghe_lai": "trong nhân có các nhiễm sắc thể",
+  "khop": 1.0
+ },
+ "i4": {
+  "doc": "Duỗi nhiễm sắc thể ra, ta gặp sợi đê en a!",
+  "nghe_lai": "rỗi nhiễm sắc thể già ta gặp sợi dna",
+  "khop": 0.95
+ },
+ "pred": {
+  "doc": "Tổng chiều dài đê en a trong nhân lên tới hàng mét, còn nhân tế bào thì bé tí! Theo em, đê en a nằm gọn bằng cách nào?",
+  "nghe_lai": "tổng chiều dài dna trong nhân lên tới hàng mét còn nhân tế bào thì bé tí theo em dna nằm gọn bằng cách nào",
+  "khop": 0.98
+ },
+ "o0": {
+  "doc": "Đây là sợi đê en a đang duỗi thẳng. Em nhìn độ dày của sợi, rồi nhìn thước đo nhé.",
+  "nghe_lai": "đây là sợi dna đang ruỗi thẳng em nhìn độ dày của sợi rồi nhìn thước đo",
+  "khop": 0.96
+ },
+ "o1": {
+  "doc": "Những hạt tròn là prô tê in hít tôn. Trông có giống chuỗi ngọc không? Em nhìn thước đo nữa nhé.",
+  "nghe_lai": "những hạt tròn là prote inton trông có giống chuối ngọc không em nhìn thước đo nữa nhé",
+  "khop": 0.98
+ },
+ "o2": {
+  "doc": "Chuỗi hạt vừa cuộn lại! Em xem, thước đo thay đổi thế nào?",
+  "nghe_lai": "chuối hạt vừa cuộn lại em xem thước đo thay đổi thế nào",
+  "khop": 1.0
+ },
+ "o3": {
+  "doc": "Cuộn nữa, cuộn nữa! Sợi cuộn xoắn thêm nhiều mức. Đố em tìm được đoạn gen màu vàng!",
+  "nghe_lai": "cuộn nữa cuộn nữa sợi cuộn xoắn thêm nhiều mức đố em tìm được được đoạn gen màu vàng",
+  "khop": 0.97
+ },
+ "o4": {
+  "doc": "Sợi duỗi ra, đê en a nhân đôi, rồi cả hai cùng cuộn lại. Em đếm số phân tử đê en a nhé.",
+  "nghe_lai": "sợi ruỗi ra dna nhân đôi rồi cả hai cùng cuộn lại em đếm số phân tử dna nhé",
+  "khop": 0.97
+ },
+ "sum": {
+  "doc": "Đê en a không hề bị cắt. đê en a liên kết với prô tê in hít tôn tạo thành sợi nhiễm sắc, rồi cuộn xoắn qua nhiều mức.",
+  "nghe_lai": "dna không hề bị cắt dna liên kết với protein hydon tạo thành sợi nhiễm sắc rồi cuộn xoắn qua nhiều mức",
+  "khop": 0.96
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0
+ },
+ "fin": {
+  "doc": "Đê en a liên kết với prô tê in hít tôn tạo thành sợi nhiễm sắc. Sợi nhiễm sắc cuộn xoắn qua nhiều mức độ, tạo nên nhiễm sắc thể.",
+  "nghe_lai": "dna liên kết với prote inton tạo thành sợi nhiễm sắc sợi nhiễm sắc cuộn xòn xoắn qua nhiều mức độ tạo nên nhiễm sắc thể",
+  "khop": 0.96
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Sợi đang duỗi thẳng.",
+  "nghe_lai": "sợi đang ruỗi thẳng",
+  "khop": 1.0
+ },
+ "y10": {
+  "doc": "Sợi quấn vào hạt nên ngắn lại.",
+  "nghe_lai": "sợi cuốn vào hạt nên ngắn lại",
+  "khop": 0.91
+ },
+ "y11": {
+  "doc": "Đê en a vẫn là một sợi liền.",
+  "nghe_lai": "dna vẫn là một sợi liền",
+  "khop": 0.95
+ },
+ "y20": {
+  "doc": "Chuỗi hạt cuộn lại thành sợi dày.",
+  "nghe_lai": "chuỗi hạt cuồn lại thành sợi dày",
+  "khop": 1.0
+ },
+ "y21": {
+  "doc": "Đê en a vẫn là một sợi liền.",
+  "nghe_lai": "dna vẫn là một sợi liền",
+  "khop": 0.95
+ },
+ "y30": {
+  "doc": "Cuộn thêm nhiều mức nên rất gọn.",
+  "nghe_lai": "cuộn thêm nhiều mức nên rất gọn",
+  "khop": 1.0
+ },
+ "y31": {
+  "doc": "Đê en a vẫn là một sợi liền.",
+  "nghe_lai": "dna vẫn là một sợi liền",
+  "khop": 0.95
+ },
+ "y40": {
+  "doc": "Mỗi crô ma tít có một phân tử đê en a.",
+  "nghe_lai": "mỗi cô ma týt có một phân tử dna",
+  "khop": 0.94
+ },
+ "h00": {
+  "doc": "Em nhìn thước Độ dài, đang đầy hay ngắn?",
+  "nghe_lai": "em nhìn thước độ dài đang đầy hay ngắn",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "So thước Độ dài với lúc trước nhé.",
+  "nghe_lai": "so thước độ dài với lúc trước nhé",
+  "khop": 1.0
+ },
+ "h11": {
+  "doc": "Em dò theo sợi, có chỗ nào hở không?",
+  "nghe_lai": "em dò theo sởi có chỗ nào hở không",
+  "khop": 1.0
+ },
+ "h20": {
+  "doc": "So thước Độ dài với lúc trước nhé.",
+  "nghe_lai": "so thước độ dài với lúc trước nhé",
+  "khop": 1.0
+ },
+ "h21": {
+  "doc": "Kéo thanh Duỗi thử xem, sợi có rời ra không?",
+  "nghe_lai": "kéo thanh rũi thử xem sợi có rời ra không",
+  "khop": 0.98
+ },
+ "h30": {
+  "doc": "Thước Độ dài còn lại bao nhiêu?",
+  "nghe_lai": "thước độ dài còn lại bao nhiêu",
+  "khop": 1.0
+ },
+ "h31": {
+  "doc": "Kéo thanh Duỗi thử xem, sợi có rời ra không?",
+  "nghe_lai": "kéo thanh rũi thử xem sợi có rời không",
+  "khop": 0.95
+ },
+ "h40": {
+  "doc": "Kéo thanh Duỗi rồi đếm số sợi nhé.",
+  "nghe_lai": "kéo thanh rũi rồi đếm số sợi nhé",
+  "khop": 0.98
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. đê en a có bị đứt không?",
+  "nghe_lai": "câu tiếp theo dna có bị đứt không",
+  "khop": 0.96
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. đê en a có bị đứt không?",
+  "nghe_lai": "câu tiếp theo dna có bị đứt không",
+  "khop": 0.96
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. đê en a có bị đứt không?",
+  "nghe_lai": "câu tiếp theo dna có bị đứt không",
+  "khop": 0.96
+ },
+ "g0": {
+  "doc": "Sợi đê en a duỗi thẳng, rất mảnh và dài.",
+  "nghe_lai": "sợi dna rũi thẳng rất mảnh và dài",
+  "khop": 0.95
+ },
+ "g1": {
+  "doc": "Đê en a quấn quanh các hạt prô tê in hít tôn, giống như chuỗi ngọc.",
+  "nghe_lai": "dna quấn quanh các hạt prote inton giống như chuỗi ngọc",
+  "khop": 0.95
+ },
+ "g2": {
+  "doc": "Chuỗi hạt cuộn lại thành sợi nhiễm sắc, dày và ngắn hơn.",
+  "nghe_lai": "chuỗi hạt cuộn lại thành sợi nhiễm sắc dày và ngắn hơn",
+  "khop": 1.0
+ },
+ "g3": {
+  "doc": "Sợi nhiễm sắc cuộn xoắn thêm nhiều mức, thành nhiễm sắc thể.",
+  "nghe_lai": "sợi nhiễm sắc cuộn xoắn thêm nhiều mức thành nhiễm sắc thể",
+  "khop": 1.0
+ },
+ "g4": {
+  "doc": "Đây là nhiễm sắc thể kép, gồm hai crô ma tít chị em, có hai phân tử đê en a.",
+  "nghe_lai": "đây là nhiễm sắc thể kép gồm hai comatit chị em có hai phân tử dna",
+  "khop": 0.97
+ },
+ "gen1": {
+  "doc": "Đoạn màu vàng là một gen. Em dõi theo nó khi sợi cuộn lại nhé.",
+  "nghe_lai": "đoạn màu vàng là một gen em dõi theo nó khi sợi cuộn lại nhá",
+  "khop": 0.98
+ },
+ "gen0": {
+  "doc": "Đã tắt màu của gen.",
+  "nghe_lai": "đã tắt màu của gen",
+  "khop": 1.0
+ },
+ "doi1": {
+  "doc": "Sợi duỗi ra, đê en a nhân đôi, rồi hai phân tử đê en a cùng cuộn lại.",
+  "nghe_lai": "sợi ruỗi ra dna nhân đôi rồi hai phân tử dna cùng cuộn lại",
+  "khop": 0.96
+ },
+ "doi0": {
+  "doc": "Trở về một phân tử đê en a.",
+  "nghe_lai": "trở về một phân tử dna",
+  "khop": 0.94
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc đê en a quấn quanh hạt hít tôn.",
+  "nghe_lai": "kéo tới lúc dn a quấn quanh hạt hít",
+  "khop": 0.92
+ },
+ "nv1": {
+  "doc": "Cuộn sợi thật gọn thành nhiễm sắc thể.",
+  "nghe_lai": "cuộn sợi thật gọn thành nhiễm sắc thể",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Làm ra nhiễm sắc thể có hai crô ma tít.",
+  "nghe_lai": "làm ra nhiễm sắc thể có haico matit",
+  "khop": 0.98
+ }
+}

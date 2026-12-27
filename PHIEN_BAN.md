@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.20 — 28/12/2026 (nhánh `giong-moi-nhiem-vu`, nối tiếp 2.19)
+
+Theo góp ý "giọng đọc hấp dẫn hơn, thí nghiệm sửa cho tốt nhất". Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.
+
+- **Giọng đọc mới cho cả 11 mô hình**: thu lại toàn bộ câu tiếng Việt bằng giọng nữ trầm do người dùng chọn. Lời mở đầu, câu dự đoán, lời dẫn khi quan sát viết lại như kể chuyện; phần kiến thức giữ nguyên. Từ mượn (enzyme, histone…) đọc theo bảng phiên âm trong tệp mẫu của giáo viên. Tiếng Anh giữ nguyên.
+- **Ba nhiệm vụ nhỏ ở mục Khám phá** của mỗi mô hình: kéo tới đúng lúc, hoặc tìm đúng bộ phận; làm đúng thì reo và sang nhiệm vụ sau. Không chấm điểm, không lưu.
+- **Lò cao và Hợp kim nhẹ hơn**: điện thoại mở sẵn ở mức "Nhẹ, chạy mượt", bớt số hình nhỏ; vẫn chọn lại mức cao trong nút thông tin.
+- Nhãn trên mô hình không còn đè nhau ở điện thoại.
+
 ## 2.19 — 27/12/2026 (nhánh `mo-phong-11-mau`, nối tiếp 2.18)
 
 Theo 11 tệp mẫu và 11 prompt trong thư mục "VER 2" của giáo viên: đủ **11 mô hình 3D**, cùng một kiểu (bốn mục bấm được, thuyết minh từ đầu đến cuối). Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.

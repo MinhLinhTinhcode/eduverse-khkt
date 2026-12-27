@@ -35,7 +35,7 @@ await snap('dau'); await layout('đầu'); await p.focus('#begin'); await p.keyb
 if (MOTION) { await w(1500); check(await p.locator('#cap:not([hidden])').count() === 1 && doc.length > 0, 'mở đầu có thuyết minh'); await snap('mo'); await layout('mở đầu'); await nut('#skip'); }
 await p.waitForSelector('.opts .o'); check(await tab(0) === 'step', 'bốn mục hiện, đang ở Dự đoán'); await layout('dự đoán'); await nghe(/Theo em|Khung dây quay|\?/, 'Dự đoán: đọc câu hỏi');
 await nut('.o[data-p="2"]'); await nghe(/nút màu cam/, 'chọn xong: bảo bấm nút nào'); check(await p.locator('.o[aria-pressed="true"]').count() === 1, 'dự đoán đổi màu'); await layout('dự đoán xong'); await snap('dudoan');
-for (const [n, re] of [[2, /ghép/], [3, /tự khám phá/], [1, B.moi ? /./ : /Đây là|vuông góc/]]) { doc.length = 0; await nut('#steps [data-s="' + n + '"]'); check(await tab(n) === 'step', 'bấm mục ' + n + ' là chuyển ngay'); await nghe(re, 'mục ' + n + ': có thuyết minh'); }
+for (const [n, re] of [[2, /ghép/], [3, /Đến lượt em/], [1, B.moi ? /./ : /Đây là|vuông góc/]]) { doc.length = 0; await nut('#steps [data-s="' + n + '"]'); check(await tab(n) === 'step', 'bấm mục ' + n + ' là chuyển ngay'); await nghe(re, 'mục ' + n + ': có thuyết minh'); }
 /* quan sát: sai, đúng, nghe lí do */
 for (let k = 0; k < B.n; k++) {
   await p.waitForFunction(() => { const x = document.querySelector('[data-c="0"]'); return x && !x.disabled; }, null, { timeout: 120000 }); if (bai !== 'bai-14') check(Math.abs(await sp() - (bai === 'bai-42' ? Math.min(3, k) : k)) < 1e-6, `mức ${k + 1}: đúng mức`); await layout('mức ' + (k + 1)); await snap('muc' + (k + 1));
@@ -49,6 +49,15 @@ for (let k = 0; k < B.n; k++) {
 }
 check(await p.locator('.scr .big').count() === 1, 'tổng kết'); await layout('tổng kết'); await snap('tongket'); await nut('#nx'); await nut('.bank [data-i="3"]'); check((await p.textContent('#tip')).length > 5, 'ghép sai có gợi ý'); await layout('ghép câu'); for (let i = 0; i < 5; i++) await nut(`.bank [data-i="${i}"]`);
 check((await p.textContent('.scr .k')).trim() === B.cau, 'đúng câu kết luận'); await layout('câu'); await snap('cau'); await nut('#nx'); await layout('khám phá'); await nut('#snd');
+/* ba nhiệm vụ: chưa làm thì chưa tính, làm đúng thì sang nhiệm vụ sau */
+{ const src = fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8'), DK = [...src.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], so = () => p.evaluate(() => __d.NHV.i); check(DK.length === 3 && await so() === 0, 'có ba nhiệm vụ, chưa tính khi em chưa làm');
+  for (const [i, [, dk, chu]] of DK.entries()) { check((await p.textContent('#nv')).includes(chu), 'hiện nhiệm vụ ' + (i + 1));
+    if (bai === 'bai-14') { if (i < 2) await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, i ? 90 : 0); else { await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (!(await p.evaluate(() => __d.S.play))) await p.click('#play'); } }
+    else { if (/S\.dup/.test(dk) && !(await p.evaluate(() => __d.S.dup))) { await p.click('#td'); await p.waitForFunction(() => !__d.tween, null, { timeout: 60000 }); }
+      const g = dk.match(/gan\((\d)\)/), m = dk.match(/sel==='(\w+)'/), P = g ? +g[1] : { rig: 0 }[m[1]] ?? await p.evaluate(() => 0); const thu = g ? [P] : [0, 1, 2, 3, 4];
+      for (const x of thu) { await p.$eval('#pk', (e, x) => { e.dispatchEvent(new Event('pointerdown', { bubbles: true })); e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, x); await p.waitForTimeout(500); if (m) for (let t = 0; t < 10 && await so() === i; t++) { await p.click('#names'); await p.waitForTimeout(MOTION ? 700 : 350); } if (await so() > i) break; } }
+    await p.waitForFunction((i) => __d.NHV.i === i + 1, i, { timeout: 8000 }).then(() => check(true, 'xong nhiệm vụ ' + (i + 1)), () => check(false, 'xong nhiệm vụ ' + (i + 1) + ': ' + chu)); await layout('nhiệm vụ ' + (i + 1)); if (i === 0) await snap('nv'); }
+  check((await p.textContent('#nv')).startsWith('Xong cả ba'), 'xong cả ba nhiệm vụ'); if (bai === 'bai-14') { await p.click('#play'); await p.$eval('#spd', (e) => { e.value = 2; e.dispatchEvent(new Event('input', { bubbles: true })); }); } else await p.evaluate(() => __d.frame(0)); if (bai === 'bai-42' && await p.evaluate(() => __d.S.dup)) await p.click('#td'); await p.waitForTimeout(400); }
 /* khám phá: từng nút làm đúng một việc và có thuyết minh */
 const theo = async (ms) => { const L = []; for (const h = Date.now() + ms; Date.now() < h;) { L.push(await sp()); await w(60); } return L; }, dat = (x) => p.evaluate((x) => __d.frame ? __d.frame(x) : 0, x);
 if (bai === 'bai-42') {

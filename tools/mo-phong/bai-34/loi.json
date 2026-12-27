@@ -1,109 +1,109 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
   "Vịnh Hạ Long có rất nhiều đảo đá vôi."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Trong lòng đảo có những hang động tuyệt đẹp."
+  "Trong lòng đảo là những hang động tuyệt đẹp."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
-  "Tất cả bắt đầu từ một giọt nước."
+  "Em có tin không? Tất cả bắt đầu từ một giọt nước!"
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Đá vôi rất cứng. Theo em, vì sao trong núi lại có hang?"
+  "Đá vôi cứng như thế. Vậy mà trong lòng núi lại có cả hang động! Theo em, vì sao?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Giọt mưa đang rơi qua không khí. Em nhìn xem, nó lấy thêm khí gì."
+  "Tí tách, tí tách! Giọt mưa đang rơi qua không khí. Em nhìn xem, nó lấy thêm khí gì?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Nước chảy vào khe nứt của đá vôi. Em nhìn khe nứt thay đổi thế nào."
+  "Nước len vào khe nứt của đá vôi. Em nhìn khe nứt nhé: nó đang thay đổi đấy!"
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Nước rút đi, còn giọt nước đọng trên trần hang. Em nhìn thứ gì bay ra, thứ gì bám lại."
+  "Nước rút đi, chỉ còn giọt nước đọng trên trần hang. Em nhìn kĩ nhé: thứ gì bay ra, thứ gì bám lại?"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Nước nhỏ giọt hết năm này sang năm khác. Em nhìn trần hang và sàn hang nhé."
+  "Từng giọt, từng giọt, hết năm này sang năm khác. Em nhìn trần hang và sàn hang nhé!"
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Thêm rất nhiều năm nữa. Em nhìn hai khối đá ở giữa hang."
+  "Thêm rất nhiều năm nữa trôi qua. Chuyện gì xảy ra với hai khối đá ở giữa hang?"
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Đá vôi tan dần trong nước có khí carbon dioxide, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí carbon dioxide, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá."
  ],
  [
   "g0",
-  "mau",
+  "",
   "vi",
   "Nước mưa rơi qua không khí, lấy thêm khí carbon dioxide."
  ],
  [
   "g1",
-  "mau",
+  "",
   "vi",
   "Thành phần chính của đá vôi là calcium carbonate. Chất này tan dần trong nước có khí carbon dioxide, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động."
  ],
  [
   "g2",
-  "mau",
+  "",
   "vi",
   "Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành calcium carbonate rắn, khí carbon dioxide và hơi nước."
  ],
  [
   "g3",
-  "mau",
+  "",
   "vi",
   "Từng lớp mỏng chồng lên nhau. Từ trần mọc xuống là nhũ đá. Từ sàn mọc lên là măng đá."
  ],
  [
   "g4",
-  "mau",
+  "",
   "vi",
   "Sau rất nhiều năm, nhũ đá và măng đá gặp nhau, thành cột đá."
  ],
  [
   "g5",
-  "mau",
+  "",
   "vi",
   "Nhũ đá lớn rất chậm. Khi thăm hang, các em không chạm, không bẻ nhũ đá nhé."
  ],
@@ -169,9 +169,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -273,6 +273,24 @@
   "toan",
   "",
   "vi",
-  "Đây là cả đảo đá vôi, nhìn từ xa."
+  "Đây là cả hòn đảo đá vôi, nhìn từ xa."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc nước hoà tan đá vôi thành hang."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Tìm khối đá mọc từ trần hang xuống."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc nhũ đá gặp măng đá."
  ]
 ]

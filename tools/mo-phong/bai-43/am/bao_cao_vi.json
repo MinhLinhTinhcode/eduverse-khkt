@@ -1,0 +1,212 @@
+{
+ "i1": {
+  "doc": "Quả trứng gà lúc đầu chỉ chứa một tế bào hợp tử.",
+  "nghe_lai": "quả trứng gà lúc đầu chỉ chứa một tế bào hợp tử",
+  "khop": 1.0
+ },
+ "i2": {
+  "doc": "Vậy mà gà con nở ra có tới hàng tỉ tế bào!",
+  "nghe_lai": "vậy mà gà con nở ra có tới hàng tỷ tế bào",
+  "khop": 1.0
+ },
+ "i3": {
+  "doc": "Bí quyết là đây: tế bào biết phân chia.",
+  "nghe_lai": "bí quyết là đây tế bào biết phân chia",
+  "khop": 1.0
+ },
+ "pred": {
+  "doc": "Khi một tế bào phân chia, các nhiễm sắc thể phải được chia cho tế bào con. Theo em, chia thế nào?",
+  "nghe_lai": "khi một tế bào phân chia các nhiễm sắc thể phải được chia cho tế bào con theo em chia thế nào",
+  "khop": 1.0
+ },
+ "o0": {
+  "doc": "Đây là một tế bào mẹ. Em đếm thử xem, trong nhân có mấy nhiễm sắc thể?",
+  "nghe_lai": "đây là một tế bào mẹ em đếm thử xem trong nhân có mấy nhiễm sắc thể",
+  "khop": 1.0
+ },
+ "o1": {
+  "doc": "Tế bào chuẩn bị phân chia rồi! Em nhìn từng nhiễm sắc thể, rồi xem chúng xếp ở đâu.",
+  "nghe_lai": "tế bào chuẩn bị phân chia rồi em nhìn từng nhiễm sắc thể rồi xem chúng xếp ở đâu",
+  "khop": 1.0
+ },
+ "o2": {
+  "doc": "Các nhiễm sắc thể đi về hai phía. Tách đôi rồi! Em đếm số tế bào, và số nhiễm sắc thể nhé.",
+  "nghe_lai": "các nhiễm sắc thể đi về hai phía tách đôi rồi em đếm số tế bào và số nhiễm sắc thể nhé",
+  "khop": 1.0
+ },
+ "o3": {
+  "doc": "Đây là một tế bào khác, tham gia tạo giao tử. Em nhìn kĩ nhé: lần này, cái gì tách nhau ra?",
+  "nghe_lai": "đây là một tế bào khác tham gia tạo giao tử em nhìn kỹ lần này cái gì tách nhau ra",
+  "khop": 0.98
+ },
+ "o4": {
+  "doc": "Chưa hết đâu! Hai tế bào này còn phân chia thêm một lần nữa. Em đếm lại số tế bào, và số nhiễm sắc thể nhé.",
+  "nghe_lai": "chưa hết đâu hai tế bào này còn phân chia thêm một lần nữa em đếm lại số tế bào và số nhiễm sắc thể nhé",
+  "khop": 1.0
+ },
+ "sum": {
+  "doc": "Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "nghe_lai": "nguyên phân tảo hai tế bào con giống tế bào mè giảm phân tảo bốn tế bào con có số nhiễm sắc thể giảm đi một nửa",
+  "khop": 1.0
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0
+ },
+ "fin": {
+  "doc": "Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "nghe_lai": "nhiễm sắc thể nhân đôi một lần nguyên phân tạo ra hai tế bào con giống tế bào mè giảm phân tạo ra bốn tế bào con có số nhiễm sắc thể giảm đi một nửa",
+  "khop": 1.0
+ },
+ "g0": {
+  "doc": "Tế bào mẹ này có bốn nhiễm sắc thể, xếp thành hai cặp tương đồng.",
+  "nghe_lai": "tế bào mẹ này có bốn nhiễm sắc thể xếp thành hai cặp tương đồng",
+  "khop": 1.0
+ },
+ "g1": {
+  "doc": "Trước khi phân chia, mỗi nhiễm sắc thể nhân đôi, thành nhiễm sắc thể kép. Ở kì đầu, chúng co ngắn lại. Ở kì giữa, chúng xếp thành một hàng ở giữa tế bào.",
+  "nghe_lai": "trước khi phân chia mỗi nhiễm sắc thể nhân đôi thành nhiễm sắc thể kép ở kỳ đầu chúng co ngắn lại ở kỳ giữa chúng xếp thành một hàng ở giữa tế bào",
+  "khop": 1.0
+ },
+ "g2": {
+  "doc": "Ở kì sau, hai crô ma tít tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân.",
+  "nghe_lai": "ở kỳ sau hai croma tiết tách nhau đi về hai cực của tế bào ở kỳ cuối tế bào chất phân chia kết quả là hai tế bào con giống tế bào mè đó là nguyên phân",
+  "khop": 1.0
+ },
+ "g3": {
+  "doc": "Giảm phân diễn ra ở tế bào tham gia sinh sản hữu tính. Nhiễm sắc thể cũng nhân đôi một lần. Lần phân chia thứ nhất, hai nhiễm sắc thể của mỗi cặp tương đồng tách nhau ra.",
+  "nghe_lai": "giảm phân diễn ra ở tế bào tham gia sinh sản hữu tính nhiễm sắc thể cũng nhân đôi mồi một lần phân chia thứ nhất hai nhiễm sắc thể của mỗi cặp tương đồng tách nhau ra",
+  "khop": 0.98
+ },
+ "g4": {
+  "doc": "Lần phân chia thứ hai, các crô ma tít tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "nghe_lai": "lần phân chia thứ hai các comat tách nhau kết quả là bốn tế bào con có số nhiễm sắc thể giảm đi một nửa",
+  "khop": 0.98
+ },
+ "g5": {
+  "doc": "Nguyên phân giúp cơ thể lớn lên. Giảm phân tạo ra giao tử.",
+  "nghe_lai": "nguyên phân giúp cơ thể lớn lên giảm phân tạo ra giao tử",
+  "khop": 1.0
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Bốn nhiễm sắc thể, thành hai cặp tương đồng. Mỗi cặp có một xanh, một đỏ.",
+  "nghe_lai": "bốn nhiễm sắc thể thành hai cặp tương đồng mỗi cặp có một xanh một đỏ",
+  "khop": 1.0
+ },
+ "y10": {
+  "doc": "Nhiễm sắc thể đơn thành nhiễm sắc thể kép, có hai crô ma tít.",
+  "nghe_lai": "nhiễm sắc thể đơn thành nhiễm sắc thể kép có hai cromatit",
+  "khop": 1.0
+ },
+ "y11": {
+  "doc": "Nhiễm sắc thể xếp thành một hàng ở giữa tế bào.",
+  "nghe_lai": "nhiễm sắc thể xếp thành một hàng ở giữa tế bào",
+  "khop": 1.0
+ },
+ "y20": {
+  "doc": "Một tế bào mẹ tạo ra hai tế bào con.",
+  "nghe_lai": "một tế bào mẹ tạo ra hai tế bào con",
+  "khop": 1.0
+ },
+ "y21": {
+  "doc": "Bốn nhiễm sắc thể, giống tế bào mẹ.",
+  "nghe_lai": "bốn nhiễm sắc thể giống tế bào mẹ",
+  "khop": 1.0
+ },
+ "y30": {
+  "doc": "Hai nhiễm sắc thể tương đồng tách nhau. nhiễm sắc thể vẫn là nhiễm sắc thể kép.",
+  "nghe_lai": "hai nhiễm sắc thể tương đồng tách nhau nhiễm sắc thể vẫn là nhiễm sắc thể kép",
+  "khop": 1.0
+ },
+ "y40": {
+  "doc": "Hai lần phân chia. Một thành hai, hai thành bốn.",
+  "nghe_lai": "hai lần phân chia một thành hai hai thành bốn",
+  "khop": 1.0
+ },
+ "y41": {
+  "doc": "Từ bốn còn hai, giảm đi một nửa.",
+  "nghe_lai": "từ bốn còn hai giảm đi một nửa",
+  "khop": 1.0
+ },
+ "h00": {
+  "doc": "Em đếm cả sợi màu xanh và sợi màu đỏ.",
+  "nghe_lai": "em đếm cả sợi màu xanh và sợi màu đỏ",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "Em chạm vào một nhiễm sắc thể, nó có một sợi hay hai sợi?",
+  "nghe_lai": "em chạm vào một nhiễm sắc thể nó có một sợi hay hai sởi",
+  "khop": 1.0
+ },
+ "h11": {
+  "doc": "Em nhìn hàng nhiễm sắc thể, ở giữa hay ở mép?",
+  "nghe_lai": "em nhìn hàng nhiễm sắc thể ở giữa hay ở mép",
+  "khop": 1.0
+ },
+ "h20": {
+  "doc": "Em đếm các khối tròn màu cam.",
+  "nghe_lai": "em đếm các khối tròn màu cam",
+  "khop": 1.0
+ },
+ "h21": {
+  "doc": "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "nghe_lai": "em đếm các sợi trong một tế bào con tế bào mẹ có bốn",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Mỗi phía có cả nhiễm sắc thể hình chữ ích hay chỉ một nửa chữ ích?",
+  "nghe_lai": "mỗi phía có cả nhiễm sắc thể hình chữ x hay chỉ một nửa chữ x",
+  "khop": 0.92
+ },
+ "h40": {
+  "doc": "Em đếm các khối tròn màu cam.",
+  "nghe_lai": "em đếm các khối tròn màu cam",
+  "khop": 1.0
+ },
+ "h41": {
+  "doc": "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "nghe_lai": "em đếm các sợi trong một tế bào con tế bào mẹ có bốn",
+  "khop": 1.0
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Ở kì giữa, nhiễm sắc thể xếp ở đâu?",
+  "nghe_lai": "câu tiếp theo ở kỳ giữa nhiễm sắc thể xếp ở đâu",
+  "khop": 1.0
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "nghe_lai": "câu tiếp theo số nhiễm sắc thể mỗi tế bào con",
+  "khop": 1.0
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "nghe_lai": "câu tiếp theo số nhiễm sắc thể mỗi tế bào con",
+  "khop": 1.0
+ },
+ "toan": {
+  "doc": "Hai cách phân chia đứng cạnh nhau. Em so sánh thử nhé.",
+  "nghe_lai": "hai cách phân chia đứng cạnh nhau em so sánh thử",
+  "khop": 0.96
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc nhiễm sắc thể xếp thành một hàng.",
+  "nghe_lai": "kéo tới lúc nhiễm sắc thể xếp thành một hàng",
+  "khop": 1.0
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc nguyên phân xong.",
+  "nghe_lai": "kéo tới lúc nguyên phân xong",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc có bốn tế bào con.",
+  "nghe_lai": "kéo tới lúc có bốn tế bào còn",
+  "khop": 1.0
+ }
+}

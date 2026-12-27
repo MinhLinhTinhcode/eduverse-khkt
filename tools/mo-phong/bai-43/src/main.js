@@ -1,5 +1,5 @@
 /* Giữ nguyên hình, màu, lời văn, giọng đọc và trình tự của tệp mẫu do giáo viên gửi; phần sửa thêm ghi ở PHIEN_BAN.md (2.19). */
-import { taiAm, veBai, nhay, nho, chua, thanh, anhThay, tranh } from '../../chung/mau.js';
+import { taiAm, veBai, nhay, nho, chua, thanh, anhThay, tranh, nhiemVu } from '../../chung/mau.js';
 const THREE=window.THREE,{VOICE,WORDS}=taiAm();
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
 /* p: 0 tế bào mẹ · 1 kì giữa · 2 xong nguyên phân · 3 xong giảm phân I · 4 xong giảm phân II */
@@ -110,7 +110,7 @@ function label(){const b=$('stage').getBoundingClientRect(),on=1;const ph=$('g0'
 /* ---------- Giọng đọc và phụ đề ---------- */
 const au=new Audio();let queue=[],after=null,tm=0;
 let dangDoc=false;function next(){clearTimeout(tm);const k=queue.shift();dangDoc=!!k;if(!k){$('sub').hidden=true;const f=after;after=null;f&&f();return}
- $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
+ $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp|nv\d)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
  au.src=VOICE[k];au.play().catch(e=>{if(e.name!=='AbortError')wait()})}
 au.onended=()=>{tm=setTimeout(next,220)};
 function hush(){dangDoc=false;clearTimeout(tm);au.pause();queue=[];after=null;$('sub').hidden=true}
@@ -158,7 +158,7 @@ function go(n){playing=false;big(null);chay=null;S.step=n;name(null);tween=null;
  if(n===0){to([{p:0,d:S.p>.01?2:.1}]);s.innerHTML=head('How does a cell share its chromosomes?','Tế bào chia nhiễm sắc thể cho hai tế bào con thế nào?','Ở nguyên phân.')+'<div class="opts">'+['Mỗi tế bào lấy một nửa','Nhân đôi rồi chia đều','Chia ngẫu nhiên'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
  if(n===1)S.sum?summary():obs();
  if(n===2){sen();if(S.order.length<5)say(['exp'])}
- if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá','Kéo thanh dưới mô hình, hoặc chạm vào mô hình.')+'<div class="opts duo"><button id="j1">Nhân đôi</button><button id="j2">Nguyên phân</button><button id="j3">Giảm phân</button><button id="jv" aria-pressed="false">So sánh</button></div><button class="go" id="pl">Xem từ đầu</button>';say(['kp']);$('j1').onclick=()=>jump(0,1,DUR[1],'j1');$('j2').onclick=()=>jump(1,2,DUR[2],'j2');$('j3').onclick=()=>jump(2,4,21,'j3');$('jv').onclick=()=>{ding(2);G.ov=G.ov?0:1;dirty=true;ovb();if(G.ov&&!chay&&!playing)say(['toan'])};$('pl').onclick=startPlay;const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
+ if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá',NHV.chu())+'<div class="opts duo"><button id="j1">Nhân đôi</button><button id="j2">Nguyên phân</button><button id="j3">Giảm phân</button><button id="jv" aria-pressed="false">So sánh</button></div><button class="go" id="pl">Xem từ đầu</button>';say(NHV.doc());$('j1').onclick=()=>jump(0,1,DUR[1],'j1');$('j2').onclick=()=>jump(1,2,DUR[2],'j2');$('j3').onclick=()=>jump(2,4,21,'j3');$('jv').onclick=()=>{ding(2);G.ov=G.ov?0:1;dirty=true;ovb();if(G.ov&&!chay&&!playing)say(['toan'])};$('pl').onclick=startPlay;const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
 function obs(){const k=S.pos,q=QS[k];S.ans=[-1,-1];S.q=q.map(x=>x[2]);
  $('scr').innerHTML='<div class="dots" role="img" aria-label="Phần '+(k+1)+' trên 5">'+[0,1,2,3,4].map(i=>'<i class="'+(i<k?'done':i===k?'on':'')+'"></i>').join('')+'</div>'+head(...LV[k])+q.map((x,c)=>'<div class="q" id="q'+c+'"'+(c?' style="visibility:hidden"':'')+'><p class="v">'+x[0]+'</p><div class="two">'+x[1].map((t,v)=>'<button data-c="'+c+'" data-v="'+v+'" disabled>'+t+'</button>').join('')+'</div></div>').join('')+'<div class="fb" id="fb" role="status"></div><button class="go" id="nx" style="visibility:hidden">Tiếp</button>';$('nx').onclick=()=>{if(S.pos<4){S.pos++;obs()}else summary()};
  say(['o'+k]);if(S.p>k+.01||S.p<k-1.01){tween=null;S.p=Math.max(0,k-1);VC=null;nhay($('cv'),calm)}to([{p:k,d:DUR[k]}],()=>{if(S.step===1&&!S.sum)document.querySelectorAll('[data-c]').forEach(b=>b.disabled=false)})}
@@ -184,5 +184,6 @@ $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();
 $('inf').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 
 function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else S.p=.98;ck=3.1;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
+const gan=r=>Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(1),'Kéo tới lúc nhiễm sắc thể xếp thành một hàng.'],[()=>gan(2),'Kéo tới lúc nguyên phân xong.'],[()=>gan(4),'Kéo tới lúc có bốn tế bào con.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{43:186});
-window.__d={nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},ST,CH,vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};
+window.__d={NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},ST,CH,vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};

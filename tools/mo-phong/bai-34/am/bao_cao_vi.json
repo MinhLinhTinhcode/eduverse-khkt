@@ -1,0 +1,197 @@
+{
+ "i1": {
+  "doc": "Vịnh Hạ Long có rất nhiều đảo đá vôi.",
+  "nghe_lai": "vịnh hạ long có rất nhiều đảo đá vôi",
+  "khop": 1.0
+ },
+ "i2": {
+  "doc": "Trong lòng đảo là những hang động tuyệt đẹp.",
+  "nghe_lai": "trong lòng đảo là những hang động tuyệt đẹp",
+  "khop": 1.0
+ },
+ "i3": {
+  "doc": "Em có tin không? Tất cả bắt đầu từ một giọt nước!",
+  "nghe_lai": "em có tin không tất cả bắt đầu từ một giọt nước",
+  "khop": 1.0
+ },
+ "pred": {
+  "doc": "Đá vôi cứng như thế. Vậy mà trong lòng núi lại có cả hang động! Theo em, vì sao?",
+  "nghe_lai": "đá vôi cứng như thế vậy mà trong lòng núi lại có cả hang động theo em vì sao",
+  "khop": 1.0
+ },
+ "o0": {
+  "doc": "Tí tách, tí tách! Giọt mưa đang rơi qua không khí. Em nhìn xem, nó lấy thêm khí gì?",
+  "nghe_lai": "tý tách tý tách giọt mưa đang rơi qua không khí em nhìn xem nó lấy thêm khí gì",
+  "khop": 1.0
+ },
+ "o1": {
+  "doc": "Nước len vào khe nứt của đá vôi. Em nhìn khe nứt nhé: nó đang thay đổi đấy!",
+  "nghe_lai": "nước len vào khe nứt của đá vôi em nhìn khe nứt nhá nó đang thay đổi đấy",
+  "khop": 0.98
+ },
+ "o2": {
+  "doc": "Nước rút đi, chỉ còn giọt nước đọng trên trần hang. Em nhìn kĩ nhé: thứ gì bay ra, thứ gì bám lại?",
+  "nghe_lai": "nước rút đi chỉ còn giọt nước đọng trên trần hang em nhìn kỹ nhé thứ gì bay ra thứ gì bám lại",
+  "khop": 1.0
+ },
+ "o3": {
+  "doc": "Từng giọt, từng giọt, hết năm này sang năm khác. Em nhìn trần hang và sàn hang nhé!",
+  "nghe_lai": "từng giọt từng giọt hết năm này sang năm khác em nhìn trần hang và sàn hang nhé",
+  "khop": 1.0
+ },
+ "o4": {
+  "doc": "Thêm rất nhiều năm nữa trôi qua. Chuyện gì xảy ra với hai khối đá ở giữa hang?",
+  "nghe_lai": "thêm rất nhiều năm nữa trôi qua chuyện gì xảy ra với hai khối đá ở giữa hang",
+  "khop": 1.0
+ },
+ "sum": {
+  "doc": "Đá vôi tan dần trong nước có khí các bon đai ốc xai, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá.",
+  "nghe_lai": "đá vôi tan dần trong nước có khí các bon đai ốc sài tạo thành hang đồng trong hang muối tan lại chuyển hóa thành đá vôi rắn tạo nên nhũ đá",
+  "khop": 1.0
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0
+ },
+ "fin": {
+  "doc": "Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí các bon đai ốc xai, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá.",
+  "nghe_lai": "đá vôi trong tự nhiên bịo mòn bởi nước mưa có khí các bon đai ốc sài tạo thành các hang đồng khi nước nhỏ giọt đá vôi giỏ giọt đá vôi rắn đòng lại tạo nên nhũ đá",
+  "khop": 0.95
+ },
+ "g0": {
+  "doc": "Nước mưa rơi qua không khí, lấy thêm khí các bon đai ốc xai.",
+  "nghe_lai": "nước mưa rơi qua không khí lấy thêm khí các bon đài ốc sai",
+  "khop": 1.0
+ },
+ "g1": {
+  "doc": "Thành phần chính của đá vôi là can xi các bô nát. Chất này tan dần trong nước có khí các bon đai ốc xai, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động.",
+  "nghe_lai": "thành phần chính của đá vôi là canxi cacbonat chất này tan dần trong nước có khí các bondai ốc sai tạo ra muối tan đá vôi bịo mòn tạo thành hang đồng",
+  "khop": 0.99
+ },
+ "g2": {
+  "doc": "Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành can xi các bô nát rắn, khí các bon đai ốc xai và hơi nước.",
+  "nghe_lai": "nước rút đi trên trần hang muối tan chuyển hóa lại thành canxi cacbonat rắn khí các bon đai ốc sài và hơi nước",
+  "khop": 1.0
+ },
+ "g3": {
+  "doc": "Từng lớp mỏng chồng lên nhau. Từ trần mọc xuống là nhũ đá. Từ sàn mọc lên là măng đá.",
+  "nghe_lai": "từng lớp mỏng lên nhau từ trần mọc xuống là nhũ đá từ sàn mọc lên là măng đá",
+  "khop": 0.96
+ },
+ "g4": {
+  "doc": "Sau rất nhiều năm, nhũ đá và măng đá gặp nhau, thành cột đá.",
+  "nghe_lai": "sau rất nhiều năm nhũ đá và măng đá gặp nhau thành cột",
+  "khop": 0.98
+ },
+ "g5": {
+  "doc": "Nhũ đá lớn rất chậm. Khi thăm hang, các em không chạm, không bẻ nhũ đá nhé.",
+  "nghe_lai": "nhũ đá lớn rất chậm khi thăm hang các em không chạm không bẻ nhũ đá nhé",
+  "khop": 1.0
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Đó là khí các bon đai ốc xai trong không khí.",
+  "nghe_lai": "đó là khí các bondai ốc size trong không khí",
+  "khop": 0.96
+ },
+ "y10": {
+  "doc": "Đá vôi tan dần trong nước có khí các bon đai ốc xai, tạo ra muối tan.",
+  "nghe_lai": "đá vôi tan dần trong nước có khí các bon đai ốc sài tạo ra muối tàn",
+  "khop": 1.0
+ },
+ "y20": {
+  "doc": "Muối tan chuyển hoá, giải phóng khí các bon đai ốc xai.",
+  "nghe_lai": "muối tan chuyển hóa giải phóng khí các bondai ốc sai",
+  "khop": 1.0
+ },
+ "y21": {
+  "doc": "Can xi các bô nát rắn đọng lại thành lớp rất mỏng.",
+  "nghe_lai": "canxi cacbonat rắn đọng lại thành lớp rất mỏng",
+  "khop": 1.0
+ },
+ "y30": {
+  "doc": "Nhũ đá mọc từ trần hang xuống.",
+  "nghe_lai": "nhũ đá mọc từ trần hang xuống",
+  "khop": 1.0
+ },
+ "y31": {
+  "doc": "Măng đá mọc từ sàn hang lên.",
+  "nghe_lai": "măng đá mọc từ sàn hang lên",
+  "khop": 1.0
+ },
+ "y40": {
+  "doc": "Cột đá nối trần hang với sàn hang.",
+  "nghe_lai": "cột đá nối trần hang với sàn hang",
+  "khop": 1.0
+ },
+ "h00": {
+  "doc": "Em đọc nhãn trên các hạt bay vào giọt mưa.",
+  "nghe_lai": "em đọc nhãn trên các hạt bay vào giọt mưa",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "Em nhìn khe nứt, rộng ra hay hẹp lại?",
+  "nghe_lai": "em nhìn khe nứt rộng ra hay hẹp lại",
+  "khop": 1.0
+ },
+ "h20": {
+  "doc": "Em đọc nhãn trên các hạt đang bay ra.",
+  "nghe_lai": "em đọc nhãn trên các hạt đang bay ra",
+  "khop": 1.0
+ },
+ "h21": {
+  "doc": "Em nhìn vòng màu kem quanh giọt nước.",
+  "nghe_lai": "em nhìn vòng màu kem quanh giọt nước",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Em chạm vào khối đá treo trên trần để xem tên.",
+  "nghe_lai": "em chạm vào khối đá treo trên trần để xem tên",
+  "khop": 1.0
+ },
+ "h31": {
+  "doc": "Em nhìn khối đá nằm ngay dưới giọt nước rơi.",
+  "nghe_lai": "em nhìn khối đá nằm ngay dưới giọt nước rời",
+  "khop": 1.0
+ },
+ "h40": {
+  "doc": "Em nhìn khối đá lớn ở giữa hang.",
+  "nghe_lai": "em nhìn khối đá lớn ở giữa hàng",
+  "khop": 1.0
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Thứ gì bám lại trên trần?",
+  "nghe_lai": "câu tiếp theo thứ gì bám lại trên trần",
+  "khop": 1.0
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. Măng đá mọc từ đâu?",
+  "nghe_lai": "câu tiếp theo măng đá mọc từ đâu",
+  "khop": 1.0
+ },
+ "toan": {
+  "doc": "Đây là cả hòn đảo đá vôi, nhìn từ xa.",
+  "nghe_lai": "đây là cả hòn đảo đá vôi nhìn từ xa",
+  "khop": 1.0
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc nước hoà tan đá vôi thành hang.",
+  "nghe_lai": "kéo tới lúc nước hòa tan đá vôi thành hang",
+  "khop": 1.0
+ },
+ "nv1": {
+  "doc": "Tìm khối đá mọc từ trần hang xuống.",
+  "nghe_lai": "tìm khối đá mọc từ trần hang xuống",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc nhũ đá gặp măng đá.",
+  "nghe_lai": "kéo tới lúc nhủ đá gặp măng đá",
+  "khop": 1.0
+ }
+}

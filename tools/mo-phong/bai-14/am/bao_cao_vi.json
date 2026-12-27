@@ -1,0 +1,147 @@
+{
+ "i1": {
+  "doc": "Bắt đầu từ một hòn than. Khi cháy, than toả nhiệt rất mạnh!",
+  "nghe_lai": "bắt đầu từ một hòn than khi cháy than nhiệt rất mạnh",
+  "khop": 0.96
+ },
+ "i2": {
+  "doc": "Nước nóng dần, sôi lên, rồi bốc thành hơi.",
+  "nghe_lai": "nước nóng dần sôi lên rồi bốc thành hơi",
+  "khop": 1.0
+ },
+ "i3": {
+  "doc": "Hơi nước ào tới, đẩy tua bin quay tít!",
+  "nghe_lai": "hơi nước ào tới đẩy tour pin quay tít",
+  "khop": 0.91
+ },
+ "i4": {
+  "doc": "Tua bin kéo khung dây quay giữa hai cực nam châm. Điện sắp ra rồi đấy!",
+  "nghe_lai": "tua pin kéo dây quay giữa hai cực nam châm điện sắp ra rồi đấy",
+  "khop": 0.93
+ },
+ "pred": {
+  "doc": "Khung dây quay liên tục giữa hai cực nam châm. Vậy mà có lúc, dòng điện lại bằng không! Theo em, đó là lúc nào?",
+  "nghe_lai": "khung dây quay liên tục giữa hai cực nam châm vậy mà có lúc dòng điện lại bãi bằng không theo em đó là lúc nào",
+  "khop": 0.98
+ },
+ "o0": {
+  "doc": "Lúc này, mặt khung vuông góc với đường sức từ. Em đếm số đường sức, rồi nhìn ngọn đèn. Có gì lạ không?",
+  "nghe_lai": "lúc này mặt khung vuông góc với đường sức từ em đếm số đường sức rồi nhìn ngọn đèn có gì lạ không",
+  "khop": 1.0
+ },
+ "o1": {
+  "doc": "Khung vừa quay một phần tư vòng. Ồ, em thấy điều gì thay đổi?",
+  "nghe_lai": "khung vừa quay một phần tư vòng ồ em thấy điều gì thay đổi",
+  "khop": 1.0
+ },
+ "o2": {
+  "doc": "Khung đã quay được nửa vòng. Em đoán xem, đèn sẽ thế nào?",
+  "nghe_lai": "khung đã quay được nửa vòng em đoán xem đèn sẽ thế nào",
+  "khop": 1.0
+ },
+ "o3": {
+  "doc": "Khung lại nằm song song với đường sức. Em nhìn đồ thị nhé: dòng điện đã đổi chiều!",
+  "nghe_lai": "khung lại nằm song với đường sức em nhìn đồ thị nhé dòng điện đã đổi chiều",
+  "khop": 0.97
+ },
+ "sum": {
+  "doc": "Đúng rồi. Khi số đường sức từ xuyên qua khung nhiều nhất, dòng điện bằng không. Khi không có đường sức nào xuyên qua, dòng điện lớn nhất.",
+  "nghe_lai": "đúng rồi khi số đường sức từ xuyên qua khung nhiều nhất dòng điện bằng không khi không có đường sức nào xuyên qua dòng điện lớn nhất",
+  "khop": 1.0
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98
+ },
+ "fin": {
+  "doc": "Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều.",
+  "nghe_lai": "khung dây quay số đường sức từ xuyên qua tiếp diện của khung bính thiên tăng giảm luân phiên vì vậy trong khung xuất hiện dòng điện xoay chiều",
+  "khop": 0.98
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.93
+ },
+ "y00": {
+  "doc": "Tất cả đường sức đều xuyên qua khung.",
+  "nghe_lai": "tất cả đường sức đều xuyên qua khung",
+  "khop": 1.0
+ },
+ "y10": {
+  "doc": "Không đường sức nào xuyên qua khung.",
+  "nghe_lai": "không đường sức nào xuyên qua khung",
+  "khop": 1.0
+ },
+ "y01": {
+  "doc": "Đèn tắt, dòng điện bằng không.",
+  "nghe_lai": "đèn tắt dòng điện bằng không",
+  "khop": 1.0
+ },
+ "y11": {
+  "doc": "Đèn sáng nhất, dòng điện lớn nhất.",
+  "nghe_lai": "đèn sáng nhất dòng điện lớn nhất",
+  "khop": 1.0
+ },
+ "h0": {
+  "doc": "Em nhìn số đường sức ở góc dưới mô hình.",
+  "nghe_lai": "em nhìn số đường sức ở góc dưới mô hình",
+  "khop": 1.0
+ },
+ "h1": {
+  "doc": "Em nhìn ngọn đèn, và chấm vàng trên đồ thị.",
+  "nghe_lai": "em nhìn ngọn đèn và chấm vàng trên đồ thị",
+  "khop": 1.0
+ },
+ "q1": {
+  "doc": "Câu tiếp theo. Dòng điện lúc này thế nào?",
+  "nghe_lai": "câu tiếp theo dòng điện lúc này thế nào",
+  "khop": 1.0
+ },
+ "quay": {
+  "doc": "Khung dây đang quay. Số đường sức xuyên qua khung thay đổi liên tục, nên có dòng điện xoay chiều.",
+  "nghe_lai": "khung dây đang quay số đường sức xuyên qua khung thay đổi liên tục nên có dòng điện xoay chiều",
+  "khop": 1.0
+ },
+ "dung": {
+  "doc": "Đang dừng hình. Đây là một khoảnh khắc lúc khung đang quay.",
+  "nghe_lai": "đang dừng hình đây là một khoảnh khắc lúc khung đang quay",
+  "khop": 1.0
+ },
+ "goc0": {
+  "doc": "Khung vuông góc với đường sức. Dòng điện bằng không.",
+  "nghe_lai": "khung vuông góc với đường sức dòng điện bằng không",
+  "khop": 1.0
+ },
+ "goc90": {
+  "doc": "Khung song song với đường sức. Dòng điện lớn nhất.",
+  "nghe_lai": "khung song với đường sức dòng điện lớn nhất",
+  "khop": 0.95
+ },
+ "nhanh": {
+  "doc": "Khung quay nhanh hơn, dòng điện lớn hơn.",
+  "nghe_lai": "khung quay nhanh hơn dòng điện lớn hơn",
+  "khop": 1.0
+ },
+ "cham": {
+  "doc": "Khung quay chậm lại, dòng điện nhỏ hơn.",
+  "nghe_lai": "khung quay chậm lại dòng điện nhỏ hơn",
+  "khop": 1.0
+ },
+ "nv0": {
+  "doc": "Xoay khung tới lúc đèn tắt.",
+  "nghe_lai": "xoay khung tới lúc đèn tắt",
+  "khop": 1.0
+ },
+ "nv1": {
+  "doc": "Xoay khung tới lúc đèn sáng nhất.",
+  "nghe_lai": "xoay khung tới lúc đèn sáng nhất",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Bấm quay, rồi cho khung quay thật nhanh.",
+  "nghe_lai": "bấm quay rồi cho khung quay thật nhanh",
+  "khop": 1.0
+ }
+}

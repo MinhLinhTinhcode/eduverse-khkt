@@ -1,73 +1,73 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
   "Nải chuối chín toả ra khí ethylene."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Chuối ủ lên men thành ethylic alcohol, rồi thành giấm, có acetic acid."
+  "Ủ lên men, chuối cho ta ethylic alcohol, rồi thành giấm, có acetic acid."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
-  "Ba chất này đều có hai nguyên tử carbon."
+  "Bất ngờ chưa: cả ba chất đều có hai nguyên tử carbon!"
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Giấm và cồn đều có chất gồm hai nguyên tử carbon. Theo em, vì sao chỉ giấm có vị chua?"
+  "Giấm và cồn đều có chất gồm hai nguyên tử carbon. Vậy mà chỉ giấm có vị chua! Theo em, vì sao?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Đây là phân tử ethylene. Em nhìn chỗ nối giữa hai nguyên tử carbon nhé."
+  "Đây là phân tử ethylene. Em nhìn kĩ chỗ nối giữa hai nguyên tử carbon nhé."
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Đây là phản ứng cộng. Nước cộng vào ethylene, nhờ acid và nhiệt độ. Em nhìn nhóm nguyên tử mới xuất hiện nhé."
+  "Nước đến rồi! Nước cộng vào ethylene, nhờ acid và nhiệt độ. Em tìm nhóm nguyên tử mới xuất hiện nhé."
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Đây là lên men giấm. Ethylic alcohol tác dụng với oxygen, nhờ men giấm. Em nhìn đầu bên phải của phân tử nhé."
+  "Giờ tới lượt oxygen! Đây là lên men giấm: ethylic alcohol tác dụng với oxygen, nhờ men giấm. Em nhìn đầu bên phải của phân tử nhé."
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Ba phân tử đứng cạnh nhau. Em tìm điểm giống nhau nhé."
+  "Ba phân tử đứng cạnh nhau. Đố em, chúng giống nhau ở điểm nào?"
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Ta cho giấy quỳ tím ẩm vào ba lọ. Em xem giấy nào đổi màu."
+  "Thử tài quỳ tím! Ta cho giấy quỳ tím ẩm vào ba lọ. Giấy nào sẽ đổi màu đây?"
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm COOH, nên có tính acid."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau."
  ],
@@ -181,9 +181,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -310,5 +310,23 @@
   "",
   "vi",
   "Đây là mô hình rỗng. Em nhìn rõ các liên kết."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Tìm liên kết đôi trong ethylene."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc có acetic acid."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc giấy quỳ tím đổi màu."
  ]
 ]

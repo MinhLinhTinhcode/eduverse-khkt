@@ -41,9 +41,29 @@ let lan = 0;
 export function tranh() {
   if (lan++ % 4) return; const L = document.querySelectorAll('.rt'); if (!L.length) return;
   const K = ['bk', 'top'].map((k) => document.getElementById(k)).filter((e) => e && !e.hidden).map((e) => e.getBoundingClientRect());
+  const DA = [];
   for (const t of L) {
     if (t.hidden || t.style.visibility === 'hidden') continue; const cu = parseFloat(t.style.marginTop) || 0, r = t.getBoundingClientRect(), y = r.top - cu; let d = 0;
     for (const [i, k] of K.entries()) if (r.left < k.right + (i ? 4 : 66) && r.right > k.left - 4 && y < k.bottom + (i ? 6 : 28) && y + r.height > k.top) d = Math.max(d, k.bottom + (i ? 8 : 30) - y);
+    /* hai nhãn đè nhau (điện thoại): nhãn sau nhích lên trên nhãn trước */
+    if (!d) for (const q of DA) if (r.left < q.r - 3 && r.right > q.l + 3 && y + d < q.b - 2 && y + d + r.height > q.t + 2) d = q.t - r.height - 2 - y;
+    DA.push({ l: r.left, r: r.right, t: y + d, b: y + d + r.height });
     if (Math.abs(d - cu) > 1) t.style.marginTop = d ? d + 'px' : '';
   }
+}
+/* Ba nhiệm vụ nhỏ ở mục Khám phá. Chỉ tính khi em đã chạm hoặc kéo sau lúc nhận nhiệm vụ; xong thì reo, chờ đọc hết câu đang đọc rồi mới đọc nhiệm vụ sau.
+   DS: [[điều kiện, câu hiện trên màn hình], …]; o: { mo: đang ở mục Khám phá?, ban: đang đọc?, say, ding }. Không lưu, không gửi gì. */
+export function nhiemVu(DS, o) {
+  const nv = { i: 0 }, het = 'Xong cả ba nhiệm vụ! Em tự do khám phá nhé.'; let cham = false, cho = false;
+  const ve = () => { const e = document.getElementById('nv'); if (e) { e.innerHTML = nv.ruot(); e.className = 'nv' + (nv.i >= DS.length ? ' xong' : ''); if (e.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) e.animate([{ transform: 'scale(.92)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], 320); } };
+  nv.ruot = () => (nv.i < DS.length ? '<b>Nhiệm vụ ' + (nv.i + 1) + '/' + DS.length + '</b> ' + DS[nv.i][1] : het);
+  nv.chu = () => '<span class="nv' + (nv.i >= DS.length ? ' xong' : '') + '" id="nv" role="status">' + nv.ruot() + '</span>';
+  nv.doc = () => { cham = cho = false; return nv.i ? (nv.i < DS.length ? ['nv' + nv.i] : []) : ['kp', 'nv0']; };
+  for (const k of ['pointerdown', 'keydown', 'input']) document.addEventListener(k, () => { cham = true; }, true);
+  setInterval(() => {
+    if (!o.mo()) { cho = false; return; }
+    if (nv.i < DS.length && cham && DS[nv.i][0]()) { nv.i++; cho = true; cham = false; o.ding(1); ve(); }
+    if (cho && !o.ban()) { cho = false; o.say(nv.i >= DS.length ? ['nvhet'] : ['nvok' + (nv.i - 1), 'nv' + nv.i]); }
+  }, 200);
+  return nv;
 }

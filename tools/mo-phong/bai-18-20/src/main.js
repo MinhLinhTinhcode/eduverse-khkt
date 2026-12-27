@@ -1,5 +1,5 @@
 /* Giữ nguyên hình, màu, lời văn, giọng đọc và trình tự của tệp mẫu do giáo viên gửi; phần sửa thêm ghi ở PHIEN_BAN.md (2.19). */
-import { taiAm, veBai, nhay, nho, chua, thanh, anhThay, tranh } from '../../chung/mau.js';
+import { taiAm, veBai, nhay, nho, chua, thanh, anhThay, tranh, nhiemVu } from '../../chung/mau.js';
 const THREE=window.THREE,{VOICE,WORDS}=taiAm();
 const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
 /* p: 0 nhôm · 1 ấn viên bi, các lớp trượt · 2 thêm nguyên tố khác · 3 so sánh · 4 thép */
@@ -10,7 +10,7 @@ let R,nhe=false;try{if(/[?&]2d\b/.test(location.search))throw 0;R=new T.WebGLRen
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,1200);
 if(!nhe){const p=new T.PMREMGenerator(R);sc.environment=p.fromScene(new T.RoomEnvironment(),.03).texture;sc.environmentIntensity=.62;p.dispose()}
-sc.add(new T.HemisphereLight(0xf2f8ff,0x7d8aa0,.7));const sun=new T.DirectionalLight(0xfff0d8,2.4);sun.position.set(-26,46,44);sun.target.position.set(9,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-38,right:38,top:26,bottom:-26,near:5,far:130});sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;sun.shadow.radius=4;sc.add(sun,sun.target);
+sc.add(new T.HemisphereLight(0xf2f8ff,0x7d8aa0,.7));const sun=new T.DirectionalLight(0xfff0d8,2.4);sun.position.set(-26,46,44);sun.target.position.set(9,0,0);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-38,right:38,top:26,bottom:-26,near:5,far:130});sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;sun.shadow.radius=4;sc.add(sun,sun.target);
 const pm=(c,r=.4,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:r,...o}),me=(g,m,to=sc)=>{const x=new T.Mesh(g,m);x.castShadow=x.receiveShadow=true;to.add(x);return x};
 /* ---------- Tinh thể: các lớp nguyên tử xếp khít ---------- */
 const X0=9,X2=28,CY=5.4,LR=7.7,D=1.42,AR=D*.475,HY=D*Math.sqrt(2/3),ZS=D/(2*Math.sqrt(3)),NL=6;
@@ -20,7 +20,7 @@ const LAT=[];for(let k=0;k<NL;k++){const c=k%3;for(let j=-2;j<=2;j++)for(let i=-
 const slip=f=>{const n=Math.floor(f+1e-9),u=cl(f-n),t=u<.5?2*u:2-2*u;return[(n+u)*D,t*ZS,.1*D*Math.sin(2*PI*u)**2]};
 const PL=[1,3];/* mặt trượt nằm ngay trên lớp 1 và lớp 3 */
 const SPEC={al:[0xb4c3d4,1,.24],cu:[0xd9621f,.82,.26],mg:[0x2fae6c,1.13,.3],mn:[0x8257e0,.84,.28],fe:[0x7488a6,1,.27],c:[0x1d2228,.46,.35]};
-const sph=new T.SphereGeometry(1,28,20),mk=(k,n)=>{const [c,,r]=SPEC[k],m=new T.InstancedMesh(sph,pm(c,r,{metalness:k==='c'?.1:.62,clearcoat:.5,clearcoatRoughness:.25}),n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;sc.add(m);return m};
+const sph=new T.SphereGeometry(1,nho()?16:22,nho()?11:15),mk=(k,n)=>{const [c,,r]=SPEC[k],m=new T.InstancedMesh(sph,pm(c,r,{metalness:k==='c'?.1:.62,clearcoat:.5,clearcoatRoughness:.25}),n);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;sc.add(m);return m};
 const NA=LAT.length,AL=mk('al',NA*2),FR={cu:mk('cu',24),mg:mk('mg',24),mn:mk('mn',12)};
 /* nguyên tử thêm vào: rải gần các mặt trượt, không đứng sát nhau */
 const SUB=[];{const kinds=['cu','mg','cu','mg','mn'];const at=(k,i,j)=>LAT.findIndex(a=>a.k===k&&a.i===i&&a.j===j);const L=[[5,0,2],[5,-2,1],[5,2,0],[4,-1,2],[4,2,2],[4,1,-1],[3,-3,2],[3,1,2],[3,-1,0],[3,2,0],[2,-1,2],[2,2,1],[2,0,-1],[2,2,-2],[1,-2,2],[1,1,2],[1,2,0],[1,-1,-1],[0,0,2],[0,-3,1],[0,2,0],[5,-1,-2],[2,-3,-1],[4,3,-2]];L.forEach((a,n)=>{const q=at(...a);if(q>=0)SUB.push({a:q,s:kinds[n%5],d:rnd(),from:V((rnd()*2-1)*9,11+rnd()*5,4+rnd()*5)})})}
@@ -116,7 +116,7 @@ function label(){const b=$('stage').getBoundingClientRect(),on=S.begun&&!intro&&
 /* ---------- Giọng đọc và phụ đề ---------- */
 const au=new Audio();let queue=[],after=null,tm=0;
 let dangDoc=false;function next(){clearTimeout(tm);const k=queue.shift();dangDoc=!!k;if(!k){$('sub').hidden=true;const f=after;after=null;f&&f();return}
- $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
+ $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp|nv\d)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
  au.src=VOICE[k];au.play().catch(e=>{if(e.name!=='AbortError')wait()})}
 au.onended=()=>{tm=setTimeout(next,220)};
 function hush(){dangDoc=false;clearTimeout(tm);au.pause();queue=[];after=null;$('sub').hidden=true}
@@ -125,7 +125,7 @@ function say(l,f){hush();queue=[...l];after=f||null;next()}
 
 /* ---------- Chuyển động ---------- */
 function to(keys,f){if(calm){for(const k of keys)S.p=k.p;VC=null;tween=null;dirty=true;f&&f();return}tween={q:[...keys],f,t:0,a:null}}
-function soft(on){fine=on;ratio=on?Math.min(devicePixelRatio||1,2):1;sun.castShadow=on;const b=$('qual');b.textContent=on?'Chất lượng hình: Cao':'Chất lượng hình: Nhẹ, chạy mượt';b.setAttribute('aria-pressed',!on);size()}
+function soft(on){fine=on;ratio=on?Math.min(devicePixelRatio||1,2):nho()?1.5:1;sun.castShadow=on;const b=$('qual');b.textContent=on?'Chất lượng hình: Cao':'Chất lượng hình: Nhẹ, chạy mượt';b.setAttribute('aria-pressed',!on);size()}
 $('qual').onclick=()=>soft(!fine);
 function loop(ms){requestAnimationFrame(loop);const raw=(ms-last)/1000||0,dt=Math.min(.05,raw);last=ms;let mov=!calm;if(!calm)ck+=dt;
  for(const k in C){const d=G[k]-C[k];if(Math.abs(d)>.0005){C[k]+=d*(1-Math.exp(-dt*(k==='ov'?3:8)));if(calm)C[k]=G[k];mov=true}else C[k]=G[k]}
@@ -164,7 +164,7 @@ function go(n){playing=false;big(null);chay=null;S.step=n;name(null);tween=null;
  if(n===0){to([{p:0,d:S.p>.01?2:.1}]);s.innerHTML=head('Why are alloys harder?','Vì sao hợp kim thường cứng hơn kim loại nguyên chất?')+'<div class="opts">'+['Nguyên tử to hơn','Các lớp nguyên tử khó trượt','Hợp kim nặng hơn'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
  if(n===1)S.sum?summary():obs();
  if(n===2){sen();if(S.order.length<5)say(['exp'])}
- if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá','Kéo thanh dưới mô hình, hoặc chạm vào mô hình.')+'<div class="opts duo"><button id="j1">Ấn viên bi</button><button id="j2">Tạo hợp kim</button><button id="j3">So sánh</button><button id="jv" aria-pressed="false">Nhìn tất cả</button></div><button class="go" id="pl">Xem từ đầu</button>';say(['kp']);$('j1').onclick=()=>jump(0,1,DUR[1],'j1');$('j2').onclick=()=>jump(1,2,DUR[2],'j2');$('j3').onclick=()=>jump(2,3,DUR[3],'j3');$('jv').onclick=()=>{ding(2);G.ov=G.ov?0:1;dirty=true;ovb();if(G.ov&&!chay&&!playing)say(['toan'])};$('pl').onclick=startPlay;const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
+ if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá',NHV.chu())+'<div class="opts duo"><button id="j1">Ấn viên bi</button><button id="j2">Tạo hợp kim</button><button id="j3">So sánh</button><button id="jv" aria-pressed="false">Nhìn tất cả</button></div><button class="go" id="pl">Xem từ đầu</button>';say(NHV.doc());$('j1').onclick=()=>jump(0,1,DUR[1],'j1');$('j2').onclick=()=>jump(1,2,DUR[2],'j2');$('j3').onclick=()=>jump(2,3,DUR[3],'j3');$('jv').onclick=()=>{ding(2);G.ov=G.ov?0:1;dirty=true;ovb();if(G.ov&&!chay&&!playing)say(['toan'])};$('pl').onclick=startPlay;const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
 function obs(){const k=S.pos,q=QS[k];S.ans=[-1,-1];S.q=q.map(x=>x[2]);
  $('scr').innerHTML='<div class="dots" role="img" aria-label="Phần '+(k+1)+' trên 5">'+[0,1,2,3,4].map(i=>'<i class="'+(i<k?'done':i===k?'on':'')+'"></i>').join('')+'</div>'+head(...LV[k])+q.map((x,c)=>'<div class="q" id="q'+c+'"'+(c?' style="visibility:hidden"':'')+'><p class="v">'+x[0]+'</p><div class="two">'+x[1].map((t,v)=>'<button data-c="'+c+'" data-v="'+v+'" disabled>'+t+'</button>').join('')+'</div></div>').join('')+'<div class="fb" id="fb" role="status"></div><button class="go" id="nx" style="visibility:hidden">Tiếp</button>';$('nx').onclick=()=>{if(S.pos<4){S.pos++;obs()}else summary()};
  say(['o'+k]);if(S.p>k+.01||S.p<k-1.01){tween=null;S.p=Math.max(0,k-1);VC=null;nhay($('cv'),calm)}to([{p:k,d:DUR[k]}],()=>{if(S.step===1&&!S.sum)document.querySelectorAll('[data-c]').forEach(b=>b.disabled=false)})}
@@ -191,5 +191,8 @@ $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();
 $('inf').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 
 function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else S.p=2;ck=3.1;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
+const gan=r=>Math.abs(S.p-r)<.1&&!tween&&!playing;/* điện thoại: mở sẵn ở mức nhẹ (không bóng đổ); bấm nút thông tin để chọn lại mức cao */
+if(nho()||(navigator.deviceMemory||8)<=3)soft(false);
+const NHV=nhiemVu([[()=>gan(1),'Kéo tới lúc các lớp nguyên tử nhôm trượt đi.'],[()=>sel==='cu','Tìm một nguyên tử đồng trong hợp kim.'],[()=>sel==='c','Tìm nguyên tử carbon trong thép.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{18:87,20:97});
-window.__d={nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},POS,LAT,SUB,AR,D,SPEC,atom,slip,vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};
+window.__d={NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},POS,LAT,SUB,AR,D,SPEC,atom,slip,vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};

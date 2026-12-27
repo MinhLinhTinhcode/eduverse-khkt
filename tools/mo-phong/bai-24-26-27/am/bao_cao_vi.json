@@ -1,0 +1,187 @@
+{
+ "i1": {
+  "doc": "Nải chuối chín toả ra khí ê thi lin.",
+  "nghe_lai": "nải chuối chín tỏa ra khí ê lin",
+  "khop": 0.94
+ },
+ "i2": {
+  "doc": "Ủ lên men, chuối cho ta ê thi lích eo cô hon, rồi thành giấm, có a xê tích a xít.",
+  "nghe_lai": "ủ lên men chuối cho ta ê thy lik econ rồi thành giấm có actic axit",
+  "khop": 0.89
+ },
+ "i3": {
+  "doc": "Bất ngờ chưa: cả ba chất đều có hai nguyên tử các bon!",
+  "nghe_lai": "bất ngờ chưa cả ba chất đều có hai nguyên tử các bon",
+  "khop": 1.0
+ },
+ "pred": {
+  "doc": "Giấm và cồn đều có chất gồm hai nguyên tử các bon. Vậy mà chỉ giấm có vị chua! Theo em, vì sao?",
+  "nghe_lai": "dấm và cồn đều có chất gồm hai nguyên tử các bon vậy mà chỉ giấm có vị chua theo em vì sao",
+  "khop": 1.0
+ },
+ "o0": {
+  "doc": "Đây là phân tử ê thi lin. Em nhìn kĩ chỗ nối giữa hai nguyên tử các bon nhé.",
+  "nghe_lai": "đây là phân tử ê lin em nhìn kỹ chỗ nối giữa hai nguyên tử các bon nhá",
+  "khop": 0.95
+ },
+ "o1": {
+  "doc": "Nước đến rồi! Nước cộng vào ê thi lin, nhờ a xít và nhiệt độ. Em tìm nhóm nguyên tử mới xuất hiện nhé.",
+  "nghe_lai": "nước đến rồi nước cộng vào ê lin nhờ axit và nhiệt độ em tìm nhóm nguyên tử mới xuất hiện nhé",
+  "khop": 0.98
+ },
+ "o2": {
+  "doc": "Giờ tới lượt ô xi gen! Đây là lên men giấm: ê thi lích eo cô hon tác dụng với ô xi gen, nhờ men giấm. Em nhìn đầu bên phải của phân tử nhé.",
+  "nghe_lai": "giờ tới lượt oxy đây là lên men dấm ê likeocon tác dụng với oxy nhờ men dấm em nhìn đầu bên phải của phân tử nhé",
+  "khop": 0.92
+ },
+ "o3": {
+  "doc": "Ba phân tử đứng cạnh nhau. Đố em, chúng giống nhau ở điểm nào?",
+  "nghe_lai": "ba phân tử đứng cạnh nhau đố em chúng giống nhau ở điểm nào",
+  "khop": 1.0
+ },
+ "o4": {
+  "doc": "Thử tài quỳ tím! Ta cho giấy quỳ tím ẩm vào ba lọ. Giấy nào sẽ đổi màu đây?",
+  "nghe_lai": "thử tài quỳ tím ta cho giấy quỳ tím ẩm vào ba lọ giấy nào sẽ đổi màu đây",
+  "khop": 1.0
+ },
+ "sum": {
+  "doc": "Cả ba chất đều có hai nguyên tử các bon. Chỉ a xê tích a xít có nhóm xê, ô, ô, hát, nên có tính a xít.",
+  "nghe_lai": "cả ba chất đều có hai nguyên tử các bon chỉ actic axit có nhóm c o h nên có tính axit",
+  "khop": 0.93
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử thứ ghép thành một câu tiếng anh nhé",
+  "khop": 0.97
+ },
+ "fin": {
+  "doc": "Ba chất này đều có hai nguyên tử các bon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau.",
+  "nghe_lai": "ba chất này đều có hai nguyên tử các bon cấu tạo phân tử khác nhau nên tính chất khác nhau",
+  "khop": 1.0
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Đó là liên kết đôi.",
+  "nghe_lai": "đó là liên kết đôi",
+  "khop": 1.0
+ },
+ "y10": {
+  "doc": "Ô hát là nhóm đặc trưng của ê thi lích eo cô hon.",
+  "nghe_lai": "ô h là nhóm đặc trưng của ê lik eocon",
+  "khop": 0.84
+ },
+ "y11": {
+  "doc": "Liên kết kém bền trong liên kết đôi bị phá vỡ.",
+  "nghe_lai": "liên kết kém bền trong liên kết đôi bị phá vỡ",
+  "khop": 1.0
+ },
+ "y20": {
+  "doc": "Nhóm xê ô ô hát. Một phân tử nước tách ra.",
+  "nghe_lai": "nhóm c o một phân tử nước tách ra",
+  "khop": 0.87
+ },
+ "y30": {
+  "doc": "Ba phân tử khác nhau ở phần tô vàng.",
+  "nghe_lai": "ba phân tử khác nhau ở phần tô vàng",
+  "khop": 1.0
+ },
+ "y40": {
+  "doc": "Nhóm xê ô ô hát làm a xê tích a xít có tính a xít.",
+  "nghe_lai": "nhóm co o làm actic axit có tính axit",
+  "khop": 0.84
+ },
+ "h00": {
+  "doc": "Em đếm số thanh nối giữa hai quả cầu đen.",
+  "nghe_lai": "em đếm số thanh nối giữa hai quả cầu",
+  "khop": 0.95
+ },
+ "h10": {
+  "doc": "Em đếm số quả cầu đỏ vừa thêm vào.",
+  "nghe_lai": "em đếm số quả cầu đỏ vừa thêm vào",
+  "khop": 1.0
+ },
+ "h11": {
+  "doc": "Em đếm lại số thanh nối giữa hai các bon.",
+  "nghe_lai": "giúp em đếm lại số thanh nối giữa hai các bon",
+  "khop": 0.95
+ },
+ "h20": {
+  "doc": "Em đếm số quả cầu đỏ ở cuối phân tử.",
+  "nghe_lai": "em đếm số quả cầu đỏ ở cuối phân tử",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Ê thi lin không có quả cầu đỏ nào.",
+  "nghe_lai": "ê thy lin không có quả cầu đỏ nào",
+  "khop": 1.0
+ },
+ "h40": {
+  "doc": "Em nhìn lọ nào có giấy màu đỏ.",
+  "nghe_lai": "em nhìn lọ nào có giấy màu đỏ",
+  "khop": 1.0
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Liên kết đôi còn không?",
+  "nghe_lai": "câu tiếp theo liên kết đôi còn không",
+  "khop": 1.0
+ },
+ "g0": {
+  "doc": "Đây là ê thi lin. Hai nguyên tử các bon nối với nhau bằng liên kết đôi.",
+  "nghe_lai": "đây là ê thi lin hai nguyên tử các bon nối với nhau bằng liên kết đồi",
+  "khop": 1.0
+ },
+ "g1": {
+  "doc": "Thêm nước. Phân tử nước cộng vào ê thi lin, tạo thành ê thi lích eo cô hon, có nhóm ô hát.",
+  "nghe_lai": "thêm nước phân tử nước cộng vào ê thy lin tạo thành ê thy lik eocon có nhóm ô",
+  "khop": 0.94
+ },
+ "g2": {
+  "doc": "Thêm ô xi gen. ê thi lích eo cô hon tác dụng với ô xi gen, nhờ men giấm, tạo thành a xê tích a xít và nước.",
+  "nghe_lai": "thêm oxy etilickon tác dụng với oxy nhờ men dấm tạo thành actic axit và nước",
+  "khop": 0.87
+ },
+ "g3": {
+  "doc": "Ba phân tử đều có hai nguyên tử các bon, nhưng khác nhau ở nhóm nguyên tử.",
+  "nghe_lai": "ba phân tử đều có hai nguyên tử các bon nhưng khác nhau ở nhóm nguyên tử",
+  "khop": 1.0
+ },
+ "g4": {
+  "doc": "Thử quỳ tím. Chỉ giấy trong lọ a xê tích a xít hoá đỏ.",
+  "nghe_lai": "thử quỷ tím chỉ giấy trong lò atic axit hóa đỏ",
+  "khop": 0.96
+ },
+ "gx": {
+  "doc": "Vậy là cấu tạo phân tử khác nhau, nên tính chất của ba chất khác nhau.",
+  "nghe_lai": "vậy là cấu tạo phân tử khác nhau nên tính chất của ba chất khác nhau",
+  "khop": 1.0
+ },
+ "dac": {
+  "doc": "Đây là mô hình đặc. Các nguyên tử nằm sát nhau.",
+  "nghe_lai": "đây là mô hình đạt các nguyên tử nằm sát nhau",
+  "khop": 0.97
+ },
+ "rong": {
+  "doc": "Đây là mô hình rỗng. Em nhìn rõ các liên kết.",
+  "nghe_lai": "đây là mô hình rỗng em nhìn rõ các liên kết",
+  "khop": 1.0
+ },
+ "nv0": {
+  "doc": "Tìm liên kết đôi trong ê thi lin.",
+  "nghe_lai": "tìm liên kết đôi trong eti lin",
+  "khop": 0.98
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc có a xê tích a xít.",
+  "nghe_lai": "kéo tới lúc có ac tích axit",
+  "khop": 0.93
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc giấy quỳ tím đổi màu.",
+  "nghe_lai": "kéo tới lúc giấy quỳ tím đổi màu",
+  "khop": 1.0
+ }
+}

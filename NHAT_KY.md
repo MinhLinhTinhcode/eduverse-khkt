@@ -322,3 +322,18 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật; chưa có người nghe lại toàn bộ giọng máy, nhất là các từ mượn như *enzyme, histone, chromatid*.
 - Giáo viên bộ môn chưa duyệt; trang vẫn ghi "Bản nháp".
+
+## 28/12/2026 — Bản 2.20 (nhánh giong-moi-nhiem-vu): giọng đọc mới, nhiệm vụ nhỏ
+
+**Người yêu cầu quyết định**
+- Muốn giọng đọc hấp dẫn hơn; nghe thử bốn giọng và chọn giọng C (nữ trầm, nhẹ nhàng). Giao AI tự cải tiến thí nghiệm.
+
+**AI hỗ trợ (Claude)**
+- Viết lại lời dẫn, thu lại toàn bộ lời tiếng Việt, kiểm tra bằng nhận dạng giọng nói.
+- Thêm ba nhiệm vụ nhỏ ở mục Khám phá của 11 mô hình; làm nhẹ Lò cao và Hợp kim trên điện thoại.
+
+**Kết quả thử**
+- `npm test` 158/158. Chạy hết bài bằng trình duyệt ở 360×680 cho cả 11 mô hình, ở 1366×700 cho phần lớn.
+
+**Chưa làm được / cần người thật**
+- Chưa đo tốc độ trên điện thoại thật. Lời mới cần giáo viên bộ môn đọc lại.

@@ -1,79 +1,79 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
   "Đây là một tế bào."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Bên trong có nhân tế bào, rất nhỏ."
+  "Bên trong có nhân tế bào, nhỏ xíu."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
   "Trong nhân có các nhiễm sắc thể."
  ],
  [
   "i4",
-  "mau",
+  "",
   "vi",
-  "Duỗi nhiễm sắc thể ra, ta gặp sợi DNA."
+  "Duỗi nhiễm sắc thể ra, ta gặp sợi DNA!"
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Tổng chiều dài DNA trong nhân lên tới hàng mét, còn nhân tế bào thì rất nhỏ. Theo em, DNA nằm gọn bằng cách nào?"
+  "Tổng chiều dài DNA trong nhân lên tới hàng mét, còn nhân tế bào thì bé tí! Theo em, DNA nằm gọn bằng cách nào?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Đây là sợi DNA đang duỗi thẳng. Em nhìn độ dày của sợi và thước đo nhé."
+  "Đây là sợi DNA đang duỗi thẳng. Em nhìn độ dày của sợi, rồi nhìn thước đo nhé."
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Những hạt tròn là protein histone. Em nhìn sợi DNA và thước đo nhé."
+  "Những hạt tròn là protein histone. Trông có giống chuỗi ngọc không? Em nhìn thước đo nữa nhé."
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Chuỗi hạt vừa cuộn lại. Em quan sát tiếp nhé."
+  "Chuỗi hạt vừa cuộn lại! Em xem, thước đo thay đổi thế nào?"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Sợi cuộn xoắn thêm nhiều mức nữa. Em tìm đoạn gene màu vàng xem."
+  "Cuộn nữa, cuộn nữa! Sợi cuộn xoắn thêm nhiều mức. Đố em tìm được đoạn gene màu vàng!"
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
   "Sợi duỗi ra, DNA nhân đôi, rồi cả hai cùng cuộn lại. Em đếm số phân tử DNA nhé."
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "DNA không hề bị cắt. DNA liên kết với protein histone tạo thành sợi nhiễm sắc, rồi cuộn xoắn qua nhiều mức."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "DNA liên kết với protein histone tạo thành sợi nhiễm sắc. Sợi nhiễm sắc cuộn xoắn qua nhiều mức độ, tạo nên nhiễm sắc thể."
  ],
@@ -151,9 +151,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -322,5 +322,23 @@
   "",
   "vi",
   "Trở về một phân tử DNA."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc DNA quấn quanh hạt histone."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Cuộn sợi thật gọn thành nhiễm sắc thể."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Làm ra nhiễm sắc thể có hai chromatid."
  ]
 ]

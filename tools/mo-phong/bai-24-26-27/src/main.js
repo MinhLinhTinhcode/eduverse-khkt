@@ -1,5 +1,5 @@
 /* Giữ nguyên hình, màu, lời văn, giọng đọc và trình tự của tệp mẫu do giáo viên gửi; phần sửa thêm ghi ở PHIEN_BAN.md (2.18). */
-import { taiAm, veBai, nhay, nho, chua, thanh } from '../../chung/mau.js';
+import { taiAm, veBai, nhay, nho, chua, thanh, nhiemVu } from '../../chung/mau.js';
 import { GEO } from './geo.js';
 import { BN, EL } from './phantu.js';
 import { ve2D } from './ve2d.js';
@@ -101,7 +101,7 @@ function label(){const b=$('stage').getBoundingClientRect(),p=S.p,one=p<.78?0:p<
 /* ---------- Giọng đọc và phụ đề ---------- */
 const au=new Audio();let queue=[],after=null,tm=0;
 let dangDoc=false;function next(){clearTimeout(tm);const k=queue.shift();dangDoc=!!k;if(!k){$('sub').hidden=true;const f=after;after=null;f&&f();return}
- $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
+ $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp|nv\d)/.test(k);const wait=()=>{tm=setTimeout(next,1300+WORDS[k].length*58)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
  au.src=VOICE[k];au.play().catch(e=>{if(e.name!=='AbortError')wait()})}
 au.onended=()=>{tm=setTimeout(next,220)};
 function hush(){dangDoc=false;clearTimeout(tm);au.pause();queue=[];after=null;$('sub').hidden=true}
@@ -148,7 +148,7 @@ function go(n){stopPlay();big(null);nut=null;S.step=n;name(null);tween=null;hush
  if(n===0){to([{p:0,d:1.4}]);s.innerHTML=head('What makes vinegar sour?','Giấm có acetic acid. Cồn có ethylic alcohol. Cả hai đều có 2 carbon. Vì sao chỉ giấm chua?')+'<div class="opts">'+['Nhiều carbon hơn','Nhóm nguyên tử khác','Nhiều nước hơn'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
  if(n===1)S.sum?summary():obs();
  if(n===2){sen();if(S.order.length<5)say(['exp'])}
- if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá','Kéo thanh dưới mô hình, hoặc chạm vào mô hình.')+'<div class="opts duo"><button id="jw">Thêm nước</button><button id="jo">Thêm oxygen</button><button id="jt">Thử quỳ tím</button><button id="jf" aria-pressed="false">Mô hình đặc</button></div><button class="go" id="pl">Xem từ đầu</button>';say(['kp']);$('jw').onclick=()=>jump(1,'jw');$('jo').onclick=()=>jump(2,'jo');$('jt').onclick=()=>jump(4,'jt');$('jf').onclick=()=>{ding(2);fill(G.v?0:1);if(!playing&&!nut)say([G.v?'dac':'rong'])};$('pl').onclick=()=>playing?stopPlay():startPlay();const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
+ if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá',NHV.chu())+'<div class="opts duo"><button id="jw">Thêm nước</button><button id="jo">Thêm oxygen</button><button id="jt">Thử quỳ tím</button><button id="jf" aria-pressed="false">Mô hình đặc</button></div><button class="go" id="pl">Xem từ đầu</button>';say(NHV.doc());$('jw').onclick=()=>jump(1,'jw');$('jo').onclick=()=>jump(2,'jo');$('jt').onclick=()=>jump(4,'jt');$('jf').onclick=()=>{ding(2);fill(G.v?0:1);if(!playing&&!nut)say([G.v?'dac':'rong'])};$('pl').onclick=()=>playing?stopPlay():startPlay();const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
 function obs(){const k=S.pos,q=QS[k];S.ans=[-1,-1];S.q=q.map(x=>x[2]);
  $('scr').innerHTML='<div class="dots" role="img" aria-label="Phần '+(k+1)+' trên 5">'+[0,1,2,3,4].map(i=>'<i class="'+(i<k?'done':i===k?'on':'')+'"></i>').join('')+'</div>'+head(...LV[k])+q.map((x,c)=>'<div class="q" id="q'+c+'"'+(c?' style="visibility:hidden"':'')+'><p class="v">'+x[0]+'</p><div class="two">'+x[1].map((t,v)=>'<button data-c="'+c+'" data-v="'+v+'" disabled>'+t+'</button>').join('')+'</div></div>').join('')+'<div class="fb" id="fb" role="status"></div><button class="go" id="nx" style="visibility:hidden">Tiếp</button>';$('nx').onclick=()=>{if(S.pos<4){S.pos++;obs()}else summary()};
  say(['o'+k]);if(S.p>k+.01||S.p<k-1.01){tween=null;S.p=Math.max(0,k-1);nhay($('cv'),calm)}to([{p:k,d:DUR[k],lin:1}],()=>{if(S.step===1&&!S.sum)document.querySelectorAll('[data-c]').forEach(b=>b.disabled=false)})}
@@ -174,5 +174,6 @@ $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();
 $('inf').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 
 function start(d){if(d&&d.begun){Object.assign(S,d,{k:0});$('start').hidden=true}else S.k=1;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
+const gan=r=>Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>sel==='dbl','Tìm liên kết đôi trong ethylene.'],[()=>gan(2),'Kéo tới lúc có acetic acid.'],[()=>gan(4),'Kéo tới lúc giấy quỳ tím đổi màu.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{24:111,26:118,27:123});
-window.__d={nhe,cam,get tween(){return !!tween},get playing(){return playing},S,G,C,wh:()=>wh,frame:p=>{stopPlay();tween=null;S.p=p;dirty=true}};
+window.__d={NHV,sel:()=>sel,nhe,cam,get tween(){return !!tween},get playing(){return playing},S,G,C,wh:()=>wh,frame:p=>{stopPlay();tween=null;S.p=p;dirty=true}};

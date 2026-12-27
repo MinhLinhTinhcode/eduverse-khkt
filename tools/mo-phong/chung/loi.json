@@ -61,33 +61,33 @@
  ],
  [
   "v_y0",
-  "mau",
+  "",
   "vi",
   "Tuyệt vời!"
  ],
  [
   "v_y1",
-  "mau",
+  "",
   "vi",
   "Giỏi lắm!"
  ],
  [
   "v_y2",
-  "mau",
+  "",
   "vi",
   "Làm tốt lắm!"
  ],
  [
   "v_n",
-  "mau",
+  "",
   "vi",
-  "Chưa đúng rồi, em nhìn lại mô hình nhé."
+  "Chưa đúng rồi. Không sao, em nhìn lại mô hình nhé."
  ],
  [
   "chon",
   "",
   "vi",
-  "Em bấm nút màu cam để xem mình đoán đúng không nhé."
+  "Để xem em đoán đúng không nhé! Em bấm nút màu cam đi nào."
  ],
  [
   "tiep",
@@ -100,5 +100,23 @@
   "",
   "vi",
   "Chưa đúng chỗ. Em đọc gợi ý bên dưới nhé."
+ ],
+ [
+  "nvok0",
+  "",
+  "vi",
+  "Đúng rồi! Nhiệm vụ tiếp theo nhé."
+ ],
+ [
+  "nvok1",
+  "",
+  "vi",
+  "Tuyệt vời! Chỉ còn một nhiệm vụ nữa thôi."
+ ],
+ [
+  "nvhet",
+  "",
+  "vi",
+  "Xuất sắc! Em đã xong cả ba nhiệm vụ. Giờ em cứ tự do khám phá nhé."
  ]
 ]

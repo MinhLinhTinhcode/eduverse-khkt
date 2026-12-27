@@ -1,0 +1,212 @@
+{
+ "i1": {
+  "doc": "Cầu, nhà cửa, xe cộ, đâu đâu cũng cần sắt thép.",
+  "nghe_lai": "cầu nhà cửa xe cộ đâu đâu cũng cần sắt thép",
+  "khop": 1.0
+ },
+ "i2": {
+  "doc": "Nhưng trong tự nhiên, sắt thường ẩn mình trong quặng.",
+  "nghe_lai": "nhưng trong tự nhiên sắt thường ẩn mình trong khoảng",
+  "khop": 0.94
+ },
+ "i3": {
+  "doc": "Muốn biến quặng thành gang, người ta cần một chiếc lò khổng lồ: lò cao!",
+  "nghe_lai": "muốn biến quặng thành gang người ta cần một chiếc lò khổng lồ lò cao",
+  "khop": 1.0
+ },
+ "pred": {
+  "doc": "Trong quặng, sắt kết hợp với ô xi gen. Theo em, làm thế nào để lấy được sắt ra?",
+  "nghe_lai": "trong quẳng sắt kết hợp với oxy gen theo em làm thế nào để lấy được sắt da",
+  "khop": 1.0
+ },
+ "o0": {
+  "doc": "Đây là lò cao, được cắt ra để em nhìn vào bên trong. Em xem nhé: nguyên liệu vào lò từ đâu?",
+  "nghe_lai": "đây là lò cao được cắt ra để em nhìn vào bên trong em xem nhá nguyên liệu vào lò từ đâu",
+  "khop": 0.98
+ },
+ "o1": {
+  "doc": "Thổi không khí nóng vào lò! Than cốc cháy rực lên rồi. Em nhìn trong kính phóng to nhé.",
+  "nghe_lai": "thổi không khí nóng vào lò than cốc cháy rực lên rồi em nhìn trong kính phóng to nhé",
+  "khop": 1.0
+ },
+ "o2": {
+  "doc": "Khí CO gặp quặng sắt! Em nhìn trong kính: khí CO lấy đi thứ gì?",
+  "nghe_lai": "khí c gặp quặng sắt em nhìn trong kính khí c lấy đi thứ gì",
+  "khop": 0.98
+ },
+ "o3": {
+  "doc": "Đá vôi giúp tạo ra xỉ. Em nhìn xuống đáy lò: xỉ và gang lỏng, cái nào nằm trên?",
+  "nghe_lai": "đá vôi giúp tạo ra sỉ em nhìn xuống đáy lò sỉ và gang lỏng cái nào nằm trên",
+  "khop": 1.0
+ },
+ "o4": {
+  "doc": "Mở cửa lò! Em nhìn xem gang lỏng, xỉ và khí thải ra ở những đâu.",
+  "nghe_lai": "mở cửa lò em nhìn xem gang lòng sỉ và khí thải ra ở những đâu",
+  "khop": 1.0
+ },
+ "sum": {
+  "doc": "Than cốc cháy, tạo ra khí CO. Khí CO lấy ô xi gen của quặng, tạo thành sắt. Sắt nóng chảy hoà tan một ít các bon, thành gang lỏng.",
+  "nghe_lai": "than cốc cháy tạo ra khí co khí co lấy oxy của quẳng tạo thành sắt nóng chảy hòa tan một ít các bon thành gang lỏng",
+  "khop": 0.97
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử thành một câu tiếng anh nhé",
+  "khop": 0.95
+ },
+ "fin": {
+  "doc": "Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy ô xi gen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng.",
+  "nghe_lai": "trong lò cao than cốc tạo ra khí co khí co lấy oxy gen ra khỏi quặng sắt nhẹ nên nổi lên trên gang lỏng",
+  "khop": 0.99
+ },
+ "g0": {
+  "doc": "Nguyên liệu gồm quặng sắt, đá vôi và than cốc. Tất cả được đưa vào qua miệng lò, rồi chuyển dần từ trên xuống.",
+  "nghe_lai": "nguyên liệu gồm quặng sắt đá vôi và than cốc tất cả được đưa vào qua miệng lò rồi chuyển dần từ trên xuống",
+  "khop": 1.0
+ },
+ "g1": {
+  "doc": "Không khí nóng được thổi từ dưới lên. Than cốc cháy tạo thành khí các bon đai ốc xai. Khí này gặp than cốc nóng, tạo thành khí CO.",
+  "nghe_lai": "không khí nóng được thổi từ dưới lên than cốc cháy tạo thành khí cao bondai ốc size khí này gặp than cốc nóng tạo thành khí co",
+  "khop": 0.97
+ },
+ "g2": {
+  "doc": "Khí CO phản ứng với các ốc xai của sắt trong quặng, tạo thành sắt. Sắt nóng chảy hoà tan một lượng nhỏ các bon, tạo thành gang lỏng.",
+  "nghe_lai": "khí co phản ứng với các ốc sai của sắt trong quẳng tạo thành sắt nóng chảy hòa tan một lượng nhỏ các bon tạo thành gang lỏng",
+  "khop": 0.98
+ },
+ "g3": {
+  "doc": "Đá vôi bị phân huỷ, rồi kết hợp với các ốc xai lẫn trong quặng, tạo thành xỉ. Xỉ nhẹ, nổi lên trên gang lỏng.",
+  "nghe_lai": "đá vôi bị phân hủy rồi kết hợp với các ốc sai lẫn trong quằng tạo thành sỉ nhẹ nổi lên trên gang lòng",
+  "khop": 0.99
+ },
+ "g4": {
+  "doc": "Gang lỏng và xỉ được đưa ra qua hai cửa khác nhau. Khí thải ra ngoài qua cửa ở gần miệng lò.",
+  "nghe_lai": "gang lòng và xin được đưa ra qua hai cửa khác nhau khí thải ra ngoài qua cửa ở gần miệng lò",
+  "khop": 0.99
+ },
+ "g5": {
+  "doc": "Gang cứng và giòn, dùng để đúc chi tiết máy, ống nước và nắp cống. Khí thải của lò phải được xử lí để bảo vệ môi trường.",
+  "nghe_lai": "gang cứng và giòn dùng để đúc chi tiết máy ống nước và nắp khí thải của lò phải phải được xử lý để bảo vệ môi trường",
+  "khop": 0.95
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Quặng sắt, than cốc, đá vôi vào từ miệng lò.",
+  "nghe_lai": "quặng sắt cốc đá vôi vào từ miệng lò",
+  "khop": 0.93
+ },
+ "y10": {
+  "doc": "Khí đi lên, nguyên liệu đi xuống.",
+  "nghe_lai": "khí đi lên nguyên liệu đi xuống",
+  "khop": 1.0
+ },
+ "y11": {
+  "doc": "Than cốc cháy tạo khí các bon đai ốc xai, rồi khí này gặp than cốc nóng, tạo thành khí xê ô.",
+  "nghe_lai": "than cốc cháy tạo khí các bondai ốc size rồi khí này gặp than cốc nóng tạo thành khí co",
+  "khop": 0.96
+ },
+ "y20": {
+  "doc": "Khí xê ô lấy ô xi gen, trở thành khí các bon đai ốc xai.",
+  "nghe_lai": "khí co lấy oxy trở thành khí các bondai ốc xài",
+  "khop": 0.92
+ },
+ "y21": {
+  "doc": "Sắt nóng chảy hoà tan ít các bon, thành gang lỏng.",
+  "nghe_lai": "sắt nóng chảy hòa tan ít các bon thành gang lỏng",
+  "khop": 1.0
+ },
+ "y30": {
+  "doc": "Xỉ nhẹ nên nổi lên trên.",
+  "nghe_lai": "xỉ nhẹ nên nổi lên trên",
+  "khop": 1.0
+ },
+ "y40": {
+  "doc": "Khí thải đi theo ống lớn ở gần miệng lò.",
+  "nghe_lai": "khí thải đi theo ống lớn ở gần miệng lò",
+  "khop": 1.0
+ },
+ "y41": {
+  "doc": "Gang lỏng nặng, ở dưới cùng, nên cửa thấp hơn.",
+  "nghe_lai": "gang lỏng nặng ở dưới cùng nên cửa thấp hơn",
+  "khop": 1.0
+ },
+ "h00": {
+  "doc": "Em nhìn xe chở nguyên liệu chạy lên tới đâu.",
+  "nghe_lai": "em nhìn xe chở nguyên liệu chạy lên tới đầu",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "Em tìm nhãn Không khí nóng.",
+  "nghe_lai": "em tìm nhãn không khí nóng",
+  "khop": 1.0
+ },
+ "h11": {
+  "doc": "Em xem hai phân tử cuối cùng trong kính.",
+  "nghe_lai": "em xem hai phân tử cuối cùng trong kính",
+  "khop": 1.0
+ },
+ "h20": {
+  "doc": "Em nhìn quả cầu màu đỏ đi theo khí nào.",
+  "nghe_lai": "em nhìn quả cầu màu đỏ đi theo khí nào",
+  "khop": 1.0
+ },
+ "h21": {
+  "doc": "Em đọc chữ trên hai quả cầu ở giữa kính.",
+  "nghe_lai": "em đọc chữ trên hai quả cầu ở giữa kính",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Em nhìn hai lớp lỏng ở đáy lò, lớp nào ở trên.",
+  "nghe_lai": "em nhìn hai lớp lỏng ở đáy lò lớp nào ở trên",
+  "khop": 1.0
+ },
+ "h40": {
+  "doc": "Em tìm nhãn Khí thải.",
+  "nghe_lai": "em tìm nhãn khí thải",
+  "khop": 1.0
+ },
+ "h41": {
+  "doc": "Em so cửa bên phải và cửa bên trái.",
+  "nghe_lai": "em so cửa bên phải và cửa bên trái",
+  "khop": 1.0
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Cuối cùng tạo thành khí gì?",
+  "nghe_lai": "câu tiếp theo cuối cùng tạo thành khí gì",
+  "khop": 1.0
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Trong kính còn lại chất gì?",
+  "nghe_lai": "câu tiếp theo trong kính còn lại chất gì",
+  "khop": 1.0
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Cửa nào thấp hơn?",
+  "nghe_lai": "câu tiếp theo cửa nào thấp hơn",
+  "khop": 1.0
+ },
+ "toan": {
+  "doc": "Đây là toàn cảnh lò cao.",
+  "nghe_lai": "đây là toàn cảnh lò cao",
+  "khop": 1.0
+ },
+ "nv0": {
+  "doc": "Chạm vào than cốc.",
+  "nghe_lai": "chạm vào than cốc",
+  "khop": 1.0
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc quặng biến thành sắt.",
+  "nghe_lai": "kéo tới lúc quặng biến thành sắt",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Tìm lớp xỉ nổi trên gang lỏng.",
+  "nghe_lai": "tìm lớp sỉ nổi trên gang lỏng",
+  "khop": 1.0
+ }
+}

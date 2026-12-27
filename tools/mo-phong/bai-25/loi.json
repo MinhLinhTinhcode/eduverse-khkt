@@ -1,109 +1,109 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
   "Xe chạy được là nhờ có xăng."
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Xăng được làm từ dầu mỏ."
+  "Mà xăng thì được làm từ dầu mỏ."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
-  "Ngoài biển có nhiều giàn khoan để lấy dầu."
+  "Ngoài khơi xa, những giàn khoan đang ngày đêm lấy dầu."
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Theo em, dầu mỏ nằm ở đâu dưới giàn khoan?"
+  "Đố em: ở dưới giàn khoan này, dầu mỏ nằm ở đâu?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Khối đất dưới biển được cắt ra để em nhìn bên trong. Em tìm phần màu đen, đó là dầu."
+  "Mình cắt khối đất dưới biển ra để nhìn vào trong nhé. Phần màu đen chính là dầu. Em thấy chưa?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Ta tới gần hơn. Em xem các lớp trong mỏ dầu: lớp nào ở trên, lớp nào ở dưới."
+  "Lại gần hơn nào! Mỏ dầu có mấy lớp? Lớp nào ở trên, lớp nào ở dưới?"
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Mũi khoan đi xuống. Em nhìn xem nó tới lớp nào thì dừng."
+  "Mũi khoan đang đi xuống! Em đoán xem, nó sẽ dừng ở lớp nào?"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Giàn khoan bắt đầu khai thác. Em nhìn trong ống dẫn, rồi nhìn con tàu."
+  "Dầu lên rồi! Em nhìn trong ống dẫn, rồi nhìn con tàu nhé."
  ],
  [
   "o4",
-  "mau",
+  "",
   "vi",
-  "Dầu thô tới nhà máy lọc dầu. Em nhìn từng tầng của tháp, xem mỗi sản phẩm dùng làm gì."
+  "Dầu thô đã tới nhà máy lọc dầu. Em nhìn từng tầng của tháp: mỗi sản phẩm dùng để làm gì?"
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác."
  ],
  [
   "g0",
-  "mau",
+  "",
   "vi",
   "Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hydrocarbon."
  ],
  [
   "g1",
-  "mau",
+  "",
   "vi",
   "Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí methane. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn."
  ],
  [
   "g2",
-  "mau",
+  "",
   "vi",
   "Để khai thác, người ta khoan qua các lớp đất đá, xuống tới lớp dầu."
  ],
  [
   "g3",
-  "mau",
+  "",
   "vi",
   "Dầu và khí theo ống đi lên. Sau khi loại bỏ tạp chất, ta thu được dầu thô. Dầu thô được đưa tới nhà máy lọc dầu bằng tàu chở dầu hoặc ống dẫn."
  ],
  [
   "g4",
-  "mau",
+  "",
   "vi",
   "Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu diesel và nhựa đường."
  ],
  [
   "g5",
-  "mau",
+  "",
   "vi",
   "Dầu mỏ có hạn. Các em nhớ dùng nhiên liệu tiết kiệm và an toàn nhé."
  ],
@@ -193,9 +193,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -316,5 +316,23 @@
   "",
   "vi",
   "Đây là toàn cảnh, từ giàn khoan xuống tới mỏ dầu."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Chạm vào lớp nằm trên cùng của mỏ dầu."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc mũi khoan chạm lớp dầu."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Tìm con tàu chở dầu."
  ]
 ]

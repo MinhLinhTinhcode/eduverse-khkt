@@ -1,73 +1,73 @@
 [
  [
   "i1",
-  "mau",
+  "",
   "vi",
-  "Than cháy, tỏa nhiệt rất mạnh."
+  "Bắt đầu từ một hòn than. Khi cháy, than toả nhiệt rất mạnh!"
  ],
  [
   "i2",
-  "mau",
+  "",
   "vi",
-  "Nước nóng dần, rồi sôi, và bốc thành hơi."
+  "Nước nóng dần, sôi lên, rồi bốc thành hơi."
  ],
  [
   "i3",
-  "mau",
+  "",
   "vi",
-  "Hơi nước đẩy tua-bin quay."
+  "Hơi nước ào tới, đẩy tua-bin quay tít!"
  ],
  [
   "i4",
-  "mau",
+  "",
   "vi",
-  "Tua-bin kéo khung dây quay giữa hai cực nam châm."
+  "Tua-bin kéo khung dây quay giữa hai cực nam châm. Điện sắp ra rồi đấy!"
  ],
  [
   "pred",
-  "mau",
+  "",
   "vi",
-  "Khung dây quay giữa hai cực nam châm. Theo em, khi nào dòng điện bằng không?"
+  "Khung dây quay liên tục giữa hai cực nam châm. Vậy mà có lúc, dòng điện lại bằng không! Theo em, đó là lúc nào?"
  ],
  [
   "o0",
-  "mau",
+  "",
   "vi",
-  "Lúc này, mặt khung vuông góc với đường sức từ. Em nhìn số đường sức, và nhìn ngọn đèn nhé."
+  "Lúc này, mặt khung vuông góc với đường sức từ. Em đếm số đường sức, rồi nhìn ngọn đèn. Có gì lạ không?"
  ],
  [
   "o1",
-  "mau",
+  "",
   "vi",
-  "Khung vừa quay một phần tư vòng. Em thấy điều gì thay đổi?"
+  "Khung vừa quay một phần tư vòng. Ồ, em thấy điều gì thay đổi?"
  ],
  [
   "o2",
-  "mau",
+  "",
   "vi",
-  "Khung đã quay được nửa vòng. Em quan sát tiếp nhé."
+  "Khung đã quay được nửa vòng. Em đoán xem, đèn sẽ thế nào?"
  ],
  [
   "o3",
-  "mau",
+  "",
   "vi",
-  "Khung lại nằm song song với đường sức. Em nhìn thêm đồ thị: dòng điện đã đổi chiều."
+  "Khung lại nằm song song với đường sức. Em nhìn đồ thị nhé: dòng điện đã đổi chiều!"
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
   "Đúng rồi. Khi số đường sức từ xuyên qua khung nhiều nhất, dòng điện bằng không. Khi không có đường sức nào xuyên qua, dòng điện lớn nhất."
  ],
  [
   "exp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em hãy ghép thành một câu tiếng Anh để giải thích nhé."
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
   "fin",
-  "mau",
+  "",
   "vi",
   "Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều."
  ],
@@ -139,9 +139,9 @@
  ],
  [
   "kp",
-  "mau",
+  "",
   "vi",
-  "Bây giờ, em tự khám phá nhé. Em kéo tay quay màu cam, hoặc dùng thanh trượt."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "y00",
@@ -220,5 +220,23 @@
   "",
   "vi",
   "Khung quay chậm lại, dòng điện nhỏ hơn."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Xoay khung tới lúc đèn tắt."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Xoay khung tới lúc đèn sáng nhất."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Bấm quay, rồi cho khung quay thật nhanh."
  ]
 ]

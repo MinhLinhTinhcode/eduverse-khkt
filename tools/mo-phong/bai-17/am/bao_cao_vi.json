@@ -1,0 +1,197 @@
+{
+ "i1": {
+  "doc": "Ngoài biển, gió thổi mạnh và ổn định hơn trên đất liền.",
+  "nghe_lai": "ngoài biển gió thổi mạnh và ổn định hơn trên đất liền",
+  "khop": 1.0
+ },
+ "i2": {
+  "doc": "Vì thế, người ta dựng những tua bin gió khổng lồ ở đó để làm ra điện.",
+  "nghe_lai": "vì thế người ta dựng những tour pin gió khổng lồ ở đó để làm ra biển",
+  "khop": 0.93
+ },
+ "i3": {
+  "doc": "Nhưng bên trong tua bin có gì nhỉ? Mình vào xem nhé!",
+  "nghe_lai": "nhưng bên trong tour pin có gì nhỉ mình vào xem nhé",
+  "khop": 0.94
+ },
+ "pred": {
+  "doc": "Gió thì không có điện. Vậy theo em, gió làm ra điện bằng cách nào?",
+  "nghe_lai": "gió thì không có điện vậy theo em gió làm ra điện bằng cách nào",
+  "khop": 1.0
+ },
+ "o0": {
+  "doc": "Gió đang thổi vào tua bin kìa! Em tìm xem, cái gì làm các cánh quay được?",
+  "nghe_lai": "gió đang thổi vào tour bin kìa em tìm cái gì làm các cánh quay được",
+  "khop": 0.94
+ },
+ "o1": {
+  "doc": "Mở vỏ tua bin ra nào! Em nhìn trục gắn với cánh. Nó quay nhanh hay chậm?",
+  "nghe_lai": "mở vỏ tua pin ra nào em nhìn trục gắn với cánh nó quay nhanh hay chậm",
+  "khop": 0.98
+ },
+ "o2": {
+  "doc": "Đây là hộp số, có các bánh răng ăn khớp với nhau. Đố em, trục nào quay nhanh hơn?",
+  "nghe_lai": "đây là hộp số có các bánh răng ăn khớp với nhau đố em trục nào quay nhanh hơn",
+  "khop": 1.0
+ },
+ "o3": {
+  "doc": "Tới máy phát điện rồi! Em nhìn kĩ nhé: phần nào quay, phần nào đứng yên?",
+  "nghe_lai": "tới máy phát điện rồi em nhìn kỹ nhá phần nào quay phần nào đứng yên",
+  "khop": 0.98
+ },
+ "o4": {
+  "doc": "Điện lên đường về nhà! Em nhìn theo dây cáp, từ tua bin tới những ngôi nhà.",
+  "nghe_lai": "điện lên đường về nhà em nhìn theo dây cáp từ tour pin tới những ngôi nhà",
+  "khop": 0.96
+ },
+ "sum": {
+  "doc": "Gió làm quay cánh. Hộp số làm trục quay nhanh hơn. Máy phát điện tạo ra dòng điện.",
+  "nghe_lai": "gió làm quay cánh hộp số làm trục quay nhanh hơn máy phát điện tạo ra dòng điện",
+  "khop": 1.0
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "nghe_lai": "em hiểu rồi đấy giờ em thử thành một câu tiếng anh nhé",
+  "khop": 0.95
+ },
+ "fin": {
+  "doc": "Gió làm quay các cánh. Hộp số làm trục máy phát quay nhanh hơn. Nam châm quay bên trong các cuộn dây, tạo ra dòng điện.",
+  "nghe_lai": "gió làm quay các cánh hộp số làm trục máy phát quay nhanh hơn nam châm quay bên trong các cuộn dây tạo ra dòng điện",
+  "khop": 1.0
+ },
+ "g0": {
+  "doc": "Năng lượng gió là năng lượng tái tạo, luôn có sẵn. Gió đẩy các cánh của tua bin, làm chúng quay.",
+  "nghe_lai": "năng lượng gió là năng lượng tái tạo luôn có sẵn gió đẩy các cánh của tour pin làm chúng quay",
+  "khop": 0.96
+ },
+ "g1": {
+  "doc": "Các cánh gắn với trục chính. Trục này rất to, nhưng quay chậm.",
+  "nghe_lai": "các cánh gắn với trục chính trục này rất to nhưng quay chậm",
+  "khop": 1.0
+ },
+ "g2": {
+  "doc": "Trong hộp số, bánh răng lớn ăn khớp với bánh răng nhỏ. Bánh răng nhỏ quay nhanh hơn. Vì vậy, trục máy phát quay nhanh hơn trục cánh.",
+  "nghe_lai": "trong hộp số bánh răng lớn ăn khớp với bánh răng nhỏ bánh răng nhỏ quay nhanh hơn vì vậy chục máy phát quay nhanh hơn chục cánh",
+  "khop": 0.96
+ },
+ "g3": {
+  "doc": "Trong máy phát điện, nam châm quay giữa các cuộn dây. Số đường sức từ xuyên qua cuộn dây biến thiên, nên xuất hiện dòng điện xoay chiều.",
+  "nghe_lai": "trong máy phát điện nam châm quay giữa các cuộn dây số đường sức từ xuyên qua cuộn dây biến thiên nên xuất hiện dòng điện xoay chiều",
+  "khop": 1.0
+ },
+ "g4": {
+  "doc": "Điện đi theo dây cáp trong tháp, qua cáp ngầm dưới biển, về đất liền, tới từng ngôi nhà.",
+  "nghe_lai": "điện đi theo dây cáp trong tháp qua cáp ngầm dưới biển về đất liền tới từng ngôi nhà",
+  "khop": 1.0
+ },
+ "g5": {
+  "doc": "Điện gió không phát thải khí nhà kính. Nhưng tua bin gây tiếng ồn, cần nhiều vốn đầu tư, và ảnh hưởng đến các loài chim.",
+  "nghe_lai": "điện gió không phát thải khí nhà kính nhưng tua pin gây tiếng ồn cần nhiều vốn đầu tư và ảnh hưởng đến các loài chim",
+  "khop": 0.99
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97
+ },
+ "y00": {
+  "doc": "Gió có năng lượng, làm cánh quay.",
+  "nghe_lai": "gió có năng lượng làm cảnh quay",
+  "khop": 1.0
+ },
+ "y10": {
+  "doc": "Trục chính quay chậm cùng với cánh.",
+  "nghe_lai": "trục chính quay chậm cùng với cánh",
+  "khop": 1.0
+ },
+ "y20": {
+  "doc": "Cánh quay một vòng, trục máy phát quay chín vòng.",
+  "nghe_lai": "cánh quay một vòng chục máy phát quay chín vòng",
+  "khop": 0.95
+ },
+ "y30": {
+  "doc": "Nam châm quay, cuộn dây đứng yên.",
+  "nghe_lai": "nam châm quay cuộn dây đứng yên",
+  "khop": 1.0
+ },
+ "y31": {
+  "doc": "Đó là dòng điện xoay chiều, như ở Bài mười bốn.",
+  "nghe_lai": "đó là dòng điện xoay chiều như ở bài mười bốn",
+  "khop": 1.0
+ },
+ "y40": {
+  "doc": "Cáp đi trong tháp rồi nằm dưới đáy biển.",
+  "nghe_lai": "cáp đi trong tháp rồi nằm dưới đáy biển",
+  "khop": 1.0
+ },
+ "y41": {
+  "doc": "Đây là một ưu điểm của năng lượng gió.",
+  "nghe_lai": "đây là một ưu điểm của năng lượng gió",
+  "khop": 1.0
+ },
+ "h00": {
+  "doc": "Em nhìn các vệt trắng thổi vào cánh.",
+  "nghe_lai": "em nhìn các vẹt trắng thổi vào cánh",
+  "khop": 1.0
+ },
+ "h10": {
+  "doc": "Em nhìn vạch đỏ trên trục, xem nó quay một vòng lâu hay mau.",
+  "nghe_lai": "em nhìn vạch đỏ trên trục xem nó quay một vòng lâu hay mau",
+  "khop": 1.0
+ },
+ "h20": {
+  "doc": "Em so số vòng ghi trên hai nhãn.",
+  "nghe_lai": "em so số vòng ghi trên hai nhãn",
+  "khop": 1.0
+ },
+ "h30": {
+  "doc": "Em nhìn phần màu xanh, đỏ ở giữa.",
+  "nghe_lai": "em nhìn phần màu xanh đỏ ở giữa",
+  "khop": 1.0
+ },
+ "h31": {
+  "doc": "Em nhìn các đốm sáng chạy ra khỏi máy phát.",
+  "nghe_lai": "em nhìn các đốm sáng chạy ra khỏi máy phát",
+  "khop": 1.0
+ },
+ "h40": {
+  "doc": "Em nhìn theo đốm sáng chạy dưới đáy biển.",
+  "nghe_lai": "em nhìn theo đốm sáng chạy dưới đáy biển",
+  "khop": 1.0
+ },
+ "h41": {
+  "doc": "Em nhìn tua bin, có ống khói không?",
+  "nghe_lai": "em nhìn tua pin có ống khói không",
+  "khop": 0.96
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. Máy phát tạo ra gì?",
+  "nghe_lai": "câu tiếp theo máy phát tạo ra gì",
+  "khop": 1.0
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Điện gió có thải khí nhà kính không?",
+  "nghe_lai": "câu tiếp theo điện gió có thải khí nhà kính không",
+  "khop": 1.0
+ },
+ "toan": {
+  "doc": "Đây là cả hành trình của điện gió, từ biển về đất liền.",
+  "nghe_lai": "đây là cả hành trình của điện gió từ biển về đất liền",
+  "khop": 1.0
+ },
+ "nv0": {
+  "doc": "Chạm vào bộ phận đón gió.",
+  "nghe_lai": "chạm vào bộ phận đón gió",
+  "khop": 1.0
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc nhìn rõ các bánh răng.",
+  "nghe_lai": "kéo tới lúc nhìn rõ các bánh răng",
+  "khop": 1.0
+ },
+ "nv2": {
+  "doc": "Tìm nam châm trong máy phát điện.",
+  "nghe_lai": "tìm nam châm trong máy phát điện",
+  "khop": 1.0
+ }
+}
