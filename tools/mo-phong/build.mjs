@@ -1,6 +1,6 @@
 /* Gom các mô hình 3D thành trang riêng trong mo-phong/ (chạy: npm run mo-phong).
    mo-phong/chung/  : three.min.js, phan-hoi.js (phản hồi đúng sai, lời đọc, tiếng kêu), chung.css, am/ (lời khen dùng chung)
-   mo-phong/bai-NN/ : index.html, app.js, style.css, am/*.mp3
+   mo-phong/bai-NN/ (hoặc bai-24-26-27/) : index.html, app.js, style.css, am/*.mp3
    Mã, thư viện, âm thanh, kiểu dáng là tệp riêng cùng tên miền: chạy được với Content-Security-Policy của EduVerse
    (script-src 'self', không có mã viết thẳng trong trang). Phông chữ và hình cá heo dùng chung với app (../../fonts, ../../img). */
 import { build } from 'esbuild';
@@ -24,7 +24,7 @@ const VC = hash(vendor, ph, css);
 console.log(`mo-phong/chung: three ${kb(path.join(C, 'three.min.js'))}, phan-hoi ${kb(path.join(C, 'phan-hoi.js'))}, css ${kb(path.join(C, 'chung.css'))}, ${Object.keys(loiChung).length} lời khen`);
 
 /* ---- từng bài ---- */
-for (const bai of fs.readdirSync(D).filter((d) => /^bai-\d+$/.test(d))) {
+for (const bai of fs.readdirSync(D).filter((d) => /^bai-\d+(-\d+)*$/.test(d))) {
   const S = path.join(D, bai), O = path.join(OUT, bai); fs.mkdirSync(path.join(O, 'am'), { recursive: true });
   const loi = loiOf(S);
   // khoá có tệp thu âm thì phát, không có thì chỉ hiện phụ đề

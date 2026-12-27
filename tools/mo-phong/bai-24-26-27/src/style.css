@@ -1,0 +1,33 @@
+/* Riêng mô phỏng Bài 24, 26, 27 (thêm vào chung.css) */
+#stage { background: #cfe8cf; }
+/* Màn hình đầu: tên bài ở trên, mô hình ở giữa, một nút ở dưới */
+#app.home { display: block; } #app.home #stage { height: 100%; } #app.home #side { display: none; }
+#home { position: absolute; inset: 0; z-index: 4; display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 48px 16px max(28px, env(safe-area-inset-bottom)); pointer-events: none; text-align: center; }
+#app.home #home { display: flex; } #home .t1 { font-size: clamp(26px, 5vw, 46px); } #home .t2 { font-size: clamp(18px, 2.6vw, 24px); margin-top: 4px; }
+#b-start { pointer-events: auto; min-height: 60px; min-width: 220px; font-size: 22px; border-radius: 20px; }
+.viewb { font-size: 20px; } #side .hd { flex-wrap: nowrap; }
+.bigname { position: absolute; z-index: 4; left: 50%; top: 40px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; padding: 6px 18px; border-radius: 18px; background: rgba(255,255,255,.93); box-shadow: 0 6px 18px rgba(0,0,0,.18); pointer-events: none; text-align: center; max-width: calc(100% - 24px); }
+.bigname .t1 { font-size: 30px; }
+/* Tên ba chất, nhãn bộ phận */
+#names, #leads { position: absolute; inset: 0; pointer-events: none; z-index: 2; width: 100%; height: 100%; }
+.nm { position: absolute; transform: translate(-50%, 0); display: flex; flex-direction: column; align-items: center; padding: 3px 9px; border-radius: 11px; background: rgba(255,255,255,.92); white-space: nowrap; }
+.nm .t1 { font-size: 17px; } .nm .t2 { font-size: 14px; }
+#leads line { stroke: #1d2433; stroke-width: 1.5; }
+.plabel::after { display: none; } .plabel { white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.2); } .plabel.tap { outline: 3px solid var(--main); z-index: 2; }
+/* Phương trình và số nguyên tử */
+.eq { display: grid; gap: 1px; justify-items: center; text-align: center; min-height: 46px; align-content: center; }
+.eq .t2 { font-size: 18px; } .ar { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; line-height: 1; color: var(--mute); font-size: 13px; font-weight: 700; } .ar::after { content: "⟶"; font-size: 24px; line-height: .7; color: var(--ink); }
+.sl input { width: 100%; height: 44px; margin: 0; accent-color: var(--main); display: block; } .ticks { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute); margin-top: -6px; } .ticks span { width: 0; display: flex; justify-content: center; white-space: nowrap; } .ticks span:first-child { justify-content: flex-start; } .ticks span:last-child { justify-content: flex-end; }
+#side .dots i { width: 13px; }
+#names.sm .t1 { font-size: 13.5px; } #names.sm .t2 { font-size: 12px; } #names.sm .nm { padding: 2px 5px; }
+/* Lựa chọn khi mô hình còn đang chạy: khoá, mờ */
+.lock .opt { opacity: .45; } .g { font: 800 24px Nunito, sans-serif; color: #b36b00; display: grid; place-items: center; height: 50px; } .opt.sel .g { color: #fff; }
+.ext { display: inline-block; padding: 1px 8px; border-radius: 8px; background: #eef2f7; }
+.sum { display: grid; gap: 8px; } .card { display: grid; grid-template-columns: 92px 1fr; gap: 2px 12px; align-items: center; padding: 8px 12px; border: 2px solid var(--line); border-radius: 14px; } .card .g { grid-row: span 2; height: auto; font-size: 25px; justify-content: start; white-space: nowrap; } .card .t1 { font-size: 19px; }
+.card.hot { border-color: #e02b2f; background: #fff5f4; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .tools .b3 { padding: 0 8px; font-size: 16px; } .tools .b3[aria-pressed="true"], .tools .b3.is-on { background: #0b63c5; color: #fff; box-shadow: 0 4px 0 #083f80; }
+.sent { font-size: 20px; }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) { .eq { min-height: 38px; } .eq .t2 { font-size: 16px; } }
+@media (max-width: 480px) { .nm { padding: 2px 5px; border-radius: 9px; } .nm .t1 { font-size: 13.5px; } .nm .t2 { font-size: 12px; } .g { font-size: 19px; height: 34px; } .card { padding: 5px 10px; grid-template-columns: 76px 1fr; } .card .g { font-size: 20px; } .card .t1 { font-size: 17px; } .bigname { padding: 4px 12px; top: 36px; } .bigname .t1 { font-size: 21px; } .sent { font-size: 17px; } .plabel { padding: 3px 7px; } .plabel .t1 { font-size: 14px; } .plabel .t2 { font-size: 12.5px; } .plabel .t3 { font-size: 11.5px; } .eq .t3 { font-size: 12.5px; } }
+@media (max-width: 760px) and (min-width: 640px) { .back { padding: 0 8px; } }
+@media (max-width: 480px) and (max-height: 720px) { #app.kp { grid-template-rows: minmax(0, 49fr) minmax(0, 51fr); } .strip { padding: 2px 10px 3px; gap: 0; } .g { height: 28px; } .tools { gap: 7px; } .explain .chips { gap: 5px 8px; } .explain .built { min-height: 32px; padding: 4px 10px; } .explain .chip { font-size: 14.5px; } }

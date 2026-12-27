@@ -1,0 +1,326 @@
+[
+ [
+  "v_mo1",
+  "",
+  "vi",
+  "Nải chuối chín toả ra khí ethylene."
+ ],
+ [
+  "v_mo2",
+  "",
+  "vi",
+  "Chuối ủ lên men thành ethylic alcohol, rồi thành giấm, có acetic acid."
+ ],
+ [
+  "v_mo3",
+  "",
+  "vi",
+  "Ba chất này đều có hai nguyên tử carbon."
+ ],
+ [
+  "v_dudoan",
+  "",
+  "vi",
+  "Giấm và cồn đều có chất gồm hai nguyên tử carbon. Theo em, vì sao chỉ giấm có vị chua?"
+ ],
+ [
+  "v_qs1",
+  "",
+  "vi",
+  "Đây là phân tử ethylene. Em nhìn chỗ nối giữa hai nguyên tử carbon nhé."
+ ],
+ [
+  "v_qs2",
+  "",
+  "vi",
+  "Đây là phản ứng cộng. Nước cộng vào ethylene, nhờ acid và nhiệt độ. Em nhìn nhóm nguyên tử mới xuất hiện nhé."
+ ],
+ [
+  "v_qs3",
+  "",
+  "vi",
+  "Đây là lên men giấm. Ethylic alcohol tác dụng với oxygen, nhờ men giấm. Em nhìn đầu bên phải của phân tử nhé."
+ ],
+ [
+  "v_qs4",
+  "",
+  "vi",
+  "Ba phân tử đứng cạnh nhau. Em tìm điểm giống nhau nhé."
+ ],
+ [
+  "v_qs5",
+  "",
+  "vi",
+  "Ta cho giấy quỳ tím ẩm vào ba lọ. Em xem giấy nào đổi màu."
+ ],
+ [
+  "v_tongket",
+  "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm xê ô ô hát, nên có tính acid.",
+  "vi",
+  "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm COOH, nên có tính acid."
+ ],
+ [
+  "v_giaithich",
+  "",
+  "vi",
+  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+ ],
+ [
+  "v_ketluan",
+  "",
+  "vi",
+  "Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau."
+ ],
+ [
+  "v_khampha",
+  "",
+  "vi",
+  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+ ],
+ [
+  "v_excellent",
+  "",
+  "vi",
+  "Tuyệt vời!"
+ ],
+ [
+  "v_welldone",
+  "",
+  "vi",
+  "Giỏi lắm!"
+ ],
+ [
+  "v_greatjob",
+  "",
+  "vi",
+  "Làm tốt lắm!"
+ ],
+ [
+  "v_sai",
+  "",
+  "vi",
+  "Chưa đúng rồi, em nhìn lại mô hình nhé."
+ ],
+ [
+  "h_1",
+  "",
+  "vi",
+  "Em đếm số thanh nối giữa hai quả cầu đen."
+ ],
+ [
+  "h_2",
+  "",
+  "vi",
+  "Em đếm số quả cầu đỏ vừa thêm vào."
+ ],
+ [
+  "h_3",
+  "",
+  "vi",
+  "Em đếm lại số thanh nối giữa hai carbon."
+ ],
+ [
+  "h_4",
+  "",
+  "vi",
+  "Em đếm số quả cầu đỏ ở cuối phân tử."
+ ],
+ [
+  "h_5",
+  "",
+  "vi",
+  "Ethylene không có quả cầu đỏ nào."
+ ],
+ [
+  "h_6",
+  "",
+  "vi",
+  "Em nhìn lọ nào có giấy màu đỏ."
+ ],
+ [
+  "p_excellent",
+  "",
+  "en",
+  "Excellent!"
+ ],
+ [
+  "p_welldone",
+  "",
+  "en",
+  "Well done!"
+ ],
+ [
+  "p_greatjob",
+  "",
+  "en",
+  "Great job!"
+ ],
+ [
+  "w_goodtry",
+  "",
+  "en",
+  "Good try!"
+ ],
+ [
+  "w_almost",
+  "",
+  "en",
+  "Almost!"
+ ],
+ [
+  "e_mo1",
+  "",
+  "en",
+  "Ripe bananas."
+ ],
+ [
+  "e_mo2",
+  "",
+  "en",
+  "Vinegar."
+ ],
+ [
+  "e_mo3",
+  "",
+  "en",
+  "Two carbon atoms."
+ ],
+ [
+  "e_dudoan",
+  "",
+  "en",
+  "What makes vinegar sour?"
+ ],
+ [
+  "l_1",
+  "",
+  "en",
+  "Ethylene."
+ ],
+ [
+  "l_2",
+  "",
+  "en",
+  "Add water."
+ ],
+ [
+  "l_3",
+  "",
+  "en",
+  "Add oxygen."
+ ],
+ [
+  "l_4",
+  "",
+  "en",
+  "Three molecules."
+ ],
+ [
+  "l_5",
+  "",
+  "en",
+  "Litmus test."
+ ],
+ [
+  "n_ethanol",
+  "",
+  "en",
+  "Ethylic alcohol."
+ ],
+ [
+  "n_acetic",
+  "",
+  "en",
+  "Acetic acid."
+ ],
+ [
+  "b_carbon",
+  "",
+  "en",
+  "Carbon."
+ ],
+ [
+  "b_hydrogen",
+  "",
+  "en",
+  "Hydrogen."
+ ],
+ [
+  "b_oxygen",
+  "",
+  "en",
+  "Oxygen."
+ ],
+ [
+  "b_double",
+  "",
+  "en",
+  "Double bond."
+ ],
+ [
+  "b_hydroxyl",
+  "",
+  "en",
+  "Hydroxyl group."
+ ],
+ [
+  "b_carboxyl",
+  "",
+  "en",
+  "Carboxyl group."
+ ],
+ [
+  "b_water",
+  "",
+  "en",
+  "Water."
+ ],
+ [
+  "b_litmus",
+  "",
+  "en",
+  "Litmus paper."
+ ],
+ [
+  "r_1",
+  "",
+  "en",
+  "Two bonds join the carbon atoms."
+ ],
+ [
+  "r_2",
+  "",
+  "en",
+  "The new group is a hydroxyl group."
+ ],
+ [
+  "r_3",
+  "",
+  "en",
+  "One bond broke. One bond is left."
+ ],
+ [
+  "r_4",
+  "",
+  "en",
+  "The end is now a carboxyl group."
+ ],
+ [
+  "r_5",
+  "",
+  "en",
+  "Each molecule has two carbon atoms."
+ ],
+ [
+  "r_6",
+  "",
+  "en",
+  "The carboxyl group makes it an acid."
+ ],
+ [
+  "e_cau",
+  "",
+  "en",
+  "These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently."
+ ]
+]

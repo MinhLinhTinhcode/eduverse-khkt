@@ -94,3 +94,17 @@ Hình dựng bằng mã trong `tools/mo-phong/bai-14/src/` (than, lửa, nồi h
 | Giọng tiếng Việt | **Chưa có** — giọng máy (Piper vi_VN-vais1000) đã bỏ theo yêu cầu; chờ bản thu giọng Bắc của nhóm | — |
 | Tiếng kêu chọn / đúng / sai | Tạo bằng Web Audio trong `mo-phong/chung/phan-hoi.js`, không có tệp | — |
 | Phông Nunito, Andika; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
+
+## Mô phỏng 3D "Nải chuối và lọ giấm" (bản 2.17, mo-phong/bai-24-26-27/) — bản nháp
+
+Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựng bằng mã trong `tools/mo-phong/bai-24-26-27/src/`, do AI (Claude) làm theo tệp yêu cầu. Không dùng hình SGK, không dùng mô hình tải về.
+
+| Mục | Nguồn | Giấy phép |
+|---|---|---|
+| three.js r170 — dùng chung `mo-phong/chung/three.min.js` | https://threejs.org | MIT |
+| Hình dạng phân tử (`src/geo.js`, tính bằng `geo.py`; RDKit không có trong trang) | RDKit — https://www.rdkit.org | BSD 3 điều khoản |
+| Giọng tiếng Anh – Anh (31 câu) | Kokoro-82M v1.0, giọng bf_emma — https://huggingface.co/hexgrad/Kokoro-82M, lấy từ bản phát hành sherpa-onnx | Apache 2.0 |
+| Giọng tiếng Việt (23 câu) | Supertonic 3, giọng nữ đầu tiên — https://github.com/supertone-inc/supertonic, lấy từ bản phát hành sherpa-onnx | Mã MIT; mô hình OpenRAIL-M |
+| Kiểm tra độ rõ lời đọc (chỉ dùng khi làm) | sherpa-onnx: Whisper small, zipformer tiếng Việt | Apache-2.0 / MIT |
+| Tiếng kêu chọn, đúng, sai | Tạo bằng Web Audio, không có tệp | — |
+| Phông Nunito, Andika; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |

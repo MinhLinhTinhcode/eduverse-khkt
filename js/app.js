@@ -251,7 +251,10 @@
     },
 
     /* Thẻ mở mô hình 3D (trang riêng trong mo-phong/, chỉ tải khi học sinh bấm mở) */
-    mohinh: (b) => '<a class="mh3d" href="' + esc(b.href) + '"' + (b.newTab ? ' target="_blank" rel="noopener"' : '') + '><span class="mh3d__b" aria-hidden="true">3D</span><span class="mh3d__t"><b>' + esc(b.vi) + '</b><span lang="en">' + esc(b.en) + '</span><small>' + esc(b.note || (b.newTab ? 'Mở ở thẻ mới' : 'Mở trang mô hình')) + '</small></span></a>',
+    mohinh: (b) => {
+      const k = b.sgk && window.SGK && window.SGK.bai(b.sgk);   // nút mở đúng trang SGK, địa chỉ lấy từ js/data/sgk-links.js
+      return '<a class="mh3d" href="' + esc(b.href) + '"' + (b.newTab ? ' target="_blank" rel="noopener"' : '') + '><span class="mh3d__b" aria-hidden="true">3D</span><span class="mh3d__t"><b>' + esc(b.vi) + '</b><span lang="en">' + esc(b.en) + '</span><small>' + esc(b.note || (b.newTab ? 'Mở ở thẻ mới' : 'Mở trang mô hình')) + '</small></span></a>' + (k ? '<p class="gd-sgk"><a class="gd-btn gd-btn--sea" target="_blank" rel="noopener noreferrer" href="' + k.url + '">Mở SGK trang ' + k.trang + '</a></p>' : '');
+    },
 
     /* Gom nhiều khối vào bố cục 2 cột như trang sách giấy */
     cols: (b, ctx) => '<div class="cols">' + b.blocks.map((x) => (R[x.t] ? R[x.t](x, ctx) : '')).join('') + '</div>',

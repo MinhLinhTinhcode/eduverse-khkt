@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nải chuối và lọ giấm · Two Carbons, Three Substances — EduVerse</title>
+<meta name="description" content="Mô hình 3D: ethylene, ethylic alcohol, acetic acid. KHTN 9, Bài 24, 26, 27. Bản nháp.">
+<link rel="stylesheet" href="../chung/chung.css?v=__VC__">
+<link rel="stylesheet" href="style.css?v=__V__">
+</head>
+<body>
+<div id="app" class="home">
+  <section id="stage" aria-label="Mô hình 3D: ethylene, ethylic alcohol, acetic acid">
+    <div id="view"><p id="cap2" class="cap2 t3" data-cap hidden aria-hidden="true"></p></div>
+    <span class="draft" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+    <svg id="leads" aria-hidden="true"></svg>
+    <div id="labels" hidden></div>
+    <div id="names" hidden></div>
+    <div id="bigname" class="bigname" hidden aria-live="polite"></div>
+    <div id="home">
+      <div class="home-t"><h1 class="t1" lang="en">Two Carbons, Three Substances</h1><p class="t2">Nải chuối và lọ giấm</p></div>
+      <button type="button" id="b-start" class="b3 b3--main">Bắt đầu</button>
+    </div>
+    <div id="strip" class="strip" hidden>
+      <div id="eq" class="eq" aria-live="polite"></div>
+      <div id="sl" class="sl" hidden>
+        <input id="lv" type="range" min="0" max="4" step="0.05" value="0" aria-label="Mức: Đầu, thêm nước, thêm oxygen, so sánh, quỳ tím">
+        <div class="ticks" aria-hidden="true"><span>Đầu</span><span>+ Nước</span><span>+ O₂</span><span>So sánh</span><span>Quỳ tím</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="side">
+    <header class="bar">
+      <a class="back" href="../../#/khtn-9/bai-24/111">‹ Về bài học</a>
+      <span class="sp"></span>
+      <button type="button" id="b-view" class="ib viewb" aria-label="Về góc nhìn đầu" title="Về góc nhìn đầu">⟲</button>
+      <button type="button" id="b-mute" class="ib" aria-pressed="false" aria-label="Tắt tiếng" title="Tắt / bật tiếng">🔊</button>
+      <button type="button" id="b-cc" class="ib" aria-pressed="true" aria-label="Phụ đề" title="Phụ đề">CC</button>
+      <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
+    </header>
+    <p id="cap" class="cap t3" data-cap hidden aria-live="polite"></p>
+    <main id="lesson"></main>
+  </section>
+</div>
+<dialog id="info" aria-labelledby="info-h">
+  <form method="dialog" class="info">
+    <h2 id="info-h" class="t2">Thông tin mô hình</h2>
+    <p class="warn t3"><b>An toàn:</b> ethylene và ethylic alcohol đặc dễ cháy; acetic acid đặc gây bỏng. Không tự pha, không nếm hoá chất. Mô phỏng không thay thế thực hành thật.<br><span lang="en">Safety: these chemicals can burn or harm you. Do not mix or taste them.</span></p>
+    <details open><summary class="t2">Mô hình đã giản lược</summary>
+      <ul class="t3">
+        <li>Mô hình chỉ cho thấy chất đầu và chất cuối. Phản ứng thật đi qua nhiều bước.</li>
+        <li>Màu nguyên tử là quy ước: carbon đen, hydrogen trắng, oxygen đỏ. Phân tử phóng to rất nhiều, không đúng tỉ lệ với lọ và chuối.</li>
+        <li>Trong lọ giấm chuối, ethylic alcohol sinh ra từ đường của quả. Cách cộng nước vào ethylene dùng trong nhà máy.</li>
+      </ul>
+    </details>
+    <details><summary class="t2">Phần nào ngoài SGK?</summary>
+      <p class="t3">Theo SGK: cấu tạo ba chất, phản ứng cộng nước, lên men giấm, acetic acid làm quỳ tím hoá đỏ (Bài 24, 26, 27, trang 111–126). <b>Mở rộng, ngoài SGK, không đưa vào bài kiểm tra:</b> đặt ba phân tử cạnh nhau để so sánh, thử quỳ tím với ethylene và ethylic alcohol, lọ giấm chuối.</p>
+    </details>
+    <details><summary class="t2">Vai trò của AI</summary>
+      <p class="t3">Mô hình, mã và lời đọc do trợ lí AI Claude (Anthropic) làm theo yêu cầu của nhóm. Đây là <b>bản nháp</b>: giáo viên bộ môn cần đối chiếu SGK và duyệt trước khi dùng trên lớp.</p>
+    </details>
+    <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
+      <ul class="t3">
+        <li>three.js r170 — MIT. Hình dạng phân tử tính bằng RDKit — BSD.</li>
+        <li>Tiếng Anh (Anh – Anh): Kokoro-82M, giọng bf_emma — Apache 2.0.</li>
+        <li>Tiếng Việt: Supertonic 3, giọng nữ — mã MIT, mô hình OpenRAIL-M. Đây là giọng máy.</li>
+        <li>Phông Nunito, Andika — SIL OFL 1.1. Cá heo do nhóm EduVerse tự vẽ.</li>
+      </ul>
+    </details>
+    <details><summary class="t2">Cách dùng</summary>
+      <ul class="t3"><li>Kéo để xoay, lăn chuột hoặc chụm hai ngón để phóng to, nút ⟲ để về góc nhìn đầu.</li><li>Phím Tab để chuyển nút, phím mũi tên để kéo thanh trượt.</li></ul>
+    </details>
+    <label class="t3 rmrow"><input type="checkbox" id="rm"> Giảm chuyển động</label>
+    <p class="t3">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p>
+    <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
+  </form>
+</dialog>
+<script src="../chung/three.min.js?v=__VC__"></script>
+<script src="../chung/phan-hoi.js?v=__VC__"></script>
+<script src="app.js?v=__V__"></script>
+</body>
+</html>

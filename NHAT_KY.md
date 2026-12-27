@@ -276,3 +276,19 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa có giọng tiếng Việt (chờ bản thu). Chưa thử trên thiết bị thật.
+
+## 27/12/2026 — Bản 2.17 (nhánh mo-phong-bai-24-26-27): mô phỏng "Nải chuối và lọ giấm"
+
+**Học sinh quyết định**
+- Nhóm gửi tệp "4. Prompt Nải chuối và lọ giấm": nội dung, câu hỏi, đáp án, lời thuyết minh, vị trí đặt thẻ ở ba bài. Tệp HTML mẫu không kèm theo nên trang dựng mới theo mô tả.
+
+**AI hỗ trợ (Claude)**
+- Đọc bản quét SGK trang 111–126, lập bảng câu nào theo SGK, câu nào mở rộng (`docs/PHAN_BIEN_MO_PHONG_BAI24_26_27.md`).
+- Tính hình dạng phân tử bằng RDKit; viết hàm tính, cảnh 3D, hình 2D dự phòng, bài học, kiểm thử.
+- Thu 54 câu bằng giọng máy (Supertonic 3, Kokoro bf_emma), cho máy nhận dạng nghe lại và thu lại các câu đọc lặp hoặc thiếu chữ.
+
+**Kết quả thử**
+- `npm test` 147/147. Đi hết bài ở 1366×700, 820×1180, 700×640, 390×780, 360×680 (186/186 mỗi cỡ), bản có chuyển động, bản 2D, mất mạng, bàn phím, tắt tiếng. Mô hình Bài 14 và Bài 42 chạy như cũ.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật; chưa có người nghe lại giọng đọc; giáo viên Hoá chưa duyệt.

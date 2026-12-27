@@ -62,7 +62,8 @@ const PRAISE = [['p_excellent', 'Excellent!', 'Tuyệt vời!'], ['p_welldone', 
 const TRY = [['w_goodtry', 'Good try!', 'Cố lên!'], ['w_almost', 'Almost!', 'Gần đúng rồi!']];
 let pi = 0, ti = 0;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/* opts: { root, fb, right, onRight(btn), reason:[en,vi,audioKey], hint:(a)=>[en,vi,audioKey?] } */
+/* opts: { root, fb, right, onRight(btn), reason:[en,vi,audioKey], hint:(a)=>[en,vi,audioKey?],
+   tuỳ chọn: praiseVi {khoá khen: khoá tiếng Việt}, again [câu nhắc tiếng Việt, khoá] } */
 function answer(o) {
   o.root.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
     if (b.disabled) return;
@@ -72,14 +73,14 @@ function answer(o) {
       b.classList.add('ok', 'pop'); o.root.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
       fb.className = 'fb fb--ok'; fb.hidden = false;
       fb.innerHTML = '<p class="fb-h"><span aria-hidden="true">✓</span> <span lang="en">' + p[1] + '</span> ' + p[2] + '</p>' + (o.reason ? '<p class="t3" lang="en">' + esc(o.reason[0]) + '</p><p class="t3">' + esc(o.reason[1]) + '</p>' : '');
-      say([p[0], o.reason && o.reason[2]]);
+      say([p[0], o.praiseVi && o.praiseVi[p[0]], o.reason && o.reason[2]]);
       if (o.onRight) o.onRight(b);
     } else {
       const w = TRY[ti++ % TRY.length], h = o.hint(b.dataset.a); SFX.bad();
       b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
       fb.className = 'fb fb--no'; fb.hidden = false;
-      fb.innerHTML = '<p class="fb-h"><span aria-hidden="true">✗</span> <span lang="en">' + w[1] + '</span> ' + w[2] + '</p><p class="t3" lang="en">' + esc(h[0]) + '</p><p class="t3">' + esc(h[1]) + '</p>';
-      say([w[0], h[2]]);
+      fb.innerHTML = '<p class="fb-h"><span aria-hidden="true">✗</span> <span lang="en">' + w[1] + '</span> ' + (o.again ? '' : w[2]) + '</p>' + (o.again ? '<p class="t2">' + esc(o.again[0]) + '</p>' : '') + (h[0] ? '<p class="t3" lang="en">' + esc(h[0]) + '</p>' : '') + '<p class="t3">' + esc(h[1]) + '</p>';
+      say([w[0], o.again && o.again[1], h[2]]);
     }
   }));
 }

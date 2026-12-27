@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.17 — 27/12/2026 (nhánh `mo-phong-bai-24-26-27`, chờ duyệt rồi mới gộp)
+
+Theo tệp "4. Prompt Nải chuối và lọ giấm cho EduVerse". Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.
+
+- **Mô phỏng 3D "Nải chuối và lọ giấm / Two Carbons, Three Substances"** (KHTN 9, Bài 24, 26, 27) — **bản nháp**, trang riêng `mo-phong/bai-24-26-27/`. Ethylene cộng nước thành ethylic alcohol, tác dụng với oxygen thành acetic acid; theo dõi từng nguyên tử, có phương trình và số nguyên tử trước – sau. So sánh ba phân tử, thử quỳ tím trong ba lọ. Hình dạng phân tử tính bằng RDKit. Mọi hình tính từ một số (0–4) nên dừng ở đâu cũng đúng.
+- Trình tự: màn hình đầu một nút → mở đầu 3 cảnh (bỏ qua được) → dự đoán → quan sát 5 mức, 6 câu hỏi → tổng kết → ghép câu tiếng Anh → tự khám phá (thanh trượt, mô hình đặc/rỗng, tên bộ phận, xem từ đầu).
+- Có lời đọc tiếng Việt (Supertonic 3) và tiếng Anh – Anh (Kokoro, bf_emma), 54 câu; phụ đề bật sẵn.
+- Máy không chạy được 3D: tự chuyển sang hình 2D có cùng nhãn và câu hỏi (thử bằng `?2d`).
+- Thẻ mở mô phỏng ở Bài 24 (sau mol-ethylene), Bài 26 (sau eth-model), Bài 27 (sau ace-model), kèm nút mở đúng trang SGK; "Về bài học" quay lại đúng bài vừa mở. Có trong phòng Thí nghiệm, chủ đề Hoá hữu cơ.
+- `mo-phong/chung/phan-hoi.js`: thêm hai tuỳ chọn (lời khen tiếng Việt, câu nhắc khi sai); Bài 14 và Bài 42 không dùng nên giữ nguyên như cũ.
+
 ## 2.16 — 27/12/2026 (nhánh `mo-phong-bai-14`, nối tiếp `mo-phong-bai-42`; chờ duyệt rồi mới gộp)
 
 Theo tệp "3. Prompt Từ hòn than đến ngọn đèn cho EduVerse". Không đổi cơ sở dữ liệu, không đổi khoá lưu tiến độ, không đổi `sw.js`.
