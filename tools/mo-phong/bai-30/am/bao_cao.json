@@ -1,0 +1,167 @@
+{
+ "y30": {
+  "lang": "vi",
+  "text": "Iodine chui vào lòng xoắn của tinh bột.",
+  "nghe_lai": [
+   "eoin chui vào lòng xoắn của tinh bột",
+   "eoin chui vào lòng xoắn của tinh bột"
+  ],
+  "khop": 0.88,
+  "toc": 0.95,
+  "giay": 2.47
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Cơ thể người chỉ có enzyme thuỷ phân tinh bột.",
+  "nghe_lai": [
+   "cơ thể người chỉ có enxi ma thuỷ phân tinh bột",
+   "cơ thể người chỉ có enxi ma thuỷ phân tinh bột"
+  ],
+  "khop": 0.86,
+  "toc": 0.92,
+  "giay": 3.43
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "So hai hàng, hình và màu có khác không?",
+  "nghe_lai": [
+   "so hai hàng hình và màu có khác không",
+   "so hai hàng hình và màu có khác không"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.3
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em dò từ glucose đầu đến glucose cuối.",
+  "nghe_lai": [
+   "em dò từ glo đầu đến glo cuối",
+   "em dò từ glo đầu đến glo cuối"
+  ],
+  "khop": 0.75,
+  "toc": 0.95,
+  "giay": 3.14
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em nhìn hàng nào giống lò xo.",
+  "nghe_lai": [
+   "em nhìn hàng nào giống lò xo",
+   "em nhìn hàng nào giống lò xo"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.68
+ },
+ "h21": {
+  "lang": "vi",
+  "text": "Em xoay mô hình để nhìn các mạch cellulose.",
+  "nghe_lai": [
+   "em xoay mô hình để nhìn các mạch cellulo",
+   "em xoay mô hình để nhìn các mạch cellulo"
+  ],
+  "khop": 0.89,
+  "toc": 0.9,
+  "giay": 3.31
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em nhìn màu của từng hàng.",
+  "nghe_lai": [
+   "em nhìn màu của từng hàng",
+   "em nhìn màu của từng hàng"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.7
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em nhìn hàng nào có glucose rời ra.",
+  "nghe_lai": [
+   "em nhìn hàng nào có glo rời ra",
+   "em nhìn hàng nào có glo rời ra"
+  ],
+  "khop": 0.88,
+  "toc": 1.0,
+  "giay": 2.4
+ },
+ "q21": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Cellulose xếp thế nào?",
+  "nghe_lai": [
+   "câu tiếp theo celulo xếp thế nào",
+   "câu tiếp theo celulo xếp thế nào"
+  ],
+  "khop": 0.86,
+  "toc": 0.95,
+  "giay": 2.64
+ },
+ "g0": {
+  "lang": "vi",
+  "text": "Tinh bột và cellulose đều được tạo nên từ các đơn vị glucose.",
+  "nghe_lai": [
+   "tinh bột và celus đều được tạo nên từ các đơn vị gloxy",
+   "tinh bột và celus đều được tạo nên từ các đơn vị gloxy"
+  ],
+  "khop": 0.85,
+  "toc": 0.9,
+  "giay": 4.42
+ },
+ "g1": {
+  "lang": "vi",
+  "text": "Các glucose nối với nhau thành mạch dài.",
+  "nghe_lai": [
+   "các glucos nối với nhau thành mạch dài",
+   "các glucos nối với nhau thành mạch dài"
+  ],
+  "khop": 0.88,
+  "toc": 1.0,
+  "giay": 2.74
+ },
+ "g2": {
+  "lang": "vi",
+  "text": "Mạch tinh bột xoắn lại. Mạch cellulose thẳng, xếp thành bó.",
+  "nghe_lai": [
+   "mạch tinh bột xoắn lại mạch cellulo thẳng xếp thành bó",
+   "mạch tinh bột xoắn lại mạch cellulo thẳng xếp thành bó"
+  ],
+  "khop": 0.91,
+  "toc": 1.0,
+  "giay": 4.58
+ },
+ "g3": {
+  "lang": "vi",
+  "text": "Nhỏ iodine. Chỉ tinh bột chuyển sang màu xanh tím.",
+  "nghe_lai": [
+   "nhỏ iodine chỉ tinh bột chuyển sang màu xanh tím",
+   "nhỏ iodine chỉ tinh bột chuyển sang màu xanh tím"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.7
+ },
+ "g4": {
+  "lang": "vi",
+  "text": "Thêm enzyme vào. Trong cơ thể người, enzyme chỉ thuỷ phân tinh bột thành glucose.",
+  "nghe_lai": [
+   "thêm ensam vào trong cơ thể người n chỉ thủy phân tinh bột thành glucot",
+   "thêm ensam vào trong cơ thể người n chỉ thủy phân tinh bột thành glucot"
+  ],
+  "khop": 0.73,
+  "toc": 0.95,
+  "giay": 7.63
+ },
+ "gx": {
+  "lang": "vi",
+  "text": "Cùng tạo nên từ glucose, nhưng mạch khác nhau nên tính chất khác nhau.",
+  "nghe_lai": [
+   "cùng tạo nên từ glucos nhưng mạch khác nhau nên tính chất khác nhau",
+   "cùng tạo nên từ glucos nhưng mạch khác nhau nên tính chất khác nhau"
+  ],
+  "khop": 0.93,
+  "toc": 0.95,
+  "giay": 5.74
+ }
+}

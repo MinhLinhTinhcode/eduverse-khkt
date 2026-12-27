@@ -1,0 +1,278 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Vịnh Hạ Long có rất nhiều đảo đá vôi."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Trong lòng đảo có những hang động tuyệt đẹp."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Tất cả bắt đầu từ một giọt nước."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Đá vôi rất cứng. Theo em, vì sao trong núi lại có hang?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Giọt mưa đang rơi qua không khí. Em nhìn xem, nó lấy thêm khí gì."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Nước chảy vào khe nứt của đá vôi. Em nhìn khe nứt thay đổi thế nào."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Nước rút đi, còn giọt nước đọng trên trần hang. Em nhìn thứ gì bay ra, thứ gì bám lại."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Nước nhỏ giọt hết năm này sang năm khác. Em nhìn trần hang và sàn hang nhé."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Thêm rất nhiều năm nữa. Em nhìn hai khối đá ở giữa hang."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Đá vôi tan dần trong nước có khí carbon dioxide, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá."
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí carbon dioxide, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Nước mưa rơi qua không khí, lấy thêm khí carbon dioxide."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Thành phần chính của đá vôi là calcium carbonate. Chất này tan dần trong nước có khí carbon dioxide, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành calcium carbonate rắn, khí carbon dioxide và hơi nước."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Từng lớp mỏng chồng lên nhau. Từ trần mọc xuống là nhũ đá. Từ sàn mọc lên là măng đá."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Sau rất nhiều năm, nhũ đá và măng đá gặp nhau, thành cột đá."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Nhũ đá lớn rất chậm. Khi thăm hang, các em không chạm, không bẻ nhũ đá nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How can water make a cave?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Rainwater with carbon dioxide slowly dissolves limestone. When the water drips, it leaves limestone behind, and builds stalactites."
+ ],
+ [
+  "w_bay",
+  "mau",
+  "en",
+  "Welcome to Ha Long Bay."
+ ],
+ [
+  "w_cave",
+  "mau",
+  "en",
+  "A cave."
+ ],
+ [
+  "w_drop",
+  "mau",
+  "en",
+  "A drop of water."
+ ],
+ [
+  "w_co2",
+  "mau",
+  "en",
+  "Carbon dioxide."
+ ],
+ [
+  "w_rock",
+  "mau",
+  "en",
+  "Limestone."
+ ],
+ [
+  "w_tite",
+  "mau",
+  "en",
+  "A stalactite."
+ ],
+ [
+  "w_mite",
+  "mau",
+  "en",
+  "A stalagmite."
+ ],
+ [
+  "w_col",
+  "mau",
+  "en",
+  "A column."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Đó là khí carbon dioxide trong không khí."
+ ],
+ [
+  "y10",
+  "Đá vôi tan dần trong nước có khí carbon dioxide, tạo ra muối tan.",
+  "vi",
+  "Đá vôi tan dần trong nước có CO₂, tạo ra muối tan."
+ ],
+ [
+  "y20",
+  "Muối tan chuyển hoá, giải phóng khí carbon dioxide.",
+  "vi",
+  "Muối tan chuyển hoá, giải phóng khí CO₂."
+ ],
+ [
+  "y21",
+  "Calcium carbonate rắn đọng lại thành lớp rất mỏng.",
+  "vi",
+  "CaCO₃ rắn đọng lại thành lớp rất mỏng."
+ ],
+ [
+  "y30",
+  "Nhũ đá mọc từ trần hang xuống.",
+  "vi",
+  "Stalactite có chữ C: ceiling, trần hang."
+ ],
+ [
+  "y31",
+  "Măng đá mọc từ sàn hang lên.",
+  "vi",
+  "Stalagmite có chữ G: ground, sàn hang."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Cột đá nối trần hang với sàn hang."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em đọc nhãn trên các hạt bay vào giọt mưa."
+ ],
+ [
+  "h10",
+  "Em nhìn khe nứt, rộng ra hay hẹp lại?",
+  "vi",
+  "Em nhìn khe nứt: rộng ra hay hẹp lại?"
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em đọc nhãn trên các hạt đang bay ra."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em nhìn vòng màu kem quanh giọt nước."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em chạm vào khối đá treo trên trần để xem tên."
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Em nhìn khối đá nằm ngay dưới giọt nước rơi."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em nhìn khối đá lớn ở giữa hang."
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Thứ gì bám lại trên trần?"
+ ],
+ [
+  "q31",
+  "",
+  "vi",
+  "Câu tiếp theo. Măng đá mọc từ đâu?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Đây là cả đảo đá vôi, nhìn từ xa."
+ ]
+]

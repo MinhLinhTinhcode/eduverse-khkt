@@ -20,6 +20,7 @@ print('từ chưa có trong từ điển phát âm:', thieu or 'không')
 THAY = [('giấm', 'dấm'), ('giấy', 'dấy'), ('ethylic alcohol', 'etic alo'), ('acetic acid', 'axtic axit'), ('ethylene', 'eti'), ('oxygen', 'oxy'), ('acid', 'axit'), ('cacbon', 'carbon'), ('nhá', 'nhé'), ('bao lọ', 'ba lọ'), ('tỏa', 'toả'), ('hóa', 'hoá')]
 def vin(s):
     s = norm(s)
+    s = re.sub(r'\b(gi(?=[aàáảãạăắằẳẵặâấầẩẫậeèéẻẽẹêếềểễệoòóỏõọôốồổỗộơớờởỡợuùúủũụưứừửữự])|r)', 'd', s); s = re.sub(r'\btr', 'ch', s); s = re.sub(r'\bs', 'x', s); s = re.sub(r'\bquấ', 'cuố', s)   # âm đọc giống nhau thì coi là đúng
     for a, b in THAY: s = s.replace(a, b)
     return ' '.join('eti' if w.startswith(('eti', 'ety', 'ethy')) and w != 'etic' else w for w in s.split())
 def norm(s): return ' '.join(re.sub(r'[^\w\s]', ' ', s.lower()).split())
@@ -29,13 +30,14 @@ for k, s, g, cap in L:
     if only and k not in only: continue
     text = s or cap; best = None
     if g == 'vi': text = re.sub(r'([mt]?)RNA', lambda m: {'m': 'em ', 't': 'tê ', '': ''}[m[1]] + 'a rờ en a', text); text = text.replace('ethylene', 'ethilin').replace('Ethylene', 'Ethilin')   # để giọng máy đọc sát /ˈeθ.ɪ.liːn/; phụ đề vẫn viết đúng
-    for i, sp in enumerate([.9, .85, 1.0, .8, .95] if g == 'en' else [.95, .9, 1.0, .95, .9, .92, .98, 1.02]):
+    for i, sp in enumerate([.9, .85, 1.0, .8, .95] if g == 'en' else [.95, .9, 1.0, .92]):
         w = f'am/{k}.{i}.wav'; save(tE.generate(text.lower() if g == 'en' else text, sid=21, speed=sp) if g == 'en' else gen_vi(tV, text, 0, sp), w)
-        h = [asr(w, g)] + ([asr_vi(w)] if g == 'vi' else []); sc = SequenceMatcher(None, norm(cap), norm(h[0])).ratio() if 'COOH' in cap else SequenceMatcher(None, vin(cap).split(), vin(h[1]).split()).ratio() if g == 'vi' else SequenceMatcher(None, norm(cap), norm(h[0])).ratio()
+        h = [asr_vi(w)] * 2 if g == 'vi' else [asr(w, g)]   # tiếng Việt chỉ cần zipformer (nhanh hơn Whisper nhiều lần)
+        sc = SequenceMatcher(None, norm(cap), norm(h[0])).ratio() if 'COOH' in cap else SequenceMatcher(None, vin(s or cap).split(), vin(h[1]).split()).ratio() if g == 'vi' else SequenceMatcher(None, norm(cap), norm(h[0])).ratio()
         lap = [x for x, y in zip(norm(h[0]).split(), norm(h[0]).split()[1:]) if x == y]   # máy nghe thấy chữ đọc lặp
         if lap and not re.search(r'\b(\w+) \1\b', norm(cap)): sc -= 0.1
         if not best or sc > best[0]: best = (sc, i, h, sp)
-        if sc >= .995: break
+        if sc >= (.93 if g == 'vi' else .995): break
     sc, i, h, sp = best; CAT = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'am/{k}.{i}.wav', '-af', CAT + ',loudnorm=I=-18:TP=-2,adelay=40,apad=pad_dur=0.12', '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '40k', f'am/{k}.mp3'], check=True)
     for f in os.listdir('am'):

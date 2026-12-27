@@ -1,0 +1,222 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Bốn nhiễm sắc thể, thành hai cặp tương đồng. Mỗi cặp có một xanh, một đỏ.",
+  "nghe_lai": [
+   "bốn nhiễm sắc thể thành hai cặp tương đồng mỗi cặp có một xanh một đỏ",
+   "bốn nhiễm sắc thể thành hai cặp tương đồng mỗi cặp có một xanh một đỏ"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 7.51
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Nhiễm sắc thể đơn thành nhiễm sắc thể kép, có hai chromatid.",
+  "nghe_lai": [
+   "nhiễm sắc thể đơn thành nhiễm sắc thể kép có hai cromati",
+   "nhiễm sắc thể đơn thành nhiễm sắc thể kép có hai cromati"
+  ],
+  "khop": 0.92,
+  "toc": 0.95,
+  "giay": 4.78
+ },
+ "y11": {
+  "lang": "vi",
+  "text": "Nhiễm sắc thể xếp thành một hàng ở giữa tế bào.",
+  "nghe_lai": [
+   "nhiễm sắc thể xếp thành một hàng ở giữa tế bào",
+   "nhiễm sắc thể xếp thành một hàng ở giữa tế bào"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.58
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "Một tế bào mẹ tạo ra hai tế bào con.",
+  "nghe_lai": [
+   "một tế bào mẹ tạo ra hai tế bào con",
+   "một tế bào mẹ tạo ra hai tế bào con"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.35
+ },
+ "y21": {
+  "lang": "vi",
+  "text": "Bốn nhiễm sắc thể, giống tế bào mẹ.",
+  "nghe_lai": [
+   "bốn nhiễm sắc thể giống tế bào mẹ",
+   "bốn nhiễm sắc thể giống tế bào mẹ"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.4
+ },
+ "y30": {
+  "lang": "vi",
+  "text": "Hai nhiễm sắc thể tương đồng tách nhau. nhiễm sắc thể vẫn là nhiễm sắc thể kép.",
+  "nghe_lai": [
+   "hai nhiễm sắc thể tương đồng tách nhau nhiễm sắc thể vẫn là nhiễm sắc thể kép",
+   "hai nhiễm sắc thể tương đồng tách nhau nhiễm sắc thể vẫn là nhiễm sắc thể kép"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 6.74
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Hai lần phân chia. Một thành hai, hai thành bốn.",
+  "nghe_lai": [
+   "hai lần phân chia một thành hai hai thành bốn",
+   "hai lần phân chia một thành hai hai thành bốn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.31
+ },
+ "y41": {
+  "lang": "vi",
+  "text": "Từ bốn còn hai, giảm đi một nửa.",
+  "nghe_lai": [
+   "từ bốn còn hai giảm đi một nửa",
+   "từ bốn còn hai giảm đi một nửa"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.76
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "Em đếm cả sợi màu xanh và sợi màu đỏ.",
+  "nghe_lai": [
+   "em đếm cả sợi màu xanh và sợi màu đỏ",
+   "em đếm cả sợi màu xanh và sợi màu đỏ"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.98
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em chạm vào một nhiễm sắc thể, nó có một sợi hay hai sợi?",
+  "nghe_lai": [
+   "em chạm vào một nhiễm sắc thể nó có một sợi hay hai sợi",
+   "em chạm vào một nhiễm sắc thể nó có một sợi hay hai sợi"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.9
+ },
+ "h11": {
+  "lang": "vi",
+  "text": "Em nhìn hàng nhiễm sắc thể, ở giữa hay ở mép?",
+  "nghe_lai": [
+   "em nhìn hàng nhiễm sắc thể ở giữa hay ở mép",
+   "em nhìn hàng nhiễm sắc thể ở giữa hay ở mép"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 4.68
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em đếm các khối tròn màu cam.",
+  "nghe_lai": [
+   "em đếm các khối tròn màu cam",
+   "em đếm các khối tròn màu cam"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.85
+ },
+ "h21": {
+  "lang": "vi",
+  "text": "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "nghe_lai": [
+   "em đếm các sợi trong một tế bào con tế bào mẹ có bốn",
+   "em đếm các sợi trong một tế bào con tế bào mẹ có bốn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.94
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Mỗi phía có cả nhiễm sắc thể hình chữ ích hay chỉ một nửa chữ ích?",
+  "nghe_lai": [
+   "mỗi phía có cả nhiễm sắc thể hình chữ x hay chỉ một nửa chữ x",
+   "mỗi phía có cả nhiễm sắc thể hình chữ x hay chỉ một nửa chữ x"
+  ],
+  "khop": 0.88,
+  "toc": 0.9,
+  "giay": 5.21
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em đếm các khối tròn màu cam.",
+  "nghe_lai": [
+   "em đếm các khối tròn màu cam",
+   "em đếm các khối tròn màu cam"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.82
+ },
+ "h41": {
+  "lang": "vi",
+  "text": "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "nghe_lai": [
+   "em đếm các sợi trong một tế bào con tế bào mẹ có bốn",
+   "em đếm các sợi trong một tế bào con tế bào mẹ có bốn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.99
+ },
+ "q11": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Ở kì giữa, nhiễm sắc thể xếp ở đâu?",
+  "nghe_lai": [
+   "câu tiếp theo ở kỳ giữa nhiễm sắc thể sếp ở đâu",
+   "câu tiếp theo ở kỳ giữa nhiễm sắc thể sếp ở đâu"
+  ],
+  "khop": 0.92,
+  "toc": 0.95,
+  "giay": 5.59
+ },
+ "q21": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "nghe_lai": [
+   "câu tiếp theo số nhiễm sắc thể mỗi tế bào con",
+   "câu tiếp theo số nhiễm sắc thể mỗi tế bào con"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 3.6
+ },
+ "q41": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "nghe_lai": [
+   "câu tiếp theo số nhiễm sắc thể mỗi tế bào con",
+   "câu tiếp theo số nhiễm sắc thể mỗi tế bào con"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.41
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Em so sánh nguyên phân và giảm phân nhé.",
+  "nghe_lai": [
+   "em so sánh nguyên phân và giảm phân nhá",
+   "em so sánh nguyên phân và giảm phân nhá"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.4
+ }
+}

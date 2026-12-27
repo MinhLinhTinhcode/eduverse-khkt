@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.18 (27/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.19 (27/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -148,7 +148,14 @@
   const MO_HINH = [{ content: 'khtn9-bai14', topic: 'tu', href: 'mo-phong/bai-14/', vi: 'Mô hình 3D: Từ hòn than đến ngọn đèn', en: '3D model: From Coal to Light', bai: 'KHTN 9, bài 14 · bản nháp' },
     { content: 'khtn9-bai42', topic: 'sinh', href: 'mo-phong/bai-42/', vi: 'Mô hình 3D: Chuỗi ngọc sự sống', en: '3D model: From DNA to Chromosome', bai: 'KHTN 9, bài 42 · bản nháp' },
     { content: ['khtn9-bai24', 'khtn9-bai26', 'khtn9-bai27'], topic: 'phantu', href: 'mo-phong/bai-24-26-27/', vi: 'Mô hình 3D: Nải chuối và lọ giấm', en: '3D model: Two Carbons, Three Substances', bai: 'KHTN 9, bài 24, 26, 27 · bản nháp' },
-    { content: ['khtn9-bai39', 'khtn9-bai40'], topic: 'sinh', href: 'mo-phong/bai-39-40/', vi: 'Mô hình 3D: Từ gene đến protein', en: '3D model: From Gene to Protein', bai: 'KHTN 9, bài 39, 40 · bản nháp' }];
+    { content: ['khtn9-bai38', 'khtn9-bai39', 'khtn9-bai40'], topic: 'sinh', href: 'mo-phong/bai-38-39-40/', vi: 'Mô hình 3D: Từ gene đến protein', en: '3D model: From Gene to Protein', bai: 'KHTN 9, bài 38, 39, 40 · bản nháp' },
+    { content: 'khtn9-bai17', topic: 'nangluong', href: 'mo-phong/bai-17/', vi: 'Mô hình 3D: Bên trong tua-bin gió', en: '3D model: Inside a Wind Turbine', bai: 'KHTN 9, bài 17 · bản nháp' },
+    { content: ['khtn9-bai18', 'khtn9-bai20'], topic: 'hoa', href: 'mo-phong/bai-18-20/', vi: 'Mô hình 3D: Vì sao hợp kim cứng hơn?', en: '3D model: Why Are Alloys Harder?', bai: 'KHTN 9, bài 18, 20 · bản nháp' },
+    { content: 'khtn9-bai20', topic: 'hoa', href: 'mo-phong/bai-20/', vi: 'Mô hình 3D: Lò cao luyện gang', en: '3D model: Inside a Blast Furnace', bai: 'KHTN 9, bài 20 · bản nháp' },
+    { content: 'khtn9-bai25', topic: 'trai', href: 'mo-phong/bai-25/', vi: 'Mô hình 3D: Mỏ dầu dưới đáy biển', en: '3D model: The Oil Field Under the Sea', bai: 'KHTN 9, bài 25 · bản nháp' },
+    { content: 'khtn9-bai30', topic: 'phantu', href: 'mo-phong/bai-30/', vi: 'Mô hình 3D: Hạt gạo và chiếc nón lá', en: '3D model: Same Glucose, Different Chains', bai: 'KHTN 9, bài 30 · bản nháp' },
+    { content: 'khtn9-bai34', topic: 'trai', href: 'mo-phong/bai-34/', vi: 'Mô hình 3D: Giọt nước làm nên hang động', en: '3D model: How Water Builds a Cave', bai: 'KHTN 9, bài 34 · bản nháp' },
+    { content: 'khtn9-bai43', topic: 'sinh', href: 'mo-phong/bai-43/', vi: 'Mô hình 3D: Nhiễm sắc thể chia đôi', en: '3D model: Mitosis and Meiosis', bai: 'KHTN 9, bài 43 · bản nháp' }];
   const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a">' + art(m.topic) + '<em class="gd-3d">3D</em></span><span class="gd-lab__t"><b>' + esc(m.vi) + '</b>' + en(m.en) + '<small>' + esc(m.bai) + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
   function labGrid(list, extra) {
     return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2]) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';

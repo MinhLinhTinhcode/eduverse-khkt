@@ -248,7 +248,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Viết hàm tính thuần `tools/mo-phong-bai-42/src/cuon.js`: một công thức cuộn ba tầng cho cả sợi, nhân đôi, hình chữ X có chỗ thắt tâm động.
 - Dựng cảnh 3D, bốn bước học, phản hồi, nút Cuộn từ đầu dừng được giữa chừng; gom thành trang riêng có tệp mã, thư viện, âm thanh tách rời.
 - Thu 26 câu lời đọc giọng Anh – Anh bằng Piper, sửa phiên âm centromere cho đúng /ˈsen.trə.mɪə/, nghe lại bằng nhận dạng giọng nói.
-- Phiếu phản biện: `docs/PHAN_BIEN_MO_PHONG_BAI42.md`.
+- Phiếu phản biện của bản cũ đã thay bằng `docs/PHAN_BIEN_MO_PHONG_8_MAU.md` (2.19).
 
 **Kết quả thử**
 - `npm test`: 137/137 đạt (10 kiểm thử mới: sợi liền, độ dài co, quấn trái 1,7 vòng, hạt không chồng nhau, hai phân tử không lồng nhau, hình chữ X, nhân đôi, giới hạn, gene, trang không có mã viết thẳng).
@@ -304,3 +304,21 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật; chưa có người nghe lại các câu máy đọc; giáo viên Hoá, Sinh, Vật lí chưa duyệt.
+
+## 27/12/2026 — Bản 2.19 (nhánh mo-phong-11-mau): đủ 11 mô hình theo tệp mẫu của giáo viên
+
+**Người yêu cầu quyết định**
+- Gửi thư mục "VER 2" (11 tệp mẫu, 11 prompt) và video góp ý; giao AI tự xem, tự sửa rồi đưa lên web.
+
+**AI hỗ trợ (Claude)**
+- Thay mô hình Bài 42 tự dựng bằng tệp mẫu; đưa thêm bảy mô hình mới (Bài 17, 18–20, 20, 25, 30, 34, 43); thêm Bài 38 cho "Từ gene đến protein".
+- Sửa nút ở mục Khám phá để mỗi nút chỉ chạy đúng giai đoạn của nó; thu thêm lời đọc cho nút, gợi ý, lí do; thêm hình 2D dự phòng.
+- Lỗi tìm thấy khi thử rồi sửa: Bài 42 đang nhân đôi mà kéo thanh thì hai sợi dừng nửa chừng.
+- Đối chiếu SGK (bản quét) và lập phiếu `docs/PHAN_BIEN_MO_PHONG_8_MAU.md`.
+
+**Kết quả thử**
+- `npm test` đạt hết. Chạy hết bài bằng trình duyệt qua máy chủ thử có đủ CSP ở nhiều cỡ màn hình, gồm 360×680, 390×780, 1366×700.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật; chưa có người nghe lại toàn bộ giọng máy, nhất là các từ mượn như *enzyme, histone, chromatid*.
+- Giáo viên bộ môn chưa duyệt; trang vẫn ghi "Bản nháp".

@@ -2,12 +2,13 @@
    Chỉ để gửi xem thử; bản trong app vẫn là các tệp tách rời. Chạy: node tools/mo-phong/mot-tep.mjs <thư mục ra> */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const G = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), M = path.join(G, 'mo-phong'), OUT = path.resolve(process.argv[2] || 'mot-tep'); fs.mkdirSync(OUT, { recursive: true });
-const TEN = { 'bai-14': '1_tu-hon-than-den-ngon-den', 'bai-42': '2_chuoi-ngoc-su-song', 'bai-24-26-27': '4_nai-chuoi-va-lo-giam', 'bai-39-40': '6_tu-gene-den-protein' };
+const TEN = { 'bai-14': '1_tu-hon-than-den-ngon-den', 'bai-42': '2_chuoi-ngoc-su-song', 'bai-30': '3_hat-gao-va-chiec-non-la', 'bai-34': '5_giot-nuoc-lam-nen-hang-dong', 'bai-18-20': '7_vi-sao-hop-kim-cung-hon', 'bai-43': '8_nhiem-sac-the-chia-doi', 'bai-25': '9_mo-dau-duoi-day-bien', 'bai-17': '10_ben-trong-tua-bin-gio', 'bai-20': '11_lo-cao-luyen-gang', 'bai-24-26-27': '4_nai-chuoi-va-lo-giam', 'bai-38-39-40': '6_tu-gene-den-protein' };
 const b64 = (f, m) => 'data:' + m + ';base64,' + fs.readFileSync(f).toString('base64');
 for (const [b, ten] of Object.entries(TEN)) {
   const D = path.join(M, b); let h = fs.readFileSync(path.join(D, 'index.html'), 'utf8'); const A = {};
   h = h.replace(/<link rel="stylesheet" href="([^"?]+)[^>]*>/g, (_, u) => { const f = path.join(D, u); return '<style>' + fs.readFileSync(f, 'utf8').replace(/url\(([^)]+\.woff2)\)/g, (_, w) => 'url(' + b64(path.join(path.dirname(f), w), 'font/woff2') + ')') + '</style>'; });
   for (const d of ['am', '../chung/am']) for (const f of fs.readdirSync(path.join(D, d))) A[d + '/' + f] = b64(path.join(D, d, f), 'audio/mpeg');
+  if (fs.existsSync(path.join(D, 'anh'))) for (const f of fs.readdirSync(path.join(D, 'anh'))) A['anh/' + f] = b64(path.join(D, 'anh', f), 'image/webp');
   const ca = b64(path.join(G, 'img/hinh/chuc-mung.webp'), 'image/webp');
   h = h.replace(/<script src="([^"?]+)[^>]*><\/script>/g, (_, u) => { let s = fs.readFileSync(path.join(D, u), 'utf8').replaceAll('../../img/hinh/chuc-mung.webp', ca); return '<script>' + (u.includes('three') ? 'window.__TIENG=' + JSON.stringify(A) + ';' : '') + s.replace(/<\/script/g, '<\\/script') + '</script>'; });
   h = h.replace(/<a class="(bk|back)"([^>]*)>.*?<\/a>/, '<a class="$1"$2 style="display:none"></a>');

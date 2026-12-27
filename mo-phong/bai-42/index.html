@@ -3,79 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chuỗi ngọc sự sống · From DNA to Chromosome — EduVerse</title>
-<meta name="description" content="Mô hình 3D: DNA quấn quanh histone, cuộn thành nhiễm sắc thể. KHTN 9, Bài 42. Bản nháp.">
-<link rel="stylesheet" href="../chung/chung.css?v=f6bebbac28">
-<link rel="stylesheet" href="style.css?v=1077258a2e">
+<title>Chuỗi ngọc sự sống — EduVerse</title>
+<link rel="stylesheet" href="../chung/phong.css?v=0bec2491f7">
+<link rel="stylesheet" href="style.css?v=8894e65dc4">
+<link rel="stylesheet" href="../chung/mau.css?v=0bec2491f7">
 </head>
 <body>
-<div id="app">
-  <section id="stage" aria-label="Mô hình 3D: từ DNA đến nhiễm sắc thể">
-    <div id="view"><p id="cap2" class="cap2 t3" data-cap hidden aria-hidden="true"></p></div>
-    <span class="draft" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
-    <div id="labels" hidden></div>
-    <div id="bigname" class="bigname" hidden aria-live="polite"></div>
-    <div id="strip" class="strip" hidden>
-      <div id="coilrow" class="coilrow" hidden>
-        <label for="coil" class="t3">Duỗi</label>
-        <input id="coil" type="range" min="0" max="3" step="0.01" value="0" aria-label="Mức cuộn: Duỗi đến Cuộn">
-        <span class="t3">Cuộn</span>
-      </div>
-      <div class="rl">
-        <span class="t3">Độ dài</span>
-        <span class="rl-track"><span id="rl-bar" class="rl-bar"></span></span>
-        <b id="rl-v">100%</b>
-        <span id="legend" class="legend" aria-label="Màu các nucleotide"><i class="nA">A</i><i class="nT">T</i><i class="nG">G</i><i class="nC">C</i><i class="nGene">gene</i></span>
-      </div>
-    </div>
-  </section>
-  <section id="side">
-    <header class="bar">
-      <a class="back" href="../../#/khtn-9/bai-42/181">‹ Về bài học</a>
-      <span class="sp"></span>
-      <button type="button" id="b-mute" class="ib" aria-pressed="false" aria-label="Tắt tiếng" title="Tắt / bật tiếng">🔊</button>
-      <button type="button" id="b-cc" class="ib" aria-pressed="true" aria-label="Phụ đề" title="Phụ đề">CC</button>
-      <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
-    </header>
-    <p id="cap" class="cap t3" data-cap hidden aria-live="polite"></p>
-    <nav class="steps" id="steps" aria-label="Các bước học" hidden><button type="button" data-s="0">Dự đoán</button><button type="button" data-s="1">Quan sát</button><button type="button" data-s="2">Giải thích</button><button type="button" data-s="3">Khám phá</button></nav>
-    <main id="lesson"></main>
-  </section>
-</div>
-<dialog id="info" aria-labelledby="info-h">
-  <form method="dialog" class="info">
-    <h2 id="info-h" class="t2">Thông tin mô hình</h2>
-    <p class="warn t3"><b>Hình không đúng tỉ lệ. Các mức cuộn cao (sợi nhiễm sắc, chromatid) đã được giản lược.</b> Mô hình chỉ giúp hình dung, không phải ảnh thật.</p>
-    <details open><summary class="t2">Kiến thức</summary>
-      <p class="t3">DNA gồm hai mạch xoắn phải. DNA quấn trái khoảng 1,7 vòng quanh mỗi hạt protein histone, tạo thành chuỗi hạt. Chuỗi hạt xoắn lại thành sợi nhiễm sắc; sợi nhiễm sắc tiếp tục cuộn xoắn để thành nhiễm sắc thể. Suốt quá trình, DNA là một phân tử liền, không bị cắt.</p>
-      <p class="t3">DNA nhân đôi khi sợi còn duỗi. Sau đó hai phân tử DNA cùng cuộn lại thành nhiễm sắc thể kép hình chữ X gồm hai chromatid chị em, dính nhau ở tâm động. Mỗi chromatid chứa một phân tử DNA.</p>
-      <p class="t3">Trong mô hình: số hạt histone, số vòng xoắn và độ dài đều nhỏ hơn thật rất nhiều để máy vẽ được. Thước “Độ dài” so độ dài sợi với chính DNA đó khi duỗi thẳng.</p>
-    </details>
-    <details><summary class="t2">Màu trong mô hình</summary>
-      <p class="t3">Hai mạch DNA: xanh ngọc và cam san hô. Nucleotide: A hồng, T xanh trời, G xanh lá, C tím. Đoạn gene: vàng (giữ màu ở mọi mức). Hạt histone: ngọc trai.</p>
-    </details>
-    <details><summary class="t2">Vai trò của AI</summary>
-      <p class="t3">Mô hình, mã và lời đọc do trợ lí AI Claude (Anthropic) viết theo yêu cầu của nhóm. Đây là <b>bản nháp</b>: giáo viên bộ môn cần đối chiếu SGK Bài 42 và duyệt trước khi dùng trên lớp.</p>
-    </details>
-    <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
-      <ul class="t3">
-        <li>three.js r170 — MIT License (tệp dùng chung mo-phong/chung/three.min.js).</li>
-        <li>Giọng tiếng Anh (Anh – Anh): Kokoro-82M, giọng bf_emma — Apache 2.0.</li>
-        <li>Tiếng Việt: Supertonic 3, giọng nữ — mã MIT, mô hình OpenRAIL-M. Đây là giọng máy.</li>
-        <li>Phông Nunito, Andika — SIL Open Font License 1.1 (dùng chung với EduVerse).</li>
-        <li>Cá heo: linh vật do nhóm EduVerse tự vẽ. Hình 3D dựng bằng mã, không dùng hình SGK.</li>
-      </ul>
-    </details>
-    <details><summary class="t2">Cách dùng</summary>
-      <ul class="t3"><li>Kéo để xoay mô hình; lăn chuột hoặc chụm hai ngón để phóng to.</li><li>Dùng phím Tab để chuyển nút, phím mũi tên để kéo thanh Duỗi – Cuộn.</li></ul>
-    </details>
-    <label class="t3 rmrow"><input type="checkbox" id="rm"> Giảm chuyển động</label>
-    <p class="t3">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p>
-    <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
-  </form>
-</dialog>
-<script src="../chung/three.min.js?v=f6bebbac28"></script>
-<script src="../chung/phan-hoi.js?v=f6bebbac28"></script>
-<script src="app.js?v=1077258a2e"></script>
+<main class="app wide" id="app">
+<section class="stage" id="stage" aria-label="Mô hình từ DNA đến nhiễm sắc thể">
+<svg class="bay" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="ry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff1f5" stop-opacity=".3"/><stop offset="1" stop-color="#bff1f5" stop-opacity="0"/></linearGradient><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3c5a"/><stop offset="1" stop-color="#071c33"/></linearGradient></defs><path style="filter:blur(14px)" opacity=".7" fill="url(#ry)" d="M560 0h70L520 640H330zM680 0h46l20 720H620zM450 0h50L250 520H120zM790 0h60l130 560H880z"/><path fill="url(#rk)" opacity=".75" d="M0 800V470c30-20 36-120 74-128s46 70 70 92 34 60 62 74 50 120 60 292zM1000 800V430c-26-10-30-92-66-98s-52 62-70 104-40 40-54 96-44 130-50 268z"/><g fill="#d5fbff" id="motes"></g></svg>
+<canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
+<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+<div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
+<div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
+<div class="bigl" id="big" hidden aria-live="polite"></div>
+<div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><div class="leg" id="leg" aria-label="Cặp base: A với T, G với C"><span style="background:#8be066">A</span><span style="background:#ff7fa6">T</span><span style="background:#6fb6ff">G</span><span style="background:#c9a0ff">C</span></div><button class="names" id="names" style="margin-left:auto">Tên bộ phận</button></div>
+<div class="dock" id="dock"><div class="rule"><span>Độ dài</span><div><i id="bar"></i></div></div><label class="sl"><span>Duỗi</span><input type="range" id="pk" min="0" max="3" step="0.005" aria-label="Duỗi hoặc cuộn sợi DNA"><span>Cuộn</span></label></div></div>
+<div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
+<div class="start" id="start"><h1>Chuỗi ngọc sự sống</h1><p lang="en">From DNA to Chromosome</p><button class="go" id="begin">Bắt đầu</button></div>
+</section>
+
+<section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
+</main>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Theo SGK: tổng chiều dài DNA trong nhân lên tới hàng mét, nhân có đường kính khoảng 5 µm. Hình không đúng tỉ lệ. Cách cuộn ở các mức cao đã làm đơn giản. Số cặp base và số hạt histone ít hơn thực tế rất nhiều.</p><p>DNA nhân đôi trước khi tế bào phân chia, lúc sợi còn duỗi. Nhiễm sắc thể rõ nhất ở kì giữa.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<script src="../chung/three.min.js?v=0bec2491f7"></script>
+<script src="app.js?v=8894e65dc4"></script>
 </body>
 </html>

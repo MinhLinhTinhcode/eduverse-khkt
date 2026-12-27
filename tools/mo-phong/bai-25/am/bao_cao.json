@@ -1,0 +1,222 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Dầu mỏ có trong lòng đất, ở đây là dưới đáy biển.",
+  "nghe_lai": [
+   "dầu mỏ có trong lòng đất ở đây là dưới đáy biển",
+   "dầu mỏ có trong lòng đất ở đây là dưới đáy biển"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.99
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Khí mỏ dầu, ở trên cùng, chủ yếu là methane.",
+  "nghe_lai": [
+   "khí mỏ ở trên cùng chủ yếu là metine",
+   "khí mỏ ở trên cùng chủ yếu là metine"
+  ],
+  "khop": 0.84,
+  "toc": 0.95,
+  "giay": 3.29
+ },
+ "y11": {
+  "lang": "vi",
+  "text": "Khí ở trên, dầu ở giữa, nước mặn ở dưới.",
+  "nghe_lai": [
+   "khí ở trên dầu ở giữa nước mặn ở dưới",
+   "khí ở trên dầu ở giữa nước mặn ở dưới"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.32
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "Khoan qua các lớp đất đá để tới lớp dầu.",
+  "nghe_lai": [
+   "khoan qua các lớp đất đá để tới lớp dầu",
+   "khoan qua các lớp đất đá để tới lớp dầu"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 4.68
+ },
+ "y30": {
+  "lang": "vi",
+  "text": "Dầu và khí được thu cùng lúc.",
+  "nghe_lai": [
+   "dầu và khí được thu cùng lúc",
+   "dầu và khí được thu cùng lúc"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.38
+ },
+ "y31": {
+  "lang": "vi",
+  "text": "Có thể chở bằng tàu hoặc bằng ống dẫn.",
+  "nghe_lai": [
+   "có thể chở bằng tàu hoặc bằng ống dẫn",
+   "có thể chở bằng tàu hoặc bằng ống dẫn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.57
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Xăng là nhiên liệu cho động cơ đốt trong.",
+  "nghe_lai": [
+   "xăng là nhiên liệu cho động cơ đốt trong",
+   "xăng là nhiên liệu cho động cơ đốt trong"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.5
+ },
+ "y41": {
+  "lang": "vi",
+  "text": "Nhựa đường dùng làm mặt đường, giấy dầu lợp mái.",
+  "nghe_lai": [
+   "nhựa đường dùng làm mặt đường giấy dầu lợp mái",
+   "nhựa đường dùng làm mặt đường giấy dầu lợp mái"
+  ],
+  "khop": 1.0,
+  "toc": 0.92,
+  "giay": 6.14
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "Em nhìn xuống dưới đáy biển, tìm phần màu đen.",
+  "nghe_lai": [
+   "em nhìn xuống dưới đáy biển tìm phần màu đen",
+   "em nhìn xuống dưới đáy biển tìm phần màu đen"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.3
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em đọc nhãn, từ trên xuống dưới.",
+  "nghe_lai": [
+   "em đọc nhãn từ trên xuống dưới",
+   "em đọc nhãn từ trên xuống dưới"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.41
+ },
+ "h11": {
+  "lang": "vi",
+  "text": "Em đọc nhãn, từ trên xuống dưới.",
+  "nghe_lai": [
+   "em đọc nhãn từ trên xuống dưới",
+   "em đọc nhãn từ trên xuống dưới"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.98
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em nhìn đầu mũi khoan đang ở phần màu gì.",
+  "nghe_lai": [
+   "em nhìn đầu mũi khoan đang ở phần màu gì",
+   "em nhìn đầu mũi khoan đang ở phần màu gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.19
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em nhìn các hạt màu đen, màu vàng trong ống.",
+  "nghe_lai": [
+   "em nhìn các hạt màu đen màu vàng trong ống",
+   "em nhìn các hạt màu đen màu vàng trong ống"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.98
+ },
+ "h31": {
+  "lang": "vi",
+  "text": "Em nhìn trên mặt biển, bên phải giàn khoan.",
+  "nghe_lai": [
+   "em nhìn trên mặt biển bên phải dàn khoan",
+   "em nhìn trên mặt biển bên phải dàn khoan"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.76
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em tìm nhãn Xăng, xem vật bên cạnh.",
+  "nghe_lai": [
+   "em tìm nhãn xăng xem vật bên cạnh",
+   "em tìm nhãn xăng xem vật bên cạnh"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.54
+ },
+ "h41": {
+  "lang": "vi",
+  "text": "Em tìm nhãn Nhựa đường ở tầng dưới cùng.",
+  "nghe_lai": [
+   "em tìm nhãn nhựa đường ở tầng dưới cưới cùng",
+   "em tìm nhãn nhựa đường ở tầng dưới cưới cùng"
+  ],
+  "khop": 0.95,
+  "toc": 0.95,
+  "giay": 4.66
+ },
+ "q11": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Lớp dầu nằm ở đâu?",
+  "nghe_lai": [
+   "câu tiếp theo lớp dầu nằm ở đâu",
+   "câu tiếp theo lớp dầu nằm ở đâu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.9
+ },
+ "q31": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Dầu thô được chở bằng gì?",
+  "nghe_lai": [
+   "câu tiếp theo dầu thô được chở bằng gì",
+   "câu tiếp theo dầu thô được chở bằng gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.43
+ },
+ "q41": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Nhựa đường dùng để làm gì?",
+  "nghe_lai": [
+   "câu tiếp theo nhựa đường dùng để làm gì",
+   "câu tiếp theo nhựa đường dùng để làm gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.96
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Đây là toàn cảnh, từ giàn khoan xuống tới mỏ dầu.",
+  "nghe_lai": [
+   "đây là toàn cảnh từ dàn khoan xuống tới mỏ dầu",
+   "đây là toàn cảnh từ dàn khoan xuống tới mỏ dầu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.37
+ }
+}

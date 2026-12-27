@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Máy bay cần vật liệu vừa nhẹ, vừa bền."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Nhôm nguyên chất thì nhẹ, nhưng lại mềm."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Vì vậy, người ta dùng hợp kim của nhôm."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Hợp kim thường cứng hơn kim loại nguyên chất. Theo em, vì sao?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là nhôm nguyên chất, được phóng to rất nhiều lần. Em nhìn các nguyên tử nhé."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Viên bi thép ấn xuống mặt nhôm. Em nhìn các lớp nguyên tử, rồi nhìn mặt nhôm."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Người ta thêm đồng và một số nguyên tố khác vào nhôm. Em nhìn các nguyên tử mới."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Bây giờ, hai viên bi ấn xuống với lực bằng nhau. Em so sánh hai bên nhé."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đây là thép, một hợp kim rất quen thuộc. Em tìm các nguyên tử nhỏ màu đen."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Trong kim loại nguyên chất, các lớp nguyên tử dễ trượt lên nhau. Trong hợp kim, các lớp khó trượt hơn, nên hợp kim thường cứng hơn."
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Trong hợp kim, các nguyên tử có kích thước khác nhau làm các lớp khó trượt. Vì vậy, hợp kim thường cứng hơn kim loại nguyên chất."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Trong nhôm nguyên chất, các nguyên tử giống nhau, xếp thành từng lớp đều đặn."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Khi có lực ấn, các lớp trượt lên nhau. Mặt nhôm lõm xuống mà không vỡ. Đó là tính dẻo của kim loại."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Người ta nấu chảy nhôm, rồi thêm đồng và một số nguyên tố khác. Hợp kim này gọi là đuy-ra. Nhôm là kim loại cơ bản."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Lực ấn hai bên bằng nhau. Các nguyên tử to nhỏ khác nhau làm các lớp khó trượt. Vết lõm trên hợp kim nông hơn hẳn."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Thép là hợp kim của sắt với carbon và một số nguyên tố khác. Nguyên tử carbon rất nhỏ, nằm trong khe giữa các nguyên tử sắt."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Hợp kim này nhẹ gần như nhôm, nhưng bền và cứng hơn nhiều, nên được dùng để chế tạo máy bay."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Why are alloys harder than pure metals?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "In a pure metal, layers of atoms slide easily. In an alloy, atoms of different sizes make it hard for the layers to slide."
+ ],
+ [
+  "w_plane",
+  "mau",
+  "en",
+  "This is an aeroplane."
+ ],
+ [
+  "w_soft",
+  "mau",
+  "en",
+  "This is pure aluminium."
+ ],
+ [
+  "w_all",
+  "mau",
+  "en",
+  "This is an alloy."
+ ],
+ [
+  "w_al",
+  "mau",
+  "en",
+  "Aluminium."
+ ],
+ [
+  "w_cu",
+  "mau",
+  "en",
+  "This is copper."
+ ],
+ [
+  "w_mg",
+  "mau",
+  "en",
+  "This is magnesium."
+ ],
+ [
+  "w_mn",
+  "mau",
+  "en",
+  "Manganese."
+ ],
+ [
+  "w_fe",
+  "mau",
+  "en",
+  "This is iron."
+ ],
+ [
+  "w_c",
+  "mau",
+  "en",
+  "Carbon."
+ ],
+ [
+  "w_dur",
+  "mau",
+  "en",
+  "This is duralumin."
+ ],
+ [
+  "w_steel",
+  "mau",
+  "en",
+  "Steel."
+ ],
+ [
+  "w_layer",
+  "mau",
+  "en",
+  "A layer of atoms."
+ ],
+ [
+  "w_dent",
+  "mau",
+  "en",
+  "A dent."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Các nguyên tử giống nhau, xếp thành từng lớp."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Các lớp dễ trượt nên kim loại biến dạng được."
+ ],
+ [
+  "y11",
+  "Lõm mà không vỡ, đó là tính dẻo của kim loại.",
+  "vi",
+  "Lõm mà không vỡ: đó là tính dẻo của kim loại."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Kim loại cơ bản chiếm thành phần chính."
+ ],
+ [
+  "y21",
+  "",
+  "vi",
+  "Nguyên tử to, nhỏ xen vào làm các lớp gồ ghề."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Nguyên tử to nhỏ khác nhau cản các lớp trượt."
+ ],
+ [
+  "y31",
+  "",
+  "vi",
+  "Đuy-ra cứng hơn nhôm nhiều."
+ ],
+ [
+  "y40",
+  "Thép có dưới hai phần trăm carbon. Gang có từ hai đến năm phần trăm.",
+  "vi",
+  "Thép có dưới 2 % carbon. Gang có từ 2 % đến 5 %."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em so cỡ và màu của các quả cầu."
+ ],
+ [
+  "h10",
+  "Em nhìn các hàng phía trên, có lệch so với hàng dưới không?",
+  "vi",
+  "Em nhìn các hàng phía trên: có lệch so với hàng dưới không?"
+ ],
+ [
+  "h11",
+  "",
+  "vi",
+  "Em nhìn mặt khối nhôm dưới viên bi."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em xem nguyên tử màu nào nhiều nhất."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em so quả cầu màu cam, màu xanh với quả cầu màu bạc."
+ ],
+ [
+  "h30",
+  "Em so hai khối, khối nào còn thẳng hàng?",
+  "vi",
+  "Em so hai khối: khối nào còn thẳng hàng?"
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Em so vết lõm trên hai khối kim loại."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em tìm quả cầu nhỏ màu đen."
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Mặt nhôm bị gì?"
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Nguyên tử thêm vào có cỡ thế nào?"
+ ],
+ [
+  "q31",
+  "",
+  "vi",
+  "Câu tiếp theo. Vết lõm nào nông hơn?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Em nhìn tất cả các khối kim loại nhé."
+ ]
+]

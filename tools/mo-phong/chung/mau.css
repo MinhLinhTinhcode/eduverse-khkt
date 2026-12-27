@@ -19,3 +19,5 @@
   .bigl { top: 84px !important; } .app:not(.wide) .bigl { padding-right: 118px; } .bigl div { padding: 4px 12px 6px; } .bigl .k { font-size: 19px !important; } .bigl .v { font-size: 14.5px !important; }
   .lab { padding: 6px 12px 8px !important; } .lab::after { display: none; } .lab .k { font-size: 19px !important; } .lab .v { font-size: 15px !important; }
 }
+/* hình 2D dự phòng: nhãn đã nằm trong ảnh, tên bộ phận hiện ở chỗ cố định */
+.nhe .rt { display: none !important; } .nhe .lab { transform: none !important; left: 50% !important; top: 118px !important; translate: -50% 0; } .nhe .lab::after { display: none; } .nhe #cv { cursor: default; }

@@ -2,7 +2,19 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.18 — 27/12/2026 (nhánh `mo-phong-mau-cua-co`, nối tiếp 2.17; chờ duyệt rồi mới gộp)
+## 2.19 — 27/12/2026 (nhánh `mo-phong-11-mau`, nối tiếp 2.18)
+
+Theo 11 tệp mẫu và 11 prompt trong thư mục "VER 2" của giáo viên: đủ **11 mô hình 3D**, cùng một kiểu (bốn mục bấm được, thuyết minh từ đầu đến cuối). Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.
+
+- **Bài 42 "Chuỗi ngọc sự sống"**: thay bản tự dựng bằng đúng tệp mẫu của giáo viên. Có thuyết minh cho Tô sáng gene, Nhân đôi DNA, Cuộn từ đầu và từng mức của thanh Duỗi – Cuộn.
+- **Mới, từ tệp mẫu**: Bên trong tua-bin gió (Bài 17), Vì sao hợp kim cứng hơn? (Bài 18, 20), Lò cao luyện gang (Bài 20), Mỏ dầu dưới đáy biển (Bài 25), Hạt gạo và chiếc nón lá (Bài 30), Giọt nước làm nên hang động (Bài 34), Nhiễm sắc thể chia đôi (Bài 43, hai thẻ ở trang 186 và 187).
+- **"Từ gene đến protein"** chuyển sang `mo-phong/bai-38-39-40/`, thêm thẻ ở Bài 38 (sau dna-build).
+- **Sửa nút trong các mẫu**: mỗi nút ở mục Khám phá đứng thẳng vào đầu giai đoạn của nó rồi chạy, không tua ngược qua giai đoạn khác. "Thêm enzyme" (Bài 30) không còn chạy ké cả đoạn nhỏ iodine.
+- **Thêm thuyết minh** cho lí do khi đúng, gợi ý khi sai, câu hỏi tiếp theo, từng nút và từng mức ở mục Khám phá. Nút dài hai giai đoạn thì đọc lần lượt hai câu.
+- **Máy không chạy được 3D**: hiện hình 2D chụp sẵn của từng mức, có cùng nhãn, câu hỏi và lời đọc (thử bằng `?2d`); riêng Bài 14 chưa có.
+- Mỗi thẻ mô hình có nút mở đúng trang SGK. Nhãn nổi trên mô hình tự tránh nút "Về bài học".
+
+## 2.18 — 27/12/2026 (nhánh `mo-phong-mau-cua-co`, nối tiếp 2.17; nằm trong 2.19)
 
 Theo góp ý của giáo viên (video quay màn hình và ba tệp HTML mẫu): mỗi mô hình phải có **bốn mục bấm được** (Dự đoán, Quan sát, Giải thích, Khám phá), có **thuyết minh từ đầu đến cuối**, nút phải đúng chức năng. Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.
 

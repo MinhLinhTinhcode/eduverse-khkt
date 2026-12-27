@@ -606,14 +606,14 @@
     { lesson: 'khtn9-bai16', page: 79, after: 'activity', nth: 1, id: 'en-oilres' },
     { lesson: 'khtn9-bai17', page: 80, after: 'activity', nth: 1, id: 'en-class' },
     { lesson: 'khtn9-bai17', page: 81, after: 'activity', nth: 1, id: 'en-solar' },
-    { lesson: 'khtn9-bai17', page: 82, after: 'activity', nth: 1, id: 'en-wind' },
+    { lesson: 'khtn9-bai17', page: 82, after: 'activity', nth: 1, id: 'en-wind', mh: ['bai-17/', 'Bên trong tua-bin gió', 'Inside a Wind Turbine'] },
     { lesson: 'khtn9-bai17', page: 83, after: 'activity', nth: 1, id: 'en-wave' },
     { lesson: 'khtn9-bai17', page: 83, after: 'activity', nth: 2, id: 'en-waveparts' },
     { lesson: 'khtn9-bai17', page: 84, after: 'activity', nth: 1, id: 'en-hydro' },
     { lesson: 'khtn9-bai17', page: 84, after: 'activity', nth: 2, id: 'en-hydroimpact' },
     { lesson: 'khtn9-bai17', page: 85, after: 'activity', nth: 1, id: 'en-actions' },
     { lesson: 'khtn9-bai17', page: 86, after: 'activity', nth: 1, id: 'en-matrix' },
-    { lesson: 'khtn9-bai18', page: 87, after: 'activity', nth: 1, id: 'chem-phys' },
+    { lesson: 'khtn9-bai18', page: 87, after: 'activity', nth: 1, id: 'chem-phys', mhSau: ['bai-18-20/#bai-18', 'Vì sao hợp kim cứng hơn?', 'Why Are Alloys Harder?'] },
     { lesson: 'khtn9-bai18', page: 88, after: 'activity', nth: 1, id: 'chem-o2' },
     { lesson: 'khtn9-bai18', page: 89, after: 'activity', nth: 1, id: 'chem-cl' },
     { lesson: 'khtn9-bai18', page: 90, after: 'activity', nth: 1, id: 'chem-water' },
@@ -631,8 +631,8 @@
     { lesson: 'khtn9-bai20', page: 95, after: 'activity', nth: 1, id: 'ind-method' },
     { lesson: 'khtn9-bai20', page: 96, after: 'activity', nth: 1, id: 'ind-cell' },
     { lesson: 'khtn9-bai20', page: 96, after: 'activity', nth: 2, id: 'ind-redox' },
-    { lesson: 'khtn9-bai20', page: 97, after: 'activity', nth: 1, id: 'ind-alloy' },
-    { lesson: 'khtn9-bai20', page: 98, after: 'activity', nth: 1, id: 'ind-furnace' },
+    { lesson: 'khtn9-bai20', page: 97, after: 'activity', nth: 1, id: 'ind-alloy', mh: ['bai-18-20/#bai-20', 'Vì sao hợp kim cứng hơn?', 'Why Are Alloys Harder?'] },
+    { lesson: 'khtn9-bai20', page: 98, after: 'activity', nth: 1, id: 'ind-furnace', mh: ['bai-20/', 'Lò cao luyện gang', 'Inside a Blast Furnace'] },
     { lesson: 'khtn9-bai20', page: 99, after: 'activity', nth: 1, id: 'ind-converter' },
     { lesson: 'khtn9-bai20', page: 99, after: 'activity', nth: 2, id: 'ind-calc' },
     { lesson: 'khtn9-bai21', page: 100, after: 'activity', nth: 1, id: 'nm-charcoal' },
@@ -660,7 +660,7 @@
     { lesson: 'khtn9-bai24', page: 112, after: 'activity', nth: 3, id: 'mol-tell' },
     { lesson: 'khtn9-bai24', page: 113, after: 'activity', nth: 1, id: 'mol-poly' },
     { lesson: 'khtn9-bai24', page: 113, after: 'activity', nth: 2, id: 'mol-use' },
-    { lesson: 'khtn9-bai25', page: 114, after: 'activity', nth: 1, id: 'oil-field' },
+    { lesson: 'khtn9-bai25', page: 114, after: 'activity', nth: 1, id: 'oil-field', mh: ['bai-25/', 'Mỏ dầu dưới đáy biển', 'The Oil Field Under the Sea'] },
     { lesson: 'khtn9-bai25', page: 115, after: 'activity', nth: 1, id: 'distill' },
     { lesson: 'khtn9-bai25', page: 116, after: 'activity', nth: 1, id: 'fuel-sort' },
     { lesson: 'khtn9-bai25', page: 117, after: 'activity', nth: 1, id: 'fuel-safe' },
@@ -691,7 +691,7 @@
     { lesson: 'khtn9-bai29', page: 133, after: 'activity', nth: 2, id: 'gluc-ferment' },
     { lesson: 'khtn9-bai29', page: 133, after: 'activity', nth: 3, id: 'suc-hyd' },
     { lesson: 'khtn9-bai29', page: 134, after: 'activity', nth: 1, id: 'carb-use' },
-    { lesson: 'khtn9-bai30', page: 135, after: 'activity', nth: 1, id: 'starch-cell' },
+    { lesson: 'khtn9-bai30', page: 135, after: 'activity', nth: 1, id: 'starch-cell', mh: ['bai-30/', 'Hạt gạo và chiếc nón lá', 'Same Glucose, Different Chains'] },
     { lesson: 'khtn9-bai30', page: 135, after: 'activity', nth: 2, id: 'polymer-chain' },
     { lesson: 'khtn9-bai30', page: 136, after: 'activity', nth: 1, id: 'iodine' },
     { lesson: 'khtn9-bai30', page: 136, after: 'activity', nth: 2, id: 'starch-hyd' },
@@ -722,7 +722,7 @@
     { lesson: 'khtn9-bai34', page: 149, after: 'activity', nth: 1, id: 'lime-id' },
     { lesson: 'khtn9-bai34', page: 149, after: 'activity', nth: 2, id: 'quarry' },
     { lesson: 'khtn9-bai34', page: 150, after: 'activity', nth: 1, id: 'limestone-src' },
-    { lesson: 'khtn9-bai34', page: 150, after: 'activity', nth: 2, id: 'cave' },
+    { lesson: 'khtn9-bai34', page: 150, after: 'activity', nth: 2, id: 'cave', mh: ['bai-34/', 'Giọt nước làm nên hang động', 'How Water Builds a Cave'] },
     { lesson: 'khtn9-bai34', page: 150, after: 'activity', nth: 3, id: 'lime-use' },
     { lesson: 'khtn9-bai34', page: 150, after: 'activity', nth: 4, id: 'lime-kiln' },
     { lesson: 'khtn9-bai34', page: 151, after: 'activity', nth: 1, id: 'silicon-use' },
@@ -755,7 +755,7 @@
     { lesson: 'khtn9-bai37', page: 165, after: 'activity', nth: 1, id: 'cross-lab' },
     { lesson: 'khtn9-bai37', page: 165, after: 'activity', nth: 2, id: 'diversity' },
     { lesson: 'khtn9-bai38', page: 166, after: 'activity', nth: 1, id: 'nuc-sort' },
-    { lesson: 'khtn9-bai38', page: 167, after: 'activity', nth: 1, id: 'dna-build' },
+    { lesson: 'khtn9-bai38', page: 167, after: 'activity', nth: 1, id: 'dna-build', mhSau: ['bai-38-39-40/#bai-38', 'Từ gene đến protein', 'From Gene to Protein'] },
     { lesson: 'khtn9-bai38', page: 167, after: 'activity', nth: 2, id: 'dna-size' },
     { lesson: 'khtn9-bai38', page: 167, after: 'activity', nth: 3, id: 'gene-func' },
     { lesson: 'khtn9-bai38', page: 168, after: 'activity', nth: 1, id: 'dna-diversity' },
@@ -784,7 +784,9 @@
       if (!page || page.blocks.some((b) => b.t === 'sim' && b.id === p.id)) return;
       let i = -1, seen = 0;
       page.blocks.forEach((b, k) => { if (b.t === p.after && ++seen === (p.nth || 1)) i = k; });
-      page.blocks.splice(i < 0 ? page.blocks.length : i + 1, 0, { t: 'sim', id: p.id });
+      // mh / mhSau: thẻ mô hình 3D đặt ngay trước / ngay sau thí nghiệm này
+      const the = (m) => (m ? [{ t: 'mohinh', sgk: p.lesson, trang: p.page, href: 'mo-phong/' + m[0], vi: 'Mô hình 3D: ' + m[1], en: '3D model: ' + m[2], note: 'Bản nháp · chỉ tải khi em bấm mở' }] : []);
+      page.blocks.splice(i < 0 ? page.blocks.length : i + 1, 0, ...the(p.mh), { t: 'sim', id: p.id }, ...the(p.mhSau));
     });
   }
   inject();

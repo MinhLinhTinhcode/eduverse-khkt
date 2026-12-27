@@ -1,0 +1,260 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Hạt gạo chứa rất nhiều tinh bột."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Nón lá làm từ lá cây, chứa nhiều cellulose."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Cả hai chất đều xây từ glucose."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Cơm và giấy đều xây từ glucose. Theo em, vì sao ta tiêu hoá được cơm mà không tiêu hoá được giấy?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là các đơn vị glucose. Em so hai hàng trên và dưới nhé."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Các glucose nối lại với nhau. Em nhìn những phân tử nước tách ra."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Hai mạch bắt đầu khác nhau. Em quan sát hình dạng của từng mạch nhé."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta nhỏ iodine vào cả hai. Em nhìn màu của từng hàng."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Enzyme trong cơ thể người gặp cả hai chất. Em xem chuyện gì xảy ra."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Tinh bột bị thuỷ phân thành glucose nhờ enzyme trong cơ thể người. Cơ thể người không có enzyme thuỷ phân cellulose."
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Tinh bột và cellulose đều tạo từ glucose. Cơ thể người có enzyme thuỷ phân tinh bột, nhưng không có enzyme thuỷ phân cellulose."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Why can we eat rice, but not paper?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Starch and cellulose are both made of glucose. People have enzymes for starch, but not for cellulose."
+ ],
+ [
+  "w_rice",
+  "mau",
+  "en",
+  "Rice."
+ ],
+ [
+  "w_leaf",
+  "mau",
+  "en",
+  "A leaf hat."
+ ],
+ [
+  "w_glu",
+  "mau",
+  "en",
+  "Glucose."
+ ],
+ [
+  "w_starch",
+  "mau",
+  "en",
+  "Starch."
+ ],
+ [
+  "w_cel",
+  "mau",
+  "en",
+  "Cellulose."
+ ],
+ [
+  "w_iod",
+  "mau",
+  "en",
+  "Iodine."
+ ],
+ [
+  "w_enz",
+  "mau",
+  "en",
+  "Enzyme."
+ ],
+ [
+  "w_chain",
+  "mau",
+  "en",
+  "A long chain."
+ ],
+ [
+  "w_coil",
+  "mau",
+  "en",
+  "One coils. One stays straight."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Đều xây từ glucose."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Mỗi chỗ nối tách ra một phân tử nước."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Mạch tinh bột xoắn như lò xo."
+ ],
+ [
+  "y21",
+  "",
+  "vi",
+  "Các mạch thẳng nằm sát nhau nên rất bền."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Iodine chui vào lòng xoắn của tinh bột."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Cơ thể người chỉ có enzyme thuỷ phân tinh bột."
+ ],
+ [
+  "h00",
+  "So hai hàng, hình và màu có khác không?",
+  "vi",
+  "So hai hàng: hình và màu có khác không?"
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em dò từ glucose đầu đến glucose cuối."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em nhìn hàng nào giống lò xo."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em xoay mô hình để nhìn các mạch cellulose."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em nhìn màu của từng hàng."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em nhìn hàng nào có glucose rời ra."
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Cellulose xếp thế nào?"
+ ],
+ [
+  "g0",
+  "",
+  "vi",
+  "Tinh bột và cellulose đều được tạo nên từ các đơn vị glucose."
+ ],
+ [
+  "g1",
+  "",
+  "vi",
+  "Các glucose nối với nhau thành mạch dài."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Mạch tinh bột xoắn lại. Mạch cellulose thẳng, xếp thành bó."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Nhỏ iodine. Chỉ tinh bột chuyển sang màu xanh tím."
+ ],
+ [
+  "g4",
+  "",
+  "vi",
+  "Thêm enzyme vào. Trong cơ thể người, enzyme chỉ thuỷ phân tinh bột thành glucose."
+ ],
+ [
+  "gx",
+  "",
+  "vi",
+  "Cùng tạo nên từ glucose, nhưng mạch khác nhau nên tính chất khác nhau."
+ ]
+]

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hạt gạo và chiếc nón lá — EduVerse</title>
+<link rel="stylesheet" href="../chung/phong.css?v=0bec2491f7">
+<link rel="stylesheet" href="style.css?v=ac82fee966">
+<link rel="stylesheet" href="../chung/mau.css?v=0bec2491f7">
+</head>
+<body>
+<main class="app wide" id="app">
+<section class="stage" id="stage" aria-label="Mô hình tinh bột và cellulose">
+<svg class="bay" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#a9d0c4" opacity=".8" d="M0 470c30-10 40-90 84-96s52 60 84 72 44-86 92-90 50 78 86 90 60-54 100-54 44 48 82 56 44-96 92-100 54 82 92 96 40-50 82-52 50 52 80 58 60-40 126-46v80H0z"/><path fill="#c6dc80" d="M0 468c180-26 330 16 520-4s340-22 480 6v80H0z"/><path fill="#9cc760" d="M0 540c210-34 420 30 640 0s280-22 360-8v90H0z"/><path fill="#7db54b" d="M0 624c190-30 380 26 560 4s320-34 440-6v90H0z"/><path fill="#639f3d" d="M0 712c240-34 420 24 640 2s260-16 360-4v90H0z"/></svg>
+<canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
+<div class="rt" id="tS" hidden><svg viewBox="0 0 34 30" aria-hidden="true"><path fill="#fff" stroke="#1f55b5" stroke-width="2" d="M3 14H31C31 22 25 27 17 27S3 22 3 14Z"/><path fill="#fffdf4" stroke="#c9b98a" stroke-width="1.5" d="M6 14C8 5 26 5 28 14Z"/></svg><div><b lang="en">Starch</b><span>tinh bột</span></div></div>
+<div class="rt" id="tC" hidden><svg viewBox="0 0 34 30" aria-hidden="true"><path fill="#efd9a0" stroke="#a87b32" stroke-width="2" stroke-linejoin="round" d="M17 3L32 24Q17 29 2 24Z"/><path stroke="#a87b32" stroke-width="1.3" fill="none" d="M12 10Q17 12 22 10M7 17Q17 21 27 17"/></svg><div><b lang="en">Cellulose</b><span>cellulose</span></div></div>
+<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+<div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
+<div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
+<div class="bigl" id="big" hidden aria-live="polite"></div>
+<div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Từ glucose rời đến enzyme"><div class="tick" aria-hidden="true"><span>Rời</span><span>Nối</span><span>Xếp</span><span>Iodine</span><span>Enzyme</span></div></div></div>
+<div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
+<div class="start" id="start"><h1>Hạt gạo và chiếc nón lá</h1><p lang="en">Same Glucose, Different Chains</p><button class="go" id="begin">Bắt đầu</button></div>
+</section>
+
+<section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
+</main>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Mỗi mạch thật có hàng trăm đến hàng nghìn glucose. Tinh bột thật có cả mạch phân nhánh; mô hình chỉ vẽ mạch không nhánh. Không vẽ các nguyên tử hydrogen của glucose.</p><p>Glucose ở hai chất khác nhau một chi tiết nhỏ ở chỗ nối (dạng α và β). Phần này và hình xoắn là kiến thức mở rộng.</p><p>Không tự làm thí nghiệm với iodine ở nhà.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình dạng phân tử tính bằng RDKit và SciPy. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<script src="../chung/three.min.js?v=0bec2491f7"></script>
+<script src="app.js?v=ac82fee966"></script>
+</body>
+</html>

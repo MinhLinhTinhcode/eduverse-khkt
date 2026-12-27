@@ -109,14 +109,14 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | Tiếng kêu chọn, đúng, sai | Tạo bằng Web Audio, không có tệp | — |
 | Phông Nunito, Andika; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
 
-## Bốn mô hình 3D theo mẫu của giáo viên (bản 2.18) — bản nháp
+## Mười một mô hình 3D theo mẫu của giáo viên (bản 2.18, 2.19) — bản nháp
 
-`mo-phong/bai-14/`, `mo-phong/bai-24-26-27/`, `mo-phong/bai-39-40/` dựng từ ba tệp HTML do giáo viên hướng dẫn gửi ngày 27/12/2026 (theo ghi chú trong tệp: AI Claude thiết kế và lập trình theo yêu cầu của giáo viên). Thay cho các mục 2.16 (Bài 14) và 2.17 ở trên về hình và giọng đọc.
+`mo-phong/bai-14/`, `mo-phong/bai-24-26-27/`, `mo-phong/bai-38-39-40/` và tám trang `bai-17`, `bai-18-20`, `bai-20`, `bai-25`, `bai-30`, `bai-34`, `bai-42`, `bai-43` dựng từ 11 tệp HTML do giáo viên hướng dẫn gửi ngày 27/12/2026 (thư mục "VER 2") (theo ghi chú trong tệp: AI Claude thiết kế và lập trình theo yêu cầu của giáo viên). Thay cho các mục 2.16 (Bài 14) và 2.17 ở trên về hình và giọng đọc.
 
 | Mục | Nguồn | Giấy phép |
 |---|---|---|
 | three.js r170 — dùng chung (tệp mẫu dùng 0.188) | https://threejs.org | MIT |
-| Hình dạng ethylene, ethylic alcohol, acetic acid, nước, oxygen | RDKit — https://www.rdkit.org | BSD 3 điều khoản |
+| Hình dạng ethylene, ethylic alcohol, acetic acid, nước, oxygen, glucose | RDKit — https://www.rdkit.org | BSD 3 điều khoản |
 | Giọng tiếng Anh – Anh, cả Bài 42 và lời khen chung | Kokoro-82M v1.0, giọng bf_emma — https://huggingface.co/hexgrad/Kokoro-82M | Apache 2.0 |
 | Giọng tiếng Việt: câu có sẵn trong tệp mẫu (giữ nguyên) và câu thu thêm | Supertonic 3, giọng nữ đầu tiên — https://github.com/supertone-inc/supertonic | Mã MIT; mô hình OpenRAIL-M |
 | Phông Nunito; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |

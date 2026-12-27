@@ -1,0 +1,189 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Đó là khí carbon dioxide trong không khí.",
+  "nghe_lai": [
+   "đó là khí cacbonioxi trong không khí",
+   "đó là khí cacbonioxi trong không khí"
+  ],
+  "khop": 0.8,
+  "toc": 0.95,
+  "giay": 2.47
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Đá vôi tan dần trong nước có khí carbon dioxide, tạo ra muối tan.",
+  "nghe_lai": [
+   "đá vôi tan dần trong nước có khí cacbonioxit tạo ra muối tan",
+   "đá vôi tan dần trong nước có khí cacbonioxit tạo ra muối tan"
+  ],
+  "khop": 0.89,
+  "toc": 0.95,
+  "giay": 6.34
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "Muối tan chuyển hoá, giải phóng khí carbon dioxide.",
+  "nghe_lai": [
+   "muối tan chuyển hóa giải phóng khí cacbonioxit",
+   "muối tan chuyển hóa giải phóng khí cacbonioxit"
+  ],
+  "khop": 0.82,
+  "toc": 0.95,
+  "giay": 3.72
+ },
+ "y21": {
+  "lang": "vi",
+  "text": "Calcium carbonate rắn đọng lại thành lớp rất mỏng.",
+  "nghe_lai": [
+   "cao sum carbonat rắn đọng lại thành lớp rất mỏng",
+   "cao sum carbonat rắn đọng lại thành lớp rất mỏng"
+  ],
+  "khop": 0.74,
+  "toc": 0.95,
+  "giay": 4.25
+ },
+ "y30": {
+  "lang": "vi",
+  "text": "Nhũ đá mọc từ trần hang xuống.",
+  "nghe_lai": [
+   "nhũ đá mọc từ trần hang xuống",
+   "nhũ đá mọc từ trần hang xuống"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.42
+ },
+ "y31": {
+  "lang": "vi",
+  "text": "Măng đá mọc từ sàn hang lên.",
+  "nghe_lai": [
+   "măng đá mọc từ sàn hang lên",
+   "măng đá mọc từ sàn hang lên"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.09
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Cột đá nối trần hang với sàn hang.",
+  "nghe_lai": [
+   "cột đá nối trần hang với sàn hang",
+   "cột đá nối trần hang với sàn hang"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.4
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "Em đọc nhãn trên các hạt bay vào giọt mưa.",
+  "nghe_lai": [
+   "em đọc nhãn trên các hạt bay vào giọt mưa",
+   "em đọc nhãn trên các hạt bay vào giọt mưa"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.17
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em nhìn khe nứt, rộng ra hay hẹp lại?",
+  "nghe_lai": [
+   "em nhìn khe nứt rộng ra hay hẹp lại",
+   "em nhìn khe nứt rộng ra hay hẹp lại"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.81
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em đọc nhãn trên các hạt đang bay ra.",
+  "nghe_lai": [
+   "em đọc nhãn trên các hạt đang bay ra",
+   "em đọc nhãn trên các hạt đang bay ra"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.69
+ },
+ "h21": {
+  "lang": "vi",
+  "text": "Em nhìn vòng màu kem quanh giọt nước.",
+  "nghe_lai": [
+   "em nhìn vòng màu kem quanh giọt nước",
+   "em nhìn vòng màu kem quanh giọt nước"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.64
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em chạm vào khối đá treo trên trần để xem tên.",
+  "nghe_lai": [
+   "em chạm vào khối đá treo trên trần để xem tên",
+   "em chạm vào khối đá treo trên trần để xem tên"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.29
+ },
+ "h31": {
+  "lang": "vi",
+  "text": "Em nhìn khối đá nằm ngay dưới giọt nước rơi.",
+  "nghe_lai": [
+   "em nhìn khối đá nằm ngay dưới giọt nước rơi",
+   "em nhìn khối đá nằm ngay dưới giọt nước rơi"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.23
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em nhìn khối đá lớn ở giữa hang.",
+  "nghe_lai": [
+   "em nhìn khối đá lớn ở giữa hang",
+   "em nhìn khối đá lớn ở giữa hang"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.34
+ },
+ "q21": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Thứ gì bám lại trên trần?",
+  "nghe_lai": [
+   "câu tiếp theo thứ gì bám lại trên trần",
+   "câu tiếp theo thứ gì bám lại trên trần"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.17
+ },
+ "q31": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Măng đá mọc từ đâu?",
+  "nghe_lai": [
+   "câu tiếp theo măng đá mọc từ đâu",
+   "câu tiếp theo măng đá mọc từ đâu"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 3.26
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Đây là cả đảo đá vôi, nhìn từ xa.",
+  "nghe_lai": [
+   "đây là cả đảo đá vôi nhìn từ xa",
+   "đây là cả đảo đá vôi nhìn từ xa"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.88
+ }
+}

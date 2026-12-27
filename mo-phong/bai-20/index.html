@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lò cao luyện gang — EduVerse</title>
+<link rel="stylesheet" href="../chung/phong.css?v=0bec2491f7">
+<link rel="stylesheet" href="style.css?v=a246e2c1e8">
+<link rel="stylesheet" href="../chung/mau.css?v=0bec2491f7">
+</head>
+<body>
+<main class="app wide" id="app">
+<section class="stage" id="stage" aria-label="Mô hình lò cao cắt mở">
+
+<canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
+<div class="rt" id="g1" style="visibility:hidden"><b>Quặng sắt</b></div><div class="rt" id="g2" style="visibility:hidden"><b>Than cốc</b></div><div class="rt" id="g3" style="visibility:hidden"><b>Đá vôi</b></div><div class="rt" id="g4" style="visibility:hidden"><b>Không khí nóng</b></div><div class="rt" id="g5" style="visibility:hidden"><b>Xỉ</b></div><div class="rt" id="g6" style="visibility:hidden"><b>Gang lỏng</b></div><div class="rt" id="g7" style="visibility:hidden"><b>Khí thải</b></div><div class="rt" id="g8" style="visibility:hidden"><b>CO</b></div><div class="rt" id="g9" style="visibility:hidden"><b>Đồ đúc bằng gang</b></div>
+<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+<div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
+<div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
+<div class="bigl" id="big" hidden aria-live="polite"></div>
+<div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Từ nguyên liệu đến gang lỏng"><div class="tick" aria-hidden="true"><span>Lò cao</span><span>Khí nóng</span><span>Quặng sắt</span><span>Xỉ</span><span>Mở lò</span></div></div></div>
+<div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
+<div class="start" id="start"><h1>Lò cao luyện gang</h1><p lang="en">Inside a Blast Furnace</p><button class="go" id="begin">Bắt đầu</button></div>
+</section>
+
+<section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
+</main>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Theo SGK Bài 20 (trang 97 và 98): nguyên liệu, các giai đoạn sản xuất gang, vị trí các cửa lò như Hình 20.2, thành phần và ứng dụng của gang.</p><p>Hình không đúng tỉ lệ: lò thật cao vài chục mét, các cục quặng và than được vẽ to hơn thật. Nguyên tử là hình quy ước, phóng to rất nhiều lần.</p><p>Trong lò thật, quặng được khử qua nhiều bước và than cốc cũng khử trực tiếp một phần. Gang còn chứa Si, Mn và một số nguyên tố khác. Lò thật không tháo xỉ và tháo gang liên tục như trong hình.</p><p>Khí thải có CO rất độc và CO₂, phải được thu lại và xử lí. Em không tự thử nung quặng ở nhà.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<script src="../chung/three.min.js?v=0bec2491f7"></script>
+<script src="app.js?v=a246e2c1e8"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Cầu, nhà cửa, xe cộ đều cần sắt thép."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Nhưng trong tự nhiên, sắt thường nằm trong quặng."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Người ta dùng lò cao để biến quặng sắt thành gang."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Trong quặng, sắt kết hợp với oxygen. Theo em, làm thế nào để lấy được sắt?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là lò cao, được cắt ra để em nhìn bên trong. Em xem nguyên liệu vào lò từ đâu."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Không khí nóng được thổi vào lò. Em nhìn than cốc cháy, rồi nhìn trong kính phóng to."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Khí CO gặp quặng sắt. Em nhìn trong kính, xem khí CO lấy đi thứ gì."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Đá vôi giúp tạo ra xỉ. Em nhìn đáy lò, xem xỉ và gang lỏng nằm thế nào."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Bây giờ, mở cửa lò. Em nhìn xem gang lỏng, xỉ và khí thải ra ở đâu."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen của quặng, tạo thành sắt. Sắt nóng chảy hoà tan một ít carbon, thành gang lỏng."
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Nguyên liệu gồm quặng sắt, đá vôi và than cốc. Tất cả được đưa vào qua miệng lò, rồi chuyển dần từ trên xuống."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Không khí nóng được thổi từ dưới lên. Than cốc cháy tạo thành khí carbon dioxide. Khí này gặp than cốc nóng, tạo thành khí CO."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Khí CO phản ứng với các oxide của sắt trong quặng, tạo thành sắt. Sắt nóng chảy hoà tan một lượng nhỏ carbon, tạo thành gang lỏng."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Đá vôi bị phân huỷ, rồi kết hợp với các oxide lẫn trong quặng, tạo thành xỉ. Xỉ nhẹ, nổi lên trên gang lỏng."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Gang lỏng và xỉ được đưa ra qua hai cửa khác nhau. Khí thải ra ngoài qua cửa ở gần miệng lò."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Gang cứng và giòn, dùng để đúc chi tiết máy, ống nước và nắp cống. Khí thải của lò phải được xử lí để bảo vệ môi trường."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How do we get iron from ore?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Slag floats on molten iron."
+ ],
+ [
+  "w_bridge",
+  "mau",
+  "en",
+  "This is a bridge."
+ ],
+ [
+  "w_rock",
+  "mau",
+  "en",
+  "This is iron ore."
+ ],
+ [
+  "w_bf",
+  "mau",
+  "en",
+  "This is a blast furnace."
+ ],
+ [
+  "w_ore",
+  "mau",
+  "en",
+  "This is iron ore."
+ ],
+ [
+  "w_coke",
+  "mau",
+  "en",
+  "This is coke."
+ ],
+ [
+  "w_lime",
+  "mau",
+  "en",
+  "This is limestone."
+ ],
+ [
+  "w_air",
+  "mau",
+  "en",
+  "This is hot air."
+ ],
+ [
+  "w_co",
+  "mau",
+  "en",
+  "This is carbon monoxide."
+ ],
+ [
+  "w_iron",
+  "mau",
+  "en",
+  "This is molten iron."
+ ],
+ [
+  "w_slag",
+  "mau",
+  "en",
+  "This is slag."
+ ],
+ [
+  "w_gas",
+  "mau",
+  "en",
+  "This is waste gas."
+ ],
+ [
+  "w_fur",
+  "mau",
+  "en",
+  "This is a blast furnace."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Quặng sắt, than cốc, đá vôi vào từ miệng lò."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Khí đi lên, nguyên liệu đi xuống."
+ ],
+ [
+  "y11",
+  "Than cốc cháy tạo khí carbon dioxide, rồi khí này gặp than cốc nóng, tạo thành khí carbon monoxide.",
+  "vi",
+  "C + O₂ → CO₂, rồi C + CO₂ → 2CO."
+ ],
+ [
+  "y20",
+  "Khí carbon monoxide lấy oxygen, trở thành khí carbon dioxide.",
+  "vi",
+  "CO lấy oxygen, trở thành CO₂."
+ ],
+ [
+  "y21",
+  "",
+  "vi",
+  "Sắt nóng chảy hoà tan ít carbon, thành gang lỏng."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Xỉ nhẹ nên nổi lên trên."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Khí thải đi theo ống lớn ở gần miệng lò."
+ ],
+ [
+  "y41",
+  "",
+  "vi",
+  "Gang lỏng nặng, ở dưới cùng, nên cửa thấp hơn."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em nhìn xe chở nguyên liệu chạy lên tới đâu."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em tìm nhãn Không khí nóng."
+ ],
+ [
+  "h11",
+  "",
+  "vi",
+  "Em xem hai phân tử cuối cùng trong kính."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em nhìn quả cầu màu đỏ đi theo khí nào."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em đọc chữ trên hai quả cầu ở giữa kính."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em nhìn hai lớp lỏng ở đáy lò, lớp nào ở trên."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em tìm nhãn Khí thải."
+ ],
+ [
+  "h41",
+  "",
+  "vi",
+  "Em so cửa bên phải và cửa bên trái."
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Cuối cùng tạo thành khí gì?"
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Trong kính còn lại chất gì?"
+ ],
+ [
+  "q41",
+  "",
+  "vi",
+  "Câu tiếp theo. Cửa nào thấp hơn?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Đây là toàn cảnh lò cao."
+ ]
+]
