@@ -1,0 +1,17 @@
+/* Riêng mô hình Bài 42 (thêm vào chung.css) */
+/* Tên mức to trên mô hình */
+.bigname { position: absolute; z-index: 4; left: 50%; top: 38px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; padding: 8px 18px; border-radius: 18px; background: rgba(255,255,255,.93); box-shadow: 0 8px 24px rgba(0,0,0,.3); pointer-events: none; text-align: center; max-width: calc(100% - 24px); }
+.bigname .t1 { font-size: 30px; } .bigname .t2 { font-size: 16px; } .bigname .t3 { font-size: 14px; }
+.rm .bigname, .bigname { animation: none; }
+.coilrow { display: flex; align-items: center; gap: 10px; }
+.coilrow input { flex: 1; height: 44px; accent-color: var(--main); }
+.rl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rl-track { flex: 1; min-width: 90px; height: 10px; border-radius: 5px; background: #e9edf2; overflow: hidden; }
+.rl-bar { display: block; height: 100%; width: 100%; border-radius: 5px; background: linear-gradient(90deg, #19b7b0, #ff7a52); transition: width .1s linear; }
+.rl b { color: var(--blue); font-size: 17px; min-width: 3.3em; text-align: right; }
+.legend { display: inline-flex; gap: 4px; } .legend i { font-style: normal; font-weight: 800; font-size: 12px; color: #fff; padding: 1px 6px; border-radius: 6px; }
+.nA { background: #ef476f; } .nT { background: #2a9fc4; } .nG { background: #5e9a10; } .nC { background: #9b5de5; } .nGene { background: #c99700; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tools .b3 { padding: 0 10px; font-size: 16px; }
+.tools .b3[aria-pressed="true"], .tools .b3.is-on { background: #0b63c5; color: #fff; box-shadow: 0 4px 0 #083f80; }
+@media (prefers-reduced-motion: reduce) { .rl-bar { transition: none; } }

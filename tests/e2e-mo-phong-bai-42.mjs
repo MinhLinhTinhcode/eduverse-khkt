@@ -33,7 +33,7 @@ async function layout(tag) {
 // 1) mở app trước để có service worker, rồi mở mô hình
 await p.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForTimeout(2500);
 await p.goto(BASE + 'mo-phong/bai-42/', { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForTimeout(2500);
-check(await p.evaluate(() => !!window.THREE && !!window.__chuoi), 'trang chạy với CSP (three.js, app.js tệp riêng)');
+check(await p.evaluate(() => !!window.THREE && !!window.EVPH && !!window.__chuoi), 'trang chạy với CSP (three.js, phản hồi dùng chung, app.js tệp riêng)');
 await p.click('#b-mute'); // tắt tiếng để chạy nhanh; bài vẫn chạy trọn
 check(await p.locator('#b-mute').getAttribute('aria-pressed') === 'true', 'nút tắt tiếng');
 check((await p.textContent('.draft')).includes('Bản nháp'), 'nhãn bản nháp');
@@ -130,8 +130,10 @@ await p.click('a.back'); await p.waitForTimeout(2500);
 const back = await p.evaluate(() => ({ h: location.hash, t: document.body.textContent.includes('Nhiễm sắc thể và bộ nhiễm sắc thể') }));
 check(back.h === '#/khtn-9/bai-42/181' && back.t, 'Về bài học → Bài 42 ' + back.h);
 const card = await p.locator('a.mh3d').count(); check(card === 1, 'thẻ mô hình 3D trong Bài 42');
-const order = await p.evaluate(() => { const c = document.querySelector('a.mh3d'), s = document.querySelector('[data-sim="w42-pack"], [data-id="w42-pack"], .sim[data-id="w42-pack"]'); return c && s ? !!(c.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING) : null; });
-check(order !== false, 'thẻ nằm ngay trước thí nghiệm w42-pack (' + order + ')');
+await p.evaluate(() => { const n = document.querySelector('a.mh3d').nextElementSibling; if (n && n.matches('details')) n.open = true; });
+await p.waitForTimeout(800);
+const simNext = await p.evaluate(() => { const n = document.querySelector('a.mh3d').nextElementSibling; return !!n && (n.matches('[data-sim="w42-pack"]') || !!n.querySelector('[data-sim="w42-pack"]')); });
+check(simNext, 'thẻ nằm ngay trước thí nghiệm w42-pack, thí nghiệm vẫn mở được');
 check(!errs.length, 'không lỗi bảng điều khiển ' + errs.slice(0, 3).join(' | '));
 console.log(N, W + '×' + H, 'ĐẠT', ok.length, 'LỖI', bad.length, JSON.stringify(bad));
 await b.close();

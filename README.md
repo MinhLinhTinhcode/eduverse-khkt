@@ -14,7 +14,7 @@ Phiên bản hiện tại và các thay đổi: [`PHIEN_BAN.md`](PHIEN_BAN.md). 
 | Toán 8 | Chương I |
 
 - Hơn 1 300 thuật ngữ có phiên âm, nghĩa theo môn và câu ví dụ; gần 400 thí nghiệm và mô phỏng.
-- **Mô hình 3D có lời đọc** "Từ hòn than đến ngọn đèn" (KHTN 9, bài 14): một tệp HTML chạy không cần mạng, ở `mo-hinh/`.
+- **Mô hình 3D** (bản nháp) "Từ hòn than đến ngọn đèn" (KHTN 9, Bài 14) và "Chuỗi ngọc sự sống" (Bài 42): trang riêng trong `mo-phong/`, dùng chung three.js và phần phản hồi, chạy được khi mất mạng sau lần mở đầu.
 - Luyện nói có nút **Nói thử** chấm độ chuẩn phát âm; **Bài đo trước – sau** ẩn danh (chủ đề Điện) để biết lớp tiến bộ thế nào.
 - Nội dung chưa được giáo viên bộ môn duyệt có nhãn "bản nháp" hoặc "chưa đối chiếu".
 - Việc cần làm để đạt các yêu cầu phản biện: [`docs/HUONG_DAN_DAT_YEU_CAU.md`](docs/HUONG_DAN_DAT_YEU_CAU.md).

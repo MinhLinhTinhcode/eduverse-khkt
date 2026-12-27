@@ -1,0 +1,26 @@
+/* Riêng mô hình Bài 14 (thêm vào chung.css) */
+#stage { background: #f7d9bd; }
+.freeze { padding: 2px 0 0; color: #8a4b12; font-weight: 700; margin: 0; }
+.meters { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 12px; }
+.mt { display: flex; align-items: center; gap: 6px; }
+.mt b { font-size: 22px; color: var(--blue); min-width: 1.2em; text-align: right; }
+.mt-ic { color: #ff8a1f; font-size: 22px; }
+.mt--s { flex-direction: column; align-items: flex-end; gap: 0; } .mt--s b { font-size: 18px; } .mt--s .t3 b { font-size: 14px; color: var(--mute); }
+.bulb { --b: 0; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, rgb(255 230 120 / calc(.2 + var(--b) * .8)), rgb(240 240 240) 72%); box-shadow: 0 0 calc(var(--b) * 18px) rgb(255 200 60 / var(--b)); border: 2px solid #d7d7d7; }
+#graph { width: 100%; height: 52px; min-width: 80px; }
+.sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sum > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px; border-radius: 16px; border: 2px solid var(--line); text-align: center; }
+.sum svg { width: 70px; height: 46px; }
+.sum .t1 { font-size: 22px; }
+.ctl { display: grid; gap: 2px; } .ctl input[type=range] { width: 100%; height: 44px; accent-color: var(--main); }
+.xrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dots i.cur { background: var(--blue); }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .meters { gap: 8px; } #graph { height: 38px; } .mt b { font-size: 18px; } .mt .t3 { font-size: 12px; } .bulb { width: 24px; height: 24px; }
+  .wide { display: none; } .freeze { font-size: 12px; }
+}
+@media (max-width: 480px) { .sum .t1 { font-size: 18px; } .sum svg { width: 54px; height: 36px; } .sum > div { padding: 6px; } }
+/* Điện thoại thấp: nhãn dừng hình nằm ở góc trên bên phải mô hình, để mô hình không bị ép nhỏ */
+@media (max-width: 480px) and (max-height: 720px) {
+  .freeze { position: absolute; z-index: 5; top: 8px; right: 8px; max-width: 46%; padding: 3px 8px; border-radius: 10px; background: rgba(255,255,255,.92); font-size: 11.5px; line-height: 1.3; text-align: right; }
+}

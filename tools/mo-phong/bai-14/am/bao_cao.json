@@ -1,0 +1,209 @@
+{
+ "e_coal": {
+  "lang": "en-GB",
+  "text": "Coal.",
+  "heard": "coal",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.5
+ },
+ "e_steam": {
+  "lang": "en-GB",
+  "text": "Steam.",
+  "heard": "Steam",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.73
+ },
+ "e_turbine": {
+  "lang": "en-GB",
+  "text": "Turbine.",
+  "heard": "turbine",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.86
+ },
+ "e_generator": {
+  "lang": "en-GB",
+  "text": "Generator.",
+  "heard": "generator",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.89
+ },
+ "e_predict": {
+  "lang": "en-GB",
+  "text": "When is the current zero?",
+  "heard": "When is the current zero?",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 1.59
+ },
+ "e_q1": {
+  "lang": "en-GB",
+  "text": "Field lines through the coil?",
+  "heard": "Field lines through the coil.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 1.83
+ },
+ "e_q2": {
+  "lang": "en-GB",
+  "text": "What is the current?",
+  "heard": "What is the current?",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 1.18
+ },
+ "r_most": {
+  "lang": "en-GB",
+  "text": "Most lines pass through the coil.",
+  "heard": "Most lines pass through the coil.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 2.53
+ },
+ "r_none": {
+  "lang": "en-GB",
+  "text": "No lines pass through the coil.",
+  "heard": "No lines pass through the coil.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 2.06
+ },
+ "r_zero": {
+  "lang": "en-GB",
+  "text": "At this moment, the number of lines is not changing. So there is no current.",
+  "heard": "At this moment, the number of lines is not changing, so there is no current.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 5.75
+ },
+ "r_max": {
+  "lang": "en-GB",
+  "text": "Here, the number of lines changes fastest. So the current is largest.",
+  "heard": "Here, the number of lines changes fastest, so the current is largest.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 5.69
+ },
+ "r_opp": {
+  "lang": "en-GB",
+  "text": "Half a turn later, the current flows the other way.",
+  "heard": "Half a turn later. The current flows the other way.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 3.58
+ },
+ "e_nocurrent": {
+  "lang": "en-GB",
+  "text": "No current.",
+  "heard": "no current",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.78
+ },
+ "e_maximum": {
+  "lang": "en-GB",
+  "text": "Maximum.",
+  "heard": "Maximum",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.84
+ },
+ "e_conclusion": {
+  "lang": "en-GB",
+  "text": "The coil rotates, so the number of field lines through it changes. This produces an alternating current.",
+  "heard": "The coil rotates, so the number of field lines through it changes. This produces an alternating current.",
+  "khop": 1.0,
+  "lan": 1,
+  "toc": 1.4,
+  "giay": 8.23
+ },
+ "e_coil": {
+  "lang": "en-GB",
+  "text": "Coil.",
+  "heard": "coil.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.47
+ },
+ "e_magnet": {
+  "lang": "en-GB",
+  "text": "Magnet.",
+  "heard": "magnet",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.78
+ },
+ "e_lines": {
+  "lang": "en-GB",
+  "text": "Magnetic field lines.",
+  "heard": "magnetic field lines.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 1.93
+ },
+ "e_rings": {
+  "lang": "en-GB",
+  "text": "Slip rings.",
+  "heard": "Slip rings.",
+  "khop": 1.0,
+  "lan": 1,
+  "toc": 1.4,
+  "giay": 1.12
+ },
+ "e_brushes": {
+  "lang": "en-GB",
+  "text": "Brushes.",
+  "heard": "Brushes",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.73
+ },
+ "e_shaft": {
+  "lang": "en-GB",
+  "text": "Shaft.",
+  "heard": "shaft",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.68
+ },
+ "e_lamp": {
+  "lang": "en-GB",
+  "text": "Lamp.",
+  "heard": "lamp",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.47
+ },
+ "e_boiler": {
+  "lang": "en-GB",
+  "text": "Boiler.",
+  "heard": "Boiler",
+  "khop": 1.0,
+  "lan": 2,
+  "toc": 1.2,
+  "giay": 0.47
+ }
+}

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chuỗi ngọc sự sống · From DNA to Chromosome — EduVerse</title>
 <meta name="description" content="Mô hình 3D: DNA quấn quanh histone, cuộn thành nhiễm sắc thể. KHTN 9, Bài 42. Bản nháp.">
-<link rel="stylesheet" href="style.css?v=65e0b1e680">
+<link rel="stylesheet" href="../chung/chung.css?v=a30269c520">
+<link rel="stylesheet" href="style.css?v=a1abd4ce4c">
 </head>
 <body>
 <div id="app">
   <section id="stage" aria-label="Mô hình 3D: từ DNA đến nhiễm sắc thể">
-    <div id="view"><p id="cap2" class="cap2 t3" hidden aria-hidden="true"></p></div>
+    <div id="view"><p id="cap2" class="cap2 t3" data-cap hidden aria-hidden="true"></p></div>
     <span class="draft" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
     <div id="labels" hidden></div>
     <div id="bigname" class="bigname" hidden aria-live="polite"></div>
@@ -36,7 +37,7 @@
       <button type="button" id="b-cc" class="ib" aria-pressed="true" aria-label="Phụ đề" title="Phụ đề">CC</button>
       <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
     </header>
-    <p id="cap" class="cap t3" hidden aria-live="polite"></p>
+    <p id="cap" class="cap t3" data-cap hidden aria-live="polite"></p>
     <main id="lesson"></main>
   </section>
 </div>
@@ -57,7 +58,7 @@
     </details>
     <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
       <ul class="t3">
-        <li>three.js r170 — MIT License.</li>
+        <li>three.js r170 — MIT License (tệp dùng chung mo-phong/chung/three.min.js).</li>
         <li>Giọng tiếng Anh (Anh – Anh): Piper “en_GB-cori-medium”, dữ liệu từ LibriVox (miền công cộng). Đọc theo phiên âm trên màn hình.</li>
         <li>Tiếng Việt: chưa có tệp giọng Bắc của nhóm nên hiện bằng chữ (phụ đề).</li>
         <li>Phông Nunito, Andika — SIL Open Font License 1.1 (dùng chung với EduVerse).</li>
@@ -72,7 +73,8 @@
     <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
   </form>
 </dialog>
-<script src="three.min.js?v=65e0b1e680"></script>
-<script src="app.js?v=65e0b1e680"></script>
+<script src="../chung/three.min.js?v=a30269c520"></script>
+<script src="../chung/phan-hoi.js?v=a30269c520"></script>
+<script src="app.js?v=a1abd4ce4c"></script>
 </body>
 </html>

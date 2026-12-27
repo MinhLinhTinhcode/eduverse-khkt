@@ -250,7 +250,7 @@
         '<div class="act__body' + (b.art ? ' act__body--fig' : '') + '"><div class="act__text">' + pair(b.vi, b.en) + items + '</div>' + fig + '</div></section>';
     },
 
-    /* Liên kết tới mô hình 3D có lời đọc (trang riêng trong mo-hinh/, mở ở thẻ mới) */
+    /* Thẻ mở mô hình 3D (trang riêng trong mo-phong/, chỉ tải khi học sinh bấm mở) */
     mohinh: (b) => '<a class="mh3d" href="' + esc(b.href) + '"' + (b.newTab ? ' target="_blank" rel="noopener"' : '') + '><span class="mh3d__b" aria-hidden="true">3D</span><span class="mh3d__t"><b>' + esc(b.vi) + '</b><span lang="en">' + esc(b.en) + '</span><small>' + esc(b.note || (b.newTab ? 'Mở ở thẻ mới' : 'Mở trang mô hình')) + '</small></span></a>',
 
     /* Gom nhiều khối vào bố cục 2 cột như trang sách giấy */

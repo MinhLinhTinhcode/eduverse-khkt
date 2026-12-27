@@ -257,3 +257,22 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Chưa làm được / cần người thật**
 - Chưa có giọng tiếng Việt (chờ tệp của nhóm). Chưa thử trên điện thoại, máy tính bảng thật (chỉ thử bằng trình duyệt giả lập đồ hoạ bằng CPU).
 - Giáo viên Sinh học cần duyệt; đến lúc đó trang vẫn ghi "Bản nháp".
+
+## 27/12/2026 — Bản 2.16 (nhánh mo-phong-bai-14): đưa mô hình Bài 14 vào EduVerse đúng quy tắc bảo mật
+
+**Học sinh quyết định**
+- Nhóm gửi tệp "3. Prompt Từ hòn than đến ngọn đèn": trang riêng mo-phong/bai-14, dùng chung với Bài 42, không nới CSP, bỏ giọng máy tiếng Việt, giữ giọng Anh – Anh, xem trước rồi mới gộp.
+- Tệp `tu-hon-than-den-ngon-den.html` (bản đã duyệt) và tệp thu âm tiếng Việt **không có** trong lần gửi này. AI dựng theo phần B, lấy nền từ bản 2.14.
+
+**AI hỗ trợ (Claude)**
+- Tách phần dùng chung (three.js, phản hồi, lời đọc, kiểu dáng) cho Bài 14 và Bài 42; bỏ bản một tệp và ngoại lệ CSP của bản 2.14.
+- Viết lại trình tự học Bài 14 theo B5, B6; thu 23 câu tiếng Anh – Anh (nhận dạng giọng nói nghe đúng 23/23), sửa phiên âm shaft.
+- Lập danh sách 15 câu tiếng Việt cần thu: `docs/DANH_SACH_THU_AM_BAI14.md`.
+
+**Kết quả thử**
+- `npm test`: 137/137 đạt. Gom app (`npm run gom`) và mô hình (`npm run mo-phong`) chạy không lỗi.
+- Bài 14 qua máy chủ thử có đủ CSP ở 1366×700, 820×1180, 700×640, 390×780, 360×680: 167/167 kiểm tra đạt mỗi cỡ (4 vị trí khớp B1, sai và đúng, không cuộn, nút ≥ 44 px không bị che, mất mạng, bàn phím, giảm chuyển động, Về bài học, thẻ đứng ngay trước em-generator, không lỗi bảng điều khiển).
+- Bài 42 sau khi tách phần dùng chung: 123/123 đạt ở cả 5 cỡ. Bộ kiểm thử giao diện app: xem dưới.
+
+**Chưa làm được / cần người thật**
+- Chưa có giọng tiếng Việt (chờ bản thu). Chưa thử trên thiết bị thật.

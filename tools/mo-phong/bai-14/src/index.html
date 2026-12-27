@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Từ hòn than đến ngọn đèn · From Coal to Light — EduVerse</title>
+<meta name="description" content="Mô hình 3D: máy phát điện xoay chiều trong nhà máy nhiệt điện. KHTN 9, Bài 14. Bản nháp.">
+<link rel="stylesheet" href="../chung/chung.css?v=__VC__">
+<link rel="stylesheet" href="style.css?v=__V__">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Mô hình 3D máy phát điện xoay chiều">
+    <div id="view"><p id="cap2" class="cap2 t3" data-cap hidden aria-hidden="true"></p></div>
+    <span class="draft" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+    <div id="plabel" class="plabel" hidden role="status" aria-live="polite"></div>
+    <div id="strip" class="strip" hidden>
+      <p id="freeze" class="freeze t3" hidden></p>
+      <div class="meters" aria-live="off">
+        <div class="mt"><span class="mt-ic" aria-hidden="true">⟿</span><b id="m-lines">0</b><span class="t3">đường sức<span class="wide"> qua khung</span></span></div>
+        <div class="mt"><span id="m-bulb" class="bulb" aria-hidden="true"></span><span class="t3">đèn</span></div>
+        <canvas id="graph" aria-label="Đồ thị cường độ dòng điện theo thời gian"></canvas>
+        <div class="mt mt--s"><b id="m-deg">0°</b><span class="t3"><b id="m-f">0,4</b> vòng/s</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="side">
+    <header class="bar">
+      <a class="back" href="../../#/khtn-9/bai-14/71">‹ Về bài học</a>
+      <span class="sp"></span>
+      <button type="button" id="b-mute" class="ib" aria-pressed="false" aria-label="Tắt tiếng" title="Tắt / bật tiếng">🔊</button>
+      <button type="button" id="b-cc" class="ib" aria-pressed="true" aria-label="Phụ đề" title="Phụ đề">CC</button>
+      <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
+    </header>
+    <p id="cap" class="cap t3" data-cap hidden aria-live="polite"></p>
+    <main id="lesson"></main>
+  </section>
+</div>
+<dialog id="info" aria-labelledby="info-h">
+  <form method="dialog" class="info">
+    <h2 id="info-h" class="t2">Thông tin mô hình</h2>
+    <p class="warn t3"><b>Mô hình để minh hoạ, không đúng tỉ lệ.</b></p>
+    <details open><summary class="t2">Kiến thức</summary>
+      <p class="t3">Khung dây quay đều trong từ trường của nam châm. Số đường sức từ xuyên qua khung thay đổi liên tục nên trong khung xuất hiện dòng điện cảm ứng xoay chiều. Hai đầu khung nối với hai vành khuyên riêng; hai chổi quét tì lên hai vành để đưa dòng điện ra mạch ngoài (máy một chiều mới dùng vành bán khuyên).</p>
+      <p class="t3">0° và 180°: mặt khung vuông góc với đường sức, 18 đường sức xuyên qua, dòng điện bằng 0. 90° và 270°: mặt khung song song với đường sức, không đường nào xuyên qua, dòng điện lớn nhất. Cứ nửa vòng dòng điện đổi chiều một lần. Quay nhanh hơn thì tần số và độ lớn đều tăng.</p>
+      <p class="t3"><b>Máy thật có nhiều vòng dây.</b> Mô hình chỉ vẽ một khung cho dễ nhìn.</p>
+      <p class="t3"><b>Ở nhà máy điện thường nam châm (nam châm điện) quay, cuộn dây đứng yên.</b> Mô hình cho khung dây quay giống hình trong SGK để dễ thấy số đường sức thay đổi.</p>
+      <p class="t3"><b>Khi dừng hình, đèn vẫn sáng</b> vì đó là một khoảnh khắc của khung đang quay đều. Khung đứng yên thật thì không có dòng điện: ở bước Khám phá, kéo tốc độ về 0 để thấy.</p>
+      <p class="t3">Độ sáng đèn, đồ thị, số đường sức và hạt dòng điện đều tính từ cùng một góc quay. Dòng điện có đơn vị tương đối, không phải ampe đo thật.</p>
+    </details>
+    <details><summary class="t2">Vai trò của AI</summary>
+      <p class="t3">Mô hình, mã và lời đọc tiếng Anh do trợ lí AI Claude (Anthropic) làm theo yêu cầu của nhóm. Đây là <b>bản nháp</b>: giáo viên Vật lí cần đối chiếu SGK Bài 14 và duyệt trước khi dùng trên lớp.</p>
+    </details>
+    <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
+      <ul class="t3">
+        <li>three.js r170 — MIT License (tệp dùng chung mo-phong/chung/three.min.js).</li>
+        <li>Giọng tiếng Anh (Anh – Anh): Piper “en_GB-cori-medium”, dữ liệu LibriVox (miền công cộng), đọc theo phiên âm trên màn hình.</li>
+        <li>Tiếng Việt: giọng máy cũ đã bỏ. Chưa có tệp thu âm giọng Bắc của nhóm nên tiếng Việt hiện bằng phụ đề.</li>
+        <li>Phông Nunito, Andika — SIL Open Font License 1.1 (dùng chung với EduVerse). Cá heo: linh vật do nhóm tự vẽ.</li>
+        <li>Hình 3D dựng bằng mã, không dùng hình SGK. Nền là vịnh núi đá vôi cách điệu lúc hoàng hôn, gợi cảm hứng vịnh Hạ Long.</li>
+      </ul>
+    </details>
+    <details><summary class="t2">Cách dùng</summary>
+      <ul class="t3"><li>Kéo nền để đổi góc nhìn, chụm hai ngón hoặc lăn chuột để phóng to.</li><li>Chạm một bộ phận để xem tên và nghe đọc.</li><li>Ở bước Khám phá: kéo tay quay màu cam; dùng Tab và phím mũi tên với các thanh trượt.</li></ul>
+    </details>
+    <label class="t3 rmrow"><input type="checkbox" id="rm"> Giảm chuyển động</label>
+    <p class="t3">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p>
+    <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
+  </form>
+</dialog>
+<script src="../chung/three.min.js?v=__VC__"></script>
+<script src="../chung/phan-hoi.js?v=__VC__"></script>
+<script src="app.js?v=__V__"></script>
+</body>
+</html>

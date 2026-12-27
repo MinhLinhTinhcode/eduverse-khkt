@@ -592,7 +592,7 @@
     { lesson: 'khtn9-bai14', page: 69, after: 'activity', nth: 2, id: 'em-squeeze' },
     { lesson: 'khtn9-bai14', page: 70, after: 'activity', nth: 1, id: 'em-conditions' },
     { lesson: 'khtn9-bai14', page: 70, after: 'activity', nth: 2, id: 'em-graph' },
-    { lesson: 'khtn9-bai14', page: 71, after: 'activity', nth: 1, id: 'em-generator' },
+    { lesson: 'khtn9-bai14', page: 71, after: 'mohinh', nth: 1, id: 'em-generator' },   // ngay sau thẻ mô hình 3D
     { lesson: 'khtn9-bai15', page: 72, after: 'activity', nth: 1, id: 'eff-sort' },
     { lesson: 'khtn9-bai15', page: 72, after: 'activity', nth: 2, id: 'eff-heat' },
     { lesson: 'khtn9-bai15', page: 73, after: 'activity', nth: 1, id: 'eff-magnet' },

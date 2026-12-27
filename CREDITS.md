@@ -55,7 +55,7 @@ Nunito (The Nunito Project Authors) và Andika (SIL International), giấy phép
 | `js/data/doc-viet.js` (morning → mo-ninh) | Sinh bằng `tools/tao-phien-am-viet.py` từ CMU Pronouncing Dictionary, Carnegie Mellon University — https://github.com/cmusphinx/cmudict | BSD 2 điều khoản. Quy tắc chuyển sang chữ Việt do dự án viết; chờ giáo viên tiếng Anh duyệt |
 | `js/speak-check.js` | Dự án tự viết (repo MinhLinhTinhcode/eduverse-khkt bản 3.0), dùng Web Speech API có sẵn trong trình duyệt | Của dự án |
 
-## Mô hình 3D "Từ hòn than đến ngọn đèn" (bản 2.14, mo-hinh/tu-than-den-den.html)
+## Mô hình 3D "Từ hòn than đến ngọn đèn" (bản 2.14 — đã thay bằng bản 2.16 bên dưới)
 
 Toàn bộ hình (than, lửa, hơi nước, nồi hơi, tua-bin, máy phát, bóng đèn, núi đá vôi, mặt nước, bầu trời) dựng bằng mã trong `tools/mo-hinh-3d/src/`, do AI (Claude) viết theo tệp yêu cầu của nhóm. Không dùng hình của SGK, không dùng mô hình tải về. Nền là vịnh núi đá vôi cách điệu, gợi cảm hứng vịnh Hạ Long, không vẽ lại địa danh cụ thể.
 
@@ -82,3 +82,15 @@ Hình (DNA, hạt histone, sợi nhiễm sắc, nhiễm sắc thể, nền biể
 | Cá heo chúc mừng | `img/hinh/chuc-mung.webp` (dùng chung) | Của dự án |
 
 Tiếng Việt chưa có giọng đọc: chờ tệp giọng Bắc chuẩn do nhóm gửi.
+
+## Mô hình 3D "Từ hòn than đến ngọn đèn" (bản 2.16, mo-phong/bai-14/) — bản nháp
+
+Hình dựng bằng mã trong `tools/mo-phong/bai-14/src/` (than, lửa, nồi hơi có đồng hồ áp suất, ống hơi, tua-bin 18 cánh, máy phát có hai vành khuyên và hai chổi quét, bóng đèn đế gỗ, nền vịnh núi đá vôi cách điệu lúc hoàng hôn), do AI (Claude) làm theo tệp yêu cầu. Không dùng hình SGK.
+
+| Mục | Nguồn | Giấy phép |
+|---|---|---|
+| three.js r170 — **dùng chung** `mo-phong/chung/three.min.js` (kèm OrbitControls, RoomEnvironment, RoundedBoxGeometry) | https://threejs.org | MIT |
+| Giọng tiếng Anh – Anh (23 câu, `mo-phong/bai-14/am/`) và lời khen dùng chung (`mo-phong/chung/am/`) | Piper `en_GB-cori-medium`, dữ liệu LibriVox của Cori Samuel | Miền công cộng; Piper MIT |
+| Giọng tiếng Việt | **Chưa có** — giọng máy (Piper vi_VN-vais1000) đã bỏ theo yêu cầu; chờ bản thu giọng Bắc của nhóm | — |
+| Tiếng kêu chọn / đúng / sai | Tạo bằng Web Audio trong `mo-phong/chung/phan-hoi.js`, không có tệp | — |
+| Phông Nunito, Andika; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |

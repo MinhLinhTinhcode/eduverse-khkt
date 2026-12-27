@@ -1,9 +1,9 @@
-/* Kiểm thử hàm tính thuần của mô hình 3D máy phát điện xoay chiều (tools/mo-hinh-3d/src/vatly.js)
-   và tệp HTML đã gom (mo-hinh/tu-than-den-den.html). */
+/* Kiểm thử hàm tính thuần của mô hình 3D máy phát điện xoay chiều (tools/mo-phong/bai-14/src/vatly.js)
+   và trang đã gom (mo-phong/bai-14/). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { state, count, through, deg, wrap, N0, N_MAX, N_OBS, LINES_Y, LINES_Z } from '../tools/mo-hinh-3d/src/vatly.js';
+import { state, count, through, deg, wrap, N0, N_MAX, N_OBS, LINES_Y, LINES_Z } from '../tools/mo-phong/bai-14/src/vatly.js';
 
 const R = Math.PI / 180;
 const TOTAL = LINES_Y.length * LINES_Z.length;
@@ -62,12 +62,23 @@ test('số đường sức giảm dần từ 0° đến 90°, đối xứng qua 
   assert.ok(through(0, 0.6) && !through(90 * R, 0));
 });
 
-test('tệp HTML mô hình: một tệp, dưới 2 MB, đủ lời đọc, không gọi mạng', () => {
-  const p = new URL('../mo-hinh/tu-than-den-den.html', import.meta.url);
-  const html = fs.readFileSync(p, 'utf8');
-  assert.ok(Buffer.byteLength(html) < 2 * 1024 * 1024, 'dưới 2 MB');
-  const loi = JSON.parse(fs.readFileSync(new URL('../tools/mo-hinh-3d/loi.json', import.meta.url), 'utf8'));
-  for (const [k] of loi) assert.ok(html.includes('"' + k + '":"data:audio/mpeg;base64,'), 'thiếu âm thanh ' + k);
-  assert.ok(!/<script[^>]+src=|<link[^>]+href="http|fetch\(|XMLHttpRequest|sendBeacon/.test(html), 'không tải gì từ ngoài, không gửi dữ liệu');
-  assert.ok(html.includes('font-family:Nunito'));
+test('trang mô hình Bài 14: tệp riêng cùng tên miền, không mã viết thẳng, dùng chung three.js và phản hồi, không gửi dữ liệu', () => {
+  const D = new URL('../mo-phong/bai-14/', import.meta.url), html = fs.readFileSync(new URL('index.html', D), 'utf8');
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'không có <script> viết thẳng');
+  assert.ok(!/\son[a-z]+=/i.test(html) && !/<iframe/i.test(html));
+  assert.ok(html.includes('../chung/three.min.js') && html.includes('../chung/phan-hoi.js') && html.includes('../chung/chung.css'), 'dùng chung');
+  assert.ok(!fs.existsSync(new URL('three.min.js', D)), 'không chép bản three.js thứ hai');
+  assert.ok(/href="\.\.\/\.\.\/#\/khtn-9\/bai-14\/71"/.test(html), 'nút Về bài học');
+  for (const s of ['nhiều vòng dây', 'nam châm (nam châm điện) quay, cuộn dây đứng yên', 'đèn vẫn sáng', 'Bản nháp']) assert.ok(html.includes(s), 'thông tin: ' + s);
+  const app = fs.readFileSync(new URL('app.js', D), 'utf8');
+  assert.ok(!/sendBeacon|XMLHttpRequest|https?:\/\//.test(app.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'không gọi ra ngoài');
+  assert.ok(app.includes('../../img/hinh/chuc-mung.webp'));
+  const loi = JSON.parse(fs.readFileSync(new URL('../tools/mo-phong/bai-14/loi.json', import.meta.url), 'utf8'));
+  for (const [k, lang] of loi) {
+    const has = fs.existsSync(new URL('am/' + k + '.mp3', D));
+    if (lang === 'en') assert.ok(has, 'thiếu tiếng Anh ' + k);
+    if (lang === 'vi') assert.ok(!has || fs.existsSync(new URL('../tools/mo-phong/bai-14/am/' + k + '.mp3', import.meta.url)), 'tiếng Việt chỉ lấy từ tệp thu âm của nhóm');
+  }
+  assert.ok(!fs.existsSync(new URL('../mo-hinh/', import.meta.url)), 'đã bỏ bản một tệp cũ');
+  assert.ok(!fs.readFileSync(new URL('../_headers', import.meta.url), 'utf8').includes('unsafe-inline\'; style'), 'không nới quy tắc bảo mật');
 });

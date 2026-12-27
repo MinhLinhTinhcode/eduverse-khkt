@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import * as K from '../tools/mo-phong-bai-42/src/cuon.js';
+import * as K from '../tools/mo-phong/bai-42/src/cuon.js';
 
 const SM = K.samples();
 const line = (c, rep, mol) => { const S = K.makeState(c, rep), o = new Float32Array(SM.length * 3); K.buildCenterline(S, mol, SM, o); return o; };
@@ -97,13 +97,13 @@ test('trang mô hình: tệp riêng cùng tên miền, không mã viết thẳng
   assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'không có <script> viết thẳng');
   assert.ok(!/\son[a-z]+=/i.test(html), 'không có onclick=...');
   assert.ok(!/<iframe/i.test(html));
-  for (const f of ['three.min.js', 'app.js', 'style.css']) assert.ok(fs.existsSync(new URL(f, D)), f);
+  for (const f of ['app.js', 'style.css', '../chung/three.min.js', '../chung/phan-hoi.js', '../chung/chung.css']) assert.ok(fs.existsSync(new URL(f, D)), f);
   assert.ok(/href="\.\.\/\.\.\/#\/khtn-9\/bai-42\/181"/.test(html), 'nút Về bài học');
   assert.ok(html.includes('Bản nháp'));
   const app = fs.readFileSync(new URL('app.js', D), 'utf8'), css = fs.readFileSync(new URL('style.css', D), 'utf8');
   assert.ok(!/sendBeacon|XMLHttpRequest|https?:\/\//.test(app.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'không gọi ra ngoài');
-  assert.ok(css.includes('../../fonts/nunito-latin.woff2'), 'dùng chung phông Nunito');
+  assert.ok(fs.readFileSync(new URL('../chung/chung.css', D), 'utf8').includes('../../fonts/nunito-latin.woff2'), 'dùng chung phông Nunito');
   assert.ok(app.includes('../../img/hinh/chuc-mung.webp'), 'dùng chung hình cá heo');
-  const loi = JSON.parse(fs.readFileSync(new URL('../tools/mo-phong-bai-42/loi.json', import.meta.url), 'utf8'));
+  const loi = JSON.parse(fs.readFileSync(new URL('../tools/mo-phong/bai-42/loi.json', import.meta.url), 'utf8'));
   for (const [k] of loi) assert.ok(fs.existsSync(new URL('am/' + k + '.mp3', D)), 'thiếu ' + k);
 });

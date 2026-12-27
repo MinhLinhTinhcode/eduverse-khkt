@@ -2,6 +2,18 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.16 — 27/12/2026 (nhánh `mo-phong-bai-14`, nối tiếp `mo-phong-bai-42`; chờ duyệt rồi mới gộp)
+
+Theo tệp "3. Prompt Từ hòn than đến ngọn đèn cho EduVerse". Không đổi cơ sở dữ liệu, không đổi khoá lưu tiến độ, không đổi `sw.js`.
+
+- **Mô hình Bài 14 "Từ hòn than đến ngọn đèn" chuyển thành trang riêng `mo-phong/bai-14/`** (bản nháp): mã, âm thanh, kiểu dáng tách tệp, chạy được với CSP sẵn có. **Bỏ bản một tệp `mo-hinh/tu-than-den-den.html` và bỏ ngoại lệ CSP `/mo-hinh/*` trong `_headers`** (bản 2.14 đã nới quy tắc bảo mật; nay không còn).
+- **Dùng chung** cho Bài 14 và Bài 42 trong `mo-phong/chung/`: three.js (một bản), phần phản hồi đúng sai + lời đọc + tiếng kêu (`phan-hoi.js`), kiểu dáng (`chung.css`), lời khen. Phông Nunito và cá heo dùng chung với app.
+- Trình tự học theo yêu cầu: mở đầu bỏ qua được → dự đoán (chọn đổi màu đậm, ✓, nảy, tiếng kêu, chưa báo đúng sai) → 4 vị trí (khoá nút khi khung đang quay; câu "Dòng điện?" chỉ hiện khi câu "Đường sức?" đúng; đúng/sai như Bài 42; tự bấm Tiếp) → Tổng kết "No current" / "Maximum" so với dự đoán → ghép câu → khám phá.
+- Âm thanh: tiếng Anh đổi sang giọng Anh – Anh (Piper en_GB-cori), soát shaft /ʃɑːft/, coil /kɔɪl/. **Bỏ giọng máy tiếng Việt**: tiếng Việt hiện bằng phụ đề (bật sẵn) cho tới khi có bản thu; danh sách câu cần thu ở `docs/DANH_SACH_THU_AM_BAI14.md`.
+- Nút thông tin ghi thêm: máy thật có nhiều vòng dây; ở nhà máy điện thường nam châm quay, cuộn dây đứng yên; dừng hình đèn vẫn sáng vì là khoảnh khắc khung đang quay đều.
+- Thẻ "Mô hình 3D: Từ hòn than đến ngọn đèn" đặt ngay trước thí nghiệm em-generator (em-generator giữ nguyên, chỉ đổi chỗ neo sang sau thẻ). Trang có nút "Về bài học" về trang 71 Bài 14.
+- Mã nguồn: `tools/mo-phong/` (chung, bai-14, bai-42), gom bằng `npm run mo-phong`.
+
 ## 2.15 — 27/12/2026 (nhánh `mo-phong-bai-42`, chờ duyệt rồi mới gộp)
 
 Theo tệp "2. Prompt Chuỗi ngọc sự sống cho EduVerse". Không đổi cơ sở dữ liệu, không đổi khoá lưu tiến độ, không đổi `_headers` hay `sw.js`.

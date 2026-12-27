@@ -2,7 +2,7 @@
 
 Người lập: AI (Claude), đóng vai chuyên gia Vật lí và tiếng Anh. **Chưa phải ý kiến của giáo viên bộ môn thật.** Chỉ giáo viên mới được duyệt.
 
-Tệp: `mo-hinh/tu-than-den-den.html` · Mã: `tools/mo-hinh-3d/` · Kiểm thử: `tests/mo-hinh-may-phat.test.mjs`
+Trang: `mo-phong/bai-14/` (bản 2.16, bản nháp) · Mã: `tools/mo-phong/bai-14/` · Kiểm thử: `tests/mo-hinh-may-phat.test.mjs`, `tests/e2e-mo-phong-bai-14.mjs`
 
 ## 1. Yêu cầu cần đạt liên quan
 - Giải thích được nguyên tắc tạo ra dòng điện xoay chiều bằng khung dây quay trong từ trường (theo mục tiêu đang ghi trong `js/data/lesson-khtn9-bai14.js`).
@@ -40,8 +40,11 @@ Số đường sức, độ sáng đèn, đồ thị và hạt dòng điện đ�
 - Câu kết luận học sinh tự ghép: *The coil rotates, so the number of field lines through it changes. This produces an alternating current.*
 - Tên bộ phận có phiên âm: coil, magnet, magnetic field lines, slip rings, brushes, shaft, lamp, turbine, boiler, coal.
 
-## 6. Lời đọc
-37 câu thu sẵn bằng Piper, nghe lại bằng nhận dạng giọng nói (`tools/mo-hinh-3d/am/bao_cao.json`). 36/37 câu khớp từ 90% trở lên. Câu `v_generator` ("…Khung dây quay giữa hai cực của nam châm.") máy nhận dạng nghe thành "nam trầm" (82%) — cần người nghe lại; nếu chưa rõ thì thầy cô bật phụ đề.
+## 6. Lời đọc (bản 2.16)
+Tiếng Anh: 23 câu giọng Anh – Anh (Piper en_GB-cori), nhận dạng giọng nói nghe đúng 23/23 (`tools/mo-phong/bai-14/am/bao_cao.json`); shaft đọc /ʃɑːft/, coil /kɔɪl/ đúng phiên âm trên màn hình. Tiếng Việt: giọng máy cũ đã bỏ; hiện bằng phụ đề cho tới khi có bản thu giọng Bắc (`docs/DANH_SACH_THU_AM_BAI14.md`).
+
+## 6b. Điều nút thông tin đã ghi thêm
+Máy thật có nhiều vòng dây; ở nhà máy điện thường nam châm quay, cuộn dây đứng yên; khi dừng hình đèn vẫn sáng vì là khoảnh khắc khung đang quay đều — khung đứng yên thật thì không có dòng điện.
 
 ## 7. Câu hỏi cho giáo viên
 1. Quy ước góc ở mục 4 có khớp cách thầy cô dạy không?
