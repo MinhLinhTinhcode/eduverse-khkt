@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.15 — 27/12/2026 (nhánh `mo-phong-bai-42`, chờ duyệt rồi mới gộp)
+
+Theo tệp "2. Prompt Chuỗi ngọc sự sống cho EduVerse". Không đổi cơ sở dữ liệu, không đổi khoá lưu tiến độ, không đổi `_headers` hay `sw.js`.
+
+- **Mô hình 3D "Chuỗi ngọc sự sống / From DNA to Chromosome"** (KHTN 9, Bài 42) — **bản nháp**, trang riêng `mo-phong/bai-42/`. Một sợi DNA liền, một công thức cuộn ba tầng, một thanh Duỗi – Cuộn (0–3): DNA xoắn kép → quấn trái ~1,7 vòng quanh hạt histone → sợi nhiễm sắc → nhiễm sắc thể. Nhân đôi lúc sợi duỗi rồi mới cuộn thành nhiễm sắc thể kép hình chữ X gồm hai phân tử DNA, hai chromatid không lồng vào nhau. Thước Độ dài co theo mức cuộn.
+- Bốn bước: Dự đoán (ba lựa chọn có hình) → Quan sát 5 mức (đúng: xanh lá, ✓, chuông, khen luân phiên; sai: cam đỏ, ✗, gợi ý không lộ đáp án; tự bấm Tiếp) → Giải thích (ghép câu) → Khám phá (tô sáng gene, nhân đôi DNA, cuộn từ đầu có dừng ở từng mức, tên bộ phận).
+- Lời đọc tiếng Anh giọng Anh – Anh (26 câu), soát phiên âm centromere, chromatids, chromatin fibre. Tiếng Việt hiện bằng chữ (chưa có tệp giọng Bắc của nhóm). Có nút tắt tiếng, phụ đề.
+- Chạy với Content-Security-Policy đang có: mã, three.js, âm thanh, kiểu dáng là tệp riêng cùng tên miền; không mã viết thẳng trong trang, không iframe. Dùng chung phông Nunito và hình cá heo của app. Chỉ tải khi học sinh mở; mở một lần khi có mạng thì lần sau dùng được khi mất mạng (service worker sẵn có lưu lại).
+- Thẻ "Mô hình 3D: Chuỗi ngọc sự sống" nằm ngay trước thí nghiệm w42-pack trong Bài 42, và trong phòng Thí nghiệm (chủ đề Di truyền). Trang mô hình có nút "Về bài học".
+- Máy chủ thử `tools/may-chu-thu.mjs`: áp tiêu đề theo đường dẫn như Cloudflare, mở được địa chỉ thư mục (`/mo-phong/bai-42/`).
+
 ## 2.14 — 27/12/2026
 
 Theo tệp yêu cầu "1. MÁY PHÁT ĐIỆN". Không đổi cơ sở dữ liệu, không đổi khoá lưu tiến độ.

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chuỗi ngọc sự sống · From DNA to Chromosome — EduVerse</title>
+<meta name="description" content="Mô hình 3D: DNA quấn quanh histone, cuộn thành nhiễm sắc thể. KHTN 9, Bài 42. Bản nháp.">
+<link rel="stylesheet" href="style.css?v=65e0b1e680">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Mô hình 3D: từ DNA đến nhiễm sắc thể">
+    <div id="view"><p id="cap2" class="cap2 t3" hidden aria-hidden="true"></p></div>
+    <span class="draft" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+    <div id="labels" hidden></div>
+    <div id="bigname" class="bigname" hidden aria-live="polite"></div>
+    <div id="strip" class="strip" hidden>
+      <div id="coilrow" class="coilrow" hidden>
+        <label for="coil" class="t3">Duỗi</label>
+        <input id="coil" type="range" min="0" max="3" step="0.01" value="0" aria-label="Mức cuộn: Duỗi đến Cuộn">
+        <span class="t3">Cuộn</span>
+      </div>
+      <div class="rl">
+        <span class="t3">Độ dài</span>
+        <span class="rl-track"><span id="rl-bar" class="rl-bar"></span></span>
+        <b id="rl-v">100%</b>
+        <span id="legend" class="legend" aria-label="Màu các nucleotide"><i class="nA">A</i><i class="nT">T</i><i class="nG">G</i><i class="nC">C</i><i class="nGene">gene</i></span>
+      </div>
+    </div>
+  </section>
+  <section id="side">
+    <header class="bar">
+      <a class="back" href="../../#/khtn-9/bai-42/181">‹ Về bài học</a>
+      <span class="sp"></span>
+      <button type="button" id="b-mute" class="ib" aria-pressed="false" aria-label="Tắt tiếng" title="Tắt / bật tiếng">🔊</button>
+      <button type="button" id="b-cc" class="ib" aria-pressed="true" aria-label="Phụ đề" title="Phụ đề">CC</button>
+      <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
+    </header>
+    <p id="cap" class="cap t3" hidden aria-live="polite"></p>
+    <main id="lesson"></main>
+  </section>
+</div>
+<dialog id="info" aria-labelledby="info-h">
+  <form method="dialog" class="info">
+    <h2 id="info-h" class="t2">Thông tin mô hình</h2>
+    <p class="warn t3"><b>Hình không đúng tỉ lệ. Các mức cuộn cao (sợi nhiễm sắc, chromatid) đã được giản lược.</b> Mô hình chỉ giúp hình dung, không phải ảnh thật.</p>
+    <details open><summary class="t2">Kiến thức</summary>
+      <p class="t3">DNA gồm hai mạch xoắn phải. DNA quấn trái khoảng 1,7 vòng quanh mỗi hạt protein histone, tạo thành chuỗi hạt. Chuỗi hạt xoắn lại thành sợi nhiễm sắc; sợi nhiễm sắc tiếp tục cuộn xoắn để thành nhiễm sắc thể. Suốt quá trình, DNA là một phân tử liền, không bị cắt.</p>
+      <p class="t3">DNA nhân đôi khi sợi còn duỗi. Sau đó hai phân tử DNA cùng cuộn lại thành nhiễm sắc thể kép hình chữ X gồm hai chromatid chị em, dính nhau ở tâm động. Mỗi chromatid chứa một phân tử DNA.</p>
+      <p class="t3">Trong mô hình: số hạt histone, số vòng xoắn và độ dài đều nhỏ hơn thật rất nhiều để máy vẽ được. Thước “Độ dài” so độ dài sợi với chính DNA đó khi duỗi thẳng.</p>
+    </details>
+    <details><summary class="t2">Màu trong mô hình</summary>
+      <p class="t3">Hai mạch DNA: xanh ngọc và cam san hô. Nucleotide: A hồng, T xanh trời, G xanh lá, C tím. Đoạn gene: vàng (giữ màu ở mọi mức). Hạt histone: ngọc trai.</p>
+    </details>
+    <details><summary class="t2">Vai trò của AI</summary>
+      <p class="t3">Mô hình, mã và lời đọc do trợ lí AI Claude (Anthropic) viết theo yêu cầu của nhóm. Đây là <b>bản nháp</b>: giáo viên bộ môn cần đối chiếu SGK Bài 42 và duyệt trước khi dùng trên lớp.</p>
+    </details>
+    <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
+      <ul class="t3">
+        <li>three.js r170 — MIT License.</li>
+        <li>Giọng tiếng Anh (Anh – Anh): Piper “en_GB-cori-medium”, dữ liệu từ LibriVox (miền công cộng). Đọc theo phiên âm trên màn hình.</li>
+        <li>Tiếng Việt: chưa có tệp giọng Bắc của nhóm nên hiện bằng chữ (phụ đề).</li>
+        <li>Phông Nunito, Andika — SIL Open Font License 1.1 (dùng chung với EduVerse).</li>
+        <li>Cá heo: linh vật do nhóm EduVerse tự vẽ. Hình 3D dựng bằng mã, không dùng hình SGK.</li>
+      </ul>
+    </details>
+    <details><summary class="t2">Cách dùng</summary>
+      <ul class="t3"><li>Kéo để xoay mô hình; lăn chuột hoặc chụm hai ngón để phóng to.</li><li>Dùng phím Tab để chuyển nút, phím mũi tên để kéo thanh Duỗi – Cuộn.</li></ul>
+    </details>
+    <label class="t3 rmrow"><input type="checkbox" id="rm"> Giảm chuyển động</label>
+    <p class="t3">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p>
+    <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
+  </form>
+</dialog>
+<script src="three.min.js?v=65e0b1e680"></script>
+<script src="app.js?v=65e0b1e680"></script>
+</body>
+</html>

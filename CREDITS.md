@@ -67,3 +67,18 @@ Toàn bộ hình (than, lửa, hơi nước, nồi hơi, tua-bin, máy phát, b�
 | Kiểm tra độ rõ của lời đọc (chỉ dùng khi làm, không có trong trang) | sherpa-onnx: Whisper small (tiếng Anh), zipformer tiếng Việt | Apache-2.0 / MIT |
 | Phông chữ trong trang | Nunito, Andika (đã có ở fonts/) | SIL OFL 1.1 |
 | Cá heo chúc mừng | img/hinh/chuc-mung.webp (của dự án) | Của dự án |
+
+## Mô hình 3D "Chuỗi ngọc sự sống" (bản 2.15, mo-phong/bai-42/) — bản nháp
+
+Hình (DNA, hạt histone, sợi nhiễm sắc, nhiễm sắc thể, nền biển đêm, sinh vật phù du) dựng bằng mã trong `tools/mo-phong-bai-42/src/`, do AI (Claude) viết theo tệp yêu cầu của nhóm. Không dùng hình SGK, không dùng mô hình tải về. Hạt histone vẽ như ngọc trai (gợi hình ảnh ngọc trai Hạ Long), không vẽ địa danh.
+
+| Mục | Nguồn | Giấy phép |
+|---|---|---|
+| three.js r170 (`mo-phong/bai-42/three.min.js`) | https://threejs.org — three.js authors | MIT |
+| Giọng đọc tiếng Anh – Anh (thu sẵn thành MP3, `mo-phong/bai-42/am/`) | Piper, giọng `en_GB-cori-medium`, lấy từ bản phát hành sherpa-onnx (k2-fsa) trên GitHub. Dữ liệu: bản thu LibriVox của Cori Samuel; mô hình huấn luyện từ đầu (Bryce Beattie) | Dữ liệu miền công cộng; phần mềm Piper MIT |
+| Kiểm tra độ rõ lời đọc (chỉ dùng khi làm) | sherpa-onnx, Whisper small | Apache-2.0 / MIT |
+| Tiếng kêu khi chọn, đúng, sai | Tạo bằng Web Audio ngay trong trình duyệt, không có tệp | — |
+| Phông chữ | Nunito, Andika (dùng chung `fonts/`) | SIL OFL 1.1 |
+| Cá heo chúc mừng | `img/hinh/chuc-mung.webp` (dùng chung) | Của dự án |
+
+Tiếng Việt chưa có giọng đọc: chờ tệp giọng Bắc chuẩn do nhóm gửi.

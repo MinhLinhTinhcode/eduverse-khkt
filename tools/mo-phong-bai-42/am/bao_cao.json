@@ -1,0 +1,236 @@
+{
+ "n_dna": {
+  "lang": "en-GB",
+  "text": "DNA.",
+  "heard": "DNA",
+  "khop": 1.0,
+  "lan": 3,
+  "toc": 1.05,
+  "giay": 0.65
+ },
+ "n_histone": {
+  "lang": "en-GB",
+  "text": "Histone.",
+  "heard": "his stone.",
+  "khop": 0.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 0.76
+ },
+ "n_fibre": {
+  "lang": "en-GB",
+  "text": "Chromatin fibre.",
+  "heard": "chromatin fibre.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 1.18
+ },
+ "n_chromosome": {
+  "lang": "en-GB",
+  "text": "Chromosome.",
+  "heard": "chromosome.",
+  "khop": 1.0,
+  "lan": 6,
+  "toc": 0.95,
+  "giay": 0.68
+ },
+ "n_sisters": {
+  "lang": "en-GB",
+  "text": "Sister chromatids.",
+  "heard": "sister chromatids",
+  "khop": 1.0,
+  "lan": 1,
+  "toc": 1.4,
+  "giay": 1.44
+ },
+ "n_gene": {
+  "lang": "en-GB",
+  "text": "Gene.",
+  "heard": "gene.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 0.42
+ },
+ "n_centromere": {
+  "lang": "en-GB",
+  "text": "Centromere.",
+  "heard": "Centromere",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 0.71
+ },
+ "n_chromatid": {
+  "lang": "en-GB",
+  "text": "Chromatid.",
+  "heard": "chromatid.",
+  "khop": 1.0,
+  "lan": 4,
+  "toc": 1.3,
+  "giay": 0.76
+ },
+ "q_predict": {
+  "lang": "en-GB",
+  "text": "How does long DNA fit into a tiny nucleus?",
+  "heard": "How does long DNA fit into a tiny nucleus?",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 2.93
+ },
+ "q_dna": {
+  "lang": "en-GB",
+  "text": "How many strands does DNA have?",
+  "heard": "How many strands does DNA have?",
+  "khop": 1.0,
+  "lan": 1,
+  "toc": 1.0,
+  "giay": 1.88
+ },
+ "q_histone": {
+  "lang": "en-GB",
+  "text": "What does DNA wrap around?",
+  "heard": "What does DNA wrap around?",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 1.93
+ },
+ "q_fibre": {
+  "lang": "en-GB",
+  "text": "What happens to the length?",
+  "heard": "What happens to the length?",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 1.38
+ },
+ "q_chromosome": {
+  "lang": "en-GB",
+  "text": "Is the DNA cut into pieces?",
+  "heard": "is the DNA cut into pieces.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 1.8
+ },
+ "q_sisters": {
+  "lang": "en-GB",
+  "text": "How many DNA molecules are in this X?",
+  "heard": "how many DNA molecules are in this X?",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 3.27
+ },
+ "r_dna": {
+  "lang": "en-GB",
+  "text": "Two strands twist into a double helix.",
+  "heard": "Two strands twist into a double helix.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 2.48
+ },
+ "r_histone": {
+  "lang": "en-GB",
+  "text": "DNA wraps about one point seven turns around each histone.",
+  "heard": "DNA wraps about 1.7 turns around each histone.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 3.66
+ },
+ "r_fibre": {
+  "lang": "en-GB",
+  "text": "The fibre is much shorter than the DNA.",
+  "heard": "The fibre is much shorter than the DNA.",
+  "khop": 1.0,
+  "lan": 3,
+  "toc": 1.05,
+  "giay": 2.25
+ },
+ "r_chromosome": {
+  "lang": "en-GB",
+  "text": "No. It is one long DNA molecule, coiled many times.",
+  "heard": "No, it is one long DNA molecule, coiled many times.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 4.41
+ },
+ "r_sisters": {
+  "lang": "en-GB",
+  "text": "There are two. Each chromatid has one DNA molecule.",
+  "heard": "There are two. Each chromatid has one DNA molecule.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.35,
+  "giay": 4.02
+ },
+ "p_excellent": {
+  "lang": "en-GB",
+  "text": "Excellent!",
+  "heard": "Excellent.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 0.65
+ },
+ "p_welldone": {
+  "lang": "en-GB",
+  "text": "Well done!",
+  "heard": "Well done.",
+  "khop": 1.0,
+  "lan": 1,
+  "toc": 1.0,
+  "giay": 0.68
+ },
+ "p_greatjob": {
+  "lang": "en-GB",
+  "text": "Great job!",
+  "heard": "Great job.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 0.78
+ },
+ "w_goodtry": {
+  "lang": "en-GB",
+  "text": "Good try!",
+  "heard": "Good try.",
+  "khop": 1.0,
+  "lan": 2,
+  "toc": 1.2,
+  "giay": 0.91
+ },
+ "w_almost": {
+  "lang": "en-GB",
+  "text": "Almost!",
+  "heard": "almost",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 0.65
+ },
+ "e_sentence": {
+  "lang": "en-GB",
+  "text": "DNA wraps around histone proteins and coils many times. This packs long DNA into a small chromosome.",
+  "heard": "DNA wraps around histone proteins and coils many times. This packs long DNA into a small chromosome.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 7.39
+ },
+ "e_copy": {
+  "lang": "en-GB",
+  "text": "The DNA is copied first.",
+  "heard": "The DNA is copied first.",
+  "khop": 1.0,
+  "lan": 0,
+  "toc": 1.1,
+  "giay": 1.78
+ }
+}

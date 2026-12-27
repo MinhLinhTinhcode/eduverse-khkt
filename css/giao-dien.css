@@ -360,3 +360,7 @@ html[data-theme="dark"] :is(.cn-tuy button, .ks-chon button, .ks-pa button, .ks-
 /* Thẻ mô hình 3D (mở trang riêng) */
 .gd-lab--3d .gd-lab__a { position: relative; }
 .gd-3d { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 10px; background: #f47c20; color: #fff; font: 800 13px/1.4 Nunito, sans-serif; font-style: normal; }
+.mh3d { display: flex; align-items: center; gap: 14px; margin: 14px 0; padding: 12px 16px; min-height: 64px; border: 2px solid #f6c49a; border-radius: 18px; background: linear-gradient(90deg, #fff6ee, #fff); color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 #f6c49a; }
+.mh3d:hover { background: #fff0e3; } .mh3d:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.mh3d__b { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #f47c20; color: #fff; font: 900 18px Nunito, sans-serif; }
+.mh3d__t { display: flex; flex-direction: column; gap: 2px; } .mh3d__t b { font-size: 17px; } .mh3d__t span { color: #3d6fb0; font-weight: 700; } .mh3d__t small { color: #6b7480; }

@@ -17,7 +17,7 @@ http.createServer(async (q, s) => {
     const r = await xuLi({ env, request: new Request(u, { method: q.method, headers: q.headers, body: /GET|HEAD/.test(q.method) ? undefined : Buffer.concat(b) }) });
     s.writeHead(r.status, Object.fromEntries(r.headers)); s.end(Buffer.from(await r.arrayBuffer())); return;
   }
-  const f = path.join(dist, path.normalize(decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)));
+  const f = path.join(dist, path.normalize(decodeURIComponent(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname)));
   if (!f.startsWith(dist) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404, chung); s.end('404'); return; }
   s.writeHead(200, { ...rieng(f.slice(dist.length).replace(/\\/g, '/')), 'content-type': LOAI[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s);
 }).listen(cong, () => console.log('Máy chủ thử: http://localhost:' + cong));

@@ -237,3 +237,23 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Chưa thử trên điện thoại và máy tính thật có card đồ hoạ (chỉ thử bằng trình duyệt giả lập đồ hoạ bằng CPU, chạy chậm).
 - Câu "Tua bin và khung dây có chung một trục…" máy nghe ra "nam trầm" (khớp 82%); cần người nghe lại.
 - Chưa có bản in A4 riêng cho mô hình.
+
+## 27/12/2026 — Bản 2.15 (nhánh mo-phong-bai-42): mô hình 3D Bài 42, bản nháp
+
+**Học sinh quyết định**
+- Nhóm gửi tệp "2. Prompt Chuỗi ngọc sự sống cho EduVerse": đưa mô hình vào Bài 42, giữ quy tắc bảo mật, làm trên nhánh riêng, xem trước rồi mới gộp vào main.
+- Tệp `chuoi-ngoc-su-song.html` (bản đã duyệt) và tệp giọng tiếng Việt **không có** trong lần gửi này, nên AI dựng theo phần B của tệp yêu cầu.
+
+**AI hỗ trợ (Claude)**
+- Viết hàm tính thuần `tools/mo-phong-bai-42/src/cuon.js`: một công thức cuộn ba tầng cho cả sợi, nhân đôi, hình chữ X có chỗ thắt tâm động.
+- Dựng cảnh 3D, bốn bước học, phản hồi, nút Cuộn từ đầu dừng được giữa chừng; gom thành trang riêng có tệp mã, thư viện, âm thanh tách rời.
+- Thu 26 câu lời đọc giọng Anh – Anh bằng Piper, sửa phiên âm centromere cho đúng /ˈsen.trə.mɪə/, nghe lại bằng nhận dạng giọng nói.
+- Phiếu phản biện: `docs/PHAN_BIEN_MO_PHONG_BAI42.md`.
+
+**Kết quả thử**
+- `npm test`: 137/137 đạt (10 kiểm thử mới: sợi liền, độ dài co, quấn trái 1,7 vòng, hạt không chồng nhau, hai phân tử không lồng nhau, hình chữ X, nhân đôi, giới hạn, gene, trang không có mã viết thẳng).
+- Chạy hết bài qua máy chủ thử có đủ CSP ở 1366×700, 820×1180, 700×640, 390×780, 360×680: 123/123 kiểm tra đạt mỗi cỡ (không cuộn trang, nút ≥ 44 px và không bị che, đáp án sai và đúng, không tự chuyển trang, Cuộn từ đầu dừng sạch, mất mạng vẫn mở, bàn phím, Về bài học, không lỗi bảng điều khiển).
+
+**Chưa làm được / cần người thật**
+- Chưa có giọng tiếng Việt (chờ tệp của nhóm). Chưa thử trên điện thoại, máy tính bảng thật (chỉ thử bằng trình duyệt giả lập đồ hoạ bằng CPU).
+- Giáo viên Sinh học cần duyệt; đến lúc đó trang vẫn ghi "Bản nháp".
