@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.13 (26/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.14 (27/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -144,14 +144,18 @@
   }
   const labById = (id) => labs().find((x) => x.id === id);
   const labsOf = (content) => labs().filter((x) => x.l.content === content);
-  function labGrid(list) {
-    return '<ul class="gd-labs">' + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2]) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';
+  /* Mô hình 3D có lời đọc: tệp HTML tự chứa trong mo-hinh/, mở ở thẻ mới, chạy không cần mạng */
+  const MO_HINH = [{ content: 'khtn9-bai14', topic: 'tu', href: 'mo-hinh/tu-than-den-den.html', vi: 'Mô hình 3D: Từ hòn than đến ngọn đèn', en: '3D model: From Coal to Light', bai: 'KHTN 9, bài 14' }];
+  const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '" target="_blank" rel="noopener"><span class="gd-lab__a">' + art(m.topic) + '<em class="gd-3d">3D</em></span><span class="gd-lab__t"><b>' + esc(m.vi) + '</b>' + en(m.en) + '<small>' + esc(m.bai) + ' · mở ở thẻ mới</small></span></a></li>').join('');
+  function labGrid(list, extra) {
+    return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2]) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';
   }
   function labPage(arg) {
     const t = /^c-/.test(arg || '') ? TOPICS.find((x) => 'c-' + x[0] === arg) : null;
     const chips = '<nav class="gd-chips" aria-label="Chủ đề thí nghiệm"><a href="#/thi-nghiem"' + (t ? '' : ' aria-current="page"') + '>Nên thử trước</a>' + TOPICS.map((x) => '<a href="#/thi-nghiem/c-' + x[0] + '"' + (t === x ? ' aria-current="page"' : '') + '>' + x[1] + '</a>').join('') + '</nav>';
     const list = t ? labs().filter((x) => x.topic === t[0] && x.real) : FEATURED.map(labById).filter(Boolean);
-    return '<main id="main" class="gd-page"><header class="gd-ph"><h1>Thí nghiệm</h1>' + en(t ? t[2] : 'Virtual lab') + '</header>' + chips + labGrid(list) + '</main>';
+    const mh = MO_HINH.filter((m) => !t || m.topic === t[0]);
+    return '<main id="main" class="gd-page"><header class="gd-ph"><h1>Thí nghiệm</h1>' + en(t ? t[2] : 'Virtual lab') + '</header>' + chips + labGrid(list, mh) + '</main>';
   }
   function labOne(x) {
     return '<main id="main" class="gd-page gd-page--lab gd-l-' + x.topic + '"><p class="gd-back"><a href="#/thi-nghiem/c-' + x.topic + '">' + ic('next') + 'Thí nghiệm ' + esc(TOPICS.find((t) => t[0] === x.topic)[1].toLowerCase()) + '</a></p>' +
@@ -159,8 +163,8 @@
       '<p class="gd-one__f"><a class="gd-btn" href="#/' + x.g.slug + '/' + x.l.slug + '/' + x.page + '">Đọc bài ' + esc(x.l.number) + ': ' + esc(x.l.vi) + '</a></p></main>';
   }
   function lessonLabs(content) {
-    const a = labsOf(content);
-    return '<main id="main" class="gd-inner">' + (a.length ? labGrid(a) : '<p class="gd-empty">Bài này chưa có thí nghiệm. Em xem các thí nghiệm khác ở <a href="#/thi-nghiem">phòng thí nghiệm</a>.</p>') + '</main>';
+    const a = labsOf(content), mh = MO_HINH.filter((m) => m.content === content);
+    return '<main id="main" class="gd-inner">' + (a.length || mh.length ? labGrid(a, mh) : '<p class="gd-empty">Bài này chưa có thí nghiệm. Em xem các thí nghiệm khác ở <a href="#/thi-nghiem">phòng thí nghiệm</a>.</p>') + '</main>';
   }
 
   /* ---------- Đầu trang bài học: một dòng tên bài, ba phần ---------- */

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Từ hòn than đến ngọn đèn · From Coal to Light</title>
+<meta name="description" content="Mô hình 3D có lời đọc: máy phát điện xoay chiều. KHTN 9.">
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Mô hình 3D máy phát điện">
+    <div id="view"></div>
+    <div id="plabel" class="plabel" hidden role="status" aria-live="polite"></div>
+    <div id="strip" class="strip">
+    <p id="freeze" class="freeze t3" hidden></p>
+    <div id="meters" class="meters" hidden aria-live="off">
+      <div class="mt"><span class="mt-ic" aria-hidden="true">⟿</span><b id="m-lines">0</b><span class="t3">đường sức<span class="wide"> qua khung</span></span></div>
+      <div class="mt"><span id="m-bulb" class="bulb" aria-hidden="true"></span><span class="t3">đèn</span></div>
+      <canvas id="graph" aria-label="Đồ thị cường độ dòng điện theo thời gian"></canvas>
+      <div class="mt mt--s"><b id="m-deg">0°</b><span class="t3"><b id="m-f">0,4</b> vòng/s</span></div>
+    </div>
+    </div>
+  </section>
+  <section id="side">
+    <header class="bar">
+      <button type="button" id="b-mute" class="ib" aria-pressed="false" aria-label="Tắt tiếng hoặc bật tiếng" title="Tắt/bật tiếng">🔊</button>
+      <button type="button" id="b-cc" class="ib" aria-pressed="true" aria-label="Phụ đề" title="Phụ đề">CC</button>
+      <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
+    </header>
+    <p id="cap" class="cap t3" hidden aria-live="polite"></p>
+    <main id="lesson"></main>
+  </section>
+</div>
+<dialog id="info" aria-labelledby="info-h">
+  <form method="dialog" class="info">
+    <h2 id="info-h" class="t2">Thông tin mô hình</h2>
+    <details open><summary class="t2">Kiến thức</summary>
+      <p class="t3">Máy phát điện xoay chiều: khung dây quay đều trong từ trường của nam châm. Số đường sức từ xuyên qua khung thay đổi liên tục nên trong khung xuất hiện dòng điện cảm ứng xoay chiều. Hai đầu khung nối với hai vành khuyên riêng; hai chổi quét tì lên hai vành để đưa dòng điện ra mạch ngoài.</p>
+      <p class="t3">Quy ước góc: 0° là lúc mặt khung vuông góc với đường sức (đường sức qua khung nhiều nhất, dòng điện bằng 0). 90°: mặt khung song song với đường sức (không có đường sức qua khung, dòng điện lớn nhất). Cứ nửa vòng dòng điện đổi chiều một lần.</p>
+      <p class="t3">Mô hình chỉ để minh hoạ, không đúng tỉ lệ. Độ sáng, đồ thị và số đường sức đều tính từ cùng một góc quay. Dòng điện ở đây có đơn vị tương đối (không phải ampe đo thật). Khi “dừng hình”, ta xem một khoảnh khắc của khung đang quay đều; khung đứng yên thật thì không có dòng điện.</p>
+      <p class="t3">Nhà máy nhiệt điện thật có nhiều bộ phận khác (lò hơi lớn, bình ngưng, máy biến áp…). Ở đây đã rút gọn để thấy chuỗi biến đổi năng lượng: hoá năng của than → nhiệt năng → cơ năng của tua-bin → điện năng.</p>
+    </details>
+    <details><summary class="t2">Vai trò của AI</summary>
+      <p class="t3">Mô hình, mã và lời đọc do trợ lí AI Claude (Anthropic) viết theo yêu cầu của nhóm. Học sinh và giáo viên quyết định nội dung và kiểm tra lại. Giáo viên bộ môn cần đối chiếu với SGK trước khi dùng trên lớp [CẦN GIÁO VIÊN DUYỆT].</p>
+    </details>
+    <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
+      <ul class="t3">
+        <li>three.js r170 — MIT License — threejs.org</li>
+        <li>Giọng tiếng Việt: Piper “vi_VN-vais1000-medium”, dữ liệu VAIS-1000 (CC BY 4.0). Giọng được tinh chỉnh từ mô hình “lessac” của Piper; giấy phép của mô hình gốc cần giáo viên xem lại trước khi dùng rộng.</li>
+        <li>Giọng tiếng Anh: Piper “en_US-ljspeech-medium”, dữ liệu LJ Speech (miền công cộng).</li>
+        <li>Phần mềm đọc: Piper (MIT). Kiểm tra độ rõ bằng nhận dạng giọng nói sherpa-onnx (Apache-2.0), chỉ dùng khi làm, không có trong trang.</li>
+        <li>Phông chữ Nunito và Andika — SIL Open Font License 1.1.</li>
+        <li>Linh vật cá heo: do nhóm EduVerse tự vẽ.</li>
+        <li>Mọi hình 3D (than, lửa, nồi hơi, tua-bin, máy phát, núi đá vôi) dựng bằng mã, không dùng hình của SGK. Cảnh nền là vịnh núi đá vôi cách điệu, gợi cảm hứng từ vịnh Hạ Long.</li>
+      </ul>
+    </details>
+    <details><summary class="t2">Cách dùng</summary>
+      <ul class="t3">
+        <li>Kéo để xoay cảnh, chụm hai ngón hoặc lăn chuột để phóng to.</li>
+        <li>Chạm một bộ phận để xem tên và nghe đọc.</li>
+        <li>Ở bước Khám phá: kéo tay quay màu cam; phím Cách để dừng hình hoặc chạy tiếp; mũi tên trái/phải để xoay 15° khi đang dừng.</li>
+      </ul>
+    </details>
+    <label class="t3 rmrow"><input type="checkbox" id="rm"> Giảm chuyển động</label>
+    <p class="t3">Trang chạy hoàn toàn trên máy, không cần mạng, không thu thập dữ liệu.</p>
+    <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
+  </form>
+</dialog>
+<script>window.__AUDIO=/*AUDIO*/;window.__CAPTIONS=/*CAPS*/;window.__FISH="/*FISH*/";</script>
+<script>/*JS*/</script>
+</body>
+</html>

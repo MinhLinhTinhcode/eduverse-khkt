@@ -217,3 +217,23 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - **AI hỗ trợ:** kiểm tra: 103/103 kiểm thử đạt, luồng giao bài 132/132 bước đạt trên máy chủ thử, không thấy khoá bí mật trong repo. Đã làm: bài đo trước – sau ẩn danh chủ đề Điện (`js/bai-do.js`), trang tổng hợp cho giáo viên; nút Nói thử chấm độ chuẩn phát âm trong Luyện nói (`js/speak-check.js`, lấy từ repo chính bản 3.0); cách đọc kiểu Việt tự sinh cho mọi câu; dọn 64 tệp thừa ở thư mục gốc. Tạo sẵn cơ sở dữ liệu D1 `eduverse-trinh-dien` (đã chạy đủ 5 tệp migrations) cho máy chủ trình diễn.
 - **Kết quả thử:** npm test 118/118; e2e bài đo 26/26, phát âm 19/19, giao bài 132/132, tài khoản 69/69, giao diện 7941/7941 (360 px và 1280 px).
 - **Còn phải làm (người thật):** tạo trang Cloudflare Pages nối repo và đặt khoá bí mật; giáo viên duyệt câu hỏi; đo trước – sau với một lớp; chép yêu cầu cần đạt các chủ đề khác. Hướng dẫn: `docs/HUONG_DAN_DAT_YEU_CAU.md`.
+
+## 27/12/2026 — Bản 2.14: mô hình 3D máy phát điện
+
+**Học sinh quyết định**
+- Nhóm gửi tệp yêu cầu "1. MÁY PHÁT ĐIỆN" (khoa học, hình 3D, chuyển động, chữ, luồng bài, lời đọc, kĩ thuật, kiểm tra trước khi giao) và yêu cầu đưa lên GitHub.
+
+**AI hỗ trợ (Claude)**
+- Viết hàm tính thuần `tools/mo-hinh-3d/src/vatly.js` (một góc quay → số đường sức, dòng điện, độ sáng đèn, tần số), cảnh 3D, luồng bài, gom thành một tệp HTML.
+- Thu 37 câu lời đọc bằng Piper; nghe lại từng câu bằng nhận dạng giọng nói, câu nào khớp thấp thì đổi tham số hoặc đổi cách nói rồi thu lại (`am/bao_cao.json`).
+- Phiếu phản biện: `docs/PHAN_BIEN_MO_HINH_MAY_PHAT.md`.
+
+**Kết quả thử**
+- `npm test`: 127/127 đạt (có 9 kiểm thử mới cho mô hình: 4 vị trí, đổi chiều mỗi nửa vòng, khung đứng yên, quá tốc độ, góc âm và góc lớn, tệp dưới 2 MB).
+- Chạy hết bài trong mô hình ở 1280×800, 390×844 và 360×740 (qua máy chủ thử, có CSP riêng): 38/38 kiểm tra đạt mỗi cỡ; ở 4 vị trí, số đường sức, đèn và dòng điện khớp nhau; không cuộn trang trên điện thoại; không lỗi.
+- `tests/e2e-giao-dien.mjs`: 7941/7941 đạt. Thẻ mô hình 3D hiện ở phòng Thí nghiệm và thẻ Thí nghiệm của bài 14.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại và máy tính thật có card đồ hoạ (chỉ thử bằng trình duyệt giả lập đồ hoạ bằng CPU, chạy chậm).
+- Câu "Tua bin và khung dây có chung một trục…" máy nghe ra "nam trầm" (khớp 82%); cần người nghe lại.
+- Chưa có bản in A4 riêng cho mô hình.

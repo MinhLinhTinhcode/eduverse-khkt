@@ -1,0 +1,187 @@
+[
+ [
+  "v_coal",
+  "vi",
+  "Đây là than. Khi cháy, than toả ra rất nhiều nhiệt."
+ ],
+ [
+  "v_steam",
+  "vi",
+  "Nhiệt làm nước trong nồi hơi sôi lên. Nước biến thành hơi nước và đi vào ống."
+ ],
+ [
+  "v_turbine",
+  "vi",
+  "Hơi nước thổi vào các cánh. Em xem chuyện gì xảy ra với tua-bin."
+ ],
+ [
+  "v_generator",
+  "vi",
+  "Tua bin và khung dây có chung một trục. Khung dây quay giữa hai cực của nam châm."
+ ],
+ [
+  "v_predict",
+  "vi",
+  "Khung dây quay liên tục. Theo em, lúc nào dòng điện bằng không? Em hãy đoán."
+ ],
+ [
+  "v_observe",
+  "vi",
+  "Bây giờ mình quan sát bốn vị trí. Mỗi lần dừng hình là một khoảnh khắc khung đang quay đều."
+ ],
+ [
+  "v_pos0",
+  "vi",
+  "Vị trí không độ. Em hãy đếm các đường sức màu cam đi xuyên qua khung."
+ ],
+ [
+  "v_pos90",
+  "vi",
+  "Vị trí chín mươi độ. Em đếm lại các đường sức màu cam."
+ ],
+ [
+  "v_pos180",
+  "vi",
+  "Vị trí một trăm tám mươi độ. Em quan sát các đường sức thật kĩ."
+ ],
+ [
+  "v_pos270",
+  "vi",
+  "Vị trí hai trăm bảy mươi độ. Em chú ý chiều chạy của các hạt sáng."
+ ],
+ [
+  "v_q2",
+  "vi",
+  "Bây giờ em nhìn bóng đèn và đồ thị."
+ ],
+ [
+  "v_hint_lines",
+  "vi",
+  "Chưa đúng. Em đếm lại các đường màu cam nhé."
+ ],
+ [
+  "v_hint_current",
+  "vi",
+  "Chưa đúng. Em nhìn lại bóng đèn và điểm trên đồ thị."
+ ],
+ [
+  "v_hint_dir",
+  "vi",
+  "Em xem lại chiều của các hạt sáng, so với lúc chín mươi độ."
+ ],
+ [
+  "v_good",
+  "vi",
+  "Đúng rồi."
+ ],
+ [
+  "v_compare",
+  "vi",
+  "Em so kết quả với dự đoán lúc đầu nhé."
+ ],
+ [
+  "v_explain",
+  "vi",
+  "Em ghép các cụm từ thành câu giải thích."
+ ],
+ [
+  "v_explore",
+  "vi",
+  "Giờ em tự quay cái khung dây. Thử quay nhanh hơn, rồi xem đèn và đồ thị."
+ ],
+ [
+  "v_done",
+  "vi",
+  "Em đã hoàn thành bài học. Giỏi lắm!"
+ ],
+ [
+  "e_predict",
+  "en",
+  "When is the current zero?"
+ ],
+ [
+  "e_q1",
+  "en",
+  "Field lines through the coil?"
+ ],
+ [
+  "e_q2",
+  "en",
+  "What's the current?"
+ ],
+ [
+  "e_result",
+  "en",
+  "The current is zero when the coil is perpendicular to the field lines."
+ ],
+ [
+  "e_conclusion",
+  "en",
+  "The coil rotates, so the number of field lines through it changes. This produces an alternating current."
+ ],
+ [
+  "e_welldone",
+  "en",
+  "Well done!"
+ ],
+ [
+  "e_coal",
+  "en",
+  "Coal!"
+ ],
+ [
+  "e_steam",
+  "en",
+  "Steam."
+ ],
+ [
+  "e_turbine",
+  "en",
+  "Turbine."
+ ],
+ [
+  "e_generator",
+  "en",
+  "Generator."
+ ],
+ [
+  "e_coil",
+  "en",
+  "Coil."
+ ],
+ [
+  "e_magnet",
+  "en",
+  "Magnet."
+ ],
+ [
+  "e_lines",
+  "en",
+  "Magnetic field lines."
+ ],
+ [
+  "e_rings",
+  "en",
+  "Slip rings."
+ ],
+ [
+  "e_brushes",
+  "en",
+  "Brushes."
+ ],
+ [
+  "e_shaft",
+  "en",
+  "Shaft."
+ ],
+ [
+  "e_lamp",
+  "en",
+  "Lamp!"
+ ],
+ [
+  "e_boiler",
+  "en",
+  "Boiler."
+ ]
+]

@@ -250,6 +250,9 @@
         '<div class="act__body' + (b.art ? ' act__body--fig' : '') + '"><div class="act__text">' + pair(b.vi, b.en) + items + '</div>' + fig + '</div></section>';
     },
 
+    /* Liên kết tới mô hình 3D có lời đọc (trang riêng trong mo-hinh/, mở ở thẻ mới) */
+    mohinh: (b) => '<p class="gd-sgk"><a class="gd-btn gd-btn--sea" target="_blank" rel="noopener" href="' + esc(b.href) + '">' + esc(b.vi) + '</a><span lang="en">' + esc(b.en) + ' · mở ở thẻ mới</span></p>',
+
     /* Gom nhiều khối vào bố cục 2 cột như trang sách giấy */
     cols: (b, ctx) => '<div class="cols">' + b.blocks.map((x) => (R[x.t] ? R[x.t](x, ctx) : '')).join('') + '</div>',
 

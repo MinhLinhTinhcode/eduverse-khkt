@@ -356,3 +356,7 @@ html[data-theme="dark"] :is(.cn-tuy button, .ks-chon button, .ks-pa button, .ks-
 
 /* Bản 2.9: nhắc khi mở trong ứng dụng khác */
 .gd-trong { margin: 0 0 18px; border-left: 5px solid #e0a100; } .gd-trong p { margin: 0 0 10px; max-width: none; line-height: 1.5; } .gd-trong__n { display: flex; flex-wrap: wrap; gap: 12px; } .gd-trong__o { width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 12px; border: 1.5px solid #6f8ea1; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; } .gd-trong-k { margin: 18px 0 0; }
+
+/* Thẻ mô hình 3D (mở trang riêng) */
+.gd-lab--3d .gd-lab__a { position: relative; }
+.gd-3d { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 10px; background: #f47c20; color: #fff; font: 800 13px/1.4 Nunito, sans-serif; font-style: normal; }

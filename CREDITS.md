@@ -54,3 +54,16 @@ Nunito (The Nunito Project Authors) và Andika (SIL International), giấy phép
 |---|---|---|
 | `js/data/doc-viet.js` (morning → mo-ninh) | Sinh bằng `tools/tao-phien-am-viet.py` từ CMU Pronouncing Dictionary, Carnegie Mellon University — https://github.com/cmusphinx/cmudict | BSD 2 điều khoản. Quy tắc chuyển sang chữ Việt do dự án viết; chờ giáo viên tiếng Anh duyệt |
 | `js/speak-check.js` | Dự án tự viết (repo MinhLinhTinhcode/eduverse-khkt bản 3.0), dùng Web Speech API có sẵn trong trình duyệt | Của dự án |
+
+## Mô hình 3D "Từ hòn than đến ngọn đèn" (bản 2.14, mo-hinh/tu-than-den-den.html)
+
+Toàn bộ hình (than, lửa, hơi nước, nồi hơi, tua-bin, máy phát, bóng đèn, núi đá vôi, mặt nước, bầu trời) dựng bằng mã trong `tools/mo-hinh-3d/src/`, do AI (Claude) viết theo tệp yêu cầu của nhóm. Không dùng hình của SGK, không dùng mô hình tải về. Nền là vịnh núi đá vôi cách điệu, gợi cảm hứng vịnh Hạ Long, không vẽ lại địa danh cụ thể.
+
+| Mục | Nguồn | Giấy phép |
+|---|---|---|
+| three.js r170 (gom vào trang) | https://threejs.org — three.js authors | MIT |
+| Giọng đọc tiếng Việt (thu sẵn thành MP3) | Piper, giọng `vi_VN-vais1000-medium`, lấy từ bản phát hành sherpa-onnx (k2-fsa) trên GitHub. Dữ liệu VAIS-1000 | Dữ liệu CC BY 4.0. Giọng được tinh chỉnh từ mô hình `lessac` của Piper: **giáo viên cần xem lại giấy phép mô hình gốc trước khi dùng rộng** [CẦN GIÁO VIÊN DUYỆT] |
+| Giọng đọc tiếng Anh (thu sẵn thành MP3) | Piper, giọng `en_US-ljspeech-medium`. Dữ liệu LJ Speech (Keith Ito) | Dữ liệu miền công cộng; phần mềm Piper MIT |
+| Kiểm tra độ rõ của lời đọc (chỉ dùng khi làm, không có trong trang) | sherpa-onnx: Whisper small (tiếng Anh), zipformer tiếng Việt | Apache-2.0 / MIT |
+| Phông chữ trong trang | Nunito, Andika (đã có ở fonts/) | SIL OFL 1.1 |
+| Cá heo chúc mừng | img/hinh/chuc-mung.webp (của dự án) | Của dự án |

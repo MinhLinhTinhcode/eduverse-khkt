@@ -1,0 +1,372 @@
+{
+ "v_coal": {
+  "lang": "vi",
+  "text": "Đây là than. Khi cháy, than toả ra rất nhiều nhiệt.",
+  "heard": "đây là than khi cháy than ra rất nhiều nhiệt",
+  "khop": 0.95,
+  "khopKhongDau": 0.95,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 3.19
+ },
+ "v_steam": {
+  "lang": "vi",
+  "text": "Nhiệt làm nước trong nồi hơi sôi lên. Nước biến thành hơi nước và đi vào ống.",
+  "heard": "nhiệt làm nước trong nồi hơi sôi lên nước biến thành hơi nước và đi vào ống",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 2,
+  "toc": 1.2,
+  "giay": 4.15
+ },
+ "v_turbine": {
+  "lang": "vi",
+  "text": "Hơi nước thổi vào các cánh. Em xem chuyện gì xảy ra với tua-bin.",
+  "heard": "hơi nước thổi vào các cánh em xem chuyện gì xảy ra với tubin",
+  "khop": 0.9,
+  "khopKhongDau": 0.9,
+  "lan": 9,
+  "toc": 1.3,
+  "giay": 4.02
+ },
+ "v_generator": {
+  "lang": "vi",
+  "text": "Tua bin và khung dây có chung một trục. Khung dây quay giữa hai cực của nam châm.",
+  "heard": "tubin và khung dây có chung một trục dây quay giữa hai cực của nam trầm",
+  "khop": 0.82,
+  "khopKhongDau": 0.82,
+  "lan": 4,
+  "toc": 1.15,
+  "giay": 4.21
+ },
+ "v_predict": {
+  "lang": "vi",
+  "text": "Khung dây quay liên tục. Theo em, lúc nào dòng điện bằng không? Em hãy đoán.",
+  "heard": "khung dây quay liên tục theo em lúc nào dòng điện bằng không em hãy đoán",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 4.49
+ },
+ "v_observe": {
+  "lang": "vi",
+  "text": "Bây giờ mình quan sát bốn vị trí. Mỗi lần dừng hình là một khoảnh khắc khung đang quay đều.",
+  "heard": "bây giờ mình quan sát bốn vị trí mỗi lần dừng hình là một khoảnh khắc khung đang quay đều",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 5.07
+ },
+ "v_pos0": {
+  "lang": "vi",
+  "text": "Vị trí không độ. Em hãy đếm các đường sức màu cam đi xuyên qua khung.",
+  "heard": "vị trí không độ em hãy đếm các đường sức màu cằm đi xuyên qua khung",
+  "khop": 0.94,
+  "khopKhongDau": 1.0,
+  "lan": 3,
+  "toc": 1.3,
+  "giay": 4.1
+ },
+ "v_pos90": {
+  "lang": "vi",
+  "text": "Vị trí chín mươi độ. Em đếm lại các đường sức màu cam.",
+  "heard": "vị trí chín mươi độ em đếm lại các đường sức màu cam",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 3.29
+ },
+ "v_pos180": {
+  "lang": "vi",
+  "text": "Vị trí một trăm tám mươi độ. Em quan sát các đường sức thật kĩ.",
+  "heard": "vị trí một trăm tám mươi độ em quan sát các đường sức thật kỹ",
+  "khop": 0.92,
+  "khopKhongDau": 0.92,
+  "lan": 9,
+  "toc": 1.3,
+  "giay": 4.08
+ },
+ "v_pos270": {
+  "lang": "vi",
+  "text": "Vị trí hai trăm bảy mươi độ. Em chú ý chiều chạy của các hạt sáng.",
+  "heard": "vị trí hai trăm bảy mươi độ em chú ý chiều chạy của các hạt sáng",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 4.05
+ },
+ "v_q2": {
+  "lang": "vi",
+  "text": "Bây giờ em nhìn bóng đèn và đồ thị.",
+  "heard": "bây giờ em nhìn bóng đèn và đồ thị",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 2.43
+ },
+ "v_hint_lines": {
+  "lang": "vi",
+  "text": "Chưa đúng. Em đếm lại các đường màu cam nhé.",
+  "heard": "chưa đúng em đếm lại các đường màu cam nhé",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 2.82
+ },
+ "v_hint_current": {
+  "lang": "vi",
+  "text": "Chưa đúng. Em nhìn lại bóng đèn và điểm trên đồ thị.",
+  "heard": "chưa đúng em nhìn lại bóng đèn và điểm trên đồ thị",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 3.13
+ },
+ "v_hint_dir": {
+  "lang": "vi",
+  "text": "Em xem lại chiều của các hạt sáng, so với lúc chín mươi độ.",
+  "heard": "em xem lại chiều của các hạt sáng so với lúc chín mươi độ",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 5,
+  "toc": 1.35,
+  "giay": 3.4
+ },
+ "v_good": {
+  "lang": "vi",
+  "text": "Đúng rồi.",
+  "heard": "đúng rồi",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 0.91
+ },
+ "v_compare": {
+  "lang": "vi",
+  "text": "Em so kết quả với dự đoán lúc đầu nhé.",
+  "heard": "em so kết quả với dự đoán lúc đầu nhé",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 3,
+  "toc": 1.3,
+  "giay": 2.43
+ },
+ "v_explain": {
+  "lang": "vi",
+  "text": "Em ghép các cụm từ thành câu giải thích.",
+  "heard": "em ghép các cụm từ thành câu giải thích",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 2.4
+ },
+ "v_explore": {
+  "lang": "vi",
+  "text": "Giờ em tự quay cái khung dây. Thử quay nhanh hơn, rồi xem đèn và đồ thị.",
+  "heard": "giờ em tự quay cái khung dày thử quay nhanh hơn rồi xem đèn và đồ thị",
+  "khop": 0.94,
+  "khopKhongDau": 1.0,
+  "lan": 15,
+  "toc": 1.26,
+  "giay": 4.68
+ },
+ "v_done": {
+  "lang": "vi",
+  "text": "Em đã hoàn thành bài học. Giỏi lắm!",
+  "heard": "em đã hoàn thành bài học giỏi lắm",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.25,
+  "giay": 2.38
+ },
+ "e_predict": {
+  "lang": "en",
+  "text": "When is the current zero?",
+  "heard": "When is the current zero?",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.85
+ },
+ "e_q1": {
+  "lang": "en",
+  "text": "Field lines through the coil?",
+  "heard": "field lines through the coil.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 2.35
+ },
+ "e_q2": {
+  "lang": "en",
+  "text": "What's the current?",
+  "heard": "What's the current?",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.44
+ },
+ "e_result": {
+  "lang": "en",
+  "text": "The current is zero when the coil is perpendicular to the field lines.",
+  "heard": "The current is zero when the coil is perpendicular to the field lines.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 4.62
+ },
+ "e_conclusion": {
+  "lang": "en",
+  "text": "The coil rotates, so the number of field lines through it changes. This produces an alternating current.",
+  "heard": "The coil rotates so the number of field lines through it changes. This produces an alternating current.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 8.57
+ },
+ "e_welldone": {
+  "lang": "en",
+  "text": "Well done!",
+  "heard": "Well done.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.18
+ },
+ "e_coal": {
+  "lang": "en",
+  "text": "Coal!",
+  "heard": "coal.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 7,
+  "toc": 1.4,
+  "giay": 0.94
+ },
+ "e_steam": {
+  "lang": "en",
+  "text": "Steam.",
+  "heard": "Steam.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 0.99
+ },
+ "e_turbine": {
+  "lang": "en",
+  "text": "Turbine.",
+  "heard": "turbine.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.12
+ },
+ "e_generator": {
+  "lang": "en",
+  "text": "Generator.",
+  "heard": "generator.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.1
+ },
+ "e_coil": {
+  "lang": "en",
+  "text": "Coil.",
+  "heard": "coil.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 3,
+  "toc": 1.2,
+  "giay": 0.97
+ },
+ "e_magnet": {
+  "lang": "en",
+  "text": "Magnet.",
+  "heard": "magnet.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.04
+ },
+ "e_lines": {
+  "lang": "en",
+  "text": "Magnetic field lines.",
+  "heard": "magnetic field lines.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 2.25
+ },
+ "e_rings": {
+  "lang": "en",
+  "text": "Slip rings.",
+  "heard": "Slip rings.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.57
+ },
+ "e_brushes": {
+  "lang": "en",
+  "text": "Brushes.",
+  "heard": "brushes.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 2,
+  "toc": 1.0,
+  "giay": 1.12
+ },
+ "e_shaft": {
+  "lang": "en",
+  "text": "Shaft.",
+  "heard": "shaft.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.02
+ },
+ "e_lamp": {
+  "lang": "en",
+  "text": "Lamp!",
+  "heard": "Lamp.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 5,
+  "toc": 1.3,
+  "giay": 0.89
+ },
+ "e_boiler": {
+  "lang": "en",
+  "text": "Boiler.",
+  "heard": "boiler.",
+  "khop": 1.0,
+  "khopKhongDau": 1.0,
+  "lan": 1,
+  "toc": 1.1,
+  "giay": 1.12
+ }
+}

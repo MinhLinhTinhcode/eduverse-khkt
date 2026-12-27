@@ -2,6 +2,16 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.14 — 27/12/2026
+
+Theo tệp yêu cầu "1. MÁY PHÁT ĐIỆN". Không đổi cơ sở dữ liệu, không đổi khoá lưu tiến độ.
+
+- **Mô hình 3D có lời đọc "Từ hòn than đến ngọn đèn"** (KHTN 9, bài 14): `mo-hinh/tu-than-den-den.html`, một tệp 1,3 MB, chạy không cần mạng, không thu thập dữ liệu. Than → nồi hơi → tua-bin → máy phát điện xoay chiều có hai vành khuyên, hai chổi quét, 18 đường sức, bóng đèn và đồ thị i–t, đều tính từ cùng một góc quay.
+- Bài học trong mô hình: 4 cảnh ngắn (bỏ qua được) → dự đoán bằng hình → quan sát 4 vị trí 0°, 90°, 180°, 270° (mỗi vị trí hai câu hỏi, sai thì gợi ý nhìn lại) → so với dự đoán → ghép câu giải thích tiếng Anh → tự quay tay quay. Chạm bộ phận để thấy tên Anh – Việt – phiên âm và nghe đọc.
+- Lời đọc thu sẵn (37 câu, giọng Piper), có nút tắt tiếng và phụ đề; tắt tiếng vẫn học trọn bài.
+- Mở từ: phòng Thí nghiệm (mục Nên thử trước, chủ đề Điện từ), thẻ Thí nghiệm của bài 14, và nút trong trang 71 của bài đọc.
+- Mã nguồn và cách gom lại: `tools/mo-hinh-3d/` (`npm run mo-hinh`). Kiểm thử hàm tính: `tests/mo-hinh-may-phat.test.mjs`.
+
 ## 2.13 — 26/12/2026
 
 Theo góp ý phản biện: cần giá trị thật cho người học, bằng chứng tiến bộ, repo gọn. Không đổi cơ sở dữ liệu.
