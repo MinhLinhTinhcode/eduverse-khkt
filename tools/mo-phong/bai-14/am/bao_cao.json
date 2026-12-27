@@ -1,209 +1,145 @@
 {
- "e_coal": {
-  "lang": "en-GB",
-  "text": "Coal.",
-  "heard": "coal",
+ "y00": {
+  "lang": "vi",
+  "text": "Tất cả đường sức đều xuyên qua khung.",
+  "nghe_lai": [
+   "Tất cả đường sức đều xuyên qua khung.",
+   "tất cả đường sức đều xuyên qua khung"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.5
+  "toc": 0.95,
+  "giay": 3.14
  },
- "e_steam": {
-  "lang": "en-GB",
-  "text": "Steam.",
-  "heard": "Steam",
+ "y10": {
+  "lang": "vi",
+  "text": "Không đường sức nào xuyên qua khung.",
+  "nghe_lai": [
+   "Không đường sức nào xuyên qua khung.",
+   "không đường sức nào xuyên qua khung"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.73
+  "toc": 0.95,
+  "giay": 2.93
  },
- "e_turbine": {
-  "lang": "en-GB",
-  "text": "Turbine.",
-  "heard": "turbine",
+ "y01": {
+  "lang": "vi",
+  "text": "Đèn tắt, dòng điện bằng không.",
+  "nghe_lai": [
+   "Đen tắt rong điện bằng không.",
+   "đèn tắt dòng điện bằng không"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.86
+  "toc": 0.95,
+  "giay": 1.75
  },
- "e_generator": {
-  "lang": "en-GB",
-  "text": "Generator.",
-  "heard": "generator",
+ "y11": {
+  "lang": "vi",
+  "text": "Đèn sáng nhất, dòng điện lớn nhất.",
+  "nghe_lai": [
+   "Đèn sáng nhất, dòng điện lớn nhất.",
+   "đèn sáng nhất dòng điện lớn nhất"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.89
+  "toc": 0.95,
+  "giay": 2.45
  },
- "e_predict": {
-  "lang": "en-GB",
-  "text": "When is the current zero?",
-  "heard": "When is the current zero?",
+ "h0": {
+  "lang": "vi",
+  "text": "Em nhìn số đường sức ở góc dưới mô hình.",
+  "nghe_lai": [
+   "Em nhìn số đường sức ở góc dưới mô hình.",
+   "em nhìn số đường sức ở góc dưới mô hình"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 1.59
+  "toc": 0.9,
+  "giay": 4.18
  },
- "e_q1": {
-  "lang": "en-GB",
-  "text": "Field lines through the coil?",
-  "heard": "Field lines through the coil.",
+ "h1": {
+  "lang": "vi",
+  "text": "Em nhìn ngọn đèn, và chấm vàng trên đồ thị.",
+  "nghe_lai": [
+   "Em nhìn ngọn đèn và chấm vàng trên đồ thị.",
+   "em nhìn ngọn đèn và chấm vàng trên đồ thị"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 1.83
+  "toc": 0.95,
+  "giay": 2.74
  },
- "e_q2": {
-  "lang": "en-GB",
-  "text": "What is the current?",
-  "heard": "What is the current?",
+ "q1": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Dòng điện lúc này thế nào?",
+  "nghe_lai": [
+   "Câu tiếp theo, dòng điện lúc này thế nào?",
+   "câu tiếp theo dòng điện lúc này thế nào"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 1.18
+  "toc": 0.95,
+  "giay": 2.69
  },
- "r_most": {
-  "lang": "en-GB",
-  "text": "Most lines pass through the coil.",
-  "heard": "Most lines pass through the coil.",
+ "quay": {
+  "lang": "vi",
+  "text": "Khung dây đang quay. Số đường sức xuyên qua khung thay đổi liên tục, nên có dòng điện xoay chiều.",
+  "nghe_lai": [
+   "khung dây đang quay. Số đường sức xuyên qua khung thay đổi liên tục nên có dòng điện xoay chiều.",
+   "khung dây đang quay số đường sức xuyên qua khung thay đổi liên tục nên có dòng điện xoay chiều"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 2.53
+  "toc": 1.0,
+  "giay": 8.81
  },
- "r_none": {
-  "lang": "en-GB",
-  "text": "No lines pass through the coil.",
-  "heard": "No lines pass through the coil.",
+ "dung": {
+  "lang": "vi",
+  "text": "Đang dừng hình. Đây là một khoảnh khắc lúc khung đang quay.",
+  "nghe_lai": [
+   "Đang dừng hình. Đây là một khoảnh khắc lúc khung đang quay.",
+   "đang dừng hình đây là một khoảnh khắc lúc khung đang quay"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 2.06
+  "toc": 0.95,
+  "giay": 5.04
  },
- "r_zero": {
-  "lang": "en-GB",
-  "text": "At this moment, the number of lines is not changing. So there is no current.",
-  "heard": "At this moment, the number of lines is not changing, so there is no current.",
+ "goc0": {
+  "lang": "vi",
+  "text": "Khung vuông góc với đường sức. Dòng điện bằng không.",
+  "nghe_lai": [
+   "Khung vuông góc với đường sức, ròng điện bằng không.",
+   "khung vuông góc với đường sức dòng điện bằng không"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 5.75
+  "toc": 0.9,
+  "giay": 3.48
  },
- "r_max": {
-  "lang": "en-GB",
-  "text": "Here, the number of lines changes fastest. So the current is largest.",
-  "heard": "Here, the number of lines changes fastest, so the current is largest.",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 5.69
+ "goc90": {
+  "lang": "vi",
+  "text": "Khung song song với đường sức. Dòng điện lớn nhất.",
+  "nghe_lai": [
+   "Khung song song với đường sức, dòng định lớn nhất.",
+   "khung song với đường sức dòng điện lớn nhất"
+  ],
+  "khop": 0.95,
+  "toc": 0.95,
+  "giay": 4.63
  },
- "r_opp": {
-  "lang": "en-GB",
-  "text": "Half a turn later, the current flows the other way.",
-  "heard": "Half a turn later. The current flows the other way.",
+ "nhanh": {
+  "lang": "vi",
+  "text": "Khung quay nhanh hơn, dòng điện lớn hơn.",
+  "nghe_lai": [
+   "Khung quay nhanh hơn, dòng điện lớn hơn.",
+   "khung quay nhanh hơn dòng điện lớn hơn"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 3.58
+  "toc": 0.95,
+  "giay": 3.05
  },
- "e_nocurrent": {
-  "lang": "en-GB",
-  "text": "No current.",
-  "heard": "no current",
+ "cham": {
+  "lang": "vi",
+  "text": "Khung quay chậm lại, dòng điện nhỏ hơn.",
+  "nghe_lai": [
+   "Không quay chậm lại, rong điện nhỏ hơn.",
+   "khung quay chậm lại dòng điện nhỏ hơn"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.78
- },
- "e_maximum": {
-  "lang": "en-GB",
-  "text": "Maximum.",
-  "heard": "Maximum",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.84
- },
- "e_conclusion": {
-  "lang": "en-GB",
-  "text": "The coil rotates, so the number of field lines through it changes. This produces an alternating current.",
-  "heard": "The coil rotates, so the number of field lines through it changes. This produces an alternating current.",
-  "khop": 1.0,
-  "lan": 1,
-  "toc": 1.4,
-  "giay": 8.23
- },
- "e_coil": {
-  "lang": "en-GB",
-  "text": "Coil.",
-  "heard": "coil.",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.47
- },
- "e_magnet": {
-  "lang": "en-GB",
-  "text": "Magnet.",
-  "heard": "magnet",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.78
- },
- "e_lines": {
-  "lang": "en-GB",
-  "text": "Magnetic field lines.",
-  "heard": "magnetic field lines.",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 1.93
- },
- "e_rings": {
-  "lang": "en-GB",
-  "text": "Slip rings.",
-  "heard": "Slip rings.",
-  "khop": 1.0,
-  "lan": 1,
-  "toc": 1.4,
-  "giay": 1.12
- },
- "e_brushes": {
-  "lang": "en-GB",
-  "text": "Brushes.",
-  "heard": "Brushes",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.73
- },
- "e_shaft": {
-  "lang": "en-GB",
-  "text": "Shaft.",
-  "heard": "shaft",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.68
- },
- "e_lamp": {
-  "lang": "en-GB",
-  "text": "Lamp.",
-  "heard": "lamp",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.47
- },
- "e_boiler": {
-  "lang": "en-GB",
-  "text": "Boiler.",
-  "heard": "Boiler",
-  "khop": 1.0,
-  "lan": 2,
-  "toc": 1.2,
-  "giay": 0.47
+  "toc": 0.95,
+  "giay": 2.76
  }
 }

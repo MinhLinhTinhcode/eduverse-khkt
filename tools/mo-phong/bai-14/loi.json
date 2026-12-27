@@ -1,192 +1,224 @@
 [
  [
-  "v_coal",
+  "i1",
+  "mau",
   "vi",
-  "Đây là than. Khi cháy, than toả ra rất nhiều nhiệt."
+  "Than cháy, tỏa nhiệt rất mạnh."
  ],
  [
-  "v_steam",
+  "i2",
+  "mau",
   "vi",
-  "Nhiệt làm nước trong nồi hơi sôi lên. Nước biến thành hơi nước và đi vào ống."
+  "Nước nóng dần, rồi sôi, và bốc thành hơi."
  ],
  [
-  "v_turbine",
+  "i3",
+  "mau",
   "vi",
-  "Hơi nước thổi vào các cánh. Em xem chuyện gì xảy ra với tua-bin."
+  "Hơi nước đẩy tua-bin quay."
  ],
  [
-  "v_generator",
+  "i4",
+  "mau",
   "vi",
-  "Tua-bin và khung dây có chung một trục. Khung dây quay giữa hai cực của nam châm."
+  "Tua-bin kéo khung dây quay giữa hai cực nam châm."
  ],
  [
-  "v_predict",
+  "pred",
+  "mau",
   "vi",
-  "Khung dây quay liên tục. Theo em, lúc nào dòng điện bằng không? Em hãy đoán."
+  "Khung dây quay giữa hai cực nam châm. Theo em, khi nào dòng điện bằng không?"
  ],
  [
-  "v_observe",
+  "o0",
+  "mau",
   "vi",
-  "Bây giờ mình quan sát bốn vị trí. Mỗi lần dừng hình là một khoảnh khắc khung đang quay đều."
+  "Lúc này, mặt khung vuông góc với đường sức từ. Em nhìn số đường sức, và nhìn ngọn đèn nhé."
  ],
  [
-  "v_pos0",
+  "o1",
+  "mau",
   "vi",
-  "Vị trí không độ. Em hãy đếm các đường sức màu cam đi xuyên qua khung."
+  "Khung vừa quay một phần tư vòng. Em thấy điều gì thay đổi?"
  ],
  [
-  "v_pos90",
+  "o2",
+  "mau",
   "vi",
-  "Vị trí chín mươi độ. Em đếm lại các đường sức màu cam."
+  "Khung đã quay được nửa vòng. Em quan sát tiếp nhé."
  ],
  [
-  "v_pos180",
+  "o3",
+  "mau",
   "vi",
-  "Vị trí một trăm tám mươi độ. Em quan sát các đường sức thật kĩ."
+  "Khung lại nằm song song với đường sức. Em nhìn thêm đồ thị: dòng điện đã đổi chiều."
  ],
  [
-  "v_pos270",
+  "sum",
+  "mau",
   "vi",
-  "Vị trí hai trăm bảy mươi độ. Em chú ý chiều chạy của các hạt sáng."
+  "Đúng rồi. Khi số đường sức từ xuyên qua khung nhiều nhất, dòng điện bằng không. Khi không có đường sức nào xuyên qua, dòng điện lớn nhất."
  ],
  [
-  "v_q2",
+  "exp",
+  "mau",
   "vi",
-  "Bây giờ em nhìn bóng đèn và đồ thị."
+  "Bây giờ, em hãy ghép thành một câu tiếng Anh để giải thích nhé."
  ],
  [
-  "v_compare",
+  "fin",
+  "mau",
   "vi",
-  "Khi mặt khung vuông góc với đường sức, không có dòng điện. Khi mặt khung song song với đường sức, dòng điện lớn nhất. Em so với dự đoán lúc đầu nhé."
+  "Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều."
  ],
  [
-  "v_explain",
-  "vi",
-  "Em ghép các cụm từ thành câu giải thích."
- ],
- [
-  "v_explore",
-  "vi",
-  "Giờ em tự quay cái khung dây. Thử quay nhanh hơn, rồi xem đèn và đồ thị."
- ],
- [
-  "v_done",
-  "vi",
-  "Em đã hoàn thành bài học. Giỏi lắm!"
- ],
- [
-  "e_coal",
-  "en",
-  "Coal."
- ],
- [
-  "e_steam",
-  "en",
-  "Steam."
- ],
- [
-  "e_turbine",
-  "en",
-  "Turbine."
- ],
- [
-  "e_generator",
-  "en",
-  "Generator."
- ],
- [
-  "e_predict",
+  "e_pred",
+  "mau",
   "en",
   "When is the current zero?"
  ],
  [
-  "e_q1",
-  "en",
-  "Field lines through the coil?"
- ],
- [
-  "e_q2",
-  "en",
-  "What is the current?"
- ],
- [
-  "r_most",
-  "en",
-  "Most lines pass through the coil."
- ],
- [
-  "r_none",
-  "en",
-  "No lines pass through the coil."
- ],
- [
-  "r_zero",
-  "en",
-  "At this moment, the number of lines is not changing. So there is no current."
- ],
- [
-  "r_max",
-  "en",
-  "Here, the number of lines changes fastest. So the current is largest."
- ],
- [
-  "r_opp",
-  "en",
-  "Half a turn later, the current flows the other way."
- ],
- [
-  "e_nocurrent",
-  "en",
-  "No current."
- ],
- [
-  "e_maximum",
-  "en",
-  "Maximum."
- ],
- [
-  "e_conclusion",
+  "e_fin",
+  "mau",
   "en",
   "The coil rotates, so the number of field lines through it changes. This produces an alternating current."
  ],
  [
-  "e_coil",
-  "en",
-  "Coil."
- ],
- [
-  "e_magnet",
+  "w_magnet",
+  "mau",
   "en",
   "Magnet."
  ],
  [
-  "e_lines",
+  "w_lines",
+  "mau",
   "en",
   "Magnetic field lines."
  ],
  [
-  "e_rings",
+  "w_coil",
+  "mau",
+  "en",
+  "Coil."
+ ],
+ [
+  "w_rings",
+  "mau",
   "en",
   "Slip rings."
  ],
  [
-  "e_brushes",
+  "w_brushes",
+  "mau",
   "en",
   "Brushes."
  ],
  [
-  "e_shaft",
+  "w_shaft",
+  "mau",
   "en",
   "Shaft."
  ],
  [
-  "e_lamp",
+  "w_lamp",
+  "mau",
   "en",
   "Lamp."
  ],
  [
-  "e_boiler",
+  "w_turbine",
+  "mau",
+  "en",
+  "Turbine."
+ ],
+ [
+  "w_boiler",
+  "mau",
   "en",
   "Boiler."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Bây giờ, em tự khám phá nhé. Em kéo tay quay màu cam, hoặc dùng thanh trượt."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Tất cả đường sức đều xuyên qua khung."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Không đường sức nào xuyên qua khung."
+ ],
+ [
+  "y01",
+  "",
+  "vi",
+  "Đèn tắt, dòng điện bằng không."
+ ],
+ [
+  "y11",
+  "",
+  "vi",
+  "Đèn sáng nhất, dòng điện lớn nhất."
+ ],
+ [
+  "h0",
+  "",
+  "vi",
+  "Em nhìn số đường sức ở góc dưới mô hình."
+ ],
+ [
+  "h1",
+  "",
+  "vi",
+  "Em nhìn ngọn đèn, và chấm vàng trên đồ thị."
+ ],
+ [
+  "q1",
+  "",
+  "vi",
+  "Câu tiếp theo. Dòng điện lúc này thế nào?"
+ ],
+ [
+  "quay",
+  "",
+  "vi",
+  "Khung dây đang quay. Số đường sức xuyên qua khung thay đổi liên tục, nên có dòng điện xoay chiều."
+ ],
+ [
+  "dung",
+  "",
+  "vi",
+  "Đang dừng hình. Đây là một khoảnh khắc lúc khung đang quay."
+ ],
+ [
+  "goc0",
+  "",
+  "vi",
+  "Khung vuông góc với đường sức. Dòng điện bằng không."
+ ],
+ [
+  "goc90",
+  "",
+  "vi",
+  "Khung song song với đường sức. Dòng điện lớn nhất."
+ ],
+ [
+  "nhanh",
+  "",
+  "vi",
+  "Khung quay nhanh hơn, dòng điện lớn hơn."
+ ],
+ [
+  "cham",
+  "",
+  "vi",
+  "Khung quay chậm lại, dòng điện nhỏ hơn."
  ]
 ]

@@ -2,7 +2,19 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.17 — 27/12/2026 (nhánh `mo-phong-bai-24-26-27`, chờ duyệt rồi mới gộp)
+## 2.18 — 27/12/2026 (nhánh `mo-phong-mau-cua-co`, nối tiếp 2.17; chờ duyệt rồi mới gộp)
+
+Theo góp ý của giáo viên (video quay màn hình và ba tệp HTML mẫu): mỗi mô hình phải có **bốn mục bấm được** (Dự đoán, Quan sát, Giải thích, Khám phá), có **thuyết minh từ đầu đến cuối**, nút phải đúng chức năng. Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.
+
+- **Bài 14 và Bài 24, 26, 27 dựng lại theo đúng tệp mẫu của giáo viên** (hình, màu, lời văn, giọng đọc, trình tự), tách tệp để chạy với CSP. Bản tự dựng ở 2.16 và 2.17 được thay.
+- **Mới: "Từ gene đến protein" (Bài 39, 40)** từ tệp mẫu, trang `mo-phong/bai-39-40/`, thẻ ở Bài 39 (sau transcribe-lab) và Bài 40 (sau translate-lab).
+- **Bài 42**: thêm bốn mục bấm được, thêm thuyết minh tiếng Việt từng bước, đổi giọng tiếng Anh sang cùng giọng với các mẫu.
+- **Sửa nút trong mẫu "Nải chuối và lọ giấm"**: trước đây "Thêm oxygen" chạy cả đoạn cộng nước rồi mới tới oxygen, hoặc tua ngược phản ứng; "Thêm nước" thì mấy giây đầu không thấy gì vì phân tử nước ở quá xa khung hình. Nay mỗi nút đứng thẳng vào chất đầu của đúng phản ứng đó rồi chạy, phân tử bay vào từ mép khung, có phương trình và thuyết minh. Nút tương tự ở "Từ gene đến protein" cũng sửa.
+- **Thêm thuyết minh**: lí do khi đúng, gợi ý khi sai, câu hỏi tiếp theo, bảo em bấm gì tiếp, và mọi nút ở mục Khám phá.
+- Sửa kẹt: tắt tiếng giữa câu thì phụ đề và phần tự chạy vẫn đi tiếp.
+- Bài 24, 26, 27 giữ hình 2D dự phòng cho máy không chạy được 3D (thử bằng `?2d`).
+
+## 2.17 — 27/12/2026 (nhánh `mo-phong-bai-24-26-27`; đã thay bằng 2.18)
 
 Theo tệp "4. Prompt Nải chuối và lọ giấm cho EduVerse". Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.
 

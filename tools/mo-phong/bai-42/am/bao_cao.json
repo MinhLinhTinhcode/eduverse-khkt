@@ -1,174 +1,193 @@
 {
  "n_dna": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "DNA.",
-  "heard": "DNA",
+  "nghe_lai": [
+   "DNA"
+  ],
   "khop": 1.0,
-  "lan": 3,
-  "toc": 1.05,
-  "giay": 0.65
+  "toc": 0.9,
+  "giay": 0.89
  },
  "n_histone": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Histone.",
-  "heard": "his stone.",
-  "khop": 0.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 0.76
+  "nghe_lai": [
+   "A histone."
+  ],
+  "khop": 0.88,
+  "toc": 0.85,
+  "giay": 0.98
  },
  "n_fibre": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Chromatin fibre.",
-  "heard": "chromatin fibre.",
+  "nghe_lai": [
+   "Chromatin fibre."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 1.18
+  "toc": 0.9,
+  "giay": 1.42
  },
  "n_chromosome": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Chromosome.",
-  "heard": "chromosome.",
+  "nghe_lai": [
+   "Chromosome"
+  ],
   "khop": 1.0,
-  "lan": 6,
-  "toc": 0.95,
-  "giay": 0.68
+  "toc": 1.0,
+  "giay": 0.96
  },
  "n_sisters": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Sister chromatids.",
-  "heard": "sister chromatids",
+  "nghe_lai": [
+   "Sister Chromatids"
+  ],
   "khop": 1.0,
-  "lan": 1,
-  "toc": 1.4,
-  "giay": 1.44
+  "toc": 0.9,
+  "giay": 1.54
  },
  "n_gene": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Gene.",
-  "heard": "gene.",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 0.42
+  "nghe_lai": [
+   "The gene."
+  ],
+  "khop": 0.67,
+  "toc": 0.9,
+  "giay": 0.82
  },
  "n_centromere": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Centromere.",
-  "heard": "Centromere",
+  "nghe_lai": [
+   "Centromere"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 0.71
+  "toc": 0.9,
+  "giay": 1.1
  },
  "n_chromatid": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Chromatid.",
-  "heard": "chromatid.",
+  "nghe_lai": [
+   "Chromatid"
+  ],
   "khop": 1.0,
-  "lan": 4,
-  "toc": 1.3,
-  "giay": 0.76
+  "toc": 0.9,
+  "giay": 1.03
  },
  "q_predict": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "How does long DNA fit into a tiny nucleus?",
-  "heard": "How does long DNA fit into a tiny nucleus?",
+  "nghe_lai": [
+   "How does long DNA fit into a tiny nucleus?"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 2.93
+  "toc": 0.9,
+  "giay": 3.02
  },
  "q_dna": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "How many strands does DNA have?",
-  "heard": "How many strands does DNA have?",
+  "nghe_lai": [
+   "How many strands does DNA have?"
+  ],
   "khop": 1.0,
-  "lan": 1,
-  "toc": 1.0,
-  "giay": 1.88
+  "toc": 0.9,
+  "giay": 2.21
  },
  "q_histone": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "What does DNA wrap around?",
-  "heard": "What does DNA wrap around?",
+  "nghe_lai": [
+   "What does DNA wrap around?"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 1.93
+  "toc": 0.9,
+  "giay": 2.09
  },
  "q_fibre": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "What happens to the length?",
-  "heard": "What happens to the length?",
+  "nghe_lai": [
+   "What happens to the length?"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 1.38
+  "toc": 1.0,
+  "giay": 1.56
  },
  "q_chromosome": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Is the DNA cut into pieces?",
-  "heard": "is the DNA cut into pieces.",
+  "nghe_lai": [
+   "Is the DNA cut into pieces?"
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 1.8
+  "toc": 0.9,
+  "giay": 2.42
  },
  "q_sisters": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "How many DNA molecules are in this X?",
-  "heard": "how many DNA molecules are in this X?",
+  "nghe_lai": [
+   "how many DNA molecules are in this X."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 3.27
+  "toc": 0.9,
+  "giay": 2.69
  },
  "r_dna": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "Two strands twist into a double helix.",
-  "heard": "Two strands twist into a double helix.",
+  "nghe_lai": [
+   "Two strands twist into a double helix."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 2.48
+  "toc": 0.9,
+  "giay": 2.66
  },
  "r_histone": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "DNA wraps about one point seven turns around each histone.",
-  "heard": "DNA wraps about 1.7 turns around each histone.",
+  "nghe_lai": [
+   "DNA wraps about 1.7 turns around each histone."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 3.66
+  "toc": 0.9,
+  "giay": 3.74
  },
  "r_fibre": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "The fibre is much shorter than the DNA.",
-  "heard": "The fibre is much shorter than the DNA.",
+  "nghe_lai": [
+   "The fibre is much shorter than the DNA."
+  ],
   "khop": 1.0,
-  "lan": 3,
-  "toc": 1.05,
-  "giay": 2.25
+  "toc": 0.9,
+  "giay": 2.45
  },
  "r_chromosome": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "No. It is one long DNA molecule, coiled many times.",
-  "heard": "No, it is one long DNA molecule, coiled many times.",
+  "nghe_lai": [
+   "No, it is one long DNA molecule, coiled many times."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 4.41
+  "toc": 0.9,
+  "giay": 4.1
  },
  "r_sisters": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "There are two. Each chromatid has one DNA molecule.",
-  "heard": "There are two. Each chromatid has one DNA molecule.",
-  "khop": 1.0,
-  "lan": 0,
-  "toc": 1.35,
-  "giay": 4.02
+  "nghe_lai": [
+   "There are two, each chromated has one DNA molecule."
+  ],
+  "khop": 0.98,
+  "toc": 0.9,
+  "giay": 3.19
  },
  "p_excellent": {
   "lang": "en-GB",
@@ -216,21 +235,309 @@
   "giay": 0.65
  },
  "e_sentence": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "DNA wraps around histone proteins and coils many times. This packs long DNA into a small chromosome.",
-  "heard": "DNA wraps around histone proteins and coils many times. This packs long DNA into a small chromosome.",
+  "nghe_lai": [
+   "DNA wraps around histone proteins and coils many times. This packs long DNA into a small chromosome."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 7.39
+  "toc": 0.9,
+  "giay": 6.82
  },
  "e_copy": {
-  "lang": "en-GB",
+  "lang": "en",
   "text": "The DNA is copied first.",
-  "heard": "The DNA is copied first.",
+  "nghe_lai": [
+   "The DNA is copied first."
+  ],
   "khop": 1.0,
-  "lan": 0,
-  "toc": 1.1,
-  "giay": 1.78
+  "toc": 0.9,
+  "giay": 2.11
+ },
+ "v_predict": {
+  "lang": "vi",
+  "text": "DNA rất dài, còn nhân tế bào thì rất nhỏ. Theo em, DNA nằm gọn trong nhân bằng cách nào?",
+  "nghe_lai": [
+   "DNA rất dài, còn nhân tế bào thì rất nhỏ. Theo em, DNA nằm gọn trong nhân bằng cách nào?",
+   "dna rất dài còn nhân tế bào thì rất nhỏ theo em dna nằm gọn trong nhân bằng cách nào"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 6.96
+ },
+ "v_o0": {
+  "lang": "vi",
+  "text": "Đây là phân tử DNA. Em đếm số mạch, mạch xanh ngọc và mạch cam nhé.",
+  "nghe_lai": [
+   "Đây là phân tử DNA. Em đếm số mạch, mạch xanh ngọc và mạch cam nhé.",
+   "đây là phân tử dna em đếm số mạch xanh ngọc và mạch cam nhá"
+  ],
+  "khop": 0.97,
+  "toc": 0.95,
+  "giay": 6.29
+ },
+ "v_o1": {
+  "lang": "vi",
+  "text": "DNA quấn quanh những hạt tròn. Em nhìn xem đó là gì nhé.",
+  "nghe_lai": [
+   "DNA quấn quanh những hạt tròn. Em nhìn xem đó là gì nhé.",
+   "dna cuốn quanh những hạt tròn em nhìn xem đó là gì nhá"
+  ],
+  "khop": 0.92,
+  "toc": 0.95,
+  "giay": 4.34
+ },
+ "v_o2": {
+  "lang": "vi",
+  "text": "Chuỗi hạt cuộn xoắn lại. Em nhìn thước Độ dài bên dưới nhé.",
+  "nghe_lai": [
+   "Chủi hạt cuộn xón lại. Em nhìn thức độ dài bên dưới nhé.",
+   "chuỗi hạt cuộn xoắn lại em nhìn thước độ dài bên dưới nhé"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 6.98
+ },
+ "v_o3": {
+  "lang": "vi",
+  "text": "Sợi tiếp tục cuộn xoắn thành nhiễm sắc thể. Em dõi theo đoạn gene màu vàng nhé.",
+  "nghe_lai": [
+   "Sợi tiếp tục cuộn soán thành nhiễm sắc thề. Em giỏi theo đoạn dên màu vàng nhé.",
+   "sợi tiếp tục cuộn xoắn thành nhiễm sắc thể em dõi theo đoạn gen màu vàng nhá"
+  ],
+  "khop": 0.94,
+  "toc": 0.9,
+  "giay": 5.02
+ },
+ "v_o4": {
+  "lang": "vi",
+  "text": "DNA nhân đôi trước, rồi mới cuộn lại thành nhiễm sắc thể kép. Em đếm số chromatid nhé.",
+  "nghe_lai": [
+   "DNA nhân đôi trước rồi mới cuộn lại thành nhiễm sắc thể kép. Em đếm số chromatid nhé.",
+   "dna nhân đôi trước rồi mới cuộn lại thành nhiễm sắc thể kép em đếm số cromatit nhé"
+  ],
+  "khop": 0.94,
+  "toc": 1.0,
+  "giay": 7.78
+ },
+ "v_r0": {
+  "lang": "vi",
+  "text": "Hai mạch xoắn quanh nhau thành chuỗi xoắn kép.",
+  "nghe_lai": [
+   "2 mạch soán quanh nhau thành chuỗi soán kép.",
+   "hai mạch xoắn quanh nhau thành chuỗi xoắn kép"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.07
+ },
+ "v_r1": {
+  "lang": "vi",
+  "text": "DNA quấn khoảng một phẩy bảy vòng quanh mỗi hạt histone.",
+  "nghe_lai": [
+   "DNA cuốn khoảng 1,7 vòng quanh mỗi hạt Histon.",
+   "na cuốn khoảng một phẩy bảy vòng quanh mỗi hạt histon"
+  ],
+  "khop": 0.48,
+  "toc": 0.95,
+  "giay": 4.03
+ },
+ "v_r2": {
+  "lang": "vi",
+  "text": "Sợi nhiễm sắc ngắn hơn DNA duỗi thẳng rất nhiều.",
+  "nghe_lai": [
+   "Sợ nhiễm sắc ngắn, hơn DNA, rỗi, thẳng rất nhiều.",
+   "sợi nhiễm sắc ngắn hơn dna rũi thẳng rất nhiều"
+  ],
+  "khop": 0.9,
+  "toc": 0.9,
+  "giay": 4.85
+ },
+ "v_r3": {
+  "lang": "vi",
+  "text": "Không. Vẫn là một phân tử DNA dài, được cuộn nhiều lần.",
+  "nghe_lai": [
+   "Không, vẫn là một phân tử DNA dài được cuộn nhiều lần.",
+   "không vẫn là một phân tử dna dài được cuộn nhiều lần"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.88
+ },
+ "v_r4": {
+  "lang": "vi",
+  "text": "Hai. Mỗi chromatid chứa một phân tử DNA.",
+  "nghe_lai": [
+   "2. Mỗi chromatic chứa một phân tử DNA.",
+   "hai mỗi cromatit chứa một phân tử dna"
+  ],
+  "khop": 0.88,
+  "toc": 0.95,
+  "giay": 4.25
+ },
+ "v_h0": {
+  "lang": "vi",
+  "text": "Em đếm mạch xanh ngọc và mạch cam.",
+  "nghe_lai": [
+   "Em đứa mạc xanh ngọt và mạc cam.",
+   "em đếm mạch xanh ngọc và mạch cam"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.26
+ },
+ "v_h1": {
+  "lang": "vi",
+  "text": "Em nhìn xem DNA vòng quanh vật gì.",
+  "nghe_lai": [
+   "Em nhìn xem DNA vòng quay vật gì.",
+   "em nhìn xem dna vòng quanh vật gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.06
+ },
+ "v_h2": {
+  "lang": "vi",
+  "text": "Em nhìn thước Độ dài bên dưới mô hình.",
+  "nghe_lai": [
+   "Em nhìn thước độ dài bên dưới mô hình.",
+   "em nhìn thước độ dài bên dưới mô hình"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.36
+ },
+ "v_h3": {
+  "lang": "vi",
+  "text": "Đoạn gene màu vàng có còn nằm trên một sợi liền không?",
+  "nghe_lai": [
+   "Đoạn diên màu vàng có còn nằm trên một sợi liền không.",
+   "đoạn dên màu vàng có còn nằm trên một sợi liền không"
+  ],
+  "khop": 0.92,
+  "toc": 0.95,
+  "giay": 3.96
+ },
+ "v_h4": {
+  "lang": "vi",
+  "text": "Em đếm số chromatid dính nhau ở tâm động.",
+  "nghe_lai": [
+   "Em đếm số chromatic dính nhau ở tâm động.",
+   "em đếm số cromatit dính nhau ở tâm động"
+  ],
+  "khop": 0.89,
+  "toc": 0.95,
+  "giay": 3.38
+ },
+ "v_exp": {
+  "lang": "vi",
+  "text": "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé.",
+  "nghe_lai": [
+   "Bây giờ em gép thành câu tiếng Anh để giải thích nha.",
+   "bây giờ em ghép thành câu tiếng anh để giải thích nhé"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.27
+ },
+ "v_fin": {
+  "lang": "vi",
+  "text": "DNA quấn quanh các protein histone và cuộn lại nhiều lần. Nhờ vậy, DNA dài được xếp gọn vào một nhiễm sắc thể nhỏ.",
+  "nghe_lai": [
+   "DNA quấn quanh các protein histone và cụn lại nhiều lần. Nhờ vậy, DNA dài được xếp gọn vào một những sắc thể nhỏ.",
+   "dna quấn quanh các protein histon và cuộn lại nhiều lần nhờ vậy dna dài được xếp gọn vào một nhiễm sắc thể nhỏ"
+  ],
+  "khop": 0.96,
+  "toc": 0.98,
+  "giay": 11.86
+ },
+ "v_kp": {
+  "lang": "vi",
+  "text": "Bây giờ, em tự khám phá nhé. Em kéo thanh Duỗi, Cuộn, hoặc bấm các nút.",
+  "nghe_lai": [
+   "Bây giờ em tự khám phá nhé. Em kéo thanh ruỗi, cuộn hoặc bấm các nút.",
+   "bây giờ em tự khám phá nhé em kéo thanh rỗi cuộn hoặc bấm các nút"
+  ],
+  "khop": 0.94,
+  "toc": 1.0,
+  "giay": 6.7
+ },
+ "v_gene": {
+  "lang": "vi",
+  "text": "Đoạn màu vàng là một gene trên phân tử DNA.",
+  "nghe_lai": [
+   "Đoạn màu vàng là một zen trên phân tử DNA.",
+   "đoạn màu vàng là một gen trên phân tử dna"
+  ],
+  "khop": 0.9,
+  "toc": 0.95,
+  "giay": 3.38
+ },
+ "v_copy": {
+  "lang": "vi",
+  "text": "DNA chỉ nhân đôi khi sợi đang duỗi.",
+  "nghe_lai": [
+   "DNA chỉ nhân đôi khi sợi đang rỗi.",
+   "na chỉ nhân đôi khi sợi đang rỗi"
+  ],
+  "khop": 0.75,
+  "toc": 0.95,
+  "giay": 3.1
+ },
+ "v_l0": {
+  "lang": "vi",
+  "text": "DNA duỗi thẳng, gồm hai mạch xoắn kép.",
+  "nghe_lai": [
+   "DRA dũi thẳng gồm 2 mạch són kép.",
+   "dna rũi thẳng gồm hai mạch xoắn kép"
+  ],
+  "khop": 0.88,
+  "toc": 0.95,
+  "giay": 2.86
+ },
+ "v_l1": {
+  "lang": "vi",
+  "text": "DNA quấn quanh các hạt protein histone.",
+  "nghe_lai": [
+   "DNA quấn quanh các hạt protein histone",
+   "biana quấn quanh các hạt protein hyson"
+  ],
+  "khop": 0.71,
+  "toc": 0.95,
+  "giay": 2.4
+ },
+ "v_l2": {
+  "lang": "vi",
+  "text": "Chuỗi hạt cuộn xoắn thành sợi nhiễm sắc.",
+  "nghe_lai": [
+   "Chỗi hạt cuộn soán thành sợi nhiễm sắc.",
+   "chuỗi hạt cuộn xoắn thành sợi nhiễm sắc"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.53
+ },
+ "v_l3": {
+  "lang": "vi",
+  "text": "Sợi nhiễm sắc cuộn xoắn thành nhiễm sắc thể.",
+  "nghe_lai": [
+   "Sợi nhiễm sắc cuộn soán thành nhiễm sắc thể.",
+   "sợi nhiễm sắc cuộn xoắn thành nhiễm sắc thể"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.01
+ },
+ "v_l4": {
+  "lang": "vi",
+  "text": "Nhiễm sắc thể kép gồm hai chromatid chị em.",
+  "nghe_lai": [
+   "Những sắc thể kép gồm 2 chromatic chìa em.",
+   "nhiễm sắc thể kép gồm hai cromatit chị em"
+  ],
+  "khop": 0.89,
+  "toc": 0.95,
+  "giay": 2.95
  }
 }

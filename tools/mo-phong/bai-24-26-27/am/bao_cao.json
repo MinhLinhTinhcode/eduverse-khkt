@@ -1,192 +1,71 @@
 {
- "v_mo1": {
+ "y00": {
   "lang": "vi",
-  "text": "Nải chuối chín toả ra khí ethilin.",
+  "text": "Đó là liên kết đôi.",
   "nghe_lai": [
-   "Này chối chín tỏa ra khí ethylline.",
-   "nải chuối chín tỏa ra khí etine"
+   "Đó là link kết đôi.",
+   "đó là liên kết đôi"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.25
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Ô hát là nhóm đặc trưng của ethylic alcohol.",
+  "nghe_lai": [
+   "Ô hát là nhóm đặc trưng của ethylique alcohol.",
+   "oh là nhóm đặc trưng của etic alo"
+  ],
+  "khop": 1.0,
+  "toc": 1.02,
+  "giay": 3.46
+ },
+ "y11": {
+  "lang": "vi",
+  "text": "Liên kết kém bền trong liên kết đôi bị phá vỡ.",
+  "nghe_lai": [
+   "Liên kết kém bền trong liên kết đôi bị phá vỡ.",
+   "liên kết kém bền trong liên kết đôi bị phá vỡ"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.53
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "Nhóm xê ô ô hát. Một phân tử nước tách ra.",
+  "nghe_lai": [
+   "Nhóm COOH, một phân tử nước tách ra.",
+   "nhóm c o một phân từ nước tách ra"
   ],
   "khop": 1.0,
   "toc": 0.9,
-  "giay": 2.54
+  "giay": 4.75
  },
- "v_mo2": {
+ "y30": {
   "lang": "vi",
-  "text": "Chuối ủ lên men thành ethylic alcohol, rồi thành giấm, có acetic acid.",
+  "text": "Ba phân tử khác nhau ở phần tô vàng.",
   "nghe_lai": [
-   "Chúi u lên men thành ethylix alcohol rồi thành giấm có acetic acid.",
-   "chuối ủ lên men thành etic alo rồi thành giấm có axtic axit"
-  ],
-  "khop": 1.0,
-  "toc": 1.0,
-  "giay": 4.58
- },
- "v_mo3": {
-  "lang": "vi",
-  "text": "Ba chất này đều có hai nguyên tử carbon.",
-  "nghe_lai": [
-   "Ba chất này đều có hai nguyên tử carbon.",
-   "ba chất này đều có hai nguyên tử carbon"
+   "3 phân tử khác nhau ở phần tô vàng",
+   "ba phân tử khác nhau ở phần tô vàng"
   ],
   "khop": 1.0,
   "toc": 0.95,
-  "giay": 3.07
+  "giay": 2.78
  },
- "v_dudoan": {
+ "y40": {
   "lang": "vi",
-  "text": "Giấm và cồn đều có chất gồm hai nguyên tử carbon. Theo em, vì sao chỉ giấm có vị chua?",
+  "text": "Nhóm xê ô ô hát làm acetic acid có tính acid.",
   "nghe_lai": [
-   "Dấm và cồn đều có chất gồm hai nguyên tử, tử carbon theo em vì sao chỉ dấm có vị chua.",
-   "dấm và cồn đều có chất gồm hai nguyên tử cacbon theo em vì sao chỉ giấm có vị chua"
+   "Nhóm COOH làm acetic acid có tính acid.",
+   "nhóm co o làm axtic axit có tính axit"
   ],
   "khop": 1.0,
   "toc": 0.95,
-  "giay": 7.82
+  "giay": 3.26
  },
- "v_qs1": {
-  "lang": "vi",
-  "text": "Đây là phân tử ethilin. Em nhìn chỗ nối giữa hai nguyên tử carbon nhé.",
-  "nghe_lai": [
-   "Đây là phân tử Ethylene. Em nhìn chỗ nối giữa hai nguyên tử Kabul nhá.",
-   "đây là phân tử ilin em nhìn chỗ nối giữa hai nguyên tử cacbon nhá"
-  ],
-  "khop": 0.93,
-  "toc": 0.95,
-  "giay": 7.3
- },
- "v_qs2": {
-  "lang": "vi",
-  "text": "Đây là phản ứng cộng. Nước cộng vào ethilin, nhờ acid và nhiệt độ. Em nhìn nhóm nguyên tử mới xuất hiện nhé.",
-  "nghe_lai": [
-   "Đây là phản ứng cộng. Nước cộng vào ethylene nhờ acid và nhiệt độ. Em nhìn nhóm nguyên từ mới xuất hiện nhé.",
-   "đây là phản ứng cộng nước cộng vào etilin nhờ axit và nhiệt độ em nhìn nhóm nguyên tử mới xuất hiện nhé"
-  ],
-  "khop": 1.0,
-  "toc": 1.0,
-  "giay": 10.34
- },
- "v_qs3": {
-  "lang": "vi",
-  "text": "Đây là lên men giấm. Ethylic alcohol tác dụng với oxygen, nhờ men giấm. Em nhìn đầu bên phải của phân tử nhé.",
-  "nghe_lai": [
-   "Đây là lên man giấm. Ethylik alcohol tác dụng với Oxyzene. Nhờ man giấm. Em nhìn đầu bên phải của phân tử nha.",
-   "đây là lên men dấm etic alo tác dụng với oxy nhờ men dấm em nhìn đầu bên phải của phân tử nhá"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 11.11
- },
- "v_qs4": {
-  "lang": "vi",
-  "text": "Ba phân tử đứng cạnh nhau. Em tìm điểm giống nhau nhé.",
-  "nghe_lai": [
-   "Ba phân tử đứng cạnh nhau, em tìm điểm giống nhau nhé.",
-   "ba phân tử đứng cạnh nhau em tìm điểm giống nhau nhá"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 3.17
- },
- "v_qs5": {
-  "lang": "vi",
-  "text": "Ta cho giấy quỳ tím ẩm vào ba lọ. Em xem giấy nào đổi màu.",
-  "nghe_lai": [
-   "Ta cho dấy quỷ tím ẩm vào 3 lo, em xem dấy nào đổi màu.",
-   "ta cho giấy quỳ tím ẩm vào ba lọ em xem giấy nào đổi màu"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 4.68
- },
- "v_tongket": {
-  "lang": "vi",
-  "text": "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm xê ô ô hát, nên có tính acid.",
-  "nghe_lai": [
-   "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm COOH nên có tính acid.",
-   "cả ba chất đều có hai nguyên tử carbon chỉ axtic axit có nhóm c o nên có tính axit"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 8.95
- },
- "v_giaithich": {
-  "lang": "vi",
-  "text": "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé.",
-  "nghe_lai": [
-   "Bây giờ em ghép thành câu tiếng Anh để giải thích nhé!",
-   "bây giờ em ghép thành câu tiếng anh để giải thích nhá"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 4.22
- },
- "v_ketluan": {
-  "lang": "vi",
-  "text": "Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau.",
-  "nghe_lai": [
-   "Ba chất này đều có hai nguyên tử carbon, cấu tạo phân tử khác nhau, nên tính chất khác nhau.",
-   "ba chất này đều có hai nguyên tử carabon cấu tạo phân tử khác nhau nên tính chất khác nhau"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 7.54
- },
- "v_khampha": {
-  "lang": "vi",
-  "text": "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình.",
-  "nghe_lai": [
-   "Bây giờ em tự khám phá nhé, em kéo thanh chuột hoặc chạm vào mô hình.",
-   "bây giờ em tự khám phá nhé em kéo thanh trượt hoặc chạm vào mô hình"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 6.26
- },
- "v_excellent": {
-  "lang": "vi",
-  "text": "Tuyệt vời!",
-  "nghe_lai": [
-   "Biệt vời!",
-   "tuyệt vời"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 0.7
- },
- "v_welldone": {
-  "lang": "vi",
-  "text": "Giỏi lắm!",
-  "nghe_lai": [
-   "Rồi lắm!",
-   "giỏi lắm"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 0.7
- },
- "v_greatjob": {
-  "lang": "vi",
-  "text": "Làm tốt lắm!",
-  "nghe_lai": [
-   "Lạm tốt lắm",
-   "làm tốt lắm"
-  ],
-  "khop": 1.0,
-  "toc": 0.95,
-  "giay": 0.96
- },
- "v_sai": {
-  "lang": "vi",
-  "text": "Chưa đúng rồi, em nhìn lại mô hình nhé.",
-  "nghe_lai": [
-   "Chưa đúng rồi, em nhìn lại mô hình nhá.",
-   "chưa đúng rồi em nhìn lại mô hình nhá"
-  ],
-  "khop": 0.97,
-  "toc": 0.95,
-  "giay": 2.69
- },
- "h_1": {
+ "h00": {
   "lang": "vi",
   "text": "Em đếm số thanh nối giữa hai quả cầu đen.",
   "nghe_lai": [
@@ -195,42 +74,42 @@
   ],
   "khop": 1.0,
   "toc": 0.95,
-  "giay": 3.29
+  "giay": 3.26
  },
- "h_2": {
+ "h10": {
   "lang": "vi",
   "text": "Em đếm số quả cầu đỏ vừa thêm vào.",
   "nghe_lai": [
-   "Em đếm số quả cầu đỏ vừa thêm vào.",
+   "Em đếm số quả câu đỏ vừa thêm vào.",
    "em đếm số quả cầu đỏ vừa thêm vào"
   ],
   "khop": 1.0,
   "toc": 0.95,
-  "giay": 2.71
+  "giay": 2.52
  },
- "h_3": {
+ "h11": {
   "lang": "vi",
   "text": "Em đếm lại số thanh nối giữa hai carbon.",
   "nghe_lai": [
    "Em đếm lại số thanh nối giữa 2 carbon.",
-   "em đếm lại số thanh nối giữa hai ca bon"
+   "em đếm lại số thanh nối giữa hai cabon"
   ],
-  "khop": 0.97,
-  "toc": 0.95,
-  "giay": 3.55
+  "khop": 0.89,
+  "toc": 0.92,
+  "giay": 3.65
  },
- "h_4": {
+ "h20": {
   "lang": "vi",
   "text": "Em đếm số quả cầu đỏ ở cuối phân tử.",
   "nghe_lai": [
-   "Em đếm số quả cầu đó ở cuối phân tử.",
+   "Em đếm số quả câu đỏ ở cuối phân tự.",
    "em đếm số quả cầu đỏ ở cuối phân tử"
   ],
   "khop": 1.0,
   "toc": 0.95,
-  "giay": 3.55
+  "giay": 3.31
  },
- "h_5": {
+ "h30": {
   "lang": "vi",
   "text": "Ethilin không có quả cầu đỏ nào.",
   "nghe_lai": [
@@ -238,10 +117,10 @@
    "etilin không có quả cầu đỏ nào"
   ],
   "khop": 1.0,
-  "toc": 0.95,
-  "giay": 1.78
+  "toc": 0.9,
+  "giay": 2.02
  },
- "h_6": {
+ "h40": {
   "lang": "vi",
   "text": "Em nhìn lọ nào có giấy màu đỏ.",
   "nghe_lai": [
@@ -250,316 +129,105 @@
   ],
   "khop": 1.0,
   "toc": 0.95,
-  "giay": 2.09
+  "giay": 2.02
  },
- "p_excellent": {
-  "lang": "en",
-  "text": "Excellent!",
+ "q11": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Liên kết đôi còn không?",
   "nghe_lai": [
-   "Excellent."
+   "Câu tiếp theo, liên kết đôi còn không.",
+   "câu tiếp theo liên kết đôi còn không"
   ],
   "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.01
+  "toc": 0.95,
+  "giay": 2.4
  },
- "p_welldone": {
-  "lang": "en",
-  "text": "Well done!",
+ "g0": {
+  "lang": "vi",
+  "text": "Đây là ethilin. Hai nguyên tử carbon nối với nhau bằng liên kết đôi.",
   "nghe_lai": [
-   "Well done."
+   "Đây là ethylien. Hai nguyên tử carbon nối với nhau bằng liên kết đôi.",
+   "đây là etilin hai nguyên tử cacbon nối với nhau bằng liên kết đôi"
   ],
   "khop": 1.0,
-  "toc": 0.9,
-  "giay": 0.96
+  "toc": 0.95,
+  "giay": 6.24
  },
- "p_greatjob": {
-  "lang": "en",
-  "text": "Great job!",
+ "g1": {
+  "lang": "vi",
+  "text": "Thêm nước. Phân tử nước cộng vào ethilin, tạo thành ethylic alcohol, có nhóm ô hát.",
   "nghe_lai": [
-   "Great job!"
+   "Thêm nước. Phân tử nước cộng vào ethylilin tạo thành ethylilic alcohol có nhóm OHAT.",
+   "thêm nước phân tử nước cộng vào etilin tạo thành etic alo có nhóm ô"
   ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.15
+  "khop": 0.93,
+  "toc": 0.92,
+  "giay": 9.62
  },
- "w_goodtry": {
-  "lang": "en",
-  "text": "Good try!",
+ "g2": {
+  "lang": "vi",
+  "text": "Thêm oxygen. Ethylic alcohol tác dụng với oxygen, nhờ men giấm, tạo thành acetic acid và nước.",
   "nghe_lai": [
-   "Good try."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 0.98
- },
- "w_almost": {
-  "lang": "en",
-  "text": "Almost!",
-  "nghe_lai": [
-   "almost"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 0.94
- },
- "e_mo1": {
-  "lang": "en",
-  "text": "Ripe bananas.",
-  "nghe_lai": [
-   "ripe bananas"
-  ],
-  "khop": 1.0,
-  "toc": 1.0,
-  "giay": 1.27
- },
- "e_mo2": {
-  "lang": "en",
-  "text": "Vinegar.",
-  "nghe_lai": [
-   "vinegar"
-  ],
-  "khop": 1.0,
-  "toc": 0.85,
-  "giay": 0.89
- },
- "e_mo3": {
-  "lang": "en",
-  "text": "Two carbon atoms.",
-  "nghe_lai": [
-   "2-carbon atoms"
-  ],
-  "khop": 0.87,
-  "toc": 0.85,
-  "giay": 1.68
- },
- "e_dudoan": {
-  "lang": "en",
-  "text": "What makes vinegar sour?",
-  "nghe_lai": [
-   "What makes vinegar sour?"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.75
- },
- "l_1": {
-  "lang": "en",
-  "text": "Ethylene.",
-  "nghe_lai": [
-   "ethylenes"
+   "Thêm oxigen, ethylix, alcohol tác dụng với oxigen nhờ men giấm, tạo thành acetic acid và nước.",
+   "thêm oxy etic aco tác dụng với oxy nhờ men dấm tạo thành axtic axit và nước"
   ],
   "khop": 0.94,
   "toc": 1.0,
-  "giay": 0.94
+  "giay": 9.07
  },
- "l_2": {
-  "lang": "en",
-  "text": "Add water.",
+ "g3": {
+  "lang": "vi",
+  "text": "Ba phân tử đều có hai nguyên tử carbon, nhưng khác nhau ở nhóm nguyên tử.",
   "nghe_lai": [
-   "Add water."
+   "Ba phân tử đều có hai nguyên tử carbon nhưng khác nhau ở nhóm nguyên tử.",
+   "ba phân tử đều có hai nguyên tử cacbon nhưng khác nhau ở nhóm nguyên tử"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.54
+ },
+ "g4": {
+  "lang": "vi",
+  "text": "Thử quỳ tím. Chỉ giấy trong lọ acetic acid hoá đỏ.",
+  "nghe_lai": [
+   "Thử quỳ tím, chỉ giấy trong lọ Acetic Acid Hóa Đỏ.",
+   "thử quỳ tím chỉ giấy trong lò atic axit hóa đỏ"
+  ],
+  "khop": 0.82,
+  "toc": 0.95,
+  "giay": 4.22
+ },
+ "gx": {
+  "lang": "vi",
+  "text": "Vậy là cấu tạo phân tử khác nhau, nên tính chất của ba chất khác nhau.",
+  "nghe_lai": [
+   "Vậy là cấu tạo phân tử khác nhau nên tính chất của 3 chất khác nhau.",
+   "vậy là cấu tạo phân tử khác nhau nên tính chất của ba chất khác nhau"
   ],
   "khop": 1.0,
   "toc": 0.9,
-  "giay": 1.13
+  "giay": 6.31
  },
- "l_3": {
-  "lang": "en",
-  "text": "Add oxygen.",
+ "dac": {
+  "lang": "vi",
+  "text": "Đây là mô hình đặc. Các nguyên tử nằm sát nhau.",
   "nghe_lai": [
-   "Add oxygen."
+   "Đây là mô hình đặc. Các nguyên tử nằm sát nhau.",
+   "đây là mô hình đặc các nguyên tử nằm sát nhau"
   ],
   "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.3
+  "toc": 0.95,
+  "giay": 3.98
  },
- "l_4": {
-  "lang": "en",
-  "text": "Three molecules.",
+ "rong": {
+  "lang": "vi",
+  "text": "Đây là mô hình rỗng. Em nhìn rõ các liên kết.",
   "nghe_lai": [
-   "of three molecules."
-  ],
-  "khop": 0.91,
-  "toc": 0.85,
-  "giay": 1.51
- },
- "l_5": {
-  "lang": "en",
-  "text": "Litmus test.",
-  "nghe_lai": [
-   "litmus testi"
-  ],
-  "khop": 0.96,
-  "toc": 0.9,
-  "giay": 1.39
- },
- "n_ethanol": {
-  "lang": "en",
-  "text": "Ethylic alcohol.",
-  "nghe_lai": [
-   "as a stylic alcohol."
-  ],
-  "khop": 0.76,
-  "toc": 0.8,
-  "giay": 1.9
- },
- "n_acetic": {
-  "lang": "en",
-  "text": "Acetic acid.",
-  "nghe_lai": [
-   "acetic acid"
+   "Đây là mô hình dũng, em nhìn rõ các liên kết.",
+   "đây là mô hình rỗng em nhìn rõ các liên kết"
   ],
   "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.49
- },
- "b_carbon": {
-  "lang": "en",
-  "text": "Carbon.",
-  "nghe_lai": [
-   "Carbon"
-  ],
-  "khop": 1.0,
-  "toc": 1.0,
-  "giay": 0.77
- },
- "b_hydrogen": {
-  "lang": "en",
-  "text": "Hydrogen.",
-  "nghe_lai": [
-   "Hydrogen"
-  ],
-  "khop": 1.0,
-  "toc": 1.0,
-  "giay": 0.94
- },
- "b_oxygen": {
-  "lang": "en",
-  "text": "Oxygen.",
-  "nghe_lai": [
-   "oxygen"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 0.98
- },
- "b_double": {
-  "lang": "en",
-  "text": "Double bond.",
-  "nghe_lai": [
-   "double bond"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.2
- },
- "b_hydroxyl": {
-  "lang": "en",
-  "text": "Hydroxyl group.",
-  "nghe_lai": [
-   "hydroxyl group"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.58
- },
- "b_carboxyl": {
-  "lang": "en",
-  "text": "Carboxyl group.",
-  "nghe_lai": [
-   "Carboxyl Group"
-  ],
-  "khop": 1.0,
-  "toc": 1.0,
-  "giay": 1.3
- },
- "b_water": {
-  "lang": "en",
-  "text": "Water.",
-  "nghe_lai": [
-   "water"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 0.82
- },
- "b_litmus": {
-  "lang": "en",
-  "text": "Litmus paper.",
-  "nghe_lai": [
-   "litmus paper"
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 1.42
- },
- "r_1": {
-  "lang": "en",
-  "text": "Two bonds join the carbon atoms.",
-  "nghe_lai": [
-   "Two bonds join the carbon atoms."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 2.23
- },
- "r_2": {
-  "lang": "en",
-  "text": "The new group is a hydroxyl group.",
-  "nghe_lai": [
-   "The new group is a hydroxyl group."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 2.38
- },
- "r_3": {
-  "lang": "en",
-  "text": "One bond broke. One bond is left.",
-  "nghe_lai": [
-   "One bond broke, one bond is left."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 2.42
- },
- "r_4": {
-  "lang": "en",
-  "text": "The end is now a carboxyl group.",
-  "nghe_lai": [
-   "The end is now a carboxyl group."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 2.38
- },
- "r_5": {
-  "lang": "en",
-  "text": "Each molecule has two carbon atoms.",
-  "nghe_lai": [
-   "Each molecule has two carbon atoms."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 2.52
- },
- "r_6": {
-  "lang": "en",
-  "text": "The carboxyl group makes it an acid.",
-  "nghe_lai": [
-   "The carboxyl group makes it an acid."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 2.33
- },
- "e_cau": {
-  "lang": "en",
-  "text": "These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently.",
-  "nghe_lai": [
-   "These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently."
-  ],
-  "khop": 1.0,
-  "toc": 0.9,
-  "giay": 7.25
+  "toc": 0.95,
+  "giay": 3.38
  }
 }

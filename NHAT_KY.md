@@ -292,3 +292,15 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật; chưa có người nghe lại giọng đọc; giáo viên Hoá chưa duyệt.
+
+## 27/12/2026 — Bản 2.18 (nhánh mo-phong-mau-cua-co): làm theo mẫu của giáo viên
+
+**Học sinh quyết định**
+- Nhóm gửi video góp ý của giáo viên và ba tệp HTML mẫu; yêu cầu thêm thuyết minh, nút đúng chức năng; chỉ ra lỗi hai nút "Thêm nước", "Thêm oxygen" trong mẫu.
+
+**AI hỗ trợ (Claude)**
+- Nghe lại lời góp ý trong video bằng máy nhận dạng; tái hiện lỗi nút trên tệp gốc (đo tiến trình từng giây) rồi mới sửa.
+- Đưa ba mẫu vào app, thêm bốn mục và thuyết minh cho Bài 42, thu thêm lời đọc, viết kiểm thử `tests/e2e-mo-phong-mau.mjs`.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật; chưa có người nghe lại các câu máy đọc; giáo viên Hoá, Sinh, Vật lí chưa duyệt.

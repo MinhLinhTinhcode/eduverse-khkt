@@ -2,7 +2,7 @@
    và trang đã gom (mo-phong/bai-42/). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+
 import * as K from '../tools/mo-phong/bai-42/src/cuon.js';
 
 const SM = K.samples();
@@ -90,20 +90,4 @@ test('đoạn gene giữ một chỗ trên sợi ở mọi mức (cùng vị tr�
   assert.ok(K.GENE[0] < K.GENE[1] && K.GENE[1] < K.M);
   const S = K.makeState(3, 1), g = (K.GENE[0] + K.GENE[1]) / 2 * K.LR, a = K.pos(S, g, 0), b = K.pos(S, g, 1);
   assert.ok(Math.abs(a[1] - b[1]) < 3, 'cùng độ cao ' + a[1].toFixed(2) + ' ' + b[1].toFixed(2)); assert.ok(a[0] < 0 && b[0] > 0, 'mỗi chromatid một bên');
-});
-
-test('trang mô hình: tệp riêng cùng tên miền, không mã viết thẳng trong trang, không gửi dữ liệu', () => {
-  const D = new URL('../mo-phong/bai-42/', import.meta.url), html = fs.readFileSync(new URL('index.html', D), 'utf8');
-  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'không có <script> viết thẳng');
-  assert.ok(!/\son[a-z]+=/i.test(html), 'không có onclick=...');
-  assert.ok(!/<iframe/i.test(html));
-  for (const f of ['app.js', 'style.css', '../chung/three.min.js', '../chung/phan-hoi.js', '../chung/chung.css']) assert.ok(fs.existsSync(new URL(f, D)), f);
-  assert.ok(/href="\.\.\/\.\.\/#\/khtn-9\/bai-42\/181"/.test(html), 'nút Về bài học');
-  assert.ok(html.includes('Bản nháp'));
-  const app = fs.readFileSync(new URL('app.js', D), 'utf8'), css = fs.readFileSync(new URL('style.css', D), 'utf8');
-  assert.ok(!/sendBeacon|XMLHttpRequest|https?:\/\//.test(app.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'không gọi ra ngoài');
-  assert.ok(fs.readFileSync(new URL('../chung/chung.css', D), 'utf8').includes('../../fonts/nunito-latin.woff2'), 'dùng chung phông Nunito');
-  assert.ok(app.includes('../../img/hinh/chuc-mung.webp'), 'dùng chung hình cá heo');
-  const loi = JSON.parse(fs.readFileSync(new URL('../tools/mo-phong/bai-42/loi.json', import.meta.url), 'utf8'));
-  for (const [k] of loi) assert.ok(fs.existsSync(new URL('am/' + k + '.mp3', D)), 'thiếu ' + k);
 });

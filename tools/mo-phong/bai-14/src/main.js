@@ -1,306 +1,191 @@
-/* Bài học "Từ hòn than đến ngọn đèn / From Coal to Light" — KHTN 9, Bài 14 (dòng điện xoay chiều).
-   Mở đầu → Dự đoán → Quan sát 4 vị trí → Tổng kết → Giải thích → Khám phá. Mỗi màn hình một việc.
-   Ba bậc chữ: .t1 tiếng Anh trọng tâm · .t2 nghĩa tiếng Việt · .t3 ghi chú, phiên âm. Không gửi, không thu thập dữ liệu. */
-import { taoCanh } from './canh.js';
-import { state, N0, N_MAX, N_OBS, wrap, deg } from './vatly.js';
-import PH from './ph.js';
+/* Giữ nguyên hình, màu, lời văn, giọng đọc và trình tự của tệp mẫu do giáo viên gửi; phần sửa thêm ghi ở PHIEN_BAN.md (2.18). */
+import { taiAm, veBai, nho, chua } from '../../chung/mau.js';
+import { ROWS, COLS, W, dong, xuyen } from './vatly.js';
+const THREE=window.THREE,{VOICE,WORDS}=taiAm();
+const $=i=>document.getElementById(i),T=THREE,PI=Math.PI,TAU=2*PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* th: góc giữa pháp tuyến khung và đường sức. th = 0: mặt khung vuông góc với đường sức */
+const S={begun:false,step:0,pred:-1,pos:0,ans:[-1,-1],sum:false,order:[],th:-PI/4,f:.5,play:false,sound:true,cc:true};
+const NL=ROWS.length*COLS.length,HL=1.3;
+/* Từ thông tỉ lệ cos(th); suất điện động e = -dΦ/dt tỉ lệ f·sin(th) */
+const cur=(th=S.th,f=S.f)=>dong(th,f),crosses=y=>xuyen(y,S.th);
+const PARTS=[['coil','coil','khung dây','/kɔɪl/'],['magnet','magnet','nam châm','/ˈmæɡ.nət/'],['lines','magnetic field lines','đường sức từ','/mæɡˌnet.ɪk ˈfiːld laɪnz/'],['rings','slip rings','vành khuyên','/ˈslɪp rɪŋz/'],['brushes','brushes','chổi quét','/ˈbrʌʃ.ɪz/'],['shaft','shaft','trục quay','/ʃɑːft/'],['lamp','lamp','bóng đèn','/læmp/'],['turbine','turbine','tua-bin','/ˈtɜː.baɪn/'],['boiler','boiler','nồi hơi','/ˈbɔɪ.lə/']];
 
-const $ = (s, r = document) => r.querySelector(s);
-const UI = { muted: false, subs: true, reduced: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
-const TAU = Math.PI * 2, D2R = Math.PI / 180;
-const LOI = window.__LOI || {}, AM = window.__AM || [];
-/* tiếng Anh: tệp thu sẵn; tiếng Việt: chỉ có tệp khi nhóm gửi bản thu, chưa có thì hiện phụ đề */
-PH.addAudio(Object.fromEntries(Object.entries(LOI).map(([k, t]) => [k, { url: AM.includes(k) ? 'am/' + k + '.mp3' : null, text: t }])));
-PH.addAudio(Object.fromEntries(Object.entries(window.__LOI_CHUNG || {}).map(([k, t]) => [k, { url: '../chung/am/' + k + '.mp3', text: t }])));
-const say = PH.say, stopAudio = PH.stop, SFX = PH.SFX;
+/* ---------- Giọng đọc ---------- */
+const au=new Audio();let queue=[],after=null,tm=0;
+let dangDoc=false;function next(){clearTimeout(tm);const k=queue.shift();dangDoc=!!k;if(!k){$('sub').hidden=true;const f=after;after=null;f&&f();return}
+ $('subt').textContent=WORDS[k];$('sub').hidden=!S.cc||!!intro||/^(w_|e_|v_|fin|kp)/.test(k);
+ const wait=()=>{tm=setTimeout(next,1200+WORDS[k].length*45)};if(!S.sound){wait();return}if(!VOICE[k]){wait();return}
+ au.src=VOICE[k];au.play().catch(e=>{if(e.name!=='AbortError')wait()})}
+au.onended=()=>{tm=setTimeout(next,180)};
+function hush(){dangDoc=false;clearTimeout(tm);au.pause();queue=[];after=null;$('sub').hidden=true}
+function say(l,f){hush();queue=[...l];after=f||null;next()}
 
-/* ---------- cảnh 3D ---------- */
-const host = $('#view');
-let C;
-try { C = taoCanh(host, { reduced: UI.reduced }); }
-catch (e) { host.innerHTML = '<p class="nogl t2">Máy này không mở được đồ hoạ 3D (WebGL). Hãy thử Chrome hoặc Edge mới.</p>'; throw e; }
+/* ---------- Vật liệu, ánh sáng ---------- */
+let R;try{R=new T.WebGLRenderer({canvas:$('cv'),alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){$('start').querySelector('p').textContent='Trình duyệt này chưa bật đồ hoạ 3D. Em mở bằng Chrome, Edge hoặc Safari bản mới nhé.';$('begin').hidden=true;throw e}
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,80);
+{const p=new T.PMREMGenerator(R);sc.environment=p.fromScene(new T.RoomEnvironment(),.04).texture;sc.environmentIntensity=.55;p.dispose()}
+sc.add(new T.HemisphereLight(0xbfe6ee,0x7a5a48,.7));
+const sun=new T.DirectionalLight(0xffd9b0,2.6);sun.position.set(-4.5,7.5,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:22});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=5;sc.add(sun);
+const mat=(c,r=.45,m=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o}),gloss=c=>new T.MeshPhysicalMaterial({color:c,roughness:.32,clearcoat:.7,clearcoatRoughness:.18});
+const M={N:gloss(0xd22b26),S:gloss(0x1f5fd0),coil:mat(0xe08a4c,.24,.85),rings:mat(0xf0c566,.2,.9),brushes:mat(0x2f383c,.6,.2),shaft:mat(0xd3dde0,.22,.9),wood:mat(0x9a5b33,.55),handle:gloss(0xf2641f),steel:mat(0x9fb0b6,.3,.85),iron:mat(0x55656b,.42,.7),blade:mat(0xc9d6da,.25,.9,{side:T.DoubleSide}),boiler:mat(0xb8663c,.3,.8),base:mat(0xa9c3c4,.75),rim:mat(0x2a6673,.5,.1),coal:mat(0x14181a,.5,.1,{flatShading:true}),ember:mat(0x3a1408,.7,0,{flatShading:true,emissive:0xff4a10,emissiveIntensity:1.6}),wireA:mat(0xd8372f,.4),wireB:mat(0x26343a,.4)};
+const glass=new T.MeshPhysicalMaterial({color:0xfff6e4,transparent:true,opacity:.26,roughness:.05,clearcoat:1,emissive:0xffa53a,emissiveIntensity:0,depthWrite:false});
+const PM={magnet:[M.N,M.S],coil:[M.coil],rings:[M.rings],brushes:[M.brushes],shaft:[M.shaft],lamp:[],turbine:[M.blade],boiler:[M.boiler]};
+const picks=[],anchor={coil:[0,1.25,0],magnet:[-2,1.3,0],lines:[0,.6,.85],rings:[0,.3,2.1],brushes:[.45,.1,2.1],shaft:[0,.06,1.55],lamp:[2.3,-.35,2.6],turbine:[0,1.05,-2.75],boiler:[-2.9,1.4,-3.4]};
+const add=(g,geo,m,p,part,sh=1)=>{const x=new T.Mesh(geo,m);if(p)x.position.set(...p);if(sh){x.castShadow=true;x.receiveShadow=true}g.add(x);if(part){x.userData.part=part;picks.push(x)}return x};
+const V3=a=>new T.Vector3(...a),up=new T.Vector3(0,1,0);
+const rod=(g,a,b,r,m,part)=>{const A=V3(a),B=V3(b),d=B.clone().sub(A),x=add(g,new T.CylinderGeometry(r,r,d.length(),28),m,null,part);x.position.copy(A).add(B).multiplyScalar(.5);x.quaternion.setFromUnitVectors(up,d.normalize());return x};
+/* đường gấp khúc bo góc -> ống tròn liền */
+const bend=(p,r)=>{const P=p.map(V3),o=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1].clone().sub(P[i]),b=P[i+1].clone().sub(P[i]),k=Math.min(r,a.length()*.48,b.length()*.48);const q=new T.QuadraticBezierCurve3(P[i].clone().addScaledVector(a.normalize(),k),P[i],P[i].clone().addScaledVector(b.normalize(),k));o.push(...q.getPoints(7))}o.push(P[P.length-1]);return new T.CatmullRomCurve3(o,false,'centripetal')};
+const pipe=(g,c,r,m,part,n=200)=>add(g,new T.TubeGeometry(c,n,r,14),m,null,part);
 
-/* ---------- trạng thái máy: MỘT góc quay θ và tốc độ n (vòng/giây) ----------
-   run: quay đều · freeze: dừng hình (khoảnh khắc khung đang quay đều, dòng điện tính theo n) · goto: quay tới góc rồi dừng hình
-   stop: khung đứng yên thật (n = 0, không có dòng điện) · drag: học sinh kéo tay quay */
-const M = { theta: 0.35, n: N0, mode: 'run', goto: null, drag: null, hist: [], t: 0 };
-function S() {
-  if (M.mode === 'stop') return state(M.theta, 0);
-  if (M.mode === 'drag') return state(M.theta, M.drag ? M.drag.n : 0);
-  return state(M.theta, M.n);
+/* ---------- Dựng mô hình ---------- */
+const base=add(sc,new T.CylinderGeometry(5.3,5.3,.22,96),M.base,[0,-2.03,-.7]);base.castShadow=false;add(sc,new T.CylinderGeometry(5.42,5.2,.3,96),M.rim,[0,-2.14,-.7]).castShadow=false;
+for(const [m,x] of [[M.N,-2],[M.S,2]]){add(sc,new T.RoundedBoxGeometry(.95,2.5,2.6,6,.16),m,[x,0,0],'magnet');add(sc,new T.RoundedBoxGeometry(.8,.5,1.7,4,.08),M.iron,[x,-1.42,0])}
+add(sc,new T.RoundedBoxGeometry(4.8,.26,1.7,4,.08),M.iron,[0,-1.78,0]);
+const letters=()=>{for(const [t,x] of [['N',-2],['S',2]]){const c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d');k.fillStyle='#fff';k.font='900 200px Nunito,sans-serif';k.textAlign='center';k.textBaseline='middle';k.fillText(t,128,140);const x2=new T.CanvasTexture(c);x2.colorSpace=T.SRGBColorSpace;x2.anisotropy=4;const m=new T.MeshBasicMaterial({map:x2,transparent:true,toneMapped:false});add(sc,new T.PlaneGeometry(.74,.74),m,[x,.5,1.306],null,0)}};
+const rot=new T.Group();sc.add(rot);
+rod(rot,[0,0,-3.2],[0,0,3.05],.06,M.shaft,'shaft');
+const LOOP=bend([[0,-.13,2.3],[0,-.13,HL],[0,-W,HL],[0,-W,-HL],[0,W,-HL],[0,W,HL],[0,.13,HL],[0,.13,1.85]],.2);
+pipe(rot,LOOP,.062,M.coil,'coil',320);
+const face=add(rot,new T.PlaneGeometry(2*HL,2*W),new T.MeshBasicMaterial({color:0xffc59a,transparent:true,opacity:.17,side:T.DoubleSide,depthWrite:false}),null,'coil',0);face.rotation.y=PI/2;
+for(const z of [1.85,2.3]){add(rot,new T.TorusGeometry(.25,.07,18,60),M.rings,[0,0,z],'rings');const d=add(rot,new T.CylinderGeometry(.22,.22,.1,40),M.wood,[0,0,z],'rings');d.rotation.x=PI/2}
+rod(rot,[0,0,3.05],[0,.74,3.05],.055,M.shaft,'crank');add(rot,new T.SphereGeometry(.09,20,16),M.shaft,[0,0,3.05]);const kn=add(rot,new T.CylinderGeometry(.11,.13,.42,28),M.handle,[0,.74,3.27],'crank');kn.rotation.x=PI/2;
+const hit=add(rot,new T.SphereGeometry(.45,8,6),new T.MeshBasicMaterial({visible:false}),[0,.74,3.2],'crank',0);
+/* tua-bin: 18 cánh cong */
+{const s=add(rot,new T.SphereGeometry(.27,28,20),M.iron,[0,0,-2.75],'turbine');s.scale.z=.8;add(rot,new T.TorusGeometry(1.02,.045,14,72),M.steel,[0,0,-2.75],'turbine');
+for(let i=0;i<18;i++){const g=new T.PlaneGeometry(.3,.78,6,6),p=g.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j)+.39,a=.95-.45*y;p.setXYZ(j,x*Math.cos(a),y+.24,x*Math.sin(a)+x*x*1.3)}g.computeVertexNormals();const b=add(rot,g,M.blade,[0,0,-2.75],'turbine');b.rotation.z=i*TAU/18}}
+/* chổi quét, dây, đèn */
+const EA=new T.CatmullRomCurve3([[.45,0,1.85],[.95,-.05,1.9],[1.2,-.9,2.15],[1.35,-1.72,2.4],[1.75,-1.88,2.55],[2.12,-1.72,2.55]].map(V3)),EB=new T.CatmullRomCurve3([[2.42,-1.72,2.75],[2.1,-1.88,3],[1.35,-1.84,3],[.98,-1.4,2.8],[.85,-.5,2.5],[.45,0,2.3]].map(V3));
+for(const z of [1.85,2.3]){add(sc,new T.RoundedBoxGeometry(.24,.17,.14,4,.03),M.brushes,[.42,0,z],'brushes');rod(sc,[.56,-1.9,z],[.56,-.02,z],.028,M.iron)}
+pipe(sc,EA,.035,M.wireA);pipe(sc,EB,.035,M.wireB);
+const LX=2.3,LZ=2.6,lamp=new T.Group();lamp.position.set(LX,-1.92,LZ);sc.add(lamp);
+add(lamp,new T.LatheGeometry([[0,0],[.5,0],[.52,.05],[.5,.14],[.3,.2],[0,.2]].map(a=>new T.Vector2(...a)),48),M.wood,null,'lamp');
+add(lamp,new T.CylinderGeometry(.165,.18,.32,32),M.rings,[0,.35,0],'lamp');for(let i=0;i<4;i++)add(lamp,new T.TorusGeometry(.175,.022,10,36),M.rings,[0,.27+i*.07,0]).rotation.x=PI/2;
+const bg=new T.LatheGeometry([[.15,.5],[.17,.6],[.25,.74],[.37,.9],[.43,1.08],[.4,1.26],[.29,1.41],[.14,1.49],[0,1.51]].map(a=>new T.Vector2(...a)),56);add(lamp,bg,glass,null,'lamp',0);
+const fil=new T.MeshBasicMaterial({color:0x5b4030,toneMapped:false}),fp=[];for(let i=0;i<=60;i++){const u=i/60;fp.push(new T.Vector3((u-.5)*.3,1.08+.03*Math.sin(u*TAU*7),.03*Math.cos(u*TAU*7)))}
+add(lamp,new T.TubeGeometry(new T.CatmullRomCurve3(fp),160,.01,6),fil,null,null,0);for(const s of [-1,1])rod(lamp,[s*.05,.5,0],[s*.15,1.08,0],.01,M.steel);
+const tex=(a,b,c)=>{const e=document.createElement('canvas');e.width=e.height=128;const k=e.getContext('2d'),g=k.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,a);g.addColorStop(.35,b);g.addColorStop(1,c);k.fillStyle=g;k.fillRect(0,0,128,128);return new T.CanvasTexture(e)};
+const spr=(map,add_)=>{const s=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false,...(add_?{blending:T.AdditiveBlending}:{})}));sc.add(s);return s};
+const halo=spr(tex('rgba(255,226,160,.95)','rgba(255,170,70,.4)','rgba(255,130,30,0)'),1);halo.position.set(LX,-.84,LZ);
+const bulb=new T.PointLight(0xffa850,0,5,1.5);bulb.position.set(LX-.1,-.75,LZ+.3);sc.add(bulb);
+/* nồi hơi, than, lửa */
+const BX=-2.9,BZ=-3.4,bo=new T.Group();bo.position.set(BX,0,BZ);sc.add(bo);
+add(bo,new T.LatheGeometry([[0,-.78],[.5,-.76],[.74,-.62],[.8,-.4],[.8,.7],[.72,1],[.5,1.24],[.2,1.36],[0,1.38]].map(a=>new T.Vector2(...a)),64),M.boiler,null,'boiler');
+for(const y of [-.45,.72]){add(bo,new T.TorusGeometry(.81,.035,12,64),M.rings,[0,y,0]).rotation.x=PI/2;for(let i=0;i<20;i++){const a=i*TAU/20;add(bo,new T.SphereGeometry(.028,8,6),M.rings,[.83*Math.cos(a),y+.09,.83*Math.sin(a)],null,0)}}
+{const g=new T.Group();g.rotation.y=.15;bo.add(g);const d=add(g,new T.CylinderGeometry(.2,.2,.07,36),M.rings,[0,.25,.82]);d.rotation.x=PI/2;add(g,new T.CircleGeometry(.165,36),mat(0xffffff,.5),[0,.25,.862],null,0);const n=add(g,new T.PlaneGeometry(.022,.14),mat(0xc22a1a,.5),[.03,.29,.868],null,0);n.rotation.z=-.7}
+for(let i=0;i<4;i++){const a=i*TAU/4+.78;rod(bo,[.62*Math.cos(a),-1.92,.62*Math.sin(a)],[.62*Math.cos(a),-.6,.62*Math.sin(a)],.05,M.iron)}
+const STP=bend([[BX,1.3,BZ],[BX,2,BZ],[-.62,2,-3.2],[-.62,1.15,-3.2]],.35);pipe(sc,STP,.115,M.steel);add(sc,new T.CylinderGeometry(.12,.17,.2,28),M.steel,[-.62,1.12,-3.2]);
+const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);
+for(let i=0;i<64;i++){const a=rnd()*TAU,r=Math.sqrt(rnd())*1.12,h=Math.max(0,.85-r)*.42,x=add(sc,new T.IcosahedronGeometry(.11+rnd()*.12,0),r<.62&&i%2?M.ember:M.coal,[BX+Math.cos(a)*r,-1.83+h,BZ+Math.sin(a)*r]);x.rotation.set(rnd()*3,rnd()*3,0);x.scale.y=.8}
+const fire=new T.PointLight(0xff6a1f,9,4.5,1.5);fire.position.set(BX+.2,-1.05,BZ+1);sc.add(fire);
+const tf=tex('rgba(255,236,170,.9)','rgba(255,130,30,.55)','rgba(230,50,0,0)'),ts=tex('rgba(255,255,255,.75)','rgba(255,255,255,.3)','rgba(255,255,255,0)');
+const FL=[...Array(20)].map((_,i)=>({s:spr(tf,1),a:rnd()*TAU,r:rnd()*.42,p:i/20})),SM=[...Array(20)].map((_,i)=>({s:spr(ts),a:rnd()*TAU,p:i/20}));
+/* đường sức, điểm xuyên, hạt dòng điện */
+const inst=(g,geo,m,n)=>{const x=new T.InstancedMesh(geo,m,n);x.frustumCulled=false;g.add(x);return x},mx=new T.Matrix4(),v=new T.Vector3(),v2=new T.Vector3(),s3=new T.Vector3(),qx=new T.Quaternion().setFromUnitVectors(up,new T.Vector3(1,0,0)),q0=new T.Quaternion();
+const LN=[];for(const y of ROWS)for(const z of COLS)LN.push([y,z]);const flat=()=>new T.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+const lines=inst(sc,new T.CylinderGeometry(1,1,3.05,8),flat(),NL),heads=inst(sc,new T.ConeGeometry(1,2.6,16),flat(),NL),dots=inst(sc,new T.SphereGeometry(1,16,12),flat(),NL);
+add(sc,new T.BoxGeometry(2.9,2.3,2.2),new T.MeshBasicMaterial({visible:false}),null,'lines',0);
+const track=(c,n)=>{const P=c.getSpacedPoints(400),L=c.getLength();return{n,L,at(u,o){u=((u%1)+1)%1*400;const i=Math.floor(u);return o.lerpVectors(P[i],P[i+1]||P[400],u-i)}}},gold=new T.MeshBasicMaterial({color:0xffe45c,toneMapped:false}),qs=new T.SphereGeometry(.078,14,10);
+const FLOW=[[rot,LOOP,16],[sc,EA,6],[sc,EB,6]].map(([g,c,n])=>[inst(g,qs,gold,n),track(c,n)]);
+const cHot=new T.Color(0xff8436),cCold=new T.Color(0xd3f4f7),cDim=new T.Color(0x5fa9b5),cc=new T.Color();const mixL=LN.map(()=>0);let selPart=null;
+function pose(time,dt){
+ rot.rotation.z=S.th;const tan=Math.tan(S.th),show=S.step>0&&!intro,k=1-Math.exp(-dt*14);
+ LN.forEach(([y,z],i)=>{const on=show&&crosses(y);mixL[i]+=((on?1:0)-mixL[i])*k;const m=mixL[i],r=(.011+.012*m)*(selPart==='lines'?1.8:1);
+  lines.setMatrixAt(i,mx.compose(v.set(0,y,z),qx,s3.set(r,1,r)));heads.setMatrixAt(i,mx.compose(v.set(-1.2,y,z),qx,s3.set(.042+.02*m,.075,.042+.02*m)));cc.copy(show?cDim:cCold).lerp(cHot,m);lines.setColorAt(i,cc);heads.setColorAt(i,cc);
+  dots.setMatrixAt(i,mx.compose(v.set(on?-y*tan:0,y,z),q0,s3.setScalar(on?.062:0)))});
+ for(const o of [lines,heads,dots])o.instanceMatrix.needsUpdate=true;lines.instanceColor.needsUpdate=heads.instanceColor.needsUpdate=true;
+ /* điện lượng dịch chuyển tỉ lệ -cos(th) nên hạt chạy tới rồi chạy lui */
+ for(const [o,t] of FLOW){for(let i=0;i<t.n;i++)o.setMatrixAt(i,mx.compose(t.at((i+.5)/t.n-.6*Math.cos(S.th)/t.L,v),q0,s3.setScalar(1)));o.instanceMatrix.needsUpdate=true;o.visible=S.step>0||!!intro}
+ const i=S.step===0&&!intro?0:Math.abs(cur()),b=i<.008?0:Math.pow(i,.6);glass.emissiveIntensity=b*1.5;glass.opacity=.26+b*.45;fil.color.setRGB(.36+b*.64,.25+b*.65,.19+b*.45);halo.scale.setScalar(.8+b*2.6);halo.material.opacity=b;bulb.intensity=b*9;
+ for(const o of FL){const u=(o.p+time*.85)%1,s=Math.sin(u*PI);o.s.position.set(BX+Math.cos(o.a)*o.r*(1-u*.6),-1.65+u*.95,BZ+Math.sin(o.a)*o.r*(1-u*.6));o.s.scale.set(.34*s+.12,.62*s+.12,1);o.s.material.opacity=s*.8}
+ for(const o of SM){const u=(o.p+time*.55)%1;o.s.position.set(-.62+u*.25+Math.cos(o.a)*u*.25,1-u*2.1,-3.15+u*.5+Math.sin(o.a)*u*.2);o.s.scale.setScalar(.2+u*.6);o.s.material.opacity=(1-u)*.6*Math.min(1,u*8)}
+ fire.intensity=9+1.6*Math.sin(time*9)+1.1*Math.sin(time*23);
 }
-window.__gen = { M, S, state, deg };
-function gotoAngle(targetDeg, done) {
-  const t = wrap(targetDeg * D2R); let d = wrap(t - wrap(M.theta)); if (d < 0.6) d += TAU;
-  const dur = UI.reduced ? 0.01 : Math.max(1.2, d / (TAU * M.n) * 0.75);
-  M.goto = { from: M.theta, d, t: 0, dur, done }; M.mode = 'goto';
-}
-function freezeLabel(on, text) { const f = $('#freeze'); f.hidden = !on; if (on) f.textContent = text || '⏸ Dừng hình: khoảnh khắc khung đang quay đều'; }
+/* ---------- Góc nhìn: chuyển mềm ---------- */
+const HOME={az:.5,el:.33,d:12.2,x:.2,y:-.35,z:.35},C={...HOME},G={...HOME};let intro=null,tween=null,dirty=true,last=0,clock=0,slow=0,frames=0,ratio=Math.min(devicePixelRatio||1,2);
+const place=()=>{const d=C.d*Math.max(1,1.2/cam.aspect);cam.position.set(C.x+d*Math.sin(C.az)*Math.cos(C.el),C.y+d*Math.sin(C.el),C.z+d*Math.cos(C.az)*Math.cos(C.el));cam.lookAt(C.x,C.y,C.z)};
+function size(){const b=$('stage').getBoundingClientRect();if(!b.width||!b.height)return;const ch=chua(),low=($('low').hidden?0:$('graph').hidden?0:$('graph').offsetHeight)+ch.day,vh=b.height-low-ch.dinh;R.setPixelRatio(ratio);R.setSize(b.width,b.height,false);cam.aspect=b.width/vh;cam.setViewOffset(b.width,vh,0,-ch.dinh,b.width,b.height);cam.updateProjectionMatrix();graph(true);dirty=true}
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+const zoom=k=>{G.d=Math.min(19,Math.max(5,G.d*k));dirty=true},orbit=(x,y)=>{G.az-=x;G.el=Math.min(1.45,Math.max(-.08,G.el+y));dirty=true};
+$('home').onclick=()=>{Object.assign(G,HOME);name(null)};
+$('cv').addEventListener('wheel',e=>{e.preventDefault();if(!intro)zoom(Math.exp(e.deltaY*.0011))},{passive:false});
+$('cv').addEventListener('keydown',e=>{const k={ArrowLeft:[.18,0],ArrowRight:[-.18,0],ArrowUp:[0,.14],ArrowDown:[0,-.14]}[e.key];if(k){orbit(...k);e.preventDefault()}else if(e.key==='+'||e.key==='=')zoom(.85);else if(e.key==='-')zoom(1.18)});
+const ray=new T.Raycaster(),pt=new T.Vector2(),pts=new Map(),plane=new T.Plane(new T.Vector3(0,0,1),-3.2);let drag=null;
+const aim=e=>{const b=$('cv').getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(pt,cam)},ang=()=>ray.ray.intersectPlane(plane,v)?Math.atan2(v.y,v.x):null;
+$('cv').addEventListener('pointerdown',e=>{if(intro||!S.begun)return;$('cv').setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);aim(e);const h=ray.intersectObjects(picks,false),cr=S.step>0&&!tween&&ray.intersectObject(hit,false).length>0;drag={moved:0,cr,a:cr?ang():0,hit:h.find(o=>o.object.userData.part!=='lines')||h[0]};if(cr)setPlay(false)});
+$('cv').addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1],gap=()=>{const q=[...pts.values()];return Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])};
+ if(pts.size===2){const a=gap();pts.set(e.pointerId,[e.clientX,e.clientY]);const b=gap();if(b>20)zoom(a/b);drag.moved=99;return}
+ pts.set(e.pointerId,[e.clientX,e.clientY]);drag.moved+=Math.abs(dx)+Math.abs(dy);if(drag.cr){aim(e);const a=ang();if(a!==null){S.th+=Math.atan2(Math.sin(a-drag.a),Math.cos(a-drag.a));drag.a=a;dirty=true}}else orbit(dx*.008,dy*.006)});
+const end=e=>{if(!drag)return;if(e.type==='pointerup'&&pts.size===1){if(drag.moved<7){const p=drag.hit&&drag.hit.object.userData.part;name(PARTS.findIndex(x=>x[0]===p))}else if(drag.cr&&S.step===1&&!S.sum)turn(S.pos*PI/2,.7);else if(drag.cr&&S.step===3)noiGoc()}pts.delete(e.pointerId);if(!pts.size)drag=null};
+$('cv').addEventListener('pointerup',end);$('cv').addEventListener('pointercancel',end);
+/* tên bộ phận nổi ngay trên mô hình */
+let ni=-1;function name(i){for(const k in PM)for(const m of PM[k]){m.emissive.set(0);m.emissiveIntensity=0}
+ if(i===null||i<0){selPart=null;$('lab').hidden=true;dirty=true;return}ni=i;const p=PARTS[i];selPart=p[0];for(const m of PM[p[0]]||[]){m.emissive.set(0xff7a2a);m.emissiveIntensity=p[0]==='magnet'?.1:.4}
+ $('lE').textContent=p[1];$('lV').textContent=p[2];$('lI').textContent=p[3];$('lab').hidden=false;say(['w_'+p[0]]);dirty=true}
+$('names').onclick=()=>name((ni+1)%PARTS.length);
+function label(){if(!selPart)return;const l=$('lab'),b=$('stage').getBoundingClientRect();v2.set(...anchor[selPart]);if(selPart==='coil')v2.applyAxisAngle(new T.Vector3(0,0,1),S.th);v2.project(cam);const X=(v2.x+1)/2*b.width,Y=(1-v2.y)/2*b.height,w=l.offsetWidth,h=l.offsetHeight,x=Math.min(b.width-w-8,Math.max(8,X-w/2)),y=Math.max(nho()?130:66,Y-h-14);l.style.transform='translate('+x+'px,'+y+'px)';l.style.setProperty('--tip',Math.min(w-20,Math.max(20,X-x))+'px')}
 
-/* ---------- đồ thị i–t và số liệu (đều lấy từ cùng một trạng thái) ---------- */
-const gc = $('#graph'), gx = gc.getContext('2d');
-function drawGraph(st) {
-  const r = window.devicePixelRatio || 1, w = gc.clientWidth, h = gc.clientHeight; if (!w) return;
-  if (gc.width !== Math.round(w * r)) { gc.width = Math.round(w * r); gc.height = Math.round(h * r); }
-  gx.setTransform(r, 0, 0, r, 0, 0); gx.clearRect(0, 0, w, h);
-  const mid = h / 2, A = (h / 2 - 6) / st.imax, WIN = 5;
-  gx.strokeStyle = '#d9dee5'; gx.lineWidth = 1; gx.beginPath(); gx.moveTo(26, mid); gx.lineTo(w - 4, mid); gx.stroke();
-  gx.fillStyle = '#8a94a0'; gx.font = '12px Nunito, sans-serif'; gx.fillText('i', 8, 14); gx.fillText('0', 12, mid + 4); gx.fillText('t', w - 12, mid - 6);
-  const H = M.hist, tn = M.t;
-  if (H.length) {
-    gx.strokeStyle = '#0b63c5'; gx.lineWidth = 2.2; gx.beginPath(); let first = true;
-    for (const p of H) { if (tn - p[0] > WIN) continue; const x = 26 + (1 - (tn - p[0]) / WIN) * (w - 34), y = mid - p[1] * A; if (first) { gx.moveTo(x, y); first = false; } else gx.lineTo(x, y); }
-    gx.stroke();
-  }
-  const y = mid - st.i * A; gx.fillStyle = '#f47c20'; gx.beginPath(); gx.arc(w - 8, y, 5.5, 0, TAU); gx.fill();
-}
-function meters(st) {
-  $('#m-lines').textContent = st.count; $('#m-deg').textContent = st.deg + '°';
-  $('#m-bulb').style.setProperty('--b', C.lampBright.toFixed(3));
-  $('#m-f').textContent = M.mode === 'stop' ? '0' : st.f.toFixed(1).replace('.', ',');
-  drawGraph(st);
-}
+/* ---------- Đồ thị: đường cong vẽ một lần, chỉ chấm vàng di chuyển ---------- */
+let gd=null;function graph(re){const g=$('gr'),w=g.clientWidth,h=g.clientHeight;if(!w||$('low').hidden)return;
+ if(re||!gd){const l=26,r=w-26,m=h/2,A=h/2-9,X=t=>l+(r-l)*t/4,Y=i=>m-A*i;let d='';for(let k=0;k<=240;k++)d+=(k?'L':'M')+X(k/60).toFixed(1)+' '+Y(cur(TAU*S.f*k/60)).toFixed(1);
+  g.innerHTML='<path d="M'+l+' '+m+'H'+(r+4)+'M'+l+' 2V'+(h-2)+'" stroke="#6f939c" stroke-width="1.5"/><text x="6" y="16" font-size="17" font-weight="800" fill="#fff">i</text><text x="'+(r+10)+'" y="'+(m+5)+'" font-size="17" font-weight="800" fill="#fff">t</text><path d="'+d+'" fill="none" stroke="#ff9550" stroke-width="3.5" stroke-linejoin="round"/><line id="gl" stroke="#ffe45c" stroke-width="2"/><circle id="gc" r="8" fill="#ffe45c"/>';gd={X,Y,m}}
+ const n=4*S.f,t=(((S.th/TAU)%n)+n)%n/S.f,x=gd.X(t),y=gd.Y(cur()),c=$('gc'),q=$('gl');c.setAttribute('cx',x);c.setAttribute('cy',y);q.setAttribute('x1',x);q.setAttribute('x2',x);q.setAttribute('y1',gd.m);q.setAttribute('y2',y)}
+let lastN=-1;function hud(){const n=ROWS.filter(crosses).length*3;if(n!==lastN){lastN=n;$('cnt').innerHTML='<b>'+n+'</b>đường sức'}const a=$('ang');if(a&&S.play)a.value=Math.round(((S.th%TAU)+TAU)%TAU*180/PI)}
 
-/* ---------- vòng lặp ---------- */
-let last = performance.now(), fpsA = 0, fpsN = 0;
-function loop(now) {
-  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
-  if (M.mode === 'run') { M.theta += TAU * M.n * dt; M.t += dt; }
-  else if (M.mode === 'goto') {
-    const g = M.goto; g.t += dt; const u = Math.min(1, g.t / g.dur), e = 1 - Math.pow(1 - u, 3);
-    M.theta = g.from + g.d * e; M.t += dt;
-    if (u >= 1) { M.mode = 'freeze'; M.theta = g.from + g.d; const f = g.done; M.goto = null; if (f) f(); }
-  } else if (M.mode === 'drag') { M.t += dt; if (M.drag) M.drag.n *= Math.exp(-dt * 4); }
-  const st = S();
-  if (M.mode !== 'freeze') { M.hist.push([M.t, st.i]); while (M.hist.length && M.t - M.hist[0][0] > 6) M.hist.shift(); }
-  C.stepFly(dt);
-  C.update(st, dt, M.mode === 'run' || M.mode === 'drag' || M.mode === 'goto');
-  meters(st); placeLabel();
-  fpsA += dt; fpsN++;
-  if (fpsA > 2) { const f = fpsN / fpsA; window.__fps = f; fpsA = 0; fpsN = 0; if (f < 30 && C.quality > 0) C.setQuality(C.quality - 1); }
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
+/* ---------- Chuyển động ---------- */
+function setPlay(p){S.play=p;const b=$('play');if(b){b.textContent=p?'Dừng':'Quay';b.setAttribute('aria-pressed',p)}dirty=true}
+function turn(a,dur,f){let to=a;while(to<S.th-1e-3)to+=TAU;if(to-S.th>PI*1.5)to-=TAU;setPlay(false);if(calm){S.th=to;dirty=true;f&&f();return}tween={a:S.th,b:to,t:0,d:dur,f}}
+function loop(ms){requestAnimationFrame(loop);const raw=(ms-last)/1000||0,dt=Math.min(.05,raw);last=ms;let mov=false;
+ for(const k in C){const d=G[k]-C[k];if(Math.abs(d)>.0004){C[k]+=d*(1-Math.exp(-dt*(intro?2.6:9)));mov=true}else C[k]=G[k]}
+ if(intro){S.th+=dt*TAU*.4;mov=true}else if(tween){tween.t+=Math.min(.25,raw)/tween.d;const u=Math.min(1,tween.t),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;S.th=tween.a+(tween.b-tween.a)*e;mov=true;if(u>=1){const f=tween.f;tween=null;f&&f()}}else if(S.play||!S.begun&&!calm){S.th+=dt*TAU*(S.begun?S.f:.2);mov=true}
+ const live=intro||tween||S.play||!S.begun;if(live&&!calm)clock+=dt;
+ if(!mov&&!dirty&&!mixL.some((m,i)=>Math.abs(m-(S.step>0&&!intro&&crosses(LN[i][0])?1:0))>.01))return;dirty=false;
+ /* máy yếu: giảm độ nét rồi tắt bóng để giữ mượt */
+ if(mov&&raw<.5){slow+=raw;if(++frames===45){const f=slow/45;if(f>.03){if(ratio>1){ratio=Math.max(1,ratio-.5);size()}else if(sun.castShadow)sun.castShadow=false}slow=frames=0}}
+ place();pose(clock,dt);R.render(sc,cam);if(!$('low').hidden){graph();hud()}label()}
 
-/* ---------- chạm bộ phận: tên Anh – Việt – phiên âm hiện trên mô hình và được đọc ---------- */
-const PARTS = {
-  coil: ['coil', 'khung dây', '/kɔɪl/'], magnet: ['magnet', 'nam châm', '/ˈmæɡ.nət/'], lines: ['magnetic field lines', 'đường sức từ', '/mæɡˈnet.ɪk fiːld laɪnz/'],
-  rings: ['slip rings', 'vành khuyên', '/slɪp rɪŋz/'], brushes: ['brushes', 'chổi quét', '/ˈbrʌʃ.ɪz/'], shaft: ['shaft', 'trục quay', '/ʃɑːft/'],
-  lamp: ['lamp', 'bóng đèn', '/læmp/'], turbine: ['turbine', 'tua-bin', '/ˈtɜː.baɪn/'], boiler: ['boiler', 'nồi hơi', '/ˈbɔɪ.lə/'], coal: ['coal', 'than', '/kəʊl/']
-};
-let label = null, labelT = 0;
-function showPart(part) {
-  const p = PARTS[part]; if (!p) return;
-  label = part; labelT = performance.now();
-  const el = $('#plabel'); el.innerHTML = '<span class="t1" lang="en">' + p[0] + '</span><span class="t2">' + p[1] + '</span><span class="t3 ipa">' + p[2] + '</span>'; el.hidden = false;
-  say('e_' + part); placeLabel();
-}
-window.__showPart = showPart;
-function placeLabel() {
-  const el = $('#plabel'); if (!label) { el.hidden = true; return; }
-  if (performance.now() - labelT > 6000) { label = null; el.hidden = true; return; }
-  const s = C.screenOf(label); if (!s || s.behind) { el.hidden = true; return; }
-  el.hidden = false; const w = el.offsetWidth, h = el.offsetHeight, W = host.clientWidth, H = host.clientHeight;
-  el.style.left = Math.max(6, Math.min(W - w - 6, s.x - w / 2)) + 'px'; el.style.top = Math.max(6, Math.min(H - h - 6, s.y - h - 14)) + 'px';
-}
+/* phản hồi đúng, sai: màu, dấu, chữ, âm báo và tiếng Anh ngắn */
+let ac=null;function ding(ok){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();(ok===2?[720]:ok?[523,659,784,1047]:[247,185]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(ok?.09:.2);o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)})}catch(e){}}
+const PR=[['Excellent!','Tuyệt vời!'],['Well done!','Giỏi lắm!'],['Great job!','Làm tốt lắm!']],EN2=[['Good try!'],['Almost!']];let nY=0,nN=0;
+function fb(ok,t,ks=[]){const n=ok?nY++%3:nN++%2,w=(ok?PR:EN2)[n];const f=$('fb');f.className='fb '+(ok?'ok':'no');f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="'+(ok?'#0b8a63':'#d5460f')+'"/><path stroke="#fff" d="'+(ok?'M7 12.5l3.4 3.4L17 9':'M8.3 8.3l7.4 7.4M15.7 8.3l-7.4 7.4')+'"/></svg><b><span lang="en">'+w[0]+'</span> '+(ok?w[1]:'Chưa đúng')+'</b><span>'+t+'</span>';ding(ok);hush();const s0=S.pos;tm=setTimeout(()=>{if(S.pos===s0)say([(ok?'e_y':'e_n')+n,ok?'v_y'+n:'v_n',...ks])},ok?520:480)}
 
-/* ---------- kéo tay quay màu cam; chạm để xem tên; kéo nền để đổi góc nhìn ---------- */
-let down = null, crankOn = false, exploreRun = true;
-const cv = C.renderer.domElement;
-cv.addEventListener('pointerdown', (e) => {
-  down = { x: e.clientX, y: e.clientY, t: performance.now() };
-  if (!crankOn) return;
-  const h = C.hit(e.clientX, e.clientY, C.crankParts);
-  if (h) {
-    C.controls.enabled = false; const c = C.crankCenter();
-    M.drag = { a: Math.atan2(e.clientY - c.y, e.clientX - c.x), t: performance.now(), n: 0, id: e.pointerId };
-    M.mode = 'drag'; freezeLabel(false); cv.setPointerCapture(e.pointerId); e.preventDefault();
-  }
-});
-cv.addEventListener('pointermove', (e) => {
-  if (!M.drag || M.drag.id !== e.pointerId) return;
-  const c = C.crankCenter(), a = Math.atan2(e.clientY - c.y, e.clientX - c.x);
-  let d = a - M.drag.a; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
-  const dTheta = -d * C.axisToward(), now = performance.now(), dt = Math.max(0.008, (now - M.drag.t) / 1000);
-  M.theta += dTheta; M.drag.a = a; M.drag.t = now;
-  M.drag.n = M.drag.n * 0.7 + Math.min(N_MAX, Math.abs(dTheta / TAU / dt)) * 0.3;
-});
-const endDrag = (e) => {
-  if (M.drag && M.drag.id === e.pointerId) {
-    C.controls.enabled = true; M.drag = null; M.mode = exploreRun ? 'run' : 'stop';
-    if (M.mode === 'stop') freezeLabel(true, 'Khung đứng yên: không có dòng điện'); syncExplore();
-  } else if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && performance.now() - down.t < 500) {
-    const h = C.hit(e.clientX, e.clientY); if (h && h.object.userData.part) showPart(h.object.userData.part); else label = null;
-  }
-  down = null;
-};
-cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
-
-/* ---------- bảng bài học ---------- */
-const panel = $('#lesson');
-const B = (label, attrs = '', cls = 'b3') => '<button type="button" class="' + cls + '" ' + attrs + '>' + label + '</button>';
-function step(html, cls = '') { panel.innerHTML = '<div class="step ' + cls + '">' + html + '</div>'; panel.scrollTop = 0; const f = panel.querySelector('[data-focus]'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 40); }
-const strip = (on) => { $('#strip').hidden = !on; };
-const ICON = {
-  perp: '<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="2" y="8" width="12" height="40" rx="3" fill="#d8343a"/><rect x="66" y="8" width="12" height="40" rx="3" fill="#2f6fd6"/><g stroke="#ff8a1f" stroke-width="2.4"><path d="M16 16H64M16 28H64M16 40H64"/></g><rect x="35" y="9" width="10" height="38" rx="3" fill="none" stroke="#c46a32" stroke-width="4"/></svg>',
-  para: '<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="2" y="8" width="12" height="40" rx="3" fill="#d8343a"/><rect x="66" y="8" width="12" height="40" rx="3" fill="#2f6fd6"/><g stroke="#7ea6d6" stroke-width="2.4"><path d="M16 16H64M16 28H64M16 40H64"/></g><rect x="22" y="24" width="36" height="8" rx="3" fill="none" stroke="#c46a32" stroke-width="4"/></svg>',
-  never: '<svg viewBox="0 0 80 56" aria-hidden="true"><circle cx="40" cy="26" r="18" fill="none" stroke="#c46a32" stroke-width="4"/><path d="M40 26l11-7" stroke="#1d2433" stroke-width="3"/><path d="M58 10l6 4-6 4" fill="none" stroke="#1d2433" stroke-width="2.5"/><text x="40" y="54" text-anchor="middle" font-size="13" fill="#f47c20" font-weight="800">∞</text></svg>',
-  most: '<svg viewBox="0 0 48 32" aria-hidden="true"><g stroke="#ff8a1f" stroke-width="2.4"><path d="M4 6H44M4 13H44M4 20H44M4 27H44"/></g><rect x="19" y="2" width="10" height="28" rx="3" fill="none" stroke="#c46a32" stroke-width="3"/></svg>',
-  few: '<svg viewBox="0 0 48 32" aria-hidden="true"><g stroke="#7ea6d6" stroke-width="2.4"><path d="M4 6H44M4 27H44"/></g><g stroke="#ff8a1f" stroke-width="2.4"><path d="M4 13H44M4 20H44"/></g><rect x="17" y="9" width="14" height="14" rx="3" fill="none" stroke="#c46a32" stroke-width="3" transform="rotate(-45 24 16)"/></svg>',
-  none: '<svg viewBox="0 0 48 32" aria-hidden="true"><g stroke="#7ea6d6" stroke-width="2.4"><path d="M4 6H44M4 13H44M4 20H44M4 27H44"/></g><rect x="10" y="13" width="28" height="7" rx="3" fill="none" stroke="#c46a32" stroke-width="3"/></svg>',
-  zero: '<svg viewBox="0 0 48 32" aria-hidden="true"><circle cx="24" cy="14" r="9" fill="#e8eaee" stroke="#9aa3ad" stroke-width="2"/><rect x="20" y="23" width="8" height="6" rx="1" fill="#9aa3ad"/></svg>',
-  max: '<svg viewBox="0 0 48 32" aria-hidden="true"><circle cx="24" cy="14" r="13" fill="#ffe7a3" opacity=".7"/><circle cx="24" cy="14" r="9" fill="#ffd24d" stroke="#e0a400" stroke-width="2"/><rect x="20" y="23" width="8" height="6" rx="1" fill="#9aa3ad"/></svg>',
-  same: '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M6 16H38" stroke="#0b63c5" stroke-width="3"/><path d="M34 9l8 7-8 7" fill="none" stroke="#0b63c5" stroke-width="3"/></svg>',
-  opp: '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M42 16H10" stroke="#f47c20" stroke-width="3"/><path d="M14 9l-8 7 8 7" fill="none" stroke="#f47c20" stroke-width="3"/></svg>'
-};
-const opt = (k, ic, en, vi) => PH.optHTML(k, ICON[ic], en, vi);
-const dots = (n, k) => '<div class="dots">' + Array.from({ length: n }, (_, i) => '<i class="' + (i < k ? 'on' : i === k ? 'cur' : '') + '"></i>').join('') + '</div>';
-
-let predict = null;
-const PRED = { perp: 'Khung vuông góc với đường sức', para: 'Khung song song với đường sức', never: 'Không bao giờ' };
-const SCENES = [['coal', 'Coal', 'Than', ['v_coal', 'e_coal']], ['steam', 'Steam', 'Hơi nước', ['v_steam', 'e_steam']],
-  ['turbine', 'Turbine', 'Tua-bin', ['v_turbine', 'e_turbine']], ['generator', 'Generator', 'Máy phát điện', ['v_generator', 'e_generator']]];
-function reset() { crankOn = false; label = null; stopAudio(); }
-function sStart() {
-  reset(); predict = null; M.mode = 'run'; M.n = 0.25; strip(false); freezeLabel(false); C.setLines(true); C.flyTo('all', 0);
-  step('<p class="t3">KHTN 9 · Bài 14 · Dòng điện xoay chiều</p><h1 class="t1" lang="en">From Coal to Light</h1><p class="t2">Từ hòn than đến ngọn đèn</p>' +
-    '<p class="t3">Khoảng 10 phút. Kéo nền để đổi góc nhìn, chạm bộ phận để nghe tên.</p><div class="row">' + B('Bắt đầu', 'data-go data-focus', 'b3 b3--main') + '</div>', 'start');
-  panel.querySelector('[data-go]').onclick = () => sScene(0);
-}
-let sceneTok = 0;
-function sScene(k) {
-  reset(); const my = ++sceneTok; const [view, en, vi, keys] = SCENES[k];
-  C.flyTo(view, k === 0 ? 2.4 : 2.0); C.setSteam(view === 'steam' ? 1.5 : 1);
-  if (view === 'turbine' || view === 'generator') { M.mode = 'run'; M.n = view === 'turbine' ? 0.3 : N0; }
-  step('<div class="hd"><p class="t3">Mở đầu ' + (k + 1) + '/4</p>' + dots(4, k) + '</div><h2 class="t1 big" lang="en">' + en + '</h2><p class="t2">' + vi + '</p>' +
-    '<div class="row">' + B('Tiếp', 'data-next') + B('Bỏ qua mở đầu', 'data-skip', 'b3 b3--ghost') + '</div>', 'scene');
-  const go = () => { if (my !== sceneTok) return; sceneTok++; if (k < 3) sScene(k + 1); else sPredict(); };
-  panel.querySelector('[data-next]').onclick = go;
-  panel.querySelector('[data-skip]').onclick = () => { sceneTok++; sPredict(); };
-  say(keys).then((ok) => { if (ok) setTimeout(go, 500); });
-}
-function sPredict() {
-  reset(); C.flyTo('gen'); M.mode = 'run'; M.n = 0.3; strip(false); freezeLabel(false);
-  step('<p class="t3">Dự đoán · Predict</p><h2 class="t1" lang="en">When is the current zero?</h2><p class="t2">Khi nào dòng điện bằng 0?</p><div class="opts opts--3">' +
-    opt('perp', 'perp', 'Coil ⟂ field lines', PRED.perp) + opt('para', 'para', 'Coil ∥ field lines', PRED.para) + opt('never', 'never', 'Never', PRED.never) + '</div>' +
-    '<p class="t3 note" aria-live="polite"></p><div class="row" hidden>' + B('Tiếp', 'data-go', 'b3 b3--main') + '</div>', 'predict');
-  say(['e_predict', 'v_predict']);
-  panel.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
-    PH.pick(panel, b); predict = b.dataset.a;
-    panel.querySelector('.note').textContent = 'Em đã chọn. Mình cùng quan sát để kiểm tra nhé.'; panel.querySelector('.row').hidden = false;
-  }));
-  panel.querySelector('[data-go]').onclick = sObserveIntro;
-}
-function sObserveIntro() {
-  reset(); C.flyTo('gen'); strip(true); M.mode = 'run'; M.n = N_OBS;
-  step('<p class="t3">Quan sát · Observe</p><h2 class="t1" lang="en">Watch four positions</h2><p class="t2">Quan sát bốn vị trí của khung dây</p><p class="t3">Mỗi lần dừng hình là một khoảnh khắc khung đang quay đều.</p><div class="row">' + B('Bắt đầu quan sát', 'data-go data-focus', 'b3 b3--main') + '</div>');
-  say('v_observe');
-  panel.querySelector('[data-go]').onclick = () => sPos(0);
-}
-const POS = [{ deg: 0, lines: 'most', cur: 'zero', v: 'v_pos0' }, { deg: 90, lines: 'none', cur: 'max', v: 'v_pos90' },
-  { deg: 180, lines: 'most', cur: 'zero', v: 'v_pos180' }, { deg: 270, lines: 'none', cur: 'opp', v: 'v_pos270' }];
-const REASON = {
-  most: ['Most lines pass through the coil.', 'Mặt khung vuông góc với đường sức: 18 đường sức đi xuyên qua.', 'r_most'],
-  none: ['No lines pass through the coil.', 'Mặt khung song song với đường sức: không đường nào đi xuyên qua.', 'r_none'],
-  zero: ['At this moment, the number of lines is not changing. So there is no current.', 'Lúc này số đường sức qua khung không thay đổi nên không có dòng điện, đèn tắt.', 'r_zero'],
-  max: ['Here, the number of lines changes fastest. So the current is largest.', 'Ở đây số đường sức thay đổi nhanh nhất nên dòng điện lớn nhất, đèn sáng nhất.', 'r_max'],
-  opp: ['Half a turn later, the current flows the other way.', 'Sau nửa vòng, dòng điện đổi chiều: các hạt sáng chạy ngược lại.', 'r_opp']
-};
-const HINT_LINES = ['Count the orange lines that pass through the coil.', 'Đếm các đường màu cam đi xuyên qua khung.'];
-const HINT_CUR = ['Look at the lamp and the orange dot on the graph.', 'Nhìn bóng đèn và điểm cam trên đồ thị.'];
-const HINT_DIR = ['Compare the moving dots with 90°.', 'So chiều chạy của các hạt sáng với lúc 90°.'];
-function sPos(k) {
-  reset(); const P = POS[k]; M.n = N_OBS; strip(true); freezeLabel(false);
-  // khung đang quay: chưa có nút trả lời (khoá)
-  step('<div class="hd"><p class="t3">Vị trí ' + (k + 1) + '/4</p>' + dots(4, k) + '</div><h2 class="t1 big">' + P.deg + '°</h2><p class="t3 wait">Khung đang quay tới vị trí…</p>', 'pos');
-  gotoAngle(P.deg, () => { freezeLabel(true); q1(k); });
-}
-function qScreen(k, en, vi, opts, n) {
-  step('<div class="hd"><p class="t3">Vị trí ' + (k + 1) + '/4 · ' + POS[k].deg + '°</p>' + dots(4, k) + '</div><h2 class="t1" lang="en">' + en + '</h2><p class="t2">' + vi + '</p>' +
-    '<div class="opts opts--' + n + '">' + opts + '</div><div class="fb" aria-live="polite" hidden></div><div class="row" hidden>' + B('Tiếp', 'data-go', 'b3 b3--main') + '</div>', 'q');
-}
-const showNext = (fn) => { const r = panel.querySelector('.row'); r.hidden = false; const b = r.querySelector('button'); b.onclick = fn; b.focus({ preventScroll: true }); };
-function q1(k) {
-  const P = POS[k];
-  qScreen(k, 'Field lines through the coil?', 'Đường sức xuyên qua khung?', opt('most', 'most', 'Most', 'Nhiều nhất') + opt('few', 'few', 'A few', 'Một ít') + opt('none', 'none', 'None', 'Không có'), 3);
-  say(['e_q1', P.v]);
-  PH.answer({ root: panel, fb: panel.querySelector('.fb'), right: P.lines, reason: REASON[P.lines], hint: () => HINT_LINES, onRight: () => showNext(() => q2(k)) });
-}
-function q2(k) {
-  const P = POS[k];
-  const opts = k === 3 ? opt('zero', 'zero', 'Zero', 'Bằng 0') + opt('same', 'same', 'Maximum, same way as at 90°', 'Lớn nhất, cùng chiều lúc 90°') + opt('opp', 'opp', 'Maximum, opposite way', 'Lớn nhất, ngược chiều lúc 90°')
-    : opt('zero', 'zero', 'Zero', 'Bằng 0') + opt('max', 'max', 'Maximum', 'Lớn nhất');
-  qScreen(k, 'What is the current?', 'Dòng điện thế nào?', opts, k === 3 ? 3 : 2);
-  say(['e_q2', 'v_q2']);
-  PH.answer({ root: panel, fb: panel.querySelector('.fb'), right: P.cur, reason: REASON[P.cur], hint: (a) => (a === 'same' ? HINT_DIR : HINT_CUR),
-    onRight: () => showNext(() => { if (k < 3) { M.mode = 'run'; freezeLabel(false); sPos(k + 1); } else sSummary(); }) });
-}
-function sSummary() {
-  reset(); M.mode = 'run'; freezeLabel(false); strip(true);
-  const ok = predict === 'perp';
-  step('<p class="t3">Tổng kết · Summary</p><div class="sum">' +
-    '<div><span>' + ICON.perp + '</span><b class="t1" lang="en">No current</b><span class="t2">Không có dòng điện</span><span class="t3">0°, 180°: mặt khung vuông góc với đường sức</span></div>' +
-    '<div><span>' + ICON.para + '</span><b class="t1" lang="en">Maximum</b><span class="t2">Dòng điện lớn nhất</span><span class="t3">90°, 270°: mặt khung song song với đường sức</span></div></div>' +
-    '<p class="t3 pred">Em đã đoán: ' + (PRED[predict] || '—') + '. ' + (ok ? 'Đúng như quan sát.' : 'Quan sát cho thấy dòng điện bằng 0 khi mặt khung vuông góc với đường sức.') + '</p>' +
-    '<div class="row">' + B('Tiếp', 'data-go data-focus', 'b3 b3--main') + '</div>', 'summary');
-  say(['e_nocurrent', 'e_maximum', 'v_compare']);
-  panel.querySelector('[data-go]').onclick = sExplain;
-}
-const CHIPS = ['The coil rotates,', 'so the number of field lines', 'through it changes.', 'This produces', 'an alternating current.'];
-function sExplain() {
-  reset(); strip(false); const order = [2, 4, 0, 3, 1]; let got = 0;
-  step('<p class="t3">Giải thích · Explain</p><p class="t2">Chạm các cụm từ theo đúng thứ tự để ghép câu.</p><div class="built t1" lang="en" aria-live="polite"></div><div class="chips">' +
-    order.map((i) => '<button type="button" class="chip" data-i="' + i + '" lang="en">' + CHIPS[i] + '</button>').join('') + '</div><p class="t3 hint" aria-live="polite">Câu bắt đầu bằng việc khung dây làm gì?</p>', 'explain');
-  say('v_explain');
-  panel.querySelectorAll('.chip').forEach((b) => (b.onclick = () => {
-    if (+b.dataset.i === got) {
-      got++; b.remove(); SFX.pick(); panel.querySelector('.built').textContent = CHIPS.slice(0, got).join(' ');
-      if (got === CHIPS.length) {
-        SFX.good();
-        panel.querySelector('.hint').outerHTML = '<p class="t3">Khung dây quay nên số đường sức từ xuyên qua khung thay đổi. Điều này tạo ra dòng điện xoay chiều.</p><div class="row">' + B('Tự khám phá', 'data-go', 'b3 b3--main') + '</div>';
-        const g = panel.querySelector('[data-go]'); g.onclick = sExplore; g.focus({ preventScroll: true });
-        say('e_conclusion');
-      }
-    } else { SFX.bad(); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); panel.querySelector('.hint').textContent = 'Chưa đúng chỗ. Đọc lại phần đã ghép rồi chọn cụm tiếp theo.'; }
-  }));
-}
-function syncExplore() {
-  const r = $('#x-run'), sp = $('#x-speed'), an = $('#x-angle'); if (!r) return;
-  r.textContent = M.mode === 'freeze' ? '▶ Chạy tiếp' : '⏸ Dừng hình'; r.disabled = M.mode === 'stop';
-  sp.value = M.mode === 'stop' ? 0 : Math.round(M.n * 10); $('#x-speed-v').textContent = (M.mode === 'stop' ? 0 : M.n).toFixed(1).replace('.', ',');
-  an.disabled = !(M.mode === 'freeze' || M.mode === 'stop'); an.value = deg(M.theta);
-}
-function sExplore() {
-  reset(); C.flyTo('gen'); strip(true); crankOn = true; exploreRun = true; M.mode = 'run'; M.n = N0; freezeLabel(false);
-  step('<p class="t3">Khám phá · Explore</p><h2 class="t1" lang="en">Turn the coil</h2><p class="t2">Tự quay khung dây, chỉnh góc và tốc độ.</p>' +
-    '<div class="ctl"><label class="t3" for="x-speed">Tốc độ: <b id="x-speed-v">0,4</b> vòng/giây (0 là khung đứng yên)</label><input id="x-speed" type="range" min="0" max="' + (N_MAX * 10) + '" step="1" value="4">' +
-    '<label class="t3" for="x-angle">Góc quay (khi dừng)</label><input id="x-angle" type="range" min="0" max="359" step="1" value="0" disabled></div>' +
-    '<div class="xrow">' + B('⏸ Dừng hình', 'id="x-run"') + B('Xong', 'data-go', 'b3 b3--main') + '</div><p class="t3">Kéo tay quay màu cam để tự quay. Chạm bộ phận để nghe tên.</p>', 'explore');
-  say('v_explore');
-  $('#x-run').onclick = () => { if (M.mode === 'freeze') { M.mode = 'run'; freezeLabel(false); } else if (M.mode === 'run') { M.mode = 'freeze'; freezeLabel(true); } syncExplore(); };
-  $('#x-speed').oninput = (e) => { const v = +e.target.value / 10; if (v === 0) { M.mode = 'stop'; exploreRun = false; freezeLabel(true, 'Khung đứng yên: không có dòng điện'); } else { M.n = v; exploreRun = true; if (M.mode === 'stop') { M.mode = 'run'; freezeLabel(false); } } syncExplore(); };
-  $('#x-angle').oninput = (e) => { M.theta = +e.target.value * D2R; };
-  panel.querySelector('[data-go]').onclick = sDone;
-  syncExplore();
-}
-function sDone() {
-  reset(); M.mode = 'run'; M.n = N0; freezeLabel(false); strip(false); C.flyTo('all');
-  step('<img class="fish" src="../../img/hinh/chuc-mung.webp" alt="Cá heo EduVerse chúc mừng"><h2 class="t1" lang="en">Well done!</h2><p class="t2">Em đã hoàn thành bài học</p>' +
-    '<p class="t3">Khung dây quay → số đường sức qua khung thay đổi → dòng điện xoay chiều.</p><div class="row">' + B('Học lại', 'data-again') + B('Khám phá tiếp', 'data-more', 'b3 b3--main') + '</div>', 'done');
-  say(['p_welldone', 'v_done']);
-  panel.querySelector('[data-again]').onclick = sStart; panel.querySelector('[data-more]').onclick = sExplore;
-}
-
-/* ---------- nút chung, bàn phím ---------- */
-$('#b-mute').onclick = (e) => { UI.muted = !UI.muted; PH.setMuted(UI.muted); e.currentTarget.setAttribute('aria-pressed', String(UI.muted)); e.currentTarget.textContent = UI.muted ? '🔇' : '🔊'; e.currentTarget.setAttribute('aria-label', UI.muted ? 'Bật tiếng' : 'Tắt tiếng'); };
-$('#b-cc').onclick = (e) => { UI.subs = !UI.subs; PH.setSubs(UI.subs); e.currentTarget.setAttribute('aria-pressed', String(UI.subs)); };
-$('#b-info').onclick = () => $('#info').showModal();
-$('#info').addEventListener('click', (e) => { if (e.target.matches('[data-close]') || e.target === $('#info')) $('#info').close(); });
-$('#rm').checked = UI.reduced; document.documentElement.classList.toggle('rm', UI.reduced);
-$('#rm').onchange = (e) => { UI.reduced = e.target.checked; C.setReduced(UI.reduced); document.documentElement.classList.toggle('rm', UI.reduced); };
-document.addEventListener('keydown', (e) => {
-  if (!crankOn || (e.target.closest && e.target.closest('input, button, dialog[open]'))) return;
-  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && (M.mode === 'freeze' || M.mode === 'stop')) { M.theta += (e.key === 'ArrowRight' ? 15 : -15) * D2R; syncExplore(); }
-});
-window.__lesson = { sStart, sPredict, sObserveIntro, sPos, sSummary, sExplain, sExplore, sDone, get predict() { return predict; }, C };
-sStart();
+/* ---------- Màn hình học: mỗi màn một việc ---------- */
+const ico=k=>'<svg viewBox="0 0 64 48" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M4 10H60M4 24H60M4 38H60" stroke="'+(k===2?'transparent':'var(--dim)')+'" stroke-width="2"/>'+(k===0?'<path d="M32 3V45" stroke="var(--key)" stroke-width="7"/>':k===1?'<path d="M14 24H50" stroke="var(--key)" stroke-width="7"/>':'<path d="M6 40V6M6 24H58" stroke="var(--dim)" stroke-width="2"/><path d="M6 13H56" stroke="var(--key)" stroke-width="5"/>')+'</svg>';
+const head=(k,v,n='')=>'<div class="head"><h2 class="k" lang="en">'+k+'</h2><p class="v">'+v+'</p>'+(n?'<p class="n">'+n+'</p>':'')+'</div>';
+const SEN=['The coil rotates,','so the number of field lines','through it changes.','This produces','an alternating current.'],MIX=[3,1,4,0,2];
+function chrome(){$('app').dataset.b=S.step;$('app').classList.toggle('wide',!S.begun||!!intro);$('low').hidden=!S.begun||!!intro;$('graph').hidden=$('cnt').hidden=S.step===0;$('bk').hidden=$('top').hidden=!S.begun||!!intro;document.querySelectorAll('#steps button').forEach(b=>+b.dataset.s===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));size()}
+function go(n){S.step=n;name(null);tween=null;hush();setPlay(false);chrome();const s=$('scr');
+ if(n===0){S.th=-PI/4;s.innerHTML=head('When is the current zero?','Khi nào dòng điện bằng 0?')+'<div class="opts">'+['Khung vuông góc','Khung song song','Không khi nào'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
+ if(n===1)S.sum?summary():obs();
+ if(n===2){sen();say(['exp'])}
+ if(n===3){s.innerHTML=head('Try it yourself','Tự khám phá','Kéo tay quay màu cam, hoặc dùng thanh trượt.')+'<button class="go" id="play">Quay</button><label><span class="v">Góc</span><input type="range" id="ang" min="0" max="359"></label><label><span class="v">Tốc độ</span><input type="range" id="spd" min="1" max="4" value="'+S.f*4+'"></label>';
+  say(['kp']);$('play').onclick=()=>{ding(2);setPlay(!S.play);say([S.play?'quay':'dung'])};$('ang').value=Math.round(((S.th%TAU)+TAU)%TAU*180/PI)%360;$('ang').oninput=e=>{const a=e.target.value*PI/180;hush();setPlay(false);S.th=a};$('ang').onchange=noiGoc;$('spd').oninput=e=>{const f=S.f;S.f=e.target.value/4;graph(true);dirty=true;if(S.f!==f)say([S.f>f?'nhanh':'cham'])};setPlay(!calm)}}
+/* dừng tay ở đâu thì thuyết minh vị trí đó */
+function noiGoc(){const d=((S.th/PI*180)%180+180)%180;say([d<8||d>172?'goc0':Math.abs(d-90)<8?'goc90':'dung'])}
+function obs(){const k=S.pos,par=k%2;S.ans=[-1,-1];$('scr').innerHTML='<div class="dots" role="img" aria-label="Vị trí '+(k+1)+' trên 4">'+[0,1,2,3].map(i=>'<i class="'+(i<k?'done':i===k?'on':'')+'"></i>').join('')+'</div>'+head(par?'Parallel':'Perpendicular',par?'Khung song song với đường sức':'Khung vuông góc với đường sức')+
+ '<div class="q"><p class="v">Đường sức xuyên qua?</p><div class="two"><button data-c="0" data-v="0">Nhiều nhất</button><button data-c="0" data-v="1">Không có</button></div></div><div class="q" id="q2" style="visibility:hidden"><p class="v">Dòng điện?</p><div class="two"><button data-c="1" data-v="0">Bằng 0</button><button data-c="1" data-v="1">Lớn nhất</button></div></div><div class="fb" id="fb" role="status"></div><button class="go" id="nx" style="visibility:hidden">Tiếp</button>';$('nx').onclick=()=>{if(S.pos<3){S.pos++;obs()}else summary()};
+ const B=$('scr').querySelectorAll('[data-c]');B.forEach(b=>b.disabled=true);turn(k*PI/2,k?1.8:1.1,()=>{B.forEach(b=>b.disabled=false);say(['o'+k])})}
+function summary(){S.sum=true;$('scr').innerHTML='<div class="big"><div>'+ico(0)+'<p><b class="k" lang="en">No current</b><span class="v">Vuông góc: bằng 0</span></p></div><div>'+ico(1)+'<p><b class="k" lang="en">Maximum</b><span class="v">Song song: lớn nhất</span></p></div></div><p class="n">'+(S.pred===0?'Em đã dự đoán đúng.':S.pred===1?'Dự đoán của em ngược với quan sát.':'Dòng điện thay đổi liên tục, có lúc bằng 0.')+'</p><button class="go" id="nx">Giải thích vì sao</button>';$('nx').onclick=()=>{S.order=[];go(2)};say(['sum']);setPlay(!calm)}
+function sen(){const done=S.order.length===5&&S.order.every((x,i)=>x===i);
+ if(done){$('scr').innerHTML='<div class="row"><img src="../../img/hinh/chuc-mung.webp" alt="" width="92" height="92"></div>'+head(SEN.join(' '),'Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên (tăng, giảm luân phiên), nên xuất hiện dòng điện xoay chiều.')+'<div class="row"><button id="re">Nghe lại</button><button class="go" id="nx">Tự khám phá</button></div>';$('scr').querySelector('.k').style.fontSize='25px';$('re').onclick=()=>say(['e_fin']);$('nx').onclick=()=>go(3);setPlay(!calm);say(['e_fin','fin']);return}
+ $('scr').innerHTML=head('Why?','Ghép thành câu giải thích')+'<div class="slot" aria-label="Câu của em">'+S.order.map(i=>'<button data-i="'+i+'" lang="en">'+SEN[i]+'</button>').join('')+'</div><div class="bank">'+MIX.filter(i=>!S.order.includes(i)).map(i=>'<button data-i="'+i+'" lang="en">'+SEN[i]+'</button>').join('')+'</div><p class="n" id="tip" role="status">'+(S.order.length?'':'Chạm các cụm từ theo đúng thứ tự.')+'</p>'}
+$('scr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){S.pred=+d.p;document.querySelectorAll('.o').forEach(x=>x.setAttribute('aria-pressed',x===b));$('nx').disabled=false;$('nx').className='go';void $('nx').offsetWidth;$('nx').className='go hot';$('nx').textContent='Xem em đoán đúng không';ding(2);say(['chon'])}
+ if(d.c){if(S.ans[1]===S.pos%2)return;const ok=+d.v===S.pos%2;b.className=ok?'good':'';if(!ok){void b.offsetWidth;b.className='bad';fb(false,d.c==='0'?'Em nhìn số đường sức ở góc dưới mô hình.':'Em nhìn ngọn đèn và chấm vàng trên đồ thị.',['h'+d.c]);return}fb(true,d.c==='0'?(S.pos%2?'Không đường sức nào xuyên qua khung.':'Tất cả đường sức đều xuyên qua khung.'):(S.pos%2?'Đèn sáng nhất, dòng điện lớn nhất.':'Đèn tắt, dòng điện bằng 0.'),['y'+S.pos%2+d.c,d.c==='0'?'q1':'tiep']);S.ans[+d.c]=+d.v;b.parentNode.querySelectorAll('button').forEach(x=>{if(x!==b){x.className='';x.disabled=true}});
+  if(d.c==='0'){$('q2').style.visibility='visible';$('q2').querySelector('button').focus({preventScroll:true})}else{$('nx').style.visibility='visible';$('nx').focus({preventScroll:true})}}
+ if(d.i){const i=+d.i;if(b.parentNode.className==='slot'){S.order=S.order.filter(x=>x!==i);sen()}else if(i===S.order.length){ding(2);S.order.push(i);sen();const f=$('scr').querySelector('.bank button');f&&f.focus({preventScroll:true})}else{ding(0);say(['s_no']);b.animate&&!calm&&b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],260);$('tip').textContent=['Bắt đầu từ khung dây.','Điều gì thay đổi?','Còn thiếu: thay đổi thế nào?','Kết quả là gì?','Tạo ra loại dòng điện nào?'][S.order.length]}}};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.s;if(n===1){S.pos=0;S.sum=false}if(n===2)S.order=[];go(n)};
+/* ---------- Mở đầu, chạy theo lời đọc ---------- */
+const SHOT=[['i1','Coal','Than cháy',{az:-.75,el:.16,d:6.2,x:BX,y:-1,z:BZ}],['i2','Steam','Nước sôi thành hơi',{az:-.55,el:.2,d:8,x:BX+.7,y:.7,z:BZ}],['i3','Turbine','Hơi nước quay tua-bin',{az:-.35,el:.62,d:7,x:-.4,y:.2,z:-2.8}],['i4','Generator','Tua-bin quay máy phát điện',HOME]];
+function runIntro(){hush();name(null);setPlay(false);tween=null;intro={n:-1};$('cap').hidden=false;chrome();shot(0,true)}
+function shot(n,cut){if(!intro)return;if(n>3){done();return}intro.n=n;Object.assign(G,SHOT[n][3]);if(cut)Object.assign(C,G);$('cE').textContent=SHOT[n][1];$('cV').textContent=SHOT[n][2];say([SHOT[n][0]],()=>{tm=setTimeout(()=>shot(n+1),700)})}
+function done(){hush();intro=null;$('cap').hidden=true;Object.assign(G,HOME);go(S.step)}
+$('skip').onclick=done;$('begin').onclick=()=>{S.begun=true;$('start').hidden=true;calm?go(0):runIntro()};
+const sicon=()=>{$('snd').setAttribute('aria-pressed',S.sound);$('snd').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>'+(S.sound?'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>')+'</svg>'};
+$('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();clearTimeout(tm);tm=setTimeout(next,1500)}};$('cc').onclick=()=>{S.cc=!S.cc;$('cc').setAttribute('aria-pressed',S.cc)};
+$('inf').onclick=()=>{hush();setPlay(false);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(au.src&&!au.ended&&(queue.length||after))au.play().catch(()=>{})});
+function start(d){if(d&&d.begun){Object.assign(S,d,{play:false});$('start').hidden=true}sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop);(document.fonts?document.fonts.load('900 40px Nunito').catch(()=>{}):Promise.resolve()).then(()=>{letters();dirty=true})}
+start({});veBai($('bk'),{14:71});
+window.__d={cur,crosses,get tween(){return !!tween},S,G,C};

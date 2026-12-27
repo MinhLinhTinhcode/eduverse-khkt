@@ -1,0 +1,16 @@
+/* Mọi trang trong mo-phong/: mã tách tệp (chạy được với CSP), không gửi dữ liệu, đủ tiếng cho từng câu, đủ bốn mục, dưới 2 MB */
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+const M = new URL('../mo-phong/', import.meta.url), T = new URL('../tools/mo-phong/', import.meta.url), doc = (u) => fs.readFileSync(u, 'utf8');
+const chung = JSON.parse(doc(new URL('chung/loi.json', T))).map((r) => r[0]);
+for (const b of ['bai-14', 'bai-24-26-27', 'bai-39-40', 'bai-42']) test('trang ' + b, () => {
+  const D = new URL(b + '/', M), html = doc(new URL('index.html', D)), app = doc(new URL('app.js', D)), src = doc(new URL(b + '/src/main.js', T));
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html) && !/\son[a-z]+=/i.test(html) && !/<iframe/i.test(html), 'không mã viết thẳng, không iframe');
+  assert.ok(html.includes('Bản nháp') && html.includes('Về bài học'));
+  for (const t of ['Dự đoán', 'Quan sát', 'Giải thích', 'Khám phá']) assert.ok(html.includes('>' + t + '</button>'), 'mục ' + t);
+  assert.ok(!/sendBeacon|XMLHttpRequest|localStorage|speechSynthesis|data:audio|https?:\/\//.test(app.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'không gọi ra ngoài');
+  let tong = 0; const loi = JSON.parse(doc(new URL(b + '/loi.json', T))), keys = loi.map((r) => r[0]);
+  for (const f of ['index.html', 'app.js', 'style.css', ...keys.map((k) => 'am/' + k + '.mp3')]) tong += fs.statSync(new URL(f, D)).size;
+  assert.ok(tong < 2 * 1024 * 1024, 'nặng ' + (tong / 1048576).toFixed(2) + ' MB');
+  // câu được gọi bằng tên viết thẳng trong mã đều có trong danh sách và có tệp tiếng
+  for (const m of src.matchAll(/say\(\[?((?:'\w+'(?:,\s*)?)+)\]?\)/g)) for (const k of m[1].match(/\w+/g)) assert.ok(keys.includes(k) || chung.includes(k), 'thiếu câu ' + k);
+});

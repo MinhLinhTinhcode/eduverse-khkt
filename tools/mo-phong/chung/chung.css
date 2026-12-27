@@ -141,3 +141,10 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
   #cap { display: none !important; }
   .cap2:not([hidden]) { display: block; position: absolute; z-index: 4; left: 8px; right: 8px; bottom: 6px; margin: 0; padding: 4px 10px; border-radius: 10px; background: rgba(255,255,255,.9); font-size: 12.5px; text-align: center; pointer-events: none; }
 }
+
+/* Bốn bước học, luôn bấm được */
+.steps { flex: none; display: flex; gap: 4px; padding: 4px 12px 0; } .steps button { flex: 1; min-height: 44px; padding: 4px 2px; border: 0; border-bottom: 4px solid var(--line); background: none; color: var(--mute); font: 600 14.5px Nunito, sans-serif; white-space: nowrap; cursor: pointer; } .steps button[aria-current] { color: var(--ink); font-weight: 900; border-bottom-color: var(--main); }
+@media (max-width: 480px) { .steps { padding: 0 10px; } .steps button { font-size: 13.5px; } }
+/* Điện thoại: đã có bốn mục ở trên nên bỏ dòng tên bước cho đỡ chật */
+@media (max-width: 480px) { #steps:not([hidden]) ~ #lesson .step:not(.obs) > p.t3:first-child { display: none; } #steps:not([hidden]) ~ #lesson .step { gap: 5px; } #steps:not([hidden]) ~ #lesson .opt { padding-bottom: 6px; } }
+@media (max-width: 480px) and (max-height: 720px) { #app:has(#steps:not([hidden])) { grid-template-rows: minmax(0, 36fr) minmax(0, 64fr); } .explain .chips { gap: 5px 8px; } .explain .built { min-height: 32px; padding: 4px 10px; } }

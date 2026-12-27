@@ -26,7 +26,7 @@ const CAP = {}, AUD = {};
 let cur = null, seq = 0, timer = null, pend = null;
 function addAudio(map) { // map: khoá → { url, text }; url null = chỉ có phụ đề
   for (const [k, v] of Object.entries(map)) {
-    CAP[k] = v.text; if (!v.url) continue; AUD[k] = v.url;
+    CAP[k] = v.text; if (!v.url) continue; const T = window.__TIENG; AUD[k] = T ? T[v.url] : v.url; if (T) continue;
     if (location.protocol.startsWith('http')) fetch(v.url).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) AUD[k] = URL.createObjectURL(b); }).catch(() => {});
   }
 }
@@ -73,7 +73,7 @@ function answer(o) {
       b.classList.add('ok', 'pop'); o.root.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
       fb.className = 'fb fb--ok'; fb.hidden = false;
       fb.innerHTML = '<p class="fb-h"><span aria-hidden="true">✓</span> <span lang="en">' + p[1] + '</span> ' + p[2] + '</p>' + (o.reason ? '<p class="t3" lang="en">' + esc(o.reason[0]) + '</p><p class="t3">' + esc(o.reason[1]) + '</p>' : '');
-      say([p[0], o.praiseVi && o.praiseVi[p[0]], o.reason && o.reason[2]]);
+      say([p[0], o.praiseVi && o.praiseVi[p[0]], ...[].concat((o.reason && o.reason[2]) || [])]);
       if (o.onRight) o.onRight(b);
     } else {
       const w = TRY[ti++ % TRY.length], h = o.hint(b.dataset.a); SFX.bad();

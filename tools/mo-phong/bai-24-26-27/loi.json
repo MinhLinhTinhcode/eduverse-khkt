@@ -1,326 +1,314 @@
 [
  [
-  "v_mo1",
-  "",
+  "i1",
+  "mau",
   "vi",
   "Nải chuối chín toả ra khí ethylene."
  ],
  [
-  "v_mo2",
-  "",
+  "i2",
+  "mau",
   "vi",
   "Chuối ủ lên men thành ethylic alcohol, rồi thành giấm, có acetic acid."
  ],
  [
-  "v_mo3",
-  "",
+  "i3",
+  "mau",
   "vi",
   "Ba chất này đều có hai nguyên tử carbon."
  ],
  [
-  "v_dudoan",
-  "",
+  "pred",
+  "mau",
   "vi",
   "Giấm và cồn đều có chất gồm hai nguyên tử carbon. Theo em, vì sao chỉ giấm có vị chua?"
  ],
  [
-  "v_qs1",
-  "",
+  "o0",
+  "mau",
   "vi",
   "Đây là phân tử ethylene. Em nhìn chỗ nối giữa hai nguyên tử carbon nhé."
  ],
  [
-  "v_qs2",
-  "",
+  "o1",
+  "mau",
   "vi",
   "Đây là phản ứng cộng. Nước cộng vào ethylene, nhờ acid và nhiệt độ. Em nhìn nhóm nguyên tử mới xuất hiện nhé."
  ],
  [
-  "v_qs3",
-  "",
+  "o2",
+  "mau",
   "vi",
   "Đây là lên men giấm. Ethylic alcohol tác dụng với oxygen, nhờ men giấm. Em nhìn đầu bên phải của phân tử nhé."
  ],
  [
-  "v_qs4",
-  "",
+  "o3",
+  "mau",
   "vi",
   "Ba phân tử đứng cạnh nhau. Em tìm điểm giống nhau nhé."
  ],
  [
-  "v_qs5",
-  "",
+  "o4",
+  "mau",
   "vi",
   "Ta cho giấy quỳ tím ẩm vào ba lọ. Em xem giấy nào đổi màu."
  ],
  [
-  "v_tongket",
-  "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm xê ô ô hát, nên có tính acid.",
+  "sum",
+  "mau",
   "vi",
   "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm COOH, nên có tính acid."
  ],
  [
-  "v_giaithich",
-  "",
+  "exp",
+  "mau",
   "vi",
   "Bây giờ, em ghép thành câu tiếng Anh để giải thích nhé."
  ],
  [
-  "v_ketluan",
-  "",
+  "fin",
+  "mau",
   "vi",
   "Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau."
  ],
  [
-  "v_khampha",
-  "",
+  "e_pred",
+  "mau",
+  "en",
+  "What makes vinegar sour?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently."
+ ],
+ [
+  "w_ban",
+  "mau",
+  "en",
+  "Ripe bananas."
+ ],
+ [
+  "w_vin",
+  "mau",
+  "en",
+  "Table vinegar."
+ ],
+ [
+  "w_two",
+  "mau",
+  "en",
+  "Each one has two carbon atoms."
+ ],
+ [
+  "w_eth",
+  "mau",
+  "en",
+  "Ethylene gas."
+ ],
+ [
+  "w_alc",
+  "mau",
+  "en",
+  "Ethylic alcohol."
+ ],
+ [
+  "w_ac",
+  "mau",
+  "en",
+  "Acetic acid."
+ ],
+ [
+  "w_three",
+  "mau",
+  "en",
+  "Here are three molecules."
+ ],
+ [
+  "w_test",
+  "mau",
+  "en",
+  "The litmus test."
+ ],
+ [
+  "w_c",
+  "mau",
+  "en",
+  "Carbon."
+ ],
+ [
+  "w_h",
+  "mau",
+  "en",
+  "Hydrogen."
+ ],
+ [
+  "w_o",
+  "mau",
+  "en",
+  "Oxygen."
+ ],
+ [
+  "w_dbl",
+  "mau",
+  "en",
+  "A double bond."
+ ],
+ [
+  "w_oh",
+  "mau",
+  "en",
+  "The hydroxyl group."
+ ],
+ [
+  "w_cooh",
+  "mau",
+  "en",
+  "The carboxyl group."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "Water."
+ ],
+ [
+  "w_lit",
+  "mau",
+  "en",
+  "Litmus paper."
+ ],
+ [
+  "kp",
+  "mau",
   "vi",
   "Bây giờ, em tự khám phá nhé. Em kéo thanh trượt, hoặc chạm vào mô hình."
  ],
  [
-  "v_excellent",
+  "y00",
   "",
   "vi",
-  "Tuyệt vời!"
+  "Đó là liên kết đôi."
  ],
  [
-  "v_welldone",
+  "y10",
+  "Ô hát là nhóm đặc trưng của ethylic alcohol.",
+  "vi",
+  "–OH là nhóm đặc trưng của ethylic alcohol."
+ ],
+ [
+  "y11",
   "",
   "vi",
-  "Giỏi lắm!"
+  "Liên kết kém bền trong liên kết đôi bị phá vỡ."
  ],
  [
-  "v_greatjob",
+  "y20",
+  "Nhóm xê ô ô hát. Một phân tử nước tách ra.",
+  "vi",
+  "Nhóm –COOH. Một phân tử nước tách ra."
+ ],
+ [
+  "y30",
   "",
   "vi",
-  "Làm tốt lắm!"
+  "Ba phân tử khác nhau ở phần tô vàng."
  ],
  [
-  "v_sai",
-  "",
+  "y40",
+  "Nhóm xê ô ô hát làm acetic acid có tính acid.",
   "vi",
-  "Chưa đúng rồi, em nhìn lại mô hình nhé."
+  "Nhóm –COOH làm acetic acid có tính acid."
  ],
  [
-  "h_1",
+  "h00",
   "",
   "vi",
   "Em đếm số thanh nối giữa hai quả cầu đen."
  ],
  [
-  "h_2",
+  "h10",
   "",
   "vi",
   "Em đếm số quả cầu đỏ vừa thêm vào."
  ],
  [
-  "h_3",
+  "h11",
   "",
   "vi",
   "Em đếm lại số thanh nối giữa hai carbon."
  ],
  [
-  "h_4",
+  "h20",
   "",
   "vi",
   "Em đếm số quả cầu đỏ ở cuối phân tử."
  ],
  [
-  "h_5",
+  "h30",
   "",
   "vi",
   "Ethylene không có quả cầu đỏ nào."
  ],
  [
-  "h_6",
+  "h40",
   "",
   "vi",
   "Em nhìn lọ nào có giấy màu đỏ."
  ],
  [
-  "p_excellent",
+  "q11",
   "",
-  "en",
-  "Excellent!"
+  "vi",
+  "Câu tiếp theo. Liên kết đôi còn không?"
  ],
  [
-  "p_welldone",
+  "g0",
   "",
-  "en",
-  "Well done!"
+  "vi",
+  "Đây là ethylene. Hai nguyên tử carbon nối với nhau bằng liên kết đôi."
  ],
  [
-  "p_greatjob",
-  "",
-  "en",
-  "Great job!"
+  "g1",
+  "Thêm nước. Phân tử nước cộng vào ethylene, tạo thành ethylic alcohol, có nhóm ô hát.",
+  "vi",
+  "Thêm nước. Phân tử nước cộng vào ethylene, tạo thành ethylic alcohol, có nhóm –OH."
  ],
  [
-  "w_goodtry",
+  "g2",
   "",
-  "en",
-  "Good try!"
+  "vi",
+  "Thêm oxygen. Ethylic alcohol tác dụng với oxygen, nhờ men giấm, tạo thành acetic acid và nước."
  ],
  [
-  "w_almost",
+  "g3",
   "",
-  "en",
-  "Almost!"
+  "vi",
+  "Ba phân tử đều có hai nguyên tử carbon, nhưng khác nhau ở nhóm nguyên tử."
  ],
  [
-  "e_mo1",
+  "g4",
   "",
-  "en",
-  "Ripe bananas."
+  "vi",
+  "Thử quỳ tím. Chỉ giấy trong lọ acetic acid hoá đỏ."
  ],
  [
-  "e_mo2",
+  "gx",
   "",
-  "en",
-  "Vinegar."
+  "vi",
+  "Vậy là cấu tạo phân tử khác nhau, nên tính chất của ba chất khác nhau."
  ],
  [
-  "e_mo3",
+  "dac",
   "",
-  "en",
-  "Two carbon atoms."
+  "vi",
+  "Đây là mô hình đặc. Các nguyên tử nằm sát nhau."
  ],
  [
-  "e_dudoan",
+  "rong",
   "",
-  "en",
-  "What makes vinegar sour?"
- ],
- [
-  "l_1",
-  "",
-  "en",
-  "Ethylene."
- ],
- [
-  "l_2",
-  "",
-  "en",
-  "Add water."
- ],
- [
-  "l_3",
-  "",
-  "en",
-  "Add oxygen."
- ],
- [
-  "l_4",
-  "",
-  "en",
-  "Three molecules."
- ],
- [
-  "l_5",
-  "",
-  "en",
-  "Litmus test."
- ],
- [
-  "n_ethanol",
-  "",
-  "en",
-  "Ethylic alcohol."
- ],
- [
-  "n_acetic",
-  "",
-  "en",
-  "Acetic acid."
- ],
- [
-  "b_carbon",
-  "",
-  "en",
-  "Carbon."
- ],
- [
-  "b_hydrogen",
-  "",
-  "en",
-  "Hydrogen."
- ],
- [
-  "b_oxygen",
-  "",
-  "en",
-  "Oxygen."
- ],
- [
-  "b_double",
-  "",
-  "en",
-  "Double bond."
- ],
- [
-  "b_hydroxyl",
-  "",
-  "en",
-  "Hydroxyl group."
- ],
- [
-  "b_carboxyl",
-  "",
-  "en",
-  "Carboxyl group."
- ],
- [
-  "b_water",
-  "",
-  "en",
-  "Water."
- ],
- [
-  "b_litmus",
-  "",
-  "en",
-  "Litmus paper."
- ],
- [
-  "r_1",
-  "",
-  "en",
-  "Two bonds join the carbon atoms."
- ],
- [
-  "r_2",
-  "",
-  "en",
-  "The new group is a hydroxyl group."
- ],
- [
-  "r_3",
-  "",
-  "en",
-  "One bond broke. One bond is left."
- ],
- [
-  "r_4",
-  "",
-  "en",
-  "The end is now a carboxyl group."
- ],
- [
-  "r_5",
-  "",
-  "en",
-  "Each molecule has two carbon atoms."
- ],
- [
-  "r_6",
-  "",
-  "en",
-  "The carboxyl group makes it an acid."
- ],
- [
-  "e_cau",
-  "",
-  "en",
-  "These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently."
+  "vi",
+  "Đây là mô hình rỗng. Em nhìn rõ các liên kết."
  ]
 ]

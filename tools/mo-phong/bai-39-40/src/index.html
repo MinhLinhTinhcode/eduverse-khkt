@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Từ gene đến protein — EduVerse</title>
+<link rel="stylesheet" href="../chung/phong.css?v=__VC__">
+<link rel="stylesheet" href="style.css?v=__V__">
+<link rel="stylesheet" href="../chung/mau.css?v=__VC__">
+</head>
+<body>
+<main class="app wide" id="app">
+<section class="stage" id="stage" aria-label="Mô hình từ gene đến protein trong tế bào">
+<svg class="bay" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="474" cy="627" rx="77" ry="37" fill="#fff3dc" opacity=".12"/><ellipse cx="887" cy="692" rx="30" ry="41" fill="#f6b48f" opacity=".12"/><ellipse cx="919" cy="619" rx="40" ry="41" fill="#f6b48f" opacity=".12"/><ellipse cx="716" cy="41" rx="78" ry="30" fill="#f6b48f" opacity=".12"/><ellipse cx="974" cy="742" rx="84" ry="30" fill="#fff3dc" opacity=".12"/><ellipse cx="52" cy="113" rx="46" ry="52" fill="#f6b48f" opacity=".12"/><ellipse cx="792" cy="704" rx="79" ry="70" fill="#f6b48f" opacity=".12"/><ellipse cx="941" cy="298" rx="56" ry="63" fill="#fff3dc" opacity=".12"/><ellipse cx="910" cy="89" rx="64" ry="33" fill="#ffd2ae" opacity=".12"/><ellipse cx="349" cy="44" rx="55" ry="65" fill="#fff3dc" opacity=".12"/><ellipse cx="56" cy="387" rx="92" ry="28" fill="#fff3dc" opacity=".12"/><ellipse cx="434" cy="753" rx="44" ry="58" fill="#fff3dc" opacity=".12"/><ellipse cx="782" cy="592" rx="55" ry="32" fill="#ffd2ae" opacity=".12"/><ellipse cx="913" cy="85" rx="47" ry="54" fill="#fff3dc" opacity=".12"/><ellipse cx="86" cy="586" rx="93" ry="54" fill="#fff3dc" opacity=".12"/><ellipse cx="70" cy="407" rx="54" ry="60" fill="#fff3dc" opacity=".12"/><ellipse cx="593" cy="148" rx="52" ry="58" fill="#f6b48f" opacity=".12"/><ellipse cx="55" cy="276" rx="101" ry="63" fill="#f6b48f" opacity=".12"/><ellipse cx="763" cy="274" rx="103" ry="22" fill="#fff3dc" opacity=".12"/><ellipse cx="412" cy="242" rx="50" ry="59" fill="#f6b48f" opacity=".12"/><ellipse cx="753" cy="374" rx="116" ry="53" fill="#f6b48f" opacity=".12"/><ellipse cx="793" cy="704" rx="41" ry="42" fill="#fff3dc" opacity=".12"/><ellipse cx="374" cy="462" rx="56" ry="45" fill="#fff3dc" opacity=".12"/><ellipse cx="763" cy="18" rx="78" ry="58" fill="#ffd2ae" opacity=".12"/><ellipse cx="443" cy="114" rx="57" ry="34" fill="#ffd2ae" opacity=".12"/><ellipse cx="332" cy="90" rx="69" ry="60" fill="#ffd2ae" opacity=".12"/></svg>
+<canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
+<div class="rt" id="g0" style="visibility:hidden"><b> </b></div><div class="rt" id="g1" style="visibility:hidden"><b> </b></div>
+<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+<div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
+<div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
+<div class="bigl" id="big" hidden aria-live="polite"></div>
+<div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Từ gene đến protein"><div class="tick" aria-hidden="true"><span>Gene</span><span>Phiên mã</span><span>Ra nhân</span><span>Dịch mã</span><span>Protein</span></div></div></div>
+<div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
+<div class="start" id="start"><h1>Từ gene đến protein</h1><p lang="en">From Gene to Protein</p><button class="go" id="begin">Bắt đầu</button></div>
+</section>
+
+<section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
+</main>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Hình không đúng tỉ lệ. Gene thật dài hơn rất nhiều; ở đây chỉ vẽ 24 cặp nucleotide để đọc được chữ. Trình tự này là ví dụ tự đặt, không phải gene keratin thật.</p><p>Ở tế bào người, RNA còn được hoàn thiện trước khi ra khỏi nhân. Bước này và nhiều phân tử khác không được vẽ. Màu sắc là quy ước.</p><p>Theo SGK: các tính trạng đều do gene quy định, thông qua mRNA, protein và có thể chịu tác động của môi trường. Keratin, phần cuộn xoắn và lỗ màng nhân là kiến thức mở rộng.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình các phân tử dựng bằng mã, đã làm đơn giản. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<script src="../chung/three.min.js?v=__VC__"></script>
+<script src="app.js?v=__V__"></script>
+</body>
+</html>

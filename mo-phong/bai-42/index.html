@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chuỗi ngọc sự sống · From DNA to Chromosome — EduVerse</title>
 <meta name="description" content="Mô hình 3D: DNA quấn quanh histone, cuộn thành nhiễm sắc thể. KHTN 9, Bài 42. Bản nháp.">
-<link rel="stylesheet" href="../chung/chung.css?v=8c337214b4">
-<link rel="stylesheet" href="style.css?v=a1abd4ce4c">
+<link rel="stylesheet" href="../chung/chung.css?v=f6bebbac28">
+<link rel="stylesheet" href="style.css?v=1077258a2e">
 </head>
 <body>
 <div id="app">
@@ -38,6 +38,7 @@
       <button type="button" id="b-info" class="ib" aria-label="Thông tin" title="Thông tin">i</button>
     </header>
     <p id="cap" class="cap t3" data-cap hidden aria-live="polite"></p>
+    <nav class="steps" id="steps" aria-label="Các bước học" hidden><button type="button" data-s="0">Dự đoán</button><button type="button" data-s="1">Quan sát</button><button type="button" data-s="2">Giải thích</button><button type="button" data-s="3">Khám phá</button></nav>
     <main id="lesson"></main>
   </section>
 </div>
@@ -59,8 +60,8 @@
     <details><summary class="t2">Thư viện, giọng đọc, phông chữ</summary>
       <ul class="t3">
         <li>three.js r170 — MIT License (tệp dùng chung mo-phong/chung/three.min.js).</li>
-        <li>Giọng tiếng Anh (Anh – Anh): Piper “en_GB-cori-medium”, dữ liệu từ LibriVox (miền công cộng). Đọc theo phiên âm trên màn hình.</li>
-        <li>Tiếng Việt: chưa có tệp giọng Bắc của nhóm nên hiện bằng chữ (phụ đề).</li>
+        <li>Giọng tiếng Anh (Anh – Anh): Kokoro-82M, giọng bf_emma — Apache 2.0.</li>
+        <li>Tiếng Việt: Supertonic 3, giọng nữ — mã MIT, mô hình OpenRAIL-M. Đây là giọng máy.</li>
         <li>Phông Nunito, Andika — SIL Open Font License 1.1 (dùng chung với EduVerse).</li>
         <li>Cá heo: linh vật do nhóm EduVerse tự vẽ. Hình 3D dựng bằng mã, không dùng hình SGK.</li>
       </ul>
@@ -73,8 +74,8 @@
     <div class="row"><button class="b3 b3--main" value="close" data-close>Đóng</button></div>
   </form>
 </dialog>
-<script src="../chung/three.min.js?v=8c337214b4"></script>
-<script src="../chung/phan-hoi.js?v=8c337214b4"></script>
-<script src="app.js?v=a1abd4ce4c"></script>
+<script src="../chung/three.min.js?v=f6bebbac28"></script>
+<script src="../chung/phan-hoi.js?v=f6bebbac28"></script>
+<script src="app.js?v=1077258a2e"></script>
 </body>
 </html>

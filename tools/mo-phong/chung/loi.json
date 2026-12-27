@@ -1,22 +1,104 @@
 [
  [
   "p_excellent",
+  "cu",
+  "en",
   "Excellent!"
  ],
  [
   "p_welldone",
+  "cu",
+  "en",
   "Well done!"
  ],
  [
   "p_greatjob",
+  "cu",
+  "en",
   "Great job!"
  ],
  [
   "w_goodtry",
+  "cu",
+  "en",
   "Good try!"
  ],
  [
   "w_almost",
+  "cu",
+  "en",
   "Almost!"
+ ],
+ [
+  "e_y0",
+  "mau",
+  "en",
+  "Excellent!"
+ ],
+ [
+  "e_y1",
+  "mau",
+  "en",
+  "Well done!"
+ ],
+ [
+  "e_y2",
+  "mau",
+  "en",
+  "Great job!"
+ ],
+ [
+  "e_n0",
+  "mau",
+  "en",
+  "Good try! Look again."
+ ],
+ [
+  "e_n1",
+  "mau",
+  "en",
+  "Almost! Try again."
+ ],
+ [
+  "v_y0",
+  "mau",
+  "vi",
+  "Tuyệt vời!"
+ ],
+ [
+  "v_y1",
+  "mau",
+  "vi",
+  "Giỏi lắm!"
+ ],
+ [
+  "v_y2",
+  "mau",
+  "vi",
+  "Làm tốt lắm!"
+ ],
+ [
+  "v_n",
+  "mau",
+  "vi",
+  "Chưa đúng rồi, em nhìn lại mô hình nhé."
+ ],
+ [
+  "chon",
+  "",
+  "vi",
+  "Em bấm nút màu cam để xem mình đoán đúng không nhé."
+ ],
+ [
+  "tiep",
+  "",
+  "vi",
+  "Em bấm Tiếp nhé."
+ ],
+ [
+  "s_no",
+  "",
+  "vi",
+  "Chưa đúng chỗ. Em đọc gợi ý bên dưới nhé."
  ]
 ]

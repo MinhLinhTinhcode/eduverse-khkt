@@ -2,9 +2,9 @@
 
 Người lập: AI (Claude), đóng vai chuyên gia Hoá học và tiếng Anh. **Chưa phải ý kiến của giáo viên bộ môn thật.** Trang ghi "Bản nháp" cho đến khi giáo viên duyệt.
 
-Trang: `mo-phong/bai-24-26-27/` · Mã: `tools/mo-phong/bai-24-26-27/` · Kiểm thử: `tests/mo-phong-bai-24-26-27.test.mjs`, `tests/e2e-mo-phong-bai-24-26-27.mjs`
+Trang: `mo-phong/bai-24-26-27/` · Mã: `tools/mo-phong/bai-24-26-27/` · Kiểm thử: `tests/mo-phong-bai-24-26-27.test.mjs`, `tests/e2e-mo-phong-mau.mjs`
 
-Tệp mẫu `nai-chuoi-va-lo-giam.html` không được gửi kèm, nên trang dựng mới theo đề bài.
+Từ bản 2.18, trang dựng theo tệp mẫu `nai-chuoi-va-lo-giam.html` của giáo viên. Trong mẫu, câu "Ba phân tử khác nhau ở phần tô vàng" và phần thử quỳ tím với ethylene, ethylic alcohol là mở rộng.
 
 ## 1. Đối chiếu với SGK (đọc bản quét SGK KHTN 9, trang 111–126)
 | Nội dung trong mô phỏng | SGK | Loại |
