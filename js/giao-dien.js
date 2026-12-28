@@ -113,7 +113,7 @@
       }).join('');
       return '<details class="gd-ch"' + (t.lessons.indexOf(cur) >= 0 ? ' open' : '') + '><summary><span class="gd-ch__t"><b>' + esc(t.vi) + '</b>' + en(t.en) + '</span><small>' + (ready.length ? d + '/' + ready.length + ' bài' : 'Đang soạn') + '</small></summary><ol>' + rows + '</ol></details>';
     }).join('');
-    return '<main id="main" class="gd-page gd-page--mid gd-c-' + s[0] + '"><header class="gd-subh">' + art(s[1]) + '<div><h1>' + esc(g.subject) + '</h1>' + en(g.subjectEn || '') + '<p>Đã xong ' + p.d + '/' + p.n + ' bài</p>' + bar(p.p) + '</div></header>' + secs + '</main>';
+    return '<main id="main" class="gd-page gd-page--mid gd-c-' + s[0] + '"><header class="gd-subh">' + art(s[1]) + '<div><h1>' + esc(g.subject) + '</h1>' + en(g.subjectEn || '') + '<p>Đã học xong: ' + p.d + '/' + p.n + ' bài</p>' + bar(p.p) + '</div></header>' + secs + '</main>';
   }
 
   /* ---------- Thí nghiệm ---------- */
