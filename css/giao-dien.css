@@ -76,6 +76,8 @@ body::before { display: none !important; }
 .gd-sub:hover, .gd-lab:hover { border-color: var(--c); }
 .gd-sub__t { flex: 1; min-width: 0; }
 .gd-sub b { display: block; font-size: 1.15rem; line-height: 1.25; }
+/* môn chưa có bài: khung nhạt, viền đứt, không bấm được; chữ vẫn đủ đậm để đọc */
+.gd-sub--cho { background: transparent; border-style: dashed; color: var(--muted); } .gd-sub--cho:hover { border-color: var(--line); } .gd-sub--cho .gd-art { opacity: .38; filter: grayscale(.75); } .gd-sub--cho em { display: inline-block; margin-top: 10px; padding: 1px 12px; border-radius: 999px; background: var(--soft); color: var(--ink-2); font-size: .9rem; font-style: normal; font-weight: 700; }
 .gd-sub .gd-bar { margin: 10px 0 6px; }
 .gd-sub small { color: var(--muted); font-size: .9rem; }
 

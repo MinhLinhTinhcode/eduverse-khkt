@@ -2,6 +2,10 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.22 — 28/12/2026 (nhánh `khung-mon-sap-co`)
+
+- Trang chủ, mục Môn học: lớp 6, 7, 8 hiện đủ ba môn. Môn chưa có bài là khung nhạt, viền đứt, ghi "Sắp có", không bấm được. Môn nào có bài thật thì tự chuyển thành thẻ thường.
+
 ## 2.21 — 28/12/2026 (nhánh `giong-khoa-hoc-gd1`, chờ duyệt rồi mới gộp)
 
 - **Giọng đọc mới**: nam trầm (Supertonic 3, M2), nhịp trung bình khoảng 5 âm tiết/giây (bản trước ở Bài 14 khoảng 2,4). Có nhanh, chậm và chỗ nghỉ riêng từng câu.

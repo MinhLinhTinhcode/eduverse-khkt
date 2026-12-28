@@ -354,3 +354,8 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - AI không nghe được bằng tai: người thật cần chọn giọng và nghe lại. Giáo viên bộ môn cần đọc lại lời mới.
+
+## 28/12/2026 — Bản 2.22: khung môn "Sắp có"
+
+- **Người yêu cầu quyết định**: hiện sẵn khung nhạt cho các môn chưa có bài ở lớp 6, 7, 8.
+- **AI hỗ trợ (Claude)**: sửa `js/giao-dien.js`, `css/giao-dien.css`; không thêm nội dung bài học nào.

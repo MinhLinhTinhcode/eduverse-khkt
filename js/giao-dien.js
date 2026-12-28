@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.21 (28/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.22 (28/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -81,7 +81,7 @@
 
   function home(find) {
     const G = gradeNow(), u = user();
-    const grades = ['toan-', 'khtn-', 'lop-'].map((s) => D.grades.find((x) => x.slug === s + G)).filter((g) => g && lessonsOf(g).some(hasContent));
+    const mon = ['toan-', 'khtn-', 'lop-'].map((s) => D.grades.find((x) => x.slug === s + G)).filter(Boolean), grades = mon.filter((g) => lessonsOf(g).some(hasContent));
     const ld = window.Duo && window.Duo.last();
     let last = null; try { last = JSON.parse(window.localStorage.getItem('eduverse.last') || 'null'); } catch (e) { last = null; }
     last = last || ld;
@@ -96,8 +96,7 @@
       '<section class="gd-hero"><div class="gd-hero__t"><h1>' + (name ? 'Chào ' + esc(name) + '!' : 'Chào em!') + '</h1>' + cta + '</div>' + dolphin() +
       '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' + (trongApp() && '<div class="gd-trong-k">' + trongApp() + '</div>') + window.GiaoBai.theHoc() +
       '<section class="gd-sec"><div class="gd-h"><h2>Môn học</h2>' + gradeSwitch() + '</div>' +
-      (grades.length ? '<ul class="gd-subs">' + grades.map((x) => { const p = progress(x), s = sub(x); return '<li><a class="gd-sub gd-c-' + s[0] + '" href="#/' + x.slug + '">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + bar(p.p) + '<small>Đã xong ' + p.d + '/' + p.n + ' bài</small></span></a></li>'; }).join('') + '</ul>'
-        : '<p class="gd-empty">Lớp ' + G + ' chưa có bài học. Em có thể chọn lớp 9, hoặc <a href="#/tu-vung-toan">học từ vựng Toán lớp ' + G + '</a>.</p>') + '</section>' +
+      '<ul class="gd-subs">' + mon.map((x) => { const p = progress(x), s = sub(x); if (!p.n) return '<li><div class="gd-sub gd-sub--cho">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + '<em>Sắp có</em></span></div></li>'; return '<li><a class="gd-sub gd-c-' + s[0] + '" href="#/' + x.slug + '">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + bar(p.p) + '<small>Đã xong ' + p.d + '/' + p.n + ' bài</small></span></a></li>'; }).join('') + '</ul></section>' +
       '<section class="gd-sec"><div class="gd-h"><h2>Vào phòng thí nghiệm</h2><a class="gd-more" href="#/thi-nghiem">Xem tất cả</a></div>' + labGrid(labs) + '</section></main>';
   }
 
