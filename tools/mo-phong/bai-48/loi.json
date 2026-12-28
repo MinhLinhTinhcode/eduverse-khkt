@@ -1,0 +1,350 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Sâu đang ăn lá ngô! Cứ thế này, cả ruộng sẽ hỏng mất."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Thế nhưng ngay bên cạnh… cây ngô này vẫn lành lặn!"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Bí mật nằm trong một đoạn DNA rất nhỏ. Đó là một gene."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Cùng một ruộng, cùng một loài sâu. Vì sao cây ngô này tự chống được sâu?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là một loài vi khuẩn. Em tìm đoạn màu cam nhé. Đó là gene đích."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Vòng plasmid mở ra… Gene đích được ghép vào! Em nhìn xem, nó nằm ở đâu?"
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Thể truyền đi vào tế bào cây ngô! Em dõi theo đoạn màu cam nhé."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Một tế bào phân chia thành cả khối tế bào. Rồi cây con mọc lên!"
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Ra ruộng thôi! Sâu bò lên cả hai cây. Cây nào bị ăn?"
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Gene đích được ghép vào plasmid, thành thể truyền tái tổ hợp. Thể truyền đưa gene đích vào hệ gene của tế bào cây. Tế bào được nuôi thành cây biến đổi gene."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Các nhà khoa học lấy một gene có ích, ghép vào plasmid. Plasmid mang gene vào tế bào cây. Tế bào lớn lên thành một cây mới."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc gene đích nằm trong plasmid."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo tới lúc cây con mọc lên."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào gene đích."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Gene đích là gene quy định tính trạng mong muốn. Ở đây là gene kháng sâu, lấy từ một loài vi khuẩn."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Người ta ghép gene đích vào plasmid, tạo thành thể truyền tái tổ hợp."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Thể truyền đưa gene đích vào tế bào cây ngô. Gene đích được cài vào hệ gene của tế bào."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Người ta chọn những tế bào đã nhận gene, rồi nuôi trong môi trường dinh dưỡng nhân tạo. Tế bào phân chia thành mô sẹo, rồi mọc thành cây con."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Cây ngô tự tạo ra protein diệt sâu, nên kháng được sâu. Đó là cây trồng biến đổi gene."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Cây biến đổi gene có lợi ích, và cũng có thể có rủi ro. Vì vậy, cần đánh giá an toàn trước khi trồng rộng rãi."
+ ],
+ [
+  "lk",
+  "mau",
+  "vi",
+  "Hạt gạo màu vàng! Đây là lúa vàng. Cây lúa được chuyển gene tổng hợp β-carotene, chất giúp cơ thể người tạo ra vitamin A."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Gene kháng sâu này lấy từ một loài vi khuẩn."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Plasmid là một DNA nhỏ, dạng vòng."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Plasmid mang gene đích gọi là thể truyền tái tổ hợp."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Gene đích đã nằm trong hệ gene của tế bào cây."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Môi trường dinh dưỡng nhân tạo giúp tế bào phân chia."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Cây con mọc lên từ tế bào đã nhận gene đích."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Lá cây ngô thường bị thủng lỗ chỗ."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Nhờ gene này, cây tự tạo ra protein diệt sâu."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn xem đoạn màu cam nằm trong cơ thể nào."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em dò theo sợi màu xanh dương, xem nó có đầu cuối không."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em tìm đoạn màu cam trên chiếc vòng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em tìm đoạn màu cam ở trong nhân tế bào."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn chiếc đĩa: bên dưới khối tế bào có gì?"
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn các vòng tròn phóng to, xem có đoạn màu cam không."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn lá của hai cây ngô."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nhìn vòng tròn phóng to ở phía trên mỗi cây ngô."
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Gene đích nằm ở đâu?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Tế bào của cây con có gene đích không?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao cây kia kháng được sâu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How can this maize fight insects?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Scientists take a useful gene. They join it to a plasmid. The plasmid carries it into a plant cell. The cell grows into a new plant."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "This is a hungry caterpillar."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This is a healthy plant."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "This is a gene."
+ ],
+ [
+  "w_gene",
+  "mau",
+  "en",
+  "This is the target gene."
+ ],
+ [
+  "w_bac",
+  "mau",
+  "en",
+  "This is a bacterium."
+ ],
+ [
+  "w_pla",
+  "mau",
+  "en",
+  "This is a plasmid."
+ ],
+ [
+  "w_cell",
+  "mau",
+  "en",
+  "This is a plant cell."
+ ],
+ [
+  "w_nuc",
+  "mau",
+  "en",
+  "This is the nucleus."
+ ],
+ [
+  "w_dna",
+  "mau",
+  "en",
+  "This is DNA."
+ ],
+ [
+  "w_cal",
+  "mau",
+  "en",
+  "This is callus."
+ ],
+ [
+  "w_you",
+  "mau",
+  "en",
+  "This is a young plant."
+ ],
+ [
+  "w_mai",
+  "mau",
+  "en",
+  "This is maize."
+ ],
+ [
+  "w_wor",
+  "mau",
+  "en",
+  "This is a caterpillar."
+ ],
+ [
+  "w_ric",
+  "mau",
+  "en",
+  "This is golden rice."
+ ]
+]

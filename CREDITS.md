@@ -121,3 +121,14 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | Giọng tiếng Việt: thu lại toàn bộ ở bản 2.21 | Supertonic 3, giọng nam có sẵn M2 (máy đọc, không nhái người thật) — https://github.com/supertone-inc/supertonic | Mã MIT; mô hình OpenRAIL-M |
 | Bốn mẫu nghe thử 28/12/2026 (đã chọn M2) | Supertonic 3, bốn giọng có sẵn M2, M5, M4 (nam), F3 (nữ). Giọng tổng hợp, không nhái người thật | Mã MIT; mô hình BigScience OpenRAIL-M: phải ghi rõ là giọng máy, không dùng để giả giọng người khác |
 | Phông Nunito; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
+
+## Bảy mô hình 3D số 12–18 (bản 2.23) — bản nháp
+
+`mo-phong/bai-3/`, `bai-6/`, `bai-7/`, `bai-32/`, `bai-35/`, `bai-46/`, `bai-48/` dựng từ bảy tệp HTML do giáo viên hướng dẫn gửi ngày 28/12/2026 (thư mục "VER 2"; theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Hình dựng bằng mã, không dùng hình SGK, không dùng mô hình tải về.
+
+| Phần | Nguồn | Giấy phép |
+|---|---|---|
+| three.js r170 — dùng chung `mo-phong/chung/three.min.js` | https://threejs.org | MIT |
+| Giọng tiếng Anh – Anh (có sẵn trong tệp mẫu) | Kokoro-82M, giọng bf_emma | Apache 2.0 |
+| Giọng tiếng Việt: Bài 3, 46, 48 có sẵn trong tệp mẫu; Bài 6, 7, 32, 35 thu lại | Supertonic 3, giọng nam có sẵn M2 (máy đọc, không nhái người thật) | Mã MIT; mô hình OpenRAIL-M |
+| Phông Nunito; cá heo | SIL OFL 1.1; bộ hình EduVerse | |

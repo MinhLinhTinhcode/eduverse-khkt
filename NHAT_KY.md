@@ -359,3 +359,24 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 - **Người yêu cầu quyết định**: hiện sẵn khung nhạt cho các môn chưa có bài ở lớp 6, 7, 8.
 - **AI hỗ trợ (Claude)**: sửa `js/giao-dien.js`, `css/giao-dien.css`; không thêm nội dung bài học nào.
+
+## 28/12/2026 — Bản 2.23: bảy mô hình 3D mới (nhánh mo-phong-12-18, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp các mẫu số 12–18 vừa thêm vào thư mục Drive, theo đúng khuôn 11 mô hình trước.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách bảy tệp mẫu thành trang riêng trong `mo-phong/`; gắn thẻ vào Bài 3, 6, 7, 32, 35, 46, 48.
+- Viết lời dẫn và nhiệm vụ cho Bài 7, 32, 35; thu lại lời tiếng Việt của Bài 6, 7, 32, 35.
+- Sửa bố cục trên điện thoại; sửa phép tính năng lượng khi có ma sát; thêm kiểm thử khoa học.
+- Mở bản quét SGK để đối chiếu: `docs/PHAN_BIEN_MO_PHONG_12_18.md`.
+
+**Kết quả thử**
+- `npm test` 179/179; giao diện chung 7941/7941. Chạy hết bài bằng trình duyệt cho cả bảy mô hình ở 360×680, 1280×720 và bản hình 2D 390×780: 0 lỗi. Bài 6, 32, 35, 46 thử thêm có chuyển động ở 700×640; Bài 3 ở 820×1180; Bài 48 ở 1366×700.
+- Lỗi tự tìm ra và đã sửa: nút Tên bộ phận bị nút Về bài học che (Bài 3, 46 trên điện thoại); nút Tên bộ phận không hiện gì khi thanh trượt nằm giữa hai mức (Bài 32).
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.

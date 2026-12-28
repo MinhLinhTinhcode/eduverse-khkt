@@ -547,14 +547,14 @@
     { lesson: 'khtn9-bai6', page: 30, after: 'fig', id: 'olab-tir' },
     { lesson: 'khtn9-bai6', page: 32, after: 'ex', id: 'olab-water' },
     { lesson: 'khtn9-bai6', page: 33, after: 'ask', id: 'olab-mirage' },
-    { lesson: 'khtn9-bai6', page: 33, after: 'fig', nth: 2, id: 'olab-fiber' },
+    { lesson: 'khtn9-bai6', page: 33, after: 'fig', nth: 2, id: 'olab-fiber', mh: ['bai-6/', 'Tia sáng trong cáp quang', 'Light in an Optical Fibre'] },
     { lesson: 'khtn9-bai7', page: 35, after: 'fig', id: 'oprism-disp' },
     { lesson: 'khtn9-bai7', page: 36, after: 'fig', nth: 2, id: 'oprism-trace' },
     { lesson: 'khtn9-bai7', page: 37, after: 'ex', id: 'oprism-task' },
     { lesson: 'khtn9-bai7', page: 38, after: 'fig', id: 'oprism-colour' },
     { lesson: 'khtn9-bai7', page: 38, after: 'ask', nth: 2, id: 'oprism-scene' },
     { lesson: 'khtn9-bai7', page: 39, after: 'key', nth: 2, id: 'oprism-disc' },
-    { lesson: 'khtn9-bai7', page: 39, after: 'fig', nth: 2, id: 'oprism-rainbow' },
+    { lesson: 'khtn9-bai7', page: 39, after: 'fig', nth: 2, id: 'oprism-rainbow', mh: ['bai-7/', 'Cầu vồng trong giọt mưa', 'A Rainbow in a Raindrop'] },
     { lesson: 'khtn9-bai8', page: 41, after: 'fig', id: 'olens-class' },
     { lesson: 'khtn9-bai8', page: 42, after: 'activity', id: 'olens-rays' },
     { lesson: 'khtn9-bai8', page: 43, after: 'fig', id: 'olens-point' },
@@ -708,7 +708,7 @@
     { lesson: 'khtn9-bai32', page: 142, after: 'activity', nth: 1, id: 'chain-type' },
     { lesson: 'khtn9-bai32', page: 142, after: 'activity', nth: 2, id: 'poly-phys' },
     { lesson: 'khtn9-bai32', page: 143, after: 'activity', nth: 1, id: 'plastic-sym' },
-    { lesson: 'khtn9-bai32', page: 144, after: 'activity', nth: 1, id: 'mat-care' },
+    { lesson: 'khtn9-bai32', page: 144, after: 'activity', nth: 1, id: 'mat-care', mh: ['bai-32/', 'Từ mủ cao su đến lốp xe', 'From Latex to Tyre', 143] },
     { lesson: 'khtn9-bai32', page: 144, after: 'activity', nth: 2, id: 'mat-sort' },
     { lesson: 'khtn9-bai32', page: 145, after: 'activity', nth: 1, id: 'plastic-5r' },
     { lesson: 'khtn9-bai32', page: 145, after: 'activity', nth: 2, id: 'ch9-review2' },
@@ -738,7 +738,7 @@
     { lesson: 'khtn9-bai35', page: 155, after: 'activity', nth: 3, id: 'green-actions' },
     { lesson: 'khtn9-bai35', page: 156, after: 'activity', nth: 1, id: 'carbon-forms' },
     { lesson: 'khtn9-bai35', page: 156, after: 'activity', nth: 2, id: 'cycle-map' },
-    { lesson: 'khtn9-bai35', page: 157, after: 'activity', nth: 1, id: 'cycle-sim' },
+    { lesson: 'khtn9-bai35', page: 157, after: 'activity', nth: 1, id: 'cycle-sim', mh: ['bai-35/', 'Hành trình của carbon', 'The Journey of Carbon'] },
     { lesson: 'khtn9-bai35', page: 158, after: 'activity', nth: 1, id: 'greenhouse' },
     { lesson: 'khtn9-bai35', page: 158, after: 'activity', nth: 2, id: 'ch10-review' },
     { lesson: 'khtn9-bai35', page: 158, after: 'activity', nth: 3, id: 'chem-review' },
@@ -784,8 +784,8 @@
       if (!page || page.blocks.some((b) => b.t === 'sim' && b.id === p.id)) return;
       let i = -1, seen = 0;
       page.blocks.forEach((b, k) => { if (b.t === p.after && ++seen === (p.nth || 1)) i = k; });
-      // mh / mhSau: thẻ mô hình 3D đặt ngay trước / ngay sau thí nghiệm này
-      const the = (m) => (m ? [{ t: 'mohinh', sgk: p.lesson, trang: p.page, href: 'mo-phong/' + m[0], vi: 'Mô hình 3D: ' + m[1], en: '3D model: ' + m[2], note: 'Bản nháp · chỉ tải khi em bấm mở' }] : []);
+      // mh / mhSau: thẻ mô hình 3D đặt ngay trước / ngay sau thí nghiệm này; phần tử thứ tư là trang SGK khi khác trang đang đặt
+      const the = (m) => (m ? [{ t: 'mohinh', sgk: p.lesson, trang: m[3] || p.page, href: 'mo-phong/' + m[0], vi: 'Mô hình 3D: ' + m[1], en: '3D model: ' + m[2], note: 'Bản nháp · chỉ tải khi em bấm mở' }] : []);
       page.blocks.splice(i < 0 ? page.blocks.length : i + 1, 0, ...the(p.mh), { t: 'sim', id: p.id }, ...the(p.mhSau));
     });
   }

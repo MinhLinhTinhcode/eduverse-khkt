@@ -210,3 +210,54 @@ Tổng 444 câu; 147 câu cần nghe, trong đó 25 câu máy nghe khớp thấp
 | | Khoá | Phải đọc | Máy nghe thành |
 |---|---|---|---|
 | ☐ | **khớp thấp** `tiep` | Em bấm Tiếp nhé. | em bấm tiếp nhá |
+
+
+# Bản 2.23: bốn mô hình thu lời mới
+
+Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần nghe thử một lượt.
+
+## Bài 6
+
+| | Khoá | Phải đọc | Máy nghe thành |
+|---|---|---|---|
+
+## Bài 7
+
+| | Khoá | Phải đọc | Máy nghe thành |
+|---|---|---|---|
+
+## Bài 32
+
+| | Khoá | Phải đọc | Máy nghe thành |
+|---|---|---|---|
+| ☐ | **khớp thấp** `lk` | Polymer có ba loại mạch. Mạch không phân nhánh, mạch có phân nhánh, và mạng không gian. | polymer có ba loại mạch / mạch không phân / mạch có phân / và mạng không gian |
+| ☐ | **khớp thấp** `y11` | Đây là mạch không phân nhánh. | đây là mạch không phân |
+
+## Bài 35
+
+| | Khoá | Phải đọc | Máy nghe thành |
+|---|---|---|---|
+| ☐ | `i1` | Than đá nằm sâu trong lòng đất, chứa rất nhiều carbon. | than đá nằm sâu trong lòng đất chứa rất nhiều các bon |
+| ☐ | `i3` | Than cháy hết rồi, vậy carbon đi đâu? Mình đi theo một nguyên tử carbon nhé! | than cháy hết rồi vậy các bon đi đâu / mình đi theo một nguyên tử các bon nha |
+| ☐ | `pred` | Cả đống than to, đốt xong chỉ còn một ít tro! Carbon ở trong than đã đi đâu? | cả đống than to đốt xong chỉ còn một ít trâu / các bon ở trong than đã đi đâu |
+| ☐ | `o0` | Quả cầu màu cam là nguyên tử carbon của chúng ta. Nó đang đi cùng những nguyên tử nào? | quả cầu màu cam là nguyên tử các bon của chúng ta / nó đang đi cùng những nguyên tử nào |
+| ☐ | `o2` | Trâu đang gặm cỏ. Carbon đi vào đâu, rồi đi ra đâu? | trâu đang gặm cỏ / các bon đi vào đâu rồi đi ra đâu |
+| ☐ | `sum` | Cây hấp thụ khí carbon dioxide khi quang hợp. Hô hấp và đốt nhiên liệu đưa khí này trở lại không khí. Cứ thế, carbon đi thành một vòng khép kín. | gây hấp thụ khí các bon dai ốc size khi quang hợp hô hấp và đốt nhiên liệu đưa khí này trở lại không khí cứ thế các bon đi thành một vòng khép kín |
+| ☐ | `fin` | Cây lấy khí carbon dioxide. Động vật thở khí này ra. Đốt than làm khí này nhiều thêm. Cứ thế, carbon đi thành vòng. | cây lấy khí các bon dac size động vật thở khí này ra đốt than làm khí này nhiều thêm cứ thế các bon đi thành vòng |
+| ☐ | `g0` | Trong không khí, carbon nằm trong khí carbon dioxide. Mỗi phân tử có một nguyên tử carbon và hai nguyên tử oxygen. | trong không khí các bon nằm trong khí các bon dai oxy mỗi phân tử có một nguyên tử các bon và hai nguyên tử oxy |
+| ☐ | `g1` | Cây xanh hấp thụ khí carbon dioxide để quang hợp. Carbon ở lại trong cây, còn khí oxygen bay ra. | cây xanh hấp thụ khí các bondai ốc size để quang hợp các bon ở lại trong cây còn khí oxy gen bay ra |
+| ☐ | `g2` | Trâu ăn cỏ, carbon đi vào cơ thể trâu. Khi trâu hô hấp, carbon lại ra không khí, trong khí carbon dioxide. | trâu ăn cỏ các bon đi vào cơ thể trâu khi trâu hô hấp các bon lại ra không khí trong khí các bon dai ốc size |
+| ☐ | `g4` | Khi con người đào than lên đốt, carbon trở lại không khí rất nhanh. | khi con người đào than lên đốt các bon trở lại không khí rất nhanh |
+| ☐ | `g5` | Đốt nhiều nhiên liệu hoá thạch làm khí carbon dioxide tăng, Trái Đất nóng lên. Ta cần tiết kiệm năng lượng và trồng thêm cây. | đốt nhiều nhiên liệu hóa thạch làm khí các bon dai ốc size tăng trái đất nóng lên ta cần tiết kiệm năng lượng và trồng thêm cây |
+| ☐ | `lk` | Đây là cả chu trình carbon. Mũi tên xanh là hấp thụ, mũi tên cam là phát thải. | đây là cả chu trình các bon mũi tên xanh là hấp thụ mũi tên cam là phát thải |
+| ☐ | **khớp thấp** `lt` | Trồng thêm cây, cây hấp thụ nhiều khí carbon dioxide hơn. | trồng thêm cây hấp thụ nhiều khí các bon daioxi hơn |
+| ☐ | `lb` | Đốt nhiều than, khí carbon dioxide trong không khí tăng lên. | đốt nhiều than khí các bon dai ốc size trong không khí tăng lên |
+| ☐ | `y00` | CO₂ có một nguyên tử carbon, hai nguyên tử oxygen. | phân tử các bon đai ốc sai có một nguyên tử các bon hai nguyên tử oxy |
+| ☐ | `y11` | Carbon ở lại trong cây. | các bon lại trong cây |
+| ☐ | `y20` | Carbon có trong các chất hữu cơ của cỏ. | các bon có trong các chất hữu cơ của cỏ |
+| ☐ | `y40` | C + O₂ → CO₂, toả nhiều nhiệt. | các bon cháy trong khí oxygen tạo thành khí các bondai ốc size và tỏa nhiều nhiệt |
+| ☐ | `y41` | CO₂ tăng làm Trái Đất nóng lên. | khi các bondai ốc size tăng làm trái đất nóng lên |
+| ☐ | **khớp thấp** `h00` | Em đếm: một quả cầu C và hai quả cầu O. | em đếm nhá một quả cầu c và hai quả cầu ô |
+| ☐ | `q41` | Câu tiếp theo. CO₂ trong không khí thế nào? | câu tiếp theo khí các bon dai ốc size trong không khí thế nào |
+| ☐ | `nv0` | Kéo tới lúc con trâu trả carbon về không khí. | kéo tới lúc con trâu trả các bon về không khí |
+| ☐ | `nv1` | Kéo tới lúc carbon nằm trong than đá. | kéo tới lúc các bon nằm trong thang đá |

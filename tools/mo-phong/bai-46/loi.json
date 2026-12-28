@@ -1,0 +1,320 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Hai con ruồi giấm, cùng một loài. Con này mắt tròn, con kia mắt dẹt!"
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Bí mật nằm trong nhiễm sắc thể, nơi mang rất nhiều gene."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Có những lúc, nhiễm sắc thể… bị đứt!"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Nhiễm sắc thể này vừa bị đứt ở hai chỗ. Theo em, chuyện gì có thể xảy ra tiếp?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Mỗi chữ cái là một đoạn của nhiễm sắc thể. Em đọc thứ tự các chữ cái, rồi tìm tâm động nhé."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Đứt rồi! Một đoạn rơi ra, hai đầu còn lại nối vào nhau."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Lần này không mất đoạn nào. Ngược lại, có một đoạn xuất hiện thêm lần nữa!"
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Đứt ở hai chỗ, đoạn ở giữa quay nửa vòng, rồi nối lại. Em đọc lại thứ tự các chữ cái nhé."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Thêm một nhiễm sắc thể khác. Cả hai cùng đứt, rồi đổi đoạn cho nhau!"
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Đột biến cấu trúc nhiễm sắc thể là những biến đổi trong cấu trúc của nhiễm sắc thể. Có bốn dạng: mất đoạn, lặp đoạn, đảo đoạn và chuyển đoạn."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Nhiễm sắc thể có thể bị đứt. Một đoạn có thể bị mất, được lặp thêm, bị đảo ngược, hoặc chuyển sang nhiễm sắc thể khác. Đó là đột biến nhiễm sắc thể."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc đoạn C bị mất."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo tới lúc một đoạn bị đảo ngược."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào tâm động."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Đây là nhiễm sắc thể trước đột biến. Các đoạn xếp theo thứ tự, từ A đến H."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Mất đoạn: đoạn C bị đứt ra và mất đi. Mất gene thường gây hại. Ở người, mất một đoạn của nhiễm sắc thể số 5 gây hội chứng mèo kêu."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Lặp đoạn là khi một đoạn có thêm một lần nữa. Ví dụ là ruồi giấm mắt dẹt."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Đảo đoạn: một đoạn bị đứt, quay ngược lại, rồi nối vào chỗ cũ. Không mất đoạn nào, nhưng thứ tự đã thay đổi."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Chuyển đoạn: hai nhiễm sắc thể cùng bị đứt, rồi đổi đoạn cho nhau. Cả hai đều có cấu trúc mới."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Đột biến cấu trúc nhiễm sắc thể thường gây hại. Nhưng cũng có dạng có ích cho chọn giống, và là nguyên liệu cho tiến hoá."
+ ],
+ [
+  "lk",
+  "mau",
+  "vi",
+  "Hai con ruồi giấm đây! Ở ruồi mắt dẹt, một đoạn trên nhiễm sắc thể giới tính X đã bị lặp lại."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Tâm động là chỗ thắt lại, nằm giữa đoạn E và đoạn F."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Đoạn C đã rơi ra và mất đi."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Mất một đoạn thì nhiễm sắc thể ngắn lại."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "BC xuất hiện hai lần, nên gọi là lặp đoạn."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Đoạn này đã quay nửa vòng, nên thứ tự bị ngược lại."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Vẫn đủ các đoạn, chỉ khác thứ tự."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Đoạn AB đã chuyển sang nhiễm sắc thể thứ hai."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Đoạn MNO chuyển sang, thế vào chỗ của AB."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em tìm chỗ thắt nhỏ màu trắng."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em so hai dòng chữ, Trước và Sau."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em đếm số chữ cái ở dòng Trước và dòng Sau."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em đọc dòng Sau, tìm các chữ cái lặp lại."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em đọc dòng Sau, bắt đầu từ chữ đứng cạnh A."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em đếm số chữ cái ở dòng Trước và dòng Sau."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em tìm xem hai đoạn màu đỏ và màu cam đang ở đâu."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nhìn các chữ cái đứng ngay trước đoạn C."
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Nhiễm sắc thể bây giờ thế nào?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Có mất đoạn nào không?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Đoạn nào thế vào chỗ của AB?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What happens when a chromosome breaks?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "A chromosome can break. A piece may be lost, copied, turned around, or moved to another chromosome. This is a chromosomal mutation."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "These are fruit flies."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This is a chromosome."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "The chromosome is broken."
+ ],
+ [
+  "w_chr",
+  "mau",
+  "en",
+  "This is a chromosome."
+ ],
+ [
+  "w_cen",
+  "mau",
+  "en",
+  "This is the centromere."
+ ],
+ [
+  "w_seg",
+  "mau",
+  "en",
+  "This is a segment."
+ ],
+ [
+  "w_brk",
+  "mau",
+  "en",
+  "This is a break point."
+ ],
+ [
+  "w_fly",
+  "mau",
+  "en",
+  "This is a fruit fly."
+ ],
+ [
+  "w_eye",
+  "mau",
+  "en",
+  "This is a compound eye."
+ ]
+]

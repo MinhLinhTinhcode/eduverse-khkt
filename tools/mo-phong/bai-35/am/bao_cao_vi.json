@@ -1,0 +1,398 @@
+{
+ "i1": {
+  "doc": "[thuong]Than đá nằm sâu trong lòng đất, chứa rất nhiều các bon.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than đá nằm sâu trong lòng đất chứa rất nhiều các bon",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": true
+ },
+ "i2": {
+  "doc": "[nhanh]Nhà máy đốt than để làm ra điện.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhà máy đốt than để làm ra điện",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "[thuong]Than cháy hết rồi, vậy các bon đi đâu? | [nhanh]Mình đi theo một nguyên tử các bon nhé!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than cháy hết rồi vậy các bon đi đâu / mình đi theo một nguyên tử các bon nha",
+  "khop": 0.97,
+  "nhip": 6.3,
+  "can_nguoi_nghe": true
+ },
+ "pred": {
+  "doc": "[nhanh]Cả đống than to, đốt xong chỉ còn một ít tro! | [cham]các bon ở trong than đã đi đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cả đống than to đốt xong chỉ còn một ít trâu / các bon ở trong than đã đi đâu",
+  "khop": 0.96,
+  "nhip": 5.7,
+  "can_nguoi_nghe": true
+ },
+ "o0": {
+  "doc": "[thuong]Quả cầu màu cam là nguyên tử các bon của chúng ta. | Nó đang đi cùng những nguyên tử nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "quả cầu màu cam là nguyên tử các bon của chúng ta / nó đang đi cùng những nguyên tử nào",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "o1": {
+  "doc": "[nhanh]Khí này bay tới lá cỏ! | [thuong]Lá lấy khí gì, và thải ra khí gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi này bay tới lá cờ / là lấy khí gì và thải ra khí gì",
+  "khop": 1.0,
+  "nhip": 6.1,
+  "can_nguoi_nghe": false
+ },
+ "o2": {
+  "doc": "[thuong]Trâu đang gặm cỏ. | [cham]các bon đi vào đâu, rồi đi ra đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trâu đang gặm cỏ / các bon đi vào đâu rồi đi ra đâu",
+  "khop": 1.0,
+  "nhip": 6.1,
+  "can_nguoi_nghe": true
+ },
+ "o3": {
+  "doc": "[thuong]Lần này, cây cối bị vùi lấp rất lâu trong lòng đất. | [cham]Chúng biến thành gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lần này cây cối bị vùi lấp rất lâu trong lòng đất / chúng biến thành gì",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "[nhanh]Than được đào lên, đem đốt! | [thuong]Khí gì đang bay ra từ ống khói?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than được đào lên đem đốt / khí gì đang bay ra từ ống khói",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "sum": {
+  "doc": "Cây hấp thụ khí các bon đai ốc xai khi quang hợp. Hô hấp và đốt nhiên liệu đưa khí này trở lại không khí. Cứ thế, các bon đi thành một vòng khép kín.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gây hấp thụ khí các bon dai ốc size khi quang hợp hô hấp và đốt nhiên liệu đưa khí này trở lại không khí cứ thế các bon đi thành một vòng khép kín",
+  "khop": 0.98,
+  "nhip": 4.3,
+  "can_nguoi_nghe": true
+ },
+ "fin": {
+  "doc": "Cây lấy khí các bon đai ốc xai. Động vật thở khí này ra. Đốt than làm khí này nhiều thêm. Cứ thế, các bon đi thành vòng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cây lấy khí các bon dac size động vật thở khí này ra đốt than làm khí này nhiều thêm cứ thế các bon đi thành vòng",
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "g0": {
+  "doc": "Trong không khí, các bon nằm trong khí các bon đai ốc xai. Mỗi phân tử có một nguyên tử các bon và hai nguyên tử ô xi gen.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong không khí các bon nằm trong khí các bon dai oxy mỗi phân tử có một nguyên tử các bon và hai nguyên tử oxy",
+  "khop": 0.97,
+  "nhip": 4.4,
+  "can_nguoi_nghe": true
+ },
+ "g1": {
+  "doc": "Cây xanh hấp thụ khí các bon đai ốc xai để quang hợp. các bon ở lại trong cây, còn khí ô xi gen bay ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cây xanh hấp thụ khí các bondai ốc size để quang hợp các bon ở lại trong cây còn khí oxy gen bay ra",
+  "khop": 0.98,
+  "nhip": 3.7,
+  "can_nguoi_nghe": true
+ },
+ "g2": {
+  "doc": "Trâu ăn cỏ, các bon đi vào cơ thể trâu. Khi trâu hô hấp, các bon lại ra không khí, trong khí các bon đai ốc xai.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trâu ăn cỏ các bon đi vào cơ thể trâu khi trâu hô hấp các bon lại ra không khí trong khí các bon dai ốc size",
+  "khop": 0.98,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "g3": {
+  "doc": "Khi cây cối bị vùi lấp, sau hàng trăm triệu năm, chúng biến thành than đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi cây cối bị vùi lấp sau hàng trăm triệu năm chúng biến thành than đá",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "Khi con người đào than lên đốt, các bon trở lại không khí rất nhanh.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi con người đào than lên đốt các bon trở lại không khí rất nhanh",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ },
+ "g5": {
+  "doc": "Đốt nhiều nhiên liệu hoá thạch làm khí các bon đai ốc xai tăng, Trái Đất nóng lên. Ta cần tiết kiệm năng lượng và trồng thêm cây.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đốt nhiều nhiên liệu hóa thạch làm khí các bon dai ốc size tăng trái đất nóng lên ta cần tiết kiệm năng lượng và trồng thêm cây",
+  "khop": 0.98,
+  "nhip": 4.4,
+  "can_nguoi_nghe": true
+ },
+ "lk": {
+  "doc": "Đây là cả chu trình các bon. Mũi tên xanh là hấp thụ, mũi tên cam là phát thải.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là cả chu trình các bon mũi tên xanh là hấp thụ mũi tên cam là phát thải",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": true
+ },
+ "lt": {
+  "doc": "Trồng thêm cây, cây hấp thụ nhiều khí các bon đai ốc xai hơn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trồng thêm cây hấp thụ nhiều khí các bon daioxi hơn",
+  "khop": 0.94,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "lb": {
+  "doc": "Đốt nhiều than, khí các bon đai ốc xai trong không khí tăng lên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đốt nhiều than khí các bon dai ốc size trong không khí tăng lên",
+  "khop": 0.97,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "Phân tử các bon đai ốc xai có một nguyên tử các bon, hai nguyên tử ô xi gen.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phân tử các bon đai ốc sai có một nguyên tử các bon hai nguyên tử oxy",
+  "khop": 0.97,
+  "nhip": 3.7,
+  "can_nguoi_nghe": true
+ },
+ "y10": {
+  "doc": "Đó là quá trình quang hợp, cần có ánh sáng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đó là quá trình quang hợp cần có ánh sáng",
+  "khop": 1.0,
+  "nhip": 6.5,
+  "can_nguoi_nghe": false
+ },
+ "y11": {
+  "doc": "Các bon ở lại trong cây.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các bon lại trong cây",
+  "khop": 0.97,
+  "nhip": 7.2,
+  "can_nguoi_nghe": true
+ },
+ "y20": {
+  "doc": "Các bon có trong các chất hữu cơ của cỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các bon có trong các chất hữu cơ của cỏ",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": true
+ },
+ "y21": {
+  "doc": "Đó là quá trình hô hấp. Cây cối cũng hô hấp.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đó là quá trình hô hấp cây cối cung hô hấp",
+  "khop": 1.0,
+  "nhip": 6.5,
+  "can_nguoi_nghe": false
+ },
+ "y30": {
+  "doc": "Than đá là nhiên liệu hoá thạch, hình thành hàng trăm triệu năm.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than đá là nhiên liệu hóa thạch hình thành hàng trăm triệu năm",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Các bon cháy trong khí ô xi gen, tạo thành khí các bon đai ốc xai và toả nhiều nhiệt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các bon cháy trong khí oxygen tạo thành khí các bondai ốc size và tỏa nhiều nhiệt",
+  "khop": 0.98,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ },
+ "y41": {
+  "doc": "Khí các bon đai ốc xai tăng làm Trái Đất nóng lên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi các bondai ốc size tăng làm trái đất nóng lên",
+  "khop": 0.96,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ },
+ "h00": {
+  "doc": "Em đếm nhé, một quả cầu xê và hai quả cầu ô.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm nhá một quả cầu c và hai quả cầu ô",
+  "khop": 0.92,
+  "nhip": 6.1,
+  "can_nguoi_nghe": true
+ },
+ "h10": {
+  "doc": "Em nhìn khí nào bay đến lá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn khi nào bay đến lá",
+  "khop": 1.0,
+  "nhip": 6.8,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em đọc chữ trên hai quả cầu đang bay lên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đọc chữ trên hai quả cầu đang bay lên",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em nhìn quả cầu cam nằm ở đâu sau khi trâu ăn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn quả cầu cam nằm ở đâu sau khi trâu ăn",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "Em đếm các quả cầu đi ra từ mũi trâu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm các quả cầu đi ra từ mũi châu",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Em nhìn lớp màu đen, chỗ quả cầu cam dừng lại.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn lớp màu đen chỗ quả cầu cam dừng lại",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em đọc chữ trên các quả cầu ở miệng ống khói.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đọc chữ trên các quả cầu ở miệng ống khói",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "h41": {
+  "doc": "Em nhìn bầu trời: nhiều hay ít phân tử hơn lúc đầu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn bầu trời nhiều hay ít phân tử hơn lúc đầu",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Khí nào bay ra?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo khi nào bay ra",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Trâu thở ra khí gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo trâu thở ra khí gì",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. khí các bon đai ốc xai trong không khí thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo khí các bon dai ốc size trong không khí thế nào",
+  "khop": 0.97,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc con trâu trả các bon về không khí.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc con trâu trả các bon về không khí",
+  "khop": 1.0,
+  "nhip": 5.9,
+  "can_nguoi_nghe": true
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc các bon nằm trong than đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc các bon nằm trong thang đá",
+  "khop": 0.98,
+  "nhip": 6.3,
+  "can_nguoi_nghe": true
+ },
+ "nv2": {
+  "doc": "Trồng thêm cây, rồi xem bầu trời thay đổi thế nào.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trồng thêm cây rồi xem bầu trời thay đổi thế nào",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ }
+}

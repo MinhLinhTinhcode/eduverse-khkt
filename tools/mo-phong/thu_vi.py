@@ -53,7 +53,7 @@ def main(bai, chi_thu):
         tep = f'{GOC}/{b}/am/bao_cao_vi.json'
         bao_cao = json.load(open(tep)) if os.path.exists(tep) else {}
         for khoa, loi, ngon_ngu, phu_de in json.load(open(f'{GOC}/{b}/loi.json')):
-            if ngon_ngu != 'vi' or (chi_thu and khoa not in chi_thu):
+            if ngon_ngu != 'vi' or loi == 'mau' or (chi_thu and khoa not in chi_thu):
                 continue
             doc = noi(loi or phu_de)
             cu = bao_cao.get(khoa, {})

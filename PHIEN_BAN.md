@@ -2,6 +2,14 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.23 — 28/12/2026 (nhánh `mo-phong-12-18`, chờ duyệt rồi mới gộp)
+
+- **Bảy mô hình 3D mới** (bản nháp), dựng từ tệp mẫu của giáo viên: Bài 3 Tàu lượn và cơ năng; Bài 6 Tia sáng trong cáp quang; Bài 7 Cầu vồng trong giọt mưa; Bài 32 Từ mủ cao su đến lốp xe; Bài 35 Hành trình của carbon; Bài 46 Khi nhiễm sắc thể bị đứt; Bài 48 Cây trồng biến đổi gene. Có thẻ trong bài học và ở trang Thí nghiệm. Cả web có 18 mô hình.
+- Cùng khuôn với 11 mô hình trước: dự đoán, quan sát, giải thích bằng tiếng Anh, khám phá với ba nhiệm vụ; có lời đọc cho từng nút, bản hình 2D cho máy không chạy được 3D, dùng được khi mất mạng.
+- Giọng: Bài 3, 46, 48 giữ nguyên tiếng trong tệp mẫu. Bài 6, 7, 32, 35 tệp mẫu dùng giọng nữ cũ, đã thu lại bằng giọng nam trầm đang dùng (M2); Bài 7, 32, 35 có lời dẫn mới và ba nhiệm vụ mới.
+- Điện thoại: bảng năng lượng (Bài 3) và bảng Trước – Sau (Bài 46) không còn bị nhãn che; nút Tên bộ phận nằm cùng hàng nút; Bài 3, 7, 48 mở sẵn ở mức hình nhẹ.
+- Sửa phép tính ở Bài 3: khi bật ma sát, tổng thế năng + động năng + nhiệt năng luôn đúng 100%.
+
 ## 2.22 — 28/12/2026 (nhánh `khung-mon-sap-co`)
 
 - Trang chủ, mục Môn học: lớp 6, 7, 8 hiện đủ ba môn. Môn chưa có bài là khung nhạt, viền đứt, ghi "Sắp có", không bấm được. Môn nào có bài thật thì tự chuyển thành thẻ thường.

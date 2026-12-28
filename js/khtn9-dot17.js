@@ -433,6 +433,7 @@
         ACT('', 'Quan sát Hình 48.1', 'Study Figure 48.1', 'Mô tả quá trình tạo cây biến đổi gene theo các bước trong hình.', 'Describe how a genetically modified plant is made, step by step.'),
         FIGB('ch48a', '48.1', 'Công nghệ tạo cây biến đổi gene (sơ đồ tự vẽ lại)', 'Making a genetically modified plant (own redrawn diagram)'),
         P('Ví dụ: ngô Bt kháng sâu (gene tạo protein diệt sâu có nguồn gốc từ vi khuẩn Bacillus thuringiensis), “lúa vàng” chuyển gene tổng hợp β-carotene giúp cơ thể người tạo vitamin A, đu đủ mang gene kháng virus gây bệnh…', 'Examples: Bt maize resists pests (the pest-killing protein gene comes from the bacterium Bacillus thuringiensis), golden rice carries a gene for β-carotene so the body can make vitamin A, and papaya carries a gene for resistance to a disease virus.'),
+        { t: 'mohinh', sgk: 'khtn9-bai48', trang: 207, href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         SIM('w48-trans')
       ] },
       { number: 208, blocks: [
