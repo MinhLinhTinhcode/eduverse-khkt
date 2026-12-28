@@ -119,4 +119,5 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | Hình dạng ethylene, ethylic alcohol, acetic acid, nước, oxygen, glucose | RDKit — https://www.rdkit.org | BSD 3 điều khoản |
 | Giọng tiếng Anh – Anh, cả Bài 42 và lời khen chung | Kokoro-82M v1.0, giọng bf_emma — https://huggingface.co/hexgrad/Kokoro-82M | Apache 2.0 |
 | Giọng tiếng Việt: thu lại toàn bộ ở bản 2.20 | Supertonic 3, giọng nữ thứ ba (F3) — https://github.com/supertone-inc/supertonic | Mã MIT; mô hình OpenRAIL-M |
+| Bốn mẫu nghe thử 28/12/2026 (chưa dùng trong trang) | Supertonic 3, bốn giọng có sẵn M2, M5, M4 (nam), F3 (nữ). Giọng tổng hợp, không nhái người thật | Mã MIT; mô hình BigScience OpenRAIL-M: phải ghi rõ là giọng máy, không dùng để giả giọng người khác |
 | Phông Nunito; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |

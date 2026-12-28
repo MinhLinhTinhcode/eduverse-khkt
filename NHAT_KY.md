@@ -337,3 +337,20 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa đo tốc độ trên điện thoại thật. Lời mới cần giáo viên bộ môn đọc lại.
+
+## 28/12/2026 — Giai đoạn 1: giọng đọc kiểu chương trình khoa học (nhánh giong-khoa-hoc-gd1, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Giọng nhanh, trầm ấm, cuốn hút hơn; biến mô hình thành thí nghiệm có đo đạc. Duyệt từng giai đoạn.
+- Giọng được chọn: (nhóm tự điền)
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Đo bản đang chạy của Bài 14: khoảng 2,4 âm tiết/giây. Làm 4 mẫu nghe thử ở 4,1–4,7 âm tiết/giây.
+- Đưa mã giọng đọc vào repo (`giong.py`, `cach_doc.py`), viết lại `thu_vi.py`, gọn lại `thu_am.py`, sửa lỗi "khí CO" không được đổi cách đọc.
+- Soạn lời dẫn mới cho 11 bài ở `docs/LOI_DOC_MOI.md`, chưa gắn vào trang.
+
+**Chưa làm được / cần người thật**
+- AI không nghe được bằng tai: người thật cần chọn giọng và nghe lại. Giáo viên bộ môn cần đọc lại lời mới.
