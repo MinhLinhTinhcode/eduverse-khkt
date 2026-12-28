@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.21 — 28/12/2026 (nhánh `giong-khoa-hoc-gd1`, chờ duyệt rồi mới gộp)
+
+- **Giọng đọc mới**: nam trầm (Supertonic 3, M2), nhịp trung bình khoảng 5 âm tiết/giây (bản trước ở Bài 14 khoảng 2,4). Có nhanh, chậm và chỗ nghỉ riêng từng câu.
+- **Lời dẫn mới** cho 11 mô hình: mở bằng điều bất ngờ, câu ngắn. Nói rõ dầu nằm trong khe đá (Bài 25), chỗ nối glucose khác nhau (Bài 30), mưa acid (Bài 34), khí CO độc (Bài 20), ethylic alcohol trong giấm chuối từ đường (Bài 24, 26, 27).
+- Sửa bảng cách đọc: "khí CO" trước đây không được đổi. Mã giọng đọc đã nằm trong repo, cách cài ở `tools/mo-phong/GIONG_DOC.md`.
+- Danh sách câu cần người thật nghe lại: `docs/CAU_CAN_NGHE_LAI.md`. Tiếng Anh giữ nguyên.
+
 ## 2.20 — 28/12/2026 (nhánh `giong-moi-nhiem-vu`, nối tiếp 2.19)
 
 Theo góp ý "giọng đọc hấp dẫn hơn, thí nghiệm sửa cho tốt nhất". Không đổi cơ sở dữ liệu, khoá lưu tiến độ, `_headers` hay `sw.js`.

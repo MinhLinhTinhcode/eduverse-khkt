@@ -54,16 +54,16 @@ def ghi_wav(x, sr, tep):
 
 # ---------------------------------------------------------------- nhịp đọc
 # Trong loi.json, cột "lời đọc" có thể mang dấu nhịp (phụ đề thì không):
-#   [nhanh] [thuong] [cham]  đổi tốc độ từ chỗ đó trở đi
+#   [nhanh] [thuong] [cham] [ratcham]  đổi tốc độ từ chỗ đó trở đi
 #   |  nghỉ ngắn    ||  nghỉ dài, đặt trước điều bất ngờ
-NHIP = {'nhanh': 1.10, 'thuong': 1.0, 'cham': 0.90}   # nhân với tốc độ chung của giọng
+NHIP = {'nhanh': 1.10, 'thuong': 1.0, 'cham': 0.90, 'ratcham': 0.78}   # nhân với tốc độ chung của giọng
 NGHI = {'|': 0.16, '||': 0.4}                        # giây
 
 
 def tach_nhip(chu):
     """'[nhanh]Câu một. || [cham]Câu hai.' -> [('Câu một.', 1.10, 0.45), ('Câu hai.', 0.90, 0)]"""
     ket, he_so = [], 1.0
-    for manh in re.split(r'(\[(?:nhanh|thuong|cham)\]|\|\|?)', chu):
+    for manh in re.split(r'(\[(?:nhanh|thuong|cham|ratcham)\]|\|\|?)', chu):
         manh = manh.strip()
         if not manh:
             continue
@@ -81,7 +81,7 @@ def tach_nhip(chu):
 
 def bo_nhip(chu):
     """Lời sạch, không còn dấu nhịp."""
-    return re.sub(r'\s+', ' ', re.sub(r'\[(?:nhanh|thuong|cham)\]|\|', ' ', chu)).strip()
+    return re.sub(r'\s+', ' ', re.sub(r'\[(?:nhanh|thuong|cham|ratcham)\]|\|', ' ', chu)).strip()
 
 
 def cat_lang(x, sr, nguong=0.008):

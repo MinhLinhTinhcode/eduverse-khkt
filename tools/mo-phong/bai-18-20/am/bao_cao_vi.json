@@ -1,212 +1,380 @@
 {
  "i1": {
-  "doc": "Máy bay cần vật liệu vừa nhẹ, vừa bền.",
+  "doc": "[nhanh]Máy bay cần vật liệu vừa nhẹ, vừa bền.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "máy bay cần vật liệu vừa nhẹ vừa bền",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
  },
  "i2": {
-  "doc": "Nhôm nguyên chất thì nhẹ, nhưng tiếc là lại mềm.",
-  "nghe_lai": "nhom nguyên chất thì nhẹ nhưng tiếc là lại mềm",
-  "khop": 1.0
+  "doc": "[thuong]Nhôm nguyên chất thì nhẹ. | Nhưng lại mềm!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nho nguyên chất thì nhẹ / nhưng lại mềm",
+  "khop": 0.97,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
  },
  "i3": {
-  "doc": "Vì vậy, người ta dùng hợp kim của nhôm.",
-  "nghe_lai": "vì vậy người ta dùng hợp kim của nhom",
-  "khop": 1.0
+  "doc": "[thuong]Lời giải là hợp kim của nhôm.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lời giải là hợp kim của nhom",
+  "khop": 1.0,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
  },
  "pred": {
-  "doc": "Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! Theo em, vì sao hợp kim thường cứng hơn kim loại nguyên chất?",
-  "nghe_lai": "chỉ thêm một ít nguyên tố khác nhom mềm đã cứng hơn hẳn theo em vì sao hợp kim thường cứng hơn kim loại nguyên chất",
-  "khop": 1.0
+  "doc": "[nhanh]Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! | [cham]Vì sao vậy?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chỉ thêm một ít nguyên tố khác nhom mềm đã cứng hơn hẳn / vì sao vậy",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
  },
  "o0": {
-  "doc": "Mình phóng to miếng nhôm lên rất nhiều lần nhé. Em nhìn các nguyên tử: chúng có giống nhau không?",
-  "nghe_lai": "mình phóng to miếng nhom lên rất nhiều lần nhá em nhìn các nguyên tử chúng có giống nhau không",
-  "khop": 0.99
+  "doc": "[nhanh]Phóng to miếng nhôm lên rất nhiều lần! | [thuong]Các nguyên tử này có giống nhau không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phóng to miếng nhom lên rất nhiều lần / các nguyên tử này có giống nhau không",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
  },
  "o1": {
-  "doc": "Viên bi thép ấn xuống! Em nhìn các lớp nguyên tử, rồi nhìn mặt nhôm nhé.",
-  "nghe_lai": "viên bi thép ấn xuống em nhìn các lớp nguyên tử rồi nhìn mặt nhom nhá",
-  "khop": 0.98
+  "doc": "[nhanh]Viên bi thép ấn xuống! | [thuong]Nhìn các lớp nguyên tử, rồi nhìn mặt nhôm.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "viên bi thép bắn xuống / nhìn các lớp nguyên tử rồi nhìn mặt nhom",
+  "khop": 0.97,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
  },
  "o2": {
-  "doc": "Giờ mình thêm đồng và một số nguyên tố khác. Em tìm những nguyên tử mới xem!",
-  "nghe_lai": "giờ mình thêm đồng và một số nguyên tố khác em tìm những nguyên tử mới xem",
-  "khop": 1.0
+  "doc": "[thuong]Giờ ta thêm đồng và một số nguyên tố khác. | Em tìm những nguyên tử mới nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giờ ta thêm đồng vào một số nguyên tố khác / em tìm những nguyên tử mới nhá",
+  "khop": 0.96,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  },
  "o3": {
-  "doc": "So tài nào! Hai viên bi ấn xuống với lực bằng nhau. Bên nào lõm sâu hơn?",
-  "nghe_lai": "so tài nào hai viên bi ấn xuống với lực bằng nhau bên nào lõm sâu hơn",
-  "khop": 1.0
+  "doc": "[nhanh]So tài! Hai viên bi, lực ấn bằng nhau. | [cham]Bên nào lõm sâu hơn?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "so tài hai viên bi lực cân bằng nhau / bên nào lõm sâu hơn",
+  "khop": 0.98,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
  },
  "o4": {
-  "doc": "Đây là thép, một hợp kim rất quen thuộc. Em tìm những nguyên tử nhỏ xíu màu đen nhé.",
-  "nghe_lai": "đây là thép một hợp kim rất quen thuộc em tìm những nguyên tử nhỏ xíu màu đen nhá",
-  "khop": 0.98
+  "doc": "[thuong]Đây là thép. | Em có thấy những nguyên tử nhỏ xíu màu đen không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là thép / em có thấy những nguyên tử nhỏ xíu màu đen không",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
  },
  "sum": {
-  "doc": "Trong kim loại nguyên chất, các lớp nguyên tử dễ trượt lên nhau. Trong hợp kim, các lớp khó trượt hơn, nên hợp kim thường cứng hơn.",
-  "nghe_lai": "trong kim loại nguyên chất các lớp nguyên tử dễ trượt lên nhau trong hợp kim các lớp khó trượt trượt hơn nên hợp kim cường cứng hơn",
-  "khop": 0.96
+  "doc": "[cham]Trong kim loại nguyên chất, các lớp nguyên tử dễ trượt lên nhau. Trong hợp kim, các lớp khó trượt hơn, nên hợp kim thường cứng hơn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong kim loại nguyên chất các lớp nguyên tử dễ trượt lên nhau trong hợp kim các lớp khó trượt hơn nên hợp kim thường cứng hơn",
+  "khop": 1.0,
+  "nhip": 2.7,
+  "can_nguoi_nghe": false
  },
  "exp": {
   "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
-  "nghe_lai": "em hiểu rồi đấy giờ em em thử ghép thành một câu tiếng anh nhé",
-  "khop": 0.98
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
  },
  "fin": {
-  "doc": "Trong hợp kim, các nguyên tử có kích thước khác nhau làm các lớp khó trượt. Vì vậy, hợp kim thường cứng hơn kim loại nguyên chất.",
-  "nghe_lai": "trong hợp kim các nguyên từ có kích thước khác nhau làm các lớp khó trượt vì vậy hợp kim thường cứng hơn kim loại nguyên chất",
-  "khop": 1.0
+  "doc": "[cham]Trong hợp kim, các nguyên tử có kích thước khác nhau làm các lớp khó trượt. Vì vậy, hợp kim thường cứng hơn kim loại nguyên chất.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong hợp kim các nguyên tử có kích thước khác nhau làm các lớp khó trượt vì vậy hợp kim thường cứng hơn kim loại nguyên chất",
+  "khop": 1.0,
+  "nhip": 2.9,
+  "can_nguoi_nghe": false
  },
  "g0": {
   "doc": "Trong nhôm nguyên chất, các nguyên tử giống nhau, xếp thành từng lớp đều đặn.",
-  "nghe_lai": "trong nhom nguyên chất các nguyên tử giống nhau xếp thành từng lớp đều đằn",
-  "khop": 1.0
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong nhom nguyên chất các nguyên tử giống nhau xếp thành từng lớp đều đặn",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
  },
  "g1": {
   "doc": "Khi có lực ấn, các lớp trượt lên nhau. Mặt nhôm lõm xuống mà không vỡ. Đó là tính dẻo của kim loại.",
-  "nghe_lai": "khi có lực ấn các lớp trượt lên nhau mặt nhom lõm xuống mà không vỡ đó là tính dẻo của kim loài",
-  "khop": 1.0
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi có lực ấn các lớp trượt lên nhau mặt nhom lõm xuống mà không vỡ đó là tính dẻo của kim loại",
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
  },
  "g2": {
-  "doc": "Người ta nấu chảy nhôm, rồi thêm đồng và một số nguyên tố khác. Hợp kim này gọi là đuy ra. Nhôm là kim loại cơ bản.",
-  "nghe_lai": "người ta nấu nhom rồi thêm đồng và một số nguyên tố khác hợp kim này gọi là đui nhom là kim loại cơ bản",
-  "khop": 0.96
+  "doc": "[cham]Người ta nấu chảy nhôm, rồi thêm đồng và một số nguyên tố khác. Hợp kim này gọi là đuy ra. Nhôm là kim loại cơ bản.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "người ta nấu chẩy nhom rồi thêm đồng và một số nguyên tố khác hợp kim này gọi là da nhom là kim loại cơ bản",
+  "khop": 0.98,
+  "nhip": 3.3,
+  "can_nguoi_nghe": true
  },
  "g3": {
   "doc": "Lực ấn hai bên bằng nhau. Các nguyên tử to nhỏ khác nhau làm các lớp khó trượt. Vết lõm trên hợp kim nông hơn hẳn.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "lực ấn hai bên bằng nhau các nguyên tử to nhỏ khác nhau làm các lớp khó trượt vết lõm trên hợp kim nông hơn hẳn",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
  },
  "g4": {
-  "doc": "Thép là hợp kim của sắt với các bon và một số nguyên tố khác. Nguyên tử các bon rất nhỏ, nằm trong khe giữa các nguyên tử sắt.",
+  "doc": "[cham]Thép là hợp kim của sắt với các bon và một số nguyên tố khác. Nguyên tử các bon rất nhỏ, nằm trong khe giữa các nguyên tử sắt.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "thép là hợp kim của sắt với các bon và một số nguyên tố khác nguyên tử các bon rất nhỏ nằm trong khe giữa các nguyên tử sắt",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.6,
+  "can_nguoi_nghe": true
  },
  "g5": {
   "doc": "Hợp kim này nhẹ gần như nhôm, nhưng bền và cứng hơn nhiều, nên được dùng để chế tạo máy bay.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "hợp kim này nhẹ gần như nhom nhưng bền và cứng hơn nhiều nên được dùng để chế tạo máy bay",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
  },
  "kp": {
   "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
-  "khop": 0.97
+  "khop": 0.97,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
  },
  "y00": {
   "doc": "Các nguyên tử giống nhau, xếp thành từng lớp.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "các nguyên tử giống nhau xếp thành từng lớp",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
  },
  "y10": {
   "doc": "Các lớp dễ trượt nên kim loại biến dạng được.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "các lớp dễ trượt nên kim loại biến dạng được",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
  },
  "y11": {
-  "doc": "Lõm mà không vỡ, đó là tính dẻo của kim loại.",
+  "doc": "[cham]Lõm mà không vỡ, đó là tính dẻo của kim loại.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "lõm mà không vỡ đó là tính dẻo của kim loại",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
  },
  "y20": {
   "doc": "Kim loại cơ bản chiếm thành phần chính.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "kim loại cơ bản chiếm thành phần chính",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
  },
  "y21": {
   "doc": "Nguyên tử to, nhỏ xen vào làm các lớp gồ ghề.",
-  "nghe_lai": "nguyên từ to nhỏ xen vào làm các lớp gồ ghề",
-  "khop": 1.0
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nguyên tử to nhỏ xen vào làm các lớp gồ ghề",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
  },
  "y30": {
   "doc": "Nguyên tử to nhỏ khác nhau cản các lớp trượt.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "nguyên tử to nhỏ khác nhau cản các lớp trượt",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.4,
+  "can_nguoi_nghe": false
  },
  "y31": {
-  "doc": "Đuy ra cứng hơn nhôm nhiều.",
+  "doc": "[cham]đuy ra cứng hơn nhôm nhiều.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "đui da cứng hơn nhom nhiều",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": true
  },
  "y40": {
-  "doc": "Thép có dưới hai phần trăm các bon. Gang có từ hai đến năm phần trăm.",
+  "doc": "[cham]Thép có dưới hai phần trăm các bon. Gang có từ hai đến năm phần trăm.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "thép có dưới hai phần trăm các bon gang có từ hai đến năm phần trăm",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": true
  },
  "h00": {
   "doc": "Em so cỡ và màu của các quả cầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em so cỡ và màu của các quả cầu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.8,
+  "can_nguoi_nghe": false
  },
  "h10": {
   "doc": "Em nhìn các hàng phía trên, có lệch so với hàng dưới không?",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em nhìn các hàng phía trên có lệch so với hàng dưới không",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
  },
  "h11": {
   "doc": "Em nhìn mặt khối nhôm dưới viên bi.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em nhìn mặt khối nhom dưới viên bi",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.8,
+  "can_nguoi_nghe": false
  },
  "h20": {
   "doc": "Em xem nguyên tử màu nào nhiều nhất.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em xem nguyên tử màu nào nhiều nhất",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
  },
  "h21": {
   "doc": "Em so quả cầu màu cam, màu xanh với quả cầu màu bạc.",
-  "nghe_lai": "em xo quả cầu màu cam màu xanh với quả cầu màu bạc",
-  "khop": 1.0
- },
- "h30": {
-  "doc": "Em so hai khối, khối nào còn thẳng hàng?",
-  "nghe_lai": "em so hai khối nào còn thẳng hàng",
-  "khop": 0.93
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em xoa quả cầu màu cam màu xanh với quả cầu màu bạc",
+  "khop": 0.99,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  },
  "h31": {
   "doc": "Em so vết lõm trên hai khối kim loại.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em so vết lõm trên hai khối kim loại",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 6.6,
+  "can_nguoi_nghe": false
  },
  "h40": {
   "doc": "Em tìm quả cầu nhỏ màu đen.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em tìm quả cầu nhỏ màu đen",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 6.5,
+  "can_nguoi_nghe": false
  },
  "q11": {
   "doc": "Câu tiếp theo. Mặt nhôm bị gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "câu tiếp theo mặt nhom bị gì",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
  },
  "q21": {
   "doc": "Câu tiếp theo. Nguyên tử thêm vào có cỡ thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "câu tiếp theo nguyên tử thêm vào có cỡ thế nào",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
  },
  "q31": {
   "doc": "Câu tiếp theo. Vết lõm nào nông hơn?",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "câu tiếp theo vết lõm nào nông hơn",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.4,
+  "can_nguoi_nghe": false
  },
  "toan": {
   "doc": "Cả ba khối kim loại đây rồi. Em so sánh thử nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "cả ba khối kim loại đây rồi em so sánh thử nhá",
-  "khop": 0.97
- },
- "nv0": {
-  "doc": "Kéo tới lúc các lớp nguyên tử nhôm trượt đi.",
-  "nghe_lai": "kéo tới các lớp nguyên từ nhom trượt đi",
-  "khop": 0.95
+  "khop": 0.97,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
  },
  "nv1": {
   "doc": "Tìm một nguyên tử đồng trong hợp kim.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "tìm một nguyên tử đồng trong hợp kim",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
  },
  "nv2": {
-  "doc": "Tìm nguyên tử các bon trong thép.",
+  "doc": "[cham]Tìm nguyên tử các bon trong thép.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "tìm nguyên tử các bon trong thép",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "h30": {
+  "doc": "Em so hai khối, khối nào còn thẳng hàng?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so hai khối nào còn thẳng hàng",
+  "khop": 0.93,
+  "nhip": 5.4,
+  "can_nguoi_nghe": true
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc các lớp nguyên tử nhôm trượt đi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc các lớp nguyên tử nhom trượt đi",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
  }
 }

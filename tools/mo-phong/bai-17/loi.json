@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[nhanh]Ngoài khơi, gió mạnh và ổn định hơn trong đất liền.",
   "vi",
-  "Ngoài biển, gió thổi mạnh và ổn định hơn trên đất liền."
+  "Ngoài khơi, gió mạnh và ổn định hơn trong đất liền."
  ],
  [
   "i2",
-  "",
+  "[thuong]Vì thế người ta dựng ở đó những tua-bin gió khổng lồ.",
   "vi",
-  "Vì thế, người ta dựng những tua-bin gió khổng lồ ở đó để làm ra điện."
+  "Vì thế người ta dựng ở đó những tua-bin gió khổng lồ."
  ],
  [
   "i3",
-  "",
+  "[nhanh]Bên trong nó giấu những gì? | Mình chui vào xem!",
   "vi",
-  "Nhưng bên trong tua-bin có gì nhỉ? Mình vào xem nhé!"
+  "Bên trong nó giấu những gì? Mình chui vào xem!"
  ],
  [
   "pred",
-  "",
+  "[nhanh]Trong gió không có sẵn điện. | [thuong]Vậy tua-bin gió lấy điện từ đâu ra?",
   "vi",
-  "Gió thì không có điện. Vậy theo em, gió làm ra điện bằng cách nào?"
+  "Trong gió không có sẵn điện. Vậy tua-bin gió lấy điện từ đâu ra?"
  ],
  [
   "o0",
-  "",
+  "[nhanh]Gió ập tới! | [thuong]Bộ phận nào đón gió đầu tiên?",
   "vi",
-  "Gió đang thổi vào tua-bin kìa! Em tìm xem, cái gì làm các cánh quay được?"
+  "Gió ập tới! Bộ phận nào đón gió đầu tiên?"
  ],
  [
   "o1",
-  "",
+  "[nhanh]Mở vỏ ra! | [thuong]Đây là trục gắn với cánh. Nó quay nhanh hay chậm?",
   "vi",
-  "Mở vỏ tua-bin ra nào! Em nhìn trục gắn với cánh. Nó quay nhanh hay chậm?"
+  "Mở vỏ ra! Đây là trục gắn với cánh. Nó quay nhanh hay chậm?"
  ],
  [
   "o2",
-  "",
+  "[thuong]Các bánh răng ăn khớp với nhau. Đây là hộp số. | Trục nào quay nhanh hơn?",
   "vi",
-  "Đây là hộp số, có các bánh răng ăn khớp với nhau. Đố em, trục nào quay nhanh hơn?"
+  "Các bánh răng ăn khớp với nhau. Đây là hộp số. Trục nào quay nhanh hơn?"
  ],
  [
   "o3",
-  "",
+  "[nhanh]Tới trái tim của tua-bin: máy phát điện! | [thuong]Phần nào quay, phần nào đứng yên?",
   "vi",
-  "Tới máy phát điện rồi! Em nhìn kĩ nhé: phần nào quay, phần nào đứng yên?"
+  "Tới trái tim của tua-bin: máy phát điện! Phần nào quay, phần nào đứng yên?"
  ],
  [
   "o4",
-  "",
+  "[thuong]Điện bắt đầu hành trình về nhà. | Em dò theo dây cáp, từ biển vào đất liền.",
   "vi",
-  "Điện lên đường về nhà! Em nhìn theo dây cáp, từ tua-bin tới những ngôi nhà."
+  "Điện bắt đầu hành trình về nhà. Em dò theo dây cáp, từ biển vào đất liền."
  ],
  [
   "sum",
-  "",
+  "[cham]Gió làm quay cánh. Hộp số làm trục quay nhanh hơn. Máy phát điện tạo ra dòng điện.",
   "vi",
   "Gió làm quay cánh. Hộp số làm trục quay nhanh hơn. Máy phát điện tạo ra dòng điện."
  ],
@@ -67,13 +67,13 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Gió làm quay các cánh. Hộp số làm trục máy phát quay nhanh hơn. Nam châm quay bên trong các cuộn dây, tạo ra dòng điện.",
   "vi",
   "Gió làm quay các cánh. Hộp số làm trục máy phát quay nhanh hơn. Nam châm quay bên trong các cuộn dây, tạo ra dòng điện."
  ],
  [
   "g0",
-  "",
+  "[cham]Năng lượng gió là năng lượng tái tạo, luôn có sẵn. Gió đẩy các cánh của tua-bin, làm chúng quay.",
   "vi",
   "Năng lượng gió là năng lượng tái tạo, luôn có sẵn. Gió đẩy các cánh của tua-bin, làm chúng quay."
  ],
@@ -103,7 +103,7 @@
  ],
  [
   "g5",
-  "",
+  "[cham]Điện gió không phát thải khí nhà kính. Nhưng tua-bin gây tiếng ồn, cần nhiều vốn đầu tư, và ảnh hưởng đến các loài chim.",
   "vi",
   "Điện gió không phát thải khí nhà kính. Nhưng tua-bin gây tiếng ồn, cần nhiều vốn đầu tư, và ảnh hưởng đến các loài chim."
  ],
@@ -199,7 +199,7 @@
  ],
  [
   "y00",
-  "",
+  "[ratcham]Gió có năng lượng, làm cánh quay.",
   "vi",
   "Gió có năng lượng, làm cánh quay."
  ],
@@ -277,7 +277,7 @@
  ],
  [
   "h41",
-  "Em nhìn tua-bin, có ống khói không?",
+  "[cham]Em nhìn tua-bin, có ống khói không?",
   "vi",
   "Em nhìn tua-bin: có ống khói không?"
  ],

@@ -21,6 +21,6 @@ done
 | `giong_viet.json` | giọng tiếng Việt và tốc độ đang chọn |
 | `thu_vi.py`, `thu_am.py` | thu tiếng Việt, tiếng Anh |
 | `mau_giong.py` | làm bốn mẫu nghe thử |
-| `loi_moi.json` | lời dẫn mới có dấu nhịp, chưa gắn vào trang |
+| `loi_moi.json` | lời dẫn mới có dấu nhịp (bản sao để đối chiếu; bản dùng thật ở `bai-*/loi.json`) |
 
-**Dấu nhịp** trong lời đọc: `[nhanh]` `[thuong]` `[cham]` đổi tốc độ; `|` nghỉ ngắn; `||` nghỉ trước điều bất ngờ. Phụ đề không có các dấu này.
+**Dấu nhịp** trong lời đọc: `[nhanh]` `[thuong]` `[cham]` `[ratcham]` đổi tốc độ; `|` nghỉ ngắn; `||` nghỉ trước điều bất ngờ. Phụ đề không có các dấu này.

@@ -1,212 +1,380 @@
 {
  "i1": {
-  "doc": "Xe chạy được là nhờ có xăng.",
-  "nghe_lai": "xe chạy được là nhờ có xăng",
-  "khop": 1.0
+  "doc": "[nhanh]Đổ xăng, nổ máy, xe lao đi!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đổ xăng nổ máy sẽ lao đi",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
  },
  "i2": {
-  "doc": "Mà xăng thì được làm từ dầu mỏ.",
-  "nghe_lai": "mà xăng thì được làm từ dầu mỏ",
-  "khop": 1.0
+  "doc": "[thuong]Xăng ấy được làm từ dầu mỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "xăng ấy được làm từ dầu mỏ",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
  },
  "i3": {
-  "doc": "Ngoài khơi xa, những giàn khoan đang ngày đêm lấy dầu.",
-  "nghe_lai": "ngoài khơi xa những dàn khoan đang ngày đêm lấy dầu",
-  "khop": 1.0
+  "doc": "[thuong]Còn dầu mỏ… đang nằm sâu dưới đáy biển.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "còn dầu mỏ đang nằm sâu dưới đáy biển",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
  },
  "pred": {
-  "doc": "Đố em: ở dưới giàn khoan này, dầu mỏ nằm ở đâu?",
-  "nghe_lai": "bố em ở dưới dàn khoan này dầu mỏ nằm ở đâu",
-  "khop": 0.97
+  "doc": "[thuong]Dưới giàn khoan này có dầu. | [cham]Dầu nằm ở đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "dưới dàn khoan này có dầu / dầu nằm ở đâu",
+  "khop": 1.0,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
  },
  "o0": {
-  "doc": "Mình cắt khối đất dưới biển ra để nhìn vào trong nhé. Phần màu đen chính là dầu. Em thấy chưa?",
-  "nghe_lai": "mình cắt khối đất dưới biển ra để nhìn vào chào trong nhá phần màu đen chính là dầu em thấy chưa",
-  "khop": 0.96
- },
- "o1": {
-  "doc": "Lại gần hơn nào! Mỏ dầu có mấy lớp? Lớp nào ở trên, lớp nào ở dưới?",
-  "nghe_lai": "lại gần hơn nào mỏ có mấy lớp nào ở trên lớp nào ở dưới",
-  "khop": 0.93
+  "doc": "[nhanh]Cắt khối đất đá ra xem! | [thuong]Phần màu đen là đá chứa dầu. | [cham]Dầu nằm trong những khe rất nhỏ của đá, không phải một hồ dầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cắt khối đất đã ra xem / phần màu đen là đá chứa dầu / dầu nằm trong những khe rất nhỏ của đá không phải một hồ dầu",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
  },
  "o2": {
-  "doc": "Mũi khoan đang đi xuống! Em đoán xem, nó sẽ dừng ở lớp nào?",
-  "nghe_lai": "mũi khoan đang đi xuống em đoán xem nó sẽ dừng ở lớp nào",
-  "khop": 1.0
+  "doc": "[nhanh]Mũi khoan đi xuống! | [thuong]Nó sẽ dừng ở lớp nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mũi khoan đi xuống / nó sẽ dừng ở lớp nào",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
  },
  "o3": {
-  "doc": "Dầu lên rồi! Em nhìn trong ống dẫn, rồi nhìn con tàu nhé.",
-  "nghe_lai": "giàu lên rồi em nhìn trong ống dẫn rồi nhìn con tàu nhá",
-  "khop": 0.98
+  "doc": "[nhanh]Dầu lên rồi! | [thuong]Em nhìn trong ống dẫn, rồi nhìn con tàu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giàu lên rồi / em nhìn trong ống dẫn rồi nhìn con tàu",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
  },
  "o4": {
-  "doc": "Dầu thô đã tới nhà máy lọc dầu. Em nhìn từng tầng của tháp: mỗi sản phẩm dùng để làm gì?",
-  "nghe_lai": "dầu thô đã tới nhà máy lọc dầu em nhìn từng tầng của tháp mỗi sản phẩm dùng để làm gì",
-  "khop": 1.0
+  "doc": "[thuong]Dầu thô đã tới nhà máy lọc dầu. | Mỗi tầng của tháp cho ta sản phẩm gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "dầu thô đã tới nhà máy lọc dầu / mỗi tầng của tháp cho ta sản phẩm gì",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  },
  "sum": {
-  "doc": "Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm.",
+  "doc": "[cham]Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "mỏ dầu thường có ba lớp khí ở trên dầu lỏng ở giữa nước mặn ở dưới dầu thô được chưng cất thành nhiều sản phẩm",
-  "khop": 1.0
- },
- "exp": {
-  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
-  "nghe_lai": "em hiểu rồi đấy giờ em thử thành một câu tiếng anh nhé",
-  "khop": 0.95
+  "khop": 1.0,
+  "nhip": 2.9,
+  "can_nguoi_nghe": false
  },
  "fin": {
-  "doc": "Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác.",
+  "doc": "[cham]Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "dầu mỏ nằm sâu trong lòng đất người ta khoan để thu dầu và khí nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
  },
  "g0": {
-  "doc": "Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hi đrô các bon.",
+  "doc": "[cham]Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hi đrô các bon.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "dầu mỏ là nhiên liệu hóa thạch có trong lòng đất thành phần chính của dầu mỏ là các hydro các bon",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
  },
  "g1": {
-  "doc": "Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí mê tan. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn.",
-  "nghe_lai": "mỏ dầu thường có ba lớp trên cùng là khí mỏ chứa chủ yếu khí metan ở giữa là dầu lỏng có hòa tan khí dưới đáy là nước mặn",
-  "khop": 0.98
+  "doc": "[cham]Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí mê tan. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mỏ dầu thường có ba lớp trên cùng là khí mỏ chứa chủ yếu khí metan ở giữa là dầu mỏng có hòa tan khí dưới đáy là nước mặn",
+  "khop": 0.97,
+  "nhip": 3.4,
+  "can_nguoi_nghe": true
  },
  "g2": {
   "doc": "Để khai thác, người ta khoan qua các lớp đất đá, xuống tới lớp dầu.",
-  "nghe_lai": "để khai thác người ta khoan các lớp đất đá xuống tới lớp dầu",
-  "khop": 0.97
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "để khai thác người ta khoan qua các lớp đất đá xuống tới lớp dầu",
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
  },
  "g3": {
   "doc": "Dầu và khí theo ống đi lên. Sau khi loại bỏ tạp chất, ta thu được dầu thô. Dầu thô được đưa tới nhà máy lọc dầu bằng tàu chở dầu hoặc ống dẫn.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "dầu và khí theo ống đi lên sau khi loại bỏ tạp chất ta thu được dầu thô được đưa tới nhà máy lọc dầu bằng tàu chở dầu hoặc ống dẫn",
-  "khop": 0.97
- },
- "g4": {
-  "doc": "Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu đi ê zen và nhựa đường.",
-  "nghe_lai": "tại nhà máy dầu thô được chưng cất thành nhiều sản phẩm như khí hóa lỏng và nhựa đường",
-  "khop": 0.88
+  "khop": 0.97,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
  },
  "g5": {
   "doc": "Dầu mỏ có hạn. Các em nhớ dùng nhiên liệu tiết kiệm và an toàn nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "dầu mỏ có hạn các em nhớ dùng nhiên liệu tiết kiệm và an toàn nhé",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
  },
  "kp": {
   "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
-  "khop": 0.97
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
  },
  "y00": {
   "doc": "Dầu mỏ có trong lòng đất, ở đây là dưới đáy biển.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "dầu mỏ có trong lòng đất ở đây là dưới đáy biển",
-  "khop": 1.0
- },
- "y10": {
-  "doc": "Khí mỏ dầu, ở trên cùng, chủ yếu là mê tan.",
-  "nghe_lai": "khí mỏ ở trên cùng chủ yếu là metan",
-  "khop": 0.95
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
  },
  "y11": {
-  "doc": "Khí ở trên, dầu ở giữa, nước mặn ở dưới.",
+  "doc": "[cham]Khí ở trên, dầu ở giữa, nước mặn ở dưới.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "khí ở trên dầu ở giữa nước mặn ở dưới",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.3,
+  "can_nguoi_nghe": false
  },
  "y20": {
   "doc": "Khoan qua các lớp đất đá để tới lớp dầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "khoan qua các lớp đất đá để tới lớp dầu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
  },
  "y30": {
   "doc": "Dầu và khí được thu cùng lúc.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "dầu và khí được thu cùng lúc",
-  "khop": 1.0
- },
- "y31": {
-  "doc": "Có thể chở bằng tàu hoặc bằng ống dẫn.",
-  "nghe_lai": "hoặc có thể chở bằng tàu hoặc bằng ống dẫn",
-  "khop": 0.94
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  },
  "y40": {
   "doc": "Xăng là nhiên liệu cho động cơ đốt trong.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "xăng là nhiên liệu cho động cơ đốt trong",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  },
  "y41": {
   "doc": "Nhựa đường dùng làm mặt đường, giấy dầu lợp mái.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "nhựa đường dùng làm mặt đường giấy dầu lợp mái",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.5,
+  "can_nguoi_nghe": false
  },
  "h00": {
   "doc": "Em nhìn xuống dưới đáy biển, tìm phần màu đen.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em nhìn xuống dưới đáy biển tìm phần màu đen",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
  },
  "h10": {
   "doc": "Em đọc nhãn, từ trên xuống dưới.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em đọc nhãn từ trên xuống dưới",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
  },
  "h11": {
   "doc": "Em đọc nhãn, từ trên xuống dưới.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em đọc nhãn từ trên xuống dưới",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
  },
  "h20": {
   "doc": "Em nhìn đầu mũi khoan đang ở phần màu gì.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em nhìn đầu mũi khoan đang ở phần màu gì",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
  },
  "h30": {
   "doc": "Em nhìn các hạt màu đen, màu vàng trong ống.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em nhìn các hạt màu đen màu vàng trong ống",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
  },
  "h31": {
   "doc": "Em nhìn trên mặt biển, bên phải giàn khoan.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em nhìn trên mặt biển bên phải dàn khoan",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
  },
  "h40": {
   "doc": "Em tìm nhãn Xăng, xem vật bên cạnh.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em tìm nhãn xăng xem vật bên cạnh",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
  },
  "h41": {
   "doc": "Em tìm nhãn Nhựa đường ở tầng dưới cùng.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em tìm nhãn nhựa đường ở tầng dưới cùng",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
  },
  "q11": {
   "doc": "Câu tiếp theo. Lớp dầu nằm ở đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "câu tiếp theo lớp dầu nằm ở đâu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
  },
  "q31": {
   "doc": "Câu tiếp theo. Dầu thô được chở bằng gì?",
-  "nghe_lai": "câu tiếp theo dầu thô được chở bằng gì",
-  "khop": 1.0
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo dầu thô được trợ bằng gì",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
  },
  "q41": {
   "doc": "Câu tiếp theo. Nhựa đường dùng để làm gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "câu tiếp theo nhựa đường dùng để làm gì",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
  },
  "toan": {
   "doc": "Đây là toàn cảnh, từ giàn khoan xuống tới mỏ dầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "đây là toàn cảnh từ dàn khoan xuống tới mỏ dầu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
  },
  "nv0": {
   "doc": "Chạm vào lớp nằm trên cùng của mỏ dầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "chạm vào lớp nằm trên cùng của mỏ dầu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
  },
  "nv1": {
   "doc": "Kéo tới lúc mũi khoan chạm lớp dầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "kéo tới lúc mũi khoan chạm lớp dầu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
  },
  "nv2": {
   "doc": "Tìm con tàu chở dầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "tìm con tàu chở dầu",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "[thuong]Lại gần hơn. Mỏ dầu có mấy lớp? | Lớp nào ở trên, lớp nào ở dưới?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lại gần hơn mỏ có mấy lớp / lớp nào ở trên lớp nào ở dưới",
+  "khop": 0.93,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "[ratcham]Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu đi ê zen và nhựa đường.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tại nhà máy dầu thô được chưng cất thành nhiều sản phẩm như khí hóa lỏng và nhựa đường",
+  "khop": 0.88,
+  "nhip": 2.7,
+  "can_nguoi_nghe": true
+ },
+ "y10": {
+  "doc": "[cham]Khí mỏ dầu, ở trên cùng, chủ yếu là mê tan.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khí mỏ ở trên cùng chủ yếu là metan",
+  "khop": 0.95,
+  "nhip": 6.0,
+  "can_nguoi_nghe": true
+ },
+ "y31": {
+  "doc": "Có thể chở bằng tàu hoặc bằng ống dẫn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "có thể chở bằng tàu hoặc bằng ống dẫn",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  }
 }

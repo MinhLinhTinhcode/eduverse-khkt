@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[thuong]Hạt gạo chứa rất nhiều tinh bột.",
   "vi",
-  "Trong mỗi hạt gạo có rất nhiều tinh bột."
+  "Hạt gạo chứa rất nhiều tinh bột."
  ],
  [
   "i2",
-  "",
+  "[thuong]Chiếc nón lá thì nhiều cellulose.",
   "vi",
-  "Chiếc nón lá làm từ lá cây, lại chứa nhiều cellulose."
+  "Chiếc nón lá thì nhiều cellulose."
  ],
  [
   "i3",
-  "",
+  "[nhanh]Khác nhau xa thế, | [cham]mà đều được xây từ glucose!",
   "vi",
-  "Vậy mà cả hai chất đều được xây từ glucose!"
+  "Khác nhau xa thế, mà đều được xây từ glucose!"
  ],
  [
   "pred",
-  "",
+  "[nhanh]Cơm thì ta tiêu hoá được, giấy thì không! | [thuong]Mà cả hai đều xây từ glucose. | [cham]Vì sao?",
   "vi",
-  "Cơm và giấy đều xây từ glucose. Thế mà ta ăn được cơm, còn giấy thì không tiêu hoá nổi! Theo em, vì sao?"
+  "Cơm thì ta tiêu hoá được, giấy thì không! Mà cả hai đều xây từ glucose. Vì sao?"
  ],
  [
   "o0",
-  "",
+  "[thuong]Đây là các đơn vị glucose. | Em nhìn kĩ hai hàng, và nhớ hình dạng của chúng nhé.",
   "vi",
-  "Đây là các đơn vị glucose. Em so hai hàng nhé: chúng có khác gì nhau không?"
+  "Đây là các đơn vị glucose. Em nhìn kĩ hai hàng, và nhớ hình dạng của chúng nhé."
  ],
  [
   "o1",
-  "",
+  "[nhanh]Các glucose nối thành mạch, từng phân tử nước tách ra! | [cham]Để ý nhé: chỗ nối ở hai mạch không giống nhau.",
   "vi",
-  "Các glucose nắm tay nhau, nối thành mạch! Em nhìn những phân tử nước tách ra kìa."
+  "Các glucose nối thành mạch, từng phân tử nước tách ra! Để ý nhé: chỗ nối ở hai mạch không giống nhau."
  ],
  [
   "o2",
-  "",
+  "[thuong]Từ đây, hai mạch rẽ hai hướng. | Mạch nào xoắn, mạch nào thẳng?",
   "vi",
-  "Từ đây, hai mạch bắt đầu khác nhau. Em nhìn xem, mạch nào xoắn, mạch nào thẳng?"
+  "Từ đây, hai mạch rẽ hai hướng. Mạch nào xoắn, mạch nào thẳng?"
  ],
  [
   "o3",
-  "",
+  "[ratcham]Nhỏ vài giọt iodine! | Hàng nào sẽ đổi màu?",
   "vi",
-  "Nhỏ vài giọt iodine nào! Em đoán xem, hàng nào sẽ đổi màu?"
+  "Nhỏ vài giọt iodine! Hàng nào sẽ đổi màu?"
  ],
  [
   "o4",
-  "",
+  "[thuong]Enzyme trong cơ thể người vào cuộc. | [cham]Nó xử lí được chất nào?",
   "vi",
-  "Enzyme trong cơ thể người đến rồi! Em xem nó xử lí được chất nào."
+  "Enzyme trong cơ thể người vào cuộc. Nó xử lí được chất nào?"
  ],
  [
   "sum",
-  "",
+  "[cham]Tinh bột bị thuỷ phân thành glucose nhờ enzyme trong cơ thể người. Cơ thể người không có enzyme thuỷ phân cellulose.",
   "vi",
   "Tinh bột bị thuỷ phân thành glucose nhờ enzyme trong cơ thể người. Cơ thể người không có enzyme thuỷ phân cellulose."
  ],
@@ -67,7 +67,7 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Tinh bột và cellulose đều tạo từ glucose. Cơ thể người có enzyme thuỷ phân tinh bột, nhưng không có enzyme thuỷ phân cellulose.",
   "vi",
   "Tinh bột và cellulose đều tạo từ glucose. Cơ thể người có enzyme thuỷ phân tinh bột, nhưng không có enzyme thuỷ phân cellulose."
  ],
@@ -145,7 +145,7 @@
  ],
  [
   "y00",
-  "",
+  "[cham]Đều xây từ glucose.",
   "vi",
   "Đều xây từ glucose."
  ],
@@ -169,13 +169,13 @@
  ],
  [
   "y30",
-  "",
+  "[cham]Iodine chui vào lòng xoắn của tinh bột.",
   "vi",
   "Iodine chui vào lòng xoắn của tinh bột."
  ],
  [
   "y40",
-  "",
+  "[cham]Cơ thể người chỉ có enzyme thuỷ phân tinh bột.",
   "vi",
   "Cơ thể người chỉ có enzyme thuỷ phân tinh bột."
  ],
@@ -187,7 +187,7 @@
  ],
  [
   "h10",
-  "",
+  "[cham]Em dò từ glucose đầu đến glucose cuối.",
   "vi",
   "Em dò từ glucose đầu đến glucose cuối."
  ],
@@ -199,7 +199,7 @@
  ],
  [
   "h21",
-  "",
+  "[cham]Em xoay mô hình để nhìn các mạch cellulose.",
   "vi",
   "Em xoay mô hình để nhìn các mạch cellulose."
  ],
@@ -211,49 +211,49 @@
  ],
  [
   "h40",
-  "",
+  "[cham]Em nhìn hàng nào có glucose rời ra.",
   "vi",
   "Em nhìn hàng nào có glucose rời ra."
  ],
  [
   "q21",
-  "",
+  "[cham]Câu tiếp theo. Cellulose xếp thế nào?",
   "vi",
   "Câu tiếp theo. Cellulose xếp thế nào?"
  ],
  [
   "g0",
-  "",
+  "[cham]Tinh bột và cellulose đều được tạo nên từ các đơn vị glucose.",
   "vi",
   "Tinh bột và cellulose đều được tạo nên từ các đơn vị glucose."
  ],
  [
   "g1",
-  "",
+  "[cham]Các glucose nối với nhau thành mạch dài.",
   "vi",
   "Các glucose nối với nhau thành mạch dài."
  ],
  [
   "g2",
-  "",
+  "[cham]Mạch tinh bột xoắn lại. Mạch cellulose thẳng, xếp thành bó.",
   "vi",
   "Mạch tinh bột xoắn lại. Mạch cellulose thẳng, xếp thành bó."
  ],
  [
   "g3",
-  "",
+  "[cham]Nhỏ iodine. Chỉ tinh bột chuyển sang màu xanh tím.",
   "vi",
   "Nhỏ iodine. Chỉ tinh bột chuyển sang màu xanh tím."
  ],
  [
   "g4",
-  "",
+  "[cham]Thêm enzyme vào. Trong cơ thể người, enzyme chỉ thuỷ phân tinh bột thành glucose.",
   "vi",
   "Thêm enzyme vào. Trong cơ thể người, enzyme chỉ thuỷ phân tinh bột thành glucose."
  ],
  [
   "gx",
-  "",
+  "[cham]Cùng tạo nên từ glucose, nhưng mạch khác nhau nên tính chất khác nhau.",
   "vi",
   "Cùng tạo nên từ glucose, nhưng mạch khác nhau nên tính chất khác nhau."
  ],
@@ -271,7 +271,7 @@
  ],
  [
   "nv2",
-  "",
+  "[cham]Tìm enzyme trong cơ thể người.",
   "vi",
   "Tìm enzyme trong cơ thể người."
  ]

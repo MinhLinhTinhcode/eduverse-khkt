@@ -14,11 +14,13 @@ from difflib import SequenceMatcher
 import numpy as np
 
 from cach_doc import co_tu_muon, noi
-from giong import bo_nhip, cat_lang, do_nhip, doc_viet, ghi_wav, mo_giong_viet, nghe_viet, rut_gon, tach_nhip, xuat_mp3
+from giong import bo_nhip, cat_lang, do_nhip, doc_viet, ghi_wav, mo_giong_viet, nghe_viet, rut_gon, so_am_tiet, tach_nhip, xuat_mp3
 
 GOC = os.path.dirname(os.path.abspath(__file__))
 CHON = json.load(open(f'{GOC}/giong_viet.json'))        # {"sid": …, "ten": …, "toc_do": …, "am": …}
-LAN_DOC, DU_RO = 5, 0.97                                 # mỗi mảnh đọc tối đa 5 lần, máy nghe lại khớp 97% thì dừng
+DU_RO = 0.97                                             # máy nghe lại khớp 97% thì dừng
+GIAM_DAN = (1, 1, 0.94, 0.88, 0.82, 0.76)               # đọc chưa rõ thì lần sau chậm lại một chút
+CAU_NGAN, CHAM_CAU_NGAN = 4, 0.8                         # mảnh từ 4 âm tiết trở xuống dễ bị nuốt chữ nên đọc chậm hơn
 
 
 def doc_ro_nhat(tts, chu, tep_tam):
@@ -26,8 +28,10 @@ def doc_ro_nhat(tts, chu, tep_tam):
     ra, nghe, thap, sr = [], [], 1.0, 24000
     for manh, he_so, nghi in tach_nhip(chu):
         tot = None
-        for _ in range(LAN_DOC):
-            x, sr = doc_viet(tts, manh, CHON['sid'], CHON['toc_do'] * he_so)
+        if so_am_tiet(manh) <= CAU_NGAN:
+            he_so *= CHAM_CAU_NGAN
+        for giam in GIAM_DAN:
+            x, sr = doc_viet(tts, manh, CHON['sid'], CHON['toc_do'] * he_so * giam)
             x, lang = cat_lang(x, sr), np.zeros(sr // 4)
             ghi_wav(np.concatenate([lang, x, lang]), sr, tep_tam)
             h = nghe_viet(tep_tam)

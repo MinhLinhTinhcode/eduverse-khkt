@@ -342,7 +342,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Người yêu cầu quyết định**
 - Giọng nhanh, trầm ấm, cuốn hút hơn; biến mô hình thành thí nghiệm có đo đạc. Duyệt từng giai đoạn.
-- Giọng được chọn: (nhóm tự điền)
+- Chọn giọng A (nam trầm) sau khi nghe bốn mẫu; đồng ý thu cả 11 bài.
 
 **Việc học sinh làm**
 - (nhóm tự điền)
@@ -350,7 +350,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude)**
 - Đo bản đang chạy của Bài 14: khoảng 2,4 âm tiết/giây. Làm 4 mẫu nghe thử ở 4,1–4,7 âm tiết/giây.
 - Đưa mã giọng đọc vào repo (`giong.py`, `cach_doc.py`), viết lại `thu_vi.py`, gọn lại `thu_am.py`, sửa lỗi "khí CO" không được đổi cách đọc.
-- Soạn lời dẫn mới cho 11 bài ở `docs/LOI_DOC_MOI.md`, chưa gắn vào trang.
+- Soạn lời dẫn mới cho 11 bài (`docs/LOI_DOC_MOI.md`), thu 444 câu bằng giọng A, nhịp trung bình 5,1 âm tiết/giây. 147 câu cần người thật nghe lại (`docs/CAU_CAN_NGHE_LAI.md`).
 
 **Chưa làm được / cần người thật**
 - AI không nghe được bằng tai: người thật cần chọn giọng và nghe lại. Giáo viên bộ môn cần đọc lại lời mới.

@@ -8,7 +8,7 @@ test('khí CO, CO₂, COOH, RNA đọc đúng và không lẫn nhau', { skip: bo
     ['Khí xê ô rất độc.', 'thành khí xê ô, không phải khí các bon đai ốc xai', 'Nhóm xê, ô, ô, hát', 'Em a rờ en a, tê a rờ en a và đê en a', 'Gang có các bon.']);
 });
 test('lời dẫn mới: không còn kí hiệu chưa đổi, mỗi câu ngắn', { skip: boQua }, () => {
-  const L = JSON.parse(fs.readFileSync(T + 'loi_moi.json', 'utf8')), ds = Object.values(L).flatMap((d) => Object.values(d)).map((t) => t.replace(/\[(nhanh|thuong|cham)\]|\|/g, ' ').replace(/\s+/g, ' ').trim());
+  const L = JSON.parse(fs.readFileSync(T + 'loi_moi.json', 'utf8')), ds = Object.values(L).flatMap((d) => Object.values(d)).map((t) => t.replace(/\[(nhanh|thuong|cham|ratcham)\]|\|/g, ' ').replace(/\s+/g, ' ').trim());
   assert.equal(Object.keys(L).length, 11);
   noi(ds).forEach((t, i) => { assert.ok(!/[₀-₉→+%[\]|]|(?<!\p{L})[A-Z]{2,}/u.test(t), t); for (const c of ds[i].split(/[.!?…]/)) assert.ok(c.trim().split(/\s+/).length <= 24, 'câu dài: ' + c); });
 });

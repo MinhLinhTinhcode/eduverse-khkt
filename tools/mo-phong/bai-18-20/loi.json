@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[nhanh]Máy bay cần vật liệu vừa nhẹ, vừa bền.",
   "vi",
   "Máy bay cần vật liệu vừa nhẹ, vừa bền."
  ],
  [
   "i2",
-  "",
+  "[thuong]Nhôm nguyên chất thì nhẹ. | Nhưng lại mềm!",
   "vi",
-  "Nhôm nguyên chất thì nhẹ, nhưng tiếc là lại mềm."
+  "Nhôm nguyên chất thì nhẹ. Nhưng lại mềm!"
  ],
  [
   "i3",
-  "",
+  "[thuong]Lời giải là hợp kim của nhôm.",
   "vi",
-  "Vì vậy, người ta dùng hợp kim của nhôm."
+  "Lời giải là hợp kim của nhôm."
  ],
  [
   "pred",
-  "",
+  "[nhanh]Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! | [cham]Vì sao vậy?",
   "vi",
-  "Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! Theo em, vì sao hợp kim thường cứng hơn kim loại nguyên chất?"
+  "Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! Vì sao vậy?"
  ],
  [
   "o0",
-  "",
+  "[nhanh]Phóng to miếng nhôm lên rất nhiều lần! | [thuong]Các nguyên tử này có giống nhau không?",
   "vi",
-  "Mình phóng to miếng nhôm lên rất nhiều lần nhé. Em nhìn các nguyên tử: chúng có giống nhau không?"
+  "Phóng to miếng nhôm lên rất nhiều lần! Các nguyên tử này có giống nhau không?"
  ],
  [
   "o1",
-  "",
+  "[nhanh]Viên bi thép ấn xuống! | [thuong]Nhìn các lớp nguyên tử, rồi nhìn mặt nhôm.",
   "vi",
-  "Viên bi thép ấn xuống! Em nhìn các lớp nguyên tử, rồi nhìn mặt nhôm nhé."
+  "Viên bi thép ấn xuống! Nhìn các lớp nguyên tử, rồi nhìn mặt nhôm."
  ],
  [
   "o2",
-  "",
+  "[thuong]Giờ ta thêm đồng và một số nguyên tố khác. | Em tìm những nguyên tử mới nhé.",
   "vi",
-  "Giờ mình thêm đồng và một số nguyên tố khác. Em tìm những nguyên tử mới xem!"
+  "Giờ ta thêm đồng và một số nguyên tố khác. Em tìm những nguyên tử mới nhé."
  ],
  [
   "o3",
-  "",
+  "[nhanh]So tài! Hai viên bi, lực ấn bằng nhau. | [cham]Bên nào lõm sâu hơn?",
   "vi",
-  "So tài nào! Hai viên bi ấn xuống với lực bằng nhau. Bên nào lõm sâu hơn?"
+  "So tài! Hai viên bi, lực ấn bằng nhau. Bên nào lõm sâu hơn?"
  ],
  [
   "o4",
-  "",
+  "[thuong]Đây là thép. | Em có thấy những nguyên tử nhỏ xíu màu đen không?",
   "vi",
-  "Đây là thép, một hợp kim rất quen thuộc. Em tìm những nguyên tử nhỏ xíu màu đen nhé."
+  "Đây là thép. Em có thấy những nguyên tử nhỏ xíu màu đen không?"
  ],
  [
   "sum",
-  "",
+  "[cham]Trong kim loại nguyên chất, các lớp nguyên tử dễ trượt lên nhau. Trong hợp kim, các lớp khó trượt hơn, nên hợp kim thường cứng hơn.",
   "vi",
   "Trong kim loại nguyên chất, các lớp nguyên tử dễ trượt lên nhau. Trong hợp kim, các lớp khó trượt hơn, nên hợp kim thường cứng hơn."
  ],
@@ -67,7 +67,7 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Trong hợp kim, các nguyên tử có kích thước khác nhau làm các lớp khó trượt. Vì vậy, hợp kim thường cứng hơn kim loại nguyên chất.",
   "vi",
   "Trong hợp kim, các nguyên tử có kích thước khác nhau làm các lớp khó trượt. Vì vậy, hợp kim thường cứng hơn kim loại nguyên chất."
  ],
@@ -85,7 +85,7 @@
  ],
  [
   "g2",
-  "",
+  "[cham]Người ta nấu chảy nhôm, rồi thêm đồng và một số nguyên tố khác. Hợp kim này gọi là đuy-ra. Nhôm là kim loại cơ bản.",
   "vi",
   "Người ta nấu chảy nhôm, rồi thêm đồng và một số nguyên tố khác. Hợp kim này gọi là đuy-ra. Nhôm là kim loại cơ bản."
  ],
@@ -97,7 +97,7 @@
  ],
  [
   "g4",
-  "",
+  "[cham]Thép là hợp kim của sắt với carbon và một số nguyên tố khác. Nguyên tử carbon rất nhỏ, nằm trong khe giữa các nguyên tử sắt.",
   "vi",
   "Thép là hợp kim của sắt với carbon và một số nguyên tố khác. Nguyên tử carbon rất nhỏ, nằm trong khe giữa các nguyên tử sắt."
  ],
@@ -217,7 +217,7 @@
  ],
  [
   "y11",
-  "Lõm mà không vỡ, đó là tính dẻo của kim loại.",
+  "[cham]Lõm mà không vỡ, đó là tính dẻo của kim loại.",
   "vi",
   "Lõm mà không vỡ: đó là tính dẻo của kim loại."
  ],
@@ -241,13 +241,13 @@
  ],
  [
   "y31",
-  "",
+  "[cham]Đuy-ra cứng hơn nhôm nhiều.",
   "vi",
   "Đuy-ra cứng hơn nhôm nhiều."
  ],
  [
   "y40",
-  "Thép có dưới hai phần trăm carbon. Gang có từ hai đến năm phần trăm.",
+  "[cham]Thép có dưới hai phần trăm carbon. Gang có từ hai đến năm phần trăm.",
   "vi",
   "Thép có dưới 2 % carbon. Gang có từ 2 % đến 5 %."
  ],
@@ -337,7 +337,7 @@
  ],
  [
   "nv2",
-  "",
+  "[cham]Tìm nguyên tử carbon trong thép.",
   "vi",
   "Tìm nguyên tử carbon trong thép."
  ]

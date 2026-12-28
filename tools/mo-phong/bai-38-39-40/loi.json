@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[nhanh]Tóc của em làm từ gì? | [thuong]Từ một loại protein tên là keratin!",
   "vi",
-  "Tóc của em được làm từ gì? Từ một loại protein tên là keratin đấy!"
+  "Tóc của em làm từ gì? Từ một loại protein tên là keratin!"
  ],
  [
   "i2",
-  "",
+  "[thuong]Tế bào tạo ra protein theo thông tin di truyền trong nhân.",
   "vi",
   "Tế bào tạo ra protein theo thông tin di truyền trong nhân."
  ],
  [
   "i3",
-  "",
+  "[thuong]Thông tin ấy nằm trên gene, | [cham]một đoạn của phân tử DNA.",
   "vi",
   "Thông tin ấy nằm trên gene, một đoạn của phân tử DNA."
  ],
  [
   "pred",
-  "",
+  "[thuong]Gene ở trong nhân. Protein lại được tổng hợp ở ribosome, bên ngoài nhân! | [cham]Thông tin ra ngoài bằng cách nào?",
   "vi",
-  "Gene nằm trong nhân, còn protein lại được tổng hợp ở ribosome, tận bên ngoài nhân. Theo em, thông tin đi ra ngoài bằng cách nào?"
+  "Gene ở trong nhân. Protein lại được tổng hợp ở ribosome, bên ngoài nhân! Thông tin ra ngoài bằng cách nào?"
  ],
  [
   "o0",
-  "",
+  "[thuong]Đây là phân tử DNA. | Đoạn màu vàng kia có gì đặc biệt?",
   "vi",
-  "Đây là phân tử DNA. Đoạn màu vàng kia có gì đặc biệt nhỉ?"
+  "Đây là phân tử DNA. Đoạn màu vàng kia có gì đặc biệt?"
  ],
  [
   "o1",
-  "",
+  "[ratcham]RNA polymerase vào việc! Nó tách hai mạch DNA và tổng hợp mRNA. | Các nucleotide liên kết với nhau thế nào?",
   "vi",
-  "RNA polymerase bắt đầu làm việc! Nó tách hai mạch DNA và tổng hợp phân tử mRNA. Em đếm số mạch, và xem các nucleotide liên kết với nhau thế nào."
+  "RNA polymerase vào việc! Nó tách hai mạch DNA và tổng hợp mRNA. Các nucleotide liên kết với nhau thế nào?"
  ],
  [
   "o2",
-  "",
+  "[thuong]mRNA tới lỗ trên màng nhân. | [cham]Phân tử nào đi ra, phân tử nào ở lại?",
   "vi",
-  "mRNA đi tới lỗ trên màng nhân rồi! Em xem nhé: phân tử nào đi ra, phân tử nào ở lại?"
+  "mRNA tới lỗ trên màng nhân. Phân tử nào đi ra, phân tử nào ở lại?"
  ],
  [
   "o3",
-  "",
+  "[ratcham]Ribosome bắt đầu dịch mã. | Mỗi codon gồm mấy nucleotide? tRNA mang gì tới?",
   "vi",
-  "Dịch mã bắt đầu ở ribosome! Em đếm xem mỗi codon gồm mấy nucleotide, và tRNA mang gì tới."
+  "Ribosome bắt đầu dịch mã. Mỗi codon gồm mấy nucleotide? tRNA mang gì tới?"
  ],
  [
   "o4",
-  "",
+  "[thuong]Chuỗi polypeptide dài dần ra. | [cham]Hình dạng của nó đang thay đổi…",
   "vi",
-  "Chuỗi polypeptide đang dài ra. Em nhìn xem, hình dạng của nó thay đổi thế nào?"
+  "Chuỗi polypeptide dài dần ra. Hình dạng của nó đang thay đổi…"
  ],
  [
   "sum",
-  "",
+  "[cham]Phiên mã là quá trình tổng hợp RNA dựa trên gene. Dịch mã là quá trình tổng hợp chuỗi polypeptide dựa trên mRNA.",
   "vi",
   "Phiên mã là quá trình tổng hợp RNA dựa trên gene. Dịch mã là quá trình tổng hợp chuỗi polypeptide dựa trên mRNA."
  ],
@@ -67,43 +67,43 @@
  ],
  [
   "fin",
-  "",
+  "[ratcham]Gene được phiên mã thành mRNA. mRNA được dịch mã thành chuỗi polypeptide, tạo nên protein.",
   "vi",
   "Gene được phiên mã thành mRNA. mRNA được dịch mã thành chuỗi polypeptide, tạo nên protein."
  ],
  [
   "g0",
-  "",
+  "[cham]Gene là một đoạn của phân tử DNA, mang thông tin di truyền. Trong hình, gene là đoạn màu vàng.",
   "vi",
   "Gene là một đoạn của phân tử DNA, mang thông tin di truyền. Trong hình, gene là đoạn màu vàng."
  ],
  [
   "g1",
-  "",
+  "[cham]RNA polymerase tách hai mạch DNA, dùng một mạch làm khuôn để tổng hợp mRNA. Các nucleotide liên kết theo nguyên tắc bổ sung. Đây là phiên mã.",
   "vi",
   "RNA polymerase tách hai mạch DNA, dùng một mạch làm khuôn để tổng hợp mRNA. Các nucleotide liên kết theo nguyên tắc bổ sung. Đây là phiên mã."
  ],
  [
   "g2",
-  "",
+  "[cham]mRNA đi ra tế bào chất, nơi có ribosome. DNA ở lại trong nhân.",
   "vi",
   "mRNA đi ra tế bào chất, nơi có ribosome. DNA ở lại trong nhân."
  ],
  [
   "g3",
-  "",
+  "[cham]Mỗi bộ ba nucleotide liền kề trên mRNA là một codon. tRNA mang amino acid tương ứng tới. Các amino acid nối nhau thành chuỗi polypeptide. Đây là dịch mã.",
   "vi",
   "Mỗi bộ ba nucleotide liền kề trên mRNA là một codon. tRNA mang amino acid tương ứng tới. Các amino acid nối nhau thành chuỗi polypeptide. Đây là dịch mã."
  ],
  [
   "g4",
-  "",
+  "[cham]Gặp codon kết thúc, chuỗi polypeptide rời ra, rồi cuộn xoắn thành protein. Ví dụ, keratin cấu tạo nên tóc.",
   "vi",
   "Gặp codon kết thúc, chuỗi polypeptide rời ra, rồi cuộn xoắn thành protein. Ví dụ, keratin cấu tạo nên tóc."
  ],
  [
   "g5",
-  "",
+  "[ratcham]Như vậy, gene quy định mRNA, mRNA quy định protein, và protein biểu hiện thành tính trạng.",
   "vi",
   "Như vậy, gene quy định mRNA, mRNA quy định protein, và protein biểu hiện thành tính trạng."
  ],
@@ -199,43 +199,43 @@
  ],
  [
   "y00",
-  "",
+  "[cham]Gene là một đoạn của phân tử DNA.",
   "vi",
   "Gene là một đoạn của phân tử DNA."
  ],
  [
   "y10",
-  "",
+  "[cham]RNA chỉ có một mạch.",
   "vi",
   "RNA chỉ có một mạch."
  ],
  [
   "y11",
-  "RNA không có tê. A liên kết với u.",
+  "[cham]RNA không có tê. A liên kết với u.",
   "vi",
   "RNA không có T. A liên kết với U."
  ],
  [
   "y20",
-  "",
+  "[cham]mRNA truyền đạt thông tin di truyền.",
   "vi",
   "mRNA truyền đạt thông tin di truyền."
  ],
  [
   "y21",
-  "",
+  "[cham]DNA nằm trong nhân tế bào.",
   "vi",
   "DNA nằm trong nhân tế bào."
  ],
  [
   "y30",
-  "",
+  "[cham]Codon là bộ ba nucleotide liền kề trên mRNA.",
   "vi",
   "Codon là bộ ba nucleotide liền kề trên mRNA."
  ],
  [
   "y31",
-  "",
+  "[cham]tRNA vận chuyển amino acid tương ứng.",
   "vi",
   "tRNA vận chuyển amino acid tương ứng."
  ],
@@ -277,13 +277,13 @@
  ],
  [
   "h30",
-  "",
+  "[cham]Em đếm số nucleotide trong ô màu vàng.",
   "vi",
   "Em đếm số nucleotide trong ô màu vàng."
  ],
  [
   "h31",
-  "",
+  "[ratcham]Em nhìn quả cầu gắn trên đầu mỗi tRNA.",
   "vi",
   "Em nhìn quả cầu gắn trên đầu mỗi tRNA."
  ],
@@ -301,13 +301,13 @@
  ],
  [
   "q21",
-  "",
+  "[cham]Câu tiếp theo. DNA ở đâu?",
   "vi",
   "Câu tiếp theo. DNA ở đâu?"
  ],
  [
   "q31",
-  "",
+  "[cham]Câu tiếp theo. Mỗi codon mã hoá cho cái gì?",
   "vi",
   "Câu tiếp theo. Mỗi codon mã hoá cho cái gì?"
  ],
@@ -319,19 +319,19 @@
  ],
  [
   "nv0",
-  "",
+  "[cham]Tìm gene trên phân tử DNA.",
   "vi",
   "Tìm gene trên phân tử DNA."
  ],
  [
   "nv1",
-  "",
+  "[cham]Kéo tới lúc mRNA ra khỏi nhân.",
   "vi",
   "Kéo tới lúc mRNA ra khỏi nhân."
  ],
  [
   "nv2",
-  "",
+  "[cham]Tìm một amino acid.",
   "vi",
   "Tìm một amino acid."
  ]

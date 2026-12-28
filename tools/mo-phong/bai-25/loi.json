@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[nhanh]Đổ xăng, nổ máy, xe lao đi!",
   "vi",
-  "Xe chạy được là nhờ có xăng."
+  "Đổ xăng, nổ máy, xe lao đi!"
  ],
  [
   "i2",
-  "",
+  "[thuong]Xăng ấy được làm từ dầu mỏ.",
   "vi",
-  "Mà xăng thì được làm từ dầu mỏ."
+  "Xăng ấy được làm từ dầu mỏ."
  ],
  [
   "i3",
-  "",
+  "[thuong]Còn dầu mỏ… đang nằm sâu dưới đáy biển.",
   "vi",
-  "Ngoài khơi xa, những giàn khoan đang ngày đêm lấy dầu."
+  "Còn dầu mỏ… đang nằm sâu dưới đáy biển."
  ],
  [
   "pred",
-  "",
+  "[thuong]Dưới giàn khoan này có dầu. | [cham]Dầu nằm ở đâu?",
   "vi",
-  "Đố em: ở dưới giàn khoan này, dầu mỏ nằm ở đâu?"
+  "Dưới giàn khoan này có dầu. Dầu nằm ở đâu?"
  ],
  [
   "o0",
-  "",
+  "[nhanh]Cắt khối đất đá ra xem! | [thuong]Phần màu đen là đá chứa dầu. | [cham]Dầu nằm trong những khe rất nhỏ của đá, không phải một hồ dầu.",
   "vi",
-  "Mình cắt khối đất dưới biển ra để nhìn vào trong nhé. Phần màu đen chính là dầu. Em thấy chưa?"
+  "Cắt khối đất đá ra xem! Phần màu đen là đá chứa dầu. Dầu nằm trong những khe rất nhỏ của đá, không phải một hồ dầu."
  ],
  [
   "o1",
-  "",
+  "[thuong]Lại gần hơn. Mỏ dầu có mấy lớp? | Lớp nào ở trên, lớp nào ở dưới?",
   "vi",
-  "Lại gần hơn nào! Mỏ dầu có mấy lớp? Lớp nào ở trên, lớp nào ở dưới?"
+  "Lại gần hơn. Mỏ dầu có mấy lớp? Lớp nào ở trên, lớp nào ở dưới?"
  ],
  [
   "o2",
-  "",
+  "[nhanh]Mũi khoan đi xuống! | [thuong]Nó sẽ dừng ở lớp nào?",
   "vi",
-  "Mũi khoan đang đi xuống! Em đoán xem, nó sẽ dừng ở lớp nào?"
+  "Mũi khoan đi xuống! Nó sẽ dừng ở lớp nào?"
  ],
  [
   "o3",
-  "",
+  "[nhanh]Dầu lên rồi! | [thuong]Em nhìn trong ống dẫn, rồi nhìn con tàu.",
   "vi",
-  "Dầu lên rồi! Em nhìn trong ống dẫn, rồi nhìn con tàu nhé."
+  "Dầu lên rồi! Em nhìn trong ống dẫn, rồi nhìn con tàu."
  ],
  [
   "o4",
-  "",
+  "[thuong]Dầu thô đã tới nhà máy lọc dầu. | Mỗi tầng của tháp cho ta sản phẩm gì?",
   "vi",
-  "Dầu thô đã tới nhà máy lọc dầu. Em nhìn từng tầng của tháp: mỗi sản phẩm dùng để làm gì?"
+  "Dầu thô đã tới nhà máy lọc dầu. Mỗi tầng của tháp cho ta sản phẩm gì?"
  ],
  [
   "sum",
-  "",
+  "[cham]Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm.",
   "vi",
   "Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm."
  ],
@@ -67,19 +67,19 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác.",
   "vi",
   "Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác."
  ],
  [
   "g0",
-  "",
+  "[cham]Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hydrocarbon.",
   "vi",
   "Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hydrocarbon."
  ],
  [
   "g1",
-  "",
+  "[cham]Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí methane. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn.",
   "vi",
   "Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí methane. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn."
  ],
@@ -97,7 +97,7 @@
  ],
  [
   "g4",
-  "",
+  "[ratcham]Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu diesel và nhựa đường.",
   "vi",
   "Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu diesel và nhựa đường."
  ],
@@ -205,13 +205,13 @@
  ],
  [
   "y10",
-  "Khí mỏ dầu, ở trên cùng, chủ yếu là methane.",
+  "[cham]Khí mỏ dầu, ở trên cùng, chủ yếu là methane.",
   "vi",
   "Khí mỏ dầu ở trên cùng, chủ yếu là methane."
  ],
  [
   "y11",
-  "",
+  "[cham]Khí ở trên, dầu ở giữa, nước mặn ở dưới.",
   "vi",
   "Khí ở trên, dầu ở giữa, nước mặn ở dưới."
  ],

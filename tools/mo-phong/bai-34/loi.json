@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[thuong]Vịnh Hạ Long có rất nhiều đảo đá vôi.",
   "vi",
   "Vịnh Hạ Long có rất nhiều đảo đá vôi."
  ],
  [
   "i2",
-  "",
+  "[thuong]Trong lòng đảo là những hang động tuyệt đẹp.",
   "vi",
   "Trong lòng đảo là những hang động tuyệt đẹp."
  ],
  [
   "i3",
-  "",
+  "[thuong]Và mọi chuyện bắt đầu từ… || [cham]một giọt nước!",
   "vi",
-  "Em có tin không? Tất cả bắt đầu từ một giọt nước!"
+  "Và mọi chuyện bắt đầu từ… một giọt nước!"
  ],
  [
   "pred",
-  "",
+  "[nhanh]Đá vôi cứng như thế, vậy mà bên trong lại rỗng thành hang! | [cham]Cái gì đã đục rỗng nó?",
   "vi",
-  "Đá vôi cứng như thế. Vậy mà trong lòng núi lại có cả hang động! Theo em, vì sao?"
+  "Đá vôi cứng như thế, vậy mà bên trong lại rỗng thành hang! Cái gì đã đục rỗng nó?"
  ],
  [
   "o0",
-  "",
+  "[nhanh]Giọt mưa đang lao qua không khí. | [thuong]Nó lấy thêm khí gì?",
   "vi",
-  "Tí tách, tí tách! Giọt mưa đang rơi qua không khí. Em nhìn xem, nó lấy thêm khí gì?"
+  "Giọt mưa đang lao qua không khí. Nó lấy thêm khí gì?"
  ],
  [
   "o1",
-  "",
+  "[thuong]Nước len vào khe nứt của đá vôi. Nếu là mưa acid, đá còn bị ăn mòn mạnh hơn. | [cham]Nhìn khe nứt nhé…",
   "vi",
-  "Nước len vào khe nứt của đá vôi. Em nhìn khe nứt nhé: nó đang thay đổi đấy!"
+  "Nước len vào khe nứt của đá vôi. Nếu là mưa acid, đá còn bị ăn mòn mạnh hơn. Nhìn khe nứt nhé…"
  ],
  [
   "o2",
-  "",
+  "[thuong]Nước rút đi, chỉ còn một giọt đọng trên trần hang. | [cham]Thứ gì bay ra? Thứ gì bám lại?",
   "vi",
-  "Nước rút đi, chỉ còn giọt nước đọng trên trần hang. Em nhìn kĩ nhé: thứ gì bay ra, thứ gì bám lại?"
+  "Nước rút đi, chỉ còn một giọt đọng trên trần hang. Thứ gì bay ra? Thứ gì bám lại?"
  ],
  [
   "o3",
-  "",
+  "[nhanh]Từng giọt, từng giọt, hết năm này sang năm khác! | [thuong]Trần hang và sàn hang có gì mới?",
   "vi",
-  "Từng giọt, từng giọt, hết năm này sang năm khác. Em nhìn trần hang và sàn hang nhé!"
+  "Từng giọt, từng giọt, hết năm này sang năm khác! Trần hang và sàn hang có gì mới?"
  ],
  [
   "o4",
-  "",
+  "[thuong]Rất nhiều năm nữa trôi qua. | [cham]Hai khối đá ở giữa hang sẽ ra sao?",
   "vi",
-  "Thêm rất nhiều năm nữa trôi qua. Chuyện gì xảy ra với hai khối đá ở giữa hang?"
+  "Rất nhiều năm nữa trôi qua. Hai khối đá ở giữa hang sẽ ra sao?"
  ],
  [
   "sum",
-  "",
+  "[cham]Đá vôi tan dần trong nước có khí carbon dioxide, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá.",
   "vi",
   "Đá vôi tan dần trong nước có khí carbon dioxide, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá."
  ],
@@ -67,25 +67,25 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí carbon dioxide, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá.",
   "vi",
   "Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí carbon dioxide, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá."
  ],
  [
   "g0",
-  "",
+  "[cham]Nước mưa rơi qua không khí, lấy thêm khí carbon dioxide.",
   "vi",
   "Nước mưa rơi qua không khí, lấy thêm khí carbon dioxide."
  ],
  [
   "g1",
-  "",
+  "[cham]Thành phần chính của đá vôi là calcium carbonate. Chất này tan dần trong nước có khí carbon dioxide, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động.",
   "vi",
   "Thành phần chính của đá vôi là calcium carbonate. Chất này tan dần trong nước có khí carbon dioxide, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động."
  ],
  [
   "g2",
-  "",
+  "[cham]Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành calcium carbonate rắn, khí carbon dioxide và hơi nước.",
   "vi",
   "Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành calcium carbonate rắn, khí carbon dioxide và hơi nước."
  ],
@@ -175,25 +175,25 @@
  ],
  [
   "y00",
-  "",
+  "[cham]Đó là khí carbon dioxide trong không khí.",
   "vi",
   "Đó là khí carbon dioxide trong không khí."
  ],
  [
   "y10",
-  "Đá vôi tan dần trong nước có khí carbon dioxide, tạo ra muối tan.",
+  "[cham]Đá vôi tan dần trong nước có khí carbon dioxide, tạo ra muối tan.",
   "vi",
   "Đá vôi tan dần trong nước có CO₂, tạo ra muối tan."
  ],
  [
   "y20",
-  "Muối tan chuyển hoá, giải phóng khí carbon dioxide.",
+  "[cham]Muối tan chuyển hoá, giải phóng khí carbon dioxide.",
   "vi",
   "Muối tan chuyển hoá, giải phóng khí CO₂."
  ],
  [
   "y21",
-  "Calcium carbonate rắn đọng lại thành lớp rất mỏng.",
+  "[cham]Calcium carbonate rắn đọng lại thành lớp rất mỏng.",
   "vi",
   "CaCO₃ rắn đọng lại thành lớp rất mỏng."
  ],

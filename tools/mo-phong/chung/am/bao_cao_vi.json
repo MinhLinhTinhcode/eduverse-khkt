@@ -1,52 +1,92 @@
 {
  "v_y0": {
   "doc": "Tuyệt vời!",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "tuyệt vời",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
  },
  "v_y1": {
   "doc": "Giỏi lắm!",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "giỏi lắm",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 3.6,
+  "can_nguoi_nghe": false
  },
  "v_y2": {
   "doc": "Làm tốt lắm!",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "làm tốt lắm",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
  },
  "v_n": {
   "doc": "Chưa đúng rồi. Không sao, em nhìn lại mô hình nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "chưa đúng rồi không sao em nhìn lại mô hình nhá",
-  "khop": 0.97
+  "khop": 0.97,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
  },
  "chon": {
   "doc": "Để xem em đoán đúng không nhé! Em bấm nút màu cam đi nào.",
-  "nghe_lai": "để xem em đoán đúng không nhé em bấm nút màu cam đi nào",
-  "khop": 1.0
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "để xem em đoán đúng không nhá em bấm nút màu cam đi nào",
+  "khop": 0.98,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
  },
  "tiep": {
   "doc": "Em bấm Tiếp nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "em bấm tiếp nhá",
-  "khop": 0.92
+  "khop": 0.92,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
  },
  "s_no": {
   "doc": "Chưa đúng chỗ. Em đọc gợi ý bên dưới nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "chưa đúng chỗ em đọc gợi ý bên dưới nhá",
-  "khop": 0.97
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
  },
  "nvok0": {
   "doc": "Đúng rồi! Nhiệm vụ tiếp theo nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "đúng rồi nhiệm vụ tiếp theo nhá",
-  "khop": 0.96
+  "khop": 0.96,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
  },
  "nvok1": {
   "doc": "Tuyệt vời! Chỉ còn một nhiệm vụ nữa thôi.",
+  "giong": "M2",
+  "toc_do": 1.65,
   "nghe_lai": "tuyệt vời chỉ còn một nhiệm vụ nữa thôi",
-  "khop": 1.0
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
  },
  "nvhet": {
-  "doc": "Xuất sắc! Em đã xong cả ba nhiệm vụ. Giờ em cứ tự do khám phá nhé.",
-  "nghe_lai": "xuất sắc em đã xong cả ba nhiệm vụ giờ em cứ tự do khám phá nhé",
-  "khop": 1.0
+  "doc": "[cham]Xuất sắc! Em đã xong cả ba nhiệm vụ. Giờ em cứ tự do khám phá nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "xuất sắc em đã xong cả ba nhiệm vụ giờ em cứ tự do khám phá nhá",
+  "khop": 0.98,
+  "nhip": 3.5,
+  "can_nguoi_nghe": false
  }
 }

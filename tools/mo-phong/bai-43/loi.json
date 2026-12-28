@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[thuong]Lúc đầu, trong quả trứng gà chỉ có một tế bào hợp tử.",
   "vi",
-  "Quả trứng gà lúc đầu chỉ chứa một tế bào hợp tử."
+  "Lúc đầu, trong quả trứng gà chỉ có một tế bào hợp tử."
  ],
  [
   "i2",
-  "",
+  "[nhanh]Vậy mà gà con nở ra có tới hàng tỉ tế bào!",
   "vi",
   "Vậy mà gà con nở ra có tới hàng tỉ tế bào!"
  ],
  [
   "i3",
-  "",
+  "[thuong]Bí quyết là… | [cham]tế bào biết phân chia.",
   "vi",
-  "Bí quyết là đây: tế bào biết phân chia."
+  "Bí quyết là… tế bào biết phân chia."
  ],
  [
   "pred",
-  "",
+  "[thuong]Một tế bào sắp tách làm hai. | [cham]Các nhiễm sắc thể sẽ được chia thế nào?",
   "vi",
-  "Khi một tế bào phân chia, các nhiễm sắc thể phải được chia cho tế bào con. Theo em, chia thế nào?"
+  "Một tế bào sắp tách làm hai. Các nhiễm sắc thể sẽ được chia thế nào?"
  ],
  [
   "o0",
-  "",
+  "[thuong]Đây là một tế bào mẹ. | Trong nhân có mấy nhiễm sắc thể?",
   "vi",
-  "Đây là một tế bào mẹ. Em đếm thử xem, trong nhân có mấy nhiễm sắc thể?"
+  "Đây là một tế bào mẹ. Trong nhân có mấy nhiễm sắc thể?"
  ],
  [
   "o1",
-  "",
+  "[nhanh]Tế bào chuẩn bị phân chia! | [thuong]Các nhiễm sắc thể xếp ở đâu?",
   "vi",
-  "Tế bào chuẩn bị phân chia rồi! Em nhìn từng nhiễm sắc thể, rồi xem chúng xếp ở đâu."
+  "Tế bào chuẩn bị phân chia! Các nhiễm sắc thể xếp ở đâu?"
  ],
  [
   "o2",
-  "",
+  "[nhanh]Tách đôi rồi! | [thuong]Có mấy tế bào? Mỗi tế bào có mấy nhiễm sắc thể?",
   "vi",
-  "Các nhiễm sắc thể đi về hai phía. Tách đôi rồi! Em đếm số tế bào, và số nhiễm sắc thể nhé."
+  "Tách đôi rồi! Có mấy tế bào? Mỗi tế bào có mấy nhiễm sắc thể?"
  ],
  [
   "o3",
-  "",
+  "[thuong]Đây là tế bào khác, tham gia tạo giao tử. | [cham]Lần này, cái gì tách nhau ra?",
   "vi",
-  "Đây là một tế bào khác, tham gia tạo giao tử. Em nhìn kĩ nhé: lần này, cái gì tách nhau ra?"
+  "Đây là tế bào khác, tham gia tạo giao tử. Lần này, cái gì tách nhau ra?"
  ],
  [
   "o4",
-  "",
+  "[nhanh]Chưa hết! Hai tế bào này còn phân chia thêm một lần nữa. | [thuong]Em đếm lại nhé.",
   "vi",
-  "Chưa hết đâu! Hai tế bào này còn phân chia thêm một lần nữa. Em đếm lại số tế bào, và số nhiễm sắc thể nhé."
+  "Chưa hết! Hai tế bào này còn phân chia thêm một lần nữa. Em đếm lại nhé."
  ],
  [
   "sum",
-  "",
+  "[cham]Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
   "vi",
   "Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
  ],
@@ -67,7 +67,7 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
   "vi",
   "Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
  ],
@@ -85,7 +85,7 @@
  ],
  [
   "g2",
-  "",
+  "[cham]Ở kì sau, hai chromatid tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân.",
   "vi",
   "Ở kì sau, hai chromatid tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân."
  ],
@@ -97,7 +97,7 @@
  ],
  [
   "g4",
-  "",
+  "[cham]Lần phân chia thứ hai, các chromatid tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
   "vi",
   "Lần phân chia thứ hai, các chromatid tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
  ],
@@ -193,13 +193,13 @@
  ],
  [
   "y10",
-  "Nhiễm sắc thể đơn thành nhiễm sắc thể kép, có hai chromatid.",
+  "[cham]Nhiễm sắc thể đơn thành nhiễm sắc thể kép, có hai chromatid.",
   "vi",
   "NST đơn thành NST kép, có hai chromatid."
  ],
  [
   "y11",
-  "Nhiễm sắc thể xếp thành một hàng ở giữa tế bào.",
+  "[cham]Nhiễm sắc thể xếp thành một hàng ở giữa tế bào.",
   "vi",
   "NST xếp thành một hàng ở giữa tế bào."
  ],

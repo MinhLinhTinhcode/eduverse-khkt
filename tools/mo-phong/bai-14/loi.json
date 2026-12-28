@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[nhanh]Một hòn than đen sì… có thể thắp sáng cả căn phòng! | [cham]Bằng cách nào?",
   "vi",
-  "Bắt đầu từ một hòn than. Khi cháy, than toả nhiệt rất mạnh!"
+  "Một hòn than đen sì… có thể thắp sáng cả căn phòng! Bằng cách nào?"
  ],
  [
   "i2",
-  "",
+  "[nhanh]Than cháy, toả nhiệt rất mạnh. Nước nóng lên, sôi, rồi hoá hơi.",
   "vi",
-  "Nước nóng dần, sôi lên, rồi bốc thành hơi."
+  "Than cháy, toả nhiệt rất mạnh. Nước nóng lên, sôi, rồi hoá hơi."
  ],
  [
   "i3",
-  "",
+  "[nhanh]Hơi nước ào ra, đẩy tua-bin quay tít!",
   "vi",
-  "Hơi nước ào tới, đẩy tua-bin quay tít!"
+  "Hơi nước ào ra, đẩy tua-bin quay tít!"
  ],
  [
   "i4",
-  "",
+  "[thuong]Tua-bin kéo theo một khung dây, quay giữa hai cực nam châm. | Và điện sinh ra ở đó.",
   "vi",
-  "Tua-bin kéo khung dây quay giữa hai cực nam châm. Điện sắp ra rồi đấy!"
+  "Tua-bin kéo theo một khung dây, quay giữa hai cực nam châm. Và điện sinh ra ở đó."
  ],
  [
   "pred",
-  "",
+  "[nhanh]Khung vẫn quay, nam châm vẫn ở đó. Vậy mà có lúc… || [cham]dòng điện bằng không! | [thuong]Theo em, đó là lúc nào?",
   "vi",
-  "Khung dây quay liên tục giữa hai cực nam châm. Vậy mà có lúc, dòng điện lại bằng không! Theo em, đó là lúc nào?"
+  "Khung vẫn quay, nam châm vẫn ở đó. Vậy mà có lúc… dòng điện bằng không! Theo em, đó là lúc nào?"
  ],
  [
   "o0",
-  "",
+  "[thuong]Mặt khung đang vuông góc với đường sức từ. | Đếm số đường sức, rồi nhìn ngọn đèn. | [cham]Có gì lạ không?",
   "vi",
-  "Lúc này, mặt khung vuông góc với đường sức từ. Em đếm số đường sức, rồi nhìn ngọn đèn. Có gì lạ không?"
+  "Mặt khung đang vuông góc với đường sức từ. Đếm số đường sức, rồi nhìn ngọn đèn. Có gì lạ không?"
  ],
  [
   "o1",
-  "",
+  "[nhanh]Quay thêm một phần tư vòng! | [thuong]Điều gì vừa thay đổi?",
   "vi",
-  "Khung vừa quay một phần tư vòng. Ồ, em thấy điều gì thay đổi?"
+  "Quay thêm một phần tư vòng! Điều gì vừa thay đổi?"
  ],
  [
   "o2",
-  "",
+  "[nhanh]Nửa vòng rồi! | [thuong]Em đoán xem, đèn sẽ thế nào?",
   "vi",
-  "Khung đã quay được nửa vòng. Em đoán xem, đèn sẽ thế nào?"
+  "Nửa vòng rồi! Em đoán xem, đèn sẽ thế nào?"
  ],
  [
   "o3",
-  "",
+  "[thuong]Khung lại song song với đường sức. Nhìn đồ thị nhé… || [cham]Dòng điện đã đổi chiều!",
   "vi",
-  "Khung lại nằm song song với đường sức. Em nhìn đồ thị nhé: dòng điện đã đổi chiều!"
+  "Khung lại song song với đường sức. Nhìn đồ thị nhé… Dòng điện đã đổi chiều!"
  ],
  [
   "sum",
-  "",
+  "[cham]Đúng rồi. Khi số đường sức từ xuyên qua khung nhiều nhất, dòng điện bằng không. Khi không có đường sức nào xuyên qua, dòng điện lớn nhất.",
   "vi",
   "Đúng rồi. Khi số đường sức từ xuyên qua khung nhiều nhất, dòng điện bằng không. Khi không có đường sức nào xuyên qua, dòng điện lớn nhất."
  ],
@@ -67,7 +67,7 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều.",
   "vi",
   "Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều."
  ],
@@ -163,7 +163,7 @@
  ],
  [
   "y11",
-  "",
+  "[cham]Đèn sáng nhất, dòng điện lớn nhất.",
   "vi",
   "Đèn sáng nhất, dòng điện lớn nhất."
  ],

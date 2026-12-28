@@ -1,6 +1,6 @@
 # Lời dẫn mới cho 11 mô hình (chờ duyệt) · BẢN NHÁP
 
-Viết ngày 28/12/2026, AI (Claude) soạn. **Chưa gắn vào trang**; sẽ thu sau khi chọn giọng. Chỉ thay lời mở đầu, câu dự đoán và lời dẫn khi quan sát; các câu kiến thức khác giữ nguyên.
+Viết ngày 28/12/2026, AI (Claude) soạn. Đã thu bằng giọng A (nam trầm, M2) ngày 28/12/2026. Chỉ thay lời mở đầu, câu dự đoán và lời dẫn khi quan sát; các câu kiến thức khác giữ nguyên.
 Dấu ⚑: câu có thuật ngữ mượn, cần người thật nghe lại sau khi thu. Giáo viên bộ môn cần đọc lại toàn bộ [CẦN GIÁO VIÊN DUYỆT].
 
 ## Bài 14

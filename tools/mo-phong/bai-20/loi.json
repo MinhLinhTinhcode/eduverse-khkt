@@ -1,61 +1,61 @@
 [
  [
   "i1",
-  "",
+  "[nhanh]Cầu, nhà cửa, xe cộ: đâu đâu cũng có sắt thép.",
   "vi",
-  "Cầu, nhà cửa, xe cộ, đâu đâu cũng cần sắt thép."
+  "Cầu, nhà cửa, xe cộ: đâu đâu cũng có sắt thép."
  ],
  [
   "i2",
-  "",
+  "[thuong]Vậy mà trong tự nhiên, sắt thường ở dạng hợp chất, nằm trong quặng.",
   "vi",
-  "Nhưng trong tự nhiên, sắt thường ẩn mình trong quặng."
+  "Vậy mà trong tự nhiên, sắt thường ở dạng hợp chất, nằm trong quặng."
  ],
  [
   "i3",
-  "",
+  "[thuong]Muốn có gang từ quặng, người ta cần một chiếc lò khổng lồ. || [cham]Lò cao!",
   "vi",
-  "Muốn biến quặng thành gang, người ta cần một chiếc lò khổng lồ: lò cao!"
+  "Muốn có gang từ quặng, người ta cần một chiếc lò khổng lồ. Lò cao!"
  ],
  [
   "pred",
-  "",
+  "[thuong]Trong quặng, sắt đang liên kết với oxygen. | [cham]Làm thế nào tách được sắt ra?",
   "vi",
-  "Trong quặng, sắt kết hợp với oxygen. Theo em, làm thế nào để lấy được sắt ra?"
+  "Trong quặng, sắt đang liên kết với oxygen. Làm thế nào tách được sắt ra?"
  ],
  [
   "o0",
-  "",
+  "[thuong]Lò cao được cắt đôi để em nhìn vào trong. | Nguyên liệu vào lò từ đâu?",
   "vi",
-  "Đây là lò cao, được cắt ra để em nhìn vào bên trong. Em xem nhé: nguyên liệu vào lò từ đâu?"
+  "Lò cao được cắt đôi để em nhìn vào trong. Nguyên liệu vào lò từ đâu?"
  ],
  [
   "o1",
-  "",
+  "[nhanh]Thổi không khí nóng vào, than cốc cháy rực! | [thuong]Em nhìn trong kính phóng to.",
   "vi",
-  "Thổi không khí nóng vào lò! Than cốc cháy rực lên rồi. Em nhìn trong kính phóng to nhé."
+  "Thổi không khí nóng vào, than cốc cháy rực! Em nhìn trong kính phóng to."
  ],
  [
   "o2",
-  "",
+  "[thuong]Khí CO gặp quặng sắt. | [cham]Nó lấy đi thứ gì?",
   "vi",
-  "Khí CO gặp quặng sắt! Em nhìn trong kính: khí CO lấy đi thứ gì?"
+  "Khí CO gặp quặng sắt. Nó lấy đi thứ gì?"
  ],
  [
   "o3",
-  "",
+  "[thuong]Đá vôi giúp tạo ra xỉ. Nhìn xuống đáy lò: | xỉ và gang lỏng, cái nào nổi lên trên?",
   "vi",
-  "Đá vôi giúp tạo ra xỉ. Em nhìn xuống đáy lò: xỉ và gang lỏng, cái nào nằm trên?"
+  "Đá vôi giúp tạo ra xỉ. Nhìn xuống đáy lò: xỉ và gang lỏng, cái nào nổi lên trên?"
  ],
  [
   "o4",
-  "",
+  "[nhanh]Mở cửa lò! | [thuong]Gang lỏng, xỉ và khí thải ra ở những đâu? | [cham]Nhớ nhé: khí CO rất độc.",
   "vi",
-  "Mở cửa lò! Em nhìn xem gang lỏng, xỉ và khí thải ra ở những đâu."
+  "Mở cửa lò! Gang lỏng, xỉ và khí thải ra ở những đâu? Nhớ nhé: khí CO rất độc."
  ],
  [
   "sum",
-  "",
+  "[cham]Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen của quặng, tạo thành sắt. Sắt nóng chảy hoà tan một ít carbon, thành gang lỏng.",
   "vi",
   "Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen của quặng, tạo thành sắt. Sắt nóng chảy hoà tan một ít carbon, thành gang lỏng."
  ],
@@ -67,7 +67,7 @@
  ],
  [
   "fin",
-  "",
+  "[cham]Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng.",
   "vi",
   "Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng."
  ],
@@ -79,19 +79,19 @@
  ],
  [
   "g1",
-  "",
+  "[cham]Không khí nóng được thổi từ dưới lên. Than cốc cháy tạo thành khí carbon dioxide. Khí này gặp than cốc nóng, tạo thành khí CO.",
   "vi",
   "Không khí nóng được thổi từ dưới lên. Than cốc cháy tạo thành khí carbon dioxide. Khí này gặp than cốc nóng, tạo thành khí CO."
  ],
  [
   "g2",
-  "",
+  "[cham]Khí CO phản ứng với các oxide của sắt trong quặng, tạo thành sắt. Sắt nóng chảy hoà tan một lượng nhỏ carbon, tạo thành gang lỏng.",
   "vi",
   "Khí CO phản ứng với các oxide của sắt trong quặng, tạo thành sắt. Sắt nóng chảy hoà tan một lượng nhỏ carbon, tạo thành gang lỏng."
  ],
  [
   "g3",
-  "",
+  "[cham]Đá vôi bị phân huỷ, rồi kết hợp với các oxide lẫn trong quặng, tạo thành xỉ. Xỉ nhẹ, nổi lên trên gang lỏng.",
   "vi",
   "Đá vôi bị phân huỷ, rồi kết hợp với các oxide lẫn trong quặng, tạo thành xỉ. Xỉ nhẹ, nổi lên trên gang lỏng."
  ],
@@ -211,19 +211,19 @@
  ],
  [
   "y11",
-  "Than cốc cháy tạo khí carbon dioxide, rồi khí này gặp than cốc nóng, tạo thành khí carbon monoxide.",
+  "[cham]Than cốc cháy tạo khí carbon dioxide, rồi khí này gặp than cốc nóng, tạo thành khí CO.",
   "vi",
   "C + O₂ → CO₂, rồi C + CO₂ → 2CO."
  ],
  [
   "y20",
-  "Khí carbon monoxide lấy oxygen, trở thành khí carbon dioxide.",
+  "[ratcham]Khí CO lấy oxygen, trở thành khí carbon dioxide.",
   "vi",
   "CO lấy oxygen, trở thành CO₂."
  ],
  [
   "y21",
-  "",
+  "[cham]Sắt nóng chảy hoà tan ít carbon, thành gang lỏng.",
   "vi",
   "Sắt nóng chảy hoà tan ít carbon, thành gang lỏng."
  ],
