@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.25 (29/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.26 (29/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -154,6 +154,7 @@
     { content: 'khtn9-bai42', topic: 'sinh', href: 'mo-phong/bai-42/', vi: 'Mô hình 3D: Chuỗi ngọc sự sống', en: '3D model: From DNA to Chromosome', bai: 'KHTN 9, bài 42 · bản nháp' },
     { content: ['khtn9-bai24', 'khtn9-bai26', 'khtn9-bai27'], topic: 'phantu', href: 'mo-phong/bai-24-26-27/', vi: 'Mô hình 3D: Nải chuối và lọ giấm', en: '3D model: Two Carbons, Three Substances', bai: 'KHTN 9, bài 24, 26, 27 · bản nháp' },
     { content: ['khtn9-bai38', 'khtn9-bai39', 'khtn9-bai40'], topic: 'sinh', href: 'mo-phong/bai-38-39-40/', vi: 'Mô hình 3D: Từ gene đến protein', en: '3D model: From Gene to Protein', bai: 'KHTN 9, bài 38, 39, 40 · bản nháp' },
+    { content: 'khtn9-bai16', topic: 'nangluong', href: 'mo-phong/bai-16/', vi: 'Mô hình 3D: Chuyến đi của Giọt', en: '3D model: The Journey of a Water Drop', bai: 'KHTN 9, bài 16 · bản nháp' },
     { content: 'khtn9-bai17', topic: 'nangluong', href: 'mo-phong/bai-17/', vi: 'Mô hình 3D: Bên trong tua-bin gió', en: '3D model: Inside a Wind Turbine', bai: 'KHTN 9, bài 17 · bản nháp' },
     { content: ['khtn9-bai18', 'khtn9-bai20'], topic: 'hoa', href: 'mo-phong/bai-18-20/', vi: 'Mô hình 3D: Vì sao hợp kim cứng hơn?', en: '3D model: Why Are Alloys Harder?', bai: 'KHTN 9, bài 18, 20 · bản nháp' },
     { content: 'khtn9-bai20', topic: 'hoa', href: 'mo-phong/bai-20/', vi: 'Mô hình 3D: Lò cao luyện gang', en: '3D model: Inside a Blast Furnace', bai: 'KHTN 9, bài 20 · bản nháp' },

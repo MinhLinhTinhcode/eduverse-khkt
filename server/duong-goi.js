@@ -114,7 +114,7 @@ async function maMoMay(env, request, ma) {
 export const routes = {
   async 'GET /ping'({ env }) {
     const r = await one(env, "SELECT count(*) AS n FROM ev_users WHERE role = 'qt'");
-    return json({ ok: true, ban: '2.25', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
+    return json({ ok: true, ban: '2.26', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
   },
 
   /* ----- Mở máy lần đầu ----- */

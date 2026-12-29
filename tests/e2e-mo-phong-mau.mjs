@@ -23,7 +23,8 @@ const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the num
   'toan-31-32': { ve: [], T: [['#j3', DAU, 2, /hai hình tròn bằng nhau|cách tâm/]] },
   'bai-31': { ve: [[31, 139]], T: [['#j1', 1.02, 2, /đông tụ/], ['#j2', 2.4, 3, /Acid cũng/], ['#j3', 3.36, 4, /phân huỷ/]] },
   'toan-11-12': { mon: 'toan-9', ve: [[12, 74], [11, 72]], T: [['#j1', DAU, 1, /vuông ở đỉnh B|bảy mươi/], ['#j2', 1.44, 4, /Chân đỉnh tháp|giác kế/]] },
-  'bai-21': { ve: [[21, 100], [35, 156]], T: [['#j1', 0.56, 1, /./], ['#j2', 1.56, 2, /./], ['#j3', 2.28, 3, /./]] } }[bai];
+  'bai-21': { ve: [[21, 100], [35, 156]], T: [['#j1', 0.56, 1, /./], ['#j2', 1.56, 2, /./], ['#j3', 2.28, 3, /./]] },
+  'bai-16': { ve: [[16, 76]], T: [['#j1', 0, 1, /bốc hơi/], ['#j2', 1.05, 2, /ngưng tụ/], ['#j3', 2, 3, /thành mưa/], ['#j4', 3, 4, /khép kín/]] } }[bai];
 if (!B.cau) { B.n = 5; B.moi = true; B.cau = new Function('return ' + fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8').match(/const SEN=(\[.*?\]),MIX/)[1])().join(' '); }
 const BASE = process.env.URL || 'http://localhost:8790/', SHOTS = os.tmpdir() + '/e2e-mau'; fs.mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });

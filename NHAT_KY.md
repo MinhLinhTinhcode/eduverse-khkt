@@ -415,3 +415,23 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Kết quả thử**
 - `npm test` 191/191; giao diện chung 10383/10383 ở 360 và 1280 px (có thêm phép kiểm con trỏ cho từng trang); tài khoản 69/69; giao bài 132/132; phát âm 19/19; bài đo 26/26. Đi 1804 trang theo liên kết: không trang nào hỏng.
 - Chưa thử trên điện thoại thật.
+
+## 29/12/2026 — Bản 2.26: mô hình 3D "Chuyến đi của Giọt" (nhánh mo-phong-24, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp tệp mẫu vừa thêm vào thư mục Drive (số 24).
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách tệp mẫu thành trang riêng `mo-phong/bai-16/`; gắn thẻ vào KHTN 9 Bài 16, trang 76, sau Hình 16.2 và trang Thí nghiệm.
+- Đối chiếu SGK trang 76, 77: `docs/PHAN_BIEN_MO_PHONG_24.md`. Thêm kiểm thử khoa học cho mây, mưa, vị trí của Giọt và lúc tắt Mặt Trời.
+- Sửa bố cục điện thoại; bản hình 2D tối đi khi bấm Tắt Mặt Trời.
+
+**Kết quả thử**
+- `npm test` 194/194; giao diện chung 10383/10383. Chạy hết bài bằng trình duyệt: 0 lỗi ở 360×680, 820×1180, hình 2D 390×780 (bản cuối) và 1280×720, 1366×700, 700×640 có chuyển động (trước lần chỉnh cuối cho điện thoại).
+- Tìm ra và sửa: ở màn 360 px nước ngầm nằm sát mép dưới nên không chạm được, nhiệm vụ 3 bị kẹt.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.

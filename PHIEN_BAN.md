@@ -2,6 +2,12 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.26 — 29/12/2026 (nhánh `mo-phong-24`, chờ duyệt rồi mới gộp)
+
+- **Mô hình 3D mới** (bản nháp), dựng từ tệp mẫu số 24 của giáo viên: KHTN 9 Bài 16 Chuyến đi của Giọt. Thẻ nằm ở trang 76, ngay sau Hình 16.2, và ở trang Thí nghiệm. Cả web có 23 mô hình.
+- Giữ nguyên tiếng trong tệp mẫu. Sáu nút ở mục Khám phá đều có thuyết minh.
+- Điện thoại: máy quay lại gần hơn, hai nút dưới cùng nằm chung một hàng, nút bước học cao đủ 44 px.
+
 ## 2.25 — 29/12/2026 (nhánh `sua-nut-bam`, chờ duyệt rồi mới gộp)
 
 - **Nút bấm được** hiện bàn tay ở mọi trang, kể cả thanh trượt, ô chọn, ô đánh dấu trong thí nghiệm.
