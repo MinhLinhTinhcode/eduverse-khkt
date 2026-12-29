@@ -1,0 +1,386 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Quả trứng sống thì lỏng. Luộc vài phút, nó đặc lại!"
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Không ai thêm gì vào cả. Vậy điều gì đã xảy ra bên trong?"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Soi thật gần vào lòng trắng! Bí mật nằm ở protein."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Thả quả trứng vào nước rồi đun sôi. Theo em, lòng trắng trứng sẽ thế nào?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Bóc tạm nửa vỏ để nhìn vào trong! Em xem lòng trắng trứng sống trông thế nào."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Soi thật gần lòng trắng trứng! Em nhìn xem, protein được nối lại từ những gì?"
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bật bếp nào! Nước nóng dần lên. Em nhìn lòng trắng, và nhìn cả các chuỗi protein."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Lần này không cần lửa. Nhỏ vài giọt acid vào lòng trắng trứng, em xem điều gì xảy ra."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đun mạnh, đun mãi thì sao? Em nhìn màu của lòng trắng trứng."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Protein gồm nhiều amino acid. Gặp nhiệt hoặc acid, protein đông tụ. Đun nóng mạnh, protein bị phân huỷ."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Nhiệt hoặc acid làm protein đông tụ. Vì vậy, lòng trắng trứng chuyển sang trắng đục."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc lòng trắng trứng đông tụ trong nước nóng."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cắt protein thành các amino acid."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào một liên kết peptide."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Lòng trắng trứng sống trong và lỏng. Nó rất giàu protein."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Protein gồm nhiều đơn vị amino acid, nối với nhau bằng liên kết peptide. Khối lượng phân tử của protein rất lớn."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Khi đun nóng, protein bị đông tụ. Lòng trắng trứng vón lại và trắng đục."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Acid cũng làm protein đông tụ, dù không đun nóng."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Khi đun nóng mạnh, protein bị phân huỷ, chuyển màu đen và có mùi khét."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Bây giờ em đã biết vì sao trứng luộc đặc lại, còn thịt nướng cháy thì khét."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Đốt thử hai loại tơ. Tơ tằm là protein, nên khi cháy có mùi khét như tóc cháy. Tơ nylon thì không có mùi đó."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Bên trái là trứng sống, trong và lỏng. Bên phải là trứng luộc, trắng và đặc."
+ ],
+ [
+  "cw",
+  "mau",
+  "vi",
+  "Khi có enzyme, nước cắt đứt các liên kết peptide. Protein bị thuỷ phân thành các amino acid."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Lòng trắng trứng sống trong suốt và chảy được."
+ ],
+ [
+  "y01",
+  "mau",
+  "vi",
+  "Trứng là thực phẩm giàu protein."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Mỗi viên bi trong chuỗi là một amino acid."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Liên kết peptide nối các amino acid thành chuỗi dài."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Lòng trắng trứng không còn trong suốt nữa."
+ ],
+ [
+  "y21",
+  "mau",
+  "vi",
+  "Nhiệt độ cao làm protein đông tụ."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Acid cũng làm protein đông tụ, không cần đun nóng."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Màu đen cho thấy protein đã bị phân huỷ."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Mùi này giống mùi tóc cháy, vì tóc cũng có protein."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn phần bao quanh lòng đỏ."
+ ],
+ [
+  "h01",
+  "mau",
+  "vi",
+  "Em nhớ lại: trứng, thịt, cá, sữa cùng giàu chất gì?"
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn các viên bi trong chuỗi."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em nhìn các thanh nối màu vàng giữa hai viên bi."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em so màu lòng trắng trước và sau khi đun."
+ ],
+ [
+  "h21",
+  "mau",
+  "vi",
+  "Em nhìn các chuỗi protein: chúng tụ lại với nhau."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn ống nghiệm vừa được nhỏ acid."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn màu sắc trong ống nghiệm."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nghĩ tới mùi thịt nướng bị cháy."
+ ],
+ [
+  "q01",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Lòng trắng trứng giàu chất gì?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Các amino acid nối với nhau bằng liên kết gì?"
+ ],
+ [
+  "q21",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Hiện tượng này gọi là gì?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Mùi đặc trưng là mùi gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What happens to the egg white in hot water?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Heat or acid makes the protein clump together. So the egg white turns white."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Raw or boiled?"
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Nothing was added."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Let's look closer."
+ ],
+ [
+  "w_pro",
+  "mau",
+  "en",
+  "This is a protein."
+ ],
+ [
+  "w_ami",
+  "mau",
+  "en",
+  "This is an amino acid."
+ ],
+ [
+  "w_pep",
+  "mau",
+  "en",
+  "This is a peptide bond."
+ ],
+ [
+  "w_whi",
+  "mau",
+  "en",
+  "This is the egg white."
+ ],
+ [
+  "w_yol",
+  "mau",
+  "en",
+  "This is the yolk."
+ ],
+ [
+  "w_she",
+  "mau",
+  "en",
+  "This is the eggshell."
+ ],
+ [
+  "w_hot",
+  "mau",
+  "en",
+  "This is hot water."
+ ],
+ [
+  "w_tub",
+  "mau",
+  "en",
+  "This is a test tube."
+ ],
+ [
+  "w_aci",
+  "mau",
+  "en",
+  "These are drops of acid."
+ ],
+ [
+  "w_lam",
+  "mau",
+  "en",
+  "This is an alcohol lamp."
+ ],
+ [
+  "w_sil",
+  "mau",
+  "en",
+  "This is silk."
+ ],
+ [
+  "w_nyl",
+  "mau",
+  "en",
+  "This is nylon."
+ ]
+]

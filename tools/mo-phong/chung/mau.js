@@ -9,9 +9,10 @@ export function taiAm() {
   return { VOICE, WORDS };
 }
 /* "Về bài học" quay lại đúng bài vừa mở: trang mở kèm #bai-NN. BAI = { số bài: trang SGK } */
-export function veBai(el, BAI) {
+export function veBai(el, BAI, mon = 'khtn-9') {   // mon: môn của bài; không có bài nào thì về danh sách bài Toán 9
+  if (!Object.keys(BAI).length) { el.href = '../../#/toan-9'; return; }
   const m = location.hash.match(/^#bai-(\d+)$/), b = m && BAI[m[1]] ? m[1] : Object.keys(BAI)[0];
-  el.href = '../../#/khtn-9/bai-' + b + '/' + BAI[b];
+  el.href = '../../#/' + mon + '/bai-' + b + '/' + BAI[b];
 }
 /* Điện thoại: chừa chỗ cho phụ đề ở đáy khung (đáy) và hàng nút ở trên (đỉnh) để không che mô hình */
 export const nho = () => window.innerWidth <= 560;

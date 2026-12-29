@@ -699,7 +699,7 @@
     { lesson: 'khtn9-bai30', page: 137, after: 'activity', nth: 1, id: 'starch-use' },
     { lesson: 'khtn9-bai30', page: 137, after: 'activity', nth: 2, id: 'ch9-review' },
     { lesson: 'khtn9-bai31', page: 138, after: 'activity', nth: 1, id: 'pep-build' },
-    { lesson: 'khtn9-bai31', page: 139, after: 'activity', nth: 1, id: 'egg-lab' },
+    { lesson: 'khtn9-bai31', page: 139, after: 'activity', nth: 1, id: 'egg-lab', mh: ['bai-31/', 'Bí mật trong quả trứng luộc', 'The Secret of a Boiled Egg'] },
     { lesson: 'khtn9-bai31', page: 139, after: 'activity', nth: 2, id: 'pro-hyd' },
     { lesson: 'khtn9-bai31', page: 140, after: 'activity', nth: 1, id: 'fibre-burn' },
     { lesson: 'khtn9-bai31', page: 140, after: 'activity', nth: 2, id: 'pro-role' },

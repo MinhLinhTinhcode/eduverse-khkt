@@ -132,3 +132,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | Giọng tiếng Anh – Anh (có sẵn trong tệp mẫu) | Kokoro-82M, giọng bf_emma | Apache 2.0 |
 | Giọng tiếng Việt: Bài 3, 46, 48 có sẵn trong tệp mẫu; Bài 6, 7, 32, 35 thu lại | Supertonic 3, giọng nam có sẵn M2 (máy đọc, không nhái người thật) | Mã MIT; mô hình OpenRAIL-M |
 | Phông Nunito; cá heo | SIL OFL 1.1; bộ hình EduVerse | |
+
+## Bốn mô hình 3D số 19, 20, 22, 23 (bản 2.24) — bản nháp
+
+`mo-phong/toan-31-32/`, `bai-31/`, `toan-11-12/`, `bai-21/` dựng từ bốn tệp HTML do giáo viên hướng dẫn gửi (thư mục "VER 2"; theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Hình dựng bằng mã, không dùng hình SGK. Thư viện, phông và giọng đọc như bảng của bản 2.23: three.js r170 (MIT); Kokoro-82M, giọng bf_emma (Apache 2.0); Supertonic 3, giọng M2 (mã MIT, mô hình OpenRAIL-M); Nunito (SIL OFL 1.1).

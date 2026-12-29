@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 const M = new URL('../mo-phong/', import.meta.url), T = new URL('../tools/mo-phong/', import.meta.url), doc = (u) => fs.readFileSync(u, 'utf8');
 const chung = JSON.parse(doc(new URL('chung/loi.json', T))).map((r) => r[0]);
-for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'bai-48']) test('trang ' + b, () => {
+for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'bai-48', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21']) test('trang ' + b, () => {
   const D = new URL(b + '/', M), html = doc(new URL('index.html', D)), app = doc(new URL('app.js', D)), src = doc(new URL(b + '/src/main.js', T));
   assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html) && !/\son[a-z]+=/i.test(html) && !/<iframe/i.test(html), 'không mã viết thẳng, không iframe');
   assert.ok(html.includes('Bản nháp') && html.includes('Về bài học'));

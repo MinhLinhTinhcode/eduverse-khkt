@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.23 (28/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.24 (28/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -100,6 +100,12 @@
       '<section class="gd-sec"><div class="gd-h"><h2>Vào phòng thí nghiệm</h2><a class="gd-more" href="#/thi-nghiem">Xem tất cả</a></div>' + labGrid(labs) + '</section></main>';
   }
 
+  /* Mô hình 3D của bài chưa có trong app: một thẻ ở cuối danh sách bài, kèm nút mở đúng trang SGK */
+  function moHinhLe(g) {
+    const k = g.slug.replace('-', '') + '-', co = lessonsOf(g).map((l) => l.content), L = MO_HINH.filter((m) => typeof m.content === 'string' && m.content.indexOf(k) === 0 && !co.includes(m.content));
+    return L.map((m) => { const s = window.SGK && window.SGK.bai(m.content); return '<section class="gd-sec"><a class="mh3d" href="' + m.href + '"><span class="mh3d__b" aria-hidden="true">3D</span><span class="mh3d__t"><b>' + esc(m.vi) + '</b><span lang="en">' + esc(m.en) + '</span><small>' + esc(m.bai) + '</small></span></a>' + (s ? '<p class="gd-sgk"><a class="gd-btn gd-btn--sea" target="_blank" rel="noopener noreferrer" href="' + s.url + '">Mở SGK trang ' + s.trang + '</a></p>' : '') + '</section>'; }).join('');
+  }
+
   /* ---------- Trang môn: danh sách chương, chỉ mở sẵn chương đang học ---------- */
   function subject(g) {
     const p = progress(g), s = sub(g), flat = lessonsOf(g).filter(hasContent), cur = flat.find((l) => !done(l)) || flat[0];
@@ -113,7 +119,7 @@
       }).join('');
       return '<details class="gd-ch"' + (t.lessons.indexOf(cur) >= 0 ? ' open' : '') + '><summary><span class="gd-ch__t"><b>' + esc(t.vi) + '</b>' + en(t.en) + '</span><small>' + (ready.length ? d + '/' + ready.length + ' bài' : 'Đang soạn') + '</small></summary><ol>' + rows + '</ol></details>';
     }).join('');
-    return '<main id="main" class="gd-page gd-page--mid gd-c-' + s[0] + '"><header class="gd-subh">' + art(s[1]) + '<div><h1>' + esc(g.subject) + '</h1>' + en(g.subjectEn || '') + '<p>Đã học xong: ' + p.d + '/' + p.n + ' bài</p>' + bar(p.p) + '</div></header>' + secs + '</main>';
+    return '<main id="main" class="gd-page gd-page--mid gd-c-' + s[0] + '"><header class="gd-subh">' + art(s[1]) + '<div><h1>' + esc(g.subject) + '</h1>' + en(g.subjectEn || '') + '<p>Đã học xong: ' + p.d + '/' + p.n + ' bài</p>' + bar(p.p) + '</div></header>' + secs + moHinhLe(g) + '</main>';
   }
 
   /* ---------- Thí nghiệm ---------- */
@@ -161,7 +167,11 @@
     { content: 'khtn9-bai32', topic: 'phantu', href: 'mo-phong/bai-32/', vi: 'Mô hình 3D: Từ mủ cao su đến lốp xe', en: '3D model: From Latex to Tyre', bai: 'KHTN 9, bài 32 · bản nháp' },
     { content: 'khtn9-bai35', topic: 'trai', href: 'mo-phong/bai-35/', vi: 'Mô hình 3D: Hành trình của carbon', en: '3D model: The Journey of Carbon', bai: 'KHTN 9, bài 35 · bản nháp' },
     { content: 'khtn9-bai46', topic: 'sinh', href: 'mo-phong/bai-46/', vi: 'Mô hình 3D: Khi nhiễm sắc thể bị đứt', en: '3D model: When a Chromosome Breaks', bai: 'KHTN 9, bài 46 · bản nháp' },
-    { content: 'khtn9-bai48', topic: 'sinh', href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', bai: 'KHTN 9, bài 48 · bản nháp' }];
+    { content: 'khtn9-bai48', topic: 'sinh', href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', bai: 'KHTN 9, bài 48 · bản nháp' },
+    { content: 'khtn9-bai31', topic: 'phantu', href: 'mo-phong/bai-31/', vi: 'Mô hình 3D: Bí mật trong quả trứng luộc', en: '3D model: The Secret of a Boiled Egg', bai: 'KHTN 9, bài 31 · bản nháp' },
+    { content: ['khtn9-bai21', 'khtn9-bai35'], topic: 'hoa', href: 'mo-phong/bai-21/', vi: 'Mô hình 3D: Ruột bút chì và kim cương', en: '3D model: Pencil Lead and Diamond', bai: 'KHTN 9, bài 21, 35 · bản nháp' },
+    { content: ['toan9-bai11', 'toan9-bai12'], topic: 'toan', href: 'mo-phong/toan-11-12/', vi: 'Mô hình 3D: Đo mà không cần trèo', en: '3D model: Measure Without Climbing', bai: 'Toán 9, bài 11, 12 · bản nháp' },
+    { content: 'toan9-bai31', topic: 'toan', href: 'mo-phong/toan-31-32/', vi: 'Mô hình 3D: Hình trụ, hình nón, hình cầu', en: '3D model: Cylinder, Cone and Sphere', bai: 'Toán 9, bài 31, 32 · bản nháp' }];
   const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a">' + art(m.topic) + '<em class="gd-3d">3D</em></span><span class="gd-lab__t"><b>' + esc(m.vi) + '</b>' + en(m.en) + '<small>' + esc(m.bai) + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
   function labGrid(list, extra) {
     return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2]) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';
@@ -179,7 +189,7 @@
       '<p class="gd-one__f"><a class="gd-btn" href="#/' + x.g.slug + '/' + x.l.slug + '/' + x.page + '">Đọc bài ' + esc(x.l.number) + ': ' + esc(x.l.vi) + '</a></p></main>';
   }
   function lessonLabs(content) {
-    const a = labsOf(content), mh = MO_HINH.filter((m) => [].concat(m.content).includes(content)).map((m) => (Array.isArray(m.content) ? Object.assign({}, m, { href: m.href + '#' + content.replace('khtn9-', '').replace('bai', 'bai-') }) : m))   /* mở từ bài nào thì nút Về bài học quay lại bài đó */;
+    const a = labsOf(content), mh = MO_HINH.filter((m) => [].concat(m.content).includes(content)).map((m) => (Array.isArray(m.content) ? Object.assign({}, m, { href: m.href + '#' + content.replace(/^[a-z]+9-/, '').replace('bai', 'bai-') }) : m))   /* mở từ bài nào thì nút Về bài học quay lại bài đó */;
     return '<main id="main" class="gd-inner">' + (a.length || mh.length ? labGrid(a, mh) : '<p class="gd-empty">Bài này chưa có thí nghiệm. Em xem các thí nghiệm khác ở <a href="#/thi-nghiem">phòng thí nghiệm</a>.</p>') + '</main>';
   }
 

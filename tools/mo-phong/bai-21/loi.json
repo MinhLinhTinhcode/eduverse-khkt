@@ -1,0 +1,380 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Đây là cây bút chì mà em vẫn dùng mỗi ngày."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn đây là kim cương, lấp lánh trên những món trang sức."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Hai thứ khác hẳn nhau! Vậy mà chúng có chung một bí mật."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Theo em, ruột bút chì và kim cương giống nhau ở điểm nào?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Trong tự nhiên, đơn chất carbon có ba dạng chính. Em xem mỗi vật trên bàn là dạng nào nhé."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ruột bút chì làm từ than chì. Em nhìn vào kính phóng to, xem các nguyên tử carbon xếp thế nào."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Tới kim cương! Em xem đầu con dao này làm gì với tấm kính."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta thử cho dòng điện chạy qua đồng, than chì và kim cương. Em so độ sáng của ba bóng đèn."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Rót từ từ nước màu qua lớp bột than gỗ. Em xem nước chảy xuống cốc có màu gì."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Than chì, kim cương và than gỗ đều là đơn chất carbon, nhưng công dụng khác nhau."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Than chì và kim cương đều là carbon. Than chì làm ruột bút chì. Kim cương làm dao cắt kính."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc bóng đèn thử than chì sáng mờ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Đặt hai mạng nguyên tử cạnh nhau để so sánh."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào than gỗ."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Đơn chất carbon có ba dạng chính: than chì, kim cương và carbon vô định hình, như than gỗ, than xương, mồ hóng."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Trong than chì, các nguyên tử carbon xếp thành từng lớp. Than chì dùng làm ruột bút chì, điện cực và chất bôi trơn."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Trong kim cương, các nguyên tử carbon nối nhau theo mọi phía. Kim cương dùng làm đồ trang sức, mũi khoan và dao cắt kính."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Kim loại dẫn điện tốt. Than chì cũng dẫn điện, nhưng yếu hơn kim loại. Phi kim thường không dẫn điện."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Than gỗ giữ các phân tử chất màu trên bề mặt của nó, nên nước trong cốc mất màu. Đó là tính hấp phụ."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Cùng là carbon, nhưng mỗi dạng có công dụng riêng."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Bên trái là than chì: các nguyên tử carbon xếp thành từng lớp. Bên phải là kim cương: các nguyên tử carbon nối nhau theo mọi phía."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Than hoạt tính dùng trong mặt nạ phòng độc. Than chì làm điện cực, ruột bút chì. Kim cương làm trang sức, mũi khoan."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Ruột bút chì làm từ than chì, một dạng của carbon."
+ ],
+ [
+  "y01",
+  "mau",
+  "vi",
+  "Than gỗ, than xương, mồ hóng là carbon vô định hình."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Các nguyên tử carbon nằm trên những lớp xếp chồng lên nhau."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Than chì còn được dùng làm điện cực."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Kim cương còn dùng làm mũi khoan, đồ trang sức."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Than chì cho dòng điện chạy qua, nhưng đèn sáng yếu."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Đèn thử đồng sáng hơn đèn thử than chì."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Than gỗ giữ các phân tử chất màu lại trên bề mặt."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Nhờ tính hấp phụ, than hoạt tính được dùng để khử màu, khử mùi."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đọc tên ghi bên dưới cây bút chì."
+ ],
+ [
+  "h01",
+  "mau",
+  "vi",
+  "Em đọc tên ghi bên dưới đống than gỗ."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn vào kính phóng to: có mấy tầng nguyên tử?"
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Bút chì lướt rất êm trên giấy. Than chì trơn hay cứng?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn vết mà đầu dao để lại trên tấm kính."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em so ba bóng đèn: đèn nào không tắt, nhưng cũng không sáng rõ?"
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em so đèn thử than chì với đèn thử đồng."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn các viên bi màu hồng trong kính phóng to."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Ở đây than giữ chất màu trên bề mặt, không có dòng điện nào."
+ ],
+ [
+  "q01",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Than gỗ, mồ hóng thuộc dạng nào?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Than chì còn dùng làm gì?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Than chì dẫn điện thế nào?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Tính chất này gọi là gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What do pencil lead and diamond have in common?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Graphite and diamond are both forms of carbon. Graphite is used in pencils. Diamond is used to cut glass."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "This is a pencil."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This is a diamond."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What is their secret?"
+ ],
+ [
+  "w_gra",
+  "mau",
+  "en",
+  "This is graphite."
+ ],
+ [
+  "w_dia",
+  "mau",
+  "en",
+  "This is a diamond."
+ ],
+ [
+  "w_cha",
+  "mau",
+  "en",
+  "This is charcoal."
+ ],
+ [
+  "w_ato",
+  "mau",
+  "en",
+  "This is a carbon atom."
+ ],
+ [
+  "w_pen",
+  "mau",
+  "en",
+  "This is a pencil."
+ ],
+ [
+  "w_cut",
+  "mau",
+  "en",
+  "This is a glass cutter."
+ ],
+ [
+  "w_bul",
+  "mau",
+  "en",
+  "This is a light bulb."
+ ],
+ [
+  "w_cop",
+  "mau",
+  "en",
+  "This is copper."
+ ],
+ [
+  "w_fun",
+  "mau",
+  "en",
+  "This is a funnel."
+ ],
+ [
+  "w_bea",
+  "mau",
+  "en",
+  "This is a beaker."
+ ],
+ [
+  "w_dye",
+  "mau",
+  "en",
+  "This is a dye molecule."
+ ],
+ [
+  "w_mas",
+  "mau",
+  "en",
+  "This is a gas mask."
+ ]
+]

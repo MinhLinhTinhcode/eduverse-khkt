@@ -26,7 +26,7 @@ const VC = hash(vendor, css, mau);
 console.log(`mo-phong/chung: three ${kb(path.join(C, 'three.min.js'))}, ${Object.keys(loiChung).length} lời khen`);
 
 /* ---- từng bài ---- */
-for (const bai of fs.readdirSync(D).filter((d) => /^bai-\d+(-\d+)*$/.test(d))) {
+for (const bai of fs.readdirSync(D).filter((d) => /^(bai|toan)-\d+(-\d+)*$/.test(d))) {
   const S = path.join(D, bai), O = path.join(OUT, bai); fs.mkdirSync(path.join(O, 'am'), { recursive: true });
   const loi = loiOf(S);
   // khoá có tệp thu âm thì phát, không có thì chỉ hiện phụ đề

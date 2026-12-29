@@ -3,7 +3,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const G = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), M = path.join(G, 'mo-phong'), OUT = path.resolve(process.argv[2] || 'mot-tep'); fs.mkdirSync(OUT, { recursive: true });
 const TEN = { 'bai-14': '1_tu-hon-than-den-ngon-den', 'bai-42': '2_chuoi-ngoc-su-song', 'bai-30': '3_hat-gao-va-chiec-non-la', 'bai-34': '5_giot-nuoc-lam-nen-hang-dong', 'bai-18-20': '7_vi-sao-hop-kim-cung-hon', 'bai-43': '8_nhiem-sac-the-chia-doi', 'bai-25': '9_mo-dau-duoi-day-bien', 'bai-17': '10_ben-trong-tua-bin-gio', 'bai-20': '11_lo-cao-luyen-gang', 'bai-24-26-27': '4_nai-chuoi-va-lo-giam', 'bai-38-39-40': '6_tu-gene-den-protein',
-  'bai-3': '15_tau-luon-va-co-nang', 'bai-6': '18_tia-sang-trong-cap-quang', 'bai-7': '12_cau-vong-trong-giot-mua', 'bai-32': '13_tu-mu-cao-su-den-lop-xe', 'bai-35': '14_hanh-trinh-cua-carbon', 'bai-46': '16_khi-nhiem-sac-the-bi-dut', 'bai-48': '17_cay-trong-bien-doi-gene' };
+  'bai-3': '15_tau-luon-va-co-nang', 'bai-6': '18_tia-sang-trong-cap-quang', 'bai-7': '12_cau-vong-trong-giot-mua', 'bai-32': '13_tu-mu-cao-su-den-lop-xe', 'bai-35': '14_hanh-trinh-cua-carbon', 'bai-46': '16_khi-nhiem-sac-the-bi-dut', 'bai-48': '17_cay-trong-bien-doi-gene',
+  'toan-31-32': '19_hinh-tru-hinh-non-hinh-cau', 'bai-31': '20_bi-mat-trong-qua-trung-luoc', 'toan-11-12': '22_do-ma-khong-can-treo', 'bai-21': '23_ruot-but-chi-va-kim-cuong' };
 const b64 = (f, m) => 'data:' + m + ';base64,' + fs.readFileSync(f).toString('base64');
 for (const [b, ten] of Object.entries(TEN)) {
   const D = path.join(M, b); let h = fs.readFileSync(path.join(D, 'index.html'), 'utf8'); const A = {};

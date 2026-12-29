@@ -28,7 +28,7 @@
   them('sgk-khoa-hoc-tu-nhien-9', { 'khtn9-on-sinh': 159, 'khtn9-tra-cuu': 224 });
   them('sgk-toan-9-tap-mot', day('toan9-bai', [5, 11, 21, 26, 31, 38, 44, 49, 54, 60, 66, 74, 83, 87, 91, 99, 104]));
   them('sgk-toan-9-tap-mot', { 'toan9-ltc2': 36, 'toan9-btcc2': 42, 'toan9-ltc3a': 52, 'toan9-ltc3b': 63, 'toan9-btcc3': 65, 'toan9-ltc4': 79, 'toan9-btcc4': 81, 'toan9-ltc5': 96 });
-  them('sgk-toan-9-tap-hai', { 'toan9-bai18': 4, 'toan9-bai19': 10, 'toan9-bai20': 21 });
+  them('sgk-toan-9-tap-hai', { 'toan9-bai18': 4, 'toan9-bai19': 10, 'toan9-bai20': 21, 'toan9-bai31': 94, 'toan9-bai32': 101 });   // Bài 31, 32: chưa có bài trong app, chỉ dùng cho thẻ mô hình 3D; số trang theo tệp hướng dẫn của giáo viên [CẦN GIÁO VIÊN DUYỆT]
   them('sgk-tin-hoc-9', { 'tin9-bai1': 5, 'tin9-bai2': 9, 'tin9-bai3': 12, 'tin9-bai4': 15, 'tin9-bai5': 20, 'tin9-bai6': 23, 'tin9-bai7': 27, 'tin9-bai8': 30, 'tin9-bai9a': 34, 'tin9-bai10a': 41, 'tin9-bai11a': 45, 'tin9-bai12a': 48, 'tin9-bai13a': 52, 'tin9-bai14': 76, 'tin9-bai15': 79, 'tin9-bai16': 83, 'tin9-bai17': 87 });
   them('sgk-toan-8-tap-mot', { 'toan8-bai1': 5, 'toan8-bai2': 11, 'toan8-bai3': 15, 'toan8-bai4': 19, 'toan8-bai5': 22, 'toan8-ltc1': 25, 'toan8-btcc1': 27 });
   window.SGK = {

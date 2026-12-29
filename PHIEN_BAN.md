@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.24 — 29/12/2026 (nhánh `mo-phong-19-23`, chờ duyệt rồi mới gộp)
+
+- **Bốn mô hình 3D mới** (bản nháp), dựng từ tệp mẫu của giáo viên: Toán 9 Bài 31, 32 Hình trụ, hình nón, hình cầu; Toán 9 Bài 11, 12 Đo mà không cần trèo; KHTN 9 Bài 31 Bí mật trong quả trứng luộc; KHTN 9 Bài 21 Ruột bút chì và kim cương. Cả web có 22 mô hình.
+- Toán 9 chưa có Bài 31, 32 trong app: thẻ mô hình nằm ở cuối danh sách bài Toán 9.
+- Giữ nguyên tiếng trong tệp mẫu. Các nút ở mục Khám phá có thêm lời thuyết minh theo từng mức.
+- Điện thoại: nút Tên bộ phận nằm cùng hàng nút, bảng số không bị nhãn che.
+
 ## 2.23 — 28/12/2026 (nhánh `mo-phong-12-18`, chờ duyệt rồi mới gộp)
 
 - **Bảy mô hình 3D mới** (bản nháp), dựng từ tệp mẫu của giáo viên: Bài 3 Tàu lượn và cơ năng; Bài 6 Tia sáng trong cáp quang; Bài 7 Cầu vồng trong giọt mưa; Bài 32 Từ mủ cao su đến lốp xe; Bài 35 Hành trình của carbon; Bài 46 Khi nhiễm sắc thể bị đứt; Bài 48 Cây trồng biến đổi gene. Có thẻ trong bài học và ở trang Thí nghiệm. Cả web có 18 mô hình.

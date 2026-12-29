@@ -380,3 +380,23 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — Bản 2.24: bốn mô hình 3D mới (nhánh mo-phong-19-23, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp các tệp mẫu vừa thêm vào thư mục Drive.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách bốn tệp mẫu (số 19, 20, 22, 23) thành trang riêng; gắn thẻ vào Toán 9 Bài 11, 12, KHTN 9 Bài 21, 31, 35 và cuối danh sách bài Toán 9.
+- Nối lời thuyết minh vào các nút ở mục Khám phá; sửa bố cục trên điện thoại; thêm kiểm thử khoa học.
+- Tệp số 21 "Tàu lượn" trong Drive giống hệt mẫu số 15 đã làm nên không làm lại; hai bản "Ruột bút chì" giống hệt nhau.
+- Đối chiếu SGK: `docs/PHAN_BIEN_MO_PHONG_19_23.md`.
+
+**Kết quả thử**
+- `npm test` 191/191; giao diện chung 7941/7941. Chạy hết bài bằng trình duyệt cho cả bốn mô hình ở 360×680, 1280×720, bản hình 2D 390×780 và có chuyển động 700×640: 0 lỗi. Toán 11, 12 thử thêm ở 1366×700; Toán 31, 32 ở 820×1180.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. Chưa có SGK Toán 9 tập hai để đối chiếu Bài 31, 32. Giáo viên bộ môn chưa duyệt.

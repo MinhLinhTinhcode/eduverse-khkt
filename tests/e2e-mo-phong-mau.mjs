@@ -2,6 +2,7 @@
    Dùng: node tests/e2e-mo-phong-mau.mjs <bai> 1366 700 a [motion | 2d] */
 import { chromium } from 'playwright'; import os from 'node:os'; import fs from 'node:fs';
 const [, , bai = 'bai-24-26-27', W0, H0, N = 'x', MODE] = process.argv, W = +W0 || 1366, H = +H0 || 700, MOTION = MODE === 'motion', Q = MODE === '2d' ? '?2d' : '';
+const DAU = MOTION ? -1 : 0;   // có chuyển động thì hình bắt đầu quay từ chỗ trống (−1)
 const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the number of field lines through it changes. This produces an alternating current.' },
   'bai-24-26-27': { n: 5, ve: [[24, 111], [26, 118], [27, 123]], cau: 'These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently.' },
   'bai-38-39-40': { n: 5, ve: [[38, 167], [39, 171], [40, 175]], cau: 'A gene is copied into messenger RNA. A ribosome reads the RNA and joins amino acids to make a protein.' },
@@ -18,7 +19,11 @@ const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the num
   'bai-3': { ve: [[3, 19]], T: [] },
   'bai-46': { ve: [[46, 197, 198]], T: [['#j1', 0.22, 1, /^Mất đoạn/], ['#j2', 1.22, 2, /^Lặp đoạn/], ['#j3', 2.22, 3, /^Đảo đoạn/], ['#j4', 3.22, 4, /^Chuyển đoạn/]] },
   'bai-48': { ve: [[48, 207]], T: [['#j1', 0, 1, /ghép gene đích/], ['#j2', 1, 2, /cài vào hệ gene/], ['#j3', 2, 3, /mô sẹo/]] },
-  'bai-6': { ve: [[6, 33]], T: [['#j1', 1, 1, /lõi ở giữa/], ['#j2', 1, 3, /góc khúc xạ cũng tăng/], ['#j3', 3, 4, /lặp lại rất nhiều lần/]] } }[bai];
+  'bai-6': { ve: [[6, 33]], T: [['#j1', 1, 1, /lõi ở giữa/], ['#j2', 1, 3, /góc khúc xạ cũng tăng/], ['#j3', 3, 4, /lặp lại rất nhiều lần/]] },
+  'toan-31-32': { ve: [], T: [['#j3', DAU, 2, /hai hình tròn bằng nhau|cách tâm/]] },
+  'bai-31': { ve: [[31, 139]], T: [['#j1', 1.02, 2, /đông tụ/], ['#j2', 2.4, 3, /Acid cũng/], ['#j3', 3.36, 4, /phân huỷ/]] },
+  'toan-11-12': { mon: 'toan-9', ve: [[12, 74], [11, 72]], T: [['#j1', DAU, 1, /vuông ở đỉnh B|bảy mươi/], ['#j2', 1.44, 4, /Chân đỉnh tháp|giác kế/]] },
+  'bai-21': { ve: [[21, 100], [35, 156]], T: [['#j1', 0.56, 1, /./], ['#j2', 1.56, 2, /./], ['#j3', 2.28, 3, /./]] } }[bai];
 if (!B.cau) { B.n = 5; B.moi = true; B.cau = new Function('return ' + fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8').match(/const SEN=(\[.*?\]),MIX/)[1])().join(' '); }
 const BASE = process.env.URL || 'http://localhost:8790/', SHOTS = os.tmpdir() + '/e2e-mau'; fs.mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
@@ -35,7 +40,7 @@ async function layout(tag) {
 }
 const nut = (s) => p.click(s), sp = () => p.evaluate(() => __d.S.p), tab = (n) => p.locator('#steps [data-s="' + n + '"]').getAttribute('aria-current');
 await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await w(2500);
-await p.goto(BASE + 'mo-phong/' + bai + '/' + Q + '#bai-' + B.ve.at(-1)[0], { waitUntil: 'load' }); await p.waitForFunction(() => window.__d); await w(800);
+await p.goto(BASE + 'mo-phong/' + bai + '/' + Q + (B.ve.length ? '#bai-' + B.ve.at(-1)[0] : ''), { waitUntil: 'load' }); await p.waitForFunction(() => window.__d); await w(800);
 const doc = []; await p.exposeFunction('__ghi', (k) => { doc.push(k); }); await p.evaluate(() => { const o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { __ghi(document.querySelector('#subt').textContent); return o.call(this); }; });
 const nghe = async (re, m, t = 15000) => { const h = Date.now() + t; while (Date.now() < h) { if (doc.some((x) => re.test(x))) return check(true, m); await w(150); } check(false, m + ' — đã đọc: ' + doc.slice(-3).join(' / ')); };
 await snap('dau'); await layout('đầu'); await p.focus('#begin'); await p.keyboard.press('Enter');
@@ -62,6 +67,9 @@ check((await p.textContent('.scr .k')).trim() === B.cau, 'đúng câu kết lu�
     if (bai === 'bai-14') { if (i < 2) await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, i ? 90 : 0); else { await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (!(await p.evaluate(() => __d.S.play))) await p.click('#play'); } }
     else if (/MS&&/.test(dk)) { await p.click('#j3'); await p.waitForFunction(() => __d.S.p > 3.95 && !__d.tween, null, { timeout: 90000 }); }
     else if (/eco===1/.test(dk)) await p.click('#ja');
+    else if (/^RU$/.test(dk)) { const n = p.locator('[data-t="R+"],[data-t="m+"]').first(); await n.click(); await n.click(); }
+    else if (/C\.cw>/.test(dk)) { await p.click('#j4'); await p.waitForFunction(() => __d.C.wt > 0.97, null, { timeout: 60000 }); }
+    else if (/^G\.ov===-1$/.test(dk)) await p.click('#jv');
     else { if (/S\.dup/.test(dk) && !(await p.evaluate(() => __d.S.dup))) { await p.click('#td'); await p.waitForFunction(() => !__d.tween, null, { timeout: 60000 }); }
       const g = dk.match(/gan\((\d)\)/), m = dk.match(/sel==='(\w+)'/), P = g ? +g[1] : { rig: 0 }[m[1]] ?? await p.evaluate(() => 0); const thu = g ? [P] : [0, 1, 2, 3, 4];
       for (const x of thu) { await p.$eval('#pk', (e, x) => { e.dispatchEvent(new Event('pointerdown', { bubbles: true })); e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, x); await p.waitForTimeout(500); if (m) for (let t = 0; t < 10 && await so() === i; t++) { await p.click('#names'); await p.waitForTimeout(MOTION ? 700 : 350); } if (await so() > i) break; } }
@@ -97,8 +105,9 @@ if (bai === 'bai-42') {
   for (const [g, re] of [[90, /song song/], [180, /vuông góc/]]) { doc.length = 0; await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change')); }, g); await w(300); check(Math.abs(await th() - g * Math.PI / 180) < 0.02, 'thanh Góc ' + g + '°'); check(((await p.textContent('#cnt')).startsWith('18')) === (g === 180), 'số đường sức ở ' + g + '°'); await nghe(re, 'góc ' + g + '°: thuyết minh đúng'); }
   doc.length = 0; await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input')); }); await nghe(/nhanh hơn/, 'Tốc độ: có thuyết minh'); check(await p.evaluate(() => __d.S.f) === 1, 'thanh Tốc độ'); await snap('kp');
 }
-await nut('#names'); await p.waitForSelector('#lab:not([hidden])', { timeout: 6000 }).catch(() => {}); check(await p.locator('#lab:not([hidden])').count() === 1, 'tên bộ phận'); await snap('ten'); await layout('tên bộ phận'); await nut('#home'); await nut('#cc'); check(await p.getAttribute('#cc', 'aria-pressed') === 'false', 'tắt phụ đề'); await nut('#inf'); check((await p.textContent('#dlg')).includes('giản lược'), 'nút thông tin'); await nut('#close');
+await nut('#names'); await p.waitForSelector('#lab:not([hidden])', { timeout: 6000 }).catch(() => {}); check(await p.locator('#lab:not([hidden])').count() === 1, 'tên bộ phận'); await snap('ten'); await layout('tên bộ phận'); await nut('#home'); await nut('#cc'); check(await p.getAttribute('#cc', 'aria-pressed') === 'false', 'tắt phụ đề'); await nut('#inf'); check(/giản lược|ngoài SGK/.test(await p.textContent('#dlg')), 'nút thông tin'); await nut('#close');
 await ctx.setOffline(true); await p.reload({ waitUntil: 'domcontentloaded' }); await w(2500); check(await p.evaluate(async () => { let a = false; try { a = (await fetch('am/kp.mp3')).ok && (await fetch('../chung/am/tiep.mp3')).ok; } catch (e) { /* mất mạng */ } return !!window.__d && a; }), 'mất mạng: mở được, có tiếng'); for (let i = errs.length; i--;) if (/ERR_INTERNET_DISCONNECTED|Failed to fetch/.test(errs[i])) errs.splice(i, 1); await ctx.setOffline(false);
-await nut('#begin'); if (MOTION) await nut('#skip'); await nut('#bk'); await w(2500); check(await p.evaluate(() => location.hash) === '#/khtn-9/bai-' + B.ve.at(-1).slice(0, 2).join('/'), 'Về bài học đúng bài vừa mở');
-for (const [n, tr, sg = tr] of B.ve) { await p.goto(BASE + '#/khtn-9/bai-' + n + '/' + tr); await p.waitForSelector('a.mh3d[href*="' + bai + '"]'); check(true, 'thẻ ở Bài ' + n); if (n !== 14) check((await p.locator('a.mh3d + p a').getAttribute('href')).endsWith('=' + sg), 'nút SGK trang ' + sg); }
+await nut('#begin'); if (MOTION) await nut('#skip'); await nut('#bk'); await w(2500); check(await p.evaluate(() => location.hash) === (B.ve.length ? '#/' + (B.mon || 'khtn-9') + '/bai-' + B.ve.at(-1).slice(0, 2).join('/') : '#/toan-9'), 'Về bài học đúng bài vừa mở');
+if (!B.ve.length) { await p.goto(BASE + '#/toan-9'); await p.waitForSelector('a.mh3d[href*="' + bai + '"]'); check((await p.locator('a.mh3d + p a').getAttribute('href')).endsWith('=94'), 'thẻ cuối danh sách Toán 9, SGK trang 94'); }
+for (const [n, tr, sg = tr] of B.ve) { await p.goto(BASE + '#/' + (B.mon || 'khtn-9') + '/bai-' + n + '/' + tr); await p.waitForSelector('a.mh3d[href*="' + bai + '"]'); check(true, 'thẻ ở Bài ' + n); if (n !== 14) check((await p.locator('a.mh3d[href*="' + bai + '"] + p a').getAttribute('href')).endsWith('=' + sg), 'nút SGK trang ' + sg); }
 check(!errs.length, 'không lỗi bảng điều khiển ' + errs.slice(0, 3).join(' | ')); console.log(bai, W + '×' + H, MODE || '', 'ĐẠT', ok.length, 'LỖI', bad.length, bad.join('\n   ')); await b.close();
