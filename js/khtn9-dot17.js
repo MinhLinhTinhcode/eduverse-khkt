@@ -433,6 +433,7 @@
         ACT('', 'Quan sát Hình 48.1', 'Study Figure 48.1', 'Mô tả quá trình tạo cây biến đổi gene theo các bước trong hình.', 'Describe how a genetically modified plant is made, step by step.'),
         FIGB('ch48a', '48.1', 'Công nghệ tạo cây biến đổi gene (sơ đồ tự vẽ lại)', 'Making a genetically modified plant (own redrawn diagram)'),
         P('Ví dụ: ngô Bt kháng sâu (gene tạo protein diệt sâu có nguồn gốc từ vi khuẩn Bacillus thuringiensis), “lúa vàng” chuyển gene tổng hợp β-carotene giúp cơ thể người tạo vitamin A, đu đủ mang gene kháng virus gây bệnh…', 'Examples: Bt maize resists pests (the pest-killing protein gene comes from the bacterium Bacillus thuringiensis), golden rice carries a gene for β-carotene so the body can make vitamin A, and papaya carries a gene for resistance to a disease virus.'),
+        { t: 'mohinh', sgk: 'khtn9-bai48', trang: 207, href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         SIM('w48-trans')
       ] },
       { number: 208, blocks: [
@@ -628,6 +629,7 @@
         TIP([['Bài trình bày khoa học về lịch sử sự sống, giữ giọng trung tính, không bình luận về niềm tin tôn giáo. Các mốc thời gian chưa rõ trên bản scan được để thành tham số có thể sửa, kèm “kiểm tra”.', 'This lesson presents the scientific history of life in a neutral voice, without commenting on religious belief. Dates unclear in the scan are left as editable parameters marked “check”.']]),
         H2('I', 'Các giai đoạn phát sinh và phát triển sự sống trên Trái Đất', 'Stages in the origin and development of life'),
         FIGB('ch51a', '51.1', 'Các giai đoạn phát sinh sự sống (vẽ lại giản lược; thứ tự chất cần kiểm tra)', 'Stages in the origin of life (simplified redraw; order of substances to be checked)'),
+        { t: 'mohinh', sgk: 'khtn9-bai51', trang: 219, href: 'mo-phong/bai-51/#bai-51', vi: 'Mô hình 3D: Từ phân tử đến tế bào', en: '3D model: From Molecules to Cells', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         ASK([['1. Sự sống phát sinh và phát triển qua những giai đoạn nào?', '1. Through which stages did life arise and develop?'], ['2. Nguồn gốc của thế giới sinh vật là gì?', '2. What is the origin of the living world?']]),
         H3('1. Sự phát sinh sự sống theo quan điểm hiện đại', '1. The origin of life, in the modern view'),
         P('a) {Chemical evolution|g17-chemical-evolution}: trong điều kiện thích hợp, từ C, H, O, N của các phân tử vô cơ trong khí quyển nguyên thuỷ hình thành các hợp chất đơn giản hơn, rồi các phân tử hữu cơ đơn giản (amino acid, nucleotide, carbohydrate, lipid), rồi các hợp chất hữu cơ phức tạp (RNA, DNA, protein, phospholipid).', 'a) {Chemical evolution|g17-chemical-evolution}: under suitable conditions, from C, H, O and N of inorganic molecules in the early atmosphere formed simpler compounds, then simple organic molecules (amino acids, nucleotides, carbohydrates, lipids), then complex organic compounds (RNA, DNA, proteins, phospholipids).'),
@@ -640,11 +642,13 @@
         H3('2. Sự phát triển sự sống theo quan điểm hiện đại', '2. The development of life, in the modern view'),
         P('a) Sinh vật nhân thực xuất hiện từ sinh vật nhân sơ: từ tế bào sơ khai, dưới tác dụng của chọn lọc tự nhiên hình thành các tế bào nhân sơ (vi khuẩn, vi khuẩn cổ); sau đó vi khuẩn quang hợp và vi khuẩn hiếu khí sống {symbiosis|g17-symbiosis} với tế bào nhân sơ lớn, tạo sinh vật đơn bào nhân thực (Hình 51.2).', 'a) Eukaryotes arose from prokaryotes: from protocells, natural selection produced prokaryotic cells (bacteria, archaea); later photosynthetic and aerobic bacteria lived in {symbiosis|g17-symbiosis} with a large prokaryotic cell, producing unicellular eukaryotes (Figure 51.2).'),
         FIGB('ch51b', '51.2', 'Sự xuất hiện sinh vật nhân thực đơn bào (tự vẽ)', 'Origin of unicellular eukaryotes (own drawing)'),
+        { t: 'mohinh', sgk: 'khtn9-bai51', trang: 220, href: 'mo-phong/bai-51/?canh=nhanthuc&trang=220#bai-51', vi: 'Mô hình 3D: Tế bào nhân thực', en: '3D model: The Eukaryotic Cell', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         SIM('w51-euk')
       ] },
       { number: 221, blocks: [
         P('b) Sinh vật đa bào: một số sinh vật nhân thực đơn bào cộng sinh tạo dạng đa bào; sinh vật đa bào đầu tiên là các tảo nhỏ, xuất hiện khoảng 1,8 tỉ năm trước. Khí hậu Trái Đất thay đổi, các đợt đại tuyệt chủng xảy ra, sau đó lại phát sinh loài mới (Hình 51.3).', 'b) Multicellular life: some unicellular eukaryotes living together formed multicellular types; the first multicellular organisms were small algae, about 1.8 billion years ago. Earth’s climate changed, mass extinctions occurred, and new species arose afterwards (Figure 51.3).'),
         FIGB('ch51c', '51.3', 'Sơ đồ sinh giới (tự vẽ)', 'A scheme of the living world (own drawing)'),
+        { t: 'mohinh', sgk: 'khtn9-bai51', trang: 221, href: 'mo-phong/bai-51/?canh=cay&trang=221#bai-51', vi: 'Mô hình 3D: Cây sự sống', en: '3D model: The Tree of Life', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         ASK([['Trình bày quá trình phát triển của sinh giới.', 'Describe how the living world developed.']]),
         SIM('w51-kingdom'),
         SIM('w51-timeline')

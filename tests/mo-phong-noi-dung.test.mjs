@@ -1,15 +1,18 @@
+import { Vector3 } from 'three';
 /* Các mô hình dựng theo tệp mẫu: câu hỏi, gợi ý, lí do, lời đọc khớp nhau từng ô; vài phép kiểm khoa học đọc thẳng từ mã */
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 const T = new URL('../tools/mo-phong/', import.meta.url), doc = (f) => fs.readFileSync(new URL(f, T), 'utf8');
 const lay = (s, n) => { const i = s.indexOf(n + '=[') + n.length + 1; let d = 0, q = 0; for (let k = i; k < s.length; k++) { const c = s[k]; if (c === "'") q ^= 1; if (q) continue; if (c === '[') d++; if (c === ']' && !--d) return new Function('WORDS', 'DO', 'TI', 'YL', 'return ' + s.slice(i, k + 1))(CHU, 'đỏ', 'tím', ''); } };
 let CHU = {};   // các mẫu 15–18 viết gợi ý và lí do trong bảng lời đọc
-for (const b of ['bai-17', 'bai-18-20', 'bai-20', 'bai-25', 'bai-30', 'bai-34', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49']) test(b + ': câu hỏi, gợi ý, lí do và lời đọc đủ và khớp', () => {
+/* hai câu nguyên văn trong tệp mẫu của giáo viên, dài 17 từ; đang hỏi cô có muốn tách không (docs/PHAN_BIEN_MO_PHONG_25_30.md) */
+const NGUYEN_VAN = ['Life began with simple molecules, which built bigger ones, then the first cells, then all living things.', 'A heavier hammer or a faster one has more kinetic energy, so it flattens the steel more.'];
+for (const b of ['bai-17', 'bai-18-20', 'bai-20', 'bai-25', 'bai-30', 'bai-34', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49', 'bai-48', 'bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02']) test(b + ': câu hỏi, gợi ý, lí do và lời đọc đủ và khớp', () => {
   const L = CHU = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])), s = doc(b + '/src/main.js'), Q = lay(s, 'QS'), H = lay(s, 'HINT'), Y = lay(s, 'YES'), S = lay(s, 'SEN'), M = lay(s, 'MIX');
   for (const X of [H, Y]) if (typeof X[0] === 'number') X.forEach((_, k) => { X[k] = [0, 1].map((c) => L[(X === H ? 'h' : 'y') + k + c]); });   // mẫu 19–23 lấy thẳng từ bảng lời đọc
   const tu = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+/gu), gan = (doc, chu) => { const A = new Set(tu(doc)), B = tu(chu); return B.filter((x) => A.has(x)).length / B.length; };
   assert.equal(Q.length, 5); assert.deepEqual([...M].sort(), [0, 1, 2, 3, 4]); assert.equal(S.length, 5);
   Q.forEach((m, k) => m.forEach((q, c) => { assert.ok(q[1].length === 2 && q[1][q[2]] && q[1][0] !== q[1][1]); assert.ok(H[k][c] && Y[k][c]); assert.equal(L['h' + k + c], H[k][c]); assert.equal(L['y' + k + c], Y[k][c]); if (c) assert.ok(gan(L['q' + k + c], q[0]) >= 0.6, L['q' + k + c] + ' | ' + q[0]); }));
-  for (const c of S.join(' ').match(/[^.]+\./g)) assert.ok(c.trim().split(/\s+/).length <= 15, 'câu dài quá 15 từ: ' + c);
+  for (const c of S.join(' ').match(/[^.]+\./g)) assert.ok(c.trim().split(/\s+/).length <= (NGUYEN_VAN.includes(c.trim()) ? 17 : 15), 'câu dài quá 15 từ: ' + c);
 });
 test('Bài 17: hộp số 36 răng : 12 răng, hai tầng, tỉ số đúng 9', () => { const s = doc('bai-17/src/main.js'), r = [...s.matchAll(/mkG\((\d+),/g)].map((m) => +m[1]); assert.deepEqual(r, [36, 12, 36, 12]); assert.equal(r[0] / r[1] * r[2] / r[3], 9); assert.ok(s.includes('turns*9')); });
 test('Bài 30: khung phân tử glucose có 6 carbon, 6 oxygen; độ dài liên kết hợp lí', () => {
@@ -19,7 +22,7 @@ test('Bài 30: khung phân tử glucose có 6 carbon, 6 oxygen; độ dài liên
 test('Bài 20: hai phương trình cân bằng và tỉ lệ carbon theo SGK trang 97, 98', () => { const s = doc('bai-20/src/main.js'); assert.ok(s.includes('C + O₂ → CO₂') && s.includes('C + CO₂ → 2CO')); assert.ok(doc('bai-18-20/src/main.js').includes('Thép có dưới 2 % carbon. Gang có từ 2 % đến 5 %.')); });
 test('Bài 43: 2n = 4; nguyên phân 2 tế bào con đủ 4, giảm phân 4 tế bào con còn 2', () => { const s = doc('bai-43/src/main.js'), Q = lay(s, 'QS'); assert.equal(Q[0][0][1][Q[0][0][2]], '4'); assert.equal(Q[2][0][1][Q[2][0][2]], '2'); assert.equal(Q[4][0][1][Q[4][0][2]], '4'); assert.equal(Q[4][1][1][Q[4][1][2]], 'Giảm một nửa'); });
 test('mỗi mô hình có ba nhiệm vụ, câu trên màn hình trùng lời đọc', () => {
-  for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49']) { const s = doc(b + '/src/main.js'), D = [...s.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])); assert.equal(D.length, 3, b); D.forEach((d, i) => { assert.equal(L['nv' + i], d[2]); for (const m of d[1].matchAll(/sel==='(\w+)'/g)) assert.ok(new RegExp('[{,]' + m[1] + ':\\[').test(s.slice(s.indexOf('const PARTS={'))), b + ' không có bộ phận ' + m[1]); }); }
+  for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49', 'bai-48', 'bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02']) { const s = doc(b + '/src/main.js'), D = [...s.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])); assert.equal(D.length, 3, b); D.forEach((d, i) => { assert.equal(L['nv' + i], d[2]); for (const m of d[1].matchAll(/sel==='(\w+)'/g)) assert.ok(new RegExp('[{,]' + m[1] + ':\\[').test(s.slice(s.indexOf('const PARTS={'))), b + ' không có bộ phận ' + m[1]); }); }
 });
 
 /* ---- bảy mô hình thêm ở bản 2.23: phép tính lấy thẳng từ mã ---- */
@@ -91,4 +94,29 @@ test('KHTN 9 Bài 49: mười con bướm, số sẫm 1, 3, 6, 8, 9; chim chỉ 
   const s = doc('bai-49/src/main.js'), J = (n) => JSON.parse(s.match(new RegExp('\\b' + n + '=(\\[[\\d.,\\[\\]]+\\])'))[1]), GEN = J('GEN'), AN = J('AN'), CUA = J('CUA'); assert.deepEqual(GEN, [1, 3, 6, 8, 9]); assert.ok(GEN.every((x) => x <= 10)); assert.ok(AN.length === 5 && AN.every((i) => i >= GEN[0] && i < 10), 'chim chỉ ăn bướm sáng');
   assert.match(s, /else\{d=i<GEN\[g\+1\]\?1:0;const a=1-ease\(cl\(\(u-\.42-nh\)/); assert.match(s, /if\(u<\.42\)\{const a=ease\(cl\(\(u-nh\*\.5\)\/\.3\)\);/);
   for (let i = 0; i < 10; i++) { assert.ok((0.42 - i * 0.015) / 0.3 >= 0.95, 'thế hệ cũ bay đi hết trước khi đổi'); } assert.equal(CUA.length, 4);
+});
+/* ---- năm mô hình thêm ở bản 2.28 ---- */
+test('KHTN 9 Bài 22, 23: alkane n = 1…4 có 2n + 2 hydrogen, mỗi carbon đủ bốn liên kết; C, H, O bảo toàn khi đốt butane', () => {
+  const s = doc('bai-22-23/src/main.js');
+  const T = s.slice(s.indexOf('const alk=n=>')).split('\nconst AL=')[0].split('\nconst phanTu')[0].split('\nconst thanh=')[0], hs = { V: (x = 0, y = 0, z = 0) => new Vector3(x, y, z), LCC: 1.54, LCH: 1.1, PI: Math.PI }, alk = new Function(...Object.keys(hs), T + '\nreturn alk')(...Object.values(hs));
+  for (const n of [1, 2, 3, 4]) { const M = alk(n), C = M.A.filter((a) => a.e === 'C').length, H = M.A.filter((a) => a.e === 'H').length; assert.equal(C, n); assert.equal(H, 2 * n + 2); M.A.forEach((a, i) => { const b = M.B.filter((x) => x.includes(i)).length; assert.equal(b, a.e === 'C' ? 4 : 1, a.e + ' ' + n); }); assert.equal(M.B.length, 3 * n + 1); }
+  assert.deepEqual([2 * 4, 2 * 10, 13 * 2], [8 * 1, 10 * 2, 8 * 2 + 10 * 1]); assert.match(s, /\['#2f6bff','#fff','C',8\],\['#fff','#14224a','H',20\],\['#ff4a4f','#fff','O',26\]/); assert.match(s, /2C₄H₁₀ \+ 13O₂ → 8CO₂ \+ 10H₂O/);
+  const duc = +s.match(/du=sm\((2\.\d+),/)[1], rot = +s.match(/ro=sm\((2\.\d+),/)[1]; assert.ok(duc > rot, 'chỉ vẩn đục sau khi rót nước vôi trong');
+});
+test('KHTN 9 Bài 28: mỗi mạch dài có 17 carbon, ba mạch, ba NaOH', () => { const s = doc('bai-28/src/main.js'); assert.match(s, /YK=\[11\.5,7\.6,3\.7\]/); assert.match(s, /new T\.InstancedMesh\(maG,MaM,17\)/); assert.match(s, /NAO=YK\.map/); });
+test('KHTN 9 Bài 5: góc khúc xạ 0, 13, 25, 35, 41 độ; chưa có nước thì thành cốc chắn, đầy nước thì tia tới mắt', () => {
+  const s = doc('bai-5/src/main.js'), so = (k) => +s.match(new RegExp('\\b' + k + '=(-?[\\d.]+)'))[1], [NC, CR, CH, PX, PY, EX, EY, XW] = ['NC', 'CR', 'CH', 'PX', 'PY', 'EX', 'EY', 'XW'].map(so); assert.match(s, /r=Math\.asin\(Math\.sin\(i\)\/1\.5\)/);
+  assert.deepEqual([0, 20, 40, 60, 80].map((i) => Math.round(Math.asin(Math.sin(i * Math.PI / 180) / 1.5) * 180 / Math.PI)), [0, 13, 25, 35, 41]);
+  const thang = PX + (EX - PX) * (CH - PY) / (EY - PY); assert.ok(thang < -CR, 'không nước: đường thẳng bị thành cốc chắn');
+  let a = EX, b = PX; for (let i = 0; i < 60; i++) { const x = (a + b) / 2, w = Math.sin(Math.atan((PX - x) / (XW - PY))), k = Math.sin(Math.atan((x - EX) / (EY - XW))); NC * w > k ? a = x : b = x; }
+  const x = (a + b) / 2, r = Math.atan((x - EX) / (EY - XW)); assert.ok(x - Math.tan(r) * (CH - XW) > -CR, 'đầy nước: tia qua được miệng cốc'); const anh = XW - (PX - x) / Math.tan(r); assert.ok(anh > PY + 0.5, 'ảnh cao hơn đồng xu');
+});
+test('KHTN 9 Bài 51: RNA có trước, DNA xuất hiện sau; màng khép kín từ mức hai', () => { const s = doc('bai-51/src/main.js'), [, dn] = s.match(/dn=run\?1:sm\((2\.\d+),/), [, rn] = s.match(/sc_=run\?0:sm\((2\.\d+),/), [, u] = s.match(/u=run\?1:sm\((1\.\d+),/); assert.ok(+rn < +dn && +u > 1 && +u < 2); });
+test('KHTN 9 Bài 2: động năng lúc chạm bằng thế năng lúc thả; động năng lớn hơn thì thép mỏng hơn', () => {
+  const s = doc('bai-02/src/main.js'), cham = s.match(/function chamThep\(\)\{.*\}/)[0]; let ra = 0; const chay = (m, h0) => { const U = { m, h0 }; new Function('U', 'dapTia', cham.split('\n')[0] + ';chamThep()')(U, () => {}); return U; };
+  for (const m of [10, 20, 40]) for (const h of [0, 0.2, 0.45, 1, 1.8]) { const U = chay(m, h); gan(U.hitE, 0.5 * m * U.hitV ** 2, 1, m + ' kg ' + h + ' m'); gan(U.hitE, 10 * m * h, 1); ra++; } assert.equal(ra, 15); gan(chay(20, 0.45).hitV, 3, 1e-9); gan(chay(20, 1.8).hitV, 6, 1e-9);
+  const depE = new Function('return ' + s.match(/depE=(E=>[^,]+),/)[1])(), D = [0, 45, 90, 180, 360, 720].map(depE); D.forEach((d, k) => { if (k) assert.ok(d < D[k - 1], 'nhiều động năng hơn thì mỏng hơn: ' + D); });
+});
+test('máy không chạy được 3D: không mô hình nào tạo PMREMGenerator khi chưa hỏi biến nhe', () => {
+  for (const b of ['bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02', 'bai-49', 'toan-18', 'bai-16', 'bai-48']) for (const m of doc(b + '/src/main.js').split('\n').filter((l) => l.includes('new T.PMREMGenerator(R)'))) assert.match(m, /if\(!nhe\)|nhe\?null:new T\.PMREMGenerator/, b);
 });

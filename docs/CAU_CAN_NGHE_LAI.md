@@ -271,3 +271,208 @@ Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần 
 | ☐ | `bai-49/em1` | Bây giờ em là chú chim đói bụng. Bắt nhanh bốn con bướm em thấy trước tiên nhé! |
 | ☐ | `bai-49/em2` | Con nào dễ thấy thì dễ bị bắt. Chọn lọc tự nhiên bắt đầu như vậy đó. |
 | ☐ | `bai-49/em3` | Em thử thêm vài lần nữa, rồi so sánh nhé. |
+
+## Bản 2.28: năm mô hình 25, 26, 27, 29, 30 (giọng có sẵn trong tệp của giáo viên)
+
+| Đã nghe | Tệp | Câu |
+|---|---|---|
+| ☐ | `bai-22-23/i1` | Chào em! Mình là Carbon. Mình có tới bốn cánh tay. |
+| ☐ | `bai-22-23/i2` | Mình nắm tay các bạn hydrogen, tạo thành khí gas trong bếp nhà em. |
+| ☐ | `bai-22-23/i3` | Mỗi khi bật bếp, chuyện gì sẽ xảy ra với tụi mình nhỉ? |
+| ☐ | `bai-22-23/pred` | Khi ngọn lửa bếp gas đang cháy, theo em, các nguyên tử của khí gas đi đâu? |
+| ☐ | `bai-22-23/o0` | Đây là phân tử methane. Em đếm xem Carbon nắm tay mấy bạn hydrogen. |
+| ☐ | `bai-22-23/o1` | Các bạn Carbon còn nắm tay nhau, tạo thành mạch dài. Em đếm số nguyên tử ở mỗi phân tử nhé. |
+| ☐ | `bai-22-23/o2` | Đây là bình gas trong bếp. Em nhìn vào kính phóng to, xem trong bình có những phân tử nào. |
+| ☐ | `bai-22-23/o3` | Ta đốt khí gas trong một chiếc bình khô, rồi rót nước vôi trong vào. Em nhìn thành bình và nước vôi. |
+| ☐ | `bai-22-23/o4` | Giờ ta nhìn tận từng nguyên tử. Em xem chúng tách ra rồi nắm tay ai. |
+| ☐ | `bai-22-23/sum` | Alkane là hydrocarbon mạch hở, chỉ có liên kết đơn. Alkane cháy tạo ra khí carbon dioxide và nước, toả nhiệt mạnh. |
+| ☐ | `bai-22-23/fin` | Butane cháy trong oxygen. Các nguyên tử sắp xếp lại, tạo thành carbon dioxide và nước, đồng thời toả nhiệt. |
+| ☐ | `bai-22-23/nv0` | Tăng số nguyên tử carbon tới khi được phân tử butane. |
+| ☐ | `bai-22-23/nv1` | Kéo tới lúc nước vôi trong bị vẩn đục. |
+| ☐ | `bai-22-23/nv2` | Tìm và chạm vào ngọn lửa. |
+| ☐ | `bai-22-23/g0` | Carbon luôn có hoá trị bốn. Trong methane, một nguyên tử carbon liên kết với bốn nguyên tử hydrogen. |
+| ☐ | `bai-22-23/g1` | Methane, ethane, propane, butane đều là alkane. Thêm một nguyên tử carbon thì thêm hai nguyên tử hydrogen. |
+| ☐ | `bai-22-23/g2` | Propane và butane dễ hoá lỏng, nên được dùng cho bếp gas và bật lửa. |
+| ☐ | `bai-22-23/g3` | Thành bình mờ đi vì có hơi nước. Nước vôi trong vẩn đục vì có khí carbon dioxide. |
+| ☐ | `bai-22-23/g4` | Khi cháy, các nguyên tử không mất đi. Chúng sắp xếp lại thành carbon dioxide và nước, toả nhiệt mạnh. |
+| ☐ | `bai-22-23/g5` | Từ khí gas trong bình thành ngọn lửa nấu cơm nhà em. |
+| ☐ | `bai-22-23/ob` | Cùng có bốn carbon và mười hydrogen, nhưng mạch bên trái không có nhánh, còn mạch bên phải có nhánh. Đó là hai chất khác nhau. |
+| ☐ | `bai-22-23/bn` | Khi thiếu oxygen, alkane cháy không hoàn toàn, tạo ra muội than và khí carbon monoxide rất độc. Em nhớ mở cửa cho thoáng khi nấu bếp gas. |
+| ☐ | `bai-22-23/y00` | Carbon có hoá trị bốn, nên nối với bốn nguyên tử hydrogen. |
+| ☐ | `bai-22-23/y10` | Mỗi lần dài thêm, phân tử có thêm một carbon và hai hydrogen. |
+| ☐ | `bai-22-23/y11` | Alkane chỉ có liên kết đơn. |
+| ☐ | `bai-22-23/y20` | Propane và butane dễ hoá lỏng, dễ chứa trong bình. |
+| ☐ | `bai-22-23/y30` | Hơi nước sinh ra khi cháy, gặp thành bình thì đọng lại. |
+| ☐ | `bai-22-23/y31` | Khí carbon dioxide làm nước vôi trong vẩn đục. |
+| ☐ | `bai-22-23/y40` | Carbon và hydrogen đều kết hợp với oxygen. |
+| ☐ | `bai-22-23/y41` | Vì toả nhiều nhiệt nên alkane được dùng làm nhiên liệu. |
+| ☐ | `bai-22-23/h00` | Em đếm các viên bi trắng quanh Carbon. |
+| ☐ | `bai-22-23/h10` | Em so methane với ethane: ethane có thêm mấy viên bi màu trắng? |
+| ☐ | `bai-22-23/h11` | Em nhìn giữa hai bạn Carbon: có một thanh nối hay hai thanh? |
+| ☐ | `bai-22-23/h20` | Em đọc tên các phân tử trong kính phóng to. |
+| ☐ | `bai-22-23/h30` | Bình lúc đầu khô ráo. Em nghĩ xem chất gì hay làm mờ cửa kính? |
+| ☐ | `bai-22-23/h31` | Em nhớ lại: khí nào làm nước vôi trong vẩn đục? |
+| ☐ | `bai-22-23/h40` | Em nhìn các phân tử mới: có viên bi đỏ ở mọi phân tử. |
+| ☐ | `bai-22-23/h41` | Em nghĩ tới chiếc nồi đang đặt trên bếp. |
+| ☐ | `bai-22-23/q11` | Câu tiếp theo. Các nguyên tử carbon nối với nhau bằng liên kết gì? |
+| ☐ | `bai-22-23/q31` | Câu tiếp theo. Nước vôi trong vẩn đục vì có khí gì? |
+| ☐ | `bai-22-23/q41` | Câu tiếp theo. Phản ứng này toả nhiệt hay thu nhiệt? |
+| ☐ | `bai-22-23/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-22-23/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-28/i1` | Chào em! Mình là Giọt Dầu. Mình sống trong chai dầu ăn nhà em. |
+| ☐ | `bai-28/i2` | Mình muốn trở thành một bánh xà phòng thơm. |
+| ☐ | `bai-28/i3` | Em có biết làm thế nào để mình biến thành xà phòng không? |
+| ☐ | `bai-28/pred` | Khi đun nóng dầu ăn với dung dịch NaOH, theo em, ta thu được gì? |
+| ☐ | `bai-28/o0` | Mình nhảy vào cốc nước nhé. Em nhìn xem mình ở đâu trong cốc. |
+| ☐ | `bai-28/o1` | Đây là một phân tử chất béo. Em đếm xem có mấy mạch dài màu vàng. |
+| ☐ | `bai-28/o2` | Ta rót dung dịch NaOH vào dầu, rồi vừa đun vừa khuấy. Em nhìn chất lỏng trong cốc. |
+| ☐ | `bai-28/o3` | Giờ ta nhìn vào phân tử chất béo. Mỗi phân tử NaOH tách một mạch dài. Em đếm nhé. |
+| ☐ | `bai-28/o4` | Người ta tách xà phòng ra, thêm hương liệu và chất tạo màu, rồi ép thành bánh. |
+| ☐ | `bai-28/sum` | Chất béo nhẹ hơn nước và không tan trong nước. Đun chất béo với dung dịch kiềm, ta được muối của acid béo và glycerol. Muối này dùng làm xà phòng. |
+| ☐ | `bai-28/fin` | Khi đun nóng chất béo với NaOH, chất béo tách ra thành glycerol và xà phòng. |
+| ☐ | `bai-28/nv0` | Thêm NaOH tới khi tách hết ba mạch dài. |
+| ☐ | `bai-28/nv1` | Kéo tới lúc bánh xà phòng ra khỏi khuôn. |
+| ☐ | `bai-28/nv2` | Tìm và chạm vào phần glycerol. |
+| ☐ | `bai-28/g0` | Chất béo nhẹ hơn nước và không tan trong nước, nên dầu nổi thành lớp ở trên. |
+| ☐ | `bai-28/g1` | Phân tử chất béo gồm một phần glycerol màu xanh lá nối với ba gốc acid béo có mạch carbon dài. |
+| ☐ | `bai-28/g2` | Khi đun nóng và khuấy đều, chất béo phản ứng với NaOH, hỗn hợp trở nên đặc và đục. |
+| ☐ | `bai-28/g3` | Ba phân tử NaOH tách ba mạch dài ra khỏi phần glycerol. Ta được ba phân tử muối và một phân tử glycerol. |
+| ☐ | `bai-28/g4` | Muối của acid béo được dùng làm xà phòng, nên phản ứng này gọi là phản ứng xà phòng hoá. |
+| ☐ | `bai-28/g5` | Từ một giọt dầu ăn thành bánh xà phòng thơm trong nhà em. |
+| ☐ | `bai-28/ob` | Trong nước, dầu không tan và nổi lên trên. Trong xăng, dầu tan hết. Em không tự thử với xăng nhé, vì xăng rất dễ cháy. |
+| ☐ | `bai-28/bn` | Sáp cũng là một loại lipid. Lớp sáp phủ trên mặt lá giúp lá chống nước, nên giọt nước lăn đi mà lá không ướt. |
+| ☐ | `bai-28/y00` | Dầu nhẹ hơn nước nên nổi lên trên. |
+| ☐ | `bai-28/y01` | Dầu và nước tách thành hai lớp rõ rệt. |
+| ☐ | `bai-28/y10` | Ba mạch dài là ba gốc acid béo. |
+| ☐ | `bai-28/y20` | NaOH là một chất kiềm. Có thể dùng KOH thay cho NaOH. |
+| ☐ | `bai-28/y30` | Mỗi phân tử NaOH tách được một mạch. |
+| ☐ | `bai-28/y31` | Phần màu xanh lá còn lại chính là glycerol. |
+| ☐ | `bai-28/y40` | Vì muối tạo thành được dùng làm xà phòng. |
+| ☐ | `bai-28/h00` | Em tìm Giọt Dầu: bạn ấy ở trên mặt nước hay dưới đáy cốc? |
+| ☐ | `bai-28/h01` | Em nhìn trong cốc: có thấy hai lớp khác màu không? |
+| ☐ | `bai-28/h10` | Em đếm các mạch dài màu vàng. |
+| ☐ | `bai-28/h20` | Em đọc nhãn trên chai vừa rót. |
+| ☐ | `bai-28/h30` | Em đếm các mạch đã rời khỏi phần màu xanh lá. |
+| ☐ | `bai-28/h31` | Em nhìn phần màu xanh lá còn lại ở bên trái. |
+| ☐ | `bai-28/h40` | Em nghĩ xem người ta làm ra bánh gì. |
+| ☐ | `bai-28/q01` | Câu tiếp theo. Dầu ăn có tan trong nước không? |
+| ☐ | `bai-28/q31` | Câu tiếp theo. Ngoài xà phòng, ta còn thu được chất gì? |
+| ☐ | `bai-28/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-28/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-5/i1` | Chào em! Mình là Đồng Xu. |
+| ☐ | `bai-5/i2` | Mình đang trốn dưới đáy chiếc cốc này. |
+| ☐ | `bai-5/i3` | Từ chỗ kia nhìn xuống, có thấy mình không nhỉ? |
+| ☐ | `bai-5/pred` | Mắt đang không nhìn thấy đồng xu. Nếu giữ nguyên mắt và cốc, rồi rót nước vào, theo em, có nhìn thấy đồng xu không? |
+| ☐ | `bai-5/o0` | Tia sáng từ đồng xu đi thẳng lên. Em nhìn xem tia sáng có tới được mắt không. |
+| ☐ | `bai-5/o1` | Giờ ta rót nước từ từ. Em nhìn tia sáng ở chỗ mặt nước. |
+| ☐ | `bai-5/o2` | Ta chiếu tia sáng từ không khí vào khối thuỷ tinh. Em so sánh góc tới với góc khúc xạ. |
+| ☐ | `bai-5/o3` | Ta tăng dần góc tới. Em nhìn góc khúc xạ và tỉ số ở góc màn hình. |
+| ☐ | `bai-5/o4` | Mắt cứ nhìn theo đường thẳng. Em nhìn đường nét đứt xem mắt thấy đồng xu ở đâu. |
+| ☐ | `bai-5/sum` | Khi truyền từ môi trường trong suốt này sang môi trường trong suốt khác, tia sáng bị gãy khúc tại mặt phân cách. Đó là hiện tượng khúc xạ ánh sáng. |
+| ☐ | `bai-5/fin` | Tia sáng bị gãy khúc khi truyền từ nước ra không khí, nên ta thấy đồng xu ở cao hơn vị trí thật. |
+| ☐ | `bai-5/nv0` | Rót nước tới khi mắt nhìn thấy đồng xu. |
+| ☐ | `bai-5/nv1` | Chỉnh góc tới bằng sáu mươi độ. |
+| ☐ | `bai-5/nv2` | Tìm và chạm vào ảnh của đồng xu. |
+| ☐ | `bai-5/g0` | Cốc chưa có nước. Thành cốc che mất đồng xu, nên mắt không nhìn thấy. |
+| ☐ | `bai-5/g1` | Có nước, tia sáng gãy khúc ở mặt nước, rồi đi tới mắt. Mắt nhìn thấy đồng xu. |
+| ☐ | `bai-5/g2` | Khi truyền từ không khí vào thuỷ tinh, góc khúc xạ nhỏ hơn góc tới. |
+| ☐ | `bai-5/g3` | Góc tới tăng thì góc khúc xạ cũng tăng, nhưng tỉ số giữa sin góc tới và sin góc khúc xạ luôn không đổi. |
+| ☐ | `bai-5/g4` | Mắt thấy đồng xu ở vị trí cao hơn, vì tia sáng đã đổi hướng tại mặt nước. |
+| ☐ | `bai-5/g5` | Đồng xu vẫn nằm yên, chỉ có tia sáng đổi hướng thôi. |
+| ☐ | `bai-5/ob` | Chiếc ống hút vẫn thẳng. Ta thấy nó như bị gãy tại mặt nước, vì tia sáng từ phần chìm trong nước bị khúc xạ. |
+| ☐ | `bai-5/bn` | Đây là điều con mắt nhìn thấy. Lúc đầu, miệng cốc che mất đồng xu. Rót nước vào, đồng xu hiện ra. |
+| ☐ | `bai-5/y00` | Thành cốc chắn mất tia sáng từ đồng xu. |
+| ☐ | `bai-5/y10` | Tia sáng đổi hướng nên tới được mắt. |
+| ☐ | `bai-5/y11` | Mặt nước là mặt phân cách giữa nước và không khí. |
+| ☐ | `bai-5/y20` | Góc tới bốn mươi độ, góc khúc xạ chỉ hai mươi lăm độ. |
+| ☐ | `bai-5/y30` | Hai góc cùng tăng, nhưng góc khúc xạ tăng chậm hơn. |
+| ☐ | `bai-5/y31` | Với không khí và thuỷ tinh này, tỉ số luôn khoảng một phẩy năm. |
+| ☐ | `bai-5/y40` | Ảnh của đồng xu nằm phía trên đồng xu thật. |
+| ☐ | `bai-5/h00` | Em nhìn tia sáng màu đỏ: nó đi qua phía trên con mắt. |
+| ☐ | `bai-5/h10` | Em nhìn vào ô tròn: có thấy đồng xu không? |
+| ☐ | `bai-5/h11` | Em tìm chỗ tia sáng đổi hướng. |
+| ☐ | `bai-5/h20` | Em đọc hai số đo góc trên vòng tròn. |
+| ☐ | `bai-5/h30` | Em so góc khúc xạ lúc đầu và lúc sau. |
+| ☐ | `bai-5/h31` | Em nhìn số ở góc màn hình: nó có đổi nhiều không? |
+| ☐ | `bai-5/h40` | Em nhìn đồng xu mờ: nó ở trên hay ở dưới đồng xu thật? |
+| ☐ | `bai-5/q11` | Câu tiếp theo. Tia sáng gãy khúc ở chỗ nào? |
+| ☐ | `bai-5/q31` | Câu tiếp theo. Tỉ số giữa sin góc tới và sin góc khúc xạ thế nào? |
+| ☐ | `bai-5/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-5/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-51/i1` | Chào em! Mình là Tế Bào Cụ, một trong những tế bào đầu tiên. |
+| ☐ | `bai-51/i2` | Ngày xưa, Trái Đất chỉ có đá, nước và khí, chưa hề có sự sống. |
+| ☐ | `bai-51/i3` | Vậy mình từ đâu mà có nhỉ? |
+| ☐ | `bai-51/pred` | Theo khoa học hiện đại, sự sống trên Trái Đất bắt đầu từ đâu? |
+| ☐ | `bai-51/o0` | Đây là Trái Đất khi mới hình thành. Em nhìn các phân tử đang bay lơ lửng. |
+| ☐ | `bai-51/o1` | Gặp điều kiện thích hợp, các phân tử nhỏ kết hợp với nhau. Em xem chúng tạo thành những gì. |
+| ☐ | `bai-51/o2` | Trong nước, các phân tử phospholipid xếp lại. Em xem chúng tạo thành hình gì. |
+| ☐ | `bai-51/o3` | Bên trong giọt nhỏ, RNA tự sao chép. Em xem phân tử mới nào xuất hiện. |
+| ☐ | `bai-51/o4` | Từ tế bào sơ khai, sự sống phát triển tiếp. Em nhìn thứ tự các sinh vật xuất hiện. |
+| ☐ | `bai-51/sum` | Sự sống phát sinh qua tiến hoá hoá học và tiến hoá tiền sinh học, rồi phát triển nhờ tiến hoá sinh học. |
+| ☐ | `bai-51/fin` | Sự sống bắt đầu từ những phân tử đơn giản, tạo nên phân tử lớn hơn, rồi tới tế bào đầu tiên và muôn loài. |
+| ☐ | `bai-51/nv0` | Kéo tới lúc lớp màng kép khép kín. |
+| ☐ | `bai-51/nv1` | Kéo tới lúc có đủ các nhóm sinh vật. |
+| ☐ | `bai-51/nv2` | Tìm và chạm vào phân tử DNA. |
+| ☐ | `bai-51/g0` | Trái Đất khi mới hình thành chỉ có các chất vô cơ, chưa có sinh vật nào. |
+| ☐ | `bai-51/g1` | Đây là tiến hoá hoá học. Từ các chất vô cơ hình thành chất hữu cơ đơn giản, rồi tới chất phức tạp như RNA và protein. |
+| ☐ | `bai-51/g2` | Các phân tử phospholipid tạo thành lớp màng kép, bao lấy các phân tử lớn, tạo thành giọt nhỏ. |
+| ☐ | `bai-51/g3` | RNA có trước và tự sao chép được. RNA làm khuôn tổng hợp nên DNA. DNA lưu giữ thông tin di truyền ổn định hơn. |
+| ☐ | `bai-51/g4` | Từ tế bào sơ khai xuất hiện sinh vật nhân sơ, rồi sinh vật nhân thực, sinh vật đa bào, và thế giới sống đa dạng ngày nay. |
+| ☐ | `bai-51/g5` | Từ những phân tử bé xíu, tới cả em và mình hôm nay. |
+| ☐ | `bai-51/ob` | Vi khuẩn hiếu khí và vi khuẩn quang hợp đi vào sống chung trong một tế bào cổ. Từ đó hình thành sinh vật đơn bào nhân thực. |
+| ☐ | `bai-51/bn` | Mọi sinh vật đều có chung tổ tiên. Một nhánh là sinh vật nhân sơ, nhánh kia là sinh vật nhân thực, gồm nguyên sinh vật, thực vật, nấm và động vật. |
+| ☐ | `bai-51/y00` | Khi đó chưa có sinh vật nào. |
+| ☐ | `bai-51/y10` | Đó là amino acid, nucleotide, lipid và carbohydrate. |
+| ☐ | `bai-51/y11` | Các nucleotide nối nhau thành chuỗi RNA. |
+| ☐ | `bai-51/y20` | Phospholipid xếp thành hai lớp, tạo nên màng kép. |
+| ☐ | `bai-51/y30` | RNA có trước, rồi làm khuôn tổng hợp DNA. |
+| ☐ | `bai-51/y31` | DNA có hai mạch, sao chép chính xác hơn RNA. |
+| ☐ | `bai-51/y40` | Sinh vật nhân sơ là những cơ thể đơn bào đơn giản. |
+| ☐ | `bai-51/h00` | Em nhìn quanh: có thấy cây cỏ hay con vật nào không? |
+| ☐ | `bai-51/h10` | Em nhìn các phân tử mới: chúng là thành phần của cơ thể sống. |
+| ☐ | `bai-51/h11` | Em đọc tên của chuỗi dài nhiều màu. |
+| ☐ | `bai-51/h20` | Em tìm phân tử có đầu tròn và hai chiếc đuôi. |
+| ☐ | `bai-51/h30` | Em nhớ lại xem trong giọt nhỏ lúc đầu có gì. |
+| ☐ | `bai-51/h31` | Em nhìn xem loại nào có hai mạch xoắn vào nhau. |
+| ☐ | `bai-51/h40` | Em nhìn từ trái sang phải. |
+| ☐ | `bai-51/q11` | Câu tiếp theo. Nhiều nucleotide nối lại thành gì? |
+| ☐ | `bai-51/q31` | Câu tiếp theo. Loại nào lưu giữ thông tin ổn định hơn? |
+| ☐ | `bai-51/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-51/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-02/i1` | Chào em! Mình là Búa Thép. |
+| ☐ | `bai-02/i2` | Thanh thép này vừa lấy trong lò ra, nóng đỏ. Mình sẽ đập cho nó dẹt lại. |
+| ☐ | `bai-02/i3` | Nhát búa mạnh hay yếu là nhờ đâu nhỉ? Em cùng mình tìm hiểu nhé. |
+| ☐ | `bai-02/pred` | Cùng một thanh thép nung đỏ. Theo em, nhát búa nào làm thanh thép dẹt nhiều nhất? |
+| ☐ | `bai-02/o0` | Dây xích kéo búa lên cao dần. Em nhìn độ cao, và thế năng của búa. |
+| ☐ | `bai-02/o1` | Dây xích nhả ra, búa rơi xuống. Em nhìn tốc độ của búa ngay lúc chạm thép. |
+| ☐ | `bai-02/o2` | Lần này, búa được kéo lên cao hơn, nên khi chạm thép, búa chuyển động nhanh hơn. Em so sánh hai thanh thép. |
+| ☐ | `bai-02/o3` | Bây giờ là chiếc búa nặng gấp đôi, rơi từ độ cao như lần đầu. Em so sánh với thanh thép đầu tiên. |
+| ☐ | `bai-02/o4` | Búa đang treo yên. Ta đo độ cao từ mặt thanh thép, rồi đo lại từ mặt đất. Em nhìn giá trị của thế năng. |
+| ☐ | `bai-02/sum` | Động năng phụ thuộc vào khối lượng và tốc độ của vật. Thế năng phụ thuộc vào trọng lượng, và độ cao so với vị trí chọn làm gốc. |
+| ☐ | `bai-02/fin` | Búa nặng hơn, hoặc nhanh hơn, thì có động năng lớn hơn, nên làm thép biến dạng nhiều hơn. |
+| ☐ | `bai-02/nv0` | Em kéo búa lên cao hơn một mét, rồi thả tay ra. |
+| ☐ | `bai-02/nv1` | Đổi sang búa bốn mươi ki lô gam, rồi đập cho thanh thép mỏng đi hẳn. |
+| ☐ | `bai-02/nv2` | Mở cảnh Cây cung, kéo dây cung ra sau rồi thả, cho mũi tên trúng bia. |
+| ☐ | `bai-02/g0` | Ở trên cao, búa có thế năng trọng trường. Búa lên càng cao, thế năng càng lớn. |
+| ☐ | `bai-02/g1` | Khi rơi, búa chuyển động, nên búa có động năng. Động năng ấy làm thanh thép bị biến dạng. |
+| ☐ | `bai-02/g2` | Tốc độ gấp đôi, thì động năng tăng gấp bốn lần. Thanh thép mỏng đi hẳn. |
+| ☐ | `bai-02/g3` | Khối lượng gấp đôi, cùng tốc độ, thì động năng tăng gấp đôi. |
+| ☐ | `bai-02/g4` | Giá trị của thế năng phụ thuộc vào gốc mà ta chọn. Người ta thường chọn mặt đất làm gốc. |
+| ☐ | `bai-02/g5` | Vậy là em đã biết vì sao người thợ rèn vung búa thật cao, và đập thật nhanh. |
+| ☐ | `bai-02/ob` | Nước trong hồ ở trên cao có thế năng lớn. Em kéo cửa nước lên, cho nước chảy xuống làm quay tua-bin. |
+| ☐ | `bai-02/bn` | Cây cung bị kéo căng có thế năng đàn hồi. Em nắm dây cung, kéo ra sau, rồi thả tay. |
+| ☐ | `bai-02/y00` | Độ cao tăng thì thế năng tăng. |
+| ☐ | `bai-02/y10` | Vật chuyển động thì có động năng. |
+| ☐ | `bai-02/y20` | Tốc độ càng lớn, động năng càng lớn. |
+| ☐ | `bai-02/y21` | Động năng tỉ lệ với bình phương tốc độ: hai nhân hai bằng bốn. |
+| ☐ | `bai-02/y30` | Động năng tỉ lệ với khối lượng của vật. |
+| ☐ | `bai-02/y40` | Độ cao thay đổi theo gốc, nên thế năng tính được cũng khác. |
+| ☐ | `bai-02/h00` | Em nhìn số jun ở góc màn hình khi búa lên cao. |
+| ☐ | `bai-02/h10` | Em nghĩ xem: từ động nghĩa là chuyển động. |
+| ☐ | `bai-02/h20` | Em so độ dẹt của hai thanh thép trên bàn. |
+| ☐ | `bai-02/h21` | Em so chín mươi jun với ba trăm sáu mươi jun. |
+| ☐ | `bai-02/h30` | Em so chín mươi jun với một trăm tám mươi jun. |
+| ☐ | `bai-02/h40` | Em nhìn độ cao đo từ thanh thép và đo từ mặt đất. |
+| ☐ | `bai-02/q21` | Câu tiếp theo. Tốc độ gấp đôi thì động năng gấp mấy lần? |
+| ☐ | `bai-02/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-02/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |

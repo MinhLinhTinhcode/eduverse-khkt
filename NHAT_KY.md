@@ -457,3 +457,21 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật. Cảnh rừng Bài 49 nặng hơn các mô hình khác, cần thử trên máy yếu. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — bản 2.28: năm mô hình 25, 26, 27, 29, 30; Bài 48 trở lại (nhánh `mo-phong-25-30`)
+
+**Học sinh / nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: làm tiếp trên Drive và đưa lên web.
+
+**AI hỗ trợ (Claude)**
+- Tách năm tệp mẫu thành `mo-phong/bai-22-23/`, `bai-28/`, `bai-5/`, `bai-51/`, `bai-02/`; gắn 11 thẻ vào đúng trang bài học, thẻ phụ mở thẳng cảnh cần xem.
+- Đối chiếu SGK KHTN 9: `docs/PHAN_BIEN_MO_PHONG_25_30.md`.
+- Chép đoạn vòng sáng gợi ý ở nhiệm vụ 3 cô vừa sửa vào Bài 21, 31, 48; đưa Bài 48 trở lại.
+- AI nghĩ ra và làm trò "Nghe và tìm" (nghe từ tiếng Anh, chạm đúng bộ phận).
+
+**Kết quả thử**
+- `npm test` 216/216; giao diện chung 10383/10383. Năm mô hình chạy hết bài ở 360×680, 1366×700, 820×1180, hình 2D 390×780, kết quả cuối 0 lỗi. Ở 700×640 có chuyển động: bốn mô hình 0 lỗi; Bài 2 đạt 196 mục, 4 mục quá giờ chờ vì máy thử vẽ bằng phần mềm (1,7 khung hình/giây). Kiểm riêng Bài 2 thì nhiệm vụ 1, 2 được tính đúng và "Xem từ đầu" tự sang mức. Bài 21, 31, 48 chạy lại ở 360×680, 0 lỗi.
+- Lỗi tìm ra và đã sửa: Bài 2 không mở được trên máy không có 3D; vùng cầm búa giành mất cú bấm vào nút và thanh trượt; mô hình bị thu quá nhỏ ở mục Khám phá trên điện thoại.
+- Kiểm thử cho phép hai câu tiếng Anh nguyên văn của cô dài 17 từ (quá mức 15), đang chờ cô quyết định.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.

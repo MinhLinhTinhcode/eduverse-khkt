@@ -1,0 +1,344 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Đồng Xu."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mình đang trốn dưới đáy chiếc cốc này."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Từ chỗ kia nhìn xuống, có thấy mình không nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Mắt đang không nhìn thấy đồng xu. Nếu giữ nguyên mắt và cốc, rồi rót nước vào, theo em, có nhìn thấy đồng xu không?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Tia sáng từ đồng xu đi thẳng lên. Em nhìn xem tia sáng có tới được mắt không."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Giờ ta rót nước từ từ. Em nhìn tia sáng ở chỗ mặt nước."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Ta chiếu tia sáng từ không khí vào khối thuỷ tinh. Em so sánh góc tới với góc khúc xạ."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta tăng dần góc tới. Em nhìn góc khúc xạ và tỉ số ở góc màn hình."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Mắt cứ nhìn theo đường thẳng. Em nhìn đường nét đứt xem mắt thấy đồng xu ở đâu."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Khi truyền từ môi trường trong suốt này sang môi trường trong suốt khác, tia sáng bị gãy khúc tại mặt phân cách. Đó là hiện tượng khúc xạ ánh sáng."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Tia sáng bị gãy khúc khi truyền từ nước ra không khí, nên ta thấy đồng xu ở cao hơn vị trí thật."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Rót nước tới khi mắt nhìn thấy đồng xu."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Chỉnh góc tới bằng sáu mươi độ."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào ảnh của đồng xu."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Cốc chưa có nước. Thành cốc che mất đồng xu, nên mắt không nhìn thấy."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Có nước, tia sáng gãy khúc ở mặt nước, rồi đi tới mắt. Mắt nhìn thấy đồng xu."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Khi truyền từ không khí vào thuỷ tinh, góc khúc xạ nhỏ hơn góc tới."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Góc tới tăng thì góc khúc xạ cũng tăng, nhưng tỉ số giữa sin góc tới và sin góc khúc xạ luôn không đổi."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Mắt thấy đồng xu ở vị trí cao hơn, vì tia sáng đã đổi hướng tại mặt nước."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Đồng xu vẫn nằm yên, chỉ có tia sáng đổi hướng thôi."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Chiếc ống hút vẫn thẳng. Ta thấy nó như bị gãy tại mặt nước, vì tia sáng từ phần chìm trong nước bị khúc xạ."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Đây là điều con mắt nhìn thấy. Lúc đầu, miệng cốc che mất đồng xu. Rót nước vào, đồng xu hiện ra."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Thành cốc chắn mất tia sáng từ đồng xu."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Tia sáng đổi hướng nên tới được mắt."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Mặt nước là mặt phân cách giữa nước và không khí."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Góc tới bốn mươi độ, góc khúc xạ chỉ hai mươi lăm độ."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hai góc cùng tăng, nhưng góc khúc xạ tăng chậm hơn."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Với không khí và thuỷ tinh này, tỉ số luôn khoảng một phẩy năm."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Ảnh của đồng xu nằm phía trên đồng xu thật."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn tia sáng màu đỏ: nó đi qua phía trên con mắt."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn vào ô tròn: có thấy đồng xu không?"
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em tìm chỗ tia sáng đổi hướng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em đọc hai số đo góc trên vòng tròn."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em so góc khúc xạ lúc đầu và lúc sau."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn số ở góc màn hình: nó có đổi nhiều không?"
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn đồng xu mờ: nó ở trên hay ở dưới đồng xu thật?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Tia sáng gãy khúc ở chỗ nào?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Tỉ số giữa sin góc tới và sin góc khúc xạ thế nào?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Can we see the coin after we pour water?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Light bends when it passes from water into air, so the coin looks higher."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a coin."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "I hide in this cup."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Can you see me?"
+ ],
+ [
+  "w_coi",
+  "mau",
+  "en",
+  "This is a coin."
+ ],
+ [
+  "w_eye",
+  "mau",
+  "en",
+  "This is an eye."
+ ],
+ [
+  "w_cup",
+  "mau",
+  "en",
+  "This is a cup."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is water."
+ ],
+ [
+  "w_sur",
+  "mau",
+  "en",
+  "This is the water surface."
+ ],
+ [
+  "w_ray",
+  "mau",
+  "en",
+  "This is a light ray."
+ ],
+ [
+  "w_lam",
+  "mau",
+  "en",
+  "This is a lamp."
+ ],
+ [
+  "w_gla",
+  "mau",
+  "en",
+  "This is a glass block."
+ ],
+ [
+  "w_pro",
+  "mau",
+  "en",
+  "This is a protractor."
+ ],
+ [
+  "w_nor",
+  "mau",
+  "en",
+  "This is the normal line."
+ ],
+ [
+  "w_ima",
+  "mau",
+  "en",
+  "This is the image of the coin."
+ ],
+ [
+  "w_str",
+  "mau",
+  "en",
+  "This is a straw."
+ ]
+]

@@ -68,3 +68,25 @@ export function nhiemVu(DS, o) {
   }, 200);
   return nv;
 }
+
+/* ---------- Trò "Nghe và tìm": nghe tên tiếng Anh, chạm đúng bộ phận trên mô hình (hoặc chọn nghĩa bằng nút). Không chấm điểm, không lưu ---------- */
+export function ngheTim(o) {
+  const t = { on: false, k: null, i: 0, ds: [] }, el = (id) => document.getElementById(id), tron = (L) => L.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const hoi = () => {
+    const k = t.k = t.ds[t.i], P = o.PARTS[k], khac = tron(Object.keys(o.PARTS).filter((x) => x !== k && o.PARTS[x][1] !== P[1])); let xong = false; o.name(null);
+    el('scr').innerHTML = o.head('Find the ' + P[0] + '.', 'Nghe, rồi chạm đúng bộ phận trên mô hình.', 'Câu ' + (t.i + 1) + '/' + t.ds.length + '. Em cũng có thể chọn nghĩa ở dưới.') +
+      '<div class="two" id="ntc">' + tron([k, khac[0], khac[1]]).map((x) => '<button data-nt="' + x + '">' + o.PARTS[x][1] + '</button>').join('') + '</div><div class="fb" id="fb" role="status"></div><div class="two"><button id="ntn">Nghe lại</button><button id="ntq">Quay lại</button></div>';
+    const tra = (x, trung) => {
+      if (xong) return; const dung = x === k || trung, f = el('fb'); document.querySelectorAll('#ntc button').forEach((b) => { if (b.dataset.nt === x) b.className = dung ? 'good' : 'bad'; });
+      if (!dung) { o.ding(0); f.className = 'fb no'; f.innerHTML = '<b>Chưa đúng.</b><span>Em nghe lại nhé.</span>'; o.say(['w_' + k]); return; }
+      xong = true; o.ding(1); document.querySelectorAll('#ntc button').forEach((b) => { b.className = b.dataset.nt === k ? 'good' : ''; b.disabled = true; });
+      f.className = 'fb ok'; f.innerHTML = '<b lang="en">' + P[0] + '</b><span>' + P[2] + ' ' + P[1] + '</span>'; o.name(k); const n = el('ntn'); n.textContent = t.i + 1 < t.ds.length ? 'Câu tiếp' : 'Xong'; n.className = 'go'; n.onclick = () => { if (++t.i < t.ds.length) hoi(); else het(); };
+    };
+    t.chon = tra; el('ntc').onclick = (e) => { const b = e.target.closest('button'); if (b && !b.disabled) tra(b.dataset.nt); }; el('ntn').onclick = () => o.say(['w_' + k]); el('ntq').onclick = () => o.go(3); o.say(['w_' + k]);
+  };
+  const het = () => { t.chon = () => {}; o.name(null); o.ding(1); el('scr').innerHTML = o.head('I know ' + t.ds.length + ' new words!', 'Em đã tìm đúng:', '') + '<div class="cards">' + t.ds.map((k) => '<div class="card"><b lang="en">' + o.PARTS[k][0] + '</b><span>' + o.PARTS[k][1] + '</span></div>').join('') + '</div><div class="two"><button id="ntn">Chơi lại</button><button id="ntq" class="go">Quay lại</button></div>'; el('ntn').onclick = () => t.mo(); el('ntq').onclick = () => o.go(3); };
+  t.chon = () => {};
+  /* chờ hai khung hình để mô hình đứng yên rồi mới lấy các bộ phận đang thấy được; cảnh có ít hơn hai bộ phận thì chuyển mức */
+  t.mo = () => { t.on = true; o.don(); const thu = (L) => requestAnimationFrame(() => requestAnimationFrame(() => { if (!t.on) return; const A = tron(o.avail()); if (A.length < 2 && L.length) { o.muc(L[0]); thu(L.slice(1)); return; } if (!A.length) { o.go(3); return; } t.ds = A.slice(0, 3); t.i = 0; hoi(); })); thu([3, 2, 1, 4]); };
+  return t;
+}

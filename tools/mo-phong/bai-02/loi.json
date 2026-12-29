@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Búa Thép."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Thanh thép này vừa lấy trong lò ra, nóng đỏ. Mình sẽ đập cho nó dẹt lại."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Nhát búa mạnh hay yếu là nhờ đâu nhỉ? Em cùng mình tìm hiểu nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Cùng một thanh thép nung đỏ. Theo em, nhát búa nào làm thanh thép dẹt nhiều nhất?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Dây xích kéo búa lên cao dần. Em nhìn độ cao, và thế năng của búa."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Dây xích nhả ra, búa rơi xuống. Em nhìn tốc độ của búa ngay lúc chạm thép."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Lần này, búa được kéo lên cao hơn, nên khi chạm thép, búa chuyển động nhanh hơn. Em so sánh hai thanh thép."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Bây giờ là chiếc búa nặng gấp đôi, rơi từ độ cao như lần đầu. Em so sánh với thanh thép đầu tiên."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Búa đang treo yên. Ta đo độ cao từ mặt thanh thép, rồi đo lại từ mặt đất. Em nhìn giá trị của thế năng."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Động năng phụ thuộc vào khối lượng và tốc độ của vật. Thế năng phụ thuộc vào trọng lượng, và độ cao so với vị trí chọn làm gốc."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Búa nặng hơn, hoặc nhanh hơn, thì có động năng lớn hơn, nên làm thép biến dạng nhiều hơn."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Em kéo búa lên cao hơn một mét, rồi thả tay ra."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Đổi sang búa bốn mươi ki lô gam, rồi đập cho thanh thép mỏng đi hẳn."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Mở cảnh Cây cung, kéo dây cung ra sau rồi thả, cho mũi tên trúng bia."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Ở trên cao, búa có thế năng trọng trường. Búa lên càng cao, thế năng càng lớn."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Khi rơi, búa chuyển động, nên búa có động năng. Động năng ấy làm thanh thép bị biến dạng."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Tốc độ gấp đôi, thì động năng tăng gấp bốn lần. Thanh thép mỏng đi hẳn."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Khối lượng gấp đôi, cùng tốc độ, thì động năng tăng gấp đôi."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Giá trị của thế năng phụ thuộc vào gốc mà ta chọn. Người ta thường chọn mặt đất làm gốc."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Vậy là em đã biết vì sao người thợ rèn vung búa thật cao, và đập thật nhanh."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Nước trong hồ ở trên cao có thế năng lớn. Em kéo cửa nước lên, cho nước chảy xuống làm quay tua-bin."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Cây cung bị kéo căng có thế năng đàn hồi. Em nắm dây cung, kéo ra sau, rồi thả tay."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Độ cao tăng thì thế năng tăng."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Vật chuyển động thì có động năng."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Tốc độ càng lớn, động năng càng lớn."
+ ],
+ [
+  "y21",
+  "mau",
+  "vi",
+  "Động năng tỉ lệ với bình phương tốc độ: hai nhân hai bằng bốn."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Động năng tỉ lệ với khối lượng của vật."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Độ cao thay đổi theo gốc, nên thế năng tính được cũng khác."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn số jun ở góc màn hình khi búa lên cao."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nghĩ xem: từ động nghĩa là chuyển động."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em so độ dẹt của hai thanh thép trên bàn."
+ ],
+ [
+  "h21",
+  "mau",
+  "vi",
+  "Em so chín mươi jun với ba trăm sáu mươi jun."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em so chín mươi jun với một trăm tám mươi jun."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn độ cao đo từ thanh thép và đo từ mặt đất."
+ ],
+ [
+  "q21",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Tốc độ gấp đôi thì động năng gấp mấy lần?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Which hammer flattens the steel the most?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "A heavier hammer or a faster one has more kinetic energy, so it flattens the steel more."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a steel hammer."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This steel bar is very hot."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How can I flatten it?"
+ ],
+ [
+  "w_ham",
+  "mau",
+  "en",
+  "This is a hammer."
+ ],
+ [
+  "w_bar",
+  "mau",
+  "en",
+  "This is a steel bar."
+ ],
+ [
+  "w_anv",
+  "mau",
+  "en",
+  "This is an anvil."
+ ],
+ [
+  "w_for",
+  "mau",
+  "en",
+  "This is a forge."
+ ],
+ [
+  "w_cha",
+  "mau",
+  "en",
+  "This is a chain."
+ ],
+ [
+  "w_spa",
+  "mau",
+  "en",
+  "This is a ruler."
+ ],
+ [
+  "w_dam",
+  "mau",
+  "en",
+  "This is a dam."
+ ],
+ [
+  "w_res",
+  "mau",
+  "en",
+  "This is a reservoir."
+ ],
+ [
+  "w_gat",
+  "mau",
+  "en",
+  "This is a water gate."
+ ],
+ [
+  "w_tur",
+  "mau",
+  "en",
+  "This is a turbine."
+ ],
+ [
+  "w_bow",
+  "mau",
+  "en",
+  "This is a bow."
+ ],
+ [
+  "w_arr",
+  "mau",
+  "en",
+  "This is an arrow."
+ ]
+]

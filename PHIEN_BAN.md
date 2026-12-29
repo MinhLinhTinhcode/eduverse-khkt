@@ -2,7 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.27 — 29/12/2026 (nhánh `mo-phong-23-28`, chờ duyệt rồi mới gộp)
+## 2.28 — 29/12/2026 (nhánh `mo-phong-25-30`, người dùng đã đồng ý đưa lên web)
+- Năm mô hình 3D mới theo tệp mẫu của giáo viên: Bốn cánh tay của Carbon (Bài 22, 23), Giọt Dầu thành xà phòng (Bài 28), Đồng xu tàng hình (Bài 5), Từ phân tử đến tế bào (Bài 51), Nhát búa trong lò rèn (Bài 2).
+- Bài 48 trở lại; Bài 21, 31, 48 có vòng sáng gợi ý ở nhiệm vụ 3 theo bản cô vừa sửa.
+- Trò "Nghe và tìm" trong năm mô hình mới: nghe từ tiếng Anh, chạm đúng bộ phận. Không chấm điểm, không lưu.
+- Thẻ cạnh từng hình trong bài mở thẳng đúng cảnh (đập thuỷ điện, lá không ướt, hai kiểu mạch, tế bào nhân thực, cây sự sống).
+
+## 2.27 — 29/12/2026 (nhánh `mo-phong-23-28`, người dùng đã đồng ý gộp ngày 29/12)
 
 - **Hai mô hình 3D mới** (bản nháp), dựng từ tệp mẫu số 23 và 28 của giáo viên: Toán 9 Bài 18 Tí Hon và chiếc cổng vòm; KHTN 9 Bài 49 Chuyện của Bướm Sẫm. Hình 49.3 có thẻ mở thẳng cảnh Gà siêu thịt.
 - **Hai trò nhỏ thêm vào mục Khám phá** (ngoài SGK, không chấm điểm, không lưu): "Đố em" đoán xe có qua được cổng không rồi cho xe chạy thử; "Em là chim" tự bắt bướm trên cây sẫm, cây sáng rồi so sánh.

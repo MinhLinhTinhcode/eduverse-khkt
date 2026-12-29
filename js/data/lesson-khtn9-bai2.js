@@ -74,7 +74,8 @@
           'A rolling marble that hits another changes how both move. Wind fills a sail and pushes the boat. Flowing water turns a water wheel. The energy an object has because it moves, as in all these examples, is called **{kinetic energy|kinetic-energy}**.'),
         P('Ở Hình 2.1, búa càng nặng và đập càng nhanh thì thanh thép càng bị biến dạng nhiều, chứng tỏ động năng của búa càng lớn. Vậy động năng của vật phụ thuộc vào **khối lượng** và **tốc độ** của nó.',
           'In Figure 2.1, the heavier the hammer and the faster it strikes, the more the steel bar is deformed, which shows the hammer’s kinetic energy is greater. So the kinetic energy of an object depends on its **{mass|phys-mass}** and **{speed|phys-speed}**.'),
-        FIG('khtn2a', '2.1', 'Búa đập vào thanh thép làm thanh biến dạng', 'A hammer strikes a steel bar and deforms it', true)
+        FIG('khtn2a', '2.1', 'Búa đập vào thanh thép làm thanh biến dạng', 'A hammer strikes a steel bar and deforms it', true),
+        { t: 'mohinh', sgk: 'khtn9-bai2', trang: 15, href: 'mo-phong/bai-02/#bai-2', vi: 'Mô hình 3D: Nhát búa trong lò rèn', en: '3D model: A Hammer Blow in the Forge', note: 'Bản nháp · chỉ tải khi em bấm mở' }
       ] },
       { number: 16, blocks: [
         { t: 'ask', style: 'num', lead: { vi: 'Câu hỏi', en: 'Question' }, items: [
@@ -116,6 +117,7 @@
         P('Để dự trữ năng lượng, người ta xây đập ngăn dòng chảy tạo thành hồ chứa. Nước trong hồ càng nhiều và ở càng cao thì năng lượng tích trữ càng lớn (Hình 2.3).',
           'To {store|phys-store} energy, people build a {dam|dam} across a river to form a {reservoir|reservoir}. The more water there is and the higher it is, the more energy is stored (Figure 2.3).'),
         FIG('khtn2c', '2.3', 'Sơ đồ đập thuỷ điện', 'Diagram of a hydroelectric dam', true),
+        { t: 'mohinh', sgk: 'khtn9-bai2', trang: 16, href: 'mo-phong/bai-02/?canh=dap&trang=17#bai-2', vi: 'Mô hình 3D: Đập thuỷ điện', en: '3D model: The Hydroelectric Dam', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'ask', style: 'num', items: [B('Giải thích vì sao để khai thác tối đa thế năng của nước, người ta đặt máy phát điện ở vị trí càng thấp so với mực nước hồ chứa.', 'Explain why, to get the most from the water’s potential energy, the generator is placed as low as possible below the reservoir’s water level.')] },
         { t: 'key', title: { vi: 'Biểu thức tính thế năng trọng trường', en: 'Expression for gravitational potential energy' }, blocks: [
           M('W_{\\text{t}} = P\\,h', '(2.2)'),

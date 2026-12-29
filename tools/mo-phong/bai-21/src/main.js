@@ -263,5 +263,12 @@ setInterval(()=>{if(calm||!S.begun||intro||playing||tween||!au.paused||queue.len
 let sF='',sL='',sT=0;setInterval(()=>{const e=$('subt');if($('sub').hidden){sF=sL='';return}if(e.textContent!==sL){sF=e.textContent;sT=performance.now()}let o=sF;if(nar()){const L=sF.match(/[^.!?…]+[.!?…]+/g)||[sF];if(L.length>1&&sF.length>46){const a=!au.paused&&au.duration>0?au.currentTime/au.duration:Math.min(1,(performance.now()-sT)/(1300+sF.length*58));let c=0;o=L[L.length-1];for(const x of L){c+=x.length/sF.length;if(a<c-.02){o=x;break}}o=o.trim()}}if(o!==e.textContent)e.textContent=o;sL=o},120);
 
 function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else S.p=0;ck=3.1;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
+/* nhiệm vụ 3: đưa về đúng cảnh có vật cần tìm một lần, rồi khoanh vòng sáng gợi ý */
+{const vg=document.createElement('div');vg.id='vong';vg.setAttribute('aria-hidden','true');vg.style.cssText='position:absolute;left:0;top:0;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:5px solid #ffd23f;box-shadow:0 0 0 3px rgba(20,34,74,.55),0 0 26px 8px rgba(255,210,63,.75),inset 0 0 14px rgba(255,210,63,.6);pointer-events:none;opacity:0;transition:opacity .4s;z-index:2';$('stage').appendChild(vg);let keo=false,cho3=0;
+const ve3=()=>{keo=true;stopPlay();name(null);Object.assign(G,HOME);ovb();to([{p:3.7,d:2.4}]);dirty=true};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nv')&&NHV.i===2&&S.step===3&&!seen('cha'))ve3()});
+const dk=()=>S.step===3&&S.begun&&!intro&&!playing&&NHV.i===2;
+setInterval(()=>{if(!dk()){if(NHV.i<2)keo=false;cho3=0;return}if(!keo&&!tween){if(wh['cha'].length&&seen('cha'))keo=true;else if(++cho3>7)ve3()}},200);
+const vv=t=>{requestAnimationFrame(vv);const a=dk()&&!tween&&!sel&&wh['cha'].length?seen('cha'):null;if(!a){vg.style.opacity=0;return}const s=scr(a);vg.style.opacity=1;vg.style.transform='translate('+s[0]+'px,'+s[1]+'px) scale('+(calm?1:1+.12*Math.sin(t*.005))+')'};requestAnimationFrame(vv)}
 start({});veBai($('bk'),{21:100,35:156});
 window.__d={NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};
