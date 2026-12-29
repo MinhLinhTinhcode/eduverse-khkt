@@ -23,3 +23,8 @@
 .nhe .rt { display: none !important; } .nhe .lab { transform: none !important; left: 50% !important; top: 118px !important; translate: -50% 0; } .nhe .lab::after { display: none; } .nhe #cv { cursor: default; }
 /* nhiệm vụ ở mục Khám phá */
 .n:has(> .nv) { opacity: 1; } .nv { display: inline-block; color: #10243e; font-size: 17px; font-weight: 700; line-height: 1.35; } .nv b { display: inline-block; margin-right: 4px; padding: 0 9px; border-radius: 10px; background: #0a55c4; color: #fff; font-size: 14.5px; line-height: 1.6; } .nv.xong { color: #0b6b4e; }
+
+/* nút bấm được: bàn tay; nút đang khoá: con trỏ cấm và dấu ✕ (đáp án đang chờ hình chạy xong thì không gắn ✕) */
+button:not(:disabled), a[href], summary, input[type=range] { cursor: pointer; }
+button:disabled { cursor: not-allowed !important; }
+button.go:disabled, #nx:disabled { opacity: 1 !important; border: 2px dashed #8fa3b3 !important; background: #fff !important; color: #51677a !important; box-shadow: none !important; } button.go:disabled::before, #nx:disabled::before { content: "✕" / ""; margin-right: .45em; }

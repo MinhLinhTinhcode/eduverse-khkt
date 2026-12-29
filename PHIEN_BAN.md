@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.25 — 29/12/2026 (nhánh `sua-nut-bam`, chờ duyệt rồi mới gộp)
+
+- **Nút bấm được** hiện bàn tay ở mọi trang, kể cả thanh trượt, ô chọn, ô đánh dấu trong thí nghiệm.
+- **Nút đang khoá** có dấu ✕, viền đứt và con trỏ cấm: Trang trước, Câu trước, Nói thử, Chạy lại, khung môn "Sắp có", nút Tiếp trong mô hình 3D. Đáp án trắc nghiệm đã trả lời chỉ đổi con trỏ, không gắn ✕ để khỏi hiểu nhầm là sai.
+- **Chọn Học sinh / Giáo viên** ở Luyện nói: cả hai đều là nút nổi, nút đang chọn có dấu ✓.
+- Sửa lỗi: bấm "Chạy lại" ở bàn thí nghiệm kim loại khi chưa chọn chất thì báo lỗi mã; nay nút khoá cho tới khi chọn đủ. Nút chép sổ thí nghiệm khoá khi sổ còn trống.
+
 ## 2.24 — 29/12/2026 (nhánh `mo-phong-19-23`, chờ duyệt rồi mới gộp)
 
 - **Bốn mô hình 3D mới** (bản nháp), dựng từ tệp mẫu của giáo viên: Toán 9 Bài 31, 32 Hình trụ, hình nón, hình cầu; Toán 9 Bài 11, 12 Đo mà không cần trèo; KHTN 9 Bài 31 Bí mật trong quả trứng luộc; KHTN 9 Bài 21 Ruột bút chì và kim cương. Cả web có 22 mô hình.

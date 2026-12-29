@@ -366,3 +366,21 @@ html[data-theme="dark"] :is(.cn-tuy button, .ks-chon button, .ks-pa button, .ks-
 .mh3d:hover { background: #fff0e3; } .mh3d:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 .mh3d__b { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #f47c20; color: #fff; font: 900 18px Nunito, sans-serif; }
 .mh3d__t { display: flex; flex-direction: column; gap: 2px; } .mh3d__t b { font-size: 17px; } .mh3d__t span { color: #3d6fb0; font-weight: 700; } .mh3d__t small { color: #6b7480; }
+
+/* ---------- Nút bấm được và nút đang khoá (2.25) ----------
+   Bấm được: con trỏ bàn tay. Đang khoá: con trỏ cấm, viền đứt, màu nhạt và dấu ✕ để điện thoại (không có con trỏ) cũng nhìn ra.
+   Đáp án trắc nghiệm đã trả lời xong chỉ đổi con trỏ, không gắn ✕, vì ✕ ở đó sẽ bị hiểu là "sai". */
+:where(a[href], button, summary, select, [role="button"], [role="radio"], [role="tab"], [role="switch"], input:is([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"])) { cursor: pointer; }
+:where(label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))), :where(input:is([type="checkbox"], [type="radio"]) + label) { cursor: pointer; }
+:is(button, input, select, textarea):disabled, [aria-disabled="true"], [aria-disabled="true"] *, :is(button, select):disabled *, label:has(input:disabled) { cursor: not-allowed !important; }
+:is(.gd-btn, .btn, .nz__b, .chl-btn, .duo__go):is(:disabled, [aria-disabled="true"]) { opacity: 1 !important; border: 2px dashed #8fa3b3 !important; background: var(--card, #fff) !important; color: #51677a !important; box-shadow: none !important; transform: none !important; text-shadow: none !important; }
+:is(.gd-btn, .btn, .nz__b, .chl-btn, .duo__go):is(:disabled, [aria-disabled="true"])::before { content: "✕" / ""; margin-right: .45em; font-weight: 800; color: #b3401c; }
+html[data-theme="dark"] :is(.gd-btn, .btn, .nz__b, .chl-btn, .duo__go):is(:disabled, [aria-disabled="true"]) { border-color: #5d7a8d !important; color: #b9cad6 !important; } html[data-theme="dark"] :is(.gd-btn, .btn, .nz__b, .chl-btn, .duo__go):is(:disabled, [aria-disabled="true"])::before { color: #ffa48a; }
+.gd-sub--cho em::before { content: "✕" / ""; margin-right: .4em; font-weight: 800; }
+
+/* Chọn Học sinh / Giáo viên: cả hai đều là nút nổi, nút đang chọn có dấu ✓ */
+.tk__tabs { gap: 10px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.tk__tabs a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border: 1.5px solid var(--line); background: linear-gradient(180deg, #fff, #e6f1f9); color: #0a4f86; box-shadow: inset 0 2px 0 #fff, 0 4px 0 #a9c6da, 0 8px 12px rgba(18, 48, 74, .12); }
+.tk__tabs a:hover { border-color: var(--sea); } .tk__tabs a:active { transform: translateY(3px); box-shadow: 0 1px 0 #a9c6da; }
+.tk__tabs a.is-on::before, .gd-seg button[aria-checked="true"]::before { content: "✓" / ""; margin-right: .4em; font-weight: 800; }
+html[data-theme="dark"] .tk__tabs a:not(.is-on) { background: linear-gradient(180deg, #2b5670, #1d4055); color: #f1f8fc; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .16), 0 4px 0 #0a1f2c; }

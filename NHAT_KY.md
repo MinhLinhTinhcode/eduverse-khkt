@@ -400,3 +400,18 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật. Chưa có SGK Toán 9 tập hai để đối chiếu Bài 31, 32. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — Bản 2.25: rà mọi nút bấm (nhánh sua-nut-bam, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Nút chưa bấm được phải có dấu ✕, nút bấm được mới có bàn tay; chỗ chọn Học sinh / Giáo viên phải là nút.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Viết công cụ đi hết các trang, kiểm con trỏ, bấm thử từng loại nút, tìm liên kết hỏng; sửa lỗi tìm được.
+
+**Kết quả thử**
+- `npm test` 191/191; giao diện chung 10383/10383 ở 360 và 1280 px (có thêm phép kiểm con trỏ cho từng trang); tài khoản 69/69; giao bài 132/132; phát âm 19/19; bài đo 26/26. Đi 1804 trang theo liên kết: không trang nào hỏng.
+- Chưa thử trên điện thoại thật.
