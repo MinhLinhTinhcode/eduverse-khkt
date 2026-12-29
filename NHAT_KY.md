@@ -435,3 +435,25 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — Bản 2.27: Tí Hon và chiếc cổng vòm, Chuyện của Bướm Sẫm (nhánh mo-phong-23-28, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp các mẫu chưa làm trong 29 mẫu trên Drive; khoan đưa vào mẫu 17, 25, 26, 27, 29 (giáo viên dặn); cho AI thêm ý sáng tạo phù hợp.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách hai tệp mẫu thành `mo-phong/toan-18/`, `mo-phong/bai-49/`; gắn thẻ vào Toán 9 Bài 18 trang 8, 9 và KHTN 9 Bài 49 trang 212, 213.
+- Đối chiếu SGK Toán 9 tập hai trang 4 đến 9, KHTN 9 trang 211 đến 213: `docs/PHAN_BIEN_MO_PHONG_23_28.md`.
+- AI nghĩ ra và làm hai trò "Đố em", "Em là chim"; thu năm câu đọc mới bằng Supertonic 3, giọng M2.
+- Rút mô hình Bài 48 khỏi bài học và trang Thí nghiệm.
+
+**Kết quả thử**
+- `npm test` 198/198; giao diện chung 10383/10383. Chạy hết bài bằng trình duyệt, 0 lỗi: Bài 18 ở 360×680, 1280×720, 820×1180, 700×640 có chuyển động, hình 2D 390×780; Bài 49 ở 360×680, 1366×700, 820×1180, hình 2D 390×780.
+- Bài 49 ở 700×640 có chuyển động: 187 mục đạt, 1 mục quá giờ chờ (tự chạy sang mức sau) vì máy thử vẽ bằng phần mềm. Kiểm riêng thì "Xem từ đầu" chạy đủ năm mức và tự dừng.
+- Kiểm thử tìm ra và đã sửa: trên điện thoại nút "Dừng lại" bị ẩn theo nút "Tên bộ phận"; nút "Tên bộ phận" mất sau khi chơi trò nhỏ.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. Cảnh rừng Bài 49 nặng hơn các mô hình khác, cần thử trên máy yếu. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.

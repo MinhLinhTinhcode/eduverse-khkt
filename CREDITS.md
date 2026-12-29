@@ -140,3 +140,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 ## Mô hình 3D số 24 (bản 2.26) — bản nháp
 
 `mo-phong/bai-16/` dựng từ tệp HTML do giáo viên hướng dẫn gửi (thư mục "VER 2"; theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Hình dựng bằng mã, không dùng hình SGK. three.js r170 (MIT); Kokoro-82M, giọng bf_emma (Apache 2.0); Supertonic 3, giọng M2 (mã MIT, mô hình OpenRAIL-M); Nunito (SIL OFL 1.1).
+
+## Mô hình 3D số 23, 28 (bản 2.27) — bản nháp
+
+`mo-phong/toan-18/`, `mo-phong/bai-49/` dựng từ tệp HTML do giáo viên hướng dẫn gửi (theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Hai trò "Đố em", "Em là chim" do AI Claude thêm. Hình dựng bằng mã, không dùng hình SGK. three.js r170 (MIT); Kokoro-82M, giọng bf_emma (Apache 2.0); Supertonic 3, giọng M2 (mã MIT, mô hình OpenRAIL-M); Nunito (SIL OFL 1.1).

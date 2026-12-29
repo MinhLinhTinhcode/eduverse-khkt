@@ -261,3 +261,13 @@ Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần 
 | ☐ | `q41` | Câu tiếp theo. CO₂ trong không khí thế nào? | câu tiếp theo khí các bon dai ốc size trong không khí thế nào |
 | ☐ | `nv0` | Kéo tới lúc con trâu trả carbon về không khí. | kéo tới lúc con trâu trả các bon về không khí |
 | ☐ | `nv1` | Kéo tới lúc carbon nằm trong than đá. | kéo tới lúc các bon nằm trong thang đá |
+
+## Toán 9 Bài 18, KHTN 9 Bài 49 (câu mới ở bản 2.27)
+
+| | Khoá | Phải đọc |
+|---|---|---|
+| ☐ | `toan-18/do1` | Đố em nhé! Xe này có đi qua được cổng không? |
+| ☐ | `toan-18/do2` | Muốn biết trước, em tính chiều cao của cổng ở mép xe, rồi so với chiều cao của xe. |
+| ☐ | `bai-49/em1` | Bây giờ em là chú chim đói bụng. Bắt nhanh bốn con bướm em thấy trước tiên nhé! |
+| ☐ | `bai-49/em2` | Con nào dễ thấy thì dễ bị bắt. Chọn lọc tự nhiên bắt đầu như vậy đó. |
+| ☐ | `bai-49/em3` | Em thử thêm vài lần nữa, rồi so sánh nhé. |

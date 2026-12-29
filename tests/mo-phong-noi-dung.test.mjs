@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 const T = new URL('../tools/mo-phong/', import.meta.url), doc = (f) => fs.readFileSync(new URL(f, T), 'utf8');
 const lay = (s, n) => { const i = s.indexOf(n + '=[') + n.length + 1; let d = 0, q = 0; for (let k = i; k < s.length; k++) { const c = s[k]; if (c === "'") q ^= 1; if (q) continue; if (c === '[') d++; if (c === ']' && !--d) return new Function('WORDS', 'DO', 'TI', 'YL', 'return ' + s.slice(i, k + 1))(CHU, 'đỏ', 'tím', ''); } };
 let CHU = {};   // các mẫu 15–18 viết gợi ý và lí do trong bảng lời đọc
-for (const b of ['bai-17', 'bai-18-20', 'bai-20', 'bai-25', 'bai-30', 'bai-34', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'bai-48', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16']) test(b + ': câu hỏi, gợi ý, lí do và lời đọc đủ và khớp', () => {
+for (const b of ['bai-17', 'bai-18-20', 'bai-20', 'bai-25', 'bai-30', 'bai-34', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49']) test(b + ': câu hỏi, gợi ý, lí do và lời đọc đủ và khớp', () => {
   const L = CHU = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])), s = doc(b + '/src/main.js'), Q = lay(s, 'QS'), H = lay(s, 'HINT'), Y = lay(s, 'YES'), S = lay(s, 'SEN'), M = lay(s, 'MIX');
   for (const X of [H, Y]) if (typeof X[0] === 'number') X.forEach((_, k) => { X[k] = [0, 1].map((c) => L[(X === H ? 'h' : 'y') + k + c]); });   // mẫu 19–23 lấy thẳng từ bảng lời đọc
   const tu = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+/gu), gan = (doc, chu) => { const A = new Set(tu(doc)), B = tu(chu); return B.filter((x) => A.has(x)).length / B.length; };
@@ -19,7 +19,7 @@ test('Bài 30: khung phân tử glucose có 6 carbon, 6 oxygen; độ dài liên
 test('Bài 20: hai phương trình cân bằng và tỉ lệ carbon theo SGK trang 97, 98', () => { const s = doc('bai-20/src/main.js'); assert.ok(s.includes('C + O₂ → CO₂') && s.includes('C + CO₂ → 2CO')); assert.ok(doc('bai-18-20/src/main.js').includes('Thép có dưới 2 % carbon. Gang có từ 2 % đến 5 %.')); });
 test('Bài 43: 2n = 4; nguyên phân 2 tế bào con đủ 4, giảm phân 4 tế bào con còn 2', () => { const s = doc('bai-43/src/main.js'), Q = lay(s, 'QS'); assert.equal(Q[0][0][1][Q[0][0][2]], '4'); assert.equal(Q[2][0][1][Q[2][0][2]], '2'); assert.equal(Q[4][0][1][Q[4][0][2]], '4'); assert.equal(Q[4][1][1][Q[4][1][2]], 'Giảm một nửa'); });
 test('mỗi mô hình có ba nhiệm vụ, câu trên màn hình trùng lời đọc', () => {
-  for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'bai-48', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16']) { const s = doc(b + '/src/main.js'), D = [...s.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])); assert.equal(D.length, 3, b); D.forEach((d, i) => { assert.equal(L['nv' + i], d[2]); for (const m of d[1].matchAll(/sel==='(\w+)'/g)) assert.ok(new RegExp('[{,]' + m[1] + ':\\[').test(s.slice(s.indexOf('const PARTS={'))), b + ' không có bộ phận ' + m[1]); }); }
+  for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49']) { const s = doc(b + '/src/main.js'), D = [...s.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])); assert.equal(D.length, 3, b); D.forEach((d, i) => { assert.equal(L['nv' + i], d[2]); for (const m of d[1].matchAll(/sel==='(\w+)'/g)) assert.ok(new RegExp('[{,]' + m[1] + ':\\[').test(s.slice(s.indexOf('const PARTS={'))), b + ' không có bộ phận ' + m[1]); }); }
 });
 
 /* ---- bảy mô hình thêm ở bản 2.23: phép tính lấy thẳng từ mã ---- */
@@ -80,4 +80,15 @@ test('KHTN 9 Bài 16: Bốc hơi chưa có mây; Ngưng tụ có mây, chưa mư
   let a = F.A(0); assert.ok(!a.hoi && !a.may && !a.mua); a = F.A(1); assert.ok(a.hoi > 0.9 && !a.may && !a.mua); a = F.A(2); assert.ok(a.may === 1 && !a.mua); a = F.A(3); assert.ok(a.may === 1 && a.mua === 1);
   const nui = +s.match(/wh\.mou=\[V\((\d+)/)[1]; assert.ok(Math.abs(F.mayP(3).x - nui) < 2 && F.mayP(1.5).x < -8, 'mây ở trên núi khi mưa, ở biển khi mới tụ'); assert.ok(F.giotP(0, 0).x < -8); gan(F.giotP(4, 0).x, F.giotP(0, 0).x, 1e-9, 'Giọt về lại biển');
   for (let p = 0; p <= 4; p += 0.25) { a = F.A(p, 1); assert.ok(!a.hoi && !a.may && !a.mua, 'tắt Mặt Trời ở ' + p); }
+});
+test('Toán 9 Bài 18: hệ số a, CH, cổng vòm, xe qua cổng, vật rơi', () => {
+  const s = doc('toan-18/src/main.js'), yC = new Function('return ' + s.match(/yC=(x=>[^,]+),/)[1])(), yV = new Function('return ' + s.match(/yV=(x=>[^,]+),/)[1])();
+  gan(yC(200), 75, 1e-9, 'đỉnh tháp'); gan(75 / 200 ** 2, 0.001875, 1e-12, 'a'); gan(yC(100), 18.75, 1e-9, 'CH'); gan(yV(3), -4.5, 1e-9, 'B'); gan(yV(-3), -4.5, 1e-9, 'A');
+  const F = new Function('w', 'h', 'const DM={w,h},' + s.match(/caoV=\(\)=>.*?,lot=\(\)=>[^;]+;/)[0] + 'return [caoV(),lot()]'); gan(F(2, 3)[0], 4, 1e-9, 'cổng ở mép xe');
+  for (const [w, h, ok] of [[2, 3, true], [2, 4, false], [1, 4, true], [3, 3, true], [3, 3.5, false], [4, 3, false], [4, 2, true], [5, 2, false]]) assert.equal(F(w, h)[1], ok, w + '×' + h); gan(4.9 * 2 ** 2, 19.6, 1e-9, 'rơi'); assert.match(s, /4\.9\*u\*u/);
+});
+test('KHTN 9 Bài 49: mười con bướm, số sẫm 1, 3, 6, 8, 9; chim chỉ ăn bướm sáng; không con nào đổi màu khi đang đậu', () => {
+  const s = doc('bai-49/src/main.js'), J = (n) => JSON.parse(s.match(new RegExp('\\b' + n + '=(\\[[\\d.,\\[\\]]+\\])'))[1]), GEN = J('GEN'), AN = J('AN'), CUA = J('CUA'); assert.deepEqual(GEN, [1, 3, 6, 8, 9]); assert.ok(GEN.every((x) => x <= 10)); assert.ok(AN.length === 5 && AN.every((i) => i >= GEN[0] && i < 10), 'chim chỉ ăn bướm sáng');
+  assert.match(s, /else\{d=i<GEN\[g\+1\]\?1:0;const a=1-ease\(cl\(\(u-\.42-nh\)/); assert.match(s, /if\(u<\.42\)\{const a=ease\(cl\(\(u-nh\*\.5\)\/\.3\)\);/);
+  for (let i = 0; i < 10; i++) { assert.ok((0.42 - i * 0.015) / 0.3 >= 0.95, 'thế hệ cũ bay đi hết trước khi đổi'); } assert.equal(CUA.length, 4);
 });

@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.27 — 29/12/2026 (nhánh `mo-phong-23-28`, chờ duyệt rồi mới gộp)
+
+- **Hai mô hình 3D mới** (bản nháp), dựng từ tệp mẫu số 23 và 28 của giáo viên: Toán 9 Bài 18 Tí Hon và chiếc cổng vòm; KHTN 9 Bài 49 Chuyện của Bướm Sẫm. Hình 49.3 có thẻ mở thẳng cảnh Gà siêu thịt.
+- **Hai trò nhỏ thêm vào mục Khám phá** (ngoài SGK, không chấm điểm, không lưu): "Đố em" đoán xe có qua được cổng không rồi cho xe chạy thử; "Em là chim" tự bắt bướm trên cây sẫm, cây sáng rồi so sánh.
+- **Tạm rút mô hình Bài 48** (mẫu số 17) theo lời dặn của giáo viên: nhiệm vụ 3 còn lỗi. Mã nguồn cất ở `tools/mo-phong/_cho-sua/bai-48`. Mẫu 25, 26, 27, 29 cũng chờ giáo viên sửa.
+- Bảng số ở góc không còn bị nút Về bài học che; số làm tròn ghi dấu ≈.
+
 ## 2.26 — 29/12/2026 (nhánh `mo-phong-24`, chờ duyệt rồi mới gộp)
 
 - **Mô hình 3D mới** (bản nháp), dựng từ tệp mẫu số 24 của giáo viên: KHTN 9 Bài 16 Chuyến đi của Giọt. Thẻ nằm ở trang 76, ngay sau Hình 16.2, và ở trang Thí nghiệm. Cả web có 23 mô hình.

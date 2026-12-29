@@ -1,0 +1,362 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Bướm Sẫm."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Họ nhà mình hầu hết có cánh sáng màu. Cánh sẫm như mình rất hiếm."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Nhưng rồi khói từ nhà máy bay tới. Chuyện gì sẽ xảy ra với tụi mình nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Khói bụi làm thân cây sẫm lại. Theo em, qua nhiều thế hệ, quần thể bướm sẽ thay đổi thế nào?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Bướm đậu trên thân cây bạch dương sáng màu. Em tìm xem con nào dễ thấy, con nào khó thấy."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Khói nhà máy bay tới, bụi than bám lên vỏ cây. Em nhìn thân cây và đàn bướm."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Một chú chim đói bụng bay tới. Em xem chim ăn những con bướm nào."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Những con sống sót sinh ra thế hệ mới. Em đếm số bướm sẫm màu ở mỗi thế hệ."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Nhiều thế hệ nữa trôi qua. Em nhìn xem quần thể bướm bây giờ ra sao."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Cá thể thích nghi hơn với môi trường thì có khả năng sống sót và sinh sản cao hơn. Vì vậy, đặc điểm thích nghi trở nên phổ biến trong quần thể."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Chim ăn những con bướm dễ nhìn thấy, nên những con khó thấy sống sót và sinh nhiều con hơn."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc thân cây sẫm hẳn lại."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Tăng thế hệ tới khi hầu hết là bướm sẫm màu."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Chim đậu trên cành cạnh thân cây. Em tìm và chạm vào mỏ chim."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Trên thân cây sáng, bướm sáng màu khó bị nhìn thấy, còn bướm sẫm màu dễ bị chim phát hiện."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Khói bụi làm vỏ cây sẫm lại. Bây giờ, bướm sáng màu lại dễ bị nhìn thấy."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Chim ăn nhiều bướm sáng màu. Bướm sẫm màu khó bị thấy nên sống sót nhiều hơn."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Bướm sống sót truyền gene cho con. Số bướm mang gene quy định màu sẫm tăng dần."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Bướm sẫm màu trở nên phổ biến trong quần thể. Đó là kết quả của chọn lọc tự nhiên."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Không con bướm nào tự đổi màu. Chỉ có quần thể thay đổi qua các thế hệ."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Con người chọn những con gà lớn nhanh để nhân giống. Từ năm 1957 đến năm 2005, gà nặng gấp hơn bốn lần. Đó là chọn lọc nhân tạo."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Thuốc kháng sinh diệt hầu hết vi khuẩn. Vài con có gene kháng thuốc vẫn sống sót, rồi sinh sôi thành quần thể kháng thuốc."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Màu cánh gần giống màu vỏ cây."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Bụi than bám lên vỏ cây bạch dương."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Cánh sáng nổi bật trên nền sẫm."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Con nào dễ nhìn thấy thì dễ bị ăn."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Bướm sẫm sống sót nhiều hơn nên sinh nhiều con hơn."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Màu cánh do gene quy định, được truyền từ bố mẹ sang con."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Môi trường tự nhiên đã chọn lọc, không phải con người."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em so màu cánh với màu vỏ cây."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em so thân cây bây giờ với lúc đầu."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em tìm con bướm nổi bật nhất trên thân cây."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn xem những con vừa biến mất có màu gì."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn số bướm ở góc màn hình."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Khói bụi chỉ bám lên vỏ cây. Em nghĩ xem con giống ai?"
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Ở đây ai chọn: con người hay môi trường tự nhiên?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Giờ bướm nào dễ bị chim nhìn thấy?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Bướm con có màu sẫm là nhờ đâu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What will happen to the moths?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Birds eat the moths they can see, so well-hidden moths survive and have more offspring."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a dark moth."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Most moths here are light."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "But the air is changing."
+ ],
+ [
+  "w_lig",
+  "mau",
+  "en",
+  "This is a light moth."
+ ],
+ [
+  "w_dar",
+  "mau",
+  "en",
+  "This is a dark moth."
+ ],
+ [
+  "w_tru",
+  "mau",
+  "en",
+  "This is a tree trunk."
+ ],
+ [
+  "w_bir",
+  "mau",
+  "en",
+  "This is a bird."
+ ],
+ [
+  "w_fac",
+  "mau",
+  "en",
+  "This is a factory."
+ ],
+ [
+  "w_smo",
+  "mau",
+  "en",
+  "This is smoke."
+ ],
+ [
+  "w_win",
+  "mau",
+  "en",
+  "This is a wing."
+ ],
+ [
+  "w_bea",
+  "mau",
+  "en",
+  "This is the beak of a bird."
+ ],
+ [
+  "w_chi",
+  "mau",
+  "en",
+  "This is a chicken."
+ ],
+ [
+  "w_bac",
+  "mau",
+  "en",
+  "These are bacteria."
+ ],
+ [
+  "w_ant",
+  "mau",
+  "en",
+  "This is an antibiotic."
+ ],
+ [
+  "w_dis",
+  "mau",
+  "en",
+  "This is a glass dish."
+ ],
+ [
+  "em1",
+  "",
+  "vi",
+  "Bây giờ em là chú chim đói bụng. Bắt nhanh bốn con bướm em thấy trước tiên nhé!"
+ ],
+ [
+  "em2",
+  "",
+  "vi",
+  "Con nào dễ thấy thì dễ bị bắt. Chọn lọc tự nhiên bắt đầu như vậy đó."
+ ],
+ [
+  "em3",
+  "",
+  "vi",
+  "Em thử thêm vài lần nữa, rồi so sánh nhé."
+ ]
+]

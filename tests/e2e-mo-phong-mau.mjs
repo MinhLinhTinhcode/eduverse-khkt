@@ -18,17 +18,18 @@ const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the num
   'bai-35': { ve: [[35, 157]], T: [['#j3', 3, 4, /đào than/]] },
   'bai-3': { ve: [[3, 19]], T: [] },
   'bai-46': { ve: [[46, 197, 198]], T: [['#j1', 0.22, 1, /^Mất đoạn/], ['#j2', 1.22, 2, /^Lặp đoạn/], ['#j3', 2.22, 3, /^Đảo đoạn/], ['#j4', 3.22, 4, /^Chuyển đoạn/]] },
-  'bai-48': { ve: [[48, 207]], T: [['#j1', 0, 1, /ghép gene đích/], ['#j2', 1, 2, /cài vào hệ gene/], ['#j3', 2, 3, /mô sẹo/]] },
   'bai-6': { ve: [[6, 33]], T: [['#j1', 1, 1, /lõi ở giữa/], ['#j2', 1, 3, /góc khúc xạ cũng tăng/], ['#j3', 3, 4, /lặp lại rất nhiều lần/]] },
   'toan-31-32': { ve: [], T: [['#j3', DAU, 2, /hai hình tròn bằng nhau|cách tâm/]] },
   'bai-31': { ve: [[31, 139]], T: [['#j1', 1.02, 2, /đông tụ/], ['#j2', 2.4, 3, /Acid cũng/], ['#j3', 3.36, 4, /phân huỷ/]] },
   'toan-11-12': { mon: 'toan-9', ve: [[12, 74], [11, 72]], T: [['#j1', DAU, 1, /vuông ở đỉnh B|bảy mươi/], ['#j2', 1.44, 4, /Chân đỉnh tháp|giác kế/]] },
   'bai-21': { ve: [[21, 100], [35, 156]], T: [['#j1', 0.56, 1, /./], ['#j2', 1.56, 2, /./], ['#j3', 2.28, 3, /./]] },
-  'bai-16': { ve: [[16, 76]], T: [['#j1', 0, 1, /bốc hơi/], ['#j2', 1.05, 2, /ngưng tụ/], ['#j3', 2, 3, /thành mưa/], ['#j4', 3, 4, /khép kín/]] } }[bai];
+  'bai-16': { ve: [[16, 76]], T: [['#j1', 0, 1, /bốc hơi/], ['#j2', 1.05, 2, /ngưng tụ/], ['#j3', 2, 3, /thành mưa/], ['#j4', 3, 4, /khép kín/]] },
+  'toan-18': { mon: 'toan-9', ve: [[18, 8]], T: [['#j1', 0, 2, /điểm O|hai trăm|một trăm/], ['#j2', 2.56, 4, /quay xuống|bốn mét/]] },
+  'bai-49': { ve: [[49, 213]], T: [['#j1', 0, 1, /thân cây sáng|vỏ cây sẫm/], ['#j2', 1.05, 2, /Chim ăn/], ['#j3', 2.05, 4, /truyền gene|phổ biến/]] } }[bai];
 if (!B.cau) { B.n = 5; B.moi = true; B.cau = new Function('return ' + fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8').match(/const SEN=(\[.*?\]),MIX/)[1])().join(' '); }
 const BASE = process.env.URL || 'http://localhost:8790/', SHOTS = os.tmpdir() + '/e2e-mau'; fs.mkdirSync(SHOTS, { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
-const ctx = await b.newContext({ viewport: { width: W, height: H }, reducedMotion: MOTION ? 'no-preference' : 'reduce' }), p = await ctx.newPage(); p.setDefaultTimeout(60000);
+const ctx = await b.newContext({ viewport: { width: W, height: H }, reducedMotion: MOTION ? 'no-preference' : 'reduce' }), p = await ctx.newPage(); p.setDefaultTimeout(+process.env.CHO || 60000);
 const errs = [], ok = [], bad = [], check = (c, m) => (c ? ok : bad).push(m); p.on('pageerror', (e) => errs.push('PE ' + e)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 let sh = 0; const snap = async (t) => { await p.waitForTimeout(200); await p.screenshot({ path: `${SHOTS}/${bai}_${N}_${String(++sh).padStart(2, '0')}_${t}.jpg`, quality: 70 }); }, w = (ms) => p.waitForTimeout(ms);
 async function layout(tag) {
@@ -39,7 +40,7 @@ async function layout(tag) {
     return o; });
   check(!r.scroll, tag + ': không cuộn trang'); check(r.du <= 1, tag + ': bảng bài vừa khung (dư ' + r.du + ')'); check(!r.small.length, tag + ': nút ≥ 44 px ' + r.small); check(!r.cov.length, tag + ': nút không bị che ' + r.cov);
 }
-const nut = (s) => p.click(s), sp = () => p.evaluate(() => __d.S.p), tab = (n) => p.locator('#steps [data-s="' + n + '"]').getAttribute('aria-current');
+const nut = async (s) => { if (MOTION) await p.waitForFunction((s) => { const e = document.querySelector(s); return e && !e.disabled && e.offsetParent; }, s); return p.click(s, { force: MOTION }); }, /* nút nhún nhẹ khi ngồi yên lâu nên không chờ đứng yên */ sp = () => p.evaluate(() => __d.S.p), tab = (n) => p.locator('#steps [data-s="' + n + '"]').getAttribute('aria-current');
 await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await w(2500);
 await p.goto(BASE + 'mo-phong/' + bai + '/' + Q + (B.ve.length ? '#bai-' + B.ve.at(-1)[0] : ''), { waitUntil: 'load' }); await p.waitForFunction(() => window.__d); await w(800);
 const doc = []; await p.exposeFunction('__ghi', (k) => { doc.push(k); }); await p.evaluate(() => { const o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { __ghi(document.querySelector('#subt').textContent); return o.call(this); }; });
@@ -68,11 +69,11 @@ check((await p.textContent('.scr .k')).trim() === B.cau, 'đúng câu kết lu�
     if (bai === 'bai-14') { if (i < 2) await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, i ? 90 : 0); else { await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (!(await p.evaluate(() => __d.S.play))) await p.click('#play'); } }
     else if (/MS&&/.test(dk)) { await p.click('#j3'); await p.waitForFunction(() => __d.S.p > 3.95 && !__d.tween, null, { timeout: 90000 }); }
     else if (/eco===1/.test(dk)) await p.click('#ja');
-    else if (/^RU$/.test(dk)) { const n = p.locator('[data-t="R+"],[data-t="m+"]').first(); await n.click(); await n.click(); }
+    else if (/^RU$/.test(dk)) { const n = p.locator('[data-t="R+"],[data-t="m+"],[data-t="h+"]').first(); await n.click(); await n.click(); }
     else if (/C\.cw>/.test(dk)) { await p.click('#j4'); await p.waitForFunction(() => __d.C.wt > 0.97, null, { timeout: 60000 }); }
     else if (/^G\.ov===-1$/.test(dk)) await p.click('#jv');
     else { if (/S\.dup/.test(dk) && !(await p.evaluate(() => __d.S.dup))) { await p.click('#td'); await p.waitForFunction(() => !__d.tween, null, { timeout: 60000 }); }
-      const g = dk.match(/gan\((\d)\)/), m = dk.match(/sel==='(\w+)'/), P = g ? +g[1] : { rig: 0 }[m[1]] ?? await p.evaluate(() => 0); const thu = g ? [P] : [0, 1, 2, 3, 4];
+      const n9 = dk.match(/S\.p>([\d.]+)/), g = dk.match(/gan\((\d)\)/) || (n9 && [0, Math.ceil(+n9[1])]), m = dk.match(/sel==='(\w+)'/), P = g ? +g[1] : { rig: 0 }[m[1]] ?? await p.evaluate(() => 0); const thu = g ? [P] : [0, 1, 2, 3, 4];
       for (const x of thu) { await p.$eval('#pk', (e, x) => { e.dispatchEvent(new Event('pointerdown', { bubbles: true })); e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, x); await p.waitForTimeout(500); if (m) for (let t = 0; t < 10 && await so() === i; t++) { await p.click('#names'); await p.waitForTimeout(MOTION ? 700 : 350); } if (await so() > i) break; } }
     await p.waitForFunction((i) => __d.NHV.i === i + 1, i, { timeout: 8000 }).then(() => check(true, 'xong nhiệm vụ ' + (i + 1)), () => check(false, 'xong nhiệm vụ ' + (i + 1) + ': ' + chu)); await layout('nhiệm vụ ' + (i + 1)); if (i === 0) await snap('nv'); }
   check((await p.textContent('#nv')).startsWith('Xong cả ba'), 'xong cả ba nhiệm vụ'); if (bai === 'bai-14') { await p.click('#play'); await p.$eval('#spd', (e) => { e.value = 2; e.dispatchEvent(new Event('input', { bubbles: true })); }); } else await p.evaluate(() => __d.frame(0)); if (bai === 'bai-42' && await p.evaluate(() => __d.S.dup)) await p.click('#td'); await p.waitForTimeout(400); }
@@ -106,6 +107,16 @@ if (bai === 'bai-42') {
   for (const [g, re] of [[90, /song song/], [180, /vuông góc/]]) { doc.length = 0; await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change')); }, g); await w(300); check(Math.abs(await th() - g * Math.PI / 180) < 0.02, 'thanh Góc ' + g + '°'); check(((await p.textContent('#cnt')).startsWith('18')) === (g === 180), 'số đường sức ở ' + g + '°'); await nghe(re, 'góc ' + g + '°: thuyết minh đúng'); }
   doc.length = 0; await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input')); }); await nghe(/nhanh hơn/, 'Tốc độ: có thuyết minh'); check(await p.evaluate(() => __d.S.f) === 1, 'thanh Tốc độ'); await snap('kp');
 }
+if (bai === 'toan-18') {   // trò "Đố em": đáp án phải khớp công thức, xong quay lại đúng cỡ xe
+  await nut('#jd'); for (let i = 0; i < 6; i++) { const [q, D] = [await p.textContent('.scr .v'), await p.evaluate(() => [__d.DM.w, __d.DM.h])], dung = D[1] < 4.5 - D[0] ** 2 / 8; check(q.includes('rộng ' + D[0] + ' m') && q.includes('cao ' + String(D[1]).replace('.', ',') + ' m'), 'Đố em: đề khớp xe ' + D); if (!i) await layout('Đố em');
+    if (i < 3 || !MOTION) { await nut(`#dv [data-g="${i % 2}"]`); await p.waitForSelector('#dk.ok,#dk.no', { timeout: 60000 }); check((await p.locator('#dk.ok').count() === 1) === ((i % 2 === 1) === dung) && (await p.textContent('#dk')).includes(dung ? 'can go' : 'cannot'), 'Đố em: kết quả đúng ' + D); if (!i) { await layout('Đố em, kết quả'); await snap('do'); } } if (i < 5) await nut('#dl'); }
+  await nut('#dq'); check((await p.evaluate(() => [__d.DM.w, __d.DM.h])).join() === '2,3', 'quay lại: xe về 2 m × 3 m'); }
+if (bai === 'bai-49' && !Q) {   // trò "Em là chim": bắt đúng bốn con, đếm đúng, bấm bằng bàn phím được
+  await nut('#jd'); for (const s of [1, 0]) { await w(700); check((await p.evaluate(() => [__d.GM.s, __d.GM.d.filter(Boolean).length])).join() === s + ',5', 'Em là chim: 5 sáng, 5 sẫm'); if (s) await layout('Em là chim'); await snap('chim');
+    const V = await p.$$eval('.bat', (L) => { const b = document.querySelector('#stage').getBoundingClientRect(); return L.filter((e) => !e.hidden).map((e) => { const r = e.getBoundingClientRect(); return r.left > b.left - 20 && r.right < b.right + 20 && r.top > b.top - 20 && r.bottom < b.bottom + 20; }); }); check(V.length === 10 && V.filter(Boolean).length >= 8, 'thấy được ít nhất 8 con: ' + V.filter(Boolean).length);
+    const M = await p.evaluate((s) => __d.GM.d.map((d, i) => [d, i]).filter(([d]) => d === 1 - s).slice(0, 3).map((x) => x[1]).concat(__d.GM.d.indexOf(s)), s); for (const [n, i] of M.entries()) { if (n) { await p.locator('.bat').nth(i).focus(); await p.keyboard.press('Enter'); } else await p.locator('.bat').nth(i).click({ force: true }); } await w(300);
+    const t = await p.textContent('#dk'); check(t.includes(s ? 'more light moths' : 'more dark moths') && t.includes(s ? '3 con sáng, 1 con sẫm' : '1 con sáng, 3 con sẫm'), 'đếm đúng: ' + t.slice(0, 60)); if (s) { await layout('Em là chim, kết quả'); await nut('#dl'); } }
+  await snap('chim2'); await nut('#dq'); check(await p.evaluate(() => !__d.GM.on) && await p.locator('.bat:not([hidden])').count() === 0, 'quay lại: hết trò chơi'); }
 await nut('#names'); await p.waitForSelector('#lab:not([hidden])', { timeout: 6000 }).catch(() => {}); check(await p.locator('#lab:not([hidden])').count() === 1, 'tên bộ phận'); await snap('ten'); await layout('tên bộ phận'); await nut('#home'); await nut('#cc'); check(await p.getAttribute('#cc', 'aria-pressed') === 'false', 'tắt phụ đề'); await nut('#inf'); check(/giản lược|ngoài SGK/.test(await p.textContent('#dlg')), 'nút thông tin'); await nut('#close');
 await ctx.setOffline(true); await p.reload({ waitUntil: 'domcontentloaded' }); await w(2500); check(await p.evaluate(async () => { let a = false; try { a = (await fetch('am/kp.mp3')).ok && (await fetch('../chung/am/tiep.mp3')).ok; } catch (e) { /* mất mạng */ } return !!window.__d && a; }), 'mất mạng: mở được, có tiếng'); for (let i = errs.length; i--;) if (/ERR_INTERNET_DISCONNECTED|Failed to fetch/.test(errs[i])) errs.splice(i, 1); await ctx.setOffline(false);
 await nut('#begin'); if (MOTION) await nut('#skip'); await nut('#bk'); await w(2500); check(await p.evaluate(() => location.hash) === (B.ve.length ? '#/' + (B.mon || 'khtn-9') + '/bai-' + B.ve.at(-1).slice(0, 2).join('/') : '#/toan-9'), 'Về bài học đúng bài vừa mở');

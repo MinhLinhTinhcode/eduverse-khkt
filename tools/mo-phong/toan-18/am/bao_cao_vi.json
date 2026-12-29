@@ -1,0 +1,20 @@
+{
+ "do1": {
+  "doc": "Đố em nhé! Xe này có đi qua được cổng không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đồ em nhá xe này có đi qua được cổng không",
+  "khop": 0.97,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "do2": {
+  "doc": "Muốn biết trước, em tính chiều cao của cổng ở mép xe, rồi so với chiều cao của xe.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "muốn biết trước em tính chiều cao của cổng ở mép xe rồi so với chiều cao của xe",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ }
+}
