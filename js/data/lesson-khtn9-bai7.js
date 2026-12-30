@@ -73,6 +73,7 @@
       { number: 36, blocks: [
         P('Dải màu gồm bảy màu nằm sát nhau: **đỏ, da cam, vàng, lục, lam, chàm, tím** (Hình 7.5). Lăng kính tách riêng các chùm sáng màu có sẵn trong chùm ánh sáng trắng, cho mỗi chùm đi theo một phương khác nhau.', 'The band has seven neighbouring colours: **red, orange, yellow, green, blue, indigo, violet** (Figure 7.5). The prism separates the coloured beams already present in the white beam and sends each in a different direction.'),
         FIG('khtn7c', '7.5', 'Quang phổ của ánh sáng trắng: bảy màu', 'The spectrum of white light: seven colours', true),
+        { t: 'mohinh', sgk: 'khtn9-bai7', trang: 35, href: 'mo-phong/bai-7/#bai-7', vi: 'Mô hình 3D: Cầu vồng trong giọt mưa', en: '3D model: A Rainbow in a Raindrop', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'activity', no: 2, title: { vi: 'Thí nghiệm 2: dùng kính lọc màu', en: 'Experiment 2: using colour filters' },
           vi: 'Dùng dụng cụ như Thí nghiệm 1. Lần lượt đặt kính lọc màu đỏ rồi màu tím chắn vào khe hẹp của nguồn sáng, dịch màn để hứng vệt sáng. Ánh sáng qua kính lọc có bị tách thành nhiều màu không? So sánh góc lệch của tia đỏ và tia tím.',
           en: 'Use the equipment of Experiment 1. Place the red and then the violet filter at the slit and move the screen to catch the spot. Does light through a filter split into colours? Compare the deviation of the red and violet rays.' },
@@ -115,7 +116,8 @@
         { t: 'ask', style: 'num', items: [
           B('Biểu diễn các tia sáng tới mắt đối với vật mà ta thấy có màu trắng (Hình 7.9). (Gợi ý: vật trắng phản xạ cả bảy màu.)', 'Draw the rays reaching the eye from an object that looks white (Figure 7.9). (Hint: a white object reflects all seven colours.)'),
           B('Giải thích vì sao ta thấy cánh hoa hướng dương màu vàng, lá màu xanh và nhuỵ màu nâu (Hình 7.10). Thử trên mô phỏng bằng các ánh sáng màu khác nhau.', 'Explain why a sunflower’s petals look yellow, the leaves green and the centre brown (Figure 7.10). Try different coloured lights in the simulation.')
-        ] }
+        ] },
+        { t: 'mohinh', sgk: 'khtn9-bai7', trang: 38, href: 'mo-phong/bai-7/?canh=hoa&trang=38#bai-7', vi: 'Mô hình 3D: Màu của hoa', en: '3D model: The Colour of a Flower', note: 'Bản nháp · chỉ tải khi em bấm mở' }
       ] },
       { number: 39, blocks: [
         P('Người ta có thể tạo ánh sáng đơn sắc bằng cách chiếu ánh sáng trắng qua một **tấm lọc màu** (kính màu hay giấy bóng kính màu). Tấm lọc màu nào thì hấp thụ ít ánh sáng màu đó nhưng hấp thụ mạnh các màu khác (Hình 7.11).', 'Monochromatic light can be made by passing white light through a **colour {filter|filter}** (coloured glass or cellophane). A filter of a given colour absorbs little light of that colour but absorbs the other colours strongly (Figure 7.11).'),
@@ -136,6 +138,7 @@
         P('Sau cơn mưa có nắng, các giọt nước nhỏ li ti còn lơ lửng trong khí quyển. Tia sáng Mặt Trời trong giọt nước bị khúc xạ, phản xạ toàn phần và tán sắc; ánh sáng mỗi màu tạo với phương tia tới của Mặt Trời một góc gần như không đổi nên mắt ta nhận được ánh sáng theo hình cung. Khi nhìn cầu vồng, Mặt Trời ở sau lưng ta, hướng nhìn hợp với phương tia sáng Mặt Trời một góc từ $40°$ đến $42°$ (Hình 7.13).',
           'After a sunny shower tiny drops still hang in the air. Inside a drop the Sun’s rays are refracted, totally reflected and dispersed; light of each colour leaves at a nearly constant angle to the incoming sunlight, so the eye receives it along an arc. Looking at a {rainbow|rainbow} the Sun is behind you and your line of sight makes an angle of $40°$ to $42°$ with the Sun’s rays (Figure 7.13).'),
         FIG('khtn7h', '7.13', 'Đường truyền của tia sáng qua giọt nước khi có cầu vồng', 'The path of a ray through a raindrop when a rainbow forms', true),
+        { t: 'mohinh', sgk: 'khtn9-bai7', trang: 39, href: 'mo-phong/bai-7/?muc=3&trang=39#bai-7', vi: 'Mô hình 3D: Bên trong giọt mưa', en: '3D model: Inside a Raindrop', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'quiz', title: { vi: 'Tự kiểm tra', en: 'Self-check' }, items: [
           Q('q1', 'Các màu của quang phổ ánh sáng trắng theo thứ tự từ đỏ là:', 'The colours of the white-light spectrum from red are:', [['Đỏ, da cam, vàng, lục, lam, chàm, tím', 'Red, orange, yellow, green, blue, indigo, violet'], ['Đỏ, vàng, da cam, lục, lam, tím, chàm', 'Red, yellow, orange, green, blue, violet, indigo'], ['Tím, chàm, lam, lục, vàng, da cam, đỏ', 'Violet, indigo, blue, green, yellow, orange, red (reading from red)'], ['Đỏ, lục, lam, vàng, da cam, chàm, tím', 'Red, green, blue, yellow, orange, indigo, violet']], 0, 'Thứ tự đúng: đỏ, da cam, vàng, lục, lam, chàm, tím.', 'The right order: red, orange, yellow, green, blue, indigo, violet.'),
           Q('q2', 'Tia ló ra khỏi lăng kính đặt trong không khí lệch về phía:', 'The ray leaving a prism in air is deviated toward the:', [['Đáy', 'Base'], ['Cạnh', 'Edge'], ['Không lệch', 'Nowhere (no deviation)'], ['Phía tia tới', 'Side of the incident ray']], 0, 'Tia ló luôn lệch về phía đáy của lăng kính.', 'The emergent ray is always deviated toward the base.'),

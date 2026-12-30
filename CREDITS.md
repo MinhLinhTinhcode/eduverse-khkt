@@ -148,3 +148,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 ## Mô hình 3D số 25, 26, 27, 29, 30 (bản 2.28) — bản nháp
 
 `mo-phong/bai-22-23/`, `bai-28/`, `bai-5/`, `bai-51/`, `bai-02/` dựng từ tệp HTML do giáo viên hướng dẫn gửi (theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Trò "Nghe và tìm" do AI Claude thêm. Hình dựng bằng mã, không dùng hình SGK. three.js r170 (MIT); tiếng Anh Kokoro-82M giọng bf_emma (Apache 2.0); tiếng Việt Supertonic 3 (OpenRAIL-M), giọng máy.
+
+## Mô hình 3D số 12, 13, 14, 27 (bản làm lại) và 31 đến 40 (bản 2.29) — bản nháp
+
+`mo-phong/bai-7/`, `bai-32/`, `bai-35/`, `bai-5/`, `bai-29/`, `bai-33/`, `bai-4/`, `bai-44/`, `bai-41/`, `bai-45/`, `bai-50/`, `bai-15/`, `bai-47/`, `bai-1/` tách từ tệp HTML do giáo viên hướng dẫn gửi (theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Trò "Nghe và tìm" do AI Claude thêm. Hình dựng bằng mã, không dùng hình SGK. three.js r170 (MIT); tiếng Anh Kokoro-82M giọng bf_emma (Apache 2.0); tiếng Việt Supertonic 3 (OpenRAIL-M), giọng máy; phông Nunito (SIL OFL 1.1).

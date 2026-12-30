@@ -476,3 +476,529 @@ Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần 
 | ☐ | `bai-02/q21` | Câu tiếp theo. Tốc độ gấp đôi thì động năng gấp mấy lần? |
 | ☐ | `bai-02/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
 | ☐ | `bai-02/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+
+## Bản 2.29: 14 mô hình (giọng có sẵn trong tệp của giáo viên)
+
+| Đã nghe | Tệp | Câu |
+|---|---|---|
+| ☐ | `bai-7/i1` | Chào em! Mình là một giọt mưa, vừa rơi xuống từ đám mây. |
+| ☐ | `bai-7/i2` | Ánh nắng chiếu vào chúng mình trông có vẻ màu trắng. |
+| ☐ | `bai-7/i3` | Vậy các màu của cầu vồng từ đâu mà có nhỉ? Em cùng tìm nhé. |
+| ☐ | `bai-7/pred` | Sau cơn mưa, cầu vồng hiện ra với nhiều màu. Theo em, các màu đó từ đâu mà có? |
+| ☐ | `bai-7/o0` | Trong phòng tối, đèn chiếu một chùm sáng trắng hẹp. Ta đưa lăng kính vào, em nhìn vệt sáng trên màn. |
+| ☐ | `bai-7/o1` | Nhìn gần dải màu nhé. Em so xem tia màu nào lệch nhiều, tia màu nào lệch ít. |
+| ☐ | `bai-7/o2` | Ta đặt tấm lọc màu đỏ, rồi tấm lọc màu tím trước đèn. Em nhìn xem ánh sáng một màu có bị tách ra không. |
+| ☐ | `bai-7/o3` | Bây giờ ta bay vào một giọt mưa. Em theo dõi đường đi của tia nắng trong giọt nước. |
+| ☐ | `bai-7/o4` | Rất nhiều giọt mưa cùng tách ánh nắng thành các màu. Em nhìn bóng của người cầm ô, để đoán Mặt Trời ở đâu. |
+| ☐ | `bai-7/sum` | Ánh sáng trắng gồm nhiều ánh sáng màu. Lăng kính tách chúng thành dải màu từ đỏ đến tím. Giọt mưa cũng tách màu như thế, tạo nên cầu vồng. |
+| ☐ | `bai-7/fin` | Ánh sáng trắng gồm nhiều màu. Giọt mưa hoạt động như một lăng kính, và tạo nên cầu vồng. |
+| ☐ | `bai-7/nv0` | Chạm đủ năm chấm sáng, để biết tên từng dụng cụ. |
+| ☐ | `bai-7/nv1` | Cầm lăng kính, đặt vào giữa chùm sáng trắng, để tạo dải bảy màu. |
+| ☐ | `bai-7/nv2` | Kéo tấm lọc đỏ, rồi tấm lọc tím vào trước đèn, xem tia nào lệch nhiều hơn. |
+| ☐ | `bai-7/g0` | Lăng kính tách chùm sáng trắng thành dải màu từ đỏ đến tím. Đó là hiện tượng tán sắc ánh sáng. |
+| ☐ | `bai-7/g1` | Đỏ, da cam, vàng, lục, lam, chàm, tím. Tia đỏ lệch ít nhất, tia tím lệch nhiều nhất. |
+| ☐ | `bai-7/g2` | Ánh sáng chỉ có một màu gọi là ánh sáng đơn sắc. Nó bị lệch, nhưng không tách thành nhiều màu. |
+| ☐ | `bai-7/g3` | Tia nắng khúc xạ khi vào giọt nước, phản xạ ở mặt sau, rồi khúc xạ lần nữa khi ra. Các màu tách xa nhau. |
+| ☐ | `bai-7/g4` | Mặt Trời ở sau lưng người nhìn. Mắt nhận các tia màu theo góc từ bốn mươi đến bốn mươi hai độ, nên cầu vồng có hình cung. |
+| ☐ | `bai-7/g5` | Cầu vồng có màu đỏ ở ngoài, màu tím ở trong. Lần sau gặp cầu vồng, em nhớ nhìn thử nhé. |
+| ☐ | `bai-7/ob` | Vì sao cánh hoa có màu vàng? Vì nó phản xạ ánh sáng vàng vào mắt ta. Em kéo tấm lọc màu vào đèn, xem bông hoa đổi khác thế nào. |
+| ☐ | `bai-7/bn` | Đây là chiếc đĩa có bảy màu. Em vuốt thật nhanh để đĩa quay, xem bảy màu hoà thành màu gì. |
+| ☐ | `bai-7/y00` | Trên màn hiện một dải nhiều màu, từ đỏ đến tím. |
+| ☐ | `bai-7/y10` | Tia tím ở gần phía đáy lăng kính nhất, nên lệch nhiều nhất. |
+| ☐ | `bai-7/y20` | Trên màn chỉ có một vệt đỏ, nên ánh sáng đỏ không bị tách. |
+| ☐ | `bai-7/y30` | Tia sáng đi từ không khí vào nước thì bị khúc xạ, tức là đổi hướng. |
+| ☐ | `bai-7/y31` | Cả hai đều làm ánh sáng trắng tách thành nhiều màu. |
+| ☐ | `bai-7/y40` | Bóng người ngả về phía cầu vồng, nên Mặt Trời ở sau lưng. |
+| ☐ | `bai-7/h00` | Em nhìn vệt sáng trên màn khi có lăng kính. |
+| ☐ | `bai-7/h10` | Em tìm tia màu nằm thấp nhất trên màn. |
+| ☐ | `bai-7/h20` | Em nhìn vệt sáng trên màn khi có tấm lọc đỏ. |
+| ☐ | `bai-7/h30` | Em nhìn chỗ tia sáng chạm vào mặt giọt nước. |
+| ☐ | `bai-7/h31` | Em nhớ lại thí nghiệm ở phần đầu. |
+| ☐ | `bai-7/h40` | Em nhìn xem bóng người ngả về phía nào. |
+| ☐ | `bai-7/q31` | Câu tiếp theo. Giọt nước tách màu giống dụng cụ nào? |
+| ☐ | `bai-7/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-7/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-32/i1` | Chào em! Mình là một giọt mủ, sống trong vỏ cây cao su. |
+| ☐ | `bai-32/i2` | Khi người ta cạo vỏ cây, mình chảy chậm rãi vào chiếc bát này. |
+| ☐ | `bai-32/i3` | Rồi có ngày, mình trở thành lốp xe. Vừa bền, vừa đàn hồi. Vì sao nhỉ? |
+| ☐ | `bai-32/pred` | Lốp xe lăn hàng nghìn ki lô mét mà vẫn bền, vẫn đàn hồi. Theo em, vì sao? |
+| ☐ | `bai-32/o0` | Con dao cạo một đường mỏng trên vỏ cây. Em nhìn xem mủ trắng chảy từ đâu ra. |
+| ☐ | `bai-32/o1` | Bây giờ ta nhìn vào bên trong giọt mủ. Em theo dõi các viên bi nhỏ, xem chúng làm gì với nhau. |
+| ☐ | `bai-32/o2` | Người ta đun nóng cao su với lưu huỳnh. Em nhìn các viên bi màu vàng, xem chúng nằm ở đâu. |
+| ☐ | `bai-32/o3` | Hai dải cao su cùng bị kéo dài, rồi được thả ra. Em so sánh xem dải nào trở về như cũ. |
+| ☐ | `bai-32/o4` | Lốp xe lăn qua hòn đá, dưới trời mưa. Em nhìn chỗ lốp chạm hòn đá, và nhìn các giọt nước. |
+| ☐ | `bai-32/sum` | Các mắt xích nối với nhau thành mạch rất dài, gọi là polymer. Lưu huỳnh tạo cầu nối giữa các mạch, thành mạng không gian. Nhờ vậy, cao su bền và đàn hồi tốt. |
+| ☐ | `bai-32/fin` | Các đơn vị nhỏ nối thành mạch dài. Lưu huỳnh nối các mạch lại, thành một mạng bền chắc. |
+| ☐ | `bai-32/nv0` | Chạm đủ năm chấm sáng, để biết tên từng vật trong rừng cao su. |
+| ☐ | `bai-32/nv1` | Cầm con dao, kéo dọc theo đường cạo, để mủ chảy vào bát. |
+| ☐ | `bai-32/nv2` | Kéo từng dải cao su xuống rồi thả tay, xem dải nào trở về như cũ. |
+| ☐ | `bai-32/g0` | Cao su thiên nhiên được lấy từ mủ cây cao su. Mủ chảy ra từ vỏ cây, theo đường cạo xuống bát. |
+| ☐ | `bai-32/g1` | Các phân tử nhỏ gọi là mô nô me. Chúng nối với nhau thành mạch rất dài, gọi là pô li me. Mỗi đơn vị trong mạch là một mắt xích. |
+| ☐ | `bai-32/g2` | Khi đun nóng, lưu huỳnh tạo cầu nối giữa các mạch. Các mạch nối thành mạng không gian. Đó là cao su lưu hoá. |
+| ☐ | `bai-32/g3` | Dải chưa lưu hoá: các mạch trượt đi, nên không trở về hẳn. Dải đã lưu hoá có cầu nối giữ lại, nên trở về hình dạng ban đầu. |
+| ☐ | `bai-32/g4` | Lốp xe bị ép lõm khi qua hòn đá, rồi trở lại như cũ. Cao su còn chịu mài mòn, và không thấm nước. |
+| ☐ | `bai-32/g5` | Từ giọt mủ trắng, thành chiếc lốp bền chắc. Lốp cũ rất lâu phân huỷ, nên ta cần thu gom để tái chế nhé. |
+| ☐ | `bai-32/ob` | Pô li me có ba loại mạch. Em kéo từng vật vào đúng loại mạch của nó nhé. |
+| ☐ | `bai-32/bn` | Cao su cũng có thể bị hỏng. Em kéo vòng cao su tới từng chỗ, xem điều gì xảy ra. |
+| ☐ | `bai-32/y00` | Mủ chảy ra từ đường cạo trên vỏ cây. |
+| ☐ | `bai-32/y10` | Các viên bi nối đuôi nhau thành những mạch rất dài. |
+| ☐ | `bai-32/y20` | Các viên bi vàng nằm giữa hai mạch, giữ chúng lại thành mạng. |
+| ☐ | `bai-32/y30` | Dải đã lưu hoá co lại ngay, còn dải kia vẫn bị dài ra. |
+| ☐ | `bai-32/y31` | Bị kéo thì biến dạng, thả ra thì trở lại, đó là tính đàn hồi. |
+| ☐ | `bai-32/y40` | Các giọt nước chỉ trượt trên mặt lốp, không thấm vào. |
+| ☐ | `bai-32/h00` | Em nhìn chỗ con dao vừa đi qua. |
+| ☐ | `bai-32/h10` | Em đếm thử xem các viên bi còn đứng rời nhau không. |
+| ☐ | `bai-32/h20` | Em nhìn vị trí của các viên bi vàng. |
+| ☐ | `bai-32/h30` | Em so độ dài của hai dải với vạch ban đầu. |
+| ☐ | `bai-32/h31` | Em nhớ lại: thả tay ra thì dải cao su co lại. |
+| ☐ | `bai-32/h40` | Em nhìn các giọt nước trên mặt lốp. |
+| ☐ | `bai-32/q31` | Câu tiếp theo. Tính chất đó gọi là gì? |
+| ☐ | `bai-32/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-32/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-35/i1` | Chào em! Mình là một nguyên tử carbon, màu vàng cho em dễ nhìn. |
+| ☐ | `bai-35/i2` | Trước đây, mình ngủ trong than đá, rất sâu dưới lòng đất. |
+| ☐ | `bai-35/i3` | Rồi ngọn lửa giải thoát cho mình. Mình sẽ đi đâu tiếp nhỉ? Em đi cùng nhé. |
+| ☐ | `bai-35/pred` | Than đá chứa rất nhiều carbon. Theo em, khi đốt than, carbon đi đâu? |
+| ☐ | `bai-35/o0` | Nguyên tử carbon màu vàng đang bay trong không khí. Em nhìn xem nó nối với những nguyên tử nào. |
+| ☐ | `bai-35/o1` | Phân tử khí bay tới lá cây. Em nhìn xem nó đi vào đâu, và lá thải ra khí gì. |
+| ☐ | `bai-35/o2` | Con sâu đang ăn lá. Em theo dõi chấm vàng, xem nó đi vào đâu, rồi đi ra đâu. |
+| ☐ | `bai-35/o3` | Lần này, cây rừng đổ xuống và bị đất vùi lên. Em nhìn xem thân cây biến đổi thế nào. |
+| ☐ | `bai-35/o4` | Than được đào lên và đốt cháy. Em nhìn xem có gì bay lên từ ngọn lửa. |
+| ☐ | `bai-35/sum` | Cây xanh hấp thụ khí carbon dioxide khi quang hợp. Hô hấp và đốt cháy trả khí này lại cho không khí. Cứ thế, carbon đi thành một chu trình khép kín. |
+| ☐ | `bai-35/fin` | Cây lấy khí carbon dioxide. Sinh vật và ngọn lửa trả nó lại cho không khí. Carbon chuyển động theo một chu trình. |
+| ☐ | `bai-35/nv0` | Chạm đủ năm chấm sáng, để biết tên từng vật. |
+| ☐ | `bai-35/nv1` | Cầm phân tử khí carbon dioxide, kéo vào lá cây. Em kéo đủ ba phân tử nhé. |
+| ☐ | `bai-35/nv2` | Kéo hai cục than vào lửa, xem carbon bay đi đâu. |
+| ☐ | `bai-35/g0` | Trong không khí, carbon nằm trong khí carbon dioxide. Mỗi phân tử có một nguyên tử carbon và hai nguyên tử oxygen. |
+| ☐ | `bai-35/g1` | Lá cây hấp thụ khí carbon dioxide để quang hợp. Carbon trở thành một phần của chất hữu cơ, còn khí oxygen bay ra. |
+| ☐ | `bai-35/g2` | Con sâu ăn lá, nên carbon đi vào cơ thể sâu. Khi sâu hô hấp, carbon lại ra không khí, trong khí carbon dioxide. |
+| ☐ | `bai-35/g3` | Cây bị vùi lấp dưới nhiều lớp đất đá. Sau hàng trăm triệu năm, chúng biến thành than đá, một loại nhiên liệu hoá thạch. |
+| ☐ | `bai-35/g4` | Khi đốt than, carbon kết hợp với oxygen, thành khí carbon dioxide, rồi trở lại không khí. |
+| ☐ | `bai-35/g5` | Đốt nhiều nhiên liệu hoá thạch làm khí này tăng lên, Trái Đất nóng dần. Ta cùng tiết kiệm năng lượng và trồng thêm cây nhé. |
+| ☐ | `bai-35/ob` | Khí carbon dioxide còn hoà tan vào nước biển. Em kéo từng phân tử xuống biển, xem điều gì xảy ra. |
+| ☐ | `bai-35/bn` | Khí carbon dioxide tăng thì Trái Đất ấm lên. Em kéo núm đỏ sang phải, nhìn nhiệt kế, núi băng và mực nước. |
+| ☐ | `bai-35/y00` | Nguyên tử carbon nối với hai nguyên tử oxygen, đó là khí carbon dioxide. |
+| ☐ | `bai-35/y10` | Lá dùng khí carbon dioxide và ánh sáng để tạo ra chất hữu cơ. |
+| ☐ | `bai-35/y20` | Chấm vàng nằm trong miếng lá mà sâu vừa ăn. |
+| ☐ | `bai-35/y21` | Hô hấp thải ra khí carbon dioxide. |
+| ☐ | `bai-35/y30` | Thân cây bị ép chặt, đen dần, rồi thành than đá. |
+| ☐ | `bai-35/y40` | Các phân tử khí carbon dioxide bay lên từ ngọn lửa. |
+| ☐ | `bai-35/h00` | Em đếm các viên bi đỏ nối với viên bi vàng. |
+| ☐ | `bai-35/h10` | Em nhớ lại: quá trình này cần ánh sáng mặt trời. |
+| ☐ | `bai-35/h20` | Em nhìn chấm vàng khi con sâu cắn miếng lá. |
+| ☐ | `bai-35/h21` | Em nhớ lại: quá trình nào lấy oxygen và thải ra carbon dioxide? |
+| ☐ | `bai-35/h30` | Em nhìn màu của thân cây ở lớp dưới cùng. |
+| ☐ | `bai-35/h40` | Em nhìn các phân tử bay lên phía trên ngọn lửa. |
+| ☐ | `bai-35/q21` | Câu tiếp theo. Sâu trả carbon ra không khí nhờ quá trình nào? |
+| ☐ | `bai-35/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-35/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-5/i1` | Chào em! Mình là Đồng Xu. |
+| ☐ | `bai-5/i2` | Mình đang trốn dưới đáy chiếc cốc này. |
+| ☐ | `bai-5/i3` | Từ chỗ kia nhìn xuống, có thấy mình không nhỉ? |
+| ☐ | `bai-5/pred` | Mắt đang không nhìn thấy đồng xu. Nếu giữ nguyên mắt và cốc, rồi rót nước vào, theo em, có nhìn thấy đồng xu không? |
+| ☐ | `bai-5/o0` | Tia sáng từ đồng xu đi thẳng lên. Em nhìn xem tia sáng có tới được mắt không. |
+| ☐ | `bai-5/o1` | Giờ ta rót nước từ từ. Em nhìn tia sáng ở chỗ mặt nước. |
+| ☐ | `bai-5/o2` | Ta chiếu tia sáng từ không khí vào khối thuỷ tinh. Em so sánh góc tới với góc khúc xạ. |
+| ☐ | `bai-5/o3` | Ta tăng dần góc tới. Em nhìn góc khúc xạ và tỉ số ở góc màn hình. |
+| ☐ | `bai-5/o4` | Mắt cứ nhìn theo đường thẳng. Em nhìn đường nét đứt xem mắt thấy đồng xu ở đâu. |
+| ☐ | `bai-5/sum` | Khi truyền từ môi trường trong suốt này sang môi trường trong suốt khác, tia sáng bị gãy khúc tại mặt phân cách. Đó là hiện tượng khúc xạ ánh sáng. |
+| ☐ | `bai-5/fin` | Tia sáng bị gãy khúc khi truyền từ nước ra không khí, nên ta thấy đồng xu ở cao hơn vị trí thật. |
+| ☐ | `bai-5/nv0` | Cầm bình nước, kéo tới miệng cốc rồi rót, tới khi mắt nhìn thấy đồng xu. |
+| ☐ | `bai-5/nv1` | Cầm đèn chiếu, xoay tới góc sáu mươi độ. |
+| ☐ | `bai-5/nv2` | Cầm con mắt, kéo xuống thấp dần, tới khi không còn thấy đồng xu. |
+| ☐ | `bai-5/g0` | Cốc chưa có nước. Thành cốc che mất đồng xu, nên mắt không nhìn thấy. |
+| ☐ | `bai-5/g1` | Có nước, tia sáng gãy khúc ở mặt nước, rồi đi tới mắt. Mắt nhìn thấy đồng xu. |
+| ☐ | `bai-5/g2` | Khi truyền từ không khí vào thuỷ tinh, góc khúc xạ nhỏ hơn góc tới. |
+| ☐ | `bai-5/g3` | Góc tới tăng thì góc khúc xạ cũng tăng, nhưng tỉ số giữa sin góc tới và sin góc khúc xạ luôn không đổi. |
+| ☐ | `bai-5/g4` | Mắt thấy đồng xu ở vị trí cao hơn, vì tia sáng đã đổi hướng tại mặt nước. |
+| ☐ | `bai-5/g5` | Đồng xu vẫn nằm yên, chỉ có tia sáng đổi hướng thôi. |
+| ☐ | `bai-5/ob` | Chiếc ống hút vẫn thẳng. Ta thấy nó như bị gãy tại mặt nước, vì tia sáng từ phần chìm trong nước bị khúc xạ. |
+| ☐ | `bai-5/bn` | Đây là điều con mắt nhìn thấy. Lúc đầu, miệng cốc che mất đồng xu. Rót nước vào, đồng xu hiện ra. |
+| ☐ | `bai-5/y00` | Thành cốc chắn mất tia sáng từ đồng xu. |
+| ☐ | `bai-5/y10` | Tia sáng đổi hướng nên tới được mắt. |
+| ☐ | `bai-5/y11` | Mặt nước là mặt phân cách giữa nước và không khí. |
+| ☐ | `bai-5/y20` | Góc tới bốn mươi độ, góc khúc xạ chỉ hai mươi lăm độ. |
+| ☐ | `bai-5/y30` | Hai góc cùng tăng, nhưng góc khúc xạ tăng chậm hơn. |
+| ☐ | `bai-5/y31` | Với không khí và thuỷ tinh này, tỉ số luôn khoảng một phẩy năm. |
+| ☐ | `bai-5/y40` | Vị trí nhìn thấy đồng xu nằm phía trên đồng xu thật. |
+| ☐ | `bai-5/h00` | Em nhìn tia sáng màu đỏ: nó đi qua phía trên con mắt. |
+| ☐ | `bai-5/h10` | Em nhìn vào ô tròn: có thấy đồng xu không? |
+| ☐ | `bai-5/h11` | Em tìm chỗ tia sáng đổi hướng. |
+| ☐ | `bai-5/h20` | Em đọc hai số đo góc trên vòng tròn. |
+| ☐ | `bai-5/h30` | Em so góc khúc xạ lúc đầu và lúc sau. |
+| ☐ | `bai-5/h31` | Em nhìn số ở góc màn hình: nó có đổi nhiều không? |
+| ☐ | `bai-5/h40` | Em nhìn đồng xu mờ: nó ở trên hay ở dưới đồng xu thật? |
+| ☐ | `bai-5/q11` | Câu tiếp theo. Tia sáng gãy khúc ở chỗ nào? |
+| ☐ | `bai-5/q31` | Câu tiếp theo. Tỉ số giữa sin góc tới và sin góc khúc xạ thế nào? |
+| ☐ | `bai-5/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-5/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-29/i1` | Chào em! Chúng mình là nho chín. Trong chúng mình có nhiều đường glucose. |
+| ☐ | `bai-29/i2` | Ống thuỷ tinh này trong suốt, em nhìn xuyên qua được. |
+| ☐ | `bai-29/i3` | Đường mà làm ra gương được ư? Em cùng chúng mình thử nhé. |
+| ☐ | `bai-29/pred` | Ta cho glucose vào dung dịch silver nitrate trong ammonia, rồi đặt ống vào nước nóng. Theo em, ta sẽ thấy gì trong ống nghiệm? |
+| ☐ | `bai-29/o0` | Trong ống có dung dịch silver nitrate. Ta nhỏ từ từ dung dịch ammonia, và lắc đều. Em nhìn kết tủa trong ống. |
+| ☐ | `bai-29/o1` | Ta cho thêm dung dịch glucose, rồi lắc đều. Em nhìn thành ống nghiệm. |
+| ☐ | `bai-29/o2` | Ta đặt ống vào cốc nước nóng, khoảng bảy mươi đến tám mươi độ, để yên khoảng năm phút. Em nhìn kĩ thành ống. |
+| ☐ | `bai-29/o3` | Ta phóng thật to để nhìn các phân tử. Em đếm xem có mấy nguyên tử bạc bám vào thành ống. |
+| ☐ | `bai-29/o4` | Ống bên trái có glucose, ống bên phải có saccharose. Ta làm giống hệt nhau. Em so sánh hai ống. |
+| ☐ | `bai-29/sum` | Glucose có phản ứng với silver nitrate trong dung dịch ammonia, tạo ra bạc kim loại. Đó là phản ứng tráng bạc. Saccharose không có phản ứng này. |
+| ☐ | `bai-29/fin` | Glucose phản ứng với silver nitrate trong dung dịch ammonia, tạo thành lớp bạc sáng như gương. |
+| ☐ | `bai-29/nv0` | Cầm ống nhỏ giọt ammonia, giữ trên miệng ống nghiệm, tới khi kết tủa tan hết. |
+| ☐ | `bai-29/nv1` | Nhỏ glucose vào, rồi cầm ống nghiệm thả vào cốc nước nóng, chờ lớp bạc hiện ra. |
+| ☐ | `bai-29/nv2` | Cầm phân tử nước, kéo vào chỗ nối của saccharose. |
+| ☐ | `bai-29/g0` | Lúc đầu có kết tủa. Nhỏ thêm ammonia và lắc đều, thì kết tủa tan hoàn toàn. |
+| ☐ | `bai-29/g1` | Glucose đã vào ống, nhưng thành ống vẫn trong suốt. |
+| ☐ | `bai-29/g2` | Trong nước nóng, bạc kim loại sinh ra, bám vào thành ống, sáng như gương. |
+| ☐ | `bai-29/g3` | Một phân tử glucose nhận thêm một nguyên tử oxygen, và có hai nguyên tử bạc tách ra. |
+| ☐ | `bai-29/g4` | Ống có glucose thì sáng như gương. Ống có saccharose thì không có gì thay đổi. |
+| ☐ | `bai-29/g5` | Nhờ phản ứng này, người ta tráng bạc lên kính để làm gương soi. |
+| ☐ | `bai-29/ob` | Người ta dùng phản ứng này để tráng bạc lên kính. Em cầm vòi phun, kéo sang phải, rồi nhìn chùm nho trong gương. |
+| ☐ | `bai-29/bn` | Saccharose gồm hai phần nối với nhau. Em kéo phân tử nước vào chỗ nối, xem điều gì xảy ra. |
+| ☐ | `bai-29/y00` | Kết tủa tan hết, dung dịch lại trong suốt. |
+| ☐ | `bai-29/y10` | Cần đặt vào nước nóng thì mới thấy lớp bạc. |
+| ☐ | `bai-29/y20` | Đó là bạc kim loại, bám vào thành ống. |
+| ☐ | `bai-29/y21` | Có chất mới sinh ra là bạc, nên đã có phản ứng hoá học. |
+| ☐ | `bai-29/y30` | Hai nguyên tử bạc cùng bám vào thành ống. |
+| ☐ | `bai-29/y40` | Saccharose không có phản ứng tráng bạc. |
+| ☐ | `bai-29/h00` | Em nhìn xem dung dịch đục hay trong ở cuối cùng. |
+| ☐ | `bai-29/h10` | Em nhìn thành ống: còn nhìn xuyên qua được không? |
+| ☐ | `bai-29/h20` | Em nhìn ánh sáng phản chiếu trên thành ống. |
+| ☐ | `bai-29/h21` | Em nghĩ xem: lúc đầu trong ống có bạc kim loại chưa? |
+| ☐ | `bai-29/h30` | Em đếm các viên màu bạc vừa bay sang thành ống. |
+| ☐ | `bai-29/h40` | Em tìm ống nghiệm vẫn còn trong suốt. |
+| ☐ | `bai-29/q21` | Câu tiếp theo. Có phản ứng hoá học xảy ra không? |
+| ☐ | `bai-29/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-29/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-33/i1` | Chúng ta đang đứng trên lớp vỏ của Trái Đất. |
+| ☐ | `bai-33/i2` | Dưới chân em có rất nhiều loại đất, đá. |
+| ☐ | `bai-33/i3` | Dưới đó có kho báu gì nhỉ? Em cùng khoan xuống xem nhé. |
+| ☐ | `bai-33/pred` | Đất, đá trong vỏ Trái Đất được tạo nên từ nhiều nguyên tố hoá học. Theo em, nguyên tố nào có nhiều nhất? |
+| ☐ | `bai-33/o0` | Vỏ Trái Đất là phần cứng ở ngoài cùng của Trái Đất. Ta khoan xuống từ từ. Em nhìn từng lớp đất, đá. |
+| ☐ | `bai-33/o1` | Mỗi cột đá cao theo phần trăm khối lượng của một nguyên tố. Em so sánh hai cột cao nhất. |
+| ☐ | `bai-33/o2` | Đây là bốn loại đá: thạch anh, dolomite, đá hoa cương, và đá cẩm thạch. Em đọc thành phần của từng loại. |
+| ☐ | `bai-33/o3` | Ta xếp các loại đá vào ba khay, theo loại chất có trong đá. Em nhìn xem thạch anh nằm ở khay nào. |
+| ☐ | `bai-33/o4` | Con người lấy từ vỏ Trái Đất nhiên liệu, nguyên liệu, và vật liệu. Em nhìn quả đồi quặng sau nhiều năm khai thác. |
+| ☐ | `bai-33/sum` | Các nguyên tố nhiều nhất trong vỏ Trái Đất là oxygen và silicon. Đất, đá chứa chủ yếu các oxide và muối. Tài nguyên không vô tận, nên ta cần tiết kiệm và tái chế. |
+| ☐ | `bai-33/fin` | Vỏ Trái Đất giàu oxygen và silicon. Nhưng tài nguyên trong đó có thể cạn kiệt, nên chúng ta phải tái chế. |
+| ☐ | `bai-33/nv0` | Kéo mũi khoan xuống sâu, dừng lại đúng ở lớp than. |
+| ☐ | `bai-33/nv1` | Cầm từng viên đá, xếp vào đúng khay của nó. |
+| ☐ | `bai-33/nv2` | Cầm từng món phế liệu, thả vào thùng tái chế. |
+| ☐ | `bai-33/g0` | Dưới lớp đất có cát trắng, đá vôi, than, dầu mỏ và khí thiên nhiên, rồi tới đá hoa cương. Đó đều là tài nguyên. |
+| ☐ | `bai-33/g1` | Oxygen nhiều nhất, thứ hai là silicon. Hai nguyên tố này cộng lại chiếm gần ba phần tư khối lượng vỏ Trái Đất. |
+| ☐ | `bai-33/g2` | Bốn loại đá này được tạo thành từ các nguyên tố như silicon, oxygen, calcium, magnesium và carbon. |
+| ☐ | `bai-33/g3` | Thạch anh là oxide. Đá hoa cương chứa muối silicate. Dolomite và đá cẩm thạch chứa muối carbonate. |
+| ☐ | `bai-33/g4` | Sau nhiều năm khai thác, mỏ cạn kiệt dần, còn bãi phế thải thì lớn lên, gây ô nhiễm môi trường. |
+| ☐ | `bai-33/g5` | Vì vậy, chúng ta cần tiết kiệm, bảo vệ tài nguyên, và dùng vật liệu tái chế. |
+| ☐ | `bai-33/ob` | Mỗi món phế liệu được tái chế, là mỏ đỡ bị đào thêm một chút. Em cầm từng món, thả vào thùng tái chế nhé. |
+| ☐ | `bai-33/bn` | Cả chiếc bánh là khối lượng của vỏ Trái Đất. Em cầm một miếng, kéo ra ngoài để xem đó là nguyên tố nào. |
+| ☐ | `bai-33/y00` | Vỏ Trái Đất là lớp đất, đá cứng ở ngoài cùng. |
+| ☐ | `bai-33/y10` | Silicon chiếm hai mươi tám phẩy hai phần trăm, đứng thứ hai. |
+| ☐ | `bai-33/y11` | Hai nguyên tố cộng lại là bảy mươi tư phẩy ba phần trăm. |
+| ☐ | `bai-33/y20` | Đá hoa cương chứa muối silicate của nhôm, natri, kali, calcium. |
+| ☐ | `bai-33/y30` | Thạch anh gồm silicon và oxygen, nên là oxide. |
+| ☐ | `bai-33/y40` | Mỏ hình thành rất lâu, nên khai thác mãi sẽ cạn kiệt. |
+| ☐ | `bai-33/h00` | Em nhìn xem ta đang đứng trên phần nào. |
+| ☐ | `bai-33/h10` | Em tìm cột đá cao thứ hai. |
+| ☐ | `bai-33/h11` | Em cộng bốn mươi sáu với hai mươi tám. |
+| ☐ | `bai-33/h20` | Em đọc nhãn đặt dưới viên đá có nhiều đốm. |
+| ☐ | `bai-33/h30` | Em đọc công thức: chỉ có silicon và oxygen. |
+| ☐ | `bai-33/h40` | Em so quả đồi lúc đầu với lúc sau. |
+| ☐ | `bai-33/q11` | Câu tiếp theo. Oxygen và silicon cộng lại chiếm bao nhiêu? |
+| ☐ | `bai-33/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-33/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-4/i1` | Chào em! Chúng mình là gạch đỏ, đang nằm dưới đất chờ xây nhà. |
+| ☐ | `bai-4/i2` | Sợi dây vắt qua ròng rọc sẽ kéo chúng mình lên cao. |
+| ☐ | `bai-4/i3` | Kéo nhanh hay kéo chậm, lần nào có công suất lớn hơn? Em cùng thử nhé. |
+| ☐ | `bai-4/pred` | Cùng kéo một chồng gạch lên cao hai mét, một lần kéo nhanh, một lần kéo chậm. Theo em, lần nào có công suất lớn hơn? |
+| ☐ | `bai-4/o0` | Ta kéo dây, chồng gạch đi lên theo hướng của lực. Em nhìn lực, quãng đường, và công trên bảng. |
+| ☐ | `bai-4/o1` | Bây giờ ta giữ yên chồng gạch ở trên cao. Em nhìn xem công có tăng thêm không. |
+| ☐ | `bai-4/o2` | Lần này, chồng gạch nặng gấp đôi, cũng kéo lên hai mét. Em so sánh hai đường trên đồ thị. |
+| ☐ | `bai-4/o3` | Vẫn chồng gạch ấy, vẫn hai mét, nhưng ta kéo nhanh gấp đôi. Em so sánh công và thời gian. |
+| ☐ | `bai-4/o4` | Hai xe nâng cùng nâng thùng hàng lên cao một mét. Em xem mỗi giây, xe nào thực hiện được nhiều công hơn. |
+| ☐ | `bai-4/sum` | Công bằng lực nhân với quãng đường dịch chuyển theo hướng của lực. Công suất là tốc độ thực hiện công, bằng công chia cho thời gian. |
+| ☐ | `bai-4/fin` | Hai lần kéo thực hiện công như nhau. Lần kéo nhanh tốn ít thời gian hơn, nên có công suất lớn hơn. |
+| ☐ | `bai-4/nv0` | Chạm đủ năm chấm sáng, để biết tên và công dụng của từng dụng cụ. |
+| ☐ | `bai-4/nv1` | Cầm tay kéo màu đỏ, kéo xuống, đưa chồng gạch lên cao hai mét. |
+| ☐ | `bai-4/nv2` | Kéo lại thật nhanh lên hai mét, rồi thả tay, để công suất đạt từ hai trăm oát. |
+| ☐ | `bai-4/g0` | Lực kéo một trăm niutơn, quãng đường hai mét. Công bằng một trăm nhân hai, là hai trăm jun. |
+| ☐ | `bai-4/g1` | Chồng gạch đứng yên thì quãng đường không tăng. Tay vẫn giữ dây, nhưng lực kéo không thực hiện công. |
+| ☐ | `bai-4/g2` | Lực lớn gấp đôi, cùng quãng đường, thì công lớn gấp đôi. |
+| ☐ | `bai-4/g3` | Công bằng nhau, nhưng thời gian giảm một nửa, nên công suất tăng gấp đôi. |
+| ☐ | `bai-4/g4` | Mỗi giây, xe thứ nhất thực hiện năm mươi jun, xe thứ hai chỉ khoảng bốn mươi bảy jun. Xe thứ nhất có công suất lớn hơn. |
+| ☐ | `bai-4/g5` | Vậy là nâng vật nặng hơn chưa chắc đã có công suất lớn hơn. |
+| ☐ | `bai-4/ob` | Sợi dây kéo xe hướng xiên lên trên. Em cầm tay kéo, đổi góc của dây, rồi xem công thay đổi thế nào. |
+| ☐ | `bai-4/bn` | Em thử lái xe nâng nhé. Kéo càng nâng lên cao một mét, rồi so công suất của hai xe. |
+| ☐ | `bai-4/y00` | Công bằng lực nhân với quãng đường theo hướng của lực. |
+| ☐ | `bai-4/y10` | Vật không dịch chuyển thì không có công cơ học. |
+| ☐ | `bai-4/y20` | Lực gấp đôi, quãng đường như cũ, nên công gấp đôi. |
+| ☐ | `bai-4/y30` | Cùng lực, cùng quãng đường, nên công bằng nhau. |
+| ☐ | `bai-4/y31` | Cùng một công, ai làm nhanh hơn thì công suất lớn hơn. |
+| ☐ | `bai-4/y40` | Năm trăm jun chia mười giây, được năm mươi oát. |
+| ☐ | `bai-4/h00` | Em nhìn dòng tính ở góc màn hình. |
+| ☐ | `bai-4/h10` | Em nhìn đường trên đồ thị: nó có đi lên nữa không? |
+| ☐ | `bai-4/h20` | Em so hai trăm jun với bốn trăm jun. |
+| ☐ | `bai-4/h30` | Em so độ cao cuối cùng của hai đường trên đồ thị. |
+| ☐ | `bai-4/h31` | Em nhìn xem đường nào dốc hơn. |
+| ☐ | `bai-4/h40` | Em chia công của mỗi xe cho thời gian của xe đó. |
+| ☐ | `bai-4/q31` | Câu tiếp theo. Lần kéo nào có công suất lớn hơn? |
+| ☐ | `bai-4/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-4/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-44/i1` | Chào em! Mình là tế bào trứng. Mình luôn mang một nhiễm sắc thể X. |
+| ☐ | `bai-44/i2` | Còn đây là tinh trùng. Có loại mang X, có loại mang Y. |
+| ☐ | `bai-44/i3` | Rùa con thì khác nhé: cát ấm hay mát cũng ảnh hưởng. Em cùng khám phá nào. |
+| ☐ | `bai-44/pred` | Một cặp vợ chồng sắp sinh con. Theo em, loại tế bào nào quyết định đó là con trai hay con gái? |
+| ☐ | `bai-44/o0` | Ta xếp nhiễm sắc thể của nam và nữ thành từng cặp. Em nhìn xem cặp nào khác nhau. |
+| ☐ | `bai-44/o1` | Khi tạo giao tử, mỗi cặp nhiễm sắc thể tách ra. Em nhìn xem bố và mẹ cho ra những loại giao tử nào. |
+| ☐ | `bai-44/o2` | Tinh trùng gặp trứng, đó là thụ tinh. Em nhìn hai nhiễm sắc thể giới tính nằm cạnh nhau. |
+| ☐ | `bai-44/o3` | Bây giờ ta cho thụ tinh nhiều lần, ngẫu nhiên. Em so sánh số con trai và số con gái. |
+| ☐ | `bai-44/o4` | Ở rùa xanh, nhiệt độ ấp trứng ảnh hưởng đến giới tính. Em nhìn nhiệt kế của ba ổ trứng, rồi xem rùa con. |
+| ☐ | `bai-44/sum` | Con gái có hai nhiễm sắc thể X, con trai có X và Y. Tỉ lệ con trai và con gái xấp xỉ một một. Ở một số loài, môi trường cũng ảnh hưởng đến giới tính. |
+| ☐ | `bai-44/fin` | Trứng luôn mang X. Tinh trùng mang X hoặc Y. Có hai X là con gái, có X và Y là con trai. |
+| ☐ | `bai-44/nv0` | Chạm đủ năm chấm sáng, để biết tên và nhiệm vụ của từng phần. |
+| ☐ | `bai-44/nv1` | Cầm tinh trùng mang Y, thả vào trứng, để có hợp tử mang X và Y. |
+| ☐ | `bai-44/nv2` | Kéo tấm che của ổ trứng ở giữa ra, để cát ấm hơn ba mươi phẩy ba độ, và rùa nở toàn con cái. |
+| ☐ | `bai-44/g0` | Hai mươi hai cặp giống nhau ở nam và nữ là nhiễm sắc thể thường. Cặp còn lại là nhiễm sắc thể giới tính. |
+| ☐ | `bai-44/g1` | Bố cho hai loại tinh trùng: mang X, và mang Y. Mẹ chỉ cho một loại trứng, mang X. |
+| ☐ | `bai-44/g2` | Tinh trùng X gặp trứng, ta có hai X, là con gái. Tinh trùng Y gặp trứng, ta có X và Y, là con trai. |
+| ☐ | `bai-44/g3` | Số tinh trùng X và Y bằng nhau, và gặp trứng ngẫu nhiên, nên tỉ lệ xấp xỉ một một. |
+| ☐ | `bai-44/g4` | Ấp mát, dưới hai mươi tám độ rưỡi, nở con đực. Ấp ấm, trên ba mươi phẩy ba độ, nở con cái. Ở giữa, mỗi loại một nửa. |
+| ☐ | `bai-44/g5` | Vậy là giới tính do nhiễm sắc thể quyết định, nhưng ở một số loài còn chịu ảnh hưởng của môi trường. |
+| ☐ | `bai-44/ob` | Ở gà thì ngược lại: tinh trùng luôn mang Z, còn trứng mang Z hoặc W. Em thả tinh trùng vào một quả trứng, xem nở ra gà gì. |
+| ☐ | `bai-44/bn` | Ở ong mật, trứng không thụ tinh vẫn nở được. Em thả tinh trùng vào một trong hai trứng, rồi xem ong nào chui ra. |
+| ☐ | `bai-44/y00` | Hai mươi ba cặp, trừ một cặp giới tính, còn hai mươi hai cặp. |
+| ☐ | `bai-44/y10` | Nam có X và Y, nên cho hai loại tinh trùng. |
+| ☐ | `bai-44/y20` | Hợp tử có X và Y sẽ phát triển thành con trai. |
+| ☐ | `bai-44/y30` | Hai số gần bằng nhau, nên tỉ lệ xấp xỉ một một. |
+| ☐ | `bai-44/y31` | Tinh trùng X và Y được tạo ra ngang nhau, và thụ tinh ngẫu nhiên. |
+| ☐ | `bai-44/y40` | Trên ba mươi phẩy ba độ, trứng rùa xanh nở thành con cái. |
+| ☐ | `bai-44/h00` | Em đếm những cặp giống nhau ở nam và nữ. |
+| ☐ | `bai-44/h10` | Em nhìn phía dưới tế bào của bố: có mấy loại? |
+| ☐ | `bai-44/h20` | Em nhìn trứng bên phải, có nhiễm sắc thể màu xanh. |
+| ☐ | `bai-44/h30` | Em so độ dài hai phần của thanh màu. |
+| ☐ | `bai-44/h31` | Em nhớ lại: mẹ chỉ cho một loại trứng. |
+| ☐ | `bai-44/h40` | Em nhìn ổ trứng ấm nhất, ở bên phải. |
+| ☐ | `bai-44/q31` | Câu tiếp theo. Vì sao tỉ lệ đó xấp xỉ một một? |
+| ☐ | `bai-44/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-44/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-41/i1` | Chào em! Mình là một gene, một đoạn của phân tử DNA. |
+| ☐ | `bai-41/i2` | Mình được viết bằng bốn loại chữ, ghép với nhau thành từng cặp. |
+| ☐ | `bai-41/i3` | Nếu chỉ một cặp chữ bị đổi thì chuyện gì sẽ xảy ra nhỉ? |
+| ☐ | `bai-41/pred` | Gene giống như một dòng chữ. Theo em, nếu chỉ một cặp chữ bị đổi, điều gì có thể xảy ra? |
+| ☐ | `bai-41/o0` | Đây là gene ban đầu, còn gọi là allele kiểu dại. Em đếm xem gene này có mấy cặp nucleotide. |
+| ☐ | `bai-41/o1` | Bây giờ một cặp rời khỏi gene. Em so sánh với gene ban đầu ở phía trên. |
+| ☐ | `bai-41/o2` | Lần này có một cặp mới chen vào. Em đếm lại số cặp nhé. |
+| ☐ | `bai-41/o3` | Lần này, một cặp cũ rời đi, và một cặp khác vào thay. Em nhìn xem gene dài ra, hay ngắn lại. |
+| ☐ | `bai-41/o4` | Trong gene giúp tạo hồng cầu, chỉ một cặp bị đổi. Em nhìn xem hồng cầu thay đổi thế nào. |
+| ☐ | `bai-41/sum` | Đột biến gene là biến đổi trong cấu trúc của gene. Có ba dạng: mất, thêm, và thay thế một cặp nucleotide. Đột biến có thể có hại, có lợi, hoặc trung tính. |
+| ☐ | `bai-41/fin` | Đột biến gene là sự thay đổi trong gene. Sự thay đổi đó có thể có lợi, hoặc có hại. |
+| ☐ | `bai-41/nv0` | Chạm đủ năm chấm sáng, để biết tên từng phần của gene. |
+| ☐ | `bai-41/nv1` | Cầm một cặp trong gene, kéo hẳn ra ngoài, để tạo dạng mất một cặp. |
+| ☐ | `bai-41/nv2` | Kéo cặp ở khay dưới vào gene: chen vào giữa hai cặp, rồi đè lên một cặp, để đủ ba dạng đột biến. |
+| ☐ | `bai-41/g0` | Gene ban đầu trong hình có tám cặp nucleotide. |
+| ☐ | `bai-41/g1` | Còn bảy cặp. Đây là dạng mất một cặp nucleotide. |
+| ☐ | `bai-41/g2` | Có chín cặp. Đây là dạng thêm một cặp nucleotide. |
+| ☐ | `bai-41/g3` | Vẫn tám cặp, nhưng một cặp đã khác. Đây là dạng thay thế một cặp nucleotide. |
+| ☐ | `bai-41/g4` | Chỉ một cặp bị thay thế, hồng cầu hình đĩa trở thành hình liềm, gây bệnh thiếu máu. |
+| ☐ | `bai-41/g5` | Nhưng không phải đột biến nào cũng có hại. Giống lúa CM5 mang gene đột biến lại chịu mặn rất tốt. |
+| ☐ | `bai-41/ob` | Đây là ruộng lúa ven biển. Em kéo cửa cống lên cho nước mặn vào, rồi so lúa thường với lúa CM5. |
+| ☐ | `bai-41/bn` | Gene quy định nhóm máu có ba allele. Em kéo hai allele vào hai chỗ trống, xem đó là nhóm máu gì. Có tất cả sáu kiểu gene đấy. |
+| ☐ | `bai-41/y00` | Em đếm đúng rồi, gene này có tám cặp nucleotide. |
+| ☐ | `bai-41/y10` | Tám cặp chỉ còn bảy cặp, nên đây là dạng mất một cặp. |
+| ☐ | `bai-41/y20` | Tám cặp thành chín cặp, nên đây là dạng thêm một cặp. |
+| ☐ | `bai-41/y30` | Một cặp đi, một cặp vào thay, nên vẫn là tám cặp. |
+| ☐ | `bai-41/y31` | Đột biến chỉ liên quan đến một cặp nucleotide gọi là đột biến điểm. |
+| ☐ | `bai-41/y40` | Hồng cầu không còn hình đĩa, mà cong như lưỡi liềm. |
+| ☐ | `bai-41/h00` | Em đếm từng cặp từ trái sang phải. |
+| ☐ | `bai-41/h10` | Em so số cặp với gene ở phía trên. |
+| ☐ | `bai-41/h20` | Em nhìn xem gene dài ra hay ngắn lại. |
+| ☐ | `bai-41/h30` | Em đếm lại số cặp của hai gene. |
+| ☐ | `bai-41/h31` | Chỉ một điểm trên gene bị thay đổi. |
+| ☐ | `bai-41/h40` | Em nhìn các tế bào đang trôi trong mạch máu. |
+| ☐ | `bai-41/q31` | Câu tiếp theo. Đột biến chỉ liên quan một cặp gọi là gì? |
+| ☐ | `bai-41/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-41/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-45/i1` | Chào em! Mình là ruồi giấm. Mình có thân xám và đôi cánh dài. |
+| ☐ | `bai-45/i2` | Còn bạn mình thì khác. Bạn ấy có thân đen và đôi cánh rất ngắn. |
+| ☐ | `bai-45/i3` | Hai đặc điểm này luôn đi cùng nhau. Bí mật nằm trong tế bào. Em cùng tìm nhé. |
+| ☐ | `bai-45/pred` | Ở ruồi giấm, thân xám luôn đi cùng cánh dài, thân đen luôn đi cùng cánh cụt. Theo em, vì sao? |
+| ☐ | `bai-45/o0` | Trên bàn có hai con ruồi giấm thuần chủng. Em so sánh màu thân và chiều dài cánh của chúng. |
+| ☐ | `bai-45/o1` | Người ta cho hai con ruồi này lai với nhau. Em nhìn xem các ruồi con trông như thế nào. |
+| ☐ | `bai-45/o2` | Lần này, ruồi đực đời con được lai với ruồi cái thân đen, cánh cụt. Em nhìn xem ruồi con có mấy kiểu. |
+| ☐ | `bai-45/o3` | Ta nhìn vào tế bào của ruồi đực đời con. Em xem hai gene nằm ở đâu, và tách ra thế nào khi tạo giao tử. |
+| ☐ | `bai-45/o4` | Mỗi tinh trùng gặp một tế bào trứng. Em nhìn xem mỗi hợp tử nở ra con ruồi nào. |
+| ☐ | `bai-45/sum` | Hai gene cùng nằm trên một nhiễm sắc thể. Khi tạo giao tử, chúng đi cùng nhau, nên hai tính trạng cũng di truyền cùng nhau. Đó là di truyền liên kết. |
+| ☐ | `bai-45/fin` | Hai gene trên cùng một nhiễm sắc thể thì đi cùng nhau. Vì vậy, hai tính trạng luôn đi cùng nhau. |
+| ☐ | `bai-45/nv0` | Chạm đủ năm chấm sáng, để so sánh hai con ruồi. |
+| ☐ | `bai-45/nv1` | Cầm ruồi đực thân xám, đưa tới gặp ruồi cái thân đen, xem ruồi con có mấy kiểu. |
+| ☐ | `bai-45/nv2` | Kéo hai nhiễm sắc thể rời nhau, để tạo ra hai loại tinh trùng. |
+| ☐ | `bai-45/g0` | Đây là hai dòng ruồi thuần chủng. Một dòng thân xám, cánh dài. Dòng kia thân đen, cánh cụt. |
+| ☐ | `bai-45/g1` | Ruồi con đời thứ nhất đều có thân xám, cánh dài. Vậy thân xám và cánh dài là các tính trạng trội. |
+| ☐ | `bai-45/g2` | Lai phân tích chỉ cho hai kiểu ruồi, với tỉ lệ một một. Không có con thân xám cánh cụt, cũng không có con thân đen cánh dài. |
+| ☐ | `bai-45/g3` | Gene màu thân và gene chiều dài cánh nằm trên cùng một nhiễm sắc thể. Vì thế, ruồi đực chỉ tạo ra hai loại tinh trùng. |
+| ☐ | `bai-45/g4` | Tinh trùng nào mang gene thân xám thì cũng mang gene cánh dài. Hai gene đi cùng nhau, nên hai tính trạng cũng đi cùng nhau. |
+| ☐ | `bai-45/g5` | Hiện tượng này gọi là di truyền liên kết. Con người dùng nó để chọn ra những giống cây tốt. |
+| ☐ | `bai-45/ob` | Nếu hai gene nằm trên hai cặp nhiễm sắc thể khác nhau thì sao? Em kéo gene chiều dài cánh sang cặp bên cạnh, rồi đếm số kiểu ruồi con. |
+| ☐ | `bai-45/bn` | Nhà chọn giống muốn cây ngô vừa kháng sâu, vừa chịu được thuốc diệt cỏ. Em kéo hai gene tốt vào nhiễm sắc thể, xem đời con thế nào. |
+| ☐ | `bai-45/y00` | Con ruồi bên phải có thân màu đen và đôi cánh rất ngắn. |
+| ☐ | `bai-45/y10` | Tất cả ruồi con đều có thân xám và cánh dài. |
+| ☐ | `bai-45/y20` | Chỉ có ruồi thân xám cánh dài, và ruồi thân đen cánh cụt. |
+| ☐ | `bai-45/y30` | Hai vòng gene cùng nằm trên một thanh màu đỏ. |
+| ☐ | `bai-45/y31` | Một loại mang nhiễm sắc thể đỏ, một loại mang nhiễm sắc thể xanh. |
+| ☐ | `bai-45/y40` | Hai gene cùng nằm trên một nhiễm sắc thể, nên luôn đi cùng nhau. |
+| ☐ | `bai-45/h00` | Em nhìn màu thân và đôi cánh của con ruồi bên phải. |
+| ☐ | `bai-45/h10` | Em nhìn kĩ các ruồi con ở phía trước. |
+| ☐ | `bai-45/h20` | Em nhìn hai nhóm ruồi con ở phía trước. |
+| ☐ | `bai-45/h30` | Em tìm hai vòng gene trên thanh màu đỏ. |
+| ☐ | `bai-45/h31` | Em đếm số tinh trùng khác nhau vừa được tạo ra. |
+| ☐ | `bai-45/h40` | Em nhớ lại vị trí của hai gene trên thanh màu đỏ. |
+| ☐ | `bai-45/q31` | Câu tiếp theo. Ruồi đực đời con tạo ra mấy loại tinh trùng? |
+| ☐ | `bai-45/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-45/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-50/i1` | Chào em! Chúng mình là tổ tiên của hươu cao cổ. Ngày xưa, có những con cổ rất ngắn. |
+| ☐ | `bai-50/i2` | Mà tán lá ngon nhất lại ở tít trên cao. |
+| ☐ | `bai-50/i3` | Ngày nay, cả đàn đều có cổ dài. Chuyện gì đã xảy ra nhỉ? Em cùng tìm nhé. |
+| ☐ | `bai-50/pred` | Tổ tiên hươu cao cổ có con cổ ngắn, có con cổ dài hơn một chút. Theo em, vì sao ngày nay chúng đều có cổ dài? |
+| ☐ | `bai-50/o0` | Đây là một đàn hươu thời xưa. Em so sánh chiều dài cổ của từng con. |
+| ☐ | `bai-50/o1` | Lá ở dưới thấp đã bị ăn hết. Em nhìn xem con nào với tới tán lá. |
+| ☐ | `bai-50/o2` | Mùa khô kéo dài. Em theo dõi những con không ăn được lá. |
+| ☐ | `bai-50/o3` | Những con khoẻ mạnh sinh con. Em nhìn xem cổ của lứa hươu mới thế nào. |
+| ☐ | `bai-50/o4` | Rất nhiều thế hệ trôi qua. Em so sánh đàn hươu này với đàn lúc đầu. |
+| ☐ | `bai-50/sum` | Hươu sinh ra đã có cổ dài ngắn khác nhau. Con cổ dài ăn được lá trên cao, nên sống sót và sinh nhiều con hơn. Qua nhiều thế hệ, hươu cổ dài trở nên phổ biến. |
+| ☐ | `bai-50/fin` | Hươu sinh ra đã khác nhau. Con cổ dài ăn được lá, nên sống sót và sinh nhiều con. Cả đàn thay đổi dần dần. |
+| ☐ | `bai-50/nv0` | Chạm đủ năm chấm sáng, để quan sát đàn hươu. |
+| ☐ | `bai-50/nv1` | Kéo từng con hươu tới gốc cây, xem con nào ăn được lá. |
+| ☐ | `bai-50/nv2` | Kéo Mặt Trời từ trái sang phải, cho năm thế hệ trôi qua. |
+| ☐ | `bai-50/g0` | Trong cùng một đàn, cổ hươu dài ngắn khác nhau. Những điểm khác nhau có sẵn khi sinh ra gọi là biến dị. |
+| ☐ | `bai-50/g1` | Khi lá chỉ còn ở trên cao, con cổ dài ăn được. Con cổ ngắn không với tới. |
+| ☐ | `bai-50/g2` | Con cổ ngắn thiếu thức ăn nên chết dần. Con cổ dài sống sót. Đó là chọn lọc tự nhiên. |
+| ☐ | `bai-50/g3` | Những con sống sót truyền đặc điểm cổ dài cho con. Vì thế, lứa hươu mới có nhiều con cổ dài hơn. |
+| ☐ | `bai-50/g4` | Cứ như vậy qua rất nhiều thế hệ, hươu cổ dài trở nên phổ biến trong đàn. |
+| ☐ | `bai-50/g5` | Đây là cách giải thích của nhà khoa học Darwin. Trước ông, có người nghĩ khác đấy. Em thử khám phá nhé. |
+| ☐ | `bai-50/ob` | Có nhà khoa học từng nghĩ rằng, hươu vươn cổ mỗi ngày thì cổ dài ra, rồi truyền cho con. Em kéo đầu hươu lên cao, rồi xem hươu con. |
+| ☐ | `bai-50/bn` | Hai đĩa này là hai quần thể. Bi xanh và bi đỏ là hai allele khác nhau. Em kéo vài viên bi sang đĩa bên kia, xem tỉ lệ thay đổi thế nào. |
+| ☐ | `bai-50/y00` | Mỗi con có cổ dài ngắn khác nhau, ngay từ khi sinh ra. |
+| ☐ | `bai-50/y10` | Đầu của con cổ dài chạm tới tán lá. |
+| ☐ | `bai-50/y20` | Không ăn được lá, con cổ ngắn yếu dần. |
+| ☐ | `bai-50/y30` | Hươu con giống những con còn sống và sinh ra chúng. |
+| ☐ | `bai-50/y31` | Đặc điểm cổ dài được truyền từ bố mẹ sang con. |
+| ☐ | `bai-50/y40` | Nhìn cả đàn, hầu hết đều có cổ dài. |
+| ☐ | `bai-50/h00` | Em so con đứng ngoài cùng bên trái với con ngoài cùng bên phải. |
+| ☐ | `bai-50/h10` | Em nhìn xem đầu con nào chạm tới tán lá. |
+| ☐ | `bai-50/h20` | Em nhìn những con đứng xa tán lá nhất. |
+| ☐ | `bai-50/h30` | Em nghĩ xem con nào còn sống để sinh con. |
+| ☐ | `bai-50/h31` | Em nhớ lại: hươu con sinh ra đã có cổ dài. |
+| ☐ | `bai-50/h40` | Em đếm số con cổ dài và số con cổ ngắn. |
+| ☐ | `bai-50/q31` | Câu tiếp theo. Vì sao hươu con có cổ dài? |
+| ☐ | `bai-50/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-50/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-15/i1` | Cắm phích vào ổ, hơi nóng thổi ra ngay. |
+| ☐ | `bai-15/i2` | Bật công tắc, đèn sáng bừng lên. |
+| ☐ | `bai-15/i3` | Vậy dòng điện xoay chiều còn làm được những gì nữa? Em cùng khám phá nhé. |
+| ☐ | `bai-15/pred` | Em không nhìn thấy dòng điện chạy trong dây. Vậy làm sao em biết có dòng điện chạy qua cuộn dây này? |
+| ☐ | `bai-15/o0` | Đây là ba thiết bị dùng dòng điện xoay chiều. Các phích cắm vẫn đang ở ngoài. |
+| ☐ | `bai-15/o1` | Máy sấy tóc đã được cắm điện. Em nhìn đầu máy sấy và chiếc chong chóng. |
+| ☐ | `bai-15/o2` | Bây giờ tới lượt hai chiếc đèn. Em nhìn xem điều gì xảy ra. |
+| ☐ | `bai-15/o3` | Công tắc của cuộn dây đóng lại. Em nhìn chiếc đinh sắt ở bên dưới. |
+| ☐ | `bai-15/o4` | Còn cơ thể người thì sao? Em nhìn đường nhịp tim trên màn hình. |
+| ☐ | `bai-15/sum` | Dòng điện xoay chiều làm nóng, phát sáng và sinh ra từ trường. Dòng điện đi qua cơ thể thì rất nguy hiểm. |
+| ☐ | `bai-15/fin` | Dòng điện xoay chiều có bốn tác dụng: nhiệt, phát sáng, từ và sinh lí. Em luôn cẩn thận khi dùng điện nhé. |
+| ☐ | `bai-15/nv0` | Chạm đủ năm chấm sáng, để làm quen với các thiết bị. |
+| ☐ | `bai-15/nv1` | Kéo từng phích cắm vào ổ điện, xem thiết bị nào hoạt động. |
+| ☐ | `bai-15/nv2` | Kéo cần công tắc xuống để đóng mạch, rồi kéo lên để mở mạch. |
+| ☐ | `bai-15/g0` | Khi chưa cắm điện, không có dòng điện chạy qua. Vì thế, không thiết bị nào hoạt động. |
+| ☐ | `bai-15/g1` | Dòng điện chạy qua làm dây trong đầu máy sấy nóng lên. Đó là tác dụng nhiệt. |
+| ☐ | `bai-15/g2` | Dòng điện chạy qua làm hai chiếc đèn sáng lên. Đó là tác dụng phát sáng. |
+| ☐ | `bai-15/g3` | Dòng điện chạy trong cuộn dây sinh ra từ trường, nên hút được đinh sắt. Đó là tác dụng từ. |
+| ☐ | `bai-15/g4` | Dòng điện đi qua cơ thể làm các cơ co giật, có thể làm tim ngừng đập. Đó là tác dụng sinh lí, rất nguy hiểm. |
+| ☐ | `bai-15/g5` | Bốn tác dụng này giúp ích cho ta rất nhiều. Nhưng em nhớ: không chạm vào ổ điện, và không lại gần trạm biến thế nhé. |
+| ☐ | `bai-15/ob` | Trong nhà máy, nam châm điện dùng để chuyển bột sắt. Em kéo nam châm xuống khay bột, rồi đưa sang thùng bên phải. |
+| ☐ | `bai-15/bn` | Trái tim này đang đập loạn nhịp. Em kéo chiếc máy nhỏ tới gần trái tim, rồi nhìn đường nhịp tim. |
+| ☐ | `bai-15/y00` | Chưa có dòng điện thì thiết bị nằm yên. |
+| ☐ | `bai-15/y10` | Hơi nóng thổi ra là nhờ tác dụng nhiệt. |
+| ☐ | `bai-15/y20` | Đèn sáng là nhờ tác dụng phát sáng. |
+| ☐ | `bai-15/y30` | Có dòng điện, cuộn dây hút chiếc đinh lên ngay. |
+| ☐ | `bai-15/y31` | Hút được đinh sắt là nhờ tác dụng từ. |
+| ☐ | `bai-15/y40` | Vì vậy, ta không bao giờ chạm vào ổ điện. |
+| ☐ | `bai-15/h00` | Em nhìn chiếc chong chóng và hai chiếc đèn. |
+| ☐ | `bai-15/h10` | Em nghĩ xem luồng gió từ máy sấy nóng hay lạnh. |
+| ☐ | `bai-15/h20` | Em nhìn căn phòng: nó sáng hơn hay tối đi? |
+| ☐ | `bai-15/h30` | Em nhìn khoảng cách giữa chiếc đinh và cuộn dây. |
+| ☐ | `bai-15/h31` | Em nghĩ tới vật nào cũng hút được sắt. |
+| ☐ | `bai-15/h40` | Em nhìn đường nhịp tim: nó còn đều không? |
+| ☐ | `bai-15/q31` | Câu tiếp theo. Điều đó chứng tỏ dòng điện có tác dụng gì? |
+| ☐ | `bai-15/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-15/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-47/i1` | Trong mỗi tế bào của em, có một bộ nhiễm sắc thể. |
+| ☐ | `bai-47/i2` | Nếu bộ ấy thừa hoặc thiếu một chiếc, thì chuyện gì xảy ra? |
+| ☐ | `bai-47/i3` | Em cùng làm nhà di truyền học, quan sát thật kĩ nhé. |
+| ☐ | `bai-47/pred` | Mỗi người thường có hai mươi ba cặp nhiễm sắc thể. Theo em, vì sao có bạn mắc hội chứng Down? |
+| ☐ | `bai-47/o0` | Đây là bộ nhiễm sắc thể của một bạn nữ. Em đếm xem có bao nhiêu cặp. |
+| ☐ | `bai-47/o1` | Ta xem một bộ nhiễm sắc thể khác. Em nhìn kĩ cặp số hai mươi mốt. |
+| ☐ | `bai-47/o2` | Còn đây là một bộ khác nữa. Em nhìn cặp nhiễm sắc thể giới tính. |
+| ☐ | `bai-47/o3` | Đây là hai mảnh da phóng to. Em so sánh những hạt màu nâu ở hai bên. |
+| ☐ | `bai-47/o4` | Đây là một phân tử DNA. Em nhìn xem những gì đang tác động tới nó. |
+| ☐ | `bai-47/sum` | Thừa hoặc thiếu nhiễm sắc thể, hay gene bị biến đổi, đều có thể gây bệnh di truyền. Ta cần giữ môi trường sạch và an toàn. |
+| ☐ | `bai-47/fin` | Bệnh và tật di truyền là do đột biến nhiễm sắc thể hoặc đột biến gene. Em hãy tôn trọng và giúp đỡ các bạn mắc bệnh nhé. |
+| ☐ | `bai-47/nv0` | Chạm đủ năm chấm sáng, để làm quen với bộ nhiễm sắc thể. |
+| ☐ | `bai-47/nv1` | Kéo chiếc thứ ba vào cặp hai mươi mốt, rồi kéo một chiếc X ra ngoài. |
+| ☐ | `bai-47/nv2` | Kéo tấm chắn vào giữa, để bảo vệ phân tử DNA. |
+| ☐ | `bai-47/g0` | Mỗi tế bào có bốn mươi sáu nhiễm sắc thể, xếp thành hai mươi ba cặp. |
+| ☐ | `bai-47/g1` | Cặp số hai mươi mốt có tới ba chiếc. Thừa một nhiễm sắc thể này gây ra hội chứng Down. |
+| ☐ | `bai-47/g2` | Ở đây chỉ còn một nhiễm sắc thể X. Thiếu một chiếc gây ra hội chứng Turner. |
+| ☐ | `bai-47/g3` | Gene tạo melanin bị đột biến, nên da, tóc, mắt có màu nhạt. Đó là bệnh bạch tạng. Thiếu melanin, da không được che khỏi tia UV. |
+| ☐ | `bai-47/g4` | Chất phóng xạ, tia UV, thuốc trừ sâu và nhiều hoá chất có thể làm gene bị đột biến. |
+| ☐ | `bai-47/g5` | Các bạn mắc bệnh di truyền không có lỗi gì cả. Các bạn rất cần được yêu thương và tôn trọng. |
+| ☐ | `bai-47/ob` | Vì sao họ hàng gần không được kết hôn? Mỗi viên bi đỏ là một khả năng con mắc bệnh. Em kéo con chạy để đổi số đời. |
+| ☐ | `bai-47/bn` | Rối loạn chức năng gọi là bệnh. Bất thường hình dạng gọi là tật. Em kéo từng tấm thẻ vào đúng khay. |
+| ☐ | `bai-47/y00` | Hai mươi ba cặp, tất cả là bốn mươi sáu chiếc. |
+| ☐ | `bai-47/y10` | Có ba chiếc thay vì hai chiếc. |
+| ☐ | `bai-47/y20` | Bình thường, bạn nữ có hai chiếc giống nhau ở cặp này. |
+| ☐ | `bai-47/y30` | Những hạt màu nâu ấy chính là melanin. |
+| ☐ | `bai-47/y31` | Hạt melanin che cho nhân tế bào khỏi tia UV. |
+| ☐ | `bai-47/y40` | Vì thế, ta cần tránh xa những tác nhân này. |
+| ☐ | `bai-47/h00` | Em đếm thử: mỗi ô trên bảng có hai chiếc. |
+| ☐ | `bai-47/h10` | Em so sánh ô số hai mươi mốt với ô số hai mươi. |
+| ☐ | `bai-47/h20` | Em nhìn ô cuối cùng và đếm số chiếc. |
+| ☐ | `bai-47/h30` | Em nhìn những hạt nhỏ màu nâu ở bên trái. |
+| ☐ | `bai-47/h31` | Em nhìn các tia màu tím đi tới đâu thì dừng. |
+| ☐ | `bai-47/h40` | Em nhìn thùng có biển cảnh báo màu vàng. |
+| ☐ | `bai-47/q31` | Câu tiếp theo. Melanin giúp bảo vệ da khỏi điều gì? |
+| ☐ | `bai-47/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-47/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |
+| ☐ | `bai-1/i1` | Ánh sáng, thấu kính và tia sáng! |
+| ☐ | `bai-1/i2` | Bình cầu tròn trĩnh và thật nhiều sắc màu! |
+| ☐ | `bai-1/i3` | Chào mừng em tới phòng thí nghiệm của mình. |
+| ☐ | `bai-1/pred` | Khi đun nước trong bình thuỷ tinh, ta đặt một tấm lưới tản nhiệt ở dưới. Theo em, để làm gì? |
+| ☐ | `bai-1/o0` | Đây là các dụng cụ em sẽ dùng trong năm học này. Em nhìn xem mình đã biết dụng cụ nào. |
+| ☐ | `bai-1/o1` | Đèn chiếu ánh sáng qua một khe hẹp. Em nhìn tia sáng đi qua khối thuỷ tinh. |
+| ☐ | `bai-1/o2` | Ánh sáng đi qua khe hình chữ F, rồi đi qua thấu kính. Em nhìn chữ F trên màn chắn. |
+| ☐ | `bai-1/o3` | Nam châm đi vào rồi đi ra khỏi cuộn dây. Em nhìn kim điện kế và hai chiếc đèn nhỏ. |
+| ☐ | `bai-1/o4` | Đèn cồn đang đun nóng bình cầu. Em nhìn đáy bình, trước và sau khi có tấm lưới. |
+| ☐ | `bai-1/sum` | Mỗi dụng cụ có một việc riêng. Chọn đúng dụng cụ và dùng đúng cách thì thí nghiệm mới thành công và an toàn. |
+| ☐ | `bai-1/fin` | Dụng cụ giúp ta kiểm chứng dự đoán. Em luôn chọn đúng dụng cụ, đọc kĩ nhãn hoá chất, và làm theo hướng dẫn của thầy cô nhé. |
+| ☐ | `bai-1/nv0` | Chạm đủ năm chấm sáng, để làm quen với các dụng cụ. |
+| ☐ | `bai-1/nv1` | Kéo màn chắn trên giá, tới khi chữ F hiện rõ nét. |
+| ☐ | `bai-1/nv2` | Kéo tấm lưới tản nhiệt đặt vào dưới bình cầu. |
+| ☐ | `bai-1/g0` | Muốn kiểm chứng dự đoán, ta cần làm thí nghiệm. Dụng cụ phù hợp giúp thí nghiệm thành công và an toàn. |
+| ☐ | `bai-1/g1` | Tấm chắn có khe hẹp giúp tạo ra tia sáng. Bảng chia độ giúp ta đọc góc tới và góc khúc xạ. |
+| ☐ | `bai-1/g2` | Thấu kính hội tụ tạo ra ảnh của chữ F. Màn chắn dùng để hứng ảnh ấy. Đặt đúng chỗ thì ảnh rõ nét. |
+| ☐ | `bai-1/g3` | Kim điện kế lệch đi, nghĩa là có dòng điện. Dòng điện đổi chiều thì kim lệch sang phía bên kia. |
+| ☐ | `bai-1/g4` | Lưới tản nhiệt làm nhiệt toả rộng ra. Nhờ vậy, bình thuỷ tinh không bị nóng dồn vào một chỗ. |
+| ☐ | `bai-1/g5` | Em nhớ: không để tia laser chiếu vào mắt, và luôn đọc nhãn trước khi dùng hoá chất. |
+| ☐ | `bai-1/ob` | Có những hoá chất dễ bị ánh sáng phân huỷ, nên được đựng trong lọ tối màu. Em đọc nhãn, rồi cất từng lọ vào đúng chỗ. |
+| ☐ | `bai-1/bn` | Cuộn dây này nối với điện kế và hai đèn. Em cầm nam châm đẩy vào, kéo ra, thật nhanh nhé. |
+| ☐ | `bai-1/y00` | Có dụng cụ phù hợp, ta mới kiểm chứng được dự đoán. |
+| ☐ | `bai-1/y10` | Trên bảng có vạch chia từ không tới chín mươi độ. |
+| ☐ | `bai-1/y20` | Ảnh hiện lên trên màn chắn cho ta quan sát. |
+| ☐ | `bai-1/y30` | Không có dòng điện thì kim chỉ đúng vạch không. |
+| ☐ | `bai-1/y31` | Dòng điện có thể đi theo hai chiều. |
+| ☐ | `bai-1/y40` | Nhờ tấm lưới, nhiệt không dồn vào một chỗ. |
+| ☐ | `bai-1/h00` | Em nhớ lại: ta đoán xong thì cần làm gì? |
+| ☐ | `bai-1/h10` | Em nhìn những con số viết quanh mép bảng. |
+| ☐ | `bai-1/h20` | Em nhìn xem chữ F hiện lên ở đâu. |
+| ☐ | `bai-1/h30` | Em nhìn kim lúc nam châm đứng yên và lúc chuyển động. |
+| ☐ | `bai-1/h31` | Em nhìn xem kim lệch về mấy phía. |
+| ☐ | `bai-1/h40` | Em so sánh đáy bình trước và sau khi có tấm lưới. |
+| ☐ | `bai-1/q31` | Câu tiếp theo. Vì sao vạch không của điện kế nằm ở giữa? |
+| ☐ | `bai-1/exp` | Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé. |
+| ☐ | `bai-1/kp` | Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé. |

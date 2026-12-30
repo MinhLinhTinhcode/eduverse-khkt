@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hành trình của carbon — EduVerse</title>
 <link rel="stylesheet" href="../chung/phong.css?v=6ccb5dca2a">
-<link rel="stylesheet" href="style.css?v=0871992aa8">
+<link rel="stylesheet" href="style.css?v=e20077a315">
 <link rel="stylesheet" href="../chung/mau.css?v=6ccb5dca2a">
 </head>
 <body>
 <main class="app wide" id="app">
-<section class="stage" id="stage" aria-label="Mô hình chu trình carbon trên một hòn đảo nhỏ">
+<section class="stage" id="stage" aria-label="Mô hình chu trình của carbon trong tự nhiên">
 
 <canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
-<div class="rt" id="g1" style="visibility:hidden"><b>CO₂</b></div><div class="rt" id="g2" style="visibility:hidden"><b>O₂</b></div><div class="rt" id="g3" style="visibility:hidden"><b>Quang hợp</b></div><div class="rt" id="g4" style="visibility:hidden"><b>Hô hấp</b></div><div class="rt" id="g5" style="visibility:hidden"><b>Than đá</b></div><div class="rt" id="g6" style="visibility:hidden"><b>Hàng trăm triệu năm</b></div><div class="rt" id="h1" style="visibility:hidden"><b>Quang hợp</b></div><div class="rt" id="h2" style="visibility:hidden"><b>Hô hấp</b></div><div class="rt" id="h3" style="visibility:hidden"><b>Đốt nhiên liệu</b></div><div class="rt" id="h4" style="visibility:hidden"><b>Hoà tan vào biển</b></div><div class="rt" id="h5" style="visibility:hidden"><b>Vùi lấp</b></div><div class="rt" id="h6" style="visibility:hidden"><b>CO₂ tăng</b></div>
+<div class="rt" id="g1" style="visibility:hidden"><b>0</b></div><div class="rt" id="g2" style="visibility:hidden"><b>0</b></div><div class="rt" id="g3" style="visibility:hidden"><b>0</b></div><div class="rt" id="g4" style="visibility:hidden"><b>0</b></div><div class="rt" id="g5" style="visibility:hidden"><b>0</b></div><div class="rt" id="g6" style="visibility:hidden"><b>0</b></div><div class="rt" id="h1" style="visibility:hidden"><b>0</b></div><div class="rt" id="h2" style="visibility:hidden"><b>0</b></div><div class="rt" id="h3" style="visibility:hidden"><b>0</b></div><div class="rt" id="h4" style="visibility:hidden"><b>0</b></div><div class="rt" id="h5" style="visibility:hidden"><b>0</b></div><div class="rt" id="h6" style="visibility:hidden"><b>0</b></div>
+<div class="fx" id="fx" hidden></div>
 <a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
 <div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
 <div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
 <div class="bigl" id="big" hidden aria-live="polite"></div>
 <div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
-<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Hành trình của carbon"><div class="tick" aria-hidden="true"><span>Không khí</span><span>Cây</span><span>Trâu</span><span>Than đá</span><span>Đốt than</span></div></div></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Không khí, quang hợp, hô hấp, vùi lấp, đốt than"><div class="tick" aria-hidden="true"><span>Không khí</span><span>Quang hợp</span><span>Hô hấp</span><span>Vùi lấp</span><span>Đốt than</span></div></div></div>
 <div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
 <div class="start" id="start"><h1>Hành trình của carbon</h1><p lang="en">The Journey of Carbon</p><button class="go" id="begin">Bắt đầu</button></div>
 </section>
 
 <section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
 </main>
-<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Theo SGK Bài 35: chu trình carbon trong tự nhiên (Hình 35.2), quá trình phát thải và hấp thụ khí CO₂, sự hình thành nhiên liệu hoá thạch, nguyên nhân của sự ấm lên toàn cầu.</p><p>Hình không đúng tỉ lệ: nguyên tử được phóng to rất nhiều lần, vỉa than thật thường nằm sâu hơn, số phân tử CO₂ trên trời chỉ để so sánh nhiều hay ít.</p><p>Một nguyên tử carbon thật có thể ở rất lâu trong đại dương hoặc lòng đất. Khí O₂ do cây thải ra được tạo thành từ nước mà cây hút lên, không phải từ hai nguyên tử O của phân tử CO₂. Cây cối cũng hô hấp và thải ra CO₂.</p><p>Biển vừa hấp thụ vừa thải ra CO₂; hình chỉ vẽ chiều hấp thụ. Than cháy còn để lại một ít tro.</p>
-<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
-<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Về mô hình này</p><p>Theo SGK Khoa học tự nhiên 9 (Kết nối tri thức), Bài 35, trang 153 đến 158: chu trình carbon trong tự nhiên (Hình 35.2, trang 156, 157); hiệu ứng nhà kính, sự ấm lên toàn cầu, băng tan, nước biển dâng, acid hoá nước biển (trang 157); từ năm 1901 đến 2020, hàm lượng CO₂ trong khí quyển tăng từ 0,030% đến 0,040%, nhiệt độ Trái Đất tăng thêm 1,5 °C (trang 158).</p><p>Hình đã giản lược: phân tử thật nhỏ hơn lá cây rất nhiều lần. Khí oxygen sinh ra khi quang hợp không lấy từ khí CO₂. Lớp đất dày lên trong hàng trăm triệu năm, mô hình tua rất nhanh.</p><p>Phần thêm của mô hình: con sâu thay cho con cừu trong hình của sách; các mức CO₂ ở giữa, độ tan của băng và mực nước là số minh hoạ. Em không tự đốt than; đốt than trong phòng kín rất nguy hiểm.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 28/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js 0.188.0 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
 <script src="../chung/three.min.js?v=6ccb5dca2a"></script>
-<script src="app.js?v=0871992aa8"></script>
+<script src="app.js?v=e20077a315"></script>
 </body>
 </html>

@@ -1,189 +1,261 @@
 [
  [
   "i1",
-  "[nhanh]Mưa vừa tạnh! | [thuong]Nhưng trong không khí vẫn còn rất nhiều giọt nước nhỏ.",
+  "mau",
   "vi",
-  "Mưa vừa tạnh! Nhưng trong không khí vẫn còn rất nhiều giọt nước nhỏ."
+  "Chào em! Mình là một giọt mưa, vừa rơi xuống từ đám mây."
  ],
  [
   "i2",
-  "[nhanh]Nắng lên, chiếu vào những giọt nước ấy…",
+  "mau",
   "vi",
-  "Nắng lên, chiếu vào những giọt nước ấy…"
+  "Ánh nắng chiếu vào chúng mình trông có vẻ màu trắng."
  ],
  [
   "i3",
-  "[thuong]Và cầu vồng hiện ra! | [cham]Bảy màu ấy từ đâu tới?",
+  "mau",
   "vi",
-  "Và cầu vồng hiện ra! Bảy màu ấy từ đâu tới?"
+  "Vậy các màu của cầu vồng từ đâu mà có nhỉ? Em cùng tìm nhé."
  ],
  [
   "pred",
-  "[nhanh]Nắng thì trắng, nước thì trong suốt. Vậy mà lại ra bảy màu! | [cham]Màu của cầu vồng từ đâu ra?",
+  "mau",
   "vi",
-  "Nắng thì trắng, nước thì trong suốt. Vậy mà lại ra bảy màu! Màu của cầu vồng từ đâu ra?"
+  "Sau cơn mưa, cầu vồng hiện ra với nhiều màu. Theo em, các màu đó từ đâu mà có?"
  ],
  [
   "o0",
-  "[thuong]Nhìn các tia nắng, rồi nhìn bóng của bạn nhỏ trên mặt đất. | [cham]Mặt Trời đang ở phía nào?",
+  "mau",
   "vi",
-  "Nhìn các tia nắng, rồi nhìn bóng của bạn nhỏ trên mặt đất. Mặt Trời đang ở phía nào?"
+  "Trong phòng tối, đèn chiếu một chùm sáng trắng hẹp. Ta đưa lăng kính vào, em nhìn vệt sáng trên màn."
  ],
  [
   "o1",
-  "[nhanh]Bay vào trong một giọt nước! | [thuong]Tia sáng trắng vừa chạm mặt nước. Nó có đi thẳng nữa không?",
+  "mau",
   "vi",
-  "Bay vào trong một giọt nước! Tia sáng trắng vừa chạm mặt nước. Nó có đi thẳng nữa không?"
+  "Nhìn gần dải màu nhé. Em so xem tia màu nào lệch nhiều, tia màu nào lệch ít."
  ],
  [
   "o2",
-  "[thuong]Tia sáng tới mặt sau của giọt nước rồi. | [cham]Nó đi tiếp, hay quay lại?",
+  "mau",
   "vi",
-  "Tia sáng tới mặt sau của giọt nước rồi. Nó đi tiếp, hay quay lại?"
+  "Ta đặt tấm lọc màu đỏ, rồi tấm lọc màu tím trước đèn. Em nhìn xem ánh sáng một màu có bị tách ra không."
  ],
  [
   "o3",
-  "[nhanh]Ánh sáng ra khỏi giọt nước! | [thuong]Em đếm các màu, rồi đọc góc của tia đỏ.",
+  "mau",
   "vi",
-  "Ánh sáng ra khỏi giọt nước! Em đếm các màu, rồi đọc góc của tia đỏ."
+  "Bây giờ ta bay vào một giọt mưa. Em theo dõi đường đi của tia nắng trong giọt nước."
  ],
  [
   "o4",
-  "[thuong]Giờ nhìn từng giọt nước một. | [cham]Mỗi giọt gửi màu nào tới mắt bạn nhỏ?",
+  "mau",
   "vi",
-  "Giờ nhìn từng giọt nước một. Mỗi giọt gửi màu nào tới mắt bạn nhỏ?"
+  "Rất nhiều giọt mưa cùng tách ánh nắng thành các màu. Em nhìn bóng của người cầm ô, để đoán Mặt Trời ở đâu."
  ],
  [
   "sum",
-  "",
+  "mau",
   "vi",
-  "Ánh sáng trắng đi vào giọt nước, đổi hướng, và tách thành bảy màu. Mỗi màu ra theo một góc riêng, nên mắt ta thấy cầu vồng hình cung."
+  "Ánh sáng trắng gồm nhiều ánh sáng màu. Lăng kính tách chúng thành dải màu từ đỏ đến tím. Giọt mưa cũng tách màu như thế, tạo nên cầu vồng."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Ánh sáng trắng gồm nhiều màu. Giọt mưa hoạt động như một lăng kính, và tạo nên cầu vồng."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để biết tên từng dụng cụ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cầm lăng kính, đặt vào giữa chùm sáng trắng, để tạo dải bảy màu."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo tấm lọc đỏ, rồi tấm lọc tím vào trước đèn, xem tia nào lệch nhiều hơn."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Lăng kính tách chùm sáng trắng thành dải màu từ đỏ đến tím. Đó là hiện tượng tán sắc ánh sáng."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Đỏ, da cam, vàng, lục, lam, chàm, tím. Tia đỏ lệch ít nhất, tia tím lệch nhiều nhất."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Ánh sáng chỉ có một màu gọi là ánh sáng đơn sắc. Nó bị lệch, nhưng không tách thành nhiều màu."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Tia nắng khúc xạ khi vào giọt nước, phản xạ ở mặt sau, rồi khúc xạ lần nữa khi ra. Các màu tách xa nhau."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Mặt Trời ở sau lưng người nhìn. Mắt nhận các tia màu theo góc từ bốn mươi đến bốn mươi hai độ, nên cầu vồng có hình cung."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Cầu vồng có màu đỏ ở ngoài, màu tím ở trong. Lần sau gặp cầu vồng, em nhớ nhìn thử nhé."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Vì sao cánh hoa có màu vàng? Vì nó phản xạ ánh sáng vàng vào mắt ta. Em kéo tấm lọc màu vào đèn, xem bông hoa đổi khác thế nào."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Đây là chiếc đĩa có bảy màu. Em vuốt thật nhanh để đĩa quay, xem bảy màu hoà thành màu gì."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Trên màn hiện một dải nhiều màu, từ đỏ đến tím."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Tia tím ở gần phía đáy lăng kính nhất, nên lệch nhiều nhất."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Trên màn chỉ có một vệt đỏ, nên ánh sáng đỏ không bị tách."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Tia sáng đi từ không khí vào nước thì bị khúc xạ, tức là đổi hướng."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Cả hai đều làm ánh sáng trắng tách thành nhiều màu."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Bóng người ngả về phía cầu vồng, nên Mặt Trời ở sau lưng."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn vệt sáng trên màn khi có lăng kính."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em tìm tia màu nằm thấp nhất trên màn."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn vệt sáng trên màn khi có tấm lọc đỏ."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn chỗ tia sáng chạm vào mặt giọt nước."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhớ lại thí nghiệm ở phần đầu."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn xem bóng người ngả về phía nào."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Giọt nước tách màu giống dụng cụ nào?"
  ],
  [
   "exp",
-  "",
+  "mau",
   "vi",
   "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
  ],
  [
-  "fin",
-  "",
+  "kp",
+  "mau",
   "vi",
-  "Ánh nắng đi vào giọt mưa. Nước làm ánh sáng đổi hướng và tách thành bảy màu. Ta nhìn thấy cầu vồng."
- ],
- [
-  "g0",
-  "",
-  "vi",
-  "Sau cơn mưa, trong không khí còn nhiều giọt nước. Mặt Trời ở sau lưng bạn nhỏ, chiếu thẳng vào các giọt nước."
- ],
- [
-  "g1",
-  "",
-  "vi",
-  "Ánh sáng trắng đi từ không khí vào nước thì bị khúc xạ, nghĩa là đổi hướng. Tia tím lệch nhiều nhất, tia đỏ lệch ít nhất."
- ],
- [
-  "g2",
-  "",
-  "vi",
-  "Đến mặt sau của giọt nước, tia sáng bị phản xạ và quay trở lại."
- ],
- [
-  "g3",
-  "",
-  "vi",
-  "Khi ra khỏi giọt nước, ánh sáng khúc xạ lần nữa. Bảy màu tách xa nhau. Tia đỏ hợp với tia nắng một góc bốn mươi hai độ, tia tím bốn mươi độ."
- ],
- [
-  "g4",
-  "",
-  "vi",
-  "Giọt ở cao gửi tia đỏ đến mắt. Giọt ở thấp gửi tia tím. Vì thế màu đỏ ở trên, màu tím ở dưới."
- ],
- [
-  "g5",
-  "",
-  "vi",
-  "Những giọt nước có cùng một góc nhìn xếp thành hình cung. Đó chính là cầu vồng."
- ],
- [
-  "lk",
-  "",
-  "vi",
-  "Lăng kính thuỷ tinh cũng tách ánh sáng trắng thành bảy màu, giống như giọt nước."
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
  ],
  [
   "e_pred",
   "mau",
   "en",
-  "Where do the colours of a rainbow come from?"
+  "Where do the colours come from?"
  ],
  [
   "e_fin",
   "mau",
   "en",
-  "Sunlight enters a raindrop. Water bends the light and splits it into seven colours. We see a rainbow."
+  "White light is made of many colours. A raindrop works like a prism and makes a rainbow."
  ],
  [
-  "w_drops",
+  "w_s1",
   "mau",
   "en",
-  "These are raindrops."
+  "Hello! I am a raindrop."
  ],
  [
-  "w_sunny",
+  "w_s2",
   "mau",
   "en",
-  "This is sunlight."
+  "Sunlight looks white to us."
  ],
  [
-  "w_rb",
+  "w_s3",
   "mau",
   "en",
-  "This is a rainbow."
+  "Where do the colours come from?"
  ],
  [
-  "w_sun",
+  "w_lam",
   "mau",
   "en",
-  "This is sunlight."
- ],
- [
-  "w_drop",
-  "mau",
-  "en",
-  "This is a raindrop."
- ],
- [
-  "w_ref",
-  "mau",
-  "en",
-  "This is refraction."
- ],
- [
-  "w_rfl",
-  "mau",
-  "en",
-  "This is reflection."
- ],
- [
-  "w_red",
-  "mau",
-  "en",
-  "This is red light."
- ],
- [
-  "w_vio",
-  "mau",
-  "en",
-  "This is violet light."
- ],
- [
-  "w_bow",
-  "mau",
-  "en",
-  "This is a rainbow."
+  "This is a lamp."
  ],
  [
   "w_pri",
@@ -192,147 +264,63 @@
   "This is a prism."
  ],
  [
-  "w_spec",
+  "w_scr",
   "mau",
   "en",
-  "This is a spectrum."
+  "This is a screen."
  ],
  [
-  "kp",
-  "",
-  "vi",
-  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+  "w_spe",
+  "mau",
+  "en",
+  "This is a light spectrum."
  ],
  [
-  "y00",
-  "",
-  "vi",
-  "Muốn thấy cầu vồng, em đứng quay lưng về phía Mặt Trời."
+  "w_fil",
+  "mau",
+  "en",
+  "This is a colour filter."
  ],
  [
-  "y10",
-  "",
-  "vi",
-  "Từ không khí vào nước, ánh sáng bị khúc xạ."
+  "w_whi",
+  "mau",
+  "en",
+  "This is white light."
  ],
  [
-  "y11",
-  "",
-  "vi",
-  "Tím lệch nhiều nhất, đỏ lệch ít nhất nên các màu tách ra."
+  "w_dro",
+  "mau",
+  "en",
+  "This is a raindrop."
  ],
  [
-  "y20",
-  "",
-  "vi",
-  "Tia sáng phản xạ ở mặt sau giọt nước."
+  "w_bow",
+  "mau",
+  "en",
+  "This is a rainbow."
  ],
  [
-  "y30",
-  "",
-  "vi",
-  "Đỏ, da cam, vàng, lục, lam, chàm, tím."
+  "w_umb",
+  "mau",
+  "en",
+  "This is an umbrella."
  ],
  [
-  "y31",
-  "So với tia nắng, tia đỏ lệch bốn mươi hai độ, tia tím bốn mươi độ.",
-  "vi",
-  "Tia đỏ 42°, tia tím 40°, so với tia nắng."
+  "w_clo",
+  "mau",
+  "en",
+  "This is a cloud."
  ],
  [
-  "y40",
-  "",
-  "vi",
-  "Giọt ở cao gửi tia đỏ, giọt ở thấp gửi tia tím."
+  "w_flo",
+  "mau",
+  "en",
+  "This is a sunflower."
  ],
  [
-  "y41",
-  "",
-  "vi",
-  "Bảy màu của cầu vồng đến từ những giọt nước khác nhau."
- ],
- [
-  "h00",
-  "",
-  "vi",
-  "Em nhìn các tia nắng bay từ đâu tới."
- ],
- [
-  "h10",
-  "",
-  "vi",
-  "Em nhìn chỗ có chữ Khúc xạ: tia sáng có bị gãy không?"
- ],
- [
-  "h11",
-  "",
-  "vi",
-  "Em so hai tia với hướng của tia nắng lúc đầu."
- ],
- [
-  "h20",
-  "",
-  "vi",
-  "Em nhìn chỗ có chữ Phản xạ."
- ],
- [
-  "h30",
-  "",
-  "vi",
-  "Em đếm: đỏ, cam, vàng, lục, lam, chàm, tím."
- ],
- [
-  "h31",
-  "",
-  "vi",
-  "Em đọc số trên nhãn Đỏ."
- ],
- [
-  "h40",
-  "",
-  "vi",
-  "Em nhìn cầu vồng, tìm màu ở mép ngoài."
- ],
- [
-  "h41",
-  "",
-  "vi",
-  "Em chọn một giọt, nhìn xem tia nào đi từ giọt đó đến mắt."
- ],
- [
-  "q11",
-  "",
-  "vi",
-  "Câu tiếp theo. Tia màu nào lệch nhiều nhất?"
- ],
- [
-  "q31",
-  "",
-  "vi",
-  "Câu tiếp theo. Góc của tia đỏ là bao nhiêu?"
- ],
- [
-  "q41",
-  "",
-  "vi",
-  "Câu tiếp theo. Mỗi giọt gửi đến mắt mấy màu?"
- ],
- [
-  "nv0",
-  "",
-  "vi",
-  "Kéo tới lúc tia sáng phản xạ trong giọt nước."
- ],
- [
-  "nv1",
-  "",
-  "vi",
-  "Tìm và chạm vào ánh sáng tím."
- ],
- [
-  "nv2",
-  "",
-  "vi",
-  "Kéo tới lúc cầu vồng hiện ra."
+  "w_dis",
+  "mau",
+  "en",
+  "This is a colour disc."
  ]
 ]

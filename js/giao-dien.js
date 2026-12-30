@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.28 (29/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.29 (29/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -170,10 +170,20 @@
     { content: 'khtn9-bai46', topic: 'sinh', href: 'mo-phong/bai-46/', vi: 'Mô hình 3D: Khi nhiễm sắc thể bị đứt', en: '3D model: When a Chromosome Breaks', bai: 'KHTN 9, bài 46 · bản nháp' },
     { content: 'khtn9-bai48', topic: 'sinh', href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', bai: 'KHTN 9, bài 48 · bản nháp' },
     { content: 'khtn9-bai2', topic: 'nangluong', href: 'mo-phong/bai-02/', vi: 'Mô hình 3D: Nhát búa trong lò rèn', en: '3D model: A Hammer Blow in the Forge', bai: 'KHTN 9, bài 2 · bản nháp' },
-    { content: 'khtn9-bai5', topic: 'quang', href: 'mo-phong/bai-5/', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', bai: 'KHTN 9, bài 5 · bản nháp' },
+    { content: 'khtn9-bai5', topic: 'quang', href: 'mo-phong/bai-5/', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Hidden Coin', bai: 'KHTN 9, bài 5 · bản nháp' },
     { content: 'khtn9-bai23', topic: 'huuco', href: 'mo-phong/bai-22-23/', vi: 'Mô hình 3D: Bốn cánh tay của Carbon', en: '3D model: Carbon\'s Four Arms', bai: 'KHTN 9, bài 22, 23 · bản nháp' },
     { content: 'khtn9-bai28', topic: 'phantu', href: 'mo-phong/bai-28/', vi: 'Mô hình 3D: Giọt Dầu thành xà phòng', en: '3D model: From Oil to Soap', bai: 'KHTN 9, bài 28 · bản nháp' },
     { content: 'khtn9-bai51', topic: 'sinh', href: 'mo-phong/bai-51/', vi: 'Mô hình 3D: Từ phân tử đến tế bào', en: '3D model: From Molecules to Cells', bai: 'KHTN 9, bài 51 · bản nháp' },
+    { content: 'khtn9-bai1', topic: 'quang', href: 'mo-phong/bai-1/', vi: 'Mô hình 3D: Phòng thí nghiệm của em', en: '3D model: My Science Lab', bai: 'KHTN 9, bài 1 · bản nháp' },
+    { content: 'khtn9-bai4', topic: 'nangluong', href: 'mo-phong/bai-4/', vi: 'Mô hình 3D: Ròng rọc ở công trường', en: '3D model: The Pulley at the Building Site', bai: 'KHTN 9, bài 4 · bản nháp' },
+    { content: 'khtn9-bai15', topic: 'tu', href: 'mo-phong/bai-15/', vi: 'Mô hình 3D: Một dòng điện, bốn tác dụng', en: '3D model: What Can AC Do?', bai: 'KHTN 9, bài 15 · bản nháp' },
+    { content: 'khtn9-bai29', topic: 'phantu', href: 'mo-phong/bai-29/', vi: 'Mô hình 3D: Chiếc gương từ đường nho', en: '3D model: A Mirror Made from Sugar', bai: 'KHTN 9, bài 29 · bản nháp' },
+    { content: 'khtn9-bai33', topic: 'trai', href: 'mo-phong/bai-33/', vi: 'Mô hình 3D: Kho báu dưới chân em', en: '3D model: Treasure Under Our Feet', bai: 'KHTN 9, bài 33 · bản nháp' },
+    { content: 'khtn9-bai41', topic: 'sinh', href: 'mo-phong/bai-41/', vi: 'Mô hình 3D: Một cặp chữ đổi khác', en: '3D model: One Pair Changes', bai: 'KHTN 9, bài 41 · bản nháp' },
+    { content: 'khtn9-bai44', topic: 'sinh', href: 'mo-phong/bai-44/', vi: 'Mô hình 3D: X hay Y?', en: '3D model: X or Y?', bai: 'KHTN 9, bài 44 · bản nháp' },
+    { content: 'khtn9-bai45', topic: 'sinh', href: 'mo-phong/bai-45/', vi: 'Mô hình 3D: Đôi bạn trên nhiễm sắc thể', en: '3D model: Genes That Travel Together', bai: 'KHTN 9, bài 45 · bản nháp' },
+    { content: 'khtn9-bai47', topic: 'sinh', href: 'mo-phong/bai-47/', vi: 'Mô hình 3D: Bộ nhiễm sắc thể kể chuyện', en: '3D model: What Chromosomes Tell Us', bai: 'KHTN 9, bài 47 · bản nháp' },
+    { content: 'khtn9-bai50', topic: 'sinh', href: 'mo-phong/bai-50/', vi: 'Mô hình 3D: Vì sao hươu có cổ dài?', en: '3D model: How Giraffes Got Long Necks', bai: 'KHTN 9, bài 50 · bản nháp' },
     { content: 'khtn9-bai49', topic: 'sinh', href: 'mo-phong/bai-49/', vi: 'Mô hình 3D: Chuyện của Bướm Sẫm', en: '3D model: The Story of a Dark Moth', bai: 'KHTN 9, bài 49 · bản nháp' },
     { content: 'khtn9-bai31', topic: 'phantu', href: 'mo-phong/bai-31/', vi: 'Mô hình 3D: Bí mật trong quả trứng luộc', en: '3D model: The Secret of a Boiled Egg', bai: 'KHTN 9, bài 31 · bản nháp' },
     { content: ['khtn9-bai21', 'khtn9-bai35'], topic: 'hoa', href: 'mo-phong/bai-21/', vi: 'Mô hình 3D: Ruột bút chì và kim cương', en: '3D model: Pencil Lead and Diamond', bai: 'KHTN 9, bài 21, 35 · bản nháp' },

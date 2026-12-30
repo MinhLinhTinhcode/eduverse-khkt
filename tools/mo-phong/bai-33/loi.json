@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chúng ta đang đứng trên lớp vỏ của Trái Đất."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Dưới chân em có rất nhiều loại đất, đá."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Dưới đó có kho báu gì nhỉ? Em cùng khoan xuống xem nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Đất, đá trong vỏ Trái Đất được tạo nên từ nhiều nguyên tố hoá học. Theo em, nguyên tố nào có nhiều nhất?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Vỏ Trái Đất là phần cứng ở ngoài cùng của Trái Đất. Ta khoan xuống từ từ. Em nhìn từng lớp đất, đá."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Mỗi cột đá cao theo phần trăm khối lượng của một nguyên tố. Em so sánh hai cột cao nhất."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Đây là bốn loại đá: thạch anh, dolomite, đá hoa cương, và đá cẩm thạch. Em đọc thành phần của từng loại."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta xếp các loại đá vào ba khay, theo loại chất có trong đá. Em nhìn xem thạch anh nằm ở khay nào."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Con người lấy từ vỏ Trái Đất nhiên liệu, nguyên liệu, và vật liệu. Em nhìn quả đồi quặng sau nhiều năm khai thác."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Các nguyên tố nhiều nhất trong vỏ Trái Đất là oxygen và silicon. Đất, đá chứa chủ yếu các oxide và muối. Tài nguyên không vô tận, nên ta cần tiết kiệm và tái chế."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Vỏ Trái Đất giàu oxygen và silicon. Nhưng tài nguyên trong đó có thể cạn kiệt, nên chúng ta phải tái chế."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo mũi khoan xuống sâu, dừng lại đúng ở lớp than."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cầm từng viên đá, xếp vào đúng khay của nó."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Cầm từng món phế liệu, thả vào thùng tái chế."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Dưới lớp đất có cát trắng, đá vôi, than, dầu mỏ và khí thiên nhiên, rồi tới đá hoa cương. Đó đều là tài nguyên."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Oxygen nhiều nhất, thứ hai là silicon. Hai nguyên tố này cộng lại chiếm gần ba phần tư khối lượng vỏ Trái Đất."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Bốn loại đá này được tạo thành từ các nguyên tố như silicon, oxygen, calcium, magnesium và carbon."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Thạch anh là oxide. Đá hoa cương chứa muối silicate. Dolomite và đá cẩm thạch chứa muối carbonate."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Sau nhiều năm khai thác, mỏ cạn kiệt dần, còn bãi phế thải thì lớn lên, gây ô nhiễm môi trường."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Vì vậy, chúng ta cần tiết kiệm, bảo vệ tài nguyên, và dùng vật liệu tái chế."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Mỗi món phế liệu được tái chế, là mỏ đỡ bị đào thêm một chút. Em cầm từng món, thả vào thùng tái chế nhé."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Cả chiếc bánh là khối lượng của vỏ Trái Đất. Em cầm một miếng, kéo ra ngoài để xem đó là nguyên tố nào."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Vỏ Trái Đất là lớp đất, đá cứng ở ngoài cùng."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Silicon chiếm hai mươi tám phẩy hai phần trăm, đứng thứ hai."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Hai nguyên tố cộng lại là bảy mươi tư phẩy ba phần trăm."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Đá hoa cương chứa muối silicate của nhôm, natri, kali, calcium."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Thạch anh gồm silicon và oxygen, nên là oxide."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Mỏ hình thành rất lâu, nên khai thác mãi sẽ cạn kiệt."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn xem ta đang đứng trên phần nào."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em tìm cột đá cao thứ hai."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em cộng bốn mươi sáu với hai mươi tám."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em đọc nhãn đặt dưới viên đá có nhiều đốm."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em đọc công thức: chỉ có silicon và oxygen."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em so quả đồi lúc đầu với lúc sau."
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Oxygen và silicon cộng lại chiếm bao nhiêu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Which element is most common in the crust?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "The Earth's crust is rich in oxygen and silicon, but its resources can run out, so we must recycle."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "We live on the crust."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "It is made of many rocks."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What treasure is down there?"
+ ],
+ [
+  "w_dri",
+  "mau",
+  "en",
+  "This is a drill."
+ ],
+ [
+  "w_san",
+  "mau",
+  "en",
+  "This is white sand."
+ ],
+ [
+  "w_lim",
+  "mau",
+  "en",
+  "This is limestone."
+ ],
+ [
+  "w_coa",
+  "mau",
+  "en",
+  "This is coal."
+ ],
+ [
+  "w_oil",
+  "mau",
+  "en",
+  "This is crude oil."
+ ],
+ [
+  "w_gra",
+  "mau",
+  "en",
+  "This is granite."
+ ],
+ [
+  "w_bau",
+  "mau",
+  "en",
+  "This is bauxite."
+ ],
+ [
+  "w_qua",
+  "mau",
+  "en",
+  "This is quartz."
+ ],
+ [
+  "w_dol",
+  "mau",
+  "en",
+  "This is dolomite."
+ ],
+ [
+  "w_mar",
+  "mau",
+  "en",
+  "This is marble."
+ ],
+ [
+  "w_min",
+  "mau",
+  "en",
+  "This is a mine."
+ ],
+ [
+  "w_bin",
+  "mau",
+  "en",
+  "This is a recycling bin."
+ ]
+]

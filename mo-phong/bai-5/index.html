@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Đồng xu tàng hình — EduVerse</title>
 <link rel="stylesheet" href="../chung/phong.css?v=6ccb5dca2a">
-<link rel="stylesheet" href="style.css?v=2abe09d715">
+<link rel="stylesheet" href="style.css?v=3d9bd5e6f2">
 <link rel="stylesheet" href="../chung/mau.css?v=6ccb5dca2a">
 </head>
 <body>
@@ -20,17 +20,17 @@
 <div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
 <div class="bigl" id="big" hidden aria-live="polite"></div>
 <div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
-<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Cốc không, rót nước, tia sáng gãy khúc, đo góc, vị trí nhìn thấy đồng xu"><div class="tick" aria-hidden="true"><span>Cốc không</span><span>Rót nước</span><span>Tia sáng</span><span>Đo góc</span><span>Tìm ảnh</span></div></div></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Cốc không, rót nước, tia sáng gãy khúc, đo góc, vị trí nhìn thấy đồng xu"><div class="tick" aria-hidden="true"><span>Cốc không</span><span>Rót nước</span><span>Tia sáng</span><span>Đo góc</span><span>Tìm vị trí</span></div></div></div>
 <div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
 <div class="start" id="start"><h1>Đồng xu tàng hình</h1><p lang="en">The Hidden Coin</p><button class="go" id="begin">Bắt đầu</button></div>
 </section>
 
 <section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
 </main>
-<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Về mô hình này</p><p>Theo SGK Khoa học tự nhiên 9 (Kết nối tri thức), Bài 5, trang 25 đến 29: đồng xu trong cốc (Hình 5.6), khối bán trụ thuỷ tinh và vòng tròn chia độ (Hình 5.1, 5.2), số đo góc theo Bảng 5.1, chiết suất của nước 1,333 (Bảng 5.2), ống hút trong cốc nước (mục Em có thể).</p><p>Đường đi của tia sáng được tính đúng theo định luật khúc xạ. Hình đã giản lược: chiếc cốc được cắt đôi để nhìn vào trong; chỉ vẽ một tia sáng từ đồng xu; ảnh vẽ thẳng phía trên đồng xu như Hình 5.6.</p><p>Phần thêm của mô hình: ô tròn “mắt thấy gì” và nút “Nhìn qua mắt”.</p>
-<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 28/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
-<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Về mô hình này</p><p>Theo SGK Khoa học tự nhiên 9 (Kết nối tri thức), Bài 5, trang 25 đến 29: đồng xu trong cốc (Hình 5.6), khối bán trụ thuỷ tinh và vòng tròn chia độ (Hình 5.1, 5.2), số đo góc theo Bảng 5.1, chiết suất của nước 1,333 (Bảng 5.2), ống hút trong cốc nước (mục Em có thể).</p><p>Đường đi của tia sáng được tính đúng theo định luật khúc xạ. Hình đã giản lược: chiếc cốc được cắt đôi để nhìn vào trong; chỉ vẽ một tia sáng từ đồng xu; vị trí nhìn thấy đồng xu vẽ thẳng phía trên đồng xu như Hình 5.6.</p><p>Phần thêm của mô hình: ô tròn “mắt thấy gì”, nút “Nhìn qua mắt” và các vật cầm kéo được ở bước Khám phá: bình nước, đèn chiếu, con mắt, ống hút, mực nước.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 28/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js 0.188.0 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
 <script src="../chung/three.min.js?v=6ccb5dca2a"></script>
-<script src="app.js?v=2abe09d715"></script>
+<script src="app.js?v=3d9bd5e6f2"></script>
 </body>
 </html>

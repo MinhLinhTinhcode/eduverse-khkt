@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Chúng mình là gạch đỏ, đang nằm dưới đất chờ xây nhà."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Sợi dây vắt qua ròng rọc sẽ kéo chúng mình lên cao."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Kéo nhanh hay kéo chậm, lần nào có công suất lớn hơn? Em cùng thử nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Cùng kéo một chồng gạch lên cao hai mét, một lần kéo nhanh, một lần kéo chậm. Theo em, lần nào có công suất lớn hơn?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Ta kéo dây, chồng gạch đi lên theo hướng của lực. Em nhìn lực, quãng đường, và công trên bảng."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Bây giờ ta giữ yên chồng gạch ở trên cao. Em nhìn xem công có tăng thêm không."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Lần này, chồng gạch nặng gấp đôi, cũng kéo lên hai mét. Em so sánh hai đường trên đồ thị."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Vẫn chồng gạch ấy, vẫn hai mét, nhưng ta kéo nhanh gấp đôi. Em so sánh công và thời gian."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Hai xe nâng cùng nâng thùng hàng lên cao một mét. Em xem mỗi giây, xe nào thực hiện được nhiều công hơn."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Công bằng lực nhân với quãng đường dịch chuyển theo hướng của lực. Công suất là tốc độ thực hiện công, bằng công chia cho thời gian."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Hai lần kéo thực hiện công như nhau. Lần kéo nhanh tốn ít thời gian hơn, nên có công suất lớn hơn."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để biết tên và công dụng của từng dụng cụ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cầm tay kéo màu đỏ, kéo xuống, đưa chồng gạch lên cao hai mét."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo lại thật nhanh lên hai mét, rồi thả tay, để công suất đạt từ hai trăm oát."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Lực kéo một trăm niutơn, quãng đường hai mét. Công bằng một trăm nhân hai, là hai trăm jun."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Chồng gạch đứng yên thì quãng đường không tăng. Tay vẫn giữ dây, nhưng lực kéo không thực hiện công."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Lực lớn gấp đôi, cùng quãng đường, thì công lớn gấp đôi."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Công bằng nhau, nhưng thời gian giảm một nửa, nên công suất tăng gấp đôi."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Mỗi giây, xe thứ nhất thực hiện năm mươi jun, xe thứ hai chỉ khoảng bốn mươi bảy jun. Xe thứ nhất có công suất lớn hơn."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Vậy là nâng vật nặng hơn chưa chắc đã có công suất lớn hơn."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Sợi dây kéo xe hướng xiên lên trên. Em cầm tay kéo, đổi góc của dây, rồi xem công thay đổi thế nào."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Em thử lái xe nâng nhé. Kéo càng nâng lên cao một mét, rồi so công suất của hai xe."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Công bằng lực nhân với quãng đường theo hướng của lực."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Vật không dịch chuyển thì không có công cơ học."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Lực gấp đôi, quãng đường như cũ, nên công gấp đôi."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Cùng lực, cùng quãng đường, nên công bằng nhau."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Cùng một công, ai làm nhanh hơn thì công suất lớn hơn."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Năm trăm jun chia mười giây, được năm mươi oát."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn dòng tính ở góc màn hình."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn đường trên đồ thị: nó có đi lên nữa không?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em so hai trăm jun với bốn trăm jun."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em so độ cao cuối cùng của hai đường trên đồ thị."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn xem đường nào dốc hơn."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em chia công của mỗi xe cho thời gian của xe đó."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Lần kéo nào có công suất lớn hơn?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Which pull has more power?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Both pulls do the same work, but the faster pull takes less time, so it has more power."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! We are red bricks."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "A rope can lift us up."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Fast or slow: which has more power?"
+ ],
+ [
+  "w_pul",
+  "mau",
+  "en",
+  "This is a pulley."
+ ],
+ [
+  "w_rop",
+  "mau",
+  "en",
+  "This is a rope."
+ ],
+ [
+  "w_loa",
+  "mau",
+  "en",
+  "This is a load."
+ ],
+ [
+  "w_rul",
+  "mau",
+  "en",
+  "This is a ruler."
+ ],
+ [
+  "w_gra",
+  "mau",
+  "en",
+  "This is a graph."
+ ],
+ [
+  "w_han",
+  "mau",
+  "en",
+  "This is a handle."
+ ],
+ [
+  "w_bea",
+  "mau",
+  "en",
+  "This is a wooden beam."
+ ],
+ [
+  "w_sca",
+  "mau",
+  "en",
+  "This is a scaffold."
+ ],
+ [
+  "w_car",
+  "mau",
+  "en",
+  "This is a cart."
+ ],
+ [
+  "w_for",
+  "mau",
+  "en",
+  "This is a forklift truck."
+ ],
+ [
+  "w_crt",
+  "mau",
+  "en",
+  "This is a wooden crate."
+ ],
+ [
+  "w_pla",
+  "mau",
+  "en",
+  "This is a strong platform."
+ ]
+]

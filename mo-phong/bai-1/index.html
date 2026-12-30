@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phòng thí nghiệm của em — EduVerse</title>
+<link rel="stylesheet" href="../chung/phong.css?v=6ccb5dca2a">
+<link rel="stylesheet" href="style.css?v=1630a43495">
+<link rel="stylesheet" href="../chung/mau.css?v=6ccb5dca2a">
+</head>
+<body>
+<main class="app wide" id="app">
+<section class="stage" id="stage" aria-label="Mô hình phòng thí nghiệm Khoa học tự nhiên 9">
+
+<canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
+<div class="rt" id="g1" style="visibility:hidden"><b>0</b></div><div class="rt" id="g2" style="visibility:hidden"><b>0</b></div><div class="rt" id="g3" style="visibility:hidden"><b>0</b></div><div class="rt" id="g4" style="visibility:hidden"><b>0</b></div><div class="rt" id="g5" style="visibility:hidden"><b>0</b></div><div class="rt" id="g6" style="visibility:hidden"><b>0</b></div><div class="rt" id="h1" style="visibility:hidden"><b>0</b></div><div class="rt" id="h2" style="visibility:hidden"><b>0</b></div><div class="rt" id="h3" style="visibility:hidden"><b>0</b></div><div class="rt" id="h4" style="visibility:hidden"><b>0</b></div><div class="rt" id="h5" style="visibility:hidden"><b>0</b></div><div class="rt" id="h6" style="visibility:hidden"><b>0</b></div>
+<div class="fx" id="fx" hidden></div>
+<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+<div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
+<div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
+<div class="bigl" id="big" hidden aria-live="polite"></div>
+<div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Dụng cụ, tia sáng, ảnh, dòng điện, đun nóng"><div class="tick" aria-hidden="true"><span>Dụng cụ</span><span>Tia sáng</span><span>Hứng ảnh</span><span>Dòng điện</span><span>Đun nóng</span></div></div></div>
+<div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
+<div class="start" id="start"><h1>Phòng thí nghiệm của em</h1><p lang="en">My Science Lab</p><button class="go" id="begin">Bắt đầu</button></div>
+</section>
+
+<section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
+</main>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Về mô hình này</p><p>Theo SGK Khoa học tự nhiên 9 (Kết nối tri thức), Bài 1, trang 6 đến 9: nguồn sáng (Hình 1.1), bản bán trụ và bảng chia độ (Hình 1.2), bộ dụng cụ tìm hiểu ảnh qua thấu kính (Hình 1.3), điện kế (Hình 1.4), đồng hồ đo điện đa năng (Hình 1.5), cuộn dây có hai đèn LED (Hình 1.6), bát sứ, phễu, bình cầu, lưới tản nhiệt (Hình 1.7 đến 1.10), bảo quản hoá chất.</p><p><b>An toàn:</b> không để tia laser chiếu vào mắt; đọc kĩ nhãn trước khi dùng hoá chất; chỉ làm thí nghiệm khi có thầy cô hướng dẫn.</p><p>Phần thêm của mô hình: vết nóng đỏ dưới đáy bình, ảnh phóng to trên tường và tủ cất hoá chất là hình minh hoạ. Phần viết báo cáo khoa học (mục III) không làm trong mô hình.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 28/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js 0.188.0 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<script src="../chung/three.min.js?v=6ccb5dca2a"></script>
+<script src="app.js?v=1630a43495"></script>
+</body>
+</html>

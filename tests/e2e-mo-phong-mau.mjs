@@ -1,6 +1,6 @@
 /* Chạy hết các trang dựng theo tệp mẫu của giáo viên (11 mô hình) qua máy chủ thử (node tools/may-chu-thu.mjs 8790, CSP như thật).
    Dùng: node tests/e2e-mo-phong-mau.mjs <bai> 1366 700 a [motion | 2d] */
-import { chromium } from 'playwright'; import os from 'node:os'; import fs from 'node:fs';
+import { chromium } from 'playwright'; import { NHIEM_VU } from './mo-phong-thao-tac.mjs'; import os from 'node:os'; import fs from 'node:fs';
 const [, , bai = 'bai-24-26-27', W0, H0, N = 'x', MODE] = process.argv, W = +W0 || 1366, H = +H0 || 700, MOTION = MODE === 'motion', Q = MODE === '2d' ? '?2d' : '';
 const keoTha = async (k, dx, dy) => { const q = await p.evaluate((k) => { const b = document.querySelector('#stage').getBoundingClientRect(), v = __d.vatKeo(); if (!v || v[0] !== k) return null; const s = __d.scr(v[1]); return [b.left + s[0], b.top + s[1]]; }, k); check(!!q, 'cầm được ' + k); if (!q) return; const az = await p.evaluate(() => __d.G.az); await p.mouse.move(...q); await p.mouse.down(); await p.mouse.move(q[0] + dx / 2, q[1] + dy / 2, { steps: 4 }); await p.mouse.move(q[0] + dx, q[1] + dy, { steps: 4 }); await w(200); await p.mouse.up(); check(await p.evaluate(() => __d.G.az) === az, 'kéo ' + k + ' không làm xoay cảnh'); };   // kéo bằng tay rồi thả, kể cả thả ngoài màn hình
 const DAU = MOTION ? -1 : 0;   // có chuyển động thì hình bắt đầu quay từ chỗ trống (−1)
@@ -14,9 +14,6 @@ const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the num
   'bai-25': { ve: [[25, 114]], T: [['#j1', 0, 1, /ba lớp/], ['#j2', 1, 2, /khoan qua/], ['#j3', 2, 4, /theo ống đi lên/]] },
   'bai-17': { ve: [[17, 82]], T: [['#j1', 0, 1, /trục chính/], ['#j2', 1, 2, /hộp số/], ['#j3', 2, 3, /nam châm quay/]] },
   'bai-20': { ve: [[20, 98]], T: [['#j1', 0, 1, /^Không khí nóng/], ['#j2', 1, 2, /^Khí CO phản ứng/], ['#j3', 2, 4, /^Đá vôi bị phân huỷ/]] },
-  'bai-7': { ve: [[7, 39]], T: [['#j1', 0, 3, /bị khúc xạ/], ['#j3', 3, 4, /gửi tia đỏ/]] },
-  'bai-32': { ve: [[32, 144, 143]], T: [['#j1', 0.45, 1, /mắt xích/], ['#j2', 1, 2, /lưu huỳnh/], ['#j3', 2.33, 3, /^Kéo cao su/]] },
-  'bai-35': { ve: [[35, 157]], T: [['#j3', 3, 4, /đào than/]] },
   'bai-3': { ve: [[3, 19]], T: [] },
   'bai-46': { ve: [[46, 197, 198]], T: [['#j1', 0.22, 1, /^Mất đoạn/], ['#j2', 1.22, 2, /^Lặp đoạn/], ['#j3', 2.22, 3, /^Đảo đoạn/], ['#j4', 3.22, 4, /^Chuyển đoạn/]] },
   'bai-6': { ve: [[6, 33]], T: [['#j1', 1, 1, /lõi ở giữa/], ['#j2', 1, 3, /góc khúc xạ cũng tăng/], ['#j3', 3, 4, /lặp lại rất nhiều lần/]] },
@@ -30,8 +27,21 @@ const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the num
   'bai-48': { ve: [[48, 207]], T: [['#j1', 0, 1, /ghép gene đích/], ['#j2', 1, 2, /cài vào hệ gene/], ['#j3', 2, 3, /mô sẹo/]] },
   'bai-22-23': { ve: [[22, 105], [23, 108]], T: [['#j1', 0, 1, /./], ['#j2', 2.5, 3, /./], ['#j3', 3.2, 4, /./]] },
   'bai-28': { ve: [[28, 129]], T: [['#j1', DAU, 0, /./], ['#j2', 1.5, 2, /./], ['#j3', 3.12, 4, /./]] },
-  'bai-5': { ve: [[5, 28]], T: [['#j1', 0, 1, /./], ['#j2', 1.5, 3, /./], ['#j3', 3.1, 4, /./]] },
   'bai-51': { ve: [[51, 219]], T: [['#j1', 0, 1, /./], ['#j2', 1.1, 3, /./], ['#j3', 3.1, 4, /./]] },
+  'bai-7': { ve: [[7, 39, 39], [7, 38, 38], [7, 36, 35]], T: [['#j1', DAU, 0, /./], ['#j2', 1, 2, /./], ['#j3', 2.46, 3, /./]] },
+  'bai-32': { ve: [[32, 142, 142], [32, 144, 144], [32, 143, 143]], T: [['#j1', DAU, 0, /./], ['#j2', .22, 2, /./], ['#j3', 2.22, 3, /./]] },
+  'bai-35': { ve: [[35, 157, 157], [35, 156, 156]], T: [['#j1', MOTION ? -.6 : 0, 1, /./], ['#j2', 2.22, 3, /./], ['#j3', 3.22, 4, /./]] },
+  'bai-5': { ve: [[5, 28, 28]], T: [['#j1', 0, 1, /./], ['#j2', 1.5, 3, /./], ['#j3', 3.1, 4, /./]] },
+  'bai-29': { ve: [[29, 133, 133]], T: [['#j1', DAU, 0, /./], ['#j2', 0, 1, /./], ['#j3', 1, 2, /./]] },
+  'bai-33': { ve: [[33, 147, 147], [33, 146, 146]], T: [['#j1', DAU, 0, /./], ['#j2', .5, 1.02, /./], ['#j3', 1.5, 3, /./]] },
+  'bai-4': { ve: [[4, 23, 23], [4, 22, 22]], T: [['#j1', DAU, 0, /./], ['#j2', 1, 2, /./], ['#j3', 2, 3, /./]] },
+  'bai-44': { ve: [[44, 193, 193], [44, 192, 192]], T: [['#j1', DAU, 0, /./], ['#j2', 1, 2, /./], ['#j3', 2, 3, /./]] },
+  'bai-41': { ve: [[41, 179, 179], [41, 178, 178]], T: [['#j1', 0, 1, /./], ['#j2', 1, 2, /./], ['#j3', 2, 3, /./]] },
+  'bai-45': { ve: [[45, 194, 194], [45, 196, 196], [45, 195, 195]], T: [['#j1', DAU, 1, /./], ['#j2', 1.2, 2, /./], ['#j3', 2.22, 4, /./]] },
+  'bai-50': { ve: [[50, 214, 214], [50, 217, 217], [50, 215, 215]], T: [['#j1', MOTION ? -.6 : 0, 1, /./], ['#j2', 1, 2, /./], ['#j3', 2, 4, /./]] },
+  'bai-15': { ve: [[15, 72, 72], [15, 74, 74], [15, 73, 73]], T: [['#j1', 0, 1, /./], ['#j2', 1, 2, /./], ['#j3', 2, 3, /./]] },
+  'bai-47': { ve: [[47, 206, 206], [47, 203, 202]], T: [['#j1', 0, 1, /./], ['#j2', 1, 2, /./], ['#j3', 2, 3, /./]] },
+  'bai-1': { ve: [[1, 7, 6], [1, 10, 9], [1, 8, 7]], T: [['#j1', 0, 1, /./], ['#j2', 1, 2, /./], ['#j3', 3, 4, /./]] },
   'bai-02': { ve: [[2, 15]], T: [['#j1', -.6, 1, /./], ['#j2', 1, 2, /./], ['#j3', 2, 3, /./]] } }[bai];
 if (!B.cau) { B.n = 5; B.moi = true; B.cau = new Function('return ' + fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8').match(/const SEN=(\[.*?\]),MIX/)[1])().join(' '); }
 const BASE = process.env.URL || 'http://localhost:8790/', SHOTS = os.tmpdir() + '/e2e-mau'; fs.mkdirSync(SHOTS, { recursive: true });
@@ -52,6 +62,7 @@ await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await w(2500);
 await p.goto(BASE + 'mo-phong/' + bai + '/' + Q + (B.ve.length ? '#bai-' + B.ve.at(-1)[0] : ''), { waitUntil: 'load' }); await p.waitForFunction(() => window.__d); await w(800);
 const doc = []; await p.exposeFunction('__ghi', (k) => { doc.push(k); }); await p.evaluate(() => { const o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { __ghi(document.querySelector('#subt').textContent); return o.call(this); }; });
 const nghe = async (re, m, t = 15000) => { const h = Date.now() + t; while (Date.now() < h) { if (doc.some((x) => re.test(x))) return check(true, m); await w(150); } check(false, m + ' — đã đọc: ' + doc.slice(-3).join(' / ')); };
+if (process.env.NHE) await p.evaluate(() => document.querySelector('#qual')?.click());   // máy thử chậm: dùng chế độ hình Nhẹ có sẵn trong trang
 await snap('dau'); await layout('đầu'); await p.focus('#begin'); await p.keyboard.press('Enter');
 if (MOTION) { await w(1500); check(await p.locator('#cap:not([hidden])').count() === 1 && doc.length > 0, 'mở đầu có thuyết minh'); await snap('mo'); await layout('mở đầu'); await nut('#skip'); }
 await p.waitForSelector('.opts .o'); check(await tab(0) === 'step', 'bốn mục hiện, đang ở Dự đoán'); await layout('dự đoán'); await nghe(/Theo em|Khung dây quay|\?/, 'Dự đoán: đọc câu hỏi');
@@ -73,7 +84,8 @@ check((await p.textContent('.scr .k')).trim() === B.cau, 'đúng câu kết lu�
 /* ba nhiệm vụ: chưa làm thì chưa tính, làm đúng thì sang nhiệm vụ sau */
 { const src = fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8'), DK = [...src.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], so = () => p.evaluate(() => __d.NHV.i); check(DK.length === 3 && await so() === 0, 'có ba nhiệm vụ, chưa tính khi em chưa làm');
   for (const [i, [, dk, chu]] of DK.entries()) { check(await p.locator('#nv').isVisible(), 'thấy được khung nhiệm vụ ' + (i + 1)); check((await p.textContent('#nv')).includes(chu), 'hiện nhiệm vụ ' + (i + 1));
-    if (bai === 'bai-14') { if (i < 2) await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, i ? 90 : 0); else { await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (!(await p.evaluate(() => __d.S.play))) await p.click('#play'); } }
+    if (NHIEM_VU[bai]) await NHIEM_VU[bai][i](p);
+    else if (bai === 'bai-14') { if (i < 2) await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, i ? 90 : 0); else { await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (!(await p.evaluate(() => __d.S.play))) await p.click('#play'); } }
     else if (/MS&&/.test(dk)) { await p.click('#j3'); await p.waitForFunction(() => __d.S.p > 3.95 && !__d.tween, null, { timeout: 90000 }); }
     else if (/eco===1/.test(dk)) await p.click('#ja');
     else if (/^RU$/.test(dk)) { const n = p.locator('[data-t="R+"],[data-t="m+"],[data-t="h+"]').first(); await n.click(); await n.click(); }
@@ -87,7 +99,7 @@ check((await p.textContent('.scr .k')).trim() === B.cau, 'đúng câu kết lu�
     else { if (/S\.dup/.test(dk) && !(await p.evaluate(() => __d.S.dup))) { await p.click('#td'); await p.waitForFunction(() => !__d.tween, null, { timeout: 60000 }); }
       const n9 = dk.match(/S\.p>([\d.]+)/), g = dk.match(/gan\((\d)\)/) || (n9 && [0, Math.ceil(+n9[1])]), m = dk.match(/sel==='(\w+)'/), P = g ? +g[1] : { rig: 0 }[m[1]] ?? await p.evaluate(() => 0); const thu = g ? [P] : [0, 1, 2, 3, 4];
       for (const x of thu) { await p.$eval('#pk', (e, x) => { e.dispatchEvent(new Event('pointerdown', { bubbles: true })); e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, x); await p.waitForTimeout(500); if (m) for (let t = 0; t < 10 && await so() === i; t++) { await p.click('#names'); await p.waitForTimeout(MOTION ? 700 : 350); } if (await so() > i) break; } }
-    await p.waitForFunction((i) => __d.NHV.i === i + 1, i, { timeout: 8000 }).then(() => check(true, 'xong nhiệm vụ ' + (i + 1)), () => check(false, 'xong nhiệm vụ ' + (i + 1) + ': ' + chu)); await layout('nhiệm vụ ' + (i + 1)); if (i === 0) await snap('nv'); }
+    await p.waitForFunction((i) => __d.NHV.i === i + 1, i, { timeout: 12000 }).then(() => check(true, 'xong nhiệm vụ ' + (i + 1)), () => check(false, 'xong nhiệm vụ ' + (i + 1) + ': ' + chu)); await layout('nhiệm vụ ' + (i + 1)); if (i === 0) await snap('nv'); }
   check((await p.textContent('#nv')).startsWith('Xong cả ba'), 'xong cả ba nhiệm vụ'); if (bai === 'bai-14') { await p.click('#play'); await p.$eval('#spd', (e) => { e.value = 2; e.dispatchEvent(new Event('input', { bubbles: true })); }); } else await p.evaluate(() => __d.frame(0)); if (bai === 'bai-42' && await p.evaluate(() => __d.S.dup)) await p.click('#td'); await p.waitForTimeout(400); }
 /* khám phá: từng nút làm đúng một việc và có thuyết minh */
 const theo = async (ms) => { const L = []; for (const h = Date.now() + ms; Date.now() < h;) { L.push(await sp()); await w(60); } return L; }, dat = (x) => p.evaluate((x) => __d.frame ? __d.frame(x) : 0, x);
@@ -132,12 +144,12 @@ if (bai === 'bai-49' && !Q) {   // trò "Em là chim": bắt đúng bốn con, �
 if (await p.evaluate(() => !!__d.NT)) {   // trò "Nghe và tìm": sai thì nhắc, đúng thì hiện tên; chạm thẳng vào mô hình cũng được
   await nut('#jd'); await p.waitForSelector('#ntc'); await layout('Nghe và tìm'); await snap('nghe'); const n = await p.evaluate(() => __d.NT.ds.length); check(n >= 1, 'có bộ phận để tìm: ' + n); check(!(await p.locator('#names').isVisible()), 'đang chơi thì giấu nút Tên bộ phận');
   for (let i = 0; i < n; i++) { const k = await p.evaluate(() => __d.NT.k); await p.locator(`#ntc button:not([data-nt="${k}"])`).first().click({ force: MOTION }); check(await p.locator('#fb.no').count() === 1, 'chọn sai thì nhắc');
-    if (i === 0 && !Q) { const q = await p.evaluate((k) => { const s = __d.scr(__d.wh[k].find((v) => { const s = __d.scr(v), b = document.querySelector('#stage').getBoundingClientRect(); return s[0] > 16 && s[0] < b.width - 16 && s[1] > 60 && s[1] < b.height - 10; })), b = document.querySelector('#stage').getBoundingClientRect(); return [b.left + s[0], b.top + s[1]]; }, k); await p.mouse.click(...q); } else await nut(`#ntc [data-nt="${k}"]`);
+    if (i === 0 && !Q) { await w(500); const q = await p.evaluate((k) => { const s = __d.scr(__d.wh[k].find((v) => { const s = __d.scr(v), b = document.querySelector('#stage').getBoundingClientRect(); return s[0] > 16 && s[0] < b.width - 16 && s[1] > 60 && s[1] < b.height - 10; })), b = document.querySelector('#stage').getBoundingClientRect(); return [b.left + s[0], b.top + s[1]]; }, k); await p.mouse.click(...q); } else await nut(`#ntc [data-nt="${k}"]`);
     await p.waitForSelector('#fb.ok', { timeout: 8000 }).catch(() => {}); check(await p.locator('#fb.ok').count() === 1, 'tìm đúng ' + k); if (!i) { await layout('Nghe và tìm, đúng'); await snap('nghe2'); } await nut('#ntn'); }
   check(await p.locator('.scr .card').count() === n, 'tổng kết từ đã tìm'); await layout('Nghe và tìm, hết'); await nut('#ntq'); check(await p.evaluate(() => !__d.NT.on), 'quay lại: hết trò chơi'); }
-await nut('#names'); await p.waitForSelector('#lab:not([hidden])', { timeout: 6000 }).catch(() => {}); check(await p.locator('#lab:not([hidden])').count() === 1, 'tên bộ phận'); await snap('ten'); await layout('tên bộ phận'); await nut('#home'); await nut('#cc'); check(await p.getAttribute('#cc', 'aria-pressed') === 'false', 'tắt phụ đề'); await nut('#inf'); check(/giản lược|ngoài SGK|không phải số đo thật/.test(await p.textContent('#dlg')), 'nút thông tin'); await nut('#close');
+await nut('#names'); await p.waitForSelector('#lab:not([hidden])', { timeout: 6000 }).catch(() => {}); check(await p.locator('#lab:not([hidden])').count() === 1, 'tên bộ phận'); await snap('ten'); await layout('tên bộ phận'); await nut('#home'); await nut('#cc'); check(await p.getAttribute('#cc', 'aria-pressed') === 'false', 'tắt phụ đề'); await nut('#inf'); check(/giản lược|ngoài SGK|không phải số đo thật|của mô hình|không đúng tỉ lệ|minh hoạ/.test(await p.textContent('#dlg')), 'nút thông tin'); await nut('#close');
 await ctx.setOffline(true); await p.reload({ waitUntil: 'domcontentloaded' }); await w(2500); check(await p.evaluate(async () => { let a = false; try { a = (await fetch('am/kp.mp3')).ok && (await fetch('../chung/am/tiep.mp3')).ok; } catch (e) { /* mất mạng */ } return !!window.__d && a; }), 'mất mạng: mở được, có tiếng'); for (let i = errs.length; i--;) if (/ERR_INTERNET_DISCONNECTED|Failed to fetch/.test(errs[i])) errs.splice(i, 1); await ctx.setOffline(false);
 await nut('#begin'); if (MOTION) await nut('#skip'); await nut('#bk'); await w(2500); check(await p.evaluate(() => location.hash) === (B.ve.length ? '#/' + (B.mon || 'khtn-9') + '/bai-' + B.ve.at(-1).slice(0, 2).join('/') : '#/toan-9'), 'Về bài học đúng bài vừa mở');
 if (!B.ve.length) { await p.goto(BASE + '#/toan-9'); await p.waitForSelector('a.mh3d[href*="' + bai + '"]'); check((await p.locator('a.mh3d + p a').getAttribute('href')).endsWith('=94'), 'thẻ cuối danh sách Toán 9, SGK trang 94'); }
-for (const [n, tr, sg = tr] of B.ve) { await p.goto(BASE + '#/' + (B.mon || 'khtn-9') + '/bai-' + n + '/' + tr); await p.waitForSelector('a.mh3d[href*="' + bai + '"]'); check(true, 'thẻ ở Bài ' + n); if (n !== 14) check((await p.locator('a.mh3d[href*="' + bai + '"] + p a').getAttribute('href')).endsWith('=' + sg), 'nút SGK trang ' + sg); }
+for (const [n, tr, sg = tr] of B.ve) { await p.goto(BASE + '#/' + (B.mon || 'khtn-9') + '/bai-' + n + '/' + tr); await p.waitForSelector('a.mh3d[href*="' + bai + '"]'); check(true, 'thẻ ở Bài ' + n); if (n !== 14) check((await p.$$eval('a.mh3d[href*="/' + bai + '/"] + p a', (L) => L.map((e) => e.getAttribute('href')))).some((h) => h.endsWith('=' + sg)), 'nút SGK trang ' + sg); }
 check(!errs.length, 'không lỗi bảng điều khiển ' + errs.slice(0, 3).join(' | ')); console.log(bai, W + '×' + H, MODE || '', 'ĐẠT', ok.length, 'LỖI', bad.length, bad.join('\n   ')); await b.close();

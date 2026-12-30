@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cầu vồng trong giọt mưa — EduVerse</title>
 <link rel="stylesheet" href="../chung/phong.css?v=6ccb5dca2a">
-<link rel="stylesheet" href="style.css?v=a61d46cf94">
+<link rel="stylesheet" href="style.css?v=0f50f45332">
 <link rel="stylesheet" href="../chung/mau.css?v=6ccb5dca2a">
 </head>
 <body>
 <main class="app wide" id="app">
-<section class="stage" id="stage" aria-label="Mô hình cầu vồng và giọt nước mưa">
+<section class="stage" id="stage" aria-label="Mô hình lăng kính, giọt mưa và cầu vồng">
 
 <canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
-<div class="rt" id="g1" style="visibility:hidden"><b>Ánh sáng trắng</b></div><div class="rt" id="g2" style="visibility:hidden"><b>Khúc xạ</b></div><div class="rt" id="g3" style="visibility:hidden"><b>Phản xạ</b></div><div class="rt" id="g4" style="visibility:hidden"><b>Đỏ</b></div><div class="rt" id="g5" style="visibility:hidden"><b>Tím</b></div><div class="rt" id="g6" style="visibility:hidden"><b>Mắt</b></div><div class="rt" id="g7" style="visibility:hidden"><b>Lăng kính</b></div>
+<div class="rt" id="g1" style="visibility:hidden"><b>0</b></div><div class="rt" id="g2" style="visibility:hidden"><b>0</b></div><div class="rt" id="g3" style="visibility:hidden"><b>0</b></div><div class="rt" id="g4" style="visibility:hidden"><b>0</b></div><div class="rt" id="g5" style="visibility:hidden"><b>0</b></div><div class="rt" id="g6" style="visibility:hidden"><b>0</b></div><div class="rt" id="h1" style="visibility:hidden"><b>0</b></div><div class="rt" id="h2" style="visibility:hidden"><b>0</b></div><div class="rt" id="h3" style="visibility:hidden"><b>0</b></div><div class="rt" id="h4" style="visibility:hidden"><b>0</b></div><div class="rt" id="h5" style="visibility:hidden"><b>0</b></div><div class="rt" id="h6" style="visibility:hidden"><b>0</b></div>
+<div class="fx" id="fx" hidden></div>
 <a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
 <div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
 <div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
 <div class="bigl" id="big" hidden aria-live="polite"></div>
 <div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
-<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Từ cơn mưa đến cầu vồng"><div class="tick" aria-hidden="true"><span>Sau mưa</span><span>Khúc xạ</span><span>Phản xạ</span><span>Tán sắc</span><span>Cầu vồng</span></div></div></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Ánh sáng trắng qua lăng kính, bảy màu, tấm lọc màu, giọt mưa, cầu vồng"><div class="tick" aria-hidden="true"><span>Lăng kính</span><span>Bảy màu</span><span>Lọc màu</span><span>Giọt mưa</span><span>Cầu vồng</span></div></div></div>
 <div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
 <div class="start" id="start"><h1>Cầu vồng trong giọt mưa</h1><p lang="en">A Rainbow in a Raindrop</p><button class="go" id="begin">Bắt đầu</button></div>
 </section>
 
 <section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
 </main>
-<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Theo SGK Bài 7, Lăng kính: sự tán sắc ánh sáng trắng thành bảy màu, tia tím lệch nhiều nhất, tia đỏ lệch ít nhất; cầu vồng: Mặt Trời ở sau lưng, góc nhìn từ 40° đến 42°.</p><p>Hình không đúng tỉ lệ: giọt mưa thật rất nhỏ, thường chỉ khoảng 1 đến 2 milimét. Các màu trong giọt nước và dải cầu vồng được vẽ tách xa hơn thật để dễ nhìn. Tia nắng được vẽ nằm ngang.</p><p>Mỗi giọt nước thật tách ra đủ bảy màu theo nhiều hướng, nhưng từ một chỗ đứng, mắt ta chỉ nhận được khoảng một màu của mỗi giọt. Ở mặt sau giọt nước, một phần ánh sáng cũng lọt ra ngoài; hình chỉ vẽ phần phản xạ.</p><p>Em không nhìn thẳng vào Mặt Trời.</p>
-<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
-<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Về mô hình này</p><p>Theo SGK Khoa học tự nhiên 9 (Kết nối tri thức), Bài 7, trang 34 đến 39: thí nghiệm ánh sáng trắng qua lăng kính (Hình 7.4, 7.5); tấm lọc màu đỏ và màu tím; tia ló lệch về phía đáy lăng kính (Hình 7.6); màu sắc của vật (Hình 7.8, 7.10); đĩa trộn màu (Hình 7.12); đường đi của ánh sáng trong giọt nước và góc nhìn 40° đến 42° (Hình 7.13, mục Em có biết).</p><p>Hình đã giản lược: các màu được vẽ tách xa nhau hơn thật để em dễ nhìn; tia sáng thật không nhìn thấy từ bên cạnh nếu không có bụi hoặc khói. Giọt mưa thật rất nhỏ. Dải màu chuyển liên tục, bảy màu là các màu chính. Trong giọt nước, SGK gọi là phản xạ toàn phần ở mặt sau; mô hình ghi là phản xạ.</p><p>Phần thêm của mô hình: soi hoa bằng ánh sáng màu. Em không nhìn thẳng vào Mặt Trời hoặc vào đèn chiếu mạnh.</p>
+<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 28/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js 0.188.0 (MIT). Phông Nunito (SIL OFL 1.1). Cá heo: bộ hình EduVerse.</p>
+<div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
 <script src="../chung/three.min.js?v=6ccb5dca2a"></script>
-<script src="app.js?v=a61d46cf94"></script>
+<script src="app.js?v=0f50f45332"></script>
 </body>
 </html>

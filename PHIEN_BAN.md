@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.29 — 30/12/2026 (nhánh `mo-phong-31-40`)
+- Mười mô hình 3D mới theo tệp mẫu của giáo viên: Bài 1, 4, 15, 29, 33, 41, 44, 45, 47, 50.
+- Bốn mô hình thay bằng bản cô làm lại: Bài 5, 7, 32, 35. Học sinh cầm, kéo vật bằng tay; chạm năm chấm sáng để học tên.
+- 37 thẻ trong 14 bài học; thẻ phụ mở thẳng cảnh hoặc mức đang học.
+- `tools/mo-phong/tach-mau.py`: một bộ tách chung cho mọi tệp mẫu cùng khung, dùng lại cho các bài sau.
+- Sửa so với tệp mẫu: Bài 4 cuối mức 2 và 3 ghi "0 J" khi gạch vẫn ở độ cao 2 m; em vừa bắt tay làm nhiệm vụ mới thì máy không đặt lại cảnh nữa.
+
 ## 2.28 — 29/12/2026 (nhánh `mo-phong-25-30`, người dùng đã đồng ý đưa lên web)
 - Năm mô hình 3D mới theo tệp mẫu của giáo viên: Bốn cánh tay của Carbon (Bài 22, 23), Giọt Dầu thành xà phòng (Bài 28), Đồng xu tàng hình (Bài 5), Từ phân tử đến tế bào (Bài 51), Nhát búa trong lò rèn (Bài 2).
 - Bài 48 trở lại; Bài 21, 31, 48 có vòng sáng gợi ý ở nhiệm vụ 3 theo bản cô vừa sửa.

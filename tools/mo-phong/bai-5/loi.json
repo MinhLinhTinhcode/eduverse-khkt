@@ -69,19 +69,19 @@
   "nv0",
   "mau",
   "vi",
-  "Rót nước tới khi mắt nhìn thấy đồng xu."
+  "Cầm bình nước, kéo tới miệng cốc rồi rót, tới khi mắt nhìn thấy đồng xu."
  ],
  [
   "nv1",
   "mau",
   "vi",
-  "Chỉnh góc tới bằng sáu mươi độ."
+  "Cầm đèn chiếu, xoay tới góc sáu mươi độ."
  ],
  [
   "nv2",
   "mau",
   "vi",
-  "Tìm và chạm vào ảnh của đồng xu."
+  "Cầm con mắt, kéo xuống thấp dần, tới khi không còn thấy đồng xu."
  ],
  [
   "g0",
@@ -171,7 +171,7 @@
   "y40",
   "mau",
   "vi",
-  "Ảnh của đồng xu nằm phía trên đồng xu thật."
+  "Vị trí nhìn thấy đồng xu nằm phía trên đồng xu thật."
  ],
  [
   "h00",
@@ -333,7 +333,7 @@
   "w_ima",
   "mau",
   "en",
-  "This is the image of the coin."
+  "This is the apparent position of the coin."
  ],
  [
   "w_str",
