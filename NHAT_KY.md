@@ -470,7 +470,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Kết quả thử**
 - `npm test` 216/216; giao diện chung 10383/10383. Năm mô hình chạy hết bài ở 360×680, 1366×700, 820×1180, hình 2D 390×780, kết quả cuối 0 lỗi. Ở 700×640 có chuyển động: bốn mô hình 0 lỗi; Bài 2 đạt 196 mục, 4 mục quá giờ chờ vì máy thử vẽ bằng phần mềm (1,7 khung hình/giây). Kiểm riêng Bài 2 thì nhiệm vụ 1, 2 được tính đúng và "Xem từ đầu" tự sang mức. Bài 21, 31, 48 chạy lại ở 360×680, 0 lỗi.
-- Lỗi tìm ra và đã sửa: Bài 2 không mở được trên máy không có 3D; vùng cầm búa giành mất cú bấm vào nút và thanh trượt; mô hình bị thu quá nhỏ ở mục Khám phá trên điện thoại.
+- Lỗi tìm ra và đã sửa: Bài 2 không mở được trên máy không có 3D; vùng cầm búa giành mất cú bấm vào nút và thanh trượt; mô hình bị thu quá nhỏ ở mục Khám phá trên điện thoại. Ngày 30/12 sửa thêm: khung nhiệm vụ bị ẩn trên điện thoại (lỗi do AI gây ra khi bỏ dòng tiêu đề).
 - Kiểm thử cho phép hai câu tiếng Anh nguyên văn của cô dài 17 từ (quá mức 15), đang chờ cô quyết định.
 
 **Chưa làm được / cần người thật**

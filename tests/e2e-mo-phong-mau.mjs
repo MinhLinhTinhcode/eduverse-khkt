@@ -72,7 +72,7 @@ check(await p.locator('.scr .big').count() === 1, 'tổng kết'); await layout(
 check((await p.textContent('.scr .k')).trim() === B.cau, 'đúng câu kết luận'); await layout('câu'); await snap('cau'); await nut('#nx'); await layout('khám phá'); await nut('#snd');
 /* ba nhiệm vụ: chưa làm thì chưa tính, làm đúng thì sang nhiệm vụ sau */
 { const src = fs.readFileSync(new URL('../tools/mo-phong/' + bai + '/src/main.js', import.meta.url), 'utf8'), DK = [...src.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], so = () => p.evaluate(() => __d.NHV.i); check(DK.length === 3 && await so() === 0, 'có ba nhiệm vụ, chưa tính khi em chưa làm');
-  for (const [i, [, dk, chu]] of DK.entries()) { check((await p.textContent('#nv')).includes(chu), 'hiện nhiệm vụ ' + (i + 1));
+  for (const [i, [, dk, chu]] of DK.entries()) { check(await p.locator('#nv').isVisible(), 'thấy được khung nhiệm vụ ' + (i + 1)); check((await p.textContent('#nv')).includes(chu), 'hiện nhiệm vụ ' + (i + 1));
     if (bai === 'bai-14') { if (i < 2) await p.$eval('#ang', (e, g) => { e.value = g; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change')); }, i ? 90 : 0); else { await p.$eval('#spd', (e) => { e.value = 4; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (!(await p.evaluate(() => __d.S.play))) await p.click('#play'); } }
     else if (/MS&&/.test(dk)) { await p.click('#j3'); await p.waitForFunction(() => __d.S.p > 3.95 && !__d.tween, null, { timeout: 90000 }); }
     else if (/eco===1/.test(dk)) await p.click('#ja');
