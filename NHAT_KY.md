@@ -475,3 +475,24 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 31/12/2026 — bản 2.28.1, Giai đoạn 1: sửa lỗi và nội dung (nhánh `giai-doan-1`, chờ duyệt)
+
+**Học sinh / nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: bản yêu cầu bốn giai đoạn, không thêm mô hình mới; làm xong Giai đoạn 1 thì dừng để duyệt.
+
+**AI hỗ trợ (Claude)**
+- Soát câu kết của 30 mô hình với câu hỏi dự đoán: viết lại 17, giữ nguyên 13. Sửa cùng lúc cụm từ ghép, gợi ý, câu tiếng Việt, phụ đề, lời đọc. Bảng đối chiếu và câu hỏi cho giáo viên: `docs/PHAN_BIEN_CAU_KET.md`.
+- Sửa chủ đề của Bài 22-23; câu hỏi ở Bài 30, 16; điều kiện a ≠ 0 và đỉnh O (Toán 18); 5,8 m (Toán 11-12); nhãn dừng hình (Bài 14); nhãn "Bản nháp" đè chữ.
+- Thu lại 39 câu bằng giọng máy; danh sách ở `docs/CAU_CAN_NGHE_LAI.md`.
+- 14 mô hình đang làm dở (bản 2.29) được cất ở nhánh `mo-phong-31-40`, không đưa vào bản này.
+
+**Kết quả thử**
+- `npm test` 222/222; giao diện chung 10383/10383.
+- Đi hết 21 mô hình có sửa ở 360×680 và 1280×720, có bàn phím ở nút mở đầu, có tắt tiếng giữa bài: kết quả cuối 0 lỗi. Bài 14 thử thêm ở 700×640 có chuyển động: 0 lỗi.
+- Đo nhãn "Bản nháp" ở cả 30 mô hình tại 1280×720: tìm thêm bốn bài bị đè ngoài Bài 18-20, đã sửa.
+- Lỗi tìm ra và đã sửa: giọng tiếng Anh bỏ mất hẳn từ chưa có phiên âm; hình ở màn hình câu kết Bài 14 ngược với câu.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+- Bài 3 trên điện thoại 360 px: nhãn "Mức của đồi đầu tiên" còn chạm nhãn "Bản nháp" ở một mức. Để sang Giai đoạn 2.
+- 9 mô hình không sửa thì không đi lại hết bài lần này.

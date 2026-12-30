@@ -37,7 +37,7 @@ Số đường sức, độ sáng đèn, đồ thị và hạt dòng điện đ�
 
 ## 5. Tiếng Anh
 - Câu tiếng Anh ngắn, một ý một câu: *When is the current zero? · Field lines through the coil? · What is the current? · The current is zero when the coil is perpendicular to the field lines.*
-- Câu kết luận học sinh tự ghép: *The coil rotates, so the number of field lines through it changes. This produces an alternating current.*
+- Câu kết luận học sinh tự ghép: *The current is zero when the most field lines pass through the coil.* (đổi ngày 30/12/2026, xem `PHAN_BIEN_CAU_KET.md`)
 - Tên bộ phận có phiên âm: coil, magnet, magnetic field lines, slip rings, brushes, shaft, lamp, turbine, boiler, coal.
 
 ## 6. Lời đọc (bản 2.16)

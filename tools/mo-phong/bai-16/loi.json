@@ -61,9 +61,9 @@
  ],
  [
   "fin",
-  "mau",
+  "[cham]Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống núi.",
   "vi",
-  "Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống, rồi nước chảy về biển."
+  "Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống núi."
  ],
  [
   "nv0",
@@ -217,9 +217,9 @@
  ],
  [
   "q11",
-  "mau",
+  "",
   "vi",
-  "Câu tiếp theo. Ngoài biển, hơi nước còn đến từ đâu?"
+  "Câu tiếp theo. Hơi nước còn đến từ đâu, ngoài nước biển?"
  ],
  [
   "q41",
@@ -247,9 +247,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "The Sun heats the sea. Water evaporates and forms clouds. Rain falls and flows back to the sea."
+  "The Sun heats the sea. Water evaporates and forms clouds. Rain falls on the mountain."
  ],
  [
   "w_s1",

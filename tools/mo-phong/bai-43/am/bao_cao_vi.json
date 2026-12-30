@@ -99,10 +99,10 @@
   "can_nguoi_nghe": false
  },
  "fin": {
-  "doc": "[cham]Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "doc": "[cham]Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ.",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "nhiễm sắc thể nhân đôi một lần nguyên phân tạo ra hai tế bào con giống tế bào mẹ giảm phân tạo ra bốn tế bào con có số nhiễm sắc thể giảm đi một nửa",
+  "nghe_lai": "nhiễm sắc thể nhân đôi một lần rồi tách nhau ra ở nguyên phân mỗi tế bào còn nhận một bộ nhiễm sắc thể đầy đủ",
   "khop": 1.0,
   "nhip": 4.3,
   "can_nguoi_nghe": false

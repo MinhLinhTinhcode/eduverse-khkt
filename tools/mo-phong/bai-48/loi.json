@@ -61,9 +61,9 @@
  ],
  [
   "fin",
-  "mau",
+  "[cham]Các nhà khoa học chuyển một gene có ích vào cây ngô. Nhờ đó, cây tự tạo ra protein diệt sâu.",
   "vi",
-  "Các nhà khoa học lấy một gene có ích, ghép vào plasmid. Plasmid mang gene vào tế bào cây. Tế bào lớn lên thành một cây mới."
+  "Các nhà khoa học chuyển một gene có ích vào cây ngô. Nhờ đó, cây tự tạo ra protein diệt sâu."
  ],
  [
   "nv0",
@@ -259,9 +259,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "Scientists take a useful gene. They join it to a plasmid. The plasmid carries it into a plant cell. The cell grows into a new plant."
+  "Scientists add a useful gene to the maize. The plant makes a protein that kills these insects."
  ],
  [
   "w_s1",

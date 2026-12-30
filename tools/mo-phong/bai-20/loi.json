@@ -67,9 +67,9 @@
  ],
  [
   "fin",
-  "[cham]Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng.",
+  "[cham]Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Còn lại là sắt nóng chảy.",
   "vi",
-  "Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng."
+  "Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Còn lại là sắt nóng chảy."
  ],
  [
   "g0",
@@ -115,9 +115,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Slag floats on molten iron."
+  "Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Molten iron is left."
  ],
  [
   "w_bridge",

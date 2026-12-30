@@ -15,7 +15,7 @@ Trò "Nghe và tìm" là **phần mở rộng, ngoài SGK**: luyện nghe từ k
 Bài 21, 31, 48: thêm vòng sáng gợi ý ở nhiệm vụ 3, chép theo tệp cô sửa ngày 29/12/2026.
 
 ## Cần giáo viên duyệt [CẦN GIÁO VIÊN DUYỆT]
-- Hai câu tiếng Anh dài 17 từ, quá mức 15 từ của dự án. Đang giữ nguyên lời cô. Có nên tách thành hai câu không?
+- Hai câu tiếng Anh dài 17 từ, quá mức 15 từ của dự án. **Đã tách ngày 30/12/2026**, chờ cô duyệt câu mới ở `PHAN_BIEN_CAU_KET.md`. Câu cũ:
   - "Life began with simple molecules, which built bigger ones, then the first cells, then all living things." (Bài 51)
   - "A heavier hammer or a faster one has more kinetic energy, so it flattens the steel more." (Bài 2)
 - Bài 22: "Hai kiểu mạch" có mạch không nhánh và mạch nhánh; Hình 22.3 còn mạch vòng. Có cần thêm không?

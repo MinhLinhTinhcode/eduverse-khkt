@@ -67,9 +67,9 @@
  ],
  [
   "fin",
-  "[cham]Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "[cham]Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ.",
   "vi",
-  "Nhiễm sắc thể nhân đôi một lần. Nguyên phân tạo ra hai tế bào con giống tế bào mẹ. Giảm phân tạo ra bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
+  "Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ."
  ],
  [
   "g0",
@@ -115,9 +115,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "Chromosomes copy once. Mitosis makes two identical cells. Meiosis makes four cells with half the chromosomes."
+  "Chromosomes copy once. Then the copies separate. In mitosis, each new cell gets a full set of chromosomes."
  ],
  [
   "w_egg",

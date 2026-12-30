@@ -25,5 +25,14 @@
   "khop": 0.97,
   "nhip": 6.3,
   "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "[cham]Bướm sẫm khó bị thấy hơn trên thân cây sẫm. Nhiều con sống sót và sinh con, nên bướm sẫm trở nên phổ biến.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bướm sẫm khó bị thấy hơn trên thân cây sẫm nhiều con sống sót và sinh con nên bướm sẫm trở nên phổ biến",
+  "khop": 1.0,
+  "nhip": 3.5,
+  "can_nguoi_nghe": false
  }
 }

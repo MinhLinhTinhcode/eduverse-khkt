@@ -4,6 +4,52 @@ Máy nghe lại không phân biệt tốt từ mượn, nên câu có từ mư�
 Tổng 444 câu; 147 câu cần nghe, trong đó 25 câu máy nghe khớp thấp.
 
 
+## Giai đoạn 1 (30/12/2026): câu mới thu, cần nghe trước
+
+39 câu. Tiếng Anh giọng bf_emma, đọc chậm hơn trước; tiếng Việt giọng M2. Từ "toạ độ" (Toán 9 Bài 18) và "dẹt" (Bài 2) máy nghe không ra, cần nghe kĩ.
+
+| | Khoá | Phải đọc | Máy nghe thành |
+|---|---|---|---|
+| ☐ | `bai-14/e_fin` | The current is zero when the most field lines pass through the coil. | The current is zero when the most field lines pass through the coil. |
+| ☐ | `bai-14/fin` | Dòng điện bằng không khi số đường sức từ xuyên qua khung dây nhiều nhất. | dòng điện bằng không khí số đường sức từ xuyên qua khung dây nhiều nhất |
+| ☐ | `bai-24-26-27/e_fin` | Vinegar is sour because acetic acid has a COOH group. | Vinegar is sour because acetic acid has a COOH group. |
+| ☐ | `bai-24-26-27/fin` | Giấm chua vì acetic acid có nhóm COOH. | giấm chua vì actic axit có nhóm c o |
+| ☐ | `toan-18/e_fin` | The arch is 4 metres high at the truck's edge. The truck is 3 metres high, so it can pass. | The arch is 4 meters high at the truck's edge. The truck is 3 meters high, so it can pass it. |
+| ☐ | `toan-18/fin` | Ở mép xe, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được. | ở mép xe cổng cao bốn mét xe chỉ cao ba mét nên xe đi qua được |
+| ☐ | `toan-18/sum` | Đồ thị hàm số y bằng a x bình phương, với a khác không, là một parabol có đỉnh ở gốc O. Biết một điểm, ta tìm được a, rồi tính được mọi chiều cao. | đồ thị hàm số y bằng ax bình phương với a khác không là một parabo có đỉnh ở góc ô biết một điểm ta tìm được a rồi tính được mọi chiều cao |
+| ☐ | `toan-18/y00` | Đồ thị của hàm số y bằng a x bình phương, với a khác không, là một parabol. | đô thị của hàm số y bằng ax bình phương với a khác không là một parabo |
+| ☐ | `toan-18/y01` | Đỉnh của parabol là điểm O, cũng là gốc toạ độ. | đỉnh của parabo là điểm ô cũng là gốc độ |
+| ☐ | `toan-18/g0` | Dây cáp của cầu treo có dạng một parabol. Đỉnh của parabol nằm ở giữa cầu. Ta chọn đỉnh này làm gốc toạ độ O. | dây cáp của cầu treo có dạng một parabo đỉnh của parabo nằm ở giữa cầu ta chọn đỉnh này làm gốc độ ô |
+| ☐ | `toan-31-32/e_fin` | The ball fills two thirds of the cylinder. | The ball fills two thirds of the cylinder. |
+| ☐ | `toan-31-32/fin` | Quả cầu chiếm hai phần ba thể tích của hình trụ. | quả cầu chiếm hai phần ba thể tích của hình trụ |
+| ☐ | `bai-02/e_fin` | A heavy, fast hammer has the most kinetic energy. So it flattens the steel the most. | A heavy, fast hammer has the most kinetic energy, so it flattens the steel the most. |
+| ☐ | `bai-02/fin` | Búa vừa nặng vừa nhanh có động năng lớn nhất, nên làm thép dẹt nhiều nhất. | búa vừa nặng vừa nhanh có động năng lớn nhất nên làm thép nhiều nhất |
+| ☐ | `bai-51/e_fin` | Life began with simple molecules. They built bigger ones. Then came the first cells, and later all living things. | Life began with simple molecules. They built bigger ones, then came the first cells, and later all living things. |
+| ☐ | `bai-16/e_fin` | The Sun heats the sea. Water evaporates and forms clouds. Rain falls on the mountain. | The sun heats the sea. Water evaporates and forms clouds. Rain falls on the mountain. |
+| ☐ | `bai-16/fin` | Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống núi. | mặt trời làm nước biển nóng lên nước bốc hơi tạo thành mây mưa rơi xuống núi |
+| ☐ | `bai-16/q11` | Câu tiếp theo. Hơi nước còn đến từ đâu, ngoài nước biển? | câu tiếp theo hơi nước còn đến từ đâu ngoài nước biển |
+| ☐ | `bai-18-20/e_fin` | In an alloy, atoms have different sizes. The layers of atoms cannot slide easily, so alloys are usually harder. | In an alloy, atoms have different sizes. The layers of atoms cannot slide easily, so alloys are usually harder. |
+| ☐ | `bai-20/e_fin` | Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Molten iron is left. | Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Molten iron is left. |
+| ☐ | `bai-20/fin` | Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Còn lại là sắt nóng chảy. | than cốc cháy tạo ra khí co khí co lấy oxygen ra khỏi quặng sắt còn lại là sắt nóng chảy |
+| ☐ | `bai-3/e_fin` | The train cannot climb higher than the first hill. It has no engine, so its mechanical energy cannot increase. | The train cannot climb higher than the first hill. It has no engine so its mechanical energy cannot increase. |
+| ☐ | `bai-3/fin` | Tàu không thể leo cao hơn ngọn đồi đầu tiên. Tàu không có động cơ, nên cơ năng không tăng thêm. | tàu không thể leo cao hơn ngọn đồi đầu tiên tàu không có động cơ nên cơ năng không tăng thêm |
+| ☐ | `bai-34/e_fin` | Rainwater with carbon dioxide slowly dissolves limestone. Over many years, this makes a cave. | Rainwater with carbon dioxide slowly dissolves limestone. Over many years this makes a cave. |
+| ☐ | `bai-34/fin` | Nước mưa có khí carbon dioxide hoà tan dần đá vôi. Qua rất nhiều năm, hang động hình thành. | nước mưa có khí các bon đai ốc sai hòa tan dần đá vôi qua rất nhiều năm hang động hình thành |
+| ☐ | `bai-35/e_fin` | Burning coal makes carbon dioxide. So the carbon goes into the air. Plants take in this gas. | Burning coal makes carbon dioxide, so the carbon goes into the air, a plant's take in this gas. |
+| ☐ | `bai-35/fin` | Đốt than tạo ra khí carbon dioxide. Vì vậy, carbon đi vào không khí. Rồi cây lại lấy khí này. | đốt than tạo ra khí các bon dai ốc size vì vậy các bon đi vào không khí rồi cây lại lấy khí này |
+| ☐ | `bai-38-39-40/e_fin` | A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein. | A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein. |
+| ☐ | `bai-38-39-40/fin` | Gene được phiên mã thành mRNA. mRNA ra khỏi nhân. Ribosome dịch mã mRNA, tạo nên protein. | gen được phiên mã thành marna ra khỏi nhân reboxon dịch mã marna tạo nên protein |
+| ☐ | `bai-43/e_fin` | Chromosomes copy once. Then the copies separate. In mitosis, each new cell gets a full set of chromosomes. | Chromosomes copy once, then the copies separate. In mitosis, each new cell gets a full set of chromosomes. |
+| ☐ | `bai-43/fin` | Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ. | nhiễm sắc thể nhân đôi một lần rồi tách nhau ra ở nguyên phân mỗi tế bào còn nhận một bộ nhiễm sắc thể đầy đủ |
+| ☐ | `bai-48/e_fin` | Scientists add a useful gene to the maize. The plant makes a protein that kills these insects. | Scientists add a useful gene to the maize. The plant makes a protein that kills these insects. |
+| ☐ | `bai-48/fin` | Các nhà khoa học chuyển một gene có ích vào cây ngô. Nhờ đó, cây tự tạo ra protein diệt sâu. | các nhà khoa học chuyển một gen có ích vào cây ngô nhờ đó cây tự tạo ra protein diệt sâu |
+| ☐ | `bai-49/e_fin` | Dark moths hide better on dark trees. More of them survive and have offspring, so they become common. | Dark moths hide better on dark trees, more of them survive and have offspring, so they become common. |
+| ☐ | `bai-49/fin` | Bướm sẫm khó bị thấy hơn trên thân cây sẫm. Nhiều con sống sót và sinh con, nên bướm sẫm trở nên phổ biến. | bướm sẫm khó bị thấy hơn trên thân cây sẫm nhiều con sống sót và sinh con nên bướm sẫm trở nên phổ biến |
+| ☐ | `bai-5/e_fin` | Yes, we can see the coin. Light bends when it passes from water into air, so the coin looks higher. | Yes we can see the coin. Light bends when it passes from water into air, so the coin looks higher. |
+| ☐ | `bai-5/fin` | Có, ta nhìn thấy đồng xu. Tia sáng bị gãy khúc khi truyền từ nước ra không khí, nên đồng xu trông cao hơn vị trí thật. | có ta nhìn thấy đồng xu tia sáng bị gãy khi truyền từ nước ra không khí nên đồng xu trông cao hơn vị trí thật |
+| ☐ | `bai-30/h00` | Em nhớ lại: các đơn vị ở hai hàng tên là gì? | em nhớ lại các đơn vị ở hai hàng tên là gì |
+| ☐ | `toan-11-12/ob` | Tia nắng, toà tháp và cái bóng tạo thành một tam giác vuông. Bóng dài tám phẩy sáu mét, góc ba mươi tư độ, nên tháp cao khoảng năm phẩy tám mét. Làm tròn đến mét, ta được sáu mét. | tia nắng tòa tháp và cái bóng tạo thành một tam giác vuông bóng dài tám phẩy sáu mét góc ba mươi tư độ nền tháp cao khoảng năm phẩy tám mét làm tròn đến mét ta được sáu mét |
+
 ## Bài 14
 
 | | Khoá | Phải đọc | Máy nghe thành |
@@ -42,7 +88,6 @@ Tổng 444 câu; 147 câu cần nghe, trong đó 25 câu máy nghe khớp thấp
 | ☐ | **khớp thấp** `o2` | Khí CO gặp quặng sắt. Nó lấy đi thứ gì? | khí co gặp quặng sắt / nó lấy đi thứ gì |
 | ☐ | **khớp thấp** `o4` | Mở cửa lò! Gang lỏng, xỉ và khí thải ra ở những đâu? Nhớ nhé: khí CO rất độc. | mở cửa lò / gang lỏng sỉ và khí thải ra ở những đâu / nhớ nhé khí co rất độc |
 | ☐ | `sum` | Than cốc cháy, tạo ra khí CO. Khí CO lấy oxygen của quặng, tạo thành sắt. Sắt nóng chảy hoà tan một ít carbon, thành gang lỏng. | than cốc cháy tạo ra khí co khí co lấy oxy của quặng tạo thành sắt nóng chảy hòa tan một ít các bon thành gang lỏng |
-| ☐ | `fin` | Trong lò cao, than cốc tạo ra khí CO. Khí CO lấy oxygen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng. | trong lò cao than cốc tạo ra khí co khí co lấy oxy gen ra khỏi quặng sắt nhẹ nên nổi lên trên gang lỏng |
 | ☐ | `g1` | Không khí nóng được thổi từ dưới lên. Than cốc cháy tạo thành khí carbon dioxide. Khí này gặp than cốc nóng, tạo thành khí CO. | không khí nóng được thổi từ dưới lên than cốc cháy tạo thành khí cacbondai ốc xài khí này gặp than cốc nóng tạo thành khí co |
 | ☐ | `g2` | Khí CO phản ứng với các oxide của sắt trong quặng, tạo thành sắt. Sắt nóng chảy hoà tan một lượng nhỏ carbon, tạo thành gang lỏng. | khí co phản ứng với các ốc sai của sắt trong quặng tạo thành sắt nóng chảy hòa tan một lượng nhỏ các bon tạo thành gang lỏng |
 | ☐ | `g3` | Đá vôi bị phân huỷ, rồi kết hợp với các oxide lẫn trong quặng, tạo thành xỉ. Xỉ nhẹ, nổi lên trên gang lỏng. | đã vôi bị phân hủy rồi kết hợp với các ốc sai lẫn trong quặng tạo thành sỉ sỉ nhẹ nổi lên trên gang lỏng |
@@ -57,7 +102,6 @@ Tổng 444 câu; 147 câu cần nghe, trong đó 25 câu máy nghe khớp thấp
 | ☐ | `i3` | Bất ngờ chưa? Cả ba chất đều có hai nguyên tử carbon! | bất ngờ chưa / cả ba chất đều có hai nguyên tử các bon |
 | ☐ | **khớp thấp** `pred` | Ethylic alcohol và acetic acid đều có hai nguyên tử carbon. Vậy mà chỉ acetic acid làm giấm chua! Vì sao? | etilic econ và actic axit đều có hai nguyên tử các bon / vậy mà chỉ axtic axit làm giấm chua / vì sao |
 | ☐ | `o1` | Trong nhà máy, nước cộng vào ethylene, cần có acid và nhiệt độ. Nhóm nguyên tử nào vừa xuất hiện? | trong nhà máy nước cộng vào etilin cần có axit và nhiệt độ / nhóm nguyên tử nào vừa xuất hiện |
-| ☐ | `fin` | Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau. | ba chất này đều có hai nguyên tử các bon cấu tạo phân tử khác nhau nên tính chất khác nhau |
 | ☐ | `h30` | Ethylene không có quả cầu đỏ nào. | etilin không có quả cầu đỏ nào |
 | ☐ | `g0` | Đây là ethylene. Hai nguyên tử carbon nối với nhau bằng liên kết đôi. | đây là ê lin hai nguyên tử các bon nối với nhau bằng liên kết đôi |
 | ☐ | `g3` | Ba phân tử đều có hai nguyên tử carbon, nhưng khác nhau ở nhóm nguyên tử. | ba phân tử đều có hai nguyên tử các bon nhưng khác nhau ở nhóm nguyên tử |
@@ -127,7 +171,6 @@ Tổng 444 câu; 147 câu cần nghe, trong đó 25 câu máy nghe khớp thấp
 | ☐ | `y10` | Đá vôi tan dần trong nước có CO₂, tạo ra muối tan. | đá vôi tan dần trong nước có khí các bondai ốc sài tạo ra mối tan |
 | ☐ | `y20` | Muối tan chuyển hoá, giải phóng khí CO₂. | muối tan chuyển hóa giải phóng khí các bon daioxi |
 | ☐ | `y21` | CaCO₃ rắn đọng lại thành lớp rất mỏng. | canxi cacbonat rắn đọng lại thành lớp rất mỏng |
-| ☐ | `fin` | Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí carbon dioxide, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá. | đá vôi trong tự nhiên bịo mòn bởi nước mưa có khí các bondai ốc size tạo thành các hang động khi nước nhỏ giọt đá vôi rắn đọng lại tạo nên nhũ đá |
 
 ## Bài 38, 39, 40
 
@@ -150,7 +193,6 @@ Tổng 444 câu; 147 câu cần nghe, trong đó 25 câu máy nghe khớp thấp
 | ☐ | **khớp thấp** `o1` | RNA polymerase vào việc! Nó tách hai mạch DNA và tổng hợp mRNA. Các nucleotide liên kết với nhau thế nào? | a na polymera vào việc nó tách hai mạch dna và tổng hợp marna / các nu lê otit liên kết với nhau thế nào |
 | ☐ | `o2` | mRNA tới lỗ trên màng nhân. Phân tử nào đi ra, phân tử nào ở lại? | marna tới lỗ trên màng nhân / phân tử nào đi ra phân tử nào ở lại |
 | ☐ | **khớp thấp** `o3` | Ribosome bắt đầu dịch mã. Mỗi codon gồm mấy nucleotide? tRNA mang gì tới? | ri bosom bắt đầu dịch mã / mỗi côn gồm mấy nu letit tia mang gì tới |
-| ☐ | **khớp thấp** `fin` | Gene được phiên mã thành mRNA. mRNA được dịch mã thành chuỗi polypeptide, tạo nên protein. | gen được phiên mã thành marna được dịch mã thành chuỗi poly peptit tạo nên protein |
 | ☐ | `g1` | RNA polymerase tách hai mạch DNA, dùng một mạch làm khuôn để tổng hợp mRNA. Các nucleotide liên kết theo nguyên tắc bổ sung. Đây là phiên mã. | agha polymer tách hai mạch dna dùng một mạch làm khuôn để tổng hợp marna các nu letit liên kết theo nguyên tắc bổ sung đây là phiên mã |
 | ☐ | `g2` | mRNA đi ra tế bào chất, nơi có ribosome. DNA ở lại trong nhân. | em a rna đi ra tế bào chất nơi có ribosom để em a ở lại trong nhân |
 | ☐ | `g3` | Mỗi bộ ba nucleotide liền kề trên mRNA là một codon. tRNA mang amino acid tương ứng tới. Các amino acid nối nhau thành chuỗi polypeptide. Đây là dịch mã. | mỗi bộ bau letit liền kề trên marna là một coonna mang amino axit tương ứng tới các amino axit nối nhau thành chuỗi poly petit đây là dịch mã |
@@ -243,7 +285,6 @@ Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần 
 | ☐ | `o0` | Quả cầu màu cam là nguyên tử carbon của chúng ta. Nó đang đi cùng những nguyên tử nào? | quả cầu màu cam là nguyên tử các bon của chúng ta / nó đang đi cùng những nguyên tử nào |
 | ☐ | `o2` | Trâu đang gặm cỏ. Carbon đi vào đâu, rồi đi ra đâu? | trâu đang gặm cỏ / các bon đi vào đâu rồi đi ra đâu |
 | ☐ | `sum` | Cây hấp thụ khí carbon dioxide khi quang hợp. Hô hấp và đốt nhiên liệu đưa khí này trở lại không khí. Cứ thế, carbon đi thành một vòng khép kín. | gây hấp thụ khí các bon dai ốc size khi quang hợp hô hấp và đốt nhiên liệu đưa khí này trở lại không khí cứ thế các bon đi thành một vòng khép kín |
-| ☐ | `fin` | Cây lấy khí carbon dioxide. Động vật thở khí này ra. Đốt than làm khí này nhiều thêm. Cứ thế, carbon đi thành vòng. | cây lấy khí các bon dac size động vật thở khí này ra đốt than làm khí này nhiều thêm cứ thế các bon đi thành vòng |
 | ☐ | `g0` | Trong không khí, carbon nằm trong khí carbon dioxide. Mỗi phân tử có một nguyên tử carbon và hai nguyên tử oxygen. | trong không khí các bon nằm trong khí các bon dai oxy mỗi phân tử có một nguyên tử các bon và hai nguyên tử oxy |
 | ☐ | `g1` | Cây xanh hấp thụ khí carbon dioxide để quang hợp. Carbon ở lại trong cây, còn khí oxygen bay ra. | cây xanh hấp thụ khí các bondai ốc size để quang hợp các bon ở lại trong cây còn khí oxy gen bay ra |
 | ☐ | `g2` | Trâu ăn cỏ, carbon đi vào cơ thể trâu. Khi trâu hô hấp, carbon lại ra không khí, trong khí carbon dioxide. | trâu ăn cỏ các bon đi vào cơ thể trâu khi trâu hô hấp các bon lại ra không khí trong khí các bon dai ốc size |
@@ -369,7 +410,6 @@ Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần 
 | ☐ | `bai-5/o3` | Ta tăng dần góc tới. Em nhìn góc khúc xạ và tỉ số ở góc màn hình. |
 | ☐ | `bai-5/o4` | Mắt cứ nhìn theo đường thẳng. Em nhìn đường nét đứt xem mắt thấy đồng xu ở đâu. |
 | ☐ | `bai-5/sum` | Khi truyền từ môi trường trong suốt này sang môi trường trong suốt khác, tia sáng bị gãy khúc tại mặt phân cách. Đó là hiện tượng khúc xạ ánh sáng. |
-| ☐ | `bai-5/fin` | Tia sáng bị gãy khúc khi truyền từ nước ra không khí, nên ta thấy đồng xu ở cao hơn vị trí thật. |
 | ☐ | `bai-5/nv0` | Rót nước tới khi mắt nhìn thấy đồng xu. |
 | ☐ | `bai-5/nv1` | Chỉnh góc tới bằng sáu mươi độ. |
 | ☐ | `bai-5/nv2` | Tìm và chạm vào ảnh của đồng xu. |
@@ -449,7 +489,6 @@ Tiếng Việt của Bài 3, 46, 48 lấy nguyên từ tệp mẫu; cũng cần 
 | ☐ | `bai-02/o3` | Bây giờ là chiếc búa nặng gấp đôi, rơi từ độ cao như lần đầu. Em so sánh với thanh thép đầu tiên. |
 | ☐ | `bai-02/o4` | Búa đang treo yên. Ta đo độ cao từ mặt thanh thép, rồi đo lại từ mặt đất. Em nhìn giá trị của thế năng. |
 | ☐ | `bai-02/sum` | Động năng phụ thuộc vào khối lượng và tốc độ của vật. Thế năng phụ thuộc vào trọng lượng, và độ cao so với vị trí chọn làm gốc. |
-| ☐ | `bai-02/fin` | Búa nặng hơn, hoặc nhanh hơn, thì có động năng lớn hơn, nên làm thép biến dạng nhiều hơn. |
 | ☐ | `bai-02/nv0` | Em kéo búa lên cao hơn một mét, rồi thả tay ra. |
 | ☐ | `bai-02/nv1` | Đổi sang búa bốn mươi ki lô gam, rồi đập cho thanh thép mỏng đi hẳn. |
 | ☐ | `bai-02/nv2` | Mở cảnh Cây cung, kéo dây cung ra sau rồi thả, cho mũi tên trúng bia. |

@@ -1,0 +1,11 @@
+{
+ "fin": {
+  "doc": "[cham]Tàu không thể leo cao hơn ngọn đồi đầu tiên. Tàu không có động cơ, nên cơ năng không tăng thêm.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tàu không thể leo cao hơn ngọn đồi đầu tiên tàu không có động cơ nên cơ năng không tăng thêm",
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
+ }
+}

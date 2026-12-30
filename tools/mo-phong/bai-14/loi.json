@@ -67,9 +67,9 @@
  ],
  [
   "fin",
-  "[cham]Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều.",
+  "[cham]Dòng điện bằng không khi số đường sức từ xuyên qua khung dây nhiều nhất.",
   "vi",
-  "Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều."
+  "Dòng điện bằng không khi số đường sức từ xuyên qua khung dây nhiều nhất."
  ],
  [
   "e_pred",
@@ -79,9 +79,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "The coil rotates, so the number of field lines through it changes. This produces an alternating current."
+  "The current is zero when the most field lines pass through the coil."
  ],
  [
   "w_magnet",

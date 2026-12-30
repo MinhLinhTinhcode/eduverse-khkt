@@ -9,6 +9,7 @@ PHAN_BIET_HOA = [   # kí hiệu: phải viết đúng chữ hoa mới thay
     (r'RNA polymerase', 'a rờ en a pô li mê ra'), (r'mRNA', 'em a rờ en a'), (r'tRNA', 'tê a rờ en a'), (r'RNA', 'a rờ en a'), (r'DNA', 'đê en a'),
     (r'CaCO₃', 'can xi các bô nát'), (r'CO₂', 'các bon đai ốc xai'), (r'[–-]?COOH', 'xê, ô, ô, hát'), (r'[–-]OH', 'ô hát'),
     (r'(?:[Kk]hí )?\bCO\b(?![₀-₉])', 'khí xê ô'),
+    (r'\bx bình phương', 'ích bình phương'), (r'\bO\b', 'ô'),
 ]
 KHONG_PHAN_BIET = [
     (r'carbon dioxide', 'các bon đai ốc xai'), (r'(?:khí )?carbon monoxide', 'khí các bon mô nô ốc xai'), (r'calcium carbonate', 'can xi các bô nát'),

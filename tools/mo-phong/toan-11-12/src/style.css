@@ -62,3 +62,5 @@ button[aria-pressed=true].o{background:var(--key);border-color:#073d8f;color:#ff
 /* điện thoại: nút Tên bộ phận nằm cùng hàng nút; bảng số nằm dưới nhãn Bản nháp */
 @media (max-width: 560px) { .bk { top: 8px; } .top { top: 8px !important; } .nhap { top: 54px; } .opts:not(.duo) .o { gap: 10px; padding-right: 10px; font-size: 15.5px; }
   .opts.duo { grid-template-columns: repeat(6, 1fr) !important; } .opts.duo > button { grid-column: span 2; padding: 4px !important; font-size: 14.5px !important; } .opts.duo > .names { order: 1; margin: 0; min-height: 48px; border-radius: 16px; grid-column: span 2; } .opts.duo > .go { order: 1; grid-column: span 2; margin: 0; min-height: 48px; font-size: 16px !important; } .opts.duo > .stp { grid-column: span 3; order: 2; } }
+/* bảng số nằm hẳn dưới nhãn bản nháp */
+@media (min-width: 561px) { .fx { top: 88px !important; } }

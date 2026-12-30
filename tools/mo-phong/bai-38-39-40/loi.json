@@ -67,9 +67,9 @@
  ],
  [
   "fin",
-  "[ratcham]Gene được phiên mã thành mRNA. mRNA được dịch mã thành chuỗi polypeptide, tạo nên protein.",
+  "[cham]Gene được phiên mã thành mRNA. mRNA ra khỏi nhân. Ribosome dịch mã mRNA, tạo nên protein.",
   "vi",
-  "Gene được phiên mã thành mRNA. mRNA được dịch mã thành chuỗi polypeptide, tạo nên protein."
+  "Gene được phiên mã thành mRNA. mRNA ra khỏi nhân. Ribosome dịch mã mRNA, tạo nên protein."
  ],
  [
   "g0",
@@ -115,9 +115,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "A gene is copied into messenger RNA. A ribosome reads the RNA, and joins amino acids to make a protein."
+  "A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein."
  ],
  [
   "w_hair",

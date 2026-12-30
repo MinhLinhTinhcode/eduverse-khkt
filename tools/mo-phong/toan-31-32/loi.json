@@ -61,9 +61,9 @@
  ],
  [
   "fin",
-  "mau",
+  "[cham]Quả cầu chiếm hai phần ba thể tích của hình trụ.",
   "vi",
-  "Hình chữ nhật quay thành hình trụ. Tam giác vuông quay thành hình nón. Nửa hình tròn quay thành hình cầu."
+  "Quả cầu chiếm hai phần ba thể tích của hình trụ."
  ],
  [
   "nv0",
@@ -271,9 +271,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "A rectangle turns to make a cylinder. A right triangle makes a cone. A half circle makes a sphere."
+  "The ball fills two thirds of the cylinder."
  ],
  [
   "w_s1",

@@ -16,5 +16,50 @@
   "khop": 1.0,
   "nhip": 4.1,
   "can_nguoi_nghe": false
+ },
+ "sum": {
+  "doc": "Đồ thị hàm số y bằng a ích bình phương, với a khác không, là một parabol có đỉnh ở gốc ô. Biết một điểm, ta tìm được a, rồi tính được mọi chiều cao.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đồ thị hàm số y bằng ax bình phương với a khác không là một parabo có đỉnh ở góc ô biết một điểm ta tìm được a rồi tính được mọi chiều cao",
+  "khop": 0.98,
+  "nhip": 3.9,
+  "can_nguoi_nghe": true
+ },
+ "fin": {
+  "doc": "[cham]Ở mép xe, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ở mép xe cổng cao bốn mét xe chỉ cao ba mét nên xe đi qua được",
+  "khop": 1.0,
+  "nhip": 4.2,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "Dây cáp của cầu treo có dạng một parabol. Đỉnh của parabol nằm ở giữa cầu. Ta chọn đỉnh này làm gốc toạ độ ô.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "dây cáp của cầu treo có dạng một parabo đỉnh của parabo nằm ở giữa cầu ta chọn đỉnh này làm gốc độ ô",
+  "khop": 0.97,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "y00": {
+  "doc": "Đồ thị của hàm số y bằng a ích bình phương, với a khác không, là một parabol.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đô thị của hàm số y bằng ax bình phương với a khác không là một parabo",
+  "khop": 0.95,
+  "nhip": 4.4,
+  "can_nguoi_nghe": true
+ },
+ "y01": {
+  "doc": "Đỉnh của parabol là điểm ô, cũng là gốc toạ độ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đỉnh của parabo là điểm ô cũng là gốc độ",
+  "khop": 0.94,
+  "nhip": 5.4,
+  "can_nguoi_nghe": true
  }
 }

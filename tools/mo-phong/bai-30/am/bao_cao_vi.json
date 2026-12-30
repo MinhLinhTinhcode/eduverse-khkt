@@ -144,12 +144,12 @@
   "can_nguoi_nghe": true
  },
  "h00": {
-  "doc": "So hai hàng, hình và màu có khác không?",
+  "doc": "Em nhớ lại: các đơn vị ở hai hàng tên là gì?",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "so hai hàng hình và màu có khác không",
+  "nghe_lai": "em nhớ lại các đơn vị ở hai hàng tên là gì",
   "khop": 1.0,
-  "nhip": 6.0,
+  "nhip": 5.7,
   "can_nguoi_nghe": false
  },
  "h10": {

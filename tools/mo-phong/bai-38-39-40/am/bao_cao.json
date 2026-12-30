@@ -218,5 +218,15 @@
   "khop": 1.0,
   "toc": 0.95,
   "giay": 5.33
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein.",
+  "nghe_lai": [
+   "A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein."
+  ],
+  "khop": 1.0,
+  "toc": 0.76,
+  "giay": 9.38
  }
 }

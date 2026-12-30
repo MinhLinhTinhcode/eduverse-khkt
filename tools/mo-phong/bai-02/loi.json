@@ -61,9 +61,9 @@
  ],
  [
   "fin",
-  "mau",
+  "[cham]Búa vừa nặng vừa nhanh có động năng lớn nhất, nên làm thép dẹt nhiều nhất.",
   "vi",
-  "Búa nặng hơn, hoặc nhanh hơn, thì có động năng lớn hơn, nên làm thép biến dạng nhiều hơn."
+  "Búa vừa nặng vừa nhanh có động năng lớn nhất, nên làm thép dẹt nhiều nhất."
  ],
  [
   "nv0",
@@ -229,9 +229,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "A heavier hammer or a faster one has more kinetic energy, so it flattens the steel more."
+  "A heavy, fast hammer has the most kinetic energy. So it flattens the steel the most."
  ],
  [
   "w_s1",

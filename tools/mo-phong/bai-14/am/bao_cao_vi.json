@@ -54,12 +54,12 @@
   "can_nguoi_nghe": false
  },
  "fin": {
-  "doc": "[cham]Khung dây quay, số đường sức từ xuyên qua tiết diện của khung biến thiên, tăng, giảm luân phiên. Vì vậy, trong khung xuất hiện dòng điện xoay chiều.",
+  "doc": "[cham]Dòng điện bằng không khi số đường sức từ xuyên qua khung dây nhiều nhất.",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "khung dây quay số đường sức từ xuyên qua tiếp diện của khung biến thiên tăng giảm luân phiên vì vậy trong khung xuất hiện dòng điện xoay chiều",
-  "khop": 0.99,
-  "nhip": 3.2,
+  "nghe_lai": "dòng điện bằng không khí số đường sức từ xuyên qua khung dây nhiều nhất",
+  "khop": 1.0,
+  "nhip": 3.4,
   "can_nguoi_nghe": false
  },
  "kp": {

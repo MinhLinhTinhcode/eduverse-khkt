@@ -229,5 +229,15 @@
   "khop": 1.0,
   "toc": 0.95,
   "giay": 3.38
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "Vinegar is sour because acetic acid has a C O O H group.",
+  "nghe_lai": [
+   "Vinegar is sour because acetic acid has a COOH group."
+  ],
+  "khop": 1.0,
+  "toc": 0.72,
+  "giay": 5.4
  }
 }

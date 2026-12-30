@@ -61,9 +61,9 @@
  ],
  [
   "fin",
-  "mau",
+  "[cham]Tàu không thể leo cao hơn ngọn đồi đầu tiên. Tàu không có động cơ, nên cơ năng không tăng thêm.",
   "vi",
-  "Ở trên đỉnh, đoàn tàu có thế năng. Khi lao xuống, thế năng chuyển hoá thành động năng. Tổng của hai phần đó là cơ năng."
+  "Tàu không thể leo cao hơn ngọn đồi đầu tiên. Tàu không có động cơ, nên cơ năng không tăng thêm."
  ],
  [
   "nv0",
@@ -283,9 +283,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "",
   "en",
-  "At the top, the train has potential energy. Going down, it changes into kinetic energy. The total is mechanical energy."
+  "The train cannot climb higher than the first hill. It has no engine, so its mechanical energy cannot increase."
  ],
  [
   "w_s1",

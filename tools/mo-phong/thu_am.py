@@ -5,7 +5,8 @@ import json, re, sys, os, subprocess
 from difflib import SequenceMatcher
 from giong import GOC, KOKORO as K, ghi_wav, mo_giong_anh, nghe_anh
 TU = {'dna': 'dˌiːɛnˈA', 'rna': 'ˌɑːɹɛnˈA', 'copied': 'kˈɒpɪd', 'gene': 'ʤˈiːn', 'ethylene': 'ˈɛθɪliːn', 'ethylic': 'ɛθˈɪlɪk', 'alcohol': 'ˈalkəhɒl', 'acetic': 'əsˈiːtɪk', 'acid': 'ˈasɪd', 'carbon': 'kˈɑːbən', 'hydrogen': 'hˈIdɹəʤən', 'oxygen': 'ˈɒksɪʤən',
- 'hydroxyl': 'hIdɹˈɒksɪl', 'carboxyl': 'kɑːbˈɒksɪl', 'litmus': 'lˈɪtməs', 'water': 'wˈɔːtə', 'makes': 'mˈAks', 'histone': 'hˈɪstQn', 'chromatin': 'kɹˈQmətɪn', 'chromatid': 'kɹˈQmətɪd', 'chromatids': 'kɹˈQmətɪdz', 'chromosome': 'kɹˈQməsQm', 'centromere': 'sˈɛntɹəmɪə', 'fibre': 'fˈIbə', 'helix': 'hˈiːlɪks', 'coils': 'kˈYlz', 'coiled': 'kˈYld', 'strands': 'stɹˈandz', 'proteins': 'pɹˈQtiːnz', 'wraps': 'ɹˈaps', 'turns': 'tˈɜːnz', 'packs': 'pˈaks', 'pieces': 'pˈiːsɪz', 'happens': 'hˈapənz', 'molecules': 'mˈɒlɪkjuːlz', 'substances': 'sˈʌbstənsɪz', 'bananas': 'bənˈɑːnəz'}
+ 'hydroxyl': 'hIdɹˈɒksɪl', 'carboxyl': 'kɑːbˈɒksɪl', 'litmus': 'lˈɪtməs', 'water': 'wˈɔːtə', 'makes': 'mˈAks', 'histone': 'hˈɪstQn', 'chromatin': 'kɹˈQmətɪn', 'chromatid': 'kɹˈQmətɪd', 'chromatids': 'kɹˈQmətɪdz', 'chromosome': 'kɹˈQməsQm', 'centromere': 'sˈɛntɹəmɪə', 'fibre': 'fˈIbə', 'helix': 'hˈiːlɪks', 'coils': 'kˈYlz', 'coiled': 'kˈYld', 'strands': 'stɹˈandz', 'proteins': 'pɹˈQtiːnz', 'wraps': 'ɹˈaps', 'turns': 'tˈɜːnz', 'packs': 'pˈaks', 'pieces': 'pˈiːsɪz', 'happens': 'hˈapənz', 'molecules': 'mˈɒlɪkjuːlz', 'substances': 'sˈʌbstənsɪz', 'bananas': 'bənˈɑːnəz',
+ 'flattens': 'flˈatənz', 'ones': 'wˈʌnz', 'evaporates': 'ɪvˈapəɹAts', "truck's": 'tɹˈʌks', 'dissolves': 'dɪzˈɒlvz', 'plants': 'plˈɑːnts', 'copies': 'kˈɒpɪz', 'chromosomes': 'kɹˈQməsQmz', 'gets': 'ɡˈɛts', 'passes': 'pˈɑːsɪz'}
 words = {l.split(' ', 1)[0] for l in open(K + 'lexicon-gb-en.txt', encoding='utf8')}
 with open(GOC + 'lex4.txt', 'w', encoding='utf8') as f:
     for l in open(K + 'lexicon-gb-en.txt', encoding='utf8'):
@@ -13,15 +14,16 @@ with open(GOC + 'lex4.txt', 'w', encoding='utf8') as f:
     for w, p in TU.items(): f.write(w + ' ' + ' '.join(p) + '\n')
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[1]))   # chung, bai-14, bai-42 …
 L = [r for r in json.load(open('loi.json')) if r[1] not in ('mau', 'cu') and r[2] == 'en']; only = set(sys.argv[2:])   # 'mau': tiếng có sẵn trong tệp mẫu của giáo viên, giữ nguyên
-thieu = {w for k, s, g, c in L if g == 'en' for w in re.findall(r"[a-z']+", (s or c).lower()) if w not in words and w not in TU}
-print('từ chưa có trong từ điển phát âm:', thieu or 'không')
+thieu = {w for k, s, g, c in L if g == 'en' for w in re.findall(r"[a-z0-9']+", (s or c).lower()) if w not in words and w not in TU}
+if thieu: sys.exit('Chưa có phiên âm (máy sẽ bỏ qua hẳn từ này), thêm vào TU rồi chạy lại: ' + ', '.join(sorted(thieu)))
 def norm(s): return ' '.join(re.sub(r'[^\w\s]', ' ', s.lower()).split())
 rep = json.load(open('am/bao_cao.json')) if os.path.exists('am/bao_cao.json') else {}
 tE = mo_giong_anh(GOC + 'lex4.txt')
+TOC = [.72, .68, .76, .64, .8]   # khoảng 110–140 từ/phút cho học sinh A2 (trước 30/12/2026 là 0,8–1,0: có câu tới 200 từ/phút)
 for k, s, g, cap in L:
     if only and k not in only: continue
     text = s or cap; best = None
-    for i, sp in enumerate([.9, .85, 1.0, .8, .95]):
+    for i, sp in enumerate(TOC):
         w = f'am/{k}.{i}.wav'; a = tE.generate(text.lower(), sid=21, speed=sp); ghi_wav(a.samples, a.sample_rate, w)
         h = [nghe_anh(w)]; sc = SequenceMatcher(None, norm(cap), norm(h[0])).ratio()
         lap = [x for x, y in zip(norm(h[0]).split(), norm(h[0]).split()[1:]) if x == y]   # máy nghe thấy chữ đọc lặp

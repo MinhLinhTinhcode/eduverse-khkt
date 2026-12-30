@@ -90,12 +90,12 @@
   "can_nguoi_nghe": true
  },
  "fin": {
-  "doc": "Cây lấy khí các bon đai ốc xai. Động vật thở khí này ra. Đốt than làm khí này nhiều thêm. Cứ thế, các bon đi thành vòng.",
+  "doc": "[cham]Đốt than tạo ra khí các bon đai ốc xai. Vì vậy, các bon đi vào không khí. Rồi cây lại lấy khí này.",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "cây lấy khí các bon dac size động vật thở khí này ra đốt than làm khí này nhiều thêm cứ thế các bon đi thành vòng",
-  "khop": 0.97,
-  "nhip": 4.8,
+  "nghe_lai": "đốt than tạo ra khí các bon dai ốc size vì vậy các bon đi vào không khí rồi cây lại lấy khí này",
+  "khop": 0.98,
+  "nhip": 5.0,
   "can_nguoi_nghe": true
  },
  "g0": {

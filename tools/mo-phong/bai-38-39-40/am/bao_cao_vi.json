@@ -252,12 +252,12 @@
   "can_nguoi_nghe": true
  },
  "fin": {
-  "doc": "[ratcham]gen được phiên mã thành em a rờ en a. em a rờ en a được dịch mã thành chuỗi pô li pép tít, tạo nên prô tê in.",
+  "doc": "[cham]gen được phiên mã thành em a rờ en a. em a rờ en a ra khỏi nhân. ri bô xôm dịch mã em a rờ en a, tạo nên prô tê in.",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "gen được phiên mã thành marna được dịch mã thành chuỗi poly peptit tạo nên protein",
-  "khop": 0.92,
-  "nhip": 3.3,
+  "nghe_lai": "gen được phiên mã thành marna ra khỏi nhân reboxon dịch mã marna tạo nên protein",
+  "khop": 0.88,
+  "nhip": 3.5,
   "can_nguoi_nghe": true
  },
  "g1": {

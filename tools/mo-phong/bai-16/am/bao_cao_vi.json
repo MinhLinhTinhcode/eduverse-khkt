@@ -1,0 +1,20 @@
+{
+ "fin": {
+  "doc": "[cham]Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống núi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mặt trời làm nước biển nóng lên nước bốc hơi tạo thành mây mưa rơi xuống núi",
+  "khop": 1.0,
+  "nhip": 2.9,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Hơi nước còn đến từ đâu, ngoài nước biển?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo hơi nước còn đến từ đâu ngoài nước biển",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ }
+}

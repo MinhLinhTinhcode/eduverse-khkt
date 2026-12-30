@@ -67,9 +67,9 @@
  ],
  [
   "fin",
-  "[cham]Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau.",
+  "[cham]Giấm chua vì acetic acid có nhóm COOH.",
   "vi",
-  "Ba chất này đều có hai nguyên tử carbon. Cấu tạo phân tử khác nhau, nên tính chất khác nhau."
+  "Giấm chua vì acetic acid có nhóm COOH."
  ],
  [
   "e_pred",
@@ -79,9 +79,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "Vinegar is sour because acetic acid has a C O O H group.",
   "en",
-  "These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently."
+  "Vinegar is sour because acetic acid has a COOH group."
  ],
  [
   "w_ban",

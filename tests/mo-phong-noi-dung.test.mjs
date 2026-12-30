@@ -2,17 +2,15 @@ import { Vector3 } from 'three';
 /* Các mô hình dựng theo tệp mẫu: câu hỏi, gợi ý, lí do, lời đọc khớp nhau từng ô; vài phép kiểm khoa học đọc thẳng từ mã */
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 const T = new URL('../tools/mo-phong/', import.meta.url), doc = (f) => fs.readFileSync(new URL(f, T), 'utf8');
-const lay = (s, n) => { const i = s.indexOf(n + '=[') + n.length + 1; let d = 0, q = 0; for (let k = i; k < s.length; k++) { const c = s[k]; if (c === "'") q ^= 1; if (q) continue; if (c === '[') d++; if (c === ']' && !--d) return new Function('WORDS', 'DO', 'TI', 'YL', 'return ' + s.slice(i, k + 1))(CHU, 'đỏ', 'tím', ''); } };
+const lay = (s, n) => { const i = s.indexOf(n + '=[') + n.length + 1; let d = 0, q = 0; for (let k = i; k < s.length; k++) { const c = s[k]; if (q ? c === q : c === "'" || c === '"') { q = q ? 0 : c; continue; } if (q) continue; if (c === '[') d++; if (c === ']' && !--d) return new Function('WORDS', 'DO', 'TI', 'YL', 'return ' + s.slice(i, k + 1))(CHU, 'đỏ', 'tím', ''); } };
 let CHU = {};   // các mẫu 15–18 viết gợi ý và lí do trong bảng lời đọc
-/* hai câu nguyên văn trong tệp mẫu của giáo viên, dài 17 từ; đang hỏi cô có muốn tách không (docs/PHAN_BIEN_MO_PHONG_25_30.md) */
-const NGUYEN_VAN = ['Life began with simple molecules, which built bigger ones, then the first cells, then all living things.', 'A heavier hammer or a faster one has more kinetic energy, so it flattens the steel more.'];
 for (const b of ['bai-17', 'bai-18-20', 'bai-20', 'bai-25', 'bai-30', 'bai-34', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49', 'bai-48', 'bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02']) test(b + ': câu hỏi, gợi ý, lí do và lời đọc đủ và khớp', () => {
   const L = CHU = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])), s = doc(b + '/src/main.js'), Q = lay(s, 'QS'), H = lay(s, 'HINT'), Y = lay(s, 'YES'), S = lay(s, 'SEN'), M = lay(s, 'MIX');
   for (const X of [H, Y]) if (typeof X[0] === 'number') X.forEach((_, k) => { X[k] = [0, 1].map((c) => L[(X === H ? 'h' : 'y') + k + c]); });   // mẫu 19–23 lấy thẳng từ bảng lời đọc
   const tu = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+/gu), gan = (doc, chu) => { const A = new Set(tu(doc)), B = tu(chu); return B.filter((x) => A.has(x)).length / B.length; };
   assert.equal(Q.length, 5); assert.deepEqual([...M].sort(), [0, 1, 2, 3, 4]); assert.equal(S.length, 5);
   Q.forEach((m, k) => m.forEach((q, c) => { assert.ok(q[1].length === 2 && q[1][q[2]] && q[1][0] !== q[1][1]); assert.ok(H[k][c] && Y[k][c]); assert.equal(L['h' + k + c], H[k][c]); assert.equal(L['y' + k + c], Y[k][c]); if (c) assert.ok(gan(L['q' + k + c], q[0]) >= 0.6, L['q' + k + c] + ' | ' + q[0]); }));
-  for (const c of S.join(' ').match(/[^.]+\./g)) assert.ok(c.trim().split(/\s+/).length <= (NGUYEN_VAN.includes(c.trim()) ? 17 : 15), 'câu dài quá 15 từ: ' + c);
+  for (const c of S.join(' ').match(/[^.]+\./g)) assert.ok(c.trim().split(/\s+/).length <= 15, 'câu dài quá 15 từ: ' + c);
 });
 test('Bài 17: hộp số 36 răng : 12 răng, hai tầng, tỉ số đúng 9', () => { const s = doc('bai-17/src/main.js'), r = [...s.matchAll(/mkG\((\d+),/g)].map((m) => +m[1]); assert.deepEqual(r, [36, 12, 36, 12]); assert.equal(r[0] / r[1] * r[2] / r[3], 9); assert.ok(s.includes('turns*9')); });
 test('Bài 30: khung phân tử glucose có 6 carbon, 6 oxygen; độ dài liên kết hợp lí', () => {
@@ -63,12 +61,12 @@ test('KHTN 9 Bài 31: 25 °C lòng trắng trong, 100 °C đục hẳn, đục d
   const s = doc('bai-31/src/main.js'), { tmp, egW } = new Function('sm', 'const ' + s.match(/tmp=p=>.*?,egW=T_=>sm\([^)]*\)/)[0] + ';return {tmp,egW}')(sm);
   assert.equal(tmp(0), 25); assert.equal(tmp(1), 25); assert.equal(tmp(2), 100); assert.equal(egW(25), 0); assert.equal(egW(100), 1); let t = -1; for (let p = 1; p <= 2; p += 0.05) { assert.ok(egW(tmp(p)) >= t); t = egW(tmp(p)); } assert.ok(s.includes('eg.set(egW(Tn),t)'));
 });
-test('Toán 9 Bài 11, 12: qua sông 100 m, lâu đài 22,84 m với mọi BC, MN; tháp 6 m; thang 1,27 m', () => {
+test('Toán 9 Bài 11, 12: qua sông 100 m, lâu đài 22,84 m với mọi BC, MN; tháp 5,8 m (làm tròn 6 m); thang 1,27 m', () => {
   const s = doc('toan-11-12/src/main.js'), R = Math.PI / 180, F = new Function('const PI=Math.PI,DM={a:70,m:20},' + s.match(/AB_=70\*Math\.tan\(55\*PI\/180\)/)[0] + ',' + s.match(/alC=\(\)=>[^,;]*/)[0] + ',' + s.match(/HP=20\/\(.*?\),DH=HP\/Math\.tan\(27\*PI\/180\)/)[0] + ',' + s.match(/be=\(\)=>[^,;]*/)[0] + ';return {DM,AB_,alC,HP,DH,be}')();
   assert.equal(Math.round(F.AB_), 100); assert.equal((F.HP + 1.6).toFixed(2), '22.84'); gan(F.be() / R, 19, 1e-9, 'góc ở N');
   for (const a of [40, 50, 60, 70, 80, 90, 100]) { F.DM.a = a; gan(a * Math.tan(F.alC()), F.AB_, 1e-9, 'BC = ' + a); }
   for (const m of [10, 15, 20, 25, 30, 35, 40]) { F.DM.m = m; assert.equal((m / (1 / Math.tan(F.be()) - 1 / Math.tan(27 * R)) + 1.6).toFixed(2), '22.84', 'MN = ' + m); }
-  assert.equal(Math.round(8.6 * Math.tan(34 * R)), 6); assert.equal((3 * Math.cos(65 * R)).toFixed(2), '1.27');
+  assert.equal((8.6 * Math.tan(34 * R)).toFixed(1), '5.8'); assert.equal(Math.round(8.6 * Math.tan(34 * R)), 6); assert.ok(s.includes("'≈ 5,8 m'") && s.includes("row('Làm tròn đến mét','6 m')") && !s.includes("'≈ 6 m'"), 'hiện 5,8 m rồi mới làm tròn như SGK trang 76'); assert.equal((3 * Math.cos(65 * R)).toFixed(2), '1.27');
 });
 test('KHTN 9 Bài 21: than chì nối 3, kim cương nối 4', () => {
   const s = doc('bai-21/src/main.js'); class P { constructor(x, y, z) { Object.assign(this, { x, y, z }); } distanceTo(q) { return Math.hypot(this.x - q.x, this.y - q.y, this.z - q.z); } length() { return Math.hypot(this.x, this.y, this.z); } multiplyScalar(k) { this.x *= k; this.y *= k; this.z *= k; return this; } }
@@ -119,4 +117,32 @@ test('KHTN 9 Bài 2: động năng lúc chạm bằng thế năng lúc thả; đ
 });
 test('máy không chạy được 3D: không mô hình nào tạo PMREMGenerator khi chưa hỏi biến nhe', () => {
   for (const b of ['bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02', 'bai-49', 'toan-18', 'bai-16', 'bai-48']) for (const m of doc(b + '/src/main.js').split('\n').filter((l) => l.includes('new T.PMREMGenerator(R)'))) assert.match(m, /if\(!nhe\)|nhe\?null:new T\.PMREMGenerator/, b);
+});
+
+/* ---- Giai đoạn 1 (30/12/2026): câu kết tiếng Anh phải trả lời đúng câu hỏi dự đoán ---- */
+const DU30 = fs.readdirSync(T).filter((d) => /^(bai|toan)-[\d-]+$/.test(d));
+/* mỗi bài: những từ bắt buộc phải có trong câu kết thì mới là câu trả lời cho câu hỏi dự đoán */
+const TRA_LOI = {
+  'bai-02': [/heavy, fast/, /flattens/, /most/], 'bai-3': [/cannot climb/, /higher than the first hill/], 'bai-5': [/^Yes/, /coin/], 'bai-6': [/light/i, /reflects/, /stays inside/], 'bai-7': [/light/, /splits/, /colours/],
+  'bai-14': [/current is zero/, /most field lines/], 'bai-16': [/Sun/, /mountain/], 'bai-17': [/Wind/, /electricity/], 'bai-18-20': [/alloy/, /harder/], 'bai-20': [/takes oxygen/, /iron is left/], 'bai-21': [/both forms of carbon/],
+  'bai-22-23': [/atoms rearrange/, /carbon dioxide/], 'bai-24-26-27': [/Vinegar is sour because/, /COOH/], 'bai-25': [/Oil lies/, /under the ground/], 'bai-28': [/sodium hydroxide/, /soap/], 'bai-30': [/enzymes/, /not for cellulose/],
+  'bai-31': [/egg white/, /turns white/], 'bai-32': [/strong/, /springs back/], 'bai-34': [/dissolves/, /cave/], 'bai-35': [/coal/, /into the air/], 'bai-38-39-40': [/messenger RNA/, /leaves the nucleus/], 'bai-42': [/coils/, /long DNA/],
+  'bai-43': [/copy once/, /each new cell gets a full set/], 'bai-46': [/break/, /lost/, /moved/], 'bai-48': [/gene/, /kills these insects/], 'bai-49': [/Dark moths/, /become common/], 'bai-51': [/Life began with simple molecules/],
+  'toan-11-12': [/distance and an angle/, /height/], 'toan-18': [/4 metres/, /3 metres/, /it can pass/], 'toan-31-32': [/two thirds/, /cylinder/],
+};
+test('30 mô hình: câu kết trả lời câu hỏi dự đoán, không quá 15 từ; lời đọc, phụ đề, cụm từ ghép trùng nhau', () => {
+  assert.equal(DU30.length, 30); assert.deepEqual(Object.keys(TRA_LOI).sort(), [...DU30].sort());
+  for (const b of DU30) {
+    const s = doc(b + '/src/main.js'), S = lay(s, 'SEN'), cau = S.join(' '), L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])), chu = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+/gu).join(' ');
+    assert.equal(S.length, 5, b); assert.equal(new Set(S).size, 5, b); for (const r of TRA_LOI[b]) assert.match(cau, r, b); for (const c of cau.match(/[^.!]+[.!]/g)) assert.ok(c.trim().split(/\s+/).length <= 15, b + ': ' + c);
+    assert.equal(chu(L.e_fin), chu(cau), b + ': lời đọc khác câu ghép'); assert.ok(L.fin, b); const t = s.match(/\$\('tip'\)\.textContent=(\[.*?\])\[S\.order\.length\]/); assert.equal(new Function('return ' + t[1])().length, 5, b + ': gợi ý ghép câu');
+  }
+});
+test('Bài 30: câu hỏi đầu hỏi chất tạo nên hai mạch, không mâu thuẫn với lời "chỗ nối ở hai mạch không giống nhau"', () => { const s = doc('bai-30/src/main.js'), Q = lay(s, 'QS'); assert.ok(!s.includes('có giống nhau không')); assert.equal(Q[0][0][0], 'Hai mạch đều xây từ chất nào?'); assert.equal(Q[0][0][1][Q[0][0][2]], 'Glucose'); });
+test('Toán 9 Bài 18: nói rõ a ≠ 0 và đỉnh ở gốc O, cả trên màn hình lẫn lời đọc', () => { const s = doc('toan-18/src/main.js'), L = Object.fromEntries(JSON.parse(doc('toan-18/loi.json')).map((r) => [r[0], r[3]])); assert.ok(s.includes('y = ax² (a ≠ 0), đỉnh là gốc O')); assert.match(L.y00, /a khác không/); assert.match(L.sum, /a khác không.*đỉnh ở gốc O/); });
+test('Bài 14: màn hình câu kết đặt khung vuông góc với đường sức, khớp với câu', () => assert.match(doc('bai-14/src/main.js'), /turn\(0,1\.1\);say\(\['e_fin','fin'\]\)/));
+test('Bài 14: dừng hình thì hiện "Khoảnh khắc khi khung đang quay"', () => { assert.ok(doc('bai-14/src/index.html').includes('Khoảnh khắc khi khung đang quay')); assert.match(doc('bai-14/src/main.js'), /\$\('dungh'\)\.hidden=!\(S\.step>0&&!S\.play/); });
+test('trang Thí nghiệm: mọi mô hình thuộc một chủ đề có thật và có trang thật', () => {
+  const g = fs.readFileSync(new URL('../js/giao-dien.js', import.meta.url), 'utf8'), k = g.indexOf('const TOPICS'), CD = new Function('return ' + g.slice(g.indexOf('[', k), g.indexOf(';', k)))().map((t) => t[0]), M = [...g.slice(g.indexOf('const MO_HINH')).matchAll(/topic: '(\w+)', href: 'mo-phong\/([\w-]+)\//g)];
+  assert.equal(M.length, 30); assert.deepEqual(M.map((m) => m[2]).sort(), [...DU30].sort()); for (const [, cd, b] of M) assert.ok(CD.includes(cd), b + ': không có chủ đề "' + cd + '"'); assert.equal(M.find((m) => m[2] === 'bai-22-23')[1], 'phantu');
 });

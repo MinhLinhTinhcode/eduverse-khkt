@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.28 (29/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.28.1 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -171,7 +171,7 @@
     { content: 'khtn9-bai48', topic: 'sinh', href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', bai: 'KHTN 9, bài 48 · bản nháp' },
     { content: 'khtn9-bai2', topic: 'nangluong', href: 'mo-phong/bai-02/', vi: 'Mô hình 3D: Nhát búa trong lò rèn', en: '3D model: A Hammer Blow in the Forge', bai: 'KHTN 9, bài 2 · bản nháp' },
     { content: 'khtn9-bai5', topic: 'quang', href: 'mo-phong/bai-5/', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', bai: 'KHTN 9, bài 5 · bản nháp' },
-    { content: 'khtn9-bai23', topic: 'huuco', href: 'mo-phong/bai-22-23/', vi: 'Mô hình 3D: Bốn cánh tay của Carbon', en: '3D model: Carbon\'s Four Arms', bai: 'KHTN 9, bài 22, 23 · bản nháp' },
+    { content: 'khtn9-bai23', topic: 'phantu', href: 'mo-phong/bai-22-23/', vi: 'Mô hình 3D: Bốn cánh tay của Carbon', en: '3D model: Carbon\'s Four Arms', bai: 'KHTN 9, bài 22, 23 · bản nháp' },
     { content: 'khtn9-bai28', topic: 'phantu', href: 'mo-phong/bai-28/', vi: 'Mô hình 3D: Giọt Dầu thành xà phòng', en: '3D model: From Oil to Soap', bai: 'KHTN 9, bài 28 · bản nháp' },
     { content: 'khtn9-bai51', topic: 'sinh', href: 'mo-phong/bai-51/', vi: 'Mô hình 3D: Từ phân tử đến tế bào', en: '3D model: From Molecules to Cells', bai: 'KHTN 9, bài 51 · bản nháp' },
     { content: 'khtn9-bai49', topic: 'sinh', href: 'mo-phong/bai-49/', vi: 'Mô hình 3D: Chuyện của Bướm Sẫm', en: '3D model: The Story of a Dark Moth', bai: 'KHTN 9, bài 49 · bản nháp' },

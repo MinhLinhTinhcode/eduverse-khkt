@@ -185,5 +185,15 @@
   "khop": 1.0,
   "toc": 0.95,
   "giay": 2.88
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "Rainwater with carbon dioxide slowly dissolves limestone. Over many years, this makes a cave.",
+  "nghe_lai": [
+   "Rainwater with carbon dioxide slowly dissolves limestone. Over many years this makes a cave."
+  ],
+  "khop": 1.0,
+  "toc": 0.72,
+  "giay": 7.99
  }
 }

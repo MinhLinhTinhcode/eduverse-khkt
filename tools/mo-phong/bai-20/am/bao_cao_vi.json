@@ -81,12 +81,12 @@
   "can_nguoi_nghe": true
  },
  "fin": {
-  "doc": "[cham]Trong lò cao, than cốc tạo ra khí xê ô. khí xê ô lấy ô xi gen ra khỏi quặng sắt. Xỉ nhẹ nên nổi lên trên gang lỏng.",
+  "doc": "[cham]Than cốc cháy, tạo ra khí xê ô. khí xê ô lấy ô xi gen ra khỏi quặng sắt. Còn lại là sắt nóng chảy.",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "trong lò cao than cốc tạo ra khí co khí co lấy oxy gen ra khỏi quặng sắt nhẹ nên nổi lên trên gang lỏng",
-  "khop": 0.95,
-  "nhip": 4.5,
+  "nghe_lai": "than cốc cháy tạo ra khí co khí co lấy oxygen ra khỏi quặng sắt còn lại là sắt nóng chảy",
+  "khop": 0.96,
+  "nhip": 4.9,
   "can_nguoi_nghe": true
  },
  "g0": {

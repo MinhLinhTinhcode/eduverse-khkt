@@ -218,5 +218,15 @@
   "khop": 1.0,
   "toc": 0.95,
   "giay": 2.4
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "Chromosomes copy once. Then the copies separate. In mitosis, each new cell gets a full set of chromosomes.",
+  "nghe_lai": [
+   "Chromosomes copy once, then the copies separate. In mitosis, each new cell gets a full set of chromosomes."
+  ],
+  "khop": 1.0,
+  "toc": 0.8,
+  "giay": 7.99
  }
 }

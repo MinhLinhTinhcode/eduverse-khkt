@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.28.1 — 31/12/2026 (nhánh `giai-doan-1`, CHỜ DUYỆT, chưa gộp)
+
+Giai đoạn 1: không thêm mô hình, chỉ sửa cho đúng hơn.
+
+- Bài 22, 23 hiện trở lại ở mục "Hoá hữu cơ" của trang Thí nghiệm.
+- Câu kết tiếng Anh của 17 mô hình được viết lại để trả lời đúng câu hỏi dự đoán; 13 mô hình soát rồi giữ nguyên. Bảng đối chiếu: `docs/PHAN_BIEN_CAU_KET.md`.
+- Bài 30, 16: đổi câu hỏi quan sát. Toán 9 Bài 18: ghi a ≠ 0 và đỉnh ở gốc O. Toán 9 Bài 11, 12: tháp cao ≈ 5,8 m, làm tròn đến mét là 6 m (theo SGK trang 76).
+- Bài 14: dừng hình thì hiện "Khoảnh khắc khi khung đang quay"; hình ở màn hình câu kết khớp với câu.
+- Nhãn "Bản nháp" không còn đè nhãn và bảng số ở Bài 3, 18-20, 31, 46 và Toán 9 Bài 11, 12.
+- Công cụ thu tiếng Anh dừng lại khi gặp từ chưa có phiên âm. Trước đây máy bỏ qua hẳn từ đó mà chỉ in một dòng nhắc.
+
 ## 2.28 — 29/12/2026 (nhánh `mo-phong-25-30`, người dùng đã đồng ý đưa lên web)
 - Năm mô hình 3D mới theo tệp mẫu của giáo viên: Bốn cánh tay của Carbon (Bài 22, 23), Giọt Dầu thành xà phòng (Bài 28), Đồng xu tàng hình (Bài 5), Từ phân tử đến tế bào (Bài 51), Nhát búa trong lò rèn (Bài 2).
 - Bài 48 trở lại; Bài 21, 31, 48 có vòng sáng gợi ý ở nhiệm vụ 3 theo bản cô vừa sửa.

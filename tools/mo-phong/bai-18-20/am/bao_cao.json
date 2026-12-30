@@ -141,5 +141,15 @@
   "khop": 0.67,
   "toc": 0.88,
   "giay": 2.02
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "In an alloy, atoms have different sizes. The layers of atoms cannot slide easily, so alloys are usually harder.",
+  "nghe_lai": [
+   "In an alloy, atoms have different sizes. The layers of atoms cannot slide easily, so alloys are usually harder."
+  ],
+  "khop": 1.0,
+  "toc": 0.72,
+  "giay": 9.65
  }
 }

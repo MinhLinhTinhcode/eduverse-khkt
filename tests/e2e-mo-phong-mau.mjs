@@ -4,9 +4,9 @@ import { chromium } from 'playwright'; import os from 'node:os'; import fs from 
 const [, , bai = 'bai-24-26-27', W0, H0, N = 'x', MODE] = process.argv, W = +W0 || 1366, H = +H0 || 700, MOTION = MODE === 'motion', Q = MODE === '2d' ? '?2d' : '';
 const keoTha = async (k, dx, dy) => { const q = await p.evaluate((k) => { const b = document.querySelector('#stage').getBoundingClientRect(), v = __d.vatKeo(); if (!v || v[0] !== k) return null; const s = __d.scr(v[1]); return [b.left + s[0], b.top + s[1]]; }, k); check(!!q, 'cầm được ' + k); if (!q) return; const az = await p.evaluate(() => __d.G.az); await p.mouse.move(...q); await p.mouse.down(); await p.mouse.move(q[0] + dx / 2, q[1] + dy / 2, { steps: 4 }); await p.mouse.move(q[0] + dx, q[1] + dy, { steps: 4 }); await w(200); await p.mouse.up(); check(await p.evaluate(() => __d.G.az) === az, 'kéo ' + k + ' không làm xoay cảnh'); };   // kéo bằng tay rồi thả, kể cả thả ngoài màn hình
 const DAU = MOTION ? -1 : 0;   // có chuyển động thì hình bắt đầu quay từ chỗ trống (−1)
-const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the number of field lines through it changes. This produces an alternating current.' },
-  'bai-24-26-27': { n: 5, ve: [[24, 111], [26, 118], [27, 123]], cau: 'These three substances each have two carbon atoms. Their molecular structures are different, so they behave differently.' },
-  'bai-38-39-40': { n: 5, ve: [[38, 167], [39, 171], [40, 175]], cau: 'A gene is copied into messenger RNA. A ribosome reads the RNA and joins amino acids to make a protein.' },
+const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The current is zero when the most field lines pass through the coil.' },
+  'bai-24-26-27': { n: 5, ve: [[24, 111], [26, 118], [27, 123]], cau: 'Vinegar is sour because acetic acid has a COOH group.' },
+  'bai-38-39-40': { n: 5, ve: [[38, 167], [39, 171], [40, 175]], cau: 'A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein.' },
   'bai-42': { ve: [[42, 181]] }, 'bai-30': { ve: [[30, 135]], T: [['#ji', 2, 3, /^Nhỏ iodine/], ['#je', 3.4, 4, /^Thêm enzyme/]] },
   'bai-34': { ve: [[34, 150]], T: [['#j1', 0, 1, /tan dần trong nước/], ['#j2', 1, 2, /^Nước rút đi/], ['#j3', 2, 4, /^Từng lớp mỏng/]] },
   'bai-18-20': { ve: [[18, 87], [20, 97]], T: [['#j1', 0, 1, /^Khi có lực ấn/], ['#j2', 1, 2, /nấu chảy nhôm/], ['#j3', 2, 3, /^Lực ấn hai bên/]] },
@@ -25,7 +25,7 @@ const B = { 'bai-14': { n: 4, ve: [[14, 71]], cau: 'The coil rotates, so the num
   'toan-11-12': { mon: 'toan-9', ve: [[12, 74], [11, 72]], T: [['#j1', DAU, 1, /vuông ở đỉnh B|bảy mươi/], ['#j2', 1.44, 4, /Chân đỉnh tháp|giác kế/]] },
   'bai-21': { ve: [[21, 100], [35, 156]], T: [['#j1', 0.56, 1, /./], ['#j2', 1.56, 2, /./], ['#j3', 2.28, 3, /./]] },
   'bai-16': { ve: [[16, 76]], T: [['#j1', 0, 1, /bốc hơi/], ['#j2', 1.05, 2, /ngưng tụ/], ['#j3', 2, 3, /thành mưa/], ['#j4', 3, 4, /khép kín/]] },
-  'toan-18': { mon: 'toan-9', ve: [[18, 8]], T: [['#j1', 0, 2, /điểm O|hai trăm|một trăm/], ['#j2', 2.56, 4, /quay xuống|bốn mét/]] },
+  'toan-18': { mon: 'toan-9', ve: [[18, 8]], T: [['#j1', 0, 2, /gốc toạ độ O|hai trăm|một trăm/], ['#j2', 2.56, 4, /quay xuống|bốn mét/]] },
   'bai-49': { ve: [[49, 213]], T: [['#j1', 0, 1, /thân cây sáng|vỏ cây sẫm/], ['#j2', 1.05, 2, /Chim ăn/], ['#j3', 2.05, 4, /truyền gene|phổ biến/]] },
   'bai-48': { ve: [[48, 207]], T: [['#j1', 0, 1, /ghép gene đích/], ['#j2', 1, 2, /cài vào hệ gene/], ['#j3', 2, 3, /mô sẹo/]] },
   'bai-22-23': { ve: [[22, 105], [23, 108]], T: [['#j1', 0, 1, /./], ['#j2', 2.5, 3, /./], ['#j3', 3.2, 4, /./]] },
@@ -52,6 +52,7 @@ await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await w(2500);
 await p.goto(BASE + 'mo-phong/' + bai + '/' + Q + (B.ve.length ? '#bai-' + B.ve.at(-1)[0] : ''), { waitUntil: 'load' }); await p.waitForFunction(() => window.__d); await w(800);
 const doc = []; await p.exposeFunction('__ghi', (k) => { doc.push(k); }); await p.evaluate(() => { const o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { __ghi(document.querySelector('#subt').textContent); return o.call(this); }; });
 const nghe = async (re, m, t = 15000) => { const h = Date.now() + t; while (Date.now() < h) { if (doc.some((x) => re.test(x))) return check(true, m); await w(150); } check(false, m + ' — đã đọc: ' + doc.slice(-3).join(' / ')); };
+if (process.env.NHE) await p.evaluate(() => document.querySelector('#qual')?.click());   // máy thử chậm: dùng chế độ hình Nhẹ có sẵn trong trang
 await snap('dau'); await layout('đầu'); await p.focus('#begin'); await p.keyboard.press('Enter');
 if (MOTION) { await w(1500); check(await p.locator('#cap:not([hidden])').count() === 1 && doc.length > 0, 'mở đầu có thuyết minh'); await snap('mo'); await layout('mở đầu'); await nut('#skip'); }
 await p.waitForSelector('.opts .o'); check(await tab(0) === 'step', 'bốn mục hiện, đang ở Dự đoán'); await layout('dự đoán'); await nghe(/Theo em|Khung dây quay|\?/, 'Dự đoán: đọc câu hỏi');

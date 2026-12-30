@@ -342,12 +342,12 @@
   "can_nguoi_nghe": false
  },
  "fin": {
-  "doc": "[cham]Đá vôi trong tự nhiên bị bào mòn bởi nước mưa có khí các bon đai ốc xai, tạo thành các hang động. Khi nước nhỏ giọt, đá vôi rắn đọng lại, tạo nên nhũ đá.",
+  "doc": "[cham]Nước mưa có khí các bon đai ốc xai hoà tan dần đá vôi. Qua rất nhiều năm, hang động hình thành.",
   "giong": "M2",
   "toc_do": 1.65,
-  "nghe_lai": "đá vôi trong tự nhiên bịo mòn bởi nước mưa có khí các bondai ốc size tạo thành các hang động khi nước nhỏ giọt đá vôi rắn đọng lại tạo nên nhũ đá",
-  "khop": 0.98,
-  "nhip": 3.3,
+  "nghe_lai": "nước mưa có khí các bon đai ốc sai hòa tan dần đá vôi qua rất nhiều năm hang động hình thành",
+  "khop": 1.0,
+  "nhip": 3.9,
   "can_nguoi_nghe": true
  }
 }

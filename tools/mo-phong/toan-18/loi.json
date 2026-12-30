@@ -55,15 +55,15 @@
  ],
  [
   "sum",
-  "mau",
+  "",
   "vi",
-  "Đồ thị hàm số y bằng a x bình phương là một parabol. Biết một điểm, ta tìm được a, rồi tính được mọi chiều cao."
+  "Đồ thị hàm số y bằng a x bình phương, với a khác không, là một parabol có đỉnh ở gốc O. Biết một điểm, ta tìm được a, rồi tính được mọi chiều cao."
  ],
  [
   "fin",
-  "mau",
+  "[cham]Ở mép xe, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được.",
   "vi",
-  "Dây cáp là một parabol. Biết một điểm, ta tìm được hệ số a. Sau đó, ta tính được chiều cao ở bất kì chỗ nào."
+  "Ở mép xe, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được."
  ],
  [
   "nv0",
@@ -85,9 +85,9 @@
  ],
  [
   "g0",
-  "mau",
+  "",
   "vi",
-  "Dây cáp của cầu treo có dạng một parabol. Đỉnh của parabol là điểm O, nằm ở giữa cầu."
+  "Dây cáp của cầu treo có dạng một parabol. Đỉnh của parabol nằm ở giữa cầu. Ta chọn đỉnh này làm gốc toạ độ O."
  ],
  [
   "g1",
@@ -133,15 +133,15 @@
  ],
  [
   "y00",
-  "mau",
+  "",
   "vi",
-  "Đồ thị của hàm số y bằng a x bình phương là một đường parabol."
+  "Đồ thị của hàm số y bằng a x bình phương, với a khác không, là một parabol."
  ],
  [
   "y01",
-  "mau",
+  "",
   "vi",
-  "Điểm thấp nhất của dây cáp là điểm O."
+  "Đỉnh của parabol là điểm O, cũng là gốc toạ độ."
  ],
  [
   "y10",
@@ -265,9 +265,9 @@
  ],
  [
   "e_fin",
-  "mau",
+  "The arch is four metres high at the truck's edge. The truck is three metres high, so it can pass.",
   "en",
-  "The cable is a parabola. One point gives the formula. Then we can find the height at any place."
+  "The arch is 4 metres high at the truck's edge. The truck is 3 metres high, so it can pass."
  ],
  [
   "w_s1",
