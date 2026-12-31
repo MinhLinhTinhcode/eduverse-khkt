@@ -1,13 +1,12 @@
-/* Mục Luyện nói: đủ câu dùng ngay, có cách đọc, tìm không dấu, không mất tiến độ cũ. */
+/* Mục Luyện nói: đủ câu dùng ngay, tìm không dấu, không mất tiến độ cũ. */
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm';
 const kho = {}; const w = { localStorage: { getItem: (k) => kho[k] || null, setItem: (k, v) => { kho[k] = v; } }, addEventListener() {} }; w.window = w; w.document = { addEventListener() {} };
 const c = vm.createContext(w);
 ['js/hinh-ve.js', 'js/phrases.js', 'js/data/cau-lop.js', 'js/talk.js'].forEach((f) => vm.runInContext(fs.readFileSync(f, 'utf8'), c));
 const T = w.Talk.tabs(), moi = ['em', 'thay'].flatMap((t) => T[t].g.flatMap((g) => g.items));
 test('Mỗi lúc trong tiết có đúng 6 câu dùng ngay', () => T.thay.g.forEach((g) => assert.equal(g.ngay, 6, g.id)));
-test('Từ 200 câu, câu nào cũng có nghĩa và cách đọc', () => {
-  assert.ok(moi.length >= 200, String(moi.length)); moi.forEach((x) => { assert.ok(x.vi, x.en); assert.deepEqual([...w.CauLop.chua(x.en)], [], x.en); });
-  Object.values(w.CauLop.dap).flat().forEach((d) => assert.deepEqual([...w.CauLop.chua(d[0])], [], d[0]));
+test('Từ 200 câu, câu nào cũng có nghĩa', () => {
+  assert.ok(moi.length >= 200, String(moi.length)); moi.forEach((x) => { assert.ok(x.vi, x.en); });
 });
 test('Hay dùng, cứu nguy, câu đáp, từ tìm đều trỏ tới câu có thật', () => {
   const co = new Set(moi.map((x) => x.en)); [...w.CauLop.hay, ...w.CauLop.cuu, ...Object.keys(w.CauLop.dap), ...Object.keys(w.CauLop.tim)].forEach((e) => assert.ok(co.has(e), e));

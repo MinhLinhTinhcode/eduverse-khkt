@@ -288,9 +288,8 @@
 
   let H = null;
   const PREF = 'eduverse.noi';
-  const pref = () => { let o = {}; try { o = JSON.parse(window.localStorage.getItem(PREF) || '{}') || {}; } catch (e) { o = {}; } return { doc: o.doc || {}, tieng: o.tieng !== false, ipa: o.ipa, tab: o.tab === 'thay' ? 'thay' : 'em', dem: o.dem || {} }; };
+  const pref = () => { let o = {}; try { o = JSON.parse(window.localStorage.getItem(PREF) || '{}') || {}; } catch (e) { o = {}; } return { tab: o.tab === 'thay' ? 'thay' : 'em', dem: o.dem || {} }; };
   const setPref = (o) => { try { window.localStorage.setItem(PREF, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
-  const showDoc = (tab) => { const d = pref().doc[tab]; return d === undefined ? tab === 'thay' : d; };   /* thầy cô: bật sẵn; học sinh: tự bật */
   const load = () => { try { const o = JSON.parse(window.localStorage.getItem(KEY) || '{}'); return { k: o.k || {}, d: o.d || '' }; } catch (e) { return { k: {}, d: '' }; } };
   const save = (o) => { try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
   const known = (x) => { const k = load().k; return x.keys.some((q) => k[q]); };
@@ -309,26 +308,17 @@
 
   const TO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   const sayOf = (en) => en.replace(/\.\.\./g, ' ').replace(/\//g, ', ');
-  /* Cách đọc: bản nháp soạn tay trong cau-lop.js; câu chưa có thì lấy cách đọc tự sinh (js/data/doc-viet.js). */
-  const docOf = (en) => C.doc(en) || (window.SpeakCheck && window.SpeakCheck.vietOnly ? window.SpeakCheck.vietOnly(en.replace(/\.\.\./g, ' ')) : '');
-  /* Hai loại phiên âm: IPA (theo giọng Anh – Anh hoặc Anh – Mỹ đang chọn) và cách đọc kiểu Việt. Mỗi loại bật, tắt riêng. */
-  const ipaHTML = (en) => { const e = window.PhienDich ? window.PhienDich.gach(en) : en, d = window.PhienDich ? window.PhienDich.ipa(e, window.GiongDoc ? window.GiongDoc.giong() : 'en-GB') : ''; return d ? '<span class="cn__ipa" data-ipa="' + esc(e) + '">' + esc(d) + '</span>' : ''; };
-  const showIpa = (mot) => { const v = pref().ipa; return v === undefined ? !!mot : v; };   /* chưa chọn: hiện ở màn một câu, ẩn ở danh sách cho đỡ rối */
-  const docHTML = (en) => { const d = docOf(en); return ipaHTML(en) + (d ? '<span class="cn__doc"><i>Đọc:</i> ' + esc(d) + '</span>' : ''); };
   const link = (tab, r) => '#/giao-tiep/' + tab + '/' + r.g.id + '/cau/' + r.i;
   /* Thẻ câu: chạm là nghe. Khi tắt tiếng, chạm là phóng to để tự đọc. */
   function card(tab, r) {
-    const x = r.x, u = link(tab, r), t = '<span class="cn__loa" aria-hidden="true">' + SPK + '</span><span class="cn__t"><b lang="en">' + esc(x.en) + '</b><span class="cn__vi">' + esc(x.vi) + '</span>' + docHTML(x.en) + '</span>';
-    return '<li class="cn' + (tab === 'em' && known(x) ? ' is-k' : '') + '">' + (pref().tieng ? '<button type="button" class="cn__p" data-say="' + esc(sayOf(x.en)) + '" data-nc="' + esc(x.en) + '">' + t + '</button>' : '<a class="cn__p" href="' + u + '" data-nc="' + esc(x.en) + '">' + t + '</a>') +
+    const x = r.x, u = link(tab, r), t = '<span class="cn__loa" aria-hidden="true">' + SPK + '</span><span class="cn__t"><b lang="en">' + esc(x.en) + '</b><span class="cn__vi">' + esc(x.vi) + '</span></span>';
+    return '<li class="cn' + (tab === 'em' && known(x) ? ' is-k' : '') + '">' + '<button type="button" class="cn__p" data-say="' + esc(sayOf(x.en)) + '" data-nc="' + esc(x.en) + '">' + t + '</button>' +
       '<a class="cn__to" href="' + u + '">' + TO + '<span>' + (tab === 'thay' ? 'Phóng to' : 'Luyện nói') + '</span></a></li>';
   }
   const list = (tab, rs) => '<ul class="cn-l">' + rs.map((r) => card(tab, r)).join('') + '</ul>';
-  const opts = (tab) => '<p class="cn-tuy"><button type="button" data-nc-tuy="doc" aria-pressed="' + showDoc(tab) + '">Đọc kiểu Việt</button><button type="button" data-nc-tuy="ipa" aria-pressed="' + showIpa() + '">Phiên âm IPA</button><button type="button" data-nc-tuy="tieng" aria-pressed="' + pref().tieng + '">Phát tiếng</button></p>';
-  function wire(tab, again) {
-    const m = $('.tk'); m.classList.toggle('is-doc', showDoc(tab)); m.classList.toggle('is-ipa', showIpa());
+  function wire(tab) {
+    const m = $('.tk');
     m.onclick = (e) => {
-      const o = e.target.closest('[data-nc-tuy]');
-      if (o) { const p = pref(), k = o.getAttribute('data-nc-tuy'); if (k === 'doc') { p.doc[tab] = !showDoc(tab); setPref(p); o.setAttribute('aria-pressed', p.doc[tab]); m.classList.toggle('is-doc', p.doc[tab]); } else if (k === 'ipa') { p.ipa = !showIpa(); setPref(p); o.setAttribute('aria-pressed', p.ipa); m.classList.toggle('is-ipa', p.ipa); } else { p.tieng = !p.tieng; setPref(p); again(); } return; }
       const c = e.target.closest('[data-nc]');
       if (c) { if (tab === 'thay') { const p = pref(), n = c.getAttribute('data-nc'); p.dem[n] = (p.dem[n] || 0) + 1; setPref(p); } $$('.cn.is-on', m).forEach((z) => z.classList.remove('is-on')); c.closest('.cn').classList.add('is-on'); }
     };
@@ -351,15 +341,15 @@
 
   function home(tab) {
     const T = tabs(), G = T[tab].g, thay = tab === 'thay', tt = G.reduce((n, g) => n + g.items.length, 0), tk = G.reduce((n, g) => n + countKnown(g), 0);
-    const chip = (r) => (pref().tieng ? '<button type="button" data-say="' + esc(sayOf(r.x.en)) + '"' : '<a href="' + link(tab, r) + '"') + ' class="cn-h cn" data-nc="' + esc(r.x.en) + '"><b lang="en">' + esc(r.x.en) + '</b><span>' + esc(r.x.vi) + '</span>' + docHTML(r.x.en) + (pref().tieng ? '</button>' : '</a>');
+    const chip = (r) => '<button type="button" data-say="' + esc(sayOf(r.x.en)) + '" class="cn-h cn" data-nc="' + esc(r.x.en) + '"><b lang="en">' + esc(r.x.en) + '</b><span>' + esc(r.x.vi) + '</span></button>';
     shell('<header class="tk__h"><h1 class="tk__t">Giao tiếp tiếng Anh trong lớp</h1></header>' +
       '<p class="tk__tabs">' + Object.keys(T).map((k) => '<a href="#/giao-tiep/' + k + '"' + (k === tab ? ' class="is-on" aria-current="page"' : '') + '>' + T[k].vi + '</a>').join('') + '</p>' +
       (window.NoiDeDich ? window.NoiDeDich.vao() : '') + '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
       '<div data-nc-nha>' + (window.NoiDeDich ? window.NoiDeDich.cuaToi() : '') + '<h2 class="tk__h2">' + (thay ? 'Mẫu câu thường dùng' : 'Mẫu câu khi chưa hiểu bài') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
       '<h2 class="tk__h2">' + (thay ? 'Chọn hoạt động trong tiết học' : 'Chọn tình huống giao tiếp') + '</h2>' +
       '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '<small>' + g.items.length + ' câu</small>' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
-      (thay ? '' : '<p class="tk__mix"><a class="btn btn--primary" href="#/giao-tiep/em/tat-ca/quiz">Luyện tập 8 câu ngẫu nhiên</a></p><p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>' + opts(tab));
-    wire(tab, () => home(tab)); $$('[data-nd-xoa]').forEach((b) => { b.onclick = () => { window.NoiDeDich.xoa(+b.dataset.ndXoa); home(tab); const d = $('[data-nd-cua]'); if (d) d.open = true; }; });
+      (thay ? '' : '<p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>');
+    wire(tab); $$('[data-nd-xoa]').forEach((b) => { b.onclick = () => { window.NoiDeDich.xoa(+b.dataset.ndXoa); home(tab); const d = $('[data-nd-cua]'); if (d) d.open = true; }; });
     const kq = $('[data-nc-kq]'), nha = $('[data-nc-nha]');
     $('.cn-tim').oninput = (e) => { const q = e.target.value.trim(), rs = search(tab, q); nha.hidden = !!q; kq.innerHTML = !q ? '' : rs.length ? list(tab, rs) : ve('hoi-gv', 'hv hv--to') + '<p class="tk__s">Chưa có câu này. Thử từ ngắn hơn, ví dụ “sách”, “nhóm”, “khen”.</p>'; };
   }
@@ -372,8 +362,8 @@
       const more = rs.slice(g.ngay), nhom = (lv, t) => { const a = more.filter((r) => r.x.lv.lv === lv); return a.length ? '<h2 class="tk__h2">' + t + ' <small>mức ' + lv + '</small></h2>' + list(tab, a) : ''; };
       body = '<h2 class="tk__h2">Mẫu câu cơ bản</h2>' + list(tab, rs.slice(0, g.ngay)) + nhom('A2', 'Mẫu câu bổ sung') + nhom('B1', 'Mẫu câu trung cấp') + nhom('B2', 'Mẫu câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Ôn 6 mẫu câu trước giờ dạy</a></div>';
     } else body = list(tab, rs) + '<div class="tk__bar"><a class="btn" href="' + base + '/the">Học bằng thẻ</a><a class="btn btn--primary" href="' + base + '/quiz">Luyện tập</a></div>';
-    shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + '<p class="tk__s">' + (tab === 'em' ? 'Đã thuộc ' + countKnown(g) + '/' : '') + g.items.length + ' câu</p>' + opts(tab) + body);
-    wire(tab, () => group(tab, gid));
+    shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + '<p class="tk__s">' + (tab === 'em' ? 'Đã thuộc ' + countKnown(g) + '/' : '') + g.items.length + ' câu</p>' + body);
+    wire(tab);
   }
 
   /* ---------- Một câu, chữ thật to: giơ cho lớp xem, chiếu lên, hoặc học sinh nói thử ---------- */
@@ -382,25 +372,22 @@
     const g = findG(tab, gid), i = Math.max(0, Math.min((g ? g.items.length : 1) - 1, parseInt(n, 10) || 0)); if (!g) { window.location.hash = '#/giao-tiep/' + tab; return; }
     const x = g.items[i], dap = C.dap[x.en], base = '#/giao-tiep/' + tab + '/' + g.id;
     /* Có nhận dạng giọng nói: nút "Nói thử" cho biết độ chuẩn (js/speak-check.js). Không có: ghi âm rồi tự nghe lại. */
-    const SCK = !!(window.SpeakCheck && window.SpeakCheck.supported()), SCOK = SCK && window.SpeakCheck.consent();
+    const SCK = !!(window.SpeakCheck && window.SpeakCheck.supported());
     const MIC = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
     const nut = (en) => '<button type="button" class="nz__b n3--xanh" data-say="' + esc(sayOf(en)) + '">' + SPK + 'Nghe</button><button type="button" class="nz__b n3--ngoc" data-say="' + esc(sayOf(en)) + '" data-rate="0.6">Chậm</button>';
-    H.app.innerHTML = '<main id="main" class="nz tk' + (showDoc(tab) ? ' is-doc' : '') + (showIpa(true) ? ' is-ipa' : '') + '"><header class="nz__d"><a class="nz__b" href="' + base + '">Đóng</a><span>' + (i + 1) + '/' + g.items.length + '</span>' + (tab === 'em' ? '<button type="button" class="nz__b" data-ok aria-pressed="' + known(x) + '">Đã thuộc</button>' : '<span></span>') + '</header>' +
-      '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p>' + docHTML(x.en) + '<p class="nz__n">' + nut(x.en) + '' + (SCK ? '<button type="button" class="nz__b n3--do" data-sc-say data-sc-target="' + esc(sayOf(x.en)) + '"' + (SCOK ? '' : ' disabled') + '>' + MIC + '<span>Nói thử</span></button>' : '') + '<button type="button" class="nz__b n3--do" data-thu' + (SCK ? ' hidden' : '') + '>' + MIC + '<span>Ghi âm</span></button><button type="button" class="nz__b n3--tim" data-lai hidden>Nghe lại</button></p><p class="nz__pa"><button type="button" class="nz__b" data-nc-tuy="ipa" aria-pressed="' + showIpa(true) + '">IPA</button><button type="button" class="nz__b" data-nc-tuy="doc" aria-pressed="' + showDoc(tab) + '">Kiểu Việt</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
-      (SCK ? '<div class="nz__sc" data-nz-consent>' + (SCOK ? '<label class="sc-okline"><input type="checkbox" data-sc-ok checked> Đã đồng ý nhận dạng giọng nói. Bỏ dấu tích để tắt.</label>' : window.SpeakCheck.consentHTML()) + '</div><div class="nz__sc ln-out" data-sc-out aria-live="polite"></div>' : '') +
-      (dap ? '<div class="nz__dap"><p>' + (tab === 'thay' ? 'Học sinh có thể đáp' : 'Người nghe có thể đáp') + '</p>' + dap.map((d) => '<div><span><b lang="en">' + esc(d[0]) + '</b><span class="cn__vi">' + esc(d[1]) + '</span>' + docHTML(d[0]) + '</span><button type="button" class="tk__b" data-say="' + esc(d[0]) + '" aria-label="Nghe: ' + esc(d[0]) + '">' + SPK + '</button></div>').join('') + '</div>' : '') + '</section>' +
+    H.app.innerHTML = '<main id="main" class="nz tk"><header class="nz__d"><a class="nz__b" href="' + base + '">Đóng</a><span>' + (i + 1) + '/' + g.items.length + '</span>' + (tab === 'em' ? '<button type="button" class="nz__b" data-ok aria-pressed="' + known(x) + '">Đã thuộc</button>' : '<span></span>') + '</header>' +
+      '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p><p class="nz__n">' + nut(x.en) + '' + (SCK ? '<button type="button" class="nz__b n3--do" data-sc-say data-sc-target="' + esc(sayOf(x.en)) + '">' + MIC + '<span>Nói thử</span></button>' : '') + '<button type="button" class="nz__b n3--do" data-thu' + (SCK ? ' hidden' : '') + '>' + MIC + '<span>Ghi âm</span></button><button type="button" class="nz__b n3--tim" data-lai hidden>Nghe lại</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
+      (SCK ? '<div class="nz__sc ln-out" data-sc-out aria-live="polite"></div>' : '') +
+      (dap ? '<div class="nz__dap"><p>' + (tab === 'thay' ? 'Học sinh có thể đáp' : 'Người nghe có thể đáp') + '</p>' + dap.map((d) => '<div><span><b lang="en">' + esc(d[0]) + '</b><span class="cn__vi">' + esc(d[1]) + '</span>' + '</span><button type="button" class="tk__b" data-say="' + esc(d[0]) + '" aria-label="Nghe: ' + esc(d[0]) + '">' + SPK + '</button></div>').join('') + '</div>' : '') + '</section>' +
       '<footer class="nz__c"><a class="nz__b"' + (i ? ' href="' + base + '/cau/' + (i - 1) + '"' : ' aria-disabled="true"') + '>Câu trước</a><a class="nz__b nz__b--ch"' + (i < g.items.length - 1 ? ' href="' + base + '/cau/' + (i + 1) + '"' : ' href="' + base + '"') + '>' + (i < g.items.length - 1 ? 'Câu tiếp' : 'Xong') + '</a></footer></main>';
     window.scrollTo(0, 0);
     const main = $('.nz'), tt = $('[data-tt]'), thu = $('[data-thu]'), lai = $('[data-lai]');
     if (SCK) {
       window.SpeakCheck.bind(main);
-      main.addEventListener('change', (e) => { if (e.target.matches('[data-sc-ok]')) { const b = $('[data-sc-say]', main); if (b) b.disabled = !e.target.checked; } });
-      window.SpeakCheck.localMode('en-US').then((m) => { if (m === 'available') { const c = $('[data-nz-consent]', main); if (c) c.remove(); const b = $('[data-sc-say]', main); if (b) { b.disabled = false; b.dataset.local = '1'; } } });
       /* Nói chuẩn từ 80% (máy nghe rõ gần hết các từ): tự đánh dấu đã thuộc. Thưởng cho nói được, không phạt khi sai. */
       main.addEventListener('sc:result', (e) => { if (tab === 'em' && e.detail && e.detail.r && e.detail.r.pct >= 80 && !known(x)) { mark(x, true); const ok = $('[data-ok]'); if (ok) ok.setAttribute('aria-pressed', 'true'); } });
     }
     const ok = $('[data-ok]'); if (ok) ok.onclick = () => { const on = !known(x); mark(x, on); ok.setAttribute('aria-pressed', on); };
-    $$('[data-nc-tuy]').forEach((cd) => { cd.onclick = () => { const p = pref(), k = cd.getAttribute('data-nc-tuy'), v = k === 'ipa' ? !showIpa(true) : !showDoc(tab); if (k === 'ipa') p.ipa = v; else p.doc[tab] = v; setPref(p); cd.setAttribute('aria-pressed', v); main.classList.toggle('is-' + k, v); }; });
     /* Giữ màn hình sáng khi đang giơ câu cho lớp */
     let lock = null, alive = true, rec = null, stream = null, url = '', au = null, tm = 0;
     const wake = () => { if (alive && !lock && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then((l) => { if (!alive) { l.release(); return; } lock = l; l.addEventListener('release', () => { lock = null; }); }).catch(() => {}); };
@@ -437,7 +424,7 @@
       const c = q[pos];
       shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Học bằng thẻ</h1><p class="tk__s">' + (pos + 1) + '/' + n + (all ? ', ôn lại' : '') + '</p>' + ring(pos, n) + '</header>' +
         '<button type="button" class="tk__card' + (fl ? ' is-flip' : '') + '" data-flip aria-label="Bấm để lật thẻ">' +
-        (fl ? '<b class="en tk__en" lang="en">' + esc(c.en) + '</b><span class="tk__vi2">' + esc(c.vi) + '</span>' + (showDoc(tab) ? docHTML(c.en) : '') : '<span class="tk__hint">Nói tiếng Anh thế nào?</span><b class="tk__vq">' + esc(c.vi) + '</b><span class="tk__tap">Bấm để lật thẻ</span>') + '</button>' +
+        (fl ? '<b class="en tk__en" lang="en">' + esc(c.en) + '</b><span class="tk__vi2">' + esc(c.vi) + '</span>' : '<span class="tk__hint">Nói tiếng Anh thế nào?</span><b class="tk__vq">' + esc(c.vi) + '</b><span class="tk__tap">Bấm để lật thẻ</span>') + '</button>' +
         (fl ? '<div class="tk__act"><button type="button" class="tk__b tk__b--lg" data-say="' + esc(sayOf(c.en)) + '" aria-label="Nghe">' + SPK + '</button><button type="button" class="btn" data-no>Chưa thuộc</button><button type="button" class="btn btn--primary" data-yes>Đã thuộc</button></div>' : ''));
       $('[data-flip]').onclick = () => { fl = true; draw(); const s = $('[data-say]'); if (s) s.click(); };
       const y = $('[data-yes]'), no = $('[data-no]');
@@ -510,5 +497,5 @@
     Object.keys(C.dap).forEach((en) => { const vai = co['thay|' + en] ? 'em' : 'thay'; C.dap[en].forEach((d) => them(d[0], d[1], vai)); }); (C.them || []).forEach((x) => them(x[1], x[2], x[0])); return GOC;
   }
   const thuVien = () => TV || (TV = window.PhienDich.lap(cauGoc(), C.khac, C.dien, C.gop));
-  window.Talk = { render: render, tabs: tabs, search: search, cauGoc: cauGoc, thuVien: thuVien, docViet: (en) => docOf(window.PhienDich ? window.PhienDich.chuSo(en) : en), vai: () => pref().tab, datVai: (v) => { const p = pref(); p.tab = v; setPref(p); } };
+  window.Talk = { render: render, tabs: tabs, search: search, cauGoc: cauGoc, thuVien: thuVien, vai: () => pref().tab, datVai: (v) => { const p = pref(); p.tab = v; setPref(p); } };
 })();

@@ -48,11 +48,10 @@ Phụ lục Common Classroom English và bộ câu Halo Class do giáo viên hư
 
 Nunito (The Nunito Project Authors) và Andika (SIL International), giấy phép SIL Open Font License 1.1, lấy từ gói Fontsource.
 
-## Cách đọc gần đúng kiểu tiếng Việt và micro chấm độ chuẩn (bản 2.13)
+## Micro chấm độ chuẩn (bản 2.13)
 
 | Mục | Nguồn | Giấy phép |
 |---|---|---|
-| `js/data/doc-viet.js` (morning → mo-ninh) | Sinh bằng `tools/tao-phien-am-viet.py` từ CMU Pronouncing Dictionary, Carnegie Mellon University — https://github.com/cmusphinx/cmudict | BSD 2 điều khoản. Quy tắc chuyển sang chữ Việt do dự án viết; chờ giáo viên tiếng Anh duyệt |
 | `js/speak-check.js` | Dự án tự viết (repo MinhLinhTinhcode/eduverse-khkt bản 3.0), dùng Web Speech API có sẵn trong trình duyệt | Của dự án |
 
 ## Mô hình 3D "Từ hòn than đến ngọn đèn" (bản 2.14 — đã thay bằng bản 2.16 bên dưới)
@@ -154,7 +153,6 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 - Ý tưởng, các bước và chủ đề "Tiếng nói là sóng biển": theo tệp yêu cầu do nhóm gửi ngày 31/12/2026 (tệp có liệt kê các app đã đọc để học nguyên lí; không lấy hình, âm thanh, câu chữ của app nào).
 - Hình đảo, sóng, biểu tượng: AI Claude vẽ bằng SVG và CSS ngày 31/12/2026. Linh vật: hình có sẵn trong `img/hinh/`.
 - Bốn âm báo: AI Claude viết bằng Web Audio, tạo âm ngay lúc chạy; không có tệp âm thanh.
-- Phiên âm IPA (`js/data/ipa-cau.js`): sinh từ từ điển phát âm của Misaki / Kokoro (Apache 2.0) bằng `tools/tao-ipa-cau.py`, một số từ sửa tay. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
 - Bảng "Cách nói khác" (`js/data/cau-lop.js`): AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
 - Giọng đọc và nhận dạng giọng nói: của trình duyệt và máy người dùng.
 - Cách đi của màn hình (bảng, một nút micro, tấm nghe trượt lên): học theo app "Halo phiên dịch" (buimai123.github.io) trong video nhóm gửi ngày 31/12/2026; không dùng lại mã, hình hay linh vật của app đó. Hơn 50 câu thêm: AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]

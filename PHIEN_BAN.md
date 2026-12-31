@@ -2,6 +2,14 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.31 — 31/12/2026 (nhánh `viec-4-5`)
+
+Luyện nói, theo VIỆC 4 và VIỆC 5 của cô Bùi Mai.
+
+- Bỏ hết phiên âm (IPA và đọc kiểu Việt) cùng các nút của nó.
+- Bỏ ô tích đồng ý: bấm "Nói thử" là nghe ngay. Trình duyệt vẫn hỏi quyền micro; lúc đang nghe có một dòng nhắc về giọng nói.
+- Bỏ nút "Luyện tập 8 câu ngẫu nhiên" và nút "Phát tiếng" (nút này để tắt tiếng khi chạm câu). Giờ chạm câu là nghe.
+
 ## 2.30 — 31/12/2026 (nhánh `noi-de-dich`, người dùng đã đồng ý đưa lên web ngày 31/12)
 
 Luyện nói, Đợt 1 "Nói để dịch" (`#/giao-tiep/phien`).

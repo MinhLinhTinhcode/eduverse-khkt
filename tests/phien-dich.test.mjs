@@ -1,6 +1,6 @@
 /* "Nói để dịch": hàm thuần trong js/phien-dich.js, chạy với đúng thư viện câu của app. */
 import test from 'node:test'; import assert from 'node:assert/strict'; import { load } from './_load.mjs';
-const W = load(['js/data/ipa-cau.js', 'js/phrases.js', 'js/data/cau-lop.js', 'js/data/doc-viet.js', 'js/speak-check.js', 'js/phien-dich.js', 'js/talk.js']), P = W.PhienDich, TV = W.Talk.thuVien();
+const W = load(['js/phrases.js', 'js/data/cau-lop.js', 'js/speak-check.js', 'js/phien-dich.js', 'js/talk.js']), P = W.PhienDich, TV = W.Talk.thuVien();
 const dich = (text, lang, vai, goi = 'cô') => P.tim(text, { lang, vai, goi }, TV), co = (t, l, v, m, g) => { const r = dich(t, l, v, g); assert.ok(r.ok, t); assert.equal(l === 'vi' ? r.en : r.vi, m, t); }, khong = (t, l, v) => { const r = dich(t, l, v); assert.equal(r.ok, false, t + ' → ' + r.en); };
 
 test('bộ câu mục 11, nói tiếng Việt: đúng kết quả Đợt 1', () => {
@@ -51,10 +51,6 @@ test('chia cụm giữ nguyên chữ, không cụm nào lẻ một từ', () => 
   for (const c of W.Talk.cauGoc()) { const L = P.chiaCum(c.en); assert.equal(L.join(' '), c.en.trim().replace(/\s+/g, ' ')); if (L.length > 1) assert.ok(L.every((x) => P.soTu(x) > 1 || /[.!?]$/.test(x)), L.join(' / ')); }
 });
 test('phụ đề: ước lượng tăng dần, đổi vị trí ký tự ra số từ', () => { const s = 'Open your books, then read.', u = P.uocLuong(s, 100, 'en'); assert.equal(u.tu.length, 5); u.tu.forEach((x, i) => i && assert.ok(x > u.tu[i - 1])); assert.ok(Math.abs(u.het - 3.1) < 0.2); assert.equal(P.tuThu(s, 0), 0); assert.equal(P.tuThu(s, 5), 1); assert.equal(P.tuThu(s, 17), 3); assert.equal(P.giau('Open'), 'O___'); assert.equal(P.giau('books.'), 'b___.'); assert.equal(P.giau('I'), 'I'); });
-test('hai loại phiên âm: mọi câu có IPA Anh – Anh và Anh – Mỹ', () => {
-  const thieu = W.Talk.cauGoc().filter((c) => !P.ipa(P.gach(c.en), 'en-GB') || !P.ipa(P.gach(c.en), 'en-US')); assert.deepEqual([...thieu.map((c) => c.en)], []);
-  assert.equal(P.ipa('Open your books to page 20.', 'en-GB'), '/ˈəʊpən jɔː bʊks tə peɪdʒ ˈtwenti/'); assert.equal(P.ipa('Good morning, teacher.', 'en-US'), '/gʊd ˈmɔːrnɪŋ ˈtiːtʃər/'); assert.equal(P.ipa('Hello, zzzx.', 'en-GB'), '');
-});
 test('câu thường nói trong lớp, đủ cách gọi: dịch đúng, không nhầm sang câu khác', () => {
   for (const [v, t, m] of [['thay', 'Mời bạn ngồi xuống', 'Sit down, please.'], ['thay', 'Mở sách giáo khoa trang 10', 'Open your books to page 10.'], ['thay', 'Các bạn mở sách trang năm', 'Open your books to page 5.'], ['thay', 'Mời em đứng lên', 'Stand up, please.'], ['thay', 'Mời bạn lên bảng', 'Come to the board, please.'], ['thay', 'Đóng cửa lại', 'Close the door, please.'], ['thay', 'Bật quạt lên', 'Turn on the fan, please.'], ['thay', 'Các em làm bài tập 7', 'Do exercise 7.'], ['thay', 'Nộp bài đi các em', 'Hand in your work, please.'], ['thay', 'Đúng rồi', "That's correct."], ['em', 'Mời bạn ngồi xuống', 'Sit down, please.'], ['em', 'Cô ơi em xong rồi', "I've finished."], ['em', 'Em mượn bút', 'May I borrow a pen, please?']]) co(t, 'vi', v, m);
   khong('Mời bạn Lan ngồi xuống', 'vi', 'thay'); khong('Các em đừng ngồi xuống', 'vi', 'thay'); khong('Các em không đúng giờ', 'vi', 'thay'); khong('Em không ngồi xuống', 'vi', 'em');

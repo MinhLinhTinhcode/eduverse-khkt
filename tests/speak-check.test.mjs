@@ -1,7 +1,7 @@
 /* So khớp câu mẫu với câu máy nghe được (js/speak-check.js). Chạy: npm test */
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { load } from './_load.mjs';
-const SC = load(['js/data/doc-viet.js', 'js/speak-check.js']).SpeakCheck;
+const SC = load(['js/speak-check.js']).SpeakCheck;
 
 test('Tách từ: bỏ dấu câu, chữ thường, số đếm thành chữ số', () => {
   assert.equal(SC.words('When the voltage increases, the current increases.').join(' '), 'when the voltage increases the current increases');
@@ -45,18 +45,7 @@ test('Không quá khắt khe: từ na ná, tách đôi, thiếu đuôi vẫn đ�
   assert.ok(SC.compare('The current increases.', 'current increases').pct >= 80);  /* sót "the" vẫn Chuẩn */
   assert.ok(SC.compare('Good morning, everyone.', 'good mornin everyone').pct >= 80);
 });
-test('Phiên âm kiểu Việt: morning → mo-ninh; từ lạ giữ nguyên', () => {
-  assert.equal(SC.viet('Good morning!'), 'gut mo-ninh');
-  assert.equal(SC.viet('voltage'), 'vôn-tơ-gi');
-  assert.equal(SC.viet('zzqx'), 'zzqx');
-  assert.match(SC.vietHTML('Good morning'), /Đọc gần giống: <b>gut mo-ninh<\/b>/);
-});
 test('Thời gian nghe khoảng 4 giây mỗi từ (6–40 giây)', () => {
   assert.equal(SC.budget('Hello'), 6000); assert.equal(SC.budget('When the voltage increases the current increases'), 28000);
   assert.equal(SC.budget('a b c d e f g h i j k l m'), 40000);
-});
-test('Cạnh phiên âm IPA: chỉ hiện cách đọc kiểu Việt khi biết hết các từ', () => {
-  assert.equal(SC.vietOnly('critical angle'), 'c-ri-ti-cân eng-gân');
-  assert.equal(SC.vietOnly('zzqx angle'), '');
-  assert.equal(SC.vietOnly(''), '');
 });

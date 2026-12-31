@@ -190,17 +190,7 @@
   /* Chữ cái đầu cho bước Tự nói: "Open your books" → "O___ y___ b___"; số thì giấu hẳn */
   const giau = (tu) => { const m = String(tu).match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}])([\p{L}\p{N}'’-]*)(.*)$/u); return !m ? tu : m[1] + (/\d/.test(m[2]) ? '_' : m[2]) + (m[3] ? '___' : /\d/.test(m[2]) ? '__' : '') + m[4]; };
 
-  /* ---------- Hai loại phiên âm ---------- */
   function soChuEn(n) { const D = Object.keys(EN1), C = Object.keys(EN10); return n < 20 ? D[n] : n < 100 ? C[Math.floor(n / 10) - 2] + (n % 10 ? ' ' + D[n % 10] : '') : 'one hundred' + (n % 100 ? ' and ' + soChuEn(n % 100) : ''); }
   const chuSo = (en) => String(en).replace(/(^|[^A-Za-z\d])(\d+)/g, (m, a, n) => a + (+n < 200 ? soChuEn(+n) : n));
-  /* IPA của cả câu theo giọng en-GB hoặc en-US. Thiếu một từ thì trả '' để không hiện nửa câu. */
-  function ipa(en, giong) {
-    const I = root.IPA_CAU || {}, us = giong === 'en-US' ? 1 : 0; let thieu = false;
-    const r = tach(chuSo(en)).replace(/\.\.\.|…/g, ' ').split(/\s+/).map((x) => x.replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '')).filter(Boolean).map((x, i, a) => {
-      if (x === 'present' && /'ll$/.test(a[i - 1] || '')) return 'prɪˈzent';   /* động từ: "I'll present" */
-      const v = I[x] || I[x.replace(/'$/, '')]; if (!v) { thieu = true; return x; } return Array.isArray(v) ? v[us] : v; });
-    return thieu || !r.length ? '' : '/' + r.join(' ') + '/';
-  }
-
-  root.PhienDich = { chuan, khacNghia, gach, lap, tim, chonNghe, ganGiong, rate, vung, chinh, chiaCum, soTu, uocLuong, tuThu, giau, chuSo, ipa };
+  root.PhienDich = { chuan, khacNghia, gach, lap, tim, chonNghe, ganGiong, rate, vung, chinh, chiaCum, soTu, uocLuong, tuThu, giau, chuSo };
 })();

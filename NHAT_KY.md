@@ -537,3 +537,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Đã thử:** kiểm thử hàm và chạy cả luồng trên trình duyệt với micro, giọng đọc GIẢ LẬP ở 360 px và 1280 px.
 **Chưa thử:** điện thoại thật (Android, iPhone), giọng đọc thật, người học thật. Chưa hỏi ba người xem có nhầm với app khác không (mục 9.4).
 - Sửa theo video nhóm gửi ngày 31/12: câu "Mời bạn ngồi xuống" và "Mở sách giáo khoa trang 10" trước đó app chưa nhận ra; đã sửa cách so câu, thêm câu và làm lại màn hình.
+
+## 31/12/2026 — bản 2.31: VIỆC 4, VIỆC 5
+
+**Giáo viên hướng dẫn yêu cầu (ảnh nhắn tin):** bỏ phiên âm và các nút phiên âm, tự cho phép nhận dạng giọng nói, bỏ nút luyện tập 8 câu ngẫu nhiên.
+
+**AI hỗ trợ (Claude):** gỡ phần trên; bỏ thêm nút "Phát tiếng" vì cô chưa rõ công dụng; thêm một dòng nhắc lúc đang nghe thay cho ô tích.
+
+**Cần nhóm và cô lưu ý:** trước đây dự án đòi đồng ý rõ ràng trước khi gửi giọng nói cho hãng trình duyệt. Nay bỏ ô tích theo ý cô, nên cần nói với học sinh và phụ huynh.

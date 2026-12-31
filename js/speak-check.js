@@ -2,7 +2,7 @@
    SPEAK CHECK — nói vào micro, máy cho biết nghe được những từ nào (Luyện phát âm).
    - Dùng bộ nhận dạng giọng nói của trình duyệt (Web Speech API).
      · Nếu trình duyệt nhận dạng NGAY TRÊN MÁY (processLocally) thì giọng nói không rời máy.
-     · Nếu phải gửi lên dịch vụ của hãng trình duyệt (Google, Apple…) thì PHẢI có đồng ý rõ ràng (khoá sgk.asrConsent).
+     · Nếu không, giọng nói có thể được gửi lên dịch vụ của hãng trình duyệt (Google, Apple…): lời báo hiện ngay lúc đang nghe.
    - Không ghi âm, không lưu, không tải tệp âm thanh lên máy chủ EduVerse.
    - Kết quả là GỢI Ý độ chuẩn (≥ 80% xanh lá, 60–79% vàng, < 60% đỏ), không chấm điểm cứng; so khớp nới lỏng (từ na ná được nửa… ¾).
    - Nghe khoảng 4 giây mỗi từ (6–40 giây), không trả kết quả sớm; em bấm "Em nói xong" để dừng.
@@ -65,25 +65,12 @@
     if (r.pct >= 60) return { vi: 'Gần chuẩn rồi. Đọc lại các từ tô vàng, đỏ.', level: 2, tag: 'Gần chuẩn' };
     return { vi: 'Nghe mẫu chậm, rồi nói chậm, rõ từng từ.', level: 1, tag: 'Chưa chuẩn' };
   }
-  /* Cách đọc gần đúng kiểu tiếng Việt (morning → mo-ninh), lấy từ js/data/doc-viet.js. Từ không có thì để nguyên. */
-  function viet(text) {
-    const D = (typeof window !== 'undefined' && window.DOC_VIET) || root.DOC_VIET || {};
-    return String(text || '').split(/\s+/).filter(Boolean).map((tok) => {
-      const w = tok.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
-      return w && D[w] ? D[w] : w;
-    }).filter(Boolean).join(' ');
-  }
-  /* Cách đọc kiểu Việt chỉ khi biết hết các từ (không thì trả ''), để gắn cạnh phiên âm IPA. */
-  function vietOnly(text) {
-    const D = (typeof window !== 'undefined' && window.DOC_VIET) || root.DOC_VIET || {};
-    const ws = String(text || '').toLowerCase().replace(/[’‘]/g, "'").split(/[\s-]+/).map((w) => w.replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '')).filter(Boolean);
-    return ws.length && ws.every((w) => D[w]) ? ws.map((w) => D[w]).join(' ') : '';
-  }
   /* Thời gian nghe: khoảng 4 giây mỗi từ (tối thiểu 6 giây, tối đa 40 giây) để em không bị cắt ngang. */
   const budget = (target) => Math.min(40000, Math.max(6000, words(target).length * 4000));
   const SR = () => (typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null);
-  const consent = () => { try { return window.localStorage.getItem('sgk.asrConsent') === '1'; } catch (e) { return false; } };
-  const setConsent = (on) => { try { window.localStorage.setItem('sgk.asrConsent', on ? '1' : '0'); } catch (e) { /* bỏ qua */ } };
+  /* Theo yêu cầu của giáo viên hướng dẫn (31/12/2026): không còn ô tích đồng ý, bấm nút nói là dùng nhận dạng giọng nói.
+     Trình duyệt vẫn tự hỏi quyền micro. Lời báo ngắn NOI_RO luôn hiện lúc đang nghe. Khoá cũ sgk.asrConsent để nguyên, không dùng nữa. */
+  const NOI_RO = 'Trình duyệt có thể gửi giọng nói tới hãng (Google, Apple) để đổi thành chữ. EduVerse không ghi âm. Đừng nói thông tin riêng.';
   /* Trình duyệt có nhận dạng ngay trên máy không ('available' | 'downloadable' | 'unavailable' | 'unknown'). */
   async function localMode(lang) {
     const C = SR();
@@ -96,7 +83,6 @@
   async function ngheMotCau(opts) {
     const C = SR(); if (!C) throw new Error('unsupported');
     const lang = opts.lang || 'en-US', local = (await localMode(lang)) === 'available', total = Math.min(15000, opts.maxMs || 15000);
-    if (!local && !consent()) throw new Error('no-consent');
     if (opts.ctl && opts.ctl.daHuy) throw new Error('aborted');
     return new Promise((resolve, reject) => {
       let r, xong = false, R = [], cho = 0; const t0 = Date.now();
@@ -116,7 +102,7 @@
     });
   }
   /* Nghe liên tục tới hết thời gian (hoặc khi em bấm "Nói xong", hoặc khi đã nghe đủ mọi từ).
-     Trả Promise<{ transcript, alts[], local }>; lỗi: 'unsupported' | 'no-consent' | 'not-allowed' | 'no-speech' | …
+     Trả Promise<{ transcript, alts[], local }>; lỗi: 'unsupported' | 'not-allowed' | 'no-speech' | …
      opts: { lang, target, maxMs, ctl (nhận hàm ctl.stop), onTick({ text, left, total }) } */
   async function listen(opts) {
     opts = opts || {};
@@ -125,7 +111,6 @@
     const lang = opts.lang || 'en-US';
     const lm = await localMode(lang);
     const local = lm === 'available';
-    if (!local && !consent()) throw new Error('no-consent');
     const total = opts.maxMs || budget(opts.target || '');
     return new Promise((resolve, reject) => {
       const prev = []; let cur = [], r = null, finished = false, early = null;
@@ -188,7 +173,6 @@
   }
   const ERR = {
     unsupported: 'Trình duyệt này chưa hỗ trợ nhận dạng giọng nói. Hãy dùng Chrome hoặc Edge, hoặc dùng cách ghi âm và tự so với mẫu.',
-    'no-consent': 'Cần em đồng ý trước khi dùng nhận dạng giọng nói.',
     'not-allowed': 'Micro đang bị chặn. Hãy cho phép dùng micro trong cài đặt trình duyệt.',
     'service-not-allowed': 'Trình duyệt chặn dịch vụ nhận dạng giọng nói.',
     'no-speech': 'Chưa nghe thấy tiếng nói. Bấm lại, đưa micro gần miệng rồi nói to hơn nhé.',
@@ -206,23 +190,12 @@
     return '<div class="sc-meter ' + LV[v.level] + '" role="img" aria-label="' + esc('Độ chuẩn ' + r.pct + '%: ' + v.tag) + '"><span style="width:' + Math.max(4, r.pct) + '%"></span></div>' +
       '<p class="sc-v sc-v' + v.level + ' ' + LV[v.level] + '"><b>' + r.pct + '%</b> <strong>' + esc(v.tag) + '</strong> · ' + esc(v.vi) + '</p>' +
       '<p class="sc-words" lang="en">' + r.words.map((x) => '<span class="sc-w ' + (x.ok === true ? 'is-ok' : x.ok === 'near' ? 'is-near' : 'is-miss') + '">' + esc(x.w) + '</span>').join(' ') + '</p>' +
-      (miss.length ? '<p class="sc-fix">Đọc lại: ' + miss.slice(0, 6).map((x) => '<button type="button" class="sc-pw" data-say="' + esc(x.w) + '" data-rate="0.6"><span lang="en">' + esc(x.w) + '</span> <small>(' + esc(viet(x.w)) + ')</small> 🔊</button>').join(' ') + '</p>' : '') +
+      (miss.length ? '<p class="sc-fix">Đọc lại: ' + miss.slice(0, 6).map((x) => '<button type="button" class="sc-pw" data-say="' + esc(x.w) + '" data-rate="0.6"><span lang="en">' + esc(x.w) + '</span> 🔊</button>').join(' ') + '</p>' : '') +
       '<p class="sc-heard">Máy nghe được: <i lang="en">“' + esc(r.heard || '…') + '”</i></p>' +
       '<p class="sc-key"><span class="is-green">≥ 80% chuẩn</span> <span class="is-yellow">60–79% gần chuẩn</span> <span class="is-red">&lt; 60% chưa chuẩn</span></p>';
   }
-  /* Dòng "Đọc gần giống" kiểu tiếng Việt dưới câu mẫu. */
-  function vietHTML(text) {
-    const v = viet(text);
-    return v ? '<p class="sc-vn"><span aria-hidden="true">🇻🇳</span> Đọc gần giống: <b>' + esc(v) + '</b> <small>(chỉ để tham khảo, nghe mẫu mới chuẩn)</small></p>' : '';
-  }
-  function consentHTML() {
-    return '<div class="sc-consent"><p>Để biết em nói có rõ không, trình duyệt cần <b>nhận dạng giọng nói</b>. Trên nhiều máy, giọng nói được gửi tới dịch vụ của hãng trình duyệt (Google, Apple, Microsoft) để nhận dạng. EduVerse không ghi âm và không lưu giọng nói của em.</p>' +
-      '<p>Học sinh dưới 18 tuổi: hỏi thầy cô hoặc bố mẹ trước khi đồng ý.</p>' +
-      '<label class="stg__row"><input type="checkbox" data-sc-ok> <span>Em đồng ý dùng nhận dạng giọng nói. Bỏ dấu tích này để tắt.</span></label></div>';
-  }
   /* Gắn vào một vùng: el chứa nút [data-sc-say] (thuộc tính data-sc-target = câu mẫu) và vùng [data-sc-out]. */
   function bind(rootEl) {
-    rootEl.addEventListener('change', (e) => { if (e.target.matches('[data-sc-ok]')) { setConsent(e.target.checked); const b = rootEl.querySelector('[data-sc-say]'); if (b) b.disabled = !e.target.checked && !b.dataset.local; } });
     let ctl = null;
     rootEl.addEventListener('click', (e) => {
       if (e.target.closest('[data-sc-stop]')) { if (ctl && ctl.stop) ctl.stop(); return; }
@@ -232,7 +205,7 @@
       ctl = {};
       out.innerHTML = '<div class="sc-rec"><p class="sc-live" role="status">🎙 Đang nghe… nói chậm, rõ từng từ. <span data-sc-left></span></p>' +
         '<div class="sc-time"><span data-sc-bar style="width:100%"></span></div><p class="sc-now" lang="en" data-sc-now></p>' +
-        '<button type="button" class="btn btn--primary" data-sc-stop>✋ Em nói xong</button></div>';
+        '<button type="button" class="btn btn--primary" data-sc-stop>✋ Em nói xong</button><p class="sc-heard">' + NOI_RO + '</p></div>';
       b.disabled = true; b.classList.add('is-on');
       const left = out.querySelector('[data-sc-left]'), bar = out.querySelector('[data-sc-bar]'), now = out.querySelector('[data-sc-now]');
       listen({ lang: b.dataset.scLang || 'en-US', target, ctl, onTick: (t) => {
@@ -247,5 +220,5 @@
         .then(() => { b.disabled = false; b.classList.remove('is-on'); ctl = null; });
     });
   }
-  root.SpeakCheck = { words, compare, match, verdict, viet, vietOnly, vietHTML, budget, best, listen, localMode, consent, setConsent, supported: () => !!SR(), errText, resultHTML, consentHTML, bind };
+  root.SpeakCheck = { words, compare, match, verdict, budget, best, listen, localMode, noiRo: NOI_RO, supported: () => !!SR(), errText, resultHTML, bind };
 })();
