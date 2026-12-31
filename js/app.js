@@ -491,7 +491,7 @@
     $app.innerHTML = window.Gd.lessonHead(r.grade, r.meta, 'noi-dung', tools) + tocHTML(L) +
       '<main id="main" class="gd-read">' +
       (state.hintSeen ? '' : '<p class="gd-tip" role="note"><span>Bấm vào <b class="hint__demo">từ gạch chân</b> để xem nghĩa và nghe cách đọc.</span><button type="button" data-hint-ok>Đã hiểu</button></p>') +
-      (window.KemSach && window.KemSach.has(r.meta.content) ? '<p class="ks-cu"><b>Tóm tắt trong app, chưa đối chiếu với SGK.</b> <a href="#/' + r.grade.slug + '/' + r.meta.slug + '">Về trang bài học</a></p>' : '') +
+      (window.KemSach && window.KemSach.has(r.meta.content) ? '<p class="ks-cu"><b>Tóm tắt trong app, bản nháp chờ giáo viên duyệt.</b> <a href="#/' + r.grade.slug + '/' + r.meta.slug + '">Về trang bài học</a></p>' : '') +
       sgkHTML(r.meta.content) + '<div class="book" id="book"></div>' +
       '<nav class="gd-flip" aria-label="Chuyển trang">' +
       '<button type="button" class="gd-btn" id="flip-prev" aria-label="Trang trước">' + ICON.left + '<span>Trang trước</span></button>' +
