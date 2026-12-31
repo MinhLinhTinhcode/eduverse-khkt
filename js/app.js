@@ -1189,7 +1189,7 @@
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'xep-hang') { renderRank(); return; }
-    if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Giao tiếp trong lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
+    if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Tiếng Anh trên lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'nguon-hoc-lieu' && window.Sources) { setView('lessons', 'Nguồn học liệu | EduVerse'); window.Sources.render(parts, { app: $app, nav: navHTML }); return; }
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }

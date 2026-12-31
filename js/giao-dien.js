@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.34.1 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.34.2 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -96,7 +96,7 @@
     const name = u ? (u.cloud ? u.name : String(u.name || u.username).trim().split(/\s+/).pop()) : '';
     const day = gv && l && window.KemSach && window.KemSach.has(l.content), u0 = l ? '#/' + g.slug + '/' + l.slug : '';
     const cta = l ? '<p class="gd-hero__s">' + (resume ? (gv ? 'Bài thầy cô mở gần đây' : 'Bài em đang học') : (gv ? 'Bài gợi ý' : 'Bắt đầu từ bài này nhé')) + '</p><p class="gd-hero__l">' + esc(tenBai(g, l.number)) + '<b>' + esc(l.vi) + '</b></p>' +
-      '<p class="gd-hero__n"><a class="gd-btn gd-btn--sun" href="' + u0 + (day ? '/day' : '') + '">' + (gv ? (day ? 'Dạy bài này' : 'Mở bài') : (resume ? 'Học tiếp' : 'Bắt đầu học')) + '</a>' + (gv ? '<a class="gd-btn" href="#/giao-tiep/thay">Câu nói trên lớp</a>' : '') + '</p>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
+      '<p class="gd-hero__n"><a class="gd-btn gd-btn--sun" href="' + u0 + (day ? '/day' : '') + '">' + (gv ? (day ? 'Dạy bài này' : 'Mở bài') : (resume ? 'Học tiếp' : 'Bắt đầu học')) + '</a>' + (gv ? '<a class="gd-btn" href="#/giao-tiep/thay">Tiếng Anh trên lớp</a>' : '') + '</p>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
     const chao = name ? 'Chào ' + esc(name) + '!' : gv ? 'Chào thầy cô!' : 'Chào em!';
     /* Mô hình 3D: ưu tiên đúng bài đang mở, rồi tới mô hình tiêu biểu của môn. Môn chưa có thì mời làm thí nghiệm. */
     const mk = g ? g.slug.split('-')[0] : 'khtn', co = (m, c) => [].concat(m.content).indexOf(c) >= 0, dau = (m, c) => String([].concat(m.content)[0]).indexOf(c) === 0;

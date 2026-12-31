@@ -345,7 +345,7 @@
   function home(tab) {
     const T = tabs(), G = T[tab].g, thay = tab === 'thay', tt = G.reduce((n, g) => n + g.items.length, 0), tk = G.reduce((n, g) => n + countKnown(g), 0);
     const chip = (r) => '<button type="button" data-say="' + esc(sayOf(r.x.en)) + '" class="cn-h cn" data-nc="' + esc(r.x.en) + '"><b lang="en">' + esc(r.x.en) + '</b><span>' + esc(r.x.vi) + '</span></button>';
-    shell('<header class="tk__h"><h1 class="tk__t">Giao tiếp tiếng Anh trong lớp</h1></header>' +
+    shell('<header class="tk__h"><h1 class="tk__t">Tiếng Anh trên lớp</h1></header>' +
       '<p class="tk__tabs">' + Object.keys(T).map((k) => '<a href="#/giao-tiep/' + k + '"' + (k === tab ? ' class="is-on" aria-current="page"' : '') + '>' + T[k].vi + '</a>').join('') + '</p>' +
       (window.NoiDeDich ? window.NoiDeDich.vao() : '') + '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
       '<div data-nc-nha>' + (window.NoiDeDich ? window.NoiDeDich.cuaToi() : '') + '<h2 class="tk__h2">' + (thay ? 'Mẫu câu thường dùng' : 'Mẫu câu khi chưa hiểu bài') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +

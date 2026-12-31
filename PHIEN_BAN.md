@@ -2,6 +2,10 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.34.2 — 31/12/2026
+
+- Nút "Câu nói trên lớp" ở trang đầu của giáo viên và tên trang Luyện nói đổi thành "Tiếng Anh trên lớp", theo ý giáo viên hướng dẫn.
+
 ## 2.34.1 — 31/12/2026
 
 - Sửa lỗi có từ bản 2.29: mở app lần đầu từ link trong Zalo, Messenger thì màn hình "Bạn là ai?" thiếu lời nhắc mở bằng Safari hoặc Chrome.
