@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.28 (29/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.29 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -24,8 +24,8 @@
   const en = (s) => '<span class="gd-en" lang="en">' + esc(s) + '</span>';
 
   /* ---------- Hình vẽ ---------- */
-  /* Hình cá heo và dụng cụ: js/hinh-ve.js. Nhóm muốn thay linh vật thì sửa hàm heo() ở đó. */
-  const dolphin = () => window.HinhVe.canh('linhvat', 'gd-fish');
+  /* Linh vật bạch tuộc vàng và dụng cụ: tệp ở img/hinh/, gọi qua js/hinh-ve.js. Dựng lại bằng tools/hinh-3d/. */
+  const linhVat = (k) => window.HinhVe.canh(k || 'linhvat', 'gd-lv');
   const art = (k) => window.HinhVe.mon(k);
   const IC = {
     hoc: 'M4 5.500C7 4.500 10 5 12 6.500c2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6.500v13', lab: 'M9 3h6M10 3v6l-5.500 9A2 2 0 0 0 6.200 21h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9',
@@ -87,14 +87,25 @@
     last = last || ld;
     let g = last && D.grades.find((x) => x.slug === last.g), l = g && find(g, last.l);
     const resume = !!(l && hasContent(l));
-    if (!resume) { g = grades.find((x) => /^khtn/.test(x.slug)) || grades[0]; l = g && (lessonsOf(g).find((x) => window.KemSach && window.KemSach.has(x.content)) || lessonsOf(g).find(hasContent)); }
+    const chon = window.BatDau ? window.BatDau.mon() : '', cua = (m) => m && grades.find((x) => x.slug.indexOf(m + '-') === 0), gv = teacher();
+    if (!resume) { g = cua(chon) || grades.find((x) => /^khtn/.test(x.slug)) || grades[0]; l = g && (lessonsOf(g).find((x) => window.KemSach && window.KemSach.has(x.content)) || lessonsOf(g).find(hasContent)); }
     const name = u ? (u.cloud ? u.name : String(u.name || u.username).trim().split(/\s+/).pop()) : '';
-    const cta = l ? '<p class="gd-hero__s">' + (resume ? 'Bài em đang học' : 'Bắt đầu từ bài này nhé') + '</p><p class="gd-hero__l">' + esc(sub(g)[2]) + ' ' + esc(g.id) + ', bài ' + esc(l.number) + '<b>' + esc(l.vi) + '</b></p>' +
-      '<a class="gd-btn gd-btn--sun" href="#/' + g.slug + '/' + l.slug + '">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '</a>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
+    const day = gv && l && window.KemSach && window.KemSach.has(l.content), u0 = l ? '#/' + g.slug + '/' + l.slug : '';
+    const cta = l ? '<p class="gd-hero__s">' + (resume ? (gv ? 'Bài thầy cô mở gần đây' : 'Bài em đang học') : (gv ? 'Bài gợi ý' : 'Bắt đầu từ bài này nhé')) + '</p><p class="gd-hero__l">' + esc(sub(g)[2]) + ' ' + esc(g.id) + ', bài ' + esc(l.number) + '<b>' + esc(l.vi) + '</b></p>' +
+      '<p class="gd-hero__n"><a class="gd-btn gd-btn--sun" href="' + u0 + (day ? '/day' : '') + '">' + (gv ? (day ? 'Dạy bài này' : 'Mở bài') : (resume ? 'Học tiếp' : 'Bắt đầu học')) + '</a>' + (gv ? '<a class="gd-btn" href="#/giao-tiep/thay">Câu nói trên lớp</a>' : '') + '</p>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
+    const chao = name ? 'Chào ' + esc(name) + '!' : gv ? 'Chào thầy cô!' : 'Chào em!';
+    /* Mô hình 3D: ưu tiên đúng bài đang mở, rồi tới mô hình tiêu biểu của môn. Môn chưa có thì mời làm thí nghiệm. */
+    const mk = g ? g.slug.split('-')[0] : 'khtn', co = (m, c) => [].concat(m.content).indexOf(c) >= 0, dau = (m, c) => String([].concat(m.content)[0]).indexOf(c) === 0;
+    const mh = (l && MO_HINH.find((m) => co(m, l.content))) || (mk === 'khtn' ? MO_HINH.find((m) => co(m, 'khtn9-bai16')) : MO_HINH.find((m) => dau(m, mk + '9-')));
+    const tn = !mh && l && (labsOf(l.content)[0] || (window.Gd.labs().find((x) => x.topic === (mk === 'lop' ? 'tin' : mk))));
+    const the = mh ? '<a class="gd-xem" href="' + mh.href + '"><span class="gd-xem__a">' + art(mh.topic) + '<em class="gd-3d">3D</em></span><span class="gd-xem__t"><b>' + esc(mh.vi.replace(/^Mô hình 3D: /, '')) + '</b>' + en(mh.en.replace(/^3D model: /, '')) + '<small>' + esc(mh.bai) + '</small></span><span class="gd-btn gd-btn--sea">Xem mô hình 3D</span></a>'
+      : tn ? '<a class="gd-xem" href="#/thi-nghiem/' + tn.id + '"><span class="gd-xem__a">' + art(tn.topic) + '</span><span class="gd-xem__t"><b>' + esc(tn.vi) + '</b>' + en(tn.en) + '</span><span class="gd-btn gd-btn--sea">Làm thí nghiệm</span></a>' : '';
+    if (cua(chon)) mon.sort((a, b) => (b.slug.indexOf(chon + '-') === 0) - (a.slug.indexOf(chon + '-') === 0));
     const labs = ['circ-ohm', 'chem-free', 'w42-scope'].map(labById).filter(Boolean);
     return '<main id="main" class="gd-page">' +
-      '<section class="gd-hero"><div class="gd-hero__t"><h1>' + (name ? 'Chào ' + esc(name) + '!' : 'Chào em!') + '</h1>' + cta + '</div>' + dolphin() +
+      '<section class="gd-hero"><div class="gd-hero__t"><h1>' + chao + ' <span lang="en">Hello!</span></h1>' + cta + '</div>' + linhVat(gv ? 'chao' : 'linhvat') +
       '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' + (trongApp() && '<div class="gd-trong-k">' + trongApp() + '</div>') + window.GiaoBai.theHoc() +
+      (u ? '' : '<p class="gd-doi"><a href="#/bat-dau">Đổi vai trò hoặc môn</a></p>') + (the ? '<section class="gd-sec gd-sec--xem"><h2>' + (mh ? 'Khám phá mô hình 3D' : 'Thử một thí nghiệm') + '</h2>' + the + '</section>' : '') +
       '<section class="gd-sec"><div class="gd-h"><h2>Môn học</h2>' + gradeSwitch() + '</div>' +
       '<ul class="gd-subs">' + mon.map((x) => { const p = progress(x), s = sub(x); if (!p.n) return '<li><div class="gd-sub gd-sub--cho" aria-disabled="true" title="Chưa có bài, chưa bấm được">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + '<em>Sắp có</em></span></div></li>'; return '<li><a class="gd-sub gd-c-' + s[0] + '" href="#/' + x.slug + '">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + bar(p.p) + '<small>Đã học xong: ' + p.d + '/' + p.n + ' bài</small></span></a></li>'; }).join('') + '</ul></section>' +
       '<section class="gd-sec"><div class="gd-h"><h2>Vào phòng thí nghiệm</h2><a class="gd-more" href="#/thi-nghiem">Xem tất cả</a></div>' + labGrid(labs) + '</section></main>';

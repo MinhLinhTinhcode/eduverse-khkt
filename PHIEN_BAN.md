@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.29 — 31/12/2026
+
+- **Vào app theo hai bước** cho người mới: "Bạn là ai?" rồi "Học (dạy) môn gì?". Chạm hai lần là tới trang đầu đúng vai trò, đúng môn. Có Bỏ qua, Quay lại, và "Đổi vai trò hoặc môn" ở trang đầu.
+- Không hỏi lại ở lần sau; không hỏi máy đã có tiến độ, đã chọn vai trò, đang đăng nhập, hoặc mở thẳng một bài bằng đường dẫn. Tiến độ cũ giữ nguyên. Lựa chọn chỉ nằm trên máy (`eduverse.batDau`), không gửi lên máy chủ.
+- **Trang đầu của giáo viên**: "Chào thầy cô!", nút "Dạy bài này" (bài chưa có phần dạy thì ghi "Mở bài") và "Câu nói trên lớp".
+- **Mô hình 3D lên trang đầu**: một mô hình của môn đang chọn. Tin học chưa có mô hình nên mời làm thí nghiệm.
+- **Linh vật mới: bạch tuộc vàng**, thay cá heo xanh ở cả 24 hình; học sinh quàng khăn đỏ, giáo viên đeo kính và nơ xanh.
+- Kiểm thử mới: `tests/e2e-bat-dau.mjs`. Không đổi cơ sở dữ liệu.
+
 ## 2.28 — 29/12/2026 (nhánh `mo-phong-25-30`, người dùng đã đồng ý đưa lên web)
 - Năm mô hình 3D mới theo tệp mẫu của giáo viên: Bốn cánh tay của Carbon (Bài 22, 23), Giọt Dầu thành xà phòng (Bài 28), Đồng xu tàng hình (Bài 5), Từ phân tử đến tế bào (Bài 51), Nhát búa trong lò rèn (Bài 2).
 - Bài 48 trở lại; Bài 21, 31, 48 có vòng sáng gợi ý ở nhiệm vụ 3 theo bản cô vừa sửa.

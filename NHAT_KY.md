@@ -475,3 +475,20 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa làm được / cần người thật**
 - Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 31/12/2026 — bản 2.29: vào app theo hai bước, linh vật bạch tuộc vàng
+
+**Cô hướng dẫn yêu cầu và chọn:** hỏi giao diện mở đầu có hợp lý không và có nên vào theo từng bước; đổi linh vật cho đáng yêu, có thần thái, không sao chép Duolingo; góp ý dáng bị méo, chọn màu vàng; chọn bạch tuộc vàng.
+
+**Học sinh / nhóm quyết định:** (nhóm tự điền).
+
+**AI hỗ trợ (Claude)**
+- Nhận xét trang đầu cũ, đề xuất hai bước, viết mã `js/bat-dau.js`, sửa trang đầu theo vai trò, thêm thẻ mô hình 3D, viết kiểm thử `tests/e2e-bat-dau.mjs`.
+- Đề xuất và dựng các mẫu linh vật (bong bóng nói, mực, mèo, bạch tuộc); viết mã dựng 24 hình bạch tuộc.
+
+**Kết quả thử (31/12/2026, máy thử của AI)**
+- `npm test` 216/216; hai bước và trang đầu 136/136 (360 px, 1280 px, mất mạng); mọi trang 10383/10383; tài khoản với máy chủ thử 69/69.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật, chưa thử với học sinh, giáo viên thật. Chưa tra trùng linh vật.
+- Nhóm học sinh chưa góp ý hai màn hình mới và linh vật.

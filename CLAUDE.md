@@ -20,7 +20,7 @@
 > - **Dự thi KHKT (Thông tư 84/2026/TT-BGDĐT, Điều 14 đến 16):** AI không viết hộ nhật ký nghiên cứu, số liệu, kết quả thử, kết luận của học sinh; không ghi lùi ngày. Việc AI đã làm phải khai báo trung thực. `NHAT_KY.md` là nhật ký phát triển phần mềm, không phải nhật ký nghiên cứu. Không xoá lịch sử Git.
 > - **Dữ liệu học sinh:** không thu họ tên, ngày sinh, liên hệ, ảnh, giọng nói, vị trí. Chưa có đồng ý thì không gửi gì lên máy chủ. Máy chủ kiểm tra quyền ở mọi đường gọi. Không gửi dữ liệu học sinh cho AI. Dữ liệu thử là dữ liệu mẫu.
 > - **Cơ sở dữ liệu:** thay đổi bảng bằng tệp mới trong `db/migrations/`, chạy lại không hỏng, có tệp quay lại. Đổi dữ liệu thật hoặc xoá dữ liệu thì hỏi trước. Không đụng repo, trang, cơ sở dữ liệu của MinhLinhTinhcode.
-> - Linh vật đã chọn: cá heo **xanh** 3D (bản cam trắng đã bỏ). Phông chữ: **Nunito**.
+> - Linh vật từ 31/12/2026: **bạch tuộc vàng** 3D, bóng, tám xúc tu, chóp đầu xanh; học sinh quàng khăn đỏ, giáo viên đeo kính và nơ xanh (cô chọn, thay cá heo xanh vì sợ giống phong cách Duolingo). Dựng lại bằng `tools/hinh-3d/`. Phông chữ: **Nunito**.
 
 ```text
 BẠN LÀ một nhóm chuyên gia làm việc chung: kỹ sư phần mềm giáo dục cấp cao;
@@ -163,7 +163,7 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, bản 2.12)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.29)
 
 - Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
 - Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.

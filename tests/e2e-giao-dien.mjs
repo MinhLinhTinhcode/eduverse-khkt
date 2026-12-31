@@ -8,6 +8,7 @@ const ok = (name, c, x = '') => { n++; if (!c) bad.push(name + (x ? ' — ' + x 
 const DEAD = ['dien-dan', 'nhan-tin', 'ban-be', 'xep-hang', 'cuoc-thi'];
 for (const [w, h] of [[360, 740], [1280, 800]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
+  await p.addInitScript(() => { if (!localStorage.getItem('eduverse.batDau')) localStorage.setItem('eduverse.batDau', '{"xong":true,"mon":""}'); });   /* hai bước của người mới: xem e2e-bat-dau.mjs */
   await p.route((u) => !u.href.startsWith(B), (r) => r.abort());
   let errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(B); await p.waitForSelector('.gd-hero');

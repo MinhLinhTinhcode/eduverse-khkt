@@ -1,0 +1,36 @@
+/* Kiểm thử hai bước đầu tiên và trang đầu theo vai trò, ở 360 px và 1280 px, mở thẳng từ tệp (không cần mạng).
+   Chạy: node tests/e2e-bat-dau.mjs   (cần playwright; đặt CHROME nếu muốn chỉ định trình duyệt) */
+import { chromium } from 'playwright'; import path from 'node:path'; import { pathToFileURL, fileURLToPath } from 'node:url';
+const U = process.env.URL || pathToFileURL(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html')).href;
+const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ['--no-sandbox'] } : {});
+const bad = []; let n = 0; const ok = (t, c) => { n++; if (!c) bad.push(t); };
+for (const [w, h] of [[360, 740], [1280, 800]]) {
+  const mo = async (luu, hash, chan) => { const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(); p.loi = []; p.on('pageerror', (e) => p.loi.push(e.message)); await c.setOffline(U.startsWith('file:'));
+    await p.addInitScript(([l, k]) => { if (k) Storage.prototype.setItem = () => { throw new Error('chặn lưu'); }; else if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', 1); Object.keys(l).forEach((q) => localStorage.setItem(q, l[q])); } }, [luu || {}, !!chan]);
+    await p.goto(U + (hash || '')); await p.waitForSelector('#main'); await p.waitForTimeout(150); return p; };
+  const buoc = (p) => p.evaluate(() => (document.querySelector('.bdau') || { dataset: {} }).dataset.buoc || ''), chu = (p) => p.evaluate(() => document.querySelector('#main').innerText.replace(/\s+/g, ' '));
+  const xong = async (p, t) => { ok(w + ' ' + t + ': không lỗi mã ' + p.loi[0], !p.loi.length); ok(w + ' ' + t + ': không tràn ngang', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.context().close(); };
+  const T = (s) => w + ' ' + s;
+  { const p = await mo(); ok(T('máy mới thấy bước 1'), await buoc(p) === '1'); await xong(p, 'bước 1'); }
+  for (const [m, ten, u] of [['toan', 'Toán 9', '#/toan-9/'], ['khtn', 'Khoa học tự nhiên 9', '#/khtn-9/'], ['lop', 'Tin học 9', '#/lop-9/']]) {
+    const p = await mo(); await p.click('[data-bd-vai="student"]'); await p.waitForSelector('[data-buoc="2"]'); ok(T('câu hỏi cho học sinh'), /Hôm nay em học môn gì/.test(await chu(p)));
+    await p.click('[data-bd-mon="' + m + '"]'); await p.waitForSelector('.gd-hero'); const c = await chu(p); ok(T('2 chạm tới đúng môn ' + ten), c.includes('Chào em!') && c.includes(ten)); ok(T('nút chính đúng môn ' + m), (await p.getAttribute('.gd-btn--sun', 'href')).startsWith(u));
+    ok(T('thẻ khám phá ' + m), await p.evaluate((k) => { const a = document.querySelector('.gd-xem'); return !!a && (k ? /^mo-phong\//.test(a.getAttribute('href')) : /thi-nghiem/.test(a.getAttribute('href'))); }, m !== 'lop'));
+    await p.reload(); await p.waitForSelector('#main'); ok(T('mở lại vào thẳng trang đầu'), await buoc(p) === '' && (await chu(p)).includes(ten)); await xong(p, 'học sinh ' + m);
+  }
+  { const p = await mo(); await p.click('[data-bd-vai="teacher"]'); await p.waitForSelector('[data-buoc="2"]'); ok(T('câu hỏi cho giáo viên'), /Thầy cô dạy môn gì/.test(await chu(p))); await p.click('[data-bd-mon="khtn"]'); await p.waitForSelector('.gd-hero');
+    const c = await chu(p); ok(T('giáo viên: chào thầy cô, không có Chào em'), c.includes('Chào thầy cô!') && !c.includes('Chào em')); ok(T('Dạy bài này mở chế độ dạy'), await p.getAttribute('.gd-btn--sun', 'href') === '#/khtn-9/bai-11/day' && c.includes('Dạy bài này')); ok(T('Câu nói trên lớp'), !!(await p.$('.gd-hero a[href="#/giao-tiep/thay"]')));
+    await p.click('.gd-btn--sun'); await p.waitForTimeout(200); ok(T('chế độ dạy mở được'), /#\/khtn-9\/bai-11\/day/.test(p.url())); await p.goBack(); await p.waitForSelector('.gd-hero');
+    await p.click('.gd-doi a'); await p.waitForSelector('[data-buoc="1"]'); await p.click('[data-bd-vai="teacher"]'); await p.waitForSelector('[data-buoc="2"]'); await p.click('[data-bd-mon="toan"]'); await p.waitForSelector('.gd-hero'); ok(T('đổi môn; bài gần đây được ưu tiên'), /gần đây/.test(await chu(p))); await xong(p, 'giáo viên'); }
+  { const p = await mo(); await p.click('[data-bd-vai="teacher"]'); await p.waitForSelector('[data-buoc="2"]'); await p.click('[data-bd-mon="toan"]'); await p.waitForSelector('.gd-hero'); const c = await chu(p); ok(T('bài chưa có phần dạy ghi Mở bài'), c.includes('Mở bài') && !c.includes('Dạy bài này')); await xong(p, 'giáo viên toán'); }
+  { const p = await mo(); await p.click('[data-bd-vai="student"]'); await p.waitForSelector('[data-buoc="2"]'); await p.click('[data-bd-lui]'); await p.waitForSelector('[data-buoc="1"]'); ok(T('Quay lại'), true); await p.click('[data-bd-vai="student"]'); await p.waitForSelector('[data-buoc="2"]'); await p.goBack(); await p.waitForTimeout(150); ok(T('nút Back về bước 1'), await buoc(p) === '1');
+    await p.reload(); await p.waitForSelector('#main'); ok(T('tải lại giữa chừng vẫn hỏi tiếp'), await buoc(p) === '1'); await p.click('[data-bd-bo]'); await p.waitForSelector('.gd-hero'); ok(T('Bỏ qua'), true); await p.reload(); await p.waitForSelector('#main'); ok(T('bỏ qua rồi không hỏi lại'), await buoc(p) === ''); await xong(p, 'lui, bỏ qua'); }
+  const prog = JSON.stringify({ nick: 'x', xp: 30, days: ['2026-12-20'], best: { 'khtn9-bai12': { s: 4, t: 5 } } }), last = JSON.stringify({ g: 'khtn-9', l: 'bai-12' });
+  { const p = await mo({ 'sgk.prog': prog, 'eduverse.last': last }); const c = await chu(p); ok(T('máy có tiến độ không bị hỏi'), await buoc(p) === '' && c.includes('Học tiếp') && /bài 12/.test(c)); ok(T('tiến độ còn nguyên'), await p.evaluate(() => JSON.parse(localStorage.getItem('sgk.prog')).best['khtn9-bai12'].s) === 4); await xong(p, 'tiến độ cũ'); }
+  { const p = await mo({ 'sgk.role': 'teacher' }); ok(T('đã chọn vai trò không bị hỏi'), await buoc(p) === '' && /Chào thầy cô/.test(await chu(p))); await xong(p, 'vai trò cũ'); }
+  for (const h2 of ['#/khtn-9/bai-11', '#/thi-nghiem', '#/bai-do', '#/giao-tiep/thay']) { const p = await mo({}, h2); ok(T('mở thẳng ' + h2 + ' không bị chặn'), await buoc(p) === ''); await xong(p, h2); }
+  { const p = await mo({}, '', true); await p.click('[data-bd-vai="student"]'); await p.waitForSelector('[data-buoc="2"]'); await p.click('[data-bd-mon="toan"]'); await p.waitForSelector('.gd-hero'); ok(T('trình duyệt chặn lưu vẫn dùng được'), (await chu(p)).includes('Toán 9')); await xong(p, 'chặn lưu'); }
+  { const p = await mo(); await p.keyboard.press('Tab'); for (let i = 0; i < 12 && !(await p.evaluate(() => document.activeElement.matches('[data-bd-vai="teacher"]'))); i++) await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); await p.waitForTimeout(200); ok(T('dùng được bằng bàn phím'), await buoc(p) === '2');
+    const nho = await p.evaluate(() => [...document.querySelectorAll('.bdau button')].filter((e) => e.getBoundingClientRect().height < 44).length + [...document.querySelectorAll('.bdau *')].filter((e) => e.children.length === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 16).length); ok(T('nút từ 44 px, chữ từ 16 px'), nho === 0); await xong(p, 'bàn phím'); }
+}
+await b.close(); console.log((n - bad.length) + '/' + n + ' đạt'); if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
