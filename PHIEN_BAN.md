@@ -2,7 +2,7 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.29.0 — 31/12/2026 (nhánh `giai-doan-2`, CHỜ DUYỆT, chưa gộp)
+## 2.29 — 31/12/2026 (nhánh `giai-doan-2`, CHỜ DUYỆT, chưa gộp)
 
 Giai đoạn 2: gọn màn hình, không thêm mô hình.
 
