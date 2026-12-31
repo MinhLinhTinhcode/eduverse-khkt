@@ -1,0 +1,29 @@
+# Khung thí nghiệm dùng chung
+
+Dành cho nhóm, để làm Prompt 2. Bản nháp, chờ giáo viên duyệt.
+
+## Ba tệp, mỗi tệp một việc
+
+| Tệp | Việc |
+|---|---|
+| `js/khung-tn.js` | Khung chung: bốn chặng, câu hỏi, ô nhập, bảng, đồ thị. Không biết gì về điện hay ánh sáng. |
+| `js/tn-ohm.js` | Một thí nghiệm cụ thể: vẽ dụng cụ, câu hỏi, cách chấm số đọc. |
+| `js/circuit-lab.js` | Tính toán mạch điện. Không sửa. |
+
+## Máy nhớ gì khi em làm thí nghiệm
+
+Khung giữ một "trang vở" tên `S`: đang ở chặng nào (`buoc`), em đoán gì (`doan`), các số đã đo (`so`), sai mấy lần (`sai`).
+Lần đang đo luôn là **ô trống đầu tiên** của `so`. Vì vậy không thể ghi nhầm số của lần này vào hàng khác.
+
+Mỗi lần em bấm, một hàm nhận trang vở cũ và trả trang vở mới: `doan` (chọn dự đoán), `ghi` (ghi số), `doLai` (xoá một ô để đo lại), `tra` (trả lời câu nhận xét). Sau đó màn hình vẽ lại theo trang vở.
+
+## Vì sao ô nhập có lúc không hiện
+
+Trước khi mở ô nhập, khung hỏi thí nghiệm: "dụng cụ đúng mức chưa?" (hàm `san`). Với bài Ohm, vôn kế phải lệch dưới 0,02 V so với mức cần đo.
+
+## Thêm một thí nghiệm mới
+
+1. Chép `js/tn-ohm.js` thành tệp mới, đổi phần hình, câu hỏi và hàm `cham`.
+2. Khai báo tệp trong `tools/index.template.html`, ngay sau `js/tn-ohm.js`.
+3. Viết kiểm thử theo `tests/khung-tn.test.mjs`, ít nhất năm bộ số.
+4. `npm run gom`, rồi `npm test`.

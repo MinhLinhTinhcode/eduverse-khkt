@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.31 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.32 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -144,8 +144,11 @@
       const vi = S[b.id].vi.replace(/\s*\((Hình|Bảng|H\.|câu hỏi)[^)]*\)/g, '').trim();
       LABS.push({ id: b.id, vi: vi, en: String(S[b.id].en || '').replace(/\s*\((Fig|Table|opening)[^)]*\)/gi, '').trim(), topic: topicOf(g, l), g: g, l: l, page: p.number, real: !NOT_LAB.test(vi) });
     }))));
+    /* Bảng lắp mạch tự do: không nằm trong trang sách nào, đặt ngay sau thí nghiệm định luật Ohm */
+    const o = LABS.findIndex((x) => x.id === 'circ-ohm'); if (o >= 0 && S['circ-tu-lap']) LABS.splice(o + 1, 0, Object.assign({}, LABS[o], { id: 'circ-tu-lap', vi: S['circ-tu-lap'].vi, en: S['circ-tu-lap'].en }));
     return LABS;
   }
+  const khung = (id) => !!(window.Interactive.sims[id] || {}).khung;   /* thí nghiệm đã chuyển sang khung dùng chung */
   const labById = (id) => labs().find((x) => x.id === id);
   const labsOf = (content) => labs().filter((x) => x.l.content === content);
   /* Mô hình 3D: trang riêng trong mo-phong/ (tệp tách riêng, chạy với CSP sẵn có, dùng được khi mất mạng sau lần mở đầu) */
@@ -179,9 +182,9 @@
     { content: ['toan9-bai11', 'toan9-bai12'], topic: 'toan', href: 'mo-phong/toan-11-12/', vi: 'Mô hình 3D: Đo mà không cần trèo', en: '3D model: Measure Without Climbing', bai: 'Toán 9, bài 11, 12 · bản nháp' },
     { content: 'toan9-bai18', topic: 'toan', href: 'mo-phong/toan-18/', vi: 'Mô hình 3D: Tí Hon và chiếc cổng vòm', en: '3D model: The Little Truck and the Archway', bai: 'Toán 9, bài 18 · bản nháp' },
     { content: 'toan9-bai31', topic: 'toan', href: 'mo-phong/toan-31-32/', vi: 'Mô hình 3D: Hình trụ, hình nón, hình cầu', en: '3D model: Cylinder, Cone and Sphere', bai: 'Toán 9, bài 31, 32 · bản nháp' }];
-  const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a gd-lab__a--anh"><img src="' + m.href + 'anh/bia.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><em class="gd-3d">3D</em></span><span class="gd-lab__t"><b>' + esc(m.vi.replace('Mô hình 3D: ', '')) + '</b>' + en(m.en.replace('3D model: ', '')) + '<small>' + esc(m.bai) + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
+  const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a gd-lab__a--anh"><img src="' + m.href + 'anh/bia.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><em class="gd-3d">3D</em></span><span class="gd-lab__t">' + (m.nhan ? '<em class="gd-lam">Xem mô hình 3D</em>' : '') + '<b>' + esc(m.vi.replace('Mô hình 3D: ', '')) + '</b>' + en(m.en.replace('3D model: ', '')) + '<small>' + esc(m.bai) + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
   function labGrid(list, extra) {
-    return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2].replace('Khoa học tự nhiên', 'KHTN')) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';
+    return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t">' + (khung(x.id) ? '<em class="gd-lam">Làm thí nghiệm</em>' : '') + '<b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2].replace('Khoa học tự nhiên', 'KHTN')) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';
   }
   /* Sáu thẻ nên thử trước, đủ Vật lí, Hoá học, Sinh học, Toán. Mọi thí nghiệm khác nằm trong chủ đề và ô tìm. */
   const NEN_THU = [['Vật lí', 'mo-phong/bai-5/'], ['Vật lí', 'circ-ohm'], ['Hoá học', 'mo-phong/bai-28/'], ['Hoá học', 'chem-free'], ['Sinh học', 'mo-phong/bai-42/'], ['Toán', 'mo-phong/toan-18/']];
@@ -211,12 +214,13 @@
       '<div id="tn-kq"' + (c ? '' : ' hidden') + '>' + (c ? ketQua(tuTim) : '') + '</div><div id="tn-san"' + (c ? ' hidden' : '') + '>' + chips + san + '</div></main>';
   }
   function labOne(x) {
-    return '<main id="main" class="gd-page gd-page--lab gd-l-' + x.topic + '"><p class="gd-back"><a href="#/thi-nghiem/c-' + x.topic + '">' + ic('next') + 'Thí nghiệm ' + esc(TOPICS.find((t) => t[0] === x.topic)[1].toLowerCase()) + '</a></p>' +
+    const kt = khung(x.id);
+    return '<main id="main" class="gd-page ' + (kt ? 'gd-page--kt' : 'gd-page--lab') + ' gd-l-' + x.topic + '"><p class="gd-back"><a href="#/thi-nghiem/c-' + x.topic + '">' + ic('next') + 'Thí nghiệm ' + esc(TOPICS.find((t) => t[0] === x.topic)[1].toLowerCase()) + '</a></p>' +
       '<div class="gd-one">' + window.Interactive.placeholder({ id: x.id }) + '</div>' +
       '<p class="gd-one__f"><a class="gd-btn" href="#/' + x.g.slug + '/' + x.l.slug + '/' + x.page + '">Đọc bài ' + esc(x.l.number) + ': ' + esc(x.l.vi) + '</a></p></main>';
   }
   function lessonLabs(content) {
-    const a = labsOf(content), mh = MO_HINH.filter((m) => [].concat(m.content).includes(content)).map((m) => (Array.isArray(m.content) ? Object.assign({}, m, { href: m.href + '#' + content.replace(/^[a-z]+9-/, '').replace('bai', 'bai-') }) : m))   /* mở từ bài nào thì nút Về bài học quay lại bài đó */;
+    const a = labsOf(content), mh = MO_HINH.filter((m) => [].concat(m.content).includes(content)).map((m) => Object.assign({ nhan: 1 }, m)).map((m) => (Array.isArray(m.content) ? Object.assign({}, m, { href: m.href + '#' + content.replace(/^[a-z]+9-/, '').replace('bai', 'bai-') }) : m))   /* mở từ bài nào thì nút Về bài học quay lại bài đó */;
     return '<main id="main" class="gd-inner">' + (a.length || mh.length ? labGrid(a, mh) : '<p class="gd-empty">Bài này chưa có thí nghiệm. Em xem các thí nghiệm khác ở <a href="#/thi-nghiem">phòng thí nghiệm</a>.</p>') + '</main>';
   }
 
@@ -243,9 +247,9 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-sim]'), (el) => {
       const x = labById(el.dataset.sim); if (!x) return;
       const d = document.createElement('details'); d.className = 'gd-fold gd-l-' + x.topic;
-      d.innerHTML = '<summary>' + art(x.topic) + '<span><b>' + esc(x.vi) + '</b>' + en(x.en) + '</span><em class="gd-fold__o">Thử ngay</em></summary>';
+      d.innerHTML = '<summary>' + art(x.topic) + '<span><b>' + esc(x.vi) + '</b>' + en(x.en) + '</span><em class="gd-fold__o">' + (khung(x.id) ? 'Làm thí nghiệm' : 'Thử ngay') + '</em></summary>';
       el.replaceWith(d);
-      d.addEventListener('toggle', () => { d.querySelector('.gd-fold__o').textContent = d.open ? 'Thu gọn' : 'Thử ngay'; if (d.open && !el.isConnected) { d.appendChild(el); window.Interactive.mount(d); } });
+      d.addEventListener('toggle', () => { d.querySelector('.gd-fold__o').textContent = d.open ? 'Thu gọn' : khung(x.id) ? 'Làm thí nghiệm' : 'Thử ngay'; if (d.open && !el.isConnected) { d.appendChild(el); window.Interactive.mount(d); } });
     });
   }
 

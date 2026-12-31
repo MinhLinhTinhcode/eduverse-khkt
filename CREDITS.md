@@ -156,3 +156,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 - Bảng "Cách nói khác" (`js/data/cau-lop.js`): AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
 - Giọng đọc và nhận dạng giọng nói: của trình duyệt và máy người dùng.
 - Cách đi của màn hình (bảng, một nút micro, tấm nghe trượt lên): học theo app "Halo phiên dịch" (buimai123.github.io) trong video nhóm gửi ngày 31/12/2026; không dùng lại mã, hình hay linh vật của app đó. Hơn 50 câu thêm: AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
+
+## Khung thí nghiệm và thí nghiệm định luật Ohm (bản 2.32) — bản nháp
+
+Hình dụng cụ, lời hướng dẫn và cách chia bốn chặng theo tệp mẫu "52. thi-nghiem-dinh-luat-ohm.html" do giáo viên hướng dẫn gửi ngày 31/12/2026. AI Claude tách mã sang `js/khung-tn.js`, `js/tn-ohm.js`, `css/khung-tn.css`. Hình vẽ bằng SVG, không dùng hình SGK.

@@ -32,7 +32,7 @@
       giaiThich: { vi: 'Vì sao dòng điện tăng đều theo hiệu điện thế?', en: 'This happens because…', chon: [['điện trở không đổi', 'the resistance stays the same.'], ['điện trở tăng dần', 'the resistance increases.'], ['ampe kế tạo ra dòng điện', 'the ammeter makes the current.']], dung: 0,
         ro: ['Mỗi lần đo, U chia I đều bằng 6 Ω. Điện trở không đổi nên I tỉ lệ thuận với U.', 'U divided by I is always 6 ohms. The resistance stays the same, so the current is proportional to the voltage.'] },
       anToan: ['Mô phỏng không thay thực hành thật. Không dùng điện ổ cắm trong nhà để làm thí nghiệm.', 'This simulation does not replace a real experiment. Never use mains electricity for experiments.'],
-      them: ['circ-h111', 'circ-ohm', 'circ-wire']
+      them: ['circ-ohm', 'circ-h111', 'circ-wire', 'circ-tu-lap']
     },
     /* mon: 'hoc' chấm điểm môn học, 'anh' chấm điểm tiếng Anh. Câu môn học có y (yêu cầu cần đạt, js/data/yccd.js), muc và mã hiểu sai ở phần tử thứ ba của đáp án nhiễu. */
     cauHoi: [

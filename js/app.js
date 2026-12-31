@@ -593,6 +593,9 @@
     applyEn();
   }
 
+  /* Cài đặt tiếng Anh dùng chung cho khung thí nghiệm: chưa từng chọn thì ẩn, đã chọn thì theo lựa chọn đó */
+  window.NgonNgu = { en: () => store.get('showEn', null) === true, dat: (v) => { state.showEn = !!v; store.set('showEn', state.showEn); applyEn(); } };
+
   function applyScale() {
     document.documentElement.style.setProperty('--scale', String(state.scale));
   }

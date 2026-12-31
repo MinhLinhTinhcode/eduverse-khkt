@@ -796,6 +796,7 @@
     placeholder(b) {
       const s = SIMS[b.id];
       if (!s) return '';
+      if (s.khung) return '<section class="sim sim--kt" data-sim="' + esc(b.id) + '" aria-label="' + esc(s.vi) + '"><div class="sim__body" data-sim-body></div></section>';   /* khung dùng chung tự có tên và lời dẫn */
       return '<section class="sim" data-sim="' + esc(b.id) + '" aria-label="' + esc(s.vi) + '"><header class="sim__head"><span class="sim__tag" aria-hidden="true">Thử ngay</span>' +
         '<h3 class="sim__h">' + pair(esc(s.vi), esc(s.en)) + '</h3></header><p class="sim__intro">' + esc(s.intro) + '</p><div class="sim__body" data-sim-body></div></section>';
     },

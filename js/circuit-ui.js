@@ -447,7 +447,8 @@
 
   window.LabSims = Object.assign(window.LabSims || {}, {
     'circ-h111': { fn: (b) => board(b, { preset: 'h111', tray: false, table: 'free', tableName: 'Bảng 11.1. Độ sáng bóng đèn khi đổi điện trở', tableNameEn: 'Table 11.1. Bulb brightness with different resistors', hint: pr('Nối thêm R₂ hoặc R₃ thay cho R₁ (kéo từ chấm tròn này sang chấm tròn kia, tháo dây cũ bằng nút “Xoá”). Quan sát độ sáng bóng đèn và số chỉ ampe kế.', 'Wire R₂ or R₃ in place of R₁ (drag from one dot to another; remove the old wire with “Delete”). Watch the bulb brightness and the ammeter.') }), vi: 'Điện trở và độ sáng bóng đèn (Hình 11.1)', en: 'Resistance and bulb brightness (Figure 11.1)', intro: 'Thay các điện trở khác nhau cho nối tiếp với bóng đèn và so sánh độ sáng.' },
-    'circ-ohm': { fn: (b) => board(b, { preset: 'h112', tray: true, table: 'ohm' }), vi: 'Thí nghiệm định luật Ohm (Hình 11.2)', en: 'Ohm’s law experiment (Figure 11.2)', intro: 'Kéo con chạy biến trở hoặc bấm “Đặt U”, đọc ampe kế, ghi vào Bảng 11.2 và xem đồ thị I–U.' },
+    /* circ-ohm nay ở js/tn-ohm.js (khung dùng chung); bảng lắp mạch cũ giữ lại thành thí nghiệm riêng */
+    'circ-tu-lap': { fn: (b) => board(b, { preset: 'h112', tray: true, table: 'ohm' }), vi: 'Tự lắp mạch điện', en: 'Build your own circuit', intro: 'Thêm linh kiện, nối dây theo ý em. Kéo con chạy biến trở hoặc bấm “Đặt U”, đọc ampe kế, ghi vào Bảng 11.2 và xem đồ thị I–U.' },
     'circ-ohmlaw': { fn: ohmLab, vi: 'I = U/R và hai đồ thị', en: 'I = U/R and two graphs', intro: 'Đổi U và R để xem I đổi thế nào; luyện tìm đại lượng còn thiếu.' },
     'circ-wire': { fn: wireLab, vi: 'Điện trở của dây dẫn R = ρl/S', en: 'Resistance of a wire R = ρl/S', intro: 'Đổi vật liệu, chiều dài và tiết diện; so sánh hai dây.' },
     'circ-bands': { fn: bandsLab, vi: 'Điện trở vòng màu (Bảng 11.4)', en: 'Colour-coded resistors (Table 11.4)', intro: 'Đọc, đố vui và đổi ngược giá trị điện trở theo vòng màu.' },

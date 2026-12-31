@@ -2,6 +2,16 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.32 — 31/12/2026 (nhánh `khung-thi-nghiem`, CHỜ DUYỆT, chưa gộp)
+
+Khung thí nghiệm dùng chung (Prompt 1) và thí nghiệm định luật Ohm làm lại theo tệp mẫu 52.
+
+- Bốn chặng Dự đoán, Đo, Nhận xét, Kết luận. Mỗi lúc một câu hướng dẫn, một việc; vật cần chạm có viền sáng.
+- Học sinh tự đọc đồng hồ và tự nhập số. Ô nhập chỉ mở khi dụng cụ đúng mức; đọc sai thì gợi ý, không trừ điểm; chạm một số để đo lại.
+- Tiếng Anh ẩn sau nút EN, dùng chung cài đặt của app.
+- Bảng lắp mạch cũ giữ nguyên, tách thành "Tự lắp mạch điện": có thẻ trong chủ đề Điện và nút ở cuối bài Ohm.
+- Khác tệp mẫu một chỗ: đóng công tắc không tự nhảy vào 3 V nữa, học sinh phải tự kéo con chạy.
+
 ## 2.31 — 31/12/2026 (nhánh `viec-4-5`, đưa lên web ngày 31/12)
 
 Luyện nói, theo VIỆC 4 và VIỆC 5 của cô Bùi Mai.

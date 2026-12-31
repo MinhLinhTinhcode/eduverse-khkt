@@ -545,3 +545,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** gỡ phần trên; bỏ thêm nút "Phát tiếng" vì cô chưa rõ công dụng; thêm một dòng nhắc lúc đang nghe thay cho ô tích.
 
 **Cần nhóm và cô lưu ý:** trước đây dự án đòi đồng ý rõ ràng trước khi gửi giọng nói cho hãng trình duyệt. Nay bỏ ô tích theo ý cô, nên cần nói với học sinh và phụ huynh.
+
+## 31/12/2026 — bản 2.32: khung thí nghiệm dùng chung, bài định luật Ohm
+
+**Giáo viên hướng dẫn giao:** tệp mẫu "52. thi-nghiem-dinh-luat-ohm.html" và tệp "52b. Prompt làm lại các thí nghiệm" (mới làm Prompt 1).
+
+**Nhóm quyết định:** đồng ý kế hoạch trước khi viết mã; đặt phần tự lắp mạch ở cả hai chỗ. (Nhóm tự điền thêm.)
+
+**AI hỗ trợ (Claude):** tách mã của tệp mẫu thành khung `js/khung-tn.js` và kịch bản `js/tn-ohm.js`; dùng lại bộ giải mạch `js/circuit-lab.js`; viết kiểm thử.
+
+**Chưa làm:** chưa thử trên điện thoại thật; chưa có bạn học sinh nào làm thử; câu chữ chờ giáo viên duyệt.
