@@ -2,7 +2,7 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.30 — 31/12/2026 (nhánh `noi-de-dich`, CHỜ DUYỆT, chưa gộp; đã gồm 2.29)
+## 2.30 — 31/12/2026 (nhánh `noi-de-dich`, người dùng đã đồng ý đưa lên web ngày 31/12)
 
 Luyện nói, Đợt 1 "Nói để dịch" (`#/giao-tiep/phien`).
 
@@ -15,7 +15,7 @@ Luyện nói, Đợt 1 "Nói để dịch" (`#/giao-tiep/phien`).
 - Màn hình theo chủ đề "Tiếng nói là sóng biển"; bốn âm báo tự tạo bằng mã.
 - Bảng "Cách nói khác" và phiên âm IPA là bản nháp [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT].
 
-## 2.29 — 31/12/2026 (nhánh `giai-doan-2`, CHỜ DUYỆT, chưa gộp)
+## 2.29 — 31/12/2026 (nhánh `giai-doan-2`, đưa lên web cùng bản 2.30)
 
 Giai đoạn 2: gọn màn hình, không thêm mô hình.
 
