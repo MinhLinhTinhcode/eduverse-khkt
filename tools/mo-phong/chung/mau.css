@@ -50,3 +50,5 @@ button.go:disabled, #nx:disabled { opacity: 1 !important; border: 2px dashed #8f
   .sub span { font-size: 16px !important; } .nhap { font-size: 13px !important; }
   .tick:has(.nay) { display: block !important; margin: 0 !important; font-size: 16px !important; text-align: center; } .tick:has(.nay) > span:not(.nay) { display: none; }
 }
+/* bảng công thức nằm dưới nút Về bài học và nhãn Bản nháp */
+@media (min-width: 561px) { .fx { top: 84px !important; } }
