@@ -2,7 +2,7 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.31 — 31/12/2026 (nhánh `viec-4-5`)
+## 2.31 — 31/12/2026 (nhánh `viec-4-5`, đưa lên web ngày 31/12)
 
 Luyện nói, theo VIỆC 4 và VIỆC 5 của cô Bùi Mai.
 
