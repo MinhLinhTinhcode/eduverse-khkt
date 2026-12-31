@@ -2,7 +2,7 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
-## 2.32 — 31/12/2026 (nhánh `khung-thi-nghiem`, CHỜ DUYỆT, chưa gộp)
+## 2.32 — 31/12/2026 (nhánh `khung-thi-nghiem`, người dùng đồng ý đưa lên web ngày 31/12; nội dung vẫn chờ giáo viên duyệt)
 
 Khung thí nghiệm dùng chung (Prompt 1) và thí nghiệm định luật Ohm làm lại theo tệp mẫu 52.
 
