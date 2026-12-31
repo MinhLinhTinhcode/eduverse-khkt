@@ -73,9 +73,9 @@ export function nhiemVu(DS, o) {
       t = document.createElement('button'); t.id = 'them'; t.type = 'button'; t.className = 'them'; h.appendChild(t);
       t.onclick = () => { mo = !mo; xep(); if (mo) (s.querySelector('.opts') || t).scrollIntoView({ block: 'nearest' }); };
     }
-    const D = [...s.querySelectorAll('.opts > *, label')], c = (o.can || {})[nv.i], q = c && s.querySelector(c), can = q && (q.closest('.stp') || q.closest('label') || q);
-    D.forEach((x) => x.classList.toggle('can', x === can)); if (nv.i >= DS.length && !nv.tuDo) { nv.tuDo = true; mo = true; }
-    s.classList.toggle('gon', !mo); t.textContent = mo ? 'Thu gọn' : 'Thêm'; t.setAttribute('aria-expanded', mo); t.hidden = !D.some((x) => x !== can);
+    const D = [...s.querySelectorAll('.opts > *, label')], can = [nv.i, nv.i - 1].map((k) => { const c = (o.can || {})[k], q = c && s.querySelector(c); return q && (q.closest('.stp') || q.closest('label') || q); });   /* nút của nhiệm vụ vừa xong còn ở lại, để em bấm tiếp không bị mất nút dưới tay */
+    D.forEach((x) => x.classList.toggle('can', can.includes(x))); if (nv.i >= DS.length && !nv.tuDo) { nv.tuDo = true; mo = true; }
+    s.classList.toggle('gon', !mo); t.textContent = mo ? 'Thu gọn' : 'Thêm'; t.setAttribute('aria-expanded', mo); t.hidden = !D.some((x) => !can.includes(x));
   };
   new MutationObserver(xep).observe(document.getElementById('scr'), { childList: true }); setTimeout(xep);
   /* tên mức đang đứng dưới thanh trượt (điện thoại chỉ hiện một tên cho to, dễ đọc) */
