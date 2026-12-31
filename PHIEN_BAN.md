@@ -2,6 +2,16 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.29.0 — 31/12/2026 (nhánh `giai-doan-2`, CHỜ DUYỆT, chưa gộp)
+
+Giai đoạn 2: gọn màn hình, không thêm mô hình.
+
+- Trang Thí nghiệm: "Nên thử trước" còn 6 thẻ, đủ Vật lí, Hoá học, Sinh học, Toán. Có ô tìm theo tên (có dấu hay không dấu) hoặc số bài. Mọi thí nghiệm cũ vẫn còn trong chủ đề và ô tìm.
+- Mỗi mô hình 3D có ảnh riêng, cắt từ chính ảnh chụp mô hình (`anh/bia.webp`).
+- Cả 30 mô hình dùng chung một kiểu nút theo Bài 5: `tools/mo-phong/chung/nut.css`.
+- Khám phá: lúc đầu chỉ thấy nhiệm vụ, thanh điều khiển và "Xem từ đầu". Cảnh phụ, trò chơi, "Tên bộ phận" nằm trong nút "Thêm". Nhiệm vụ cần nút nào thì nút đó hiện ngay. Xong ba nhiệm vụ thì mở hết.
+- Điện thoại: chữ nội dung và nút từ 16 px, nút từ 44 px; dưới thanh trượt chỉ hiện tên mức đang đứng.
+
 ## 2.28.2 — 31/12/2026
 
 - Mục Sách: viết gọn "KHTN 9" và "NXB Giáo dục Việt Nam".

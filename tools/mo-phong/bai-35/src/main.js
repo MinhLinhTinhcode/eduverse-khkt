@@ -228,5 +228,5 @@ $('inf').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg
 
 function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else S.p=0;ck=3.1;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
 start({});veBai($('bk'),{35:157});
-const gan=r=>!G.ov&&Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(2),'Kéo tới lúc con trâu trả carbon về không khí.'],[()=>gan(3),'Kéo tới lúc carbon nằm trong than đá.'],[()=>G.ov&&eco===1,'Trồng thêm cây, rồi xem bầu trời thay đổi thế nào.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
+const gan=r=>!G.ov&&Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(2),'Kéo tới lúc con trâu trả carbon về không khí.'],[()=>gan(3),'Kéo tới lúc carbon nằm trong than đá.'],[()=>G.ov&&eco===1,'Trồng thêm cây, rồi xem bầu trời thay đổi thế nào.']],{can:{2:'#ja'},mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 window.__d={NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};

@@ -56,11 +56,31 @@ export function tranh() {
    DS: [[điều kiện, câu hiện trên màn hình], …]; o: { mo: đang ở mục Khám phá?, ban: đang đọc?, say, ding }. Không lưu, không gửi gì. */
 export function nhiemVu(DS, o) {
   const nv = { i: 0 }, het = 'Xong cả ba nhiệm vụ! Em tự do khám phá nhé.'; let cham = false, cho = false;
-  const ve = () => { const e = document.getElementById('nv'); if (e) { e.innerHTML = nv.ruot(); e.className = 'nv' + (nv.i >= DS.length ? ' xong' : ''); if (e.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) e.animate([{ transform: 'scale(.92)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], 320); } };
+  const ve = () => { const e = document.getElementById('nv'); if (e) { xep(); e.innerHTML = nv.ruot(); e.className = 'nv' + (nv.i >= DS.length ? ' xong' : ''); if (e.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) e.animate([{ transform: 'scale(.92)', opacity: 0.3 }, { transform: 'none', opacity: 1 }], 320); } };
   nv.ruot = () => (nv.i < DS.length ? '<b>Nhiệm vụ ' + (nv.i + 1) + '/' + DS.length + '</b> ' + DS[nv.i][1] : het);
   nv.chu = () => '<span class="nv' + (nv.i >= DS.length ? ' xong' : '') + '" id="nv" role="status">' + nv.ruot() + '</span>';
   nv.doc = () => { cham = cho = false; return nv.i ? (nv.i < DS.length ? ['nv' + nv.i] : []) : ['kp', 'nv0']; };
   for (const k of ['pointerdown', 'keydown', 'input']) document.addEventListener(k, () => { cham = true; }, true);
+  /* Khám phá gọn: lúc đầu chỉ thấy nhiệm vụ, thanh trượt ở khung mô hình và nút "Xem từ đầu". Nút khác nằm trong "Thêm".
+     Nhiệm vụ cần nút nào thì nút đó hiện ngay (o.can: { số thứ tự nhiệm vụ: bộ chọn CSS }). Chỉ ẩn, hiện; không dời nút nên hình riêng trên nút giữ đúng. */
+  let mo = false;
+  const xep = () => {
+    const s = document.getElementById('scr'), xem = document.getElementById('pl') || document.getElementById('play'); if (!s) return;
+    if (!document.getElementById('nv') || !xem) { s.classList.remove('gon'); if (!document.querySelector('#steps [data-s="3"][aria-current]')) mo = false; return; }
+    let t = document.getElementById('them');
+    if (!t) {
+      const h = document.createElement('div'); h.className = 'hang'; s.appendChild(h); h.appendChild(xem);
+      t = document.createElement('button'); t.id = 'them'; t.type = 'button'; t.className = 'them'; h.appendChild(t);
+      t.onclick = () => { mo = !mo; xep(); if (mo) (s.querySelector('.opts') || t).scrollIntoView({ block: 'nearest' }); };
+    }
+    const D = [...s.querySelectorAll('.opts > *, label')], c = (o.can || {})[nv.i], q = c && s.querySelector(c), can = q && (q.closest('.stp') || q.closest('label') || q);
+    D.forEach((x) => x.classList.toggle('can', x === can)); if (nv.i >= DS.length && !nv.tuDo) { nv.tuDo = true; mo = true; }
+    s.classList.toggle('gon', !mo); t.textContent = mo ? 'Thu gọn' : 'Thêm'; t.setAttribute('aria-expanded', mo); t.hidden = !D.some((x) => x !== can);
+  };
+  new MutationObserver(xep).observe(document.getElementById('scr'), { childList: true }); setTimeout(xep);
+  /* tên mức đang đứng dưới thanh trượt (điện thoại chỉ hiện một tên cho to, dễ đọc) */
+  const T = [...document.querySelectorAll('.tick > span')], K = document.getElementById('pk'); let nay = -1;
+  if (K && T.length) setInterval(() => { const a = +K.min || 0, i = Math.round((K.value - a) / ((+K.max || 4) - a) * (T.length - 1)); if (i !== nay) { nay = i; T.forEach((x, j) => x.classList.toggle('nay', j === i)); } }, 120);
   setInterval(() => {
     if (!o.mo()) { cho = false; return; }
     if (nv.i < DS.length && cham && DS[nv.i][0]()) { nv.i++; cho = true; cham = false; o.ding(1); ve(); }

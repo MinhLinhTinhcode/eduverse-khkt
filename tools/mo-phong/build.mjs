@@ -22,6 +22,7 @@ for (const k of Object.keys(loiChung)) if (fs.existsSync(path.join(D, 'chung/am'
 // phông chữ riêng một tệp và kiểu dáng cho các trang dựng theo tệp mẫu của giáo viên
 const phong = '/* Phông chữ dùng chung với app */\n' + css.split('\n').filter((l) => l.startsWith('@font-face')).join('\n') + '\n', mau = fs.readFileSync(path.join(D, 'chung/mau.css'), 'utf8');
 fs.writeFileSync(path.join(C, 'phong.css'), phong); fs.writeFileSync(path.join(C, 'mau.css'), mau);
+const nut = fs.readFileSync(path.join(D, 'chung/nut.css'), 'utf8');   // kiểu nút chung của 30 mô hình
 const VC = hash(vendor, css, mau);
 console.log(`mo-phong/chung: three ${kb(path.join(C, 'three.min.js'))}, ${Object.keys(loiChung).length} lời khen`);
 
@@ -32,7 +33,7 @@ for (const bai of fs.readdirSync(D).filter((d) => /^(bai|toan)-\d+(-\d+)*$/.test
   // khoá có tệp thu âm thì phát, không có thì chỉ hiện phụ đề
   const am = Object.keys(loi).filter((k) => fs.existsSync(path.join(S, 'am', k + '.mp3')));
   const app = (await build({ ...opt, entryPoints: [path.join(S, 'src/main.js')], banner: { js: 'window.__LOI=' + JSON.stringify(loi) + ';window.__AM=' + JSON.stringify(am) + ';window.__LOI_CHUNG=' + JSON.stringify(loiChung) + ';' } })).outputFiles[0].text;
-  const st = fs.readFileSync(path.join(S, 'src/style.css'), 'utf8');
+  const st = fs.readFileSync(path.join(S, 'src/style.css'), 'utf8').replace('/*@nut-chung@*/', () => nut); if (!st.includes(nut)) throw new Error(bai + ': style.css thiếu dòng /*@nut-chung@*/');
   const V = hash(app, st);
   fs.writeFileSync(path.join(O, 'app.js'), app); fs.writeFileSync(path.join(O, 'style.css'), st);
   fs.writeFileSync(path.join(O, 'index.html'), fs.readFileSync(path.join(S, 'src/index.html'), 'utf8').replaceAll('__VC__', VC).replaceAll('__V__', V));

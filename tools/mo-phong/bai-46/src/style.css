@@ -65,3 +65,6 @@ button[aria-pressed=true].o{background:var(--key);border-color:#073d8f;color:#ff
 @media (max-width: 560px) { .app:has(.scr .big) .seq { display: none; } }
 /* bảng số nằm hẳn dưới nhãn bản nháp */
 @media (min-width: 561px) { .seq { top: 88px !important; } }
+/*@nut-chung@*/
+/* bài này chưa có hình riêng cho từng nút: chữ nằm giữa */
+.opts.duo button::before { display: none; } .opts.duo button { justify-content: center; text-align: center; }

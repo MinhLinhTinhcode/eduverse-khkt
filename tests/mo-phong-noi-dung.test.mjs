@@ -20,7 +20,7 @@ test('Bài 30: khung phân tử glucose có 6 carbon, 6 oxygen; độ dài liên
 test('Bài 20: hai phương trình cân bằng và tỉ lệ carbon theo SGK trang 97, 98', () => { const s = doc('bai-20/src/main.js'); assert.ok(s.includes('C + O₂ → CO₂') && s.includes('C + CO₂ → 2CO')); assert.ok(doc('bai-18-20/src/main.js').includes('Thép có dưới 2 % carbon. Gang có từ 2 % đến 5 %.')); });
 test('Bài 43: 2n = 4; nguyên phân 2 tế bào con đủ 4, giảm phân 4 tế bào con còn 2', () => { const s = doc('bai-43/src/main.js'), Q = lay(s, 'QS'); assert.equal(Q[0][0][1][Q[0][0][2]], '4'); assert.equal(Q[2][0][1][Q[2][0][2]], '2'); assert.equal(Q[4][0][1][Q[4][0][2]], '4'); assert.equal(Q[4][1][1][Q[4][1][2]], 'Giảm một nửa'); });
 test('mỗi mô hình có ba nhiệm vụ, câu trên màn hình trùng lời đọc', () => {
-  for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49', 'bai-48', 'bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02']) { const s = doc(b + '/src/main.js'), D = [...s.match(/nhiemVu\(\[(.*)\],\{mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])); assert.equal(D.length, 3, b); D.forEach((d, i) => { assert.equal(L['nv' + i], d[2]); for (const m of d[1].matchAll(/sel==='(\w+)'/g)) assert.ok(new RegExp('[{,]' + m[1] + ':\\[').test(s.slice(s.indexOf('const PARTS={'))), b + ' không có bộ phận ' + m[1]); }); }
+  for (const b of ['bai-14', 'bai-17', 'bai-18-20', 'bai-20', 'bai-24-26-27', 'bai-25', 'bai-30', 'bai-34', 'bai-38-39-40', 'bai-42', 'bai-43', 'bai-3', 'bai-6', 'bai-7', 'bai-32', 'bai-35', 'bai-46', 'toan-31-32', 'bai-31', 'toan-11-12', 'bai-21', 'bai-16', 'toan-18', 'bai-49', 'bai-48', 'bai-22-23', 'bai-28', 'bai-5', 'bai-51', 'bai-02']) { const s = doc(b + '/src/main.js'), D = [...s.match(/nhiemVu\(\[(.*)\],\{(?:can:\{.*?\},)?mo/)[1].matchAll(/\[\(\)=>(.*?),'([^']+)'\]/g)], L = Object.fromEntries(JSON.parse(doc(b + '/loi.json')).map((r) => [r[0], r[3]])); assert.equal(D.length, 3, b); D.forEach((d, i) => { assert.equal(L['nv' + i], d[2]); for (const m of d[1].matchAll(/sel==='(\w+)'/g)) assert.ok(new RegExp('[{,]' + m[1] + ':\\[').test(s.slice(s.indexOf('const PARTS={'))), b + ' không có bộ phận ' + m[1]); }); }
 });
 
 /* ---- bảy mô hình thêm ở bản 2.23: phép tính lấy thẳng từ mã ---- */
@@ -145,4 +145,15 @@ test('Bài 14: dừng hình thì hiện "Khoảnh khắc khi khung đang quay"',
 test('trang Thí nghiệm: mọi mô hình thuộc một chủ đề có thật và có trang thật', () => {
   const g = fs.readFileSync(new URL('../js/giao-dien.js', import.meta.url), 'utf8'), k = g.indexOf('const TOPICS'), CD = new Function('return ' + g.slice(g.indexOf('[', k), g.indexOf(';', k)))().map((t) => t[0]), M = [...g.slice(g.indexOf('const MO_HINH')).matchAll(/topic: '(\w+)', href: 'mo-phong\/([\w-]+)\//g)];
   assert.equal(M.length, 30); assert.deepEqual(M.map((m) => m[2]).sort(), [...DU30].sort()); for (const [, cd, b] of M) assert.ok(CD.includes(cd), b + ': không có chủ đề "' + cd + '"'); assert.equal(M.find((m) => m[2] === 'bai-22-23')[1], 'phantu');
+});
+
+/* ---- giai đoạn 2: kiểu nút chung, Khám phá gọn, trang Thí nghiệm ---- */
+test('cả 30 mô hình dùng chung một kiểu nút và có ảnh riêng', () => {
+  const R = new URL('../tools/mo-phong/', import.meta.url), L = fs.readdirSync(R).filter((d) => /^(bai|toan)-/.test(d)), anh = new Set(); assert.equal(L.length, 30);
+  for (const b of L) { assert.equal(fs.readFileSync(new URL(b + '/src/style.css', R), 'utf8').split('/*@nut-chung@*/').length, 2, b); const a = fs.readFileSync(new URL(b + '/anh/bia.webp', R)); assert.ok(a.length < 60000, b); anh.add(a.toString('base64')); }
+  assert.equal(anh.size, 30);
+});
+test('trang Thí nghiệm: "Nên thử trước" có 6 thẻ, đủ Vật lí, Hoá học, Sinh học, Toán', () => {
+  const s = fs.readFileSync(new URL('../js/giao-dien.js', import.meta.url), 'utf8'), L = [...s.match(/const NEN_THU = \[(.*?)\];/)[1].matchAll(/\['([^']+)', '([^']+)'\]/g)];
+  assert.equal(L.length, 6); assert.deepEqual([...new Set(L.map((x) => x[1]))].sort(), ['Hoá học', 'Sinh học', 'Toán', 'Vật lí'].sort());
 });

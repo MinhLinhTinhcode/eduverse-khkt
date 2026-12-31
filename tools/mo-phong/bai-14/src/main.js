@@ -188,6 +188,6 @@ $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();
 $('inf').onclick=()=>{hush();setPlay(false);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(au.src&&!au.ended&&(queue.length||after))au.play().catch(()=>{})});
 function start(d){if(d&&d.begun){Object.assign(S,d,{play:false});$('start').hidden=true}sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop);(document.fonts?document.fonts.load('900 40px Nunito').catch(()=>{}):Promise.resolve()).then(()=>{letters();dirty=true})}
-const NHV=nhiemVu([[()=>Math.abs(Math.sin(S.th))<.09&&!S.play,'Xoay khung tới lúc đèn tắt.'],[()=>Math.abs(Math.cos(S.th))<.09&&!S.play,'Xoay khung tới lúc đèn sáng nhất.'],[()=>S.play&&S.f>=.9,'Bấm quay, rồi cho khung quay thật nhanh.']],{mo:()=>S.step===3&&S.begun&&!intro,ban:()=>dangDoc,say,ding});
+const NHV=nhiemVu([[()=>Math.abs(Math.sin(S.th))<.09&&!S.play,'Xoay khung tới lúc đèn tắt.'],[()=>Math.abs(Math.cos(S.th))<.09&&!S.play,'Xoay khung tới lúc đèn sáng nhất.'],[()=>S.play&&S.f>=.9,'Bấm quay, rồi cho khung quay thật nhanh.']],{can:{0:'#ang',1:'#ang',2:'#spd'},mo:()=>S.step===3&&S.begun&&!intro,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{14:71});
 window.__d={NHV,sel:()=>null,cur,crosses,get tween(){return !!tween},S,G,C};

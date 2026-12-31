@@ -191,6 +191,6 @@ const sicon=()=>{$('snd').setAttribute('aria-pressed',S.sound);$('snd').innerHTM
 $('snd').onclick=()=>{S.sound=!S.sound;sicon();if(!S.sound&&dangDoc){au.pause();clearTimeout(tm);tm=setTimeout(next,1500)}};$('cc').onclick=()=>{S.cc=!S.cc;$('cc').setAttribute('aria-pressed',S.cc);if(!S.cc)$('sub').hidden=true};
 $('inf').onclick=()=>{hush();$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();$('again').onclick=()=>{$('dlg').close();runIntro()};
 function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else S.p=1.0;sicon();$('cc').setAttribute('aria-pressed',S.cc);if(S.begun)go(S.step);else chrome();requestAnimationFrame(loop)}
-const gan=r=>Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(1),'Kéo tới lúc DNA quấn quanh hạt histone.'],[()=>gan(3),'Cuộn sợi thật gọn thành nhiễm sắc thể.'],[()=>S.dup&&S.e>.9&&gan(3),'Làm ra nhiễm sắc thể có hai chromatid.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
+const gan=r=>Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(1),'Kéo tới lúc DNA quấn quanh hạt histone.'],[()=>gan(3),'Cuộn sợi thật gọn thành nhiễm sắc thể.'],[()=>S.dup&&S.e>.9&&gan(3),'Làm ra nhiễm sắc thể có hai chromatid.']],{can:{2:'#td'},mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 start({});veBai($('bk'),{42:181});
 window.__d={NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,U,at,frame:(p,e=0)=>{tween=null;S.p=p;S.e=e;dirty=true}};

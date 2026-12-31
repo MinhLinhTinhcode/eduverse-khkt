@@ -28,3 +28,25 @@
 button:not(:disabled), a[href], summary, input[type=range] { cursor: pointer; }
 button:disabled { cursor: not-allowed !important; }
 button.go:disabled, #nx:disabled { opacity: 1 !important; border: 2px dashed #8fa3b3 !important; background: #fff !important; color: #51677a !important; box-shadow: none !important; } button.go:disabled::before, #nx:disabled::before { content: "✕" / ""; margin-right: .45em; }
+/* Khám phá gọn (xem nhiemVu trong mau.js) */
+.scr.gon .opts > :not(.can):not(#jv[aria-pressed="true"]):not(#jb[aria-pressed="true"]), .scr.gon label:not(.can) { display: none !important; }
+.scr.gon .opts:not(:has(> .can)):not(:has(> :is(#jv, #jb)[aria-pressed="true"])) { display: none !important; }
+.scr.gon .opts.duo { grid-template-columns: 1fr !important; } .scr.gon .opts.duo > * { grid-column: 1 / -1 !important; }
+.scr.gon .opts.duo > button { min-height: 52px; font-size: 17px !important; justify-content: center; }
+.hang { display: flex; gap: 10px; align-items: stretch; } .hang > button { min-height: 52px; margin: 0 !important; } .hang > .go { flex: 1 1 auto; } .hang > .them { flex: 0 0 auto; min-width: 112px; font-size: 17px; }
+.them::after { content: "▾" / ""; margin-left: 6px; } .them[aria-expanded="true"]::after { content: "▴" / ""; }
+/* nút Tên bộ phận cũng nằm trong "Thêm" khi đang ở Khám phá */
+#app:has(#scr.gon) .hud > #names { display: none; }
+/* điện thoại: chữ nội dung từ 16 px, các nút Khám phá xếp đều hai cột; dưới thanh trượt chỉ hiện tên mức đang đứng (nhiemVu trong mau.js gắn lớp .nay) */
+@media (max-width: 560px) {
+  .card:has(#them[aria-expanded="true"]) { max-height: 50vh; } .card:has(#them) { padding-bottom: 0; } .card:has(#them) > .steps { position: sticky; top: 0; z-index: 3; } .hang { position: sticky; bottom: 0; z-index: 3; padding: 4px 0 11px; background: linear-gradient(#fff5e200, #fff3dc 22%); }
+  #steps button { min-height: 44px !important; font-size: 16px !important; letter-spacing: -.3px; padding: 4px 0 !important; }
+  #scr .n, #scr .nv b, #scr .fb > span, #scr .v, #scr .two button, #scr .slot button, #scr .bank button, #scr .card span, #scr label, #scr .opts:not(.duo) .o { font-size: 16px !important; }
+  #scr .opts.duo { grid-template-columns: 1fr 1fr !important; gap: 9px 8px; } #scr .opts.duo > * { grid-column: auto !important; order: 0; margin: 0; }
+  #scr .opts.duo > button { font-size: 16px !important; min-height: 48px; } #scr .opts.duo > .stp, #scr .opts.duo > .names { grid-column: 1 / -1 !important; }
+  #scr .opts.duo > .stp span { font-size: 16px !important; }
+  #scr:has(#them) .head > .k, #scr:has(#them) .head > .v { display: none; }
+  #scr .slot button, #scr .bank button { min-width: 46px; }
+  .sub span { font-size: 16px !important; } .nhap { font-size: 13px !important; }
+  .tick:has(.nay) { display: block !important; margin: 0 !important; font-size: 16px !important; text-align: center; } .tick:has(.nay) > span:not(.nay) { display: none; }
+}

@@ -513,3 +513,14 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Lập danh sách ba chỗ nghi có lỗi trong chính SGK, chờ giáo viên xem.
 
 **Chưa làm:** chưa đọc lại từng câu của mọi bài với sách; Toán 9 Bài 31, 32 chỉ đối chiếu được mục lục.
+
+## 31/12/2026 — bản 2.29.0: giai đoạn 2, gọn màn hình
+
+**Nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: trang Thí nghiệm còn 6 thẻ và có ô tìm, một kiểu nút chung, Khám phá gọn lại, chữ và nút đủ lớn; không thêm mô hình.
+
+**AI hỗ trợ (Claude)**
+- Viết ô tìm, chọn 6 thẻ đầu, cắt ảnh bìa từ ảnh chụp mô hình có sẵn; chụp thêm Bài 14 và Bài 24–27 vì hai trang này chưa có ảnh.
+- Tách kiểu nút của Bài 5 thành tệp chung, bỏ phần lặp ở 8 bài.
+- Viết nút "Thêm" và phần tự hiện nút cho từng nhiệm vụ.
+
+**Chưa làm:** chưa thử trên điện thoại thật; 6 thẻ "Nên thử trước" do AI chọn, chờ nhóm và giáo viên xem lại.

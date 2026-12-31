@@ -211,7 +211,7 @@ function jump(a,b,d,id){stopPlay();name(null);G.ov=0;ovb();ding(2);tween=null;S.
 const ovb=()=>{const b=$('jv');if(b){b.setAttribute('aria-pressed',!!G.ov);b.textContent=G.ov?'Về tàu lượn':'Con lắc đơn'}};
 /* ba nhiệm vụ nhỏ ở mục Khám phá, cùng cách làm với các mô hình đã có trong EduVerse; không chấm điểm, không lưu */
 /* bộ đếm nhiệm vụ dùng chung ở chung/mau.js */
-const gan=r=>!G.ov&&Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(2),'Kéo tàu tới chỗ có động năng lớn nhất.'],[()=>gan(3),'Kéo tàu lên đỉnh đồi thứ hai.'],[()=>!!MS&&S.p>3.9&&!tween,'Bật ma sát, rồi xem tàu chạy hết đường.']],{mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
+const gan=r=>!G.ov&&Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(2),'Kéo tàu tới chỗ có động năng lớn nhất.'],[()=>gan(3),'Kéo tàu lên đỉnh đồi thứ hai.'],[()=>!!MS&&S.p>3.9&&!tween,'Bật ma sát, rồi xem tàu chạy hết đường.']],{can:{2:'#j3'},mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 
 function go(n){document.querySelector('.hud').prepend($('names'));playing=false;big(null);chay=null;FP=false;if(n!==3)MS=0;S.step=n;name(null);tween=null;hush();Object.assign(G,HOME);chrome();const s=$('scr');
  if(n===0){to([{p:PB,d:S.p>.01&&S.p!==PB?1.4:.1}]);s.innerHTML=head('How high can the train climb?','Sau khi thả, tàu leo được cao nhất tới đâu?')+'<div class="opts">'+['Cao hơn đồi đầu tiên','Không cao hơn đồi đầu tiên','Cao bao nhiêu cũng được'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
