@@ -102,7 +102,7 @@ function shape(){const p=PN(),t=calm?3.1:ck,off=cl(-C.ov),gio=cl(C.ov),nx=1-off,
  for(const q in wh)wh[q]=[];for(const q of TG)tag[q]=null;$('fx').hidden=true;const lb=S.step>0&&!run,n=$('stage').clientWidth<560;
  if(lb&&off<.4&&gio<.4){if(p>.6&&p<3.2)tl_('h1','Bốc hơi',-14.4,11.4,2);if(p>.75&&p<1.6&&!n)tl_('h6','Cây thoát hơi nước',6,8.8,1);if(p>1.6&&p<2.45)tl_('h2','Ngưng tụ',mp.x,mp.y+3.1,1);if(p>2.6)tl_('h3','Mưa',mp.x+4.9,8.6,1);if(p>3.6)tl_('h4',n?'Nước mặt':'Nước mặt chảy về biển',2.2,3.5,5.2);if(p>3.4)tl_('h5','Nước ngầm',7.6,-3.9,7.3)}
  if(lb&&gio>.6){tl_('g1','không khí nóng bốc lên',3.2,10,2);tl_('g2','gió',-3,3,4)}
- if(lb&&off>.6){tl_('g3','Mặt Trời ngừng chiếu',-10.5,9.6,-2)}
+ if(lb&&off>.6){tl_('g3','Tưởng tượng: Mặt Trời tắt',-10.5,9.6,-2)}
  wh.sun=[V(-12.5,14.2,-2.4)];wh.sea=[V(-11,YS,5)];wh.wav=[V(-13,YS,1)];wh.mou=[V(10,6.8,.2)];wh.tre=[treP[0].clone().add(V(0,1,0))];wh.win=[V(3.6,H_W,-1.2)];wh.riv=[rvP(.6)];wh.gro=[V(6,-1.9,7.1)];wh.dro=[g.clone()];if(vA>.3)wh.vap=[V(-9.4,5.4,1)];if(cS>.7)wh.clo=[mp.clone().add(V(-1.6,.6,1.6))];if(rA>.2)wh.rai=[V(mp.x+2,8.4,1)];
 }
 const H_W=H_(3.6,-1.2)+3.6,MUH=MU.map(([a,b])=>Math.max(YS,H_(cl(CB.x+a,-WX,WX),CB.z+b)));

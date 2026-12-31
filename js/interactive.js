@@ -613,7 +613,7 @@
     { lesson: 'khtn9-bai17', page: 84, after: 'activity', nth: 2, id: 'en-hydroimpact' },
     { lesson: 'khtn9-bai17', page: 85, after: 'activity', nth: 1, id: 'en-actions' },
     { lesson: 'khtn9-bai17', page: 86, after: 'activity', nth: 1, id: 'en-matrix' },
-    { lesson: 'khtn9-bai18', page: 87, after: 'activity', nth: 1, id: 'chem-phys', mhSau: ['bai-18-20/#bai-18', 'Vì sao hợp kim cứng hơn?', 'Why Are Alloys Harder?'] },
+    { lesson: 'khtn9-bai18', page: 87, after: 'activity', nth: 1, id: 'chem-phys', mhSau: ['bai-18-20/#bai-18', 'Vì sao hợp kim thường cứng hơn?', 'Why Are Alloys Usually Harder?'] },
     { lesson: 'khtn9-bai18', page: 88, after: 'activity', nth: 1, id: 'chem-o2' },
     { lesson: 'khtn9-bai18', page: 89, after: 'activity', nth: 1, id: 'chem-cl' },
     { lesson: 'khtn9-bai18', page: 90, after: 'activity', nth: 1, id: 'chem-water' },
@@ -631,7 +631,7 @@
     { lesson: 'khtn9-bai20', page: 95, after: 'activity', nth: 1, id: 'ind-method' },
     { lesson: 'khtn9-bai20', page: 96, after: 'activity', nth: 1, id: 'ind-cell' },
     { lesson: 'khtn9-bai20', page: 96, after: 'activity', nth: 2, id: 'ind-redox' },
-    { lesson: 'khtn9-bai20', page: 97, after: 'activity', nth: 1, id: 'ind-alloy', mh: ['bai-18-20/#bai-20', 'Vì sao hợp kim cứng hơn?', 'Why Are Alloys Harder?'] },
+    { lesson: 'khtn9-bai20', page: 97, after: 'activity', nth: 1, id: 'ind-alloy', mh: ['bai-18-20/#bai-20', 'Vì sao hợp kim thường cứng hơn?', 'Why Are Alloys Usually Harder?'] },
     { lesson: 'khtn9-bai20', page: 98, after: 'activity', nth: 1, id: 'ind-furnace', mh: ['bai-20/', 'Lò cao luyện gang', 'Inside a Blast Furnace'] },
     { lesson: 'khtn9-bai20', page: 99, after: 'activity', nth: 1, id: 'ind-converter' },
     { lesson: 'khtn9-bai20', page: 99, after: 'activity', nth: 2, id: 'ind-calc' },
@@ -691,7 +691,7 @@
     { lesson: 'khtn9-bai29', page: 133, after: 'activity', nth: 2, id: 'gluc-ferment' },
     { lesson: 'khtn9-bai29', page: 133, after: 'activity', nth: 3, id: 'suc-hyd' },
     { lesson: 'khtn9-bai29', page: 134, after: 'activity', nth: 1, id: 'carb-use' },
-    { lesson: 'khtn9-bai30', page: 135, after: 'activity', nth: 1, id: 'starch-cell', mh: ['bai-30/', 'Hạt gạo và chiếc nón lá', 'Same Glucose, Different Chains'] },
+    { lesson: 'khtn9-bai30', page: 135, after: 'activity', nth: 1, id: 'starch-cell', mh: ['bai-30/', 'Tinh bột và cellulose', 'Starch and Cellulose'] },
     { lesson: 'khtn9-bai30', page: 135, after: 'activity', nth: 2, id: 'polymer-chain' },
     { lesson: 'khtn9-bai30', page: 136, after: 'activity', nth: 1, id: 'iodine' },
     { lesson: 'khtn9-bai30', page: 136, after: 'activity', nth: 2, id: 'starch-hyd' },
@@ -699,7 +699,7 @@
     { lesson: 'khtn9-bai30', page: 137, after: 'activity', nth: 1, id: 'starch-use' },
     { lesson: 'khtn9-bai30', page: 137, after: 'activity', nth: 2, id: 'ch9-review' },
     { lesson: 'khtn9-bai31', page: 138, after: 'activity', nth: 1, id: 'pep-build' },
-    { lesson: 'khtn9-bai31', page: 139, after: 'activity', nth: 1, id: 'egg-lab', mh: ['bai-31/', 'Bí mật trong quả trứng luộc', 'The Secret of a Boiled Egg'] },
+    { lesson: 'khtn9-bai31', page: 139, after: 'activity', nth: 1, id: 'egg-lab', mh: ['bai-31/', 'Vì sao trứng luộc đặc lại?', 'Why Does a Boiled Egg Set?'] },
     { lesson: 'khtn9-bai31', page: 139, after: 'activity', nth: 2, id: 'pro-hyd' },
     { lesson: 'khtn9-bai31', page: 140, after: 'activity', nth: 1, id: 'fibre-burn' },
     { lesson: 'khtn9-bai31', page: 140, after: 'activity', nth: 2, id: 'pro-role' },
@@ -791,6 +791,23 @@
   }
   inject();
 
+  /* Số hình, số bảng của SGK viết riêng một dòng nhỏ, không nằm trong tên */
+  const HINH = /\s*\(((?:Hình|Bảng|H\.|Figure|Fig|Table)[^)]*)\)/, boHinh = (t) => String(t || '').replace(HINH, ''), soHinh = (t) => { const m = HINH.exec(t || ''); return m ? '<small class="sim__sgk">SGK: ' + esc(m[1]) + '</small>' : ''; };
+  /* Hướng dẫn dài thì gập vào nút "Cách làm" để thấy dụng cụ ngay. Lời nhắc an toàn không bao giờ bị gập. */
+  const AN_TOAN = /an toàn|nguy hiểm|cẩn thận|không tự|không được tự|chất độc|rất độc|khí độc|ăn mòn|dễ cháy|dễ nổ|bỏng/i;
+  function gapHuongDan(el) {
+    const body = $('[data-sim-body]', el), intro = $('.sim__intro', el);
+    const gap = () => {
+      $$('.vi + .en', body).forEach((e) => { if (e.textContent.trim() === e.previousElementSibling.textContent.trim()) e.hidden = true; });   // công thức, kí hiệu giống hệt thì không lặp lại
+      const h = $$('.olab__hint, .chl-hint', body)[0]; if (!h || h.closest('.sim__hd')) return;
+      const truoc = $$('button, input, select, svg, canvas, table', body)[0]; if (truoc && !(h.compareDocumentPosition(truoc) & 4)) return;   // chỉ gập đoạn đứng trước dụng cụ
+      const v = $$('.vi', h)[0], t = (v || h).textContent.trim(); if (h.textContent.length < 110 || AN_TOAN.test(t) || $$('button, input, select, a', h).length) return;
+      if (intro && !intro.textContent.trim()) intro.textContent = (/^.{12,}?[.!?](?=\s|$)/.exec(t) || [t])[0];
+      const d = document.createElement('details'), m = document.createElement('summary'); d.className = 'sim__hd'; m.innerHTML = 'Cách làm <span lang="en">How to</span>'; h.replaceWith(d); d.append(m, h);
+    };
+    gap(); const mo = new MutationObserver(gap); mo.observe(body, { childList: true }); if (body.firstElementChild) mo.observe(body.firstElementChild, { childList: true });
+  }
+
   window.Interactive = {
     sims: SIMS,
     placeholder(b) {
@@ -798,13 +815,13 @@
       if (!s) return '';
       if (s.khung) return '<section class="sim sim--kt" data-sim="' + esc(b.id) + '" aria-label="' + esc(s.vi) + '"><div class="sim__body" data-sim-body></div></section>';   /* khung dùng chung tự có tên và lời dẫn */
       return '<section class="sim" data-sim="' + esc(b.id) + '" aria-label="' + esc(s.vi) + '"><header class="sim__head"><span class="sim__tag" aria-hidden="true">Thử ngay</span>' +
-        '<h3 class="sim__h">' + pair(esc(s.vi), esc(s.en)) + '</h3></header><p class="sim__intro">' + esc(s.intro) + '</p><div class="sim__body" data-sim-body></div></section>';
+        '<h3 class="sim__h">' + pair(esc(boHinh(s.vi)), esc(boHinh(s.en))) + '</h3>' + soHinh(s.vi) + '</header><p class="sim__intro">' + esc(s.intro) + '</p><div class="sim__body" data-sim-body></div></section>';
     },
     /* Dựng các mô phỏng trong vùng root (gọi sau mỗi lần vẽ trang). */
     mount(root) {
       $$('[data-sim]:not([data-ready])', root).forEach((el) => {
         el.setAttribute('data-ready', '');
-        try { SIMS[el.dataset.sim].fn($('[data-sim-body]', el), {}); } catch (e) { el.querySelector('[data-sim-body]').textContent = 'Không dựng được mô phỏng này.'; }
+        try { SIMS[el.dataset.sim].fn($('[data-sim-body]', el), {}); if (!SIMS[el.dataset.sim].khung) gapHuongDan(el); } catch (e) { el.querySelector('[data-sim-body]').textContent = 'Không dựng được mô phỏng này.'; }
       });
     }
   };

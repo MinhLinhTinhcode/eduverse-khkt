@@ -510,8 +510,8 @@
       if (gas && prog > 0.05) s += '<g fill="none" stroke="#ffb000" stroke-width="3" opacity="' + (0.6 + 0.4 * Math.sin(prog * 25)).toFixed(2) + '"><path d="M150 120 l-14 -16 M200 120 l14 -16 M175 118 v-22"/></g>';
       if (S.R === 'H2O' && (S.M === 'Na' || S.M === 'K')) s += '<circle cx="' + (140 + prog * 80) + '" cy="124" r="9" fill="#e8ecf4" stroke="#555"/>';
     }
-    if (!S.M && !S.R) s += '<text x="180" y="150" text-anchor="middle" font-size="14" fill="#7a8aa6">Kéo kim loại và chất vào ống / drag a metal and a reagent in</text>';
-    return s + '<text x="180" y="290" text-anchor="middle" font-size="13" fill="#123">' + (S.R ? (REAGENTS[S.R].vi + ' / ' + REAGENTS[S.R].en) : '') + '</text>';
+    if (!S.M && !S.R) s += '<g text-anchor="middle" fill="#4a5a76"><text x="180" y="140" font-size="16" font-weight="700">Kéo chất vào</text><text x="180" y="160" font-size="13" lang="en">Drag in</text></g>';
+    return s + (S.R ? '<text x="180" y="282" text-anchor="middle" font-size="13" fill="#123">' + REAGENTS[S.R].vi + '</text><text x="180" y="296" text-anchor="middle" font-size="12" fill="#3a4a66" lang="en">' + REAGENTS[S.R].en + '</text>' : '');
   };
   function mix(a, b, t) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, '0')).join(''); }
   /* ----------------------------------------------------------------- BÀN THÍ NGHIỆM (dùng cho chem-o2/cl/water/hcl/salt/free) */
@@ -564,7 +564,7 @@
     'chem-water': { metals: ['K', 'Na', 'Ca', 'Mg', 'Zn', 'Fe', 'Cu', 'Ag', 'Au'], reagents: ['H2O', 'steam'], hint: ['Kéo kim loại vào nước thường hoặc hơi nước nóng. K, Na, Ca tạo hydroxide + H₂; Zn, Fe với hơi nước tạo oxide + H₂; Cu, Ag, Au không phản ứng.', 'Drag a metal into cold water or hot steam. K, Na, Ca give hydroxide + H₂; Zn, Fe with steam give oxide + H₂; Cu, Ag, Au do not react.'] },
     'chem-hcl': { metals: ['Fe', 'Al', 'Zn', 'Mg', 'Cu', 'Ag'], reagents: ['HCl'], hint: ['Kéo kim loại vào ống đựng dung dịch HCl. Tốc độ sủi bọt tăng theo mức hoạt động hoá học; Cu, Ag không phản ứng.', 'Drag a metal into the HCl tube. Bubbling speeds up with reactivity; Cu and Ag do not react.'] },
     'chem-salt': { metals: ['Fe', 'Zn', 'Al', 'Mg', 'Cu', 'Ag', 'Au'], reagents: ['CuSO4', 'AgNO3', 'FeSO4'], hint: ['Chọn dung dịch muối rồi kéo kim loại vào. Kim loại mạnh hơn đẩy kim loại yếu hơn ra khỏi muối; Cu + FeSO₄ không phản ứng.', 'Pick a salt solution and drag a metal in. A stronger metal displaces a weaker one from its salt; Cu + FeSO₄ does not react.'] },
-    'chem-free': { metals: ['Na', 'K', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Cu', 'Ag', 'Au'], reagents: ['O2', 'Cl2', 'S', 'H2O', 'steam', 'HCl', 'CuSO4', 'AgNO3', 'FeSO4'], hint: ['Bàn thí nghiệm tự do: kéo một kim loại và một chất vào ống; máy hiện hiện tượng, phương trình hoặc “không phản ứng” kèm giải thích. Sổ thí nghiệm ghi lại các lần thử.', 'Free bench: drag a metal and a reagent into the tube; the engine shows the observation, the equation or “no reaction” with an explanation. The notebook records every trial.'] }
+    'chem-free': { metals: ['Na', 'K', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Cu', 'Ag', 'Au'], reagents: ['O2', 'Cl2', 'S', 'H2O', 'steam', 'HCl', 'CuSO4', 'AgNO3', 'FeSO4'], hint: ['Kéo một kim loại và một chất vào ống; máy hiện hiện tượng, phương trình hoặc “không phản ứng” kèm giải thích. Sổ thí nghiệm ghi lại các lần thử.', 'Free bench: drag a metal and a reagent into the tube; the engine shows the observation, the equation or “no reaction” with an explanation. The notebook records every trial.'] }
   };
   /* ----------------------------------------------------------------- bảng cân bằng tự do (dưới bàn tự do) */
   function balancerExtra(body) {

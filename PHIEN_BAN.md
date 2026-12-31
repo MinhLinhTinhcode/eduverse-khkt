@@ -2,6 +2,16 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.37 — 31/12/2026 (nhánh `ra-soat-30`, CHỜ DUYỆT)
+
+Đối chiếu bản rà soát 30 mô phỏng, đổi tên khó hiểu, gọn thí nghiệm 2D. Không đổi cơ sở dữ liệu. Chi tiết: `docs/RA_SOAT_30_MO_PHONG.md`.
+
+- **Tàu lượn (Bài 3):** bật ma sát thì tàu chạy chậm đi đúng theo số tốc độ.
+- Sửa câu chữ ở Bài 16, 21, 24–26–27, 31, 51; bổ sung giới hạn ở Bài 30, 38–40, 42. Không thu lại tiếng.
+- **Tên dễ hiểu hơn** cho 16 mô hình 3D và hơn 70 thí nghiệm. Tên cũ vẫn tìm được.
+- **Nút "Cách làm":** hướng dẫn dài gập lại, thấy dụng cụ ngay. Lời nhắc an toàn luôn hiện.
+- Sửa chữ dính, chữ bị cắt, ô chọn lệch trong thí nghiệm 2D.
+
 ## 2.36 — 31/12/2026
 
 Bớt thao tác, bớt nút, theo góp ý của giáo viên hướng dẫn: thân thiện và dễ dùng đặt lên hàng đầu. Không đổi cơ sở dữ liệu.

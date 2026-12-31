@@ -48,7 +48,7 @@
         {"t": "h3", "vi": "2. Cấu tạo phân tử", "en": "2. Molecular structure"},
         {"t": "p", "vi": "Công thức phân tử của ethylene là C₂H₄, công thức cấu tạo CH₂=CH₂. Phân tử có liên kết đôi, trong đó một liên kết kém bền, dễ bị phá vỡ.", "en": "The molecular formula of ethylene is C₂H₄ and its structure is CH₂=CH₂. The molecule has a double bond in which one bond is weaker and easily broken."},
         {"t": "activity", "no": 2, "title": {"vi": "Mô hình ethylene", "en": "Ethylene model"}, "vi": "Kéo để xoay mô hình ethylene; kéo thanh trượt nhiệt độ để xem thể khí, lỏng, rắn.", "en": "Drag to turn the ethylene model; move the temperature slider to see gas, liquid and solid."},
-        { t: 'mohinh', sgk: 'khtn9-bai24', href: 'mo-phong/bai-24-26-27/#bai-24', vi: 'Mô hình 3D: Nải chuối và lọ giấm', en: '3D model: Two Carbons, Three Substances', note: 'Bản nháp · chỉ tải khi em bấm mở' }
+        { t: 'mohinh', sgk: 'khtn9-bai24', href: 'mo-phong/bai-24-26-27/#bai-24', vi: 'Mô hình 3D: Vì sao giấm chua?', en: '3D model: Why Is Vinegar Sour?', note: 'Bản nháp · chỉ tải khi em bấm mở' }
       ] },
       { number: 112, blocks: [
         {"t": "h3", "vi": "3. Tính chất hoá học", "en": "3. Chemical properties"},
