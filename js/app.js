@@ -948,9 +948,9 @@
     $app.innerHTML = navHTML() + html;
     window.scrollTo(0, 0);
   }
-  /* Hai bước của người mới: #/bat-dau, #/bat-dau/mon (js/bat-dau.js) */
-  function renderBatDau(buoc) {
-    show(buoc === 'mon' ? 'Chọn môn' : 'Bắt đầu', window.BatDau.trang(buoc));
+  /* Người mới chọn vai: #/bat-dau (js/bat-dau.js) */
+  function renderBatDau() {
+    show('Bắt đầu', window.BatDau.trang());
     const h = document.querySelector('.bdau-h'); if (h) h.focus({ preventScroll: true });
   }
   function renderHome() {
@@ -1184,7 +1184,7 @@
     if (parts[0] === 'thi-nghiem') { renderLabs(parts[1]); return; }
     if (parts[0] === 'kiem-tra-sgk') { show('Kiểm tra đường dẫn SGK', window.KemSach.kiemTra()); return; }
     if (parts[0] === 'toi') { show('Tôi', window.Gd.me()); return; }
-    if (parts[0] === 'bat-dau') { if (window.Auth && window.Auth.user && window.Auth.user()) { renderHome(); return; } renderBatDau(parts[1]); return; }
+    if (parts[0] === 'bat-dau') { if (window.Auth && window.Auth.user && window.Auth.user()) { renderHome(); return; } renderBatDau(); return; }
     if ((parts[0] === 'bai-do' || parts[0] === 'do-truoc-sau') && window.BaiDo) { show(parts[0] === 'bai-do' ? 'Bài đo trước – sau' : 'Đo trước – sau', window.BaiDo.render(parts)); return; }
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }

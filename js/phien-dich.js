@@ -192,5 +192,13 @@
 
   function soChuEn(n) { const D = Object.keys(EN1), C = Object.keys(EN10); return n < 20 ? D[n] : n < 100 ? C[Math.floor(n / 10) - 2] + (n % 10 ? ' ' + D[n % 10] : '') : 'one hundred' + (n % 100 ? ' and ' + soChuEn(n % 100) : ''); }
   const chuSo = (en) => String(en).replace(/(^|[^A-Za-z\d])(\d+)/g, (m, a, n) => a + (+n < 200 ? soChuEn(+n) : n));
-  root.PhienDich = { chuan, khacNghia, gach, lap, tim, chonNghe, ganGiong, rate, vung, chinh, chiaCum, soTu, uocLuong, tuThu, giau, chuSo };
+  /* Chấm một câu vừa đọc: mỗi từ đang hiện là đúng, gần đúng (tính nửa) hoặc sai. pct = (đúng + gần đúng / 2) / tổng số từ.
+     SC là SpeakCheck; alts là các bản máy nghe được. Trả { pct, dung, gan, sai, tu: ['dung'|'gan'|'sai'|''], nghe } */
+  const chamCau = (en, alts, SC) => {
+    const W = String(en).split(/\s+/).filter(Boolean), k = SC.best(chuSo(en), (alts || []).map(chuSo)); let j = 0;   /* máy nghe có lúc ghi 20, có lúc ghi twenty */
+    const tu = W.map((w) => { const n = SC.words(chuSo(w)).length, a = k.words.slice(j, j + n); j += n; return !n ? '' : a.every((x) => x.ok === true) ? 'dung' : a.some((x) => !x.ok) ? 'sai' : 'gan'; });
+    const dem = (x) => tu.filter((t) => t === x).length, dung = dem('dung'), gan = dem('gan'), sai = dem('sai'), tong = dung + gan + sai;
+    return { pct: tong ? Math.round((dung + gan / 2) / tong * 100) : 0, dung, gan, sai, tu, nghe: k.heard };
+  };
+  root.PhienDich = { chuan, khacNghia, gach, lap, tim, chonNghe, ganGiong, rate, vung, chinh, chiaCum, soTu, uocLuong, tuThu, giau, chuSo, chamCau };
 })();
