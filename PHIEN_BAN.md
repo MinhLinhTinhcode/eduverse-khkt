@@ -2,6 +2,11 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.35.1 — 31/12/2026
+
+- Nói để dịch: bỏ dòng "Người nói", vì đã chọn Học sinh hoặc Giáo viên ở trang Luyện nói. Vào từ mục Giáo viên thì linh vật đeo kính, vào từ mục Học sinh thì quàng khăn đỏ.
+- "Gọi giáo viên là: thầy, cô" và "Tiếng báo khi nghe" chuyển vào mục Thêm ở màn hình kết quả.
+
 ## 2.35 — 31/12/2026
 
 Trang "Nói để dịch" gọn lại, chỉ tập trung vào nói, theo yêu cầu của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.
