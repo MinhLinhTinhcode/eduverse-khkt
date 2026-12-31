@@ -2,6 +2,8 @@
 
 Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI hỗ trợ, kết quả thử (CLAUDE.md mục 12).
 
+> **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
+
 ## 23/12/2026 — Prompt tổng và Giai đoạn 1 (sửa lỗi, khoá an toàn)
 
 **Học sinh quyết định**
@@ -22,90 +24,481 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Chưa thử trên điện thoại thật và trên trang thật sau khi gộp.
 - Service worker: trình duyệt nhúng trong ứng dụng Claude không đăng ký được (lỗi của trình duyệt đó); chưa thử lại trên Chrome điện thoại.
 
-## 23/12/2026 (chiều) — Sửa lỗi theo "Báo cáo kiểm thử EduVerse 23/12/2026"
+## 23/12/2026 — Làm lại giao diện cho gọn (nhánh giao-dien-moi)
 
-**Học sinh quyết định:** làm tiếp và cho AI tự đẩy lên GitHub.
+**Học sinh quyết định** (nhóm tự ghi: giữ gì, bỏ gì, đổi gì sau khi xem bản này)
+- …
 
-**AI hỗ trợ (Claude):** sửa các lỗi ở mục 2.2 của báo cáo:
-- Bảng Punnett: tỉ lệ kiểu gene giữ thứ tự AA : Aa : aa → (1 : 2 : 1) (`js/gen-lab.js`, `js/mol-w37.js`).
-- Tính lượng kẽm và HCl: báo "vượt vạch chia 300 mL" hai thứ tiếng (`js/chem-lab.js`).
-- Chì với HCl, H₂SO₄ loãng: mô tả phản ứng gần như dừng do lớp muối ít tan [CẦN GIÁO VIÊN DUYỆT] (`js/chem-lab.js`).
-- Công suất định mức: quá 1,2 lần định mức thì báo thiết bị đã cháy (`js/circuit-power.js`).
-- Học nhanh: bỏ trừ tim, câu sai được hỏi lại một lần, không dừng phiên (`js/duo.js`).
-- Gỡ mọi liên kết tới diễn đàn, tin nhắn, bạn bè, cửa hàng ở mọi trang khi công tắc OFF bật (`js/app.js`).
-- Thẻ bài ở trang chủ mở trang đọc bài, không mở thẳng Học nhanh (`js/app.js`).
-- 360 px: trang chủ hết tràn ngang; chữ nội dung bài ≥ 16 px; nút trong bài và thí nghiệm cao ≥ 44 px (`css/styles.css`).
-- Lắp mạch bổ sung DNA: nhãn 5′/3′ hai đầu, chú thích hai mạch ngược chiều (`js/mol-w38.js`).
+**AI hỗ trợ (Claude, theo yêu cầu của giáo viên hướng dẫn)**
+- Viết `js/giao-dien.js`, `css/giao-dien.css`; sửa `js/app.js`, `practice.js`, `duo.js`, `talk.js`, `grade.js`.
+- Bốn mục Học, Thí nghiệm, Luyện nói, Tôi; bỏ khỏi màn hình thanh bên, xếp hạng, cuộc thi, nhiệm vụ, xu, cấp, tim, bốn trò chơi trùng. Dữ liệu cũ `sgk.*` không đổi.
+- Sửa lỗi công thức mất kí hiệu Ω, ρ, 𝒫, η, ε; sửa bảng từ vựng bị cắt đầu trên máy tính.
+- Hình cá heo trong `js/giao-dien.js` (DOLPHIN) do AI vẽ tạm. Nhóm cần thay bằng linh vật tự thiết kế.
 
-**Kết quả thử:** `npm test` 20/20 đạt; `tests/e2e-sua-loi-23-12.mjs` 9/9 đạt; `tests/e2e-giai-doan-1.mjs` 26/26 đạt; mở 223 trang không lỗi.
+**Kết quả thử**
+- `npm test` và `tests/e2e-giao-dien.mjs` (mở mọi trang bài, thí nghiệm, luyện tập ở 360 px và 1280 px).
 
-**Chưa làm (để giai đoạn sau):** lối vào Góc giáo viên và nghe câu trong ≤ 3 chạm; lọc bài theo môn khi giao bài; câu tiếng Anh > 15 từ; câu tự kiểm tra cho Toán 9; tự lưu phông chữ; giảm dung lượng tải.
+**Chưa thử**
+- Đăng nhập, nhóm lớp và lưu lên máy chủ; điện thoại thật; học sinh dùng thử.
 
-## 23/12/2026 — Mỗi màn hình một việc
+## 23/12/2026 — Giai đoạn 1: bài mẫu KHTN 9 Bài 11, app đi kèm SGK (nhánh bai-mau-khtn9-bai11)
 
-- **Học sinh quyết định:** bỏ Bạn bè, Nhóm, Thử thách; bỏ Luyện tập khỏi thanh dưới; lộ trình phải nằm trong sách (Học → mục lục chương → đọc bài), không nhảy thẳng vào làm bài.
-- **AI hỗ trợ:** trang Học chỉ còn "Đọc tiếp" + "Sách của bạn"; mục lục môn chỉ còn danh sách chương/bài với một nút "Đọc bài" (bỏ chế độ Lộ trình kiểu trò chơi, bỏ thanh Luyện tập và xếp hạng); trang bài bỏ dải Khởi động và tab Trò chơi/Xếp hạng; thanh dưới: Học, Giao tiếp, Xếp hạng, Tôi; chặn #/nhom, #/cuoc-thi, #/ban-be. Thêm Góc giáo viên (2 việc: Nói tiếng Anh trong lớp; Giao bài và chấm điểm), giao bài lọc theo lớp và theo môn.
-- **Kết quả thử:** npm test 20/20; e2e Giai đoạn 1 26/26; e2e sửa lỗi 9/9; e2e mỗi màn một việc 16/16; quét 112 trang không lỗi; xem ảnh 360 px và 1280 px.
-- **Còn mở:** Xếp hạng theo lớp đang dựa vào nhóm (đã tắt) nên chỉ còn hiện bản thân — chờ quyết định giữ hay bỏ.
+**Giáo viên hướng dẫn quyết định:** app đi kèm SGK gốc, không dựng lại sách; làm một bài mẫu trước; cấp 3 để sau cùng, tách khỏi phần dự thi.
 
-## 23/12/2026 — Giai đoạn 2: Khung thí nghiệm ảo; bật lại Cửa hàng
+**Học sinh quyết định** (nhóm tự ghi)
+- …
 
-- **Học sinh quyết định:** bật lại Cửa hàng (mục menu bên và trang #/cua-hang; thanh dưới vẫn giữ "Tôi"); làm tiếp Giai đoạn 2 theo tệp đánh giá.
-- **AI hỗ trợ:** viết khung thí nghiệm dùng chung (`js/lab-kit.js`), hàm tính thuần (`js/lab-models.js`), 3 thí nghiệm mẫu (`js/lab-specs.js`) thay cho bản cũ ở Bài 6, 11, 19; kiểm thử; phiếu phản biện bộ môn trong `docs/GIAI_DOAN_2.md`.
-- **Kết quả thử:** npm test 31/31; e2e Giai đoạn 2 36/36 (cảm ứng, bàn phím, CSV, hạt giống, 360 px); e2e Giai đoạn 1 26/26; e2e sửa lỗi 9/9; e2e mỗi màn một việc 16/16; quét 113 trang không lỗi.
-- **Chờ giáo viên duyệt:** chiết suất "thuỷ tinh crown" (1,5 hay 1,52); bộ điện trở 10/20/40 Ω – 5 W; phương trình Fe + AgNO₃.
+**AI hỗ trợ (Claude)**
+- Viết `js/data/sgk-links.js`, `js/data/kem-khtn9-bai11.js`, `js/kem-sach.js`, `css/kem-sach.css`; sửa `sw.js` để dùng được khi mất mạng và khi đặt ở thư mục con.
+- Soạn nháp 8 thuật ngữ, câu thầy cô, câu học sinh, 8 câu hỏi. Chưa có giáo viên duyệt.
+- Thêm thư viện tạo mã QR (MIT), ghi trong `CREDITS.md`.
 
-## 23/12/2026 — Sửa chế độ tối; Cài đặt có Âm thanh, Giọng đọc; bỏ Xếp hạng Yêu thích/Đóng góp
+**Kết quả thử:** `npm test`, `tests/e2e-giao-dien.mjs` đều đạt. Đã mở SGK KHTN 9 trang 53–57 trên web để đối chiếu số trang và Bảng 11.2.
 
-- **Học sinh quyết định:** giao diện tối xấu cần sửa; Cài đặt thêm chọn âm thanh, giọng, tốc độ; đưa Hồ sơ vào Cài đặt; bỏ bảng Yêu thích và Đóng góp ở Xếp hạng.
-- **AI hỗ trợ:** tìm ra nguyên nhân chế độ tối hỏng: công cụ `tools/dark.py` tách bộ chọn `.page :is(p, li, …)` theo dấu phẩy làm hỏng cả khối CSS tối (lỗi có từ bản d6af555). Sửa công cụ tách đúng, thêm luật nền màu đậm + chữ trắng, nền mực + chữ trắng (thông báo). Thêm `js/prefs.js` (kiểu âm thanh, âm lượng, giọng đọc, tốc độ) và trang `#/cai-dat` 4 tab: Hồ sơ, Âm thanh, Giọng đọc, Giao diện. Thanh bên: "Hồ sơ" đổi thành "Cài đặt"; #/tai-khoan cũ vẫn mở được.
-- **Kết quả thử:** dò tương phản chế độ tối ở 10 trang: chỉ còn biểu tượng cảm xúc (không phải chữ); e2e Cài đặt 19/19; các bộ e2e cũ vẫn đạt.
+**Chưa thử:** 15 sách còn lại đúng số trang chưa; điện thoại và máy chiếu thật; giọng đọc trên từng máy; dạy thật trên lớp.
 
-## 23/12/2026 — Giai đoạn 3: Thang song ngữ 4 bậc và luyện nói
+## 23/12/2026 — Phân cấp chữ Bài 11 (nhánh bai-11-phan-cap-chu)
 
-- **Học sinh quyết định:** làm tiếp Giai đoạn 3 theo tệp đánh giá cho 3 bài mẫu (Bài 6, 11, 19).
-- **AI hỗ trợ:** thêm 3 bước Từ khoá, Nói, Kiểm tra nhanh vào khung thí nghiệm; thang 4 bậc; 8 từ khoá/bài có hình tự vẽ, phiên âm, câu mẫu; ghép câu theo số liệu; ghi âm trên máy và nghe lại cạnh câu mẫu; tự đánh giá 3 tiêu chí; nhận dạng giọng nói tuỳ chọn; gói phát âm; 3 lỗi thường gặp/bài; điểm môn học và tiếng Anh lưu riêng; gợi ý lên bậc. Chi tiết và phiếu phản biện: `docs/GIAI_DOAN_3.md`.
-- **Kết quả thử:** npm test 35/35; e2e Giai đoạn 3 31/31 (Bậc 1 từ chối micro học trọn bằng cách viết; Bậc 4 học trọn bằng cách nói); e2e Giai đoạn 1, 2, mỗi màn một việc, Cài đặt vẫn đạt; quét 113 trang không lỗi.
-- **Chưa thử được:** micro, loa, giọng đọc và nhận dạng giọng nói thật trên điện thoại.
+**Góp ý của giáo viên hướng dẫn sau khi dùng thử:** giao diện thân thiện, dễ dùng hơn; nhưng chữ Anh, Việt, phiên âm, giải thích gần cùng cỡ và màu, chưa rõ đâu là trọng tâm.
 
-## 23/12/2026 — Sách chia chủ đề → bài; luyện tập trong bài; Giai đoạn 4: Mô hình 3D
+**AI hỗ trợ (Claude):** đặt bốn vai trò chữ khác nhau về cỡ, độ đậm, màu, vị trí; áp dụng cho bài học, luyện tập, lời thầy cô và màn chiếu.
 
-- **Học sinh quyết định:** phân luồng rõ, ít chữ: mở sách chỉ thấy chủ đề, bấm chủ đề mới thấy bài; luyện tập nằm trong bài. Làm tiếp Giai đoạn 4.
-- **AI hỗ trợ:** trang sách 2 màn (chủ đề → bài, địa chỉ `#/khtn-9/chu-de-N`); tab bài đổi thành "Đọc bài" / "Luyện tập"; trang cuối của bài có nút "Luyện tập ✏️". Giai đoạn 4: trình xem 3D dùng chung (tải Three.js rút gọn khi bấm), 3 mô hình dựng bằng mã (máy phát điện Bài 14, lắp alkane Bài 23, DNA Bài 38), bản 2D thay thế, giải phóng bộ nhớ khi đóng. Sửa lỗi phép đặt trục làm DNA thành xoắn trái (phát hiện khi soát, đã có kiểm thử). Chi tiết: `docs/GIAI_DOAN_4.md`.
-- **Kết quả thử:** npm test 40/40; e2e Giai đoạn 4 42/42 (60 khung/giây, < 2 MB, giải phóng bộ nhớ, bản 2D khi không có WebGL); e2e luồng sách 17/17; các bộ e2e cũ vẫn đạt.
-- **Chờ giáo viên duyệt:** nội dung từng mô hình (phiếu trong `docs/GIAI_DOAN_4.md`).
+## 23/12/2026 — Mục Luyện nói (nhánh luyen-noi)
 
-## 23/12/2026 — Giai đoạn 5: Giáo viên dùng một tay trên điện thoại
+**Giáo viên hướng dẫn yêu cầu:** tham khảo thêm Phụ lục Common Classroom English và bản mô tả "Halo Class" cho mục Luyện nói.
 
-- **Học sinh quyết định:** làm tiếp theo prompt dự án (Giai đoạn 5).
-- **AI hỗ trợ:** Góc giáo viên 5 việc (`js/teacher.js`): Nói ngay (tìm không dấu, lọc A2/B1/B2, 6 tình huống, câu hay dùng, nghe chậm/thường), Thẻ tiết dạy M1/M2 (in A4, xuất Word, thẻ cặp đôi A/B), Trình chiếu (ẩn đáp án tới khi giáo viên bấm), Giao bài chọn môn trước, Minh chứng (tiết đã xác nhận / 35, không tên học sinh, câu mẫu sinh hoạt tổ). Gỡ trợ lí AI dùng khoá API trên trình duyệt. Chi tiết: `docs/GIAI_DOAN_5.md`.
-- **Kết quả thử:** npm test 45/45; e2e Giai đoạn 5 41/41 (tìm và phát một câu < 10 giây; Nói ngay chạy khi mất mạng); các bộ e2e cũ vẫn đạt.
-- **Chờ duyệt:** mức A2/B1/B2 của câu mới; số hiệu tiêu chí Thông tư 94; có giữ trợ lí AI (chạy qua máy chủ) hay không.
+**AI hỗ trợ (Claude):** gộp 17 nhóm câu của thầy cô thành 8 lúc trong tiết, mỗi lúc 6 câu dùng ngay; thêm câu còn thiếu; tìm bằng tiếng Việt không dấu; phóng to một câu; câu đáp; thu giọng rồi nghe lại ngay trên máy; soạn cách đọc bằng chữ Việt (bản nháp).
 
-## 23/12/2026 — Luyện nói có micro kiểm tra phát âm; chỉnh "mỗi màn hình một việc"
+**Chờ giáo viên Tiếng Anh duyệt:** cách đọc bằng chữ Việt, câu đáp, mức A2/B1/B2 của các câu ngoài phụ lục.
 
-- **Học sinh quyết định:** thêm tính năng nói vào micro để biết nói có chuẩn không; nhắc lại nguyên tắc mỗi màn hình một việc.
-- **AI hỗ trợ:** `js/speak-check.js` (so khớp từng từ câu mẫu với câu máy nghe được, tô xanh/vàng/đỏ, % "máy nghe được", không chấm điểm cứng; ưu tiên nhận dạng ngay trên máy, nếu phải gửi tới hãng trình duyệt thì hỏi đồng ý); trang `#/luyen-noi` (màn 1 chọn bộ câu, màn 2 một câu) thay "Giao tiếp" trên thanh dưới; bước Nói trong thí nghiệm chia 3 việc nhỏ Ghép câu · Nói · Viết; Minh chứng chia 3 tab; Cài đặt → Giọng đọc có công tắc nhận dạng giọng nói.
-- **Kết quả thử:** npm test 50/50; e2e Luyện nói 21/21 (giả lập bộ nhận dạng); e2e Giai đoạn 2, 3, 5 vẫn đạt.
-- **Chưa thử được:** micro và nhận dạng giọng nói thật (máy thử không có micro); độ chính xác của dịch vụ nhận dạng với giọng học sinh Việt Nam.
+**Chưa làm:** chấm phát âm, trợ lý AI, nói tiếng Việt để tìm câu (các việc này gửi giọng nói hoặc chữ ra ngoài máy).
 
-## 23/12/2026 — Giai đoạn 6: Kiểm chứng và mở rộng
+## 23/12/2026 — Bộ hình mới (nhánh hinh-ve)
 
-- **Học sinh quyết định:** làm tiếp theo prompt dự án (Giai đoạn 6), giữ mỗi màn hình một việc.
-- **AI hỗ trợ:** bài đo trước – sau ẩn danh (mã DO1, giáo viên dán mã ra bảng và CSV); 5 chỉ số học tập trên máy, chỉ tạo mã gửi khi đồng ý; tab Ngoại tuyến (tải trước theo phần, dung lượng, báo bản mới); công cụ kiểm tra nội dung; trình soạn bài 6 bước cho giáo viên; 3 bài mẫu KHTN lớp 6, 7, 8 (chờ duyệt). Chi tiết: `docs/GIAI_DOAN_6.md`, `docs/HUONG_DAN_SOAN_BAI.md`.
-- **Kết quả thử:** npm test 56/56; e2e Giai đoạn 6 34/34; các bộ e2e cũ vẫn đạt.
-- **Chưa thử được:** bài đo với lớp thật; ngoại tuyến trên điện thoại thật.
+**Giáo viên hướng dẫn góp ý:** biểu tượng chưa đẹp, học sinh cần hình bắt mắt.
 
-## 23/12/2026 — Luyện nói bớt khắt khe, có màu độ chuẩn và cách đọc kiểu Việt
+**AI hỗ trợ (Claude):** vẽ cá heo diễn các tình huống trong mục Luyện nói và 10 hình dụng cụ cho môn học, thí nghiệm; thay emoji và nét vẽ tạm ở các chỗ đó.
 
-- **Học sinh quyết định:** phần nghe phát âm quá khắt khe; muốn hiện độ chuẩn bằng màu (≥ 80% xanh lá, 60–79% vàng, < 60% đỏ "chưa chuẩn"), có phiên âm kiểu tiếng Việt (morning → mo-ninh), cho nói lâu hơn (3–5 giây mỗi từ), không ra kết quả quá sớm.
-- **AI hỗ trợ:** `js/speak-check.js` so khớp nới lỏng (từ na ná, thiếu đuôi, nghe tách đôi như "car rent" ~ "current" được tính gần đúng; the/a/is… nhẹ hơn); thanh độ chuẩn 3 màu + chú thích; nghe liên tục khoảng 4 giây mỗi từ (6–40 giây), đếm ngược, nút "Em nói xong", tự bật nghe lại nếu trình duyệt dừng sớm, chỉ trả sớm khi đã nghe đúng hết; "Đọc lại" các từ chưa chuẩn kèm cách đọc kiểu Việt. `tools/tao-phien-am-viet.py` sinh `js/data/doc-viet.js` (2347 từ, 47 KB) từ CMU Pronouncing Dictionary; hiện dưới câu luyện nói, bước Nói, thẻ từ khoá thí nghiệm, bảng từ vựng của bài. Sửa lỗi bảng từ vựng trên điện thoại: phiên âm dài đè lên từ.
-- **Kết quả thử:** npm test 61/61; e2e Luyện nói 26/26; Giai đoạn 2, 3, 5, 6, Cài đặt, Sách chủ đề vẫn đạt; quét 178 trang (học sinh) + 190 trang (giáo viên) ở 360 px: không lỗi, không tràn ngang.
-- **Chưa thử được:** micro thật; cách đọc kiểu Việt cần giáo viên tiếng Anh duyệt (theo giọng Mỹ của từ điển, bỏ âm r cuối).
+**Việc của nhóm học sinh:** chọn, sửa hoặc tự vẽ lại linh vật, rồi ghi vào đây nhóm đã quyết định gì.
 
-## 23/12/2026 — Phiên bản 3.0: học tính năng hay của bản remix 2.0
+## 23/12/2026 — Linh vật 3D và cách gọi (nhánh hinh-ve)
 
-- **Học sinh quyết định:** xem bản `buimai123.github.io/eduverse-khkt` (bản remix tách từ repo này sáng 23/12), học và đưa vào tất cả tính năng hay.
-- **AI hỗ trợ:** so sánh hai bản; giữ toàn bộ Giai đoạn 2–6 và micro chấm độ chuẩn của bản chính, đưa vào: thanh dưới đúng 4 mục (Học · Thí nghiệm · Luyện nói · Tôi); trang Thí nghiệm lọc theo chủ đề (`js/thi-nghiem.js`); trang Tôi (`js/toi.js`); Luyện nói mới (thẻ tình huống có cá heo 3D, tìm không dấu, câu đáp, cách đọc) và gắn nút **Nói thử** chấm độ chuẩn vào câu phóng to, nói chuẩn ≥ 80% thì tự đánh dấu đã thuộc; Bài 11 đi kèm SGK với chế độ Dạy bài này (QR, đồng hồ, lời giáo viên) và phiếu A4; hình cá heo, dụng cụ 3D, nút 3D; phông Nunito/Andika đặt sẵn (bỏ Google Fonts). Sửa lỗi lấy từ bản kia: công thức mất Ω, ρ, η, ε, ∞, ∑, 𝒫. Sửa thêm: chủ đề "Di truyền" đổi thành "Sinh học" (bài 36–51, ôn tập), chữ khó đọc ở chế độ tối trong trang Bài 11, chế độ dạy bị thanh bên che.
-- **Kết quả thử:** npm test (thêm kiểm thử Luyện nói, Bài 11, công thức của bản 2.0); e2e bản 3.0 30/30; e2e Giai đoạn 1–6, Luyện nói, Cài đặt, Sách chủ đề, Mỗi màn một việc, Sửa lỗi vẫn đạt; quét 565 trang (học sinh) + 577 trang (giáo viên) ở 360 px: không lỗi, không tràn.
-- **Chờ duyệt:** câu mới viết và cách đọc bằng chữ Việt trong Luyện nói; nội dung Bài 11 đi kèm SGK (đang là bản nháp).
+**Giáo viên hướng dẫn quyết định:** đổi nhãn thành Học sinh, Giáo viên; linh vật theo phong cách 3D trong ảnh tham khảo.
+
+**AI hỗ trợ (Claude):** dựng cá heo 3D đội nón lá, quàng khăn đỏ (học sinh) và đeo kính, thắt nơ (giáo viên), 22 cảnh và 10 dụng cụ; thay bộ hình phẳng vẽ trước đó; chuẩn hoá cách gọi trong mục Luyện nói.
+
+## 23/12/2026 — Thêm mẫu câu, nút 3D, linh vật cam trắng (nhánh hinh-ve)
+
+**Giáo viên hướng dẫn quyết định:** mỗi nhóm khoảng 20 câu; nút 3D; linh vật màu cam pha trắng, đáng yêu hơn.
+
+**AI hỗ trợ (Claude):** 11 nhóm học sinh, mỗi nhóm 20 câu; 10 nhóm giáo viên, mỗi nhóm từ 21 câu, tách riêng giờ Toán, KHTN, Tin học; bỏ mục gập; gộp câu gần trùng; làm lại nút và linh vật.
+
+**Chờ giáo viên duyệt:** câu mới viết, cách đọc bằng chữ Việt, các câu an toàn trong giờ KHTN.
+
+## 23/12/2026 — Phiên bản 2.0
+
+**Giáo viên hướng dẫn quyết định:** giữ linh vật màu xanh; dùng phông Nunito; mỗi lần sửa ra một phiên bản hoàn chỉnh và đẩy lên GitHub.
+
+## 23/12/2026 — Phiên bản 2.1: tài khoản, bảo mật, đồng bộ
+
+**Góp ý của chuyên gia:** ưu tiên bảo mật, quản lí dữ liệu người dùng và đồng bộ.
+
+**Giáo viên hướng dẫn quyết định:** nâng cấp theo từng giai đoạn; không thu họ tên học sinh; phải có đồng ý của phụ huynh.
+
+**AI hỗ trợ (Claude):** viết lại mã máy chủ, đồng bộ, màn hình tài khoản, lớp, quản trị; bộ kiểm thử bằng dữ liệu mẫu; bản nháp phiếu đồng ý và hướng dẫn mở máy chủ.
+
+**Chờ nhà trường:** duyệt phiếu đồng ý, chọn hạn lưu, mở tài khoản Cloudflare.
+
+**Việc của nhóm học sinh:** thử đăng nhập bằng dữ liệu mẫu, tìm chỗ khó hiểu, ghi vào đây.
+
+## 23/12/2026 — Bản 2.2: học liệu chủ đề Điện KHTN 9
+
+**Người dùng quyết định**
+- Giao AI tự tìm văn bản chương trình và làm giai đoạn 2.
+
+**AI hỗ trợ (Claude)**
+- Tìm và đọc chương trình môn KHTN (Thông tư 32/2018/TT-BGDĐT), chép 11 yêu cầu cần đạt, trang 61–62.
+- Soạn 39 câu, gắn nhãn câu cũ, làm vòng hỏi lại bằng tiếng Việt và trang duyệt.
+
+**Kết quả thử**
+- `npm test`, `tests/e2e-giao-dien.mjs`, `tests/e2e-tai-khoan.mjs`: đạt hết.
+
+**Cần người thật**
+- Giáo viên KHTN đối chiếu 11 yêu cầu với bản chương trình của trường và duyệt câu hỏi.
+- Chưa thử với học sinh, chưa thử trên điện thoại thật, chưa thử trên Cloudflare thật.
+
+## 23/12/2026 — Bản 2.3: nút mở SGK cho mọi bài
+
+**Người dùng quyết định:** gắn nút mở SGK cho tất cả các bài đang có.
+
+**AI hỗ trợ (Claude):** đối chiếu mục lục 5 cuốn sách trên taphuan.nxbgd.vn, lập bảng trang đầu của 105 bài, gắn nút. Phát hiện số trang trong app sai ở Tin học 9 Bài 14–17 và Toán 8; phát hiện mục lục KHTN 9 ghi Bài 39 ở trang 169 trong khi bài bắt đầu ở trang 170.
+
+**Chưa kiểm tra:** chưa mở tận trang từng bài ở những bài mà app và mục lục đã khớp nhau; chưa thử trên điện thoại thật.
+
+## 23/12/2026 — Bản 2.4: đối chiếu nội dung với SGK
+
+**Người dùng quyết định:** sửa luôn Tin học 9 Bài 14–17 và Toán 8.
+
+**AI hỗ trợ (Claude):** đọc SGK, soạn lại bốn bài Tin học, chỉnh Toán 8, vẽ lại năm hình, viết kiểm thử chạy từng khối lệnh Scratch và thay số vào các đáp án Toán 8.
+
+**Cần người thật:** giáo viên Tin học và Toán duyệt; ghép thử hai chương trình trên Scratch thật.
+
+## 24/12/2026 — Bản 2.5: viết lại Tin học 9 Bài 1 đến 13a
+
+**Người dùng quyết định:** đối chiếu tiếp Tin học 9 Bài 1 đến 13a rồi sửa luôn.
+
+**AI hỗ trợ (Claude):** đọc SGK, phát hiện lời văn cũ gần giống nguyên văn SGK, viết lại 13 bài, vẽ sáu hình mới, tra hiệu lực ba văn bản pháp luật, chạy thử mọi công thức trong LibreOffice, viết kiểm thử so các bảng với dữ liệu gốc.
+
+**Cần người thật:** giáo viên Tin học duyệt nội dung, câu tiếng Anh và bảng văn bản pháp luật; làm thử các bước trên Excel của trường.
+
+## 24/12/2026 — Bản 2.6: giao bài, theo dõi tiến độ, chấm kết quả
+
+**Người dùng quyết định:** làm Giai đoạn 3 theo góp ý của chuyên gia, chạy thử bằng dữ liệu mẫu.
+
+**AI hỗ trợ (Claude):** thiết kế bảng dữ liệu, viết phần máy chủ, màn hình giáo viên và học sinh, viết kiểm thử (40 mã mẫu nộp cùng lúc, mất mạng, nộp trùng, hết hạn giữa chừng, quyền truy cập).
+
+**Cần người thật:** duyệt câu hỏi, soạn câu lấy điểm, chạy trên Cloudflare của nhà trường, thử với giáo viên và học sinh.
+
+## 24/12/2026 — Bản 2.7: nhắc nhở và thông báo
+
+**Người dùng quyết định:** làm Giai đoạn 4 theo góp ý của chuyên gia, chạy thử bằng dữ liệu mẫu.
+
+**AI hỗ trợ (Claude):** viết luật nhắc (giờ Việt Nam, một lời mỗi ngày, không nhắc ban đêm, ngừng khi hai bài liền chưa làm), thông báo trong tài khoản, nút xin giúp của học sinh, mẫu lời nhắc song ngữ, kiểm thử.
+
+**Cần người thật:** giáo viên duyệt lời nhắc và câu tiếng Anh; nhà trường duyệt phiếu đồng ý bản mới; kiểm lại thời gian ước tính của mỗi bài.
+
+## 24/12/2026 — Bản 2.8: phân tích năng lực
+
+**Người dùng quyết định:** làm Giai đoạn 5 theo góp ý của chuyên gia, chạy thử bằng dữ liệu mẫu.
+
+**AI hỗ trợ (Claude):** viết hàm tính và lời giải thích cách tính, trang Năng lực, giao lại theo nhóm, hồ sơ in A4, trang "Em đã làm được gì", kiểm thử; đối chiếu lớp mẫu 14 em với bảng tính LibreOffice.
+
+**Cần người thật:** duyệt câu hỏi chủ đề Điện, duyệt tên gọn và câu tiếng Anh của 11 yêu cầu cần đạt, danh sách hiểu sai và hoạt động sửa; xem ngưỡng 80, 50 có hợp với lớp không.
+
+## 25/12/2026 — Thử trên máy chủ thật, bản 2.9
+
+**Cô hướng dẫn thực hiện:** lập tài khoản Cloudflare, dựng bản thử, tạo lớp mẫu 9THU, giao bài, vào vai học sinh trên iPhone, duyệt 7 câu của DIEN-01, tải bản sao lưu.
+
+**Kết quả thử:** vòng giao bài, máy chấm hai điểm, năng lực, giao lại chạy đúng. Tìm được 6 chỗ cần sửa.
+
+**AI hỗ trợ (Claude):** hướng dẫn cài đặt, sửa 6 chỗ thành bản 2.9, kiểm thử.
+
+**Chưa thử:** khôi phục, nhiều em làm cùng lúc, học sinh thật.
+
+## 25/12/2026 — Bản 2.10: rà app theo văn bản của Sở
+
+**Yêu cầu của giáo viên hướng dẫn**
+- Đọc lại thư mục tài liệu của dự án để tiếp tục hoàn thiện sản phẩm cho đúng.
+
+**AI làm (Claude)**
+- Đối chiếu app với Công văn 4255/SGDĐT-GDPT và tài liệu của dự án; thử mở từ tệp khi ngắt mạng, phím E, cỡ chữ, giọng đọc, nghĩa theo môn, bản in.
+- Thêm quy định dùng AI vào từng bài giao; sửa hộp "Cách dùng", bản in, README; thêm đính chính ở đầu tệp này.
+
+**Chưa kiểm tra**
+- Chưa dạy thử với học sinh thật. Chữ của ba mức dùng AI chờ giáo viên duyệt.
+
+## 26/12/2026 — Bản 2.11: để nhóm tự làm tiếp
+
+**Yêu cầu của giáo viên hướng dẫn**
+- Đẩy sản phẩm lên để cô và nhóm tiếp tục hoàn thiện.
+
+**AI làm (Claude)**
+- Sửa lỗi không gom lại được app khi tải kho mới về; viết hướng dẫn cho nhóm.
+
+**Chưa kiểm tra**
+- Chưa thử trên máy Windows của nhóm.
+
+**Bản 2.12, cùng ngày**
+- Chạy `npm test` trên máy Windows của nhóm thì hỏng 7 tệp kiểm thử, do mã AI viết lấy sai đường dẫn. AI đã sửa; thử lại trên Linux với Node 22, Node 26 và kiểu xuống dòng của Windows. Chờ nhóm chạy lại trên Windows.
+
+## 26/12/2026 — Bản 2.13: theo góp ý phản biện
+
+- **Học sinh quyết định:** nhờ AI kiểm tra repo theo 3 yêu cầu của phản biện (giá trị thật và học liệu đúng chương trình; công cụ quản lí cho giáo viên; bảo mật, dữ liệu, đồng bộ), làm phần nào được thì làm, phần nào không làm được thì hướng dẫn.
+- **AI hỗ trợ:** kiểm tra: 103/103 kiểm thử đạt, luồng giao bài 132/132 bước đạt trên máy chủ thử, không thấy khoá bí mật trong repo. Đã làm: bài đo trước – sau ẩn danh chủ đề Điện (`js/bai-do.js`), trang tổng hợp cho giáo viên; nút Nói thử chấm độ chuẩn phát âm trong Luyện nói (`js/speak-check.js`, lấy từ repo chính bản 3.0); cách đọc kiểu Việt tự sinh cho mọi câu; dọn 64 tệp thừa ở thư mục gốc. Tạo sẵn cơ sở dữ liệu D1 `eduverse-trinh-dien` (đã chạy đủ 5 tệp migrations) cho máy chủ trình diễn.
+- **Kết quả thử:** npm test 118/118; e2e bài đo 26/26, phát âm 19/19, giao bài 132/132, tài khoản 69/69, giao diện 7941/7941 (360 px và 1280 px).
+- **Còn phải làm (người thật):** tạo trang Cloudflare Pages nối repo và đặt khoá bí mật; giáo viên duyệt câu hỏi; đo trước – sau với một lớp; chép yêu cầu cần đạt các chủ đề khác. Hướng dẫn: `docs/HUONG_DAN_DAT_YEU_CAU.md`.
+
+## 27/12/2026 — Bản 2.14: mô hình 3D máy phát điện
+
+**Học sinh quyết định**
+- Nhóm gửi tệp yêu cầu "1. MÁY PHÁT ĐIỆN" (khoa học, hình 3D, chuyển động, chữ, luồng bài, lời đọc, kĩ thuật, kiểm tra trước khi giao) và yêu cầu đưa lên GitHub.
+
+**AI hỗ trợ (Claude)**
+- Viết hàm tính thuần `tools/mo-hinh-3d/src/vatly.js` (một góc quay → số đường sức, dòng điện, độ sáng đèn, tần số), cảnh 3D, luồng bài, gom thành một tệp HTML.
+- Thu 37 câu lời đọc bằng Piper; nghe lại từng câu bằng nhận dạng giọng nói, câu nào khớp thấp thì đổi tham số hoặc đổi cách nói rồi thu lại (`am/bao_cao.json`).
+- Phiếu phản biện: `docs/PHAN_BIEN_MO_HINH_MAY_PHAT.md`.
+
+**Kết quả thử**
+- `npm test`: 127/127 đạt (có 9 kiểm thử mới cho mô hình: 4 vị trí, đổi chiều mỗi nửa vòng, khung đứng yên, quá tốc độ, góc âm và góc lớn, tệp dưới 2 MB).
+- Chạy hết bài trong mô hình ở 1280×800, 390×844 và 360×740 (qua máy chủ thử, có CSP riêng): 38/38 kiểm tra đạt mỗi cỡ; ở 4 vị trí, số đường sức, đèn và dòng điện khớp nhau; không cuộn trang trên điện thoại; không lỗi.
+- `tests/e2e-giao-dien.mjs`: 7941/7941 đạt. Thẻ mô hình 3D hiện ở phòng Thí nghiệm và thẻ Thí nghiệm của bài 14.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại và máy tính thật có card đồ hoạ (chỉ thử bằng trình duyệt giả lập đồ hoạ bằng CPU, chạy chậm).
+- Câu "Tua bin và khung dây có chung một trục…" máy nghe ra "nam trầm" (khớp 82%); cần người nghe lại.
+- Chưa có bản in A4 riêng cho mô hình.
+
+## 27/12/2026 — Bản 2.15 (nhánh mo-phong-bai-42): mô hình 3D Bài 42, bản nháp
+
+**Học sinh quyết định**
+- Nhóm gửi tệp "2. Prompt Chuỗi ngọc sự sống cho EduVerse": đưa mô hình vào Bài 42, giữ quy tắc bảo mật, làm trên nhánh riêng, xem trước rồi mới gộp vào main.
+- Tệp `chuoi-ngoc-su-song.html` (bản đã duyệt) và tệp giọng tiếng Việt **không có** trong lần gửi này, nên AI dựng theo phần B của tệp yêu cầu.
+
+**AI hỗ trợ (Claude)**
+- Viết hàm tính thuần `tools/mo-phong-bai-42/src/cuon.js`: một công thức cuộn ba tầng cho cả sợi, nhân đôi, hình chữ X có chỗ thắt tâm động.
+- Dựng cảnh 3D, bốn bước học, phản hồi, nút Cuộn từ đầu dừng được giữa chừng; gom thành trang riêng có tệp mã, thư viện, âm thanh tách rời.
+- Thu 26 câu lời đọc giọng Anh – Anh bằng Piper, sửa phiên âm centromere cho đúng /ˈsen.trə.mɪə/, nghe lại bằng nhận dạng giọng nói.
+- Phiếu phản biện của bản cũ đã thay bằng `docs/PHAN_BIEN_MO_PHONG_8_MAU.md` (2.19).
+
+**Kết quả thử**
+- `npm test`: 137/137 đạt (10 kiểm thử mới: sợi liền, độ dài co, quấn trái 1,7 vòng, hạt không chồng nhau, hai phân tử không lồng nhau, hình chữ X, nhân đôi, giới hạn, gene, trang không có mã viết thẳng).
+- Chạy hết bài qua máy chủ thử có đủ CSP ở 1366×700, 820×1180, 700×640, 390×780, 360×680: 123/123 kiểm tra đạt mỗi cỡ (không cuộn trang, nút ≥ 44 px và không bị che, đáp án sai và đúng, không tự chuyển trang, Cuộn từ đầu dừng sạch, mất mạng vẫn mở, bàn phím, Về bài học, không lỗi bảng điều khiển).
+
+**Chưa làm được / cần người thật**
+- Chưa có giọng tiếng Việt (chờ tệp của nhóm). Chưa thử trên điện thoại, máy tính bảng thật (chỉ thử bằng trình duyệt giả lập đồ hoạ bằng CPU).
+- Giáo viên Sinh học cần duyệt; đến lúc đó trang vẫn ghi "Bản nháp".
+
+## 27/12/2026 — Bản 2.16 (nhánh mo-phong-bai-14): đưa mô hình Bài 14 vào EduVerse đúng quy tắc bảo mật
+
+**Học sinh quyết định**
+- Nhóm gửi tệp "3. Prompt Từ hòn than đến ngọn đèn": trang riêng mo-phong/bai-14, dùng chung với Bài 42, không nới CSP, bỏ giọng máy tiếng Việt, giữ giọng Anh – Anh, xem trước rồi mới gộp.
+- Tệp `tu-hon-than-den-ngon-den.html` (bản đã duyệt) và tệp thu âm tiếng Việt **không có** trong lần gửi này. AI dựng theo phần B, lấy nền từ bản 2.14.
+
+**AI hỗ trợ (Claude)**
+- Tách phần dùng chung (three.js, phản hồi, lời đọc, kiểu dáng) cho Bài 14 và Bài 42; bỏ bản một tệp và ngoại lệ CSP của bản 2.14.
+- Viết lại trình tự học Bài 14 theo B5, B6; thu 23 câu tiếng Anh – Anh (nhận dạng giọng nói nghe đúng 23/23), sửa phiên âm shaft.
+- Lập danh sách 15 câu tiếng Việt cần thu: `docs/DANH_SACH_THU_AM_BAI14.md`.
+
+**Kết quả thử**
+- `npm test`: 137/137 đạt. Gom app (`npm run gom`) và mô hình (`npm run mo-phong`) chạy không lỗi.
+- Bài 14 qua máy chủ thử có đủ CSP ở 1366×700, 820×1180, 700×640, 390×780, 360×680: 167/167 kiểm tra đạt mỗi cỡ (4 vị trí khớp B1, sai và đúng, không cuộn, nút ≥ 44 px không bị che, mất mạng, bàn phím, giảm chuyển động, Về bài học, thẻ đứng ngay trước em-generator, không lỗi bảng điều khiển).
+- Bài 42 sau khi tách phần dùng chung: 123/123 đạt ở cả 5 cỡ. Bộ kiểm thử giao diện app: xem dưới.
+
+**Chưa làm được / cần người thật**
+- Chưa có giọng tiếng Việt (chờ bản thu). Chưa thử trên thiết bị thật.
+
+## 27/12/2026 — Bản 2.17 (nhánh mo-phong-bai-24-26-27): mô phỏng "Nải chuối và lọ giấm"
+
+**Học sinh quyết định**
+- Nhóm gửi tệp "4. Prompt Nải chuối và lọ giấm": nội dung, câu hỏi, đáp án, lời thuyết minh, vị trí đặt thẻ ở ba bài. Tệp HTML mẫu không kèm theo nên trang dựng mới theo mô tả.
+
+**AI hỗ trợ (Claude)**
+- Đọc bản quét SGK trang 111–126, lập bảng câu nào theo SGK, câu nào mở rộng (`docs/PHAN_BIEN_MO_PHONG_BAI24_26_27.md`).
+- Tính hình dạng phân tử bằng RDKit; viết hàm tính, cảnh 3D, hình 2D dự phòng, bài học, kiểm thử.
+- Thu 54 câu bằng giọng máy (Supertonic 3, Kokoro bf_emma), cho máy nhận dạng nghe lại và thu lại các câu đọc lặp hoặc thiếu chữ.
+
+**Kết quả thử**
+- `npm test` 147/147. Đi hết bài ở 1366×700, 820×1180, 700×640, 390×780, 360×680 (186/186 mỗi cỡ), bản có chuyển động, bản 2D, mất mạng, bàn phím, tắt tiếng. Mô hình Bài 14 và Bài 42 chạy như cũ.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật; chưa có người nghe lại giọng đọc; giáo viên Hoá chưa duyệt.
+
+## 27/12/2026 — Bản 2.18 (nhánh mo-phong-mau-cua-co): làm theo mẫu của giáo viên
+
+**Học sinh quyết định**
+- Nhóm gửi video góp ý của giáo viên và ba tệp HTML mẫu; yêu cầu thêm thuyết minh, nút đúng chức năng; chỉ ra lỗi hai nút "Thêm nước", "Thêm oxygen" trong mẫu.
+
+**AI hỗ trợ (Claude)**
+- Nghe lại lời góp ý trong video bằng máy nhận dạng; tái hiện lỗi nút trên tệp gốc (đo tiến trình từng giây) rồi mới sửa.
+- Đưa ba mẫu vào app, thêm bốn mục và thuyết minh cho Bài 42, thu thêm lời đọc, viết kiểm thử `tests/e2e-mo-phong-mau.mjs`.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật; chưa có người nghe lại các câu máy đọc; giáo viên Hoá, Sinh, Vật lí chưa duyệt.
+
+## 27/12/2026 — Bản 2.19 (nhánh mo-phong-11-mau): đủ 11 mô hình theo tệp mẫu của giáo viên
+
+**Người yêu cầu quyết định**
+- Gửi thư mục "VER 2" (11 tệp mẫu, 11 prompt) và video góp ý; giao AI tự xem, tự sửa rồi đưa lên web.
+
+**AI hỗ trợ (Claude)**
+- Thay mô hình Bài 42 tự dựng bằng tệp mẫu; đưa thêm bảy mô hình mới (Bài 17, 18–20, 20, 25, 30, 34, 43); thêm Bài 38 cho "Từ gene đến protein".
+- Sửa nút ở mục Khám phá để mỗi nút chỉ chạy đúng giai đoạn của nó; thu thêm lời đọc cho nút, gợi ý, lí do; thêm hình 2D dự phòng.
+- Lỗi tìm thấy khi thử rồi sửa: Bài 42 đang nhân đôi mà kéo thanh thì hai sợi dừng nửa chừng.
+- Đối chiếu SGK (bản quét) và lập phiếu `docs/PHAN_BIEN_MO_PHONG_8_MAU.md`.
+
+**Kết quả thử**
+- `npm test` đạt hết. Chạy hết bài bằng trình duyệt qua máy chủ thử có đủ CSP ở nhiều cỡ màn hình, gồm 360×680, 390×780, 1366×700.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật; chưa có người nghe lại toàn bộ giọng máy, nhất là các từ mượn như *enzyme, histone, chromatid*.
+- Giáo viên bộ môn chưa duyệt; trang vẫn ghi "Bản nháp".
+
+## 28/12/2026 — Bản 2.20 (nhánh giong-moi-nhiem-vu): giọng đọc mới, nhiệm vụ nhỏ
+
+**Người yêu cầu quyết định**
+- Muốn giọng đọc hấp dẫn hơn; nghe thử bốn giọng và chọn giọng C (nữ trầm, nhẹ nhàng). Giao AI tự cải tiến thí nghiệm.
+
+**AI hỗ trợ (Claude)**
+- Viết lại lời dẫn, thu lại toàn bộ lời tiếng Việt, kiểm tra bằng nhận dạng giọng nói.
+- Thêm ba nhiệm vụ nhỏ ở mục Khám phá của 11 mô hình; làm nhẹ Lò cao và Hợp kim trên điện thoại.
+
+**Kết quả thử**
+- `npm test` 158/158. Chạy hết bài bằng trình duyệt ở 360×680 cho cả 11 mô hình, ở 1366×700 cho phần lớn.
+
+**Chưa làm được / cần người thật**
+- Chưa đo tốc độ trên điện thoại thật. Lời mới cần giáo viên bộ môn đọc lại.
+
+## 28/12/2026 — Giai đoạn 1: giọng đọc kiểu chương trình khoa học (nhánh giong-khoa-hoc-gd1, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Giọng nhanh, trầm ấm, cuốn hút hơn; biến mô hình thành thí nghiệm có đo đạc. Duyệt từng giai đoạn.
+- Chọn giọng A (nam trầm) sau khi nghe bốn mẫu; đồng ý thu cả 11 bài.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Đo bản đang chạy của Bài 14: khoảng 2,4 âm tiết/giây. Làm 4 mẫu nghe thử ở 4,1–4,7 âm tiết/giây.
+- Đưa mã giọng đọc vào repo (`giong.py`, `cach_doc.py`), viết lại `thu_vi.py`, gọn lại `thu_am.py`, sửa lỗi "khí CO" không được đổi cách đọc.
+- Soạn lời dẫn mới cho 11 bài (`docs/LOI_DOC_MOI.md`), thu 444 câu bằng giọng A, nhịp trung bình 5,1 âm tiết/giây. 147 câu cần người thật nghe lại (`docs/CAU_CAN_NGHE_LAI.md`).
+
+**Chưa làm được / cần người thật**
+- AI không nghe được bằng tai: người thật cần chọn giọng và nghe lại. Giáo viên bộ môn cần đọc lại lời mới.
+
+## 28/12/2026 — Bản 2.22: khung môn "Sắp có"
+
+- **Người yêu cầu quyết định**: hiện sẵn khung nhạt cho các môn chưa có bài ở lớp 6, 7, 8.
+- **AI hỗ trợ (Claude)**: sửa `js/giao-dien.js`, `css/giao-dien.css`; không thêm nội dung bài học nào.
+
+## 28/12/2026 — Bản 2.23: bảy mô hình 3D mới (nhánh mo-phong-12-18, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp các mẫu số 12–18 vừa thêm vào thư mục Drive, theo đúng khuôn 11 mô hình trước.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách bảy tệp mẫu thành trang riêng trong `mo-phong/`; gắn thẻ vào Bài 3, 6, 7, 32, 35, 46, 48.
+- Viết lời dẫn và nhiệm vụ cho Bài 7, 32, 35; thu lại lời tiếng Việt của Bài 6, 7, 32, 35.
+- Sửa bố cục trên điện thoại; sửa phép tính năng lượng khi có ma sát; thêm kiểm thử khoa học.
+- Mở bản quét SGK để đối chiếu: `docs/PHAN_BIEN_MO_PHONG_12_18.md`.
+
+**Kết quả thử**
+- `npm test` 179/179; giao diện chung 7941/7941. Chạy hết bài bằng trình duyệt cho cả bảy mô hình ở 360×680, 1280×720 và bản hình 2D 390×780: 0 lỗi. Bài 6, 32, 35, 46 thử thêm có chuyển động ở 700×640; Bài 3 ở 820×1180; Bài 48 ở 1366×700.
+- Lỗi tự tìm ra và đã sửa: nút Tên bộ phận bị nút Về bài học che (Bài 3, 46 trên điện thoại); nút Tên bộ phận không hiện gì khi thanh trượt nằm giữa hai mức (Bài 32).
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — Bản 2.24: bốn mô hình 3D mới (nhánh mo-phong-19-23, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp các tệp mẫu vừa thêm vào thư mục Drive.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách bốn tệp mẫu (số 19, 20, 22, 23) thành trang riêng; gắn thẻ vào Toán 9 Bài 11, 12, KHTN 9 Bài 21, 31, 35 và cuối danh sách bài Toán 9.
+- Nối lời thuyết minh vào các nút ở mục Khám phá; sửa bố cục trên điện thoại; thêm kiểm thử khoa học.
+- Tệp số 21 "Tàu lượn" trong Drive giống hệt mẫu số 15 đã làm nên không làm lại; hai bản "Ruột bút chì" giống hệt nhau.
+- Đối chiếu SGK: `docs/PHAN_BIEN_MO_PHONG_19_23.md`.
+
+**Kết quả thử**
+- `npm test` 191/191; giao diện chung 7941/7941. Chạy hết bài bằng trình duyệt cho cả bốn mô hình ở 360×680, 1280×720, bản hình 2D 390×780 và có chuyển động 700×640: 0 lỗi. Toán 11, 12 thử thêm ở 1366×700; Toán 31, 32 ở 820×1180.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. Chưa có SGK Toán 9 tập hai để đối chiếu Bài 31, 32. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — Bản 2.25: rà mọi nút bấm (nhánh sua-nut-bam, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Nút chưa bấm được phải có dấu ✕, nút bấm được mới có bàn tay; chỗ chọn Học sinh / Giáo viên phải là nút.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Viết công cụ đi hết các trang, kiểm con trỏ, bấm thử từng loại nút, tìm liên kết hỏng; sửa lỗi tìm được.
+
+**Kết quả thử**
+- `npm test` 191/191; giao diện chung 10383/10383 ở 360 và 1280 px (có thêm phép kiểm con trỏ cho từng trang); tài khoản 69/69; giao bài 132/132; phát âm 19/19; bài đo 26/26. Đi 1804 trang theo liên kết: không trang nào hỏng.
+- Chưa thử trên điện thoại thật.
+
+## 29/12/2026 — Bản 2.26: mô hình 3D "Chuyến đi của Giọt" (nhánh mo-phong-24, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp tệp mẫu vừa thêm vào thư mục Drive (số 24).
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách tệp mẫu thành trang riêng `mo-phong/bai-16/`; gắn thẻ vào KHTN 9 Bài 16, trang 76, sau Hình 16.2 và trang Thí nghiệm.
+- Đối chiếu SGK trang 76, 77: `docs/PHAN_BIEN_MO_PHONG_24.md`. Thêm kiểm thử khoa học cho mây, mưa, vị trí của Giọt và lúc tắt Mặt Trời.
+- Sửa bố cục điện thoại; bản hình 2D tối đi khi bấm Tắt Mặt Trời.
+
+**Kết quả thử**
+- `npm test` 194/194; giao diện chung 10383/10383. Chạy hết bài bằng trình duyệt: 0 lỗi ở 360×680, 820×1180, hình 2D 390×780 (bản cuối) và 1280×720, 1366×700, 700×640 có chuyển động (trước lần chỉnh cuối cho điện thoại).
+- Tìm ra và sửa: ở màn 360 px nước ngầm nằm sát mép dưới nên không chạm được, nhiệm vụ 3 bị kẹt.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — Bản 2.27: Tí Hon và chiếc cổng vòm, Chuyện của Bướm Sẫm (nhánh mo-phong-23-28, chưa đẩy lên)
+
+**Người yêu cầu quyết định**
+- Làm tiếp các mẫu chưa làm trong 29 mẫu trên Drive; khoan đưa vào mẫu 17, 25, 26, 27, 29 (giáo viên dặn); cho AI thêm ý sáng tạo phù hợp.
+
+**Việc học sinh làm**
+- (nhóm tự điền)
+
+**AI hỗ trợ (Claude)**
+- Tách hai tệp mẫu thành `mo-phong/toan-18/`, `mo-phong/bai-49/`; gắn thẻ vào Toán 9 Bài 18 trang 8, 9 và KHTN 9 Bài 49 trang 212, 213.
+- Đối chiếu SGK Toán 9 tập hai trang 4 đến 9, KHTN 9 trang 211 đến 213: `docs/PHAN_BIEN_MO_PHONG_23_28.md`.
+- AI nghĩ ra và làm hai trò "Đố em", "Em là chim"; thu năm câu đọc mới bằng Supertonic 3, giọng M2.
+- Rút mô hình Bài 48 khỏi bài học và trang Thí nghiệm.
+
+**Kết quả thử**
+- `npm test` 198/198; giao diện chung 10383/10383. Chạy hết bài bằng trình duyệt, 0 lỗi: Bài 18 ở 360×680, 1280×720, 820×1180, 700×640 có chuyển động, hình 2D 390×780; Bài 49 ở 360×680, 1366×700, 820×1180, hình 2D 390×780.
+- Bài 49 ở 700×640 có chuyển động: 187 mục đạt, 1 mục quá giờ chờ (tự chạy sang mức sau) vì máy thử vẽ bằng phần mềm. Kiểm riêng thì "Xem từ đầu" chạy đủ năm mức và tự dừng.
+- Kiểm thử tìm ra và đã sửa: trên điện thoại nút "Dừng lại" bị ẩn theo nút "Tên bộ phận"; nút "Tên bộ phận" mất sau khi chơi trò nhỏ.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. Cảnh rừng Bài 49 nặng hơn các mô hình khác, cần thử trên máy yếu. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 29/12/2026 — bản 2.28: năm mô hình 25, 26, 27, 29, 30; Bài 48 trở lại (nhánh `mo-phong-25-30`)
+
+**Học sinh / nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: làm tiếp trên Drive và đưa lên web.
+
+**AI hỗ trợ (Claude)**
+- Tách năm tệp mẫu thành `mo-phong/bai-22-23/`, `bai-28/`, `bai-5/`, `bai-51/`, `bai-02/`; gắn 11 thẻ vào đúng trang bài học, thẻ phụ mở thẳng cảnh cần xem.
+- Đối chiếu SGK KHTN 9: `docs/PHAN_BIEN_MO_PHONG_25_30.md`.
+- Chép đoạn vòng sáng gợi ý ở nhiệm vụ 3 cô vừa sửa vào Bài 21, 31, 48; đưa Bài 48 trở lại.
+- AI nghĩ ra và làm trò "Nghe và tìm" (nghe từ tiếng Anh, chạm đúng bộ phận).
+
+**Kết quả thử**
+- `npm test` 216/216; giao diện chung 10383/10383. Năm mô hình chạy hết bài ở 360×680, 1366×700, 820×1180, hình 2D 390×780, kết quả cuối 0 lỗi. Ở 700×640 có chuyển động: bốn mô hình 0 lỗi; Bài 2 đạt 196 mục, 4 mục quá giờ chờ vì máy thử vẽ bằng phần mềm (1,7 khung hình/giây). Kiểm riêng Bài 2 thì nhiệm vụ 1, 2 được tính đúng và "Xem từ đầu" tự sang mức. Bài 21, 31, 48 chạy lại ở 360×680, 0 lỗi.
+- Lỗi tìm ra và đã sửa: Bài 2 không mở được trên máy không có 3D; vùng cầm búa giành mất cú bấm vào nút và thanh trượt; mô hình bị thu quá nhỏ ở mục Khám phá trên điện thoại. Ngày 30/12 sửa thêm: khung nhiệm vụ bị ẩn trên điện thoại (lỗi do AI gây ra khi bỏ dòng tiêu đề).
+- Kiểm thử cho phép hai câu tiếng Anh nguyên văn của cô dài 17 từ (quá mức 15), đang chờ cô quyết định.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+
+## 31/12/2026 — bản 2.28.1, Giai đoạn 1: sửa lỗi và nội dung (nhánh `giai-doan-1`, chờ duyệt)
+
+**Học sinh / nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: bản yêu cầu bốn giai đoạn, không thêm mô hình mới; làm xong Giai đoạn 1 thì dừng để duyệt.
+
+**AI hỗ trợ (Claude)**
+- Soát câu kết của 30 mô hình với câu hỏi dự đoán: viết lại 17, giữ nguyên 13. Sửa cùng lúc cụm từ ghép, gợi ý, câu tiếng Việt, phụ đề, lời đọc. Bảng đối chiếu và câu hỏi cho giáo viên: `docs/PHAN_BIEN_CAU_KET.md`.
+- Sửa chủ đề của Bài 22-23; câu hỏi ở Bài 30, 16; điều kiện a ≠ 0 và đỉnh O (Toán 18); 5,8 m (Toán 11-12); nhãn dừng hình (Bài 14); nhãn "Bản nháp" đè chữ.
+- Thu lại 39 câu bằng giọng máy; danh sách ở `docs/CAU_CAN_NGHE_LAI.md`.
+- 14 mô hình đang làm dở (bản 2.29) được cất ở nhánh `mo-phong-31-40`, không đưa vào bản này.
+
+**Kết quả thử**
+- `npm test` 222/222; giao diện chung 10383/10383.
+- Đi hết 21 mô hình có sửa ở 360×680 và 1280×720, có bàn phím ở nút mở đầu, có tắt tiếng giữa bài: kết quả cuối 0 lỗi. Bài 14 thử thêm ở 700×640 có chuyển động: 0 lỗi.
+- Đo nhãn "Bản nháp" ở cả 30 mô hình tại 1280×720: tìm thêm bốn bài bị đè ngoài Bài 18-20, đã sửa.
+- Lỗi tìm ra và đã sửa: giọng tiếng Anh bỏ mất hẳn từ chưa có phiên âm; hình ở màn hình câu kết Bài 14 ngược với câu.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật. AI không nghe được bằng tai. Giáo viên bộ môn chưa duyệt.
+- Bài 3 trên điện thoại 360 px: nhãn "Mức của đồi đầu tiên" còn chạm nhãn "Bản nháp" ở một mức. Để sang Giai đoạn 2.
+- 9 mô hình không sửa thì không đi lại hết bài lần này.
+
+## 31/12/2026 — chuyển sản phẩm sang repo MinhLinhTinhcode/eduverse-khkt
+
+**Nhóm quyết định:** thay hẳn web eduverse-8qc bằng bản 2.28.1 lấy từ buimai123/eduverse-khkt.
+
+**AI hỗ trợ (Claude):** gộp lịch sử hai repo (không ghi đè lịch sử), giữ `.well-known/assetlinks.json` cho app Android, bỏ nối cơ sở dữ liệu cũ vì cấu trúc khác. Bản 3.0 giữ ở nhánh `phien-ban-3.0`.

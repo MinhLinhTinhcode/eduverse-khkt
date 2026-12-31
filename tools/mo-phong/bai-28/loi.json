@@ -1,0 +1,344 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Giọt Dầu. Mình sống trong chai dầu ăn nhà em."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mình muốn trở thành một bánh xà phòng thơm."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Em có biết làm thế nào để mình biến thành xà phòng không?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Khi đun nóng dầu ăn với dung dịch NaOH, theo em, ta thu được gì?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Mình nhảy vào cốc nước nhé. Em nhìn xem mình ở đâu trong cốc."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Đây là một phân tử chất béo. Em đếm xem có mấy mạch dài màu vàng."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Ta rót dung dịch NaOH vào dầu, rồi vừa đun vừa khuấy. Em nhìn chất lỏng trong cốc."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Giờ ta nhìn vào phân tử chất béo. Mỗi phân tử NaOH tách một mạch dài. Em đếm nhé."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Người ta tách xà phòng ra, thêm hương liệu và chất tạo màu, rồi ép thành bánh."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Chất béo nhẹ hơn nước và không tan trong nước. Đun chất béo với dung dịch kiềm, ta được muối của acid béo và glycerol. Muối này dùng làm xà phòng."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Khi đun nóng chất béo với NaOH, chất béo tách ra thành glycerol và xà phòng."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Thêm NaOH tới khi tách hết ba mạch dài."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo tới lúc bánh xà phòng ra khỏi khuôn."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào phần glycerol."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Chất béo nhẹ hơn nước và không tan trong nước, nên dầu nổi thành lớp ở trên."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Phân tử chất béo gồm một phần glycerol màu xanh lá nối với ba gốc acid béo có mạch carbon dài."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Khi đun nóng và khuấy đều, chất béo phản ứng với NaOH, hỗn hợp trở nên đặc và đục."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Ba phân tử NaOH tách ba mạch dài ra khỏi phần glycerol. Ta được ba phân tử muối và một phân tử glycerol."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Muối của acid béo được dùng làm xà phòng, nên phản ứng này gọi là phản ứng xà phòng hoá."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Từ một giọt dầu ăn thành bánh xà phòng thơm trong nhà em."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Trong nước, dầu không tan và nổi lên trên. Trong xăng, dầu tan hết. Em không tự thử với xăng nhé, vì xăng rất dễ cháy."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Sáp cũng là một loại lipid. Lớp sáp phủ trên mặt lá giúp lá chống nước, nên giọt nước lăn đi mà lá không ướt."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Dầu nhẹ hơn nước nên nổi lên trên."
+ ],
+ [
+  "y01",
+  "mau",
+  "vi",
+  "Dầu và nước tách thành hai lớp rõ rệt."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Ba mạch dài là ba gốc acid béo."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "NaOH là một chất kiềm. Có thể dùng KOH thay cho NaOH."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Mỗi phân tử NaOH tách được một mạch."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Phần màu xanh lá còn lại chính là glycerol."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Vì muối tạo thành được dùng làm xà phòng."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em tìm Giọt Dầu: bạn ấy ở trên mặt nước hay dưới đáy cốc?"
+ ],
+ [
+  "h01",
+  "mau",
+  "vi",
+  "Em nhìn trong cốc: có thấy hai lớp khác màu không?"
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em đếm các mạch dài màu vàng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em đọc nhãn trên chai vừa rót."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em đếm các mạch đã rời khỏi phần màu xanh lá."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn phần màu xanh lá còn lại ở bên trái."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nghĩ xem người ta làm ra bánh gì."
+ ],
+ [
+  "q01",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Dầu ăn có tan trong nước không?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Ngoài xà phòng, ta còn thu được chất gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What do we get when we heat oil with sodium hydroxide?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "When we heat fat with sodium hydroxide, the fat breaks down into glycerol and soap."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a drop of oil."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "I want to become soap."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How can I do that?"
+ ],
+ [
+  "w_oil",
+  "mau",
+  "en",
+  "This is oil."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is water."
+ ],
+ [
+  "w_bea",
+  "mau",
+  "en",
+  "This is a beaker."
+ ],
+ [
+  "w_but",
+  "mau",
+  "en",
+  "This is butter."
+ ],
+ [
+  "w_gly",
+  "mau",
+  "en",
+  "This is glycerol."
+ ],
+ [
+  "w_cha",
+  "mau",
+  "en",
+  "This is a fatty acid chain."
+ ],
+ [
+  "w_sod",
+  "mau",
+  "en",
+  "This is sodium hydroxide."
+ ],
+ [
+  "w_hot",
+  "mau",
+  "en",
+  "This is a hot plate."
+ ],
+ [
+  "w_rod",
+  "mau",
+  "en",
+  "This is a glass rod."
+ ],
+ [
+  "w_mou",
+  "mau",
+  "en",
+  "This is a mould."
+ ],
+ [
+  "w_soa",
+  "mau",
+  "en",
+  "This is soap."
+ ],
+ [
+  "w_wax",
+  "mau",
+  "en",
+  "This is a waxy leaf."
+ ]
+]

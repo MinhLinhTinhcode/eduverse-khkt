@@ -1,0 +1,368 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Lon nước, nón lá, quả cam. Ba đồ vật này giấu ba hình khối!"
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Quay một hình phẳng quanh một cạnh… một hình khối hiện ra!"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Quả cầu này nằm vừa khít trong hình trụ. Nó chiếm bao nhiêu chỗ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Hình trụ cao đúng bằng quả cầu. Theo em, quả cầu chiếm mấy phần thể tích của hình trụ?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Hình chữ nhật quay quanh một cạnh. Quay đủ một vòng, ta được hình trụ!"
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Đổi hình khác, quay tiếp nào! Em nhìn xem cạnh nào quét thành mặt xung quanh."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Còn hình này thì sao? Em xem nó quay thành hình gì."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Cắt dọc theo một đường sinh, rồi trải phẳng ra. Mặt xung quanh sẽ thành hình gì?"
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Hình trụ đang đầy nước. Nhấc quả cầu ra! Em xem nước còn lại bao nhiêu."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Quay hình chữ nhật, tam giác vuông, nửa hình tròn, ta được hình trụ, hình nón, hình cầu."
+ ],
+ [
+  "fin",
+  "[cham]Quả cầu chiếm hai phần ba thể tích của hình trụ.",
+  "vi",
+  "Quả cầu chiếm hai phần ba thể tích của hình trụ."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc hai hình được trải phẳng."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Tăng bán kính, xem thể tích thay đổi thế nào."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào đường sinh của hình nón."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Hình trụ có hai đáy là hai hình tròn bằng nhau. Thể tích bằng diện tích đáy nhân với chiều cao."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Cạnh huyền quét thành mặt xung quanh của hình nón, và được gọi là đường sinh. Thể tích bằng một phần ba diện tích đáy nhân với chiều cao."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Mọi điểm trên mặt cầu đều cách tâm một khoảng bằng bán kính."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Mặt xung quanh của hình trụ trải ra thành hình chữ nhật. Mặt xung quanh của hình nón trải ra thành hình quạt tròn."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Lấy quả cầu ra, nước chỉ còn một phần ba hình trụ. Vậy quả cầu chiếm hai phần ba thể tích hình trụ."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Từ đó, ta dự đoán được công thức tính thể tích hình cầu."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Lon nước có dạng hình trụ. Nón lá có dạng hình nón. Quả cam có dạng hình cầu."
+ ],
+ [
+  "lk",
+  "mau",
+  "vi",
+  "Cắt quả cam bằng một mặt phẳng, mặt cắt luôn là hình tròn. Cắt đúng qua tâm, hình tròn là lớn nhất."
+ ],
+ [
+  "cw",
+  "mau",
+  "vi",
+  "Mở vòi nào! Phần nước còn lại đổ vừa đầy một hình nón cùng đáy, cùng chiều cao."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Quay một vòng, hai cạnh ngang quét thành hai hình tròn."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Tam giác vuông quay quanh một cạnh góc vuông."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Cạnh huyền chính là đường sinh của hình nón."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Nửa hình tròn quay quanh đường kính của nó."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Chiều dài của hình chữ nhật bằng chu vi đáy."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Bán kính của hình quạt bằng độ dài đường sinh."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Mực nước dừng đúng ở vạch một phần ba."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Phần nước bị thiếu chính là chỗ của quả cầu."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn mặt trên và mặt dưới của hình trụ."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn miếng bìa màu vàng: nó có mấy cạnh?"
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em tìm cạnh nghiêng, nằm ở phía ngoài cùng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn miếng bìa màu vàng: cạnh ngoài của nó cong hay thẳng?"
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn tấm màu xanh sau khi trải phẳng."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn tấm màu cam: mép dưới của nó cong hay thẳng?"
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn các vạch chia trên thành hình trụ."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Cả hình trụ là ba phần, nước còn lại một phần."
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Cạnh nào quét thành mặt xung quanh?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Mặt xung quanh của hình nón thành hình gì?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Quả cầu bằng mấy phần hình trụ?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How much of the cylinder does the ball fill?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "The ball fills two thirds of the cylinder."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "What shapes can you see here?"
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Turn it around."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "This is a ball in a cylinder."
+ ],
+ [
+  "w_cyl",
+  "mau",
+  "en",
+  "This is a cylinder."
+ ],
+ [
+  "w_con",
+  "mau",
+  "en",
+  "This is a cone."
+ ],
+ [
+  "w_sph",
+  "mau",
+  "en",
+  "This is a sphere."
+ ],
+ [
+  "w_bas",
+  "mau",
+  "en",
+  "This is the base."
+ ],
+ [
+  "w_rad",
+  "mau",
+  "en",
+  "Radius. This is the radius."
+ ],
+ [
+  "w_hei",
+  "mau",
+  "en",
+  "This is the height."
+ ],
+ [
+  "w_sla",
+  "mau",
+  "en",
+  "This is the slant height."
+ ],
+ [
+  "w_axi",
+  "mau",
+  "en",
+  "This is the axis of rotation."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is water."
+ ],
+ [
+  "w_can",
+  "mau",
+  "en",
+  "This is a can."
+ ],
+ [
+  "w_hat",
+  "mau",
+  "en",
+  "This is a conical hat."
+ ],
+ [
+  "w_ora",
+  "mau",
+  "en",
+  "This is an orange."
+ ]
+]

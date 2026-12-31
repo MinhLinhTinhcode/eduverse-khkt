@@ -1,0 +1,338 @@
+[
+ [
+  "i1",
+  "[nhanh]Đổ xăng, nổ máy, xe lao đi!",
+  "vi",
+  "Đổ xăng, nổ máy, xe lao đi!"
+ ],
+ [
+  "i2",
+  "[thuong]Xăng ấy được làm từ dầu mỏ.",
+  "vi",
+  "Xăng ấy được làm từ dầu mỏ."
+ ],
+ [
+  "i3",
+  "[thuong]Còn dầu mỏ… đang nằm sâu dưới đáy biển.",
+  "vi",
+  "Còn dầu mỏ… đang nằm sâu dưới đáy biển."
+ ],
+ [
+  "pred",
+  "[thuong]Dưới giàn khoan này có dầu. | [cham]Dầu nằm ở đâu?",
+  "vi",
+  "Dưới giàn khoan này có dầu. Dầu nằm ở đâu?"
+ ],
+ [
+  "o0",
+  "[nhanh]Cắt khối đất đá ra xem! | [thuong]Phần màu đen là đá chứa dầu. | [cham]Dầu nằm trong những khe rất nhỏ của đá, không phải một hồ dầu.",
+  "vi",
+  "Cắt khối đất đá ra xem! Phần màu đen là đá chứa dầu. Dầu nằm trong những khe rất nhỏ của đá, không phải một hồ dầu."
+ ],
+ [
+  "o1",
+  "[thuong]Lại gần hơn. Mỏ dầu có mấy lớp? | Lớp nào ở trên, lớp nào ở dưới?",
+  "vi",
+  "Lại gần hơn. Mỏ dầu có mấy lớp? Lớp nào ở trên, lớp nào ở dưới?"
+ ],
+ [
+  "o2",
+  "[nhanh]Mũi khoan đi xuống! | [thuong]Nó sẽ dừng ở lớp nào?",
+  "vi",
+  "Mũi khoan đi xuống! Nó sẽ dừng ở lớp nào?"
+ ],
+ [
+  "o3",
+  "[nhanh]Dầu lên rồi! | [thuong]Em nhìn trong ống dẫn, rồi nhìn con tàu.",
+  "vi",
+  "Dầu lên rồi! Em nhìn trong ống dẫn, rồi nhìn con tàu."
+ ],
+ [
+  "o4",
+  "[thuong]Dầu thô đã tới nhà máy lọc dầu. | Mỗi tầng của tháp cho ta sản phẩm gì?",
+  "vi",
+  "Dầu thô đã tới nhà máy lọc dầu. Mỗi tầng của tháp cho ta sản phẩm gì?"
+ ],
+ [
+  "sum",
+  "[cham]Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm.",
+  "vi",
+  "Mỏ dầu thường có ba lớp: khí ở trên, dầu lỏng ở giữa, nước mặn ở dưới. Dầu thô được chưng cất thành nhiều sản phẩm."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "[cham]Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác.",
+  "vi",
+  "Dầu mỏ nằm sâu trong lòng đất. Người ta khoan để thu dầu và khí. Nhà máy lọc dầu chưng cất dầu thô thành xăng và nhiều sản phẩm khác."
+ ],
+ [
+  "g0",
+  "[cham]Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hydrocarbon.",
+  "vi",
+  "Dầu mỏ là nhiên liệu hoá thạch, có trong lòng đất. Thành phần chính của dầu mỏ là các hydrocarbon."
+ ],
+ [
+  "g1",
+  "[cham]Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí methane. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn.",
+  "vi",
+  "Mỏ dầu thường có ba lớp. Trên cùng là khí mỏ dầu, chứa chủ yếu khí methane. Ở giữa là dầu lỏng có hoà tan khí. Dưới đáy là nước mặn."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Để khai thác, người ta khoan qua các lớp đất đá, xuống tới lớp dầu."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Dầu và khí theo ống đi lên. Sau khi loại bỏ tạp chất, ta thu được dầu thô. Dầu thô được đưa tới nhà máy lọc dầu bằng tàu chở dầu hoặc ống dẫn."
+ ],
+ [
+  "g4",
+  "[ratcham]Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu diesel và nhựa đường.",
+  "vi",
+  "Tại nhà máy, dầu thô được chưng cất thành nhiều sản phẩm, như khí hoá lỏng, xăng, dầu hoả, dầu diesel và nhựa đường."
+ ],
+ [
+  "g5",
+  "",
+  "vi",
+  "Dầu mỏ có hạn. Các em nhớ dùng nhiên liệu tiết kiệm và an toàn nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Where is the oil?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Oil lies deep under the ground. We drill down to reach it. A refinery heats crude oil to make petrol and other fuels."
+ ],
+ [
+  "w_car",
+  "mau",
+  "en",
+  "This is a car."
+ ],
+ [
+  "w_ref",
+  "mau",
+  "en",
+  "This is an oil refinery."
+ ],
+ [
+  "w_plat",
+  "mau",
+  "en",
+  "This is an oil platform."
+ ],
+ [
+  "w_rig",
+  "mau",
+  "en",
+  "This is an oil platform."
+ ],
+ [
+  "w_gas",
+  "mau",
+  "en",
+  "This is gas."
+ ],
+ [
+  "w_oil",
+  "mau",
+  "en",
+  "This is crude oil."
+ ],
+ [
+  "w_salt",
+  "mau",
+  "en",
+  "This is salt water."
+ ],
+ [
+  "w_cap",
+  "mau",
+  "en",
+  "This is cap rock."
+ ],
+ [
+  "w_bit",
+  "mau",
+  "en",
+  "This is the drill bit."
+ ],
+ [
+  "w_ship",
+  "mau",
+  "en",
+  "This is an oil tanker."
+ ],
+ [
+  "w_tow",
+  "mau",
+  "en",
+  "This is a distillation tower."
+ ],
+ [
+  "w_pet",
+  "mau",
+  "en",
+  "This is petrol."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Dầu mỏ có trong lòng đất, ở đây là dưới đáy biển."
+ ],
+ [
+  "y10",
+  "[cham]Khí mỏ dầu, ở trên cùng, chủ yếu là methane.",
+  "vi",
+  "Khí mỏ dầu ở trên cùng, chủ yếu là methane."
+ ],
+ [
+  "y11",
+  "[cham]Khí ở trên, dầu ở giữa, nước mặn ở dưới.",
+  "vi",
+  "Khí ở trên, dầu ở giữa, nước mặn ở dưới."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Khoan qua các lớp đất đá để tới lớp dầu."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Dầu và khí được thu cùng lúc."
+ ],
+ [
+  "y31",
+  "",
+  "vi",
+  "Có thể chở bằng tàu hoặc bằng ống dẫn."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Xăng là nhiên liệu cho động cơ đốt trong."
+ ],
+ [
+  "y41",
+  "",
+  "vi",
+  "Nhựa đường dùng làm mặt đường, giấy dầu lợp mái."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em nhìn xuống dưới đáy biển, tìm phần màu đen."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em đọc nhãn, từ trên xuống dưới."
+ ],
+ [
+  "h11",
+  "",
+  "vi",
+  "Em đọc nhãn, từ trên xuống dưới."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em nhìn đầu mũi khoan đang ở phần màu gì."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em nhìn các hạt màu đen, màu vàng trong ống."
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Em nhìn trên mặt biển, bên phải giàn khoan."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em tìm nhãn Xăng, xem vật bên cạnh."
+ ],
+ [
+  "h41",
+  "",
+  "vi",
+  "Em tìm nhãn Nhựa đường ở tầng dưới cùng."
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Lớp dầu nằm ở đâu?"
+ ],
+ [
+  "q31",
+  "",
+  "vi",
+  "Câu tiếp theo. Dầu thô được chở bằng gì?"
+ ],
+ [
+  "q41",
+  "",
+  "vi",
+  "Câu tiếp theo. Nhựa đường dùng để làm gì?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Đây là toàn cảnh, từ giàn khoan xuống tới mỏ dầu."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Chạm vào lớp nằm trên cùng của mỏ dầu."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc mũi khoan chạm lớp dầu."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Tìm con tàu chở dầu."
+ ]
+]

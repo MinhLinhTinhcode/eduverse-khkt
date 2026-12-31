@@ -1,8 +1,7 @@
+# Trang https://eduverse-8qc.pages.dev (Cloudflare tự triển khai khi nhánh main thay đổi).
+# Cố ý KHÔNG nối cơ sở dữ liệu: bản này học không cần tài khoản đám mây, tiến độ lưu trên máy của em.
+# Cơ sở dữ liệu eduverse-db của bản 3.0 vẫn còn nguyên trên Cloudflare; không nối vào đây vì cấu trúc khác.
+# Muốn mở tài khoản cho nhà trường: làm theo docs/HUONG_DAN_MAY_CHU.md.
 name = "eduverse"
 compatibility_date = "2024-11-01"
 pages_build_output_dir = "."
-
-[[d1_databases]]
-binding = "DB"
-database_name = "eduverse-db"
-database_id = "4f4313f1-0b6a-42bd-a067-083e64a2c26b"

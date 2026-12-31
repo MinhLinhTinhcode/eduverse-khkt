@@ -278,7 +278,7 @@
       s += b.o === 1 ? ln(0, 0) : b.o === 2 ? ln(nx, ny) + ln(-nx, -ny) : ln(0, 0) + ln(nx * 1.6, ny * 1.6) + ln(-nx * 1.6, -ny * 1.6);
     });
     const hl = opt.hl ? new Set(opt.hl) : null; if (hl) { s += '</g><g fill="#93c5fd" fill-opacity=".55" stroke="#2563eb" stroke-width="1.5">'; g.atoms.forEach((a, i) => { if (hl.has(i)) s += '<circle cx="' + X(P[i]).toFixed(1) + '" cy="' + Y(P[i]).toFixed(1) + '" r="15"/>'; }); }
-    s += '</g><g font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="currentColor">';
+    s += '</g><g font-family="Nunito,Segoe UI,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="currentColor">';
     g.atoms.forEach((a, i) => { s += '<text x="' + X(P[i]).toFixed(1) + '" y="' + (Y(P[i]) + 6).toFixed(1) + '"' + (a.el === 'H' ? ' font-weight="500"' : '') + '>' + a.el + '</text>'; });
     return s + '</g></svg>';
   }

@@ -38,7 +38,7 @@
   function render(H) {
     const u = window.Auth && window.Auth.user && window.Auth.user(), C = window.Coins, P = window.Practice;
     const shell = (inner) => { H.app.innerHTML = H.nav(null) + '<main id="main" class="shop prf"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Tài khoản</span></nav></header>' + inner + '</main>'; window.scrollTo(0, 0); };
-    if (!u) { shell('<h1 class="lessons__title"><span class="vi">Tài khoản</span></h1><p class="shp__note">Bạn chưa đăng nhập.</p><p><button type="button" class="btn btn--primary" data-auth-open="login">Đăng nhập hoặc tạo tài khoản</button></p>'); return; }
+    if (!u) { shell('<h1 class="lessons__title"><span class="vi">Tài khoản</span></h1><p class="shp__note">Bạn chưa đăng nhập.</p><p><button type="button" class="btn btn--primary" data-auth-open="login">Đăng nhập</button></p>'); return; }
     const s = P ? P.summary() : { xp: 0, level: 1, streak: 0 }, prog = rd('sgk.prog', {}), bd = C ? C.breakdown() : { streak: 0, nBadges: 0, nDays: 0 };
     const best = prog.best || {}, lessons = Object.keys(best).filter((k) => best[k] && best[k]['cuoi-tiet']).length;
     const tries = Object.keys(best).reduce((a, k) => a + Object.keys(best[k] || {}).length, 0);
@@ -79,13 +79,13 @@
     const bx = window.BadgeUI ? window.BadgeUI.mount(document.querySelector('[data-bx]'), { items: bItems, pinsBox: document.querySelector('[data-bx-pins]') }) : null;
     const CL = (window.CBadges && window.CBadges.list) || [];
     const cItems = (codes) => CL.map((b) => ({ id: b[0], ico: b[1], vi: b[2], need: b[3], on: codes.indexOf(b[0]) >= 0 }));
-    if (bx && window.CBadges && window.Cloud && window.Cloud.enabled && window.Cloud.enabled()) {
+    if (bx && window.CBadges && window.Cloud.enabled()) {
       window.Cloud.call('GET', '/badges').then((r) => {
         if (!r || !r.ok) return;
         bx.set(bItems.concat(cItems(r.badges.map((b) => b.code))));
         const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Thách đấu: thắng ' + r.pvp.wins + ' / ' + r.pvp.played + ' trận.';
       });
-    } else { const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = 'Bật ☁ để nhận thêm huy hiệu từ cuộc thi, thách đấu và nhóm học.'; }
+    } else { const n = document.querySelector('[data-cb-note]'); if (n) n.textContent = ''; }
   }
   window.Profile = { render: render };
 })();

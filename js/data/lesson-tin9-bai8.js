@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   const D = (window.TEXTBOOK = window.TEXTBOOK || {});
+  const { p, h2, h3, goals, act, tip, ask, ul, ol, tb, sheet, fig, code, head, ex, q, quiz, sum, voc, bai } = window.SOAN;
   D.lessons = D.lessons || {};
   D.glossary = D.glossary || {};
   const g = (word, ipa, pos, vi, ctx, en, viEx) => ({ word, ipa, pos, vi, ctx, ex: { en, vi: viEx } });
@@ -38,121 +39,48 @@
       'ENIAC belongs to the first generation of computers.', 'ENIAC thuộc thế hệ máy tính đầu tiên.')
   });
 
-  D.lessons['tin9-bai8'] = {
-    gradeId: 9, number: '8', book: 'Tin học 9',
-    title: { vi: 'Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tác', en: 'Practice: Using visual tools to present information in exchange and collaboration' },
-    topic: { number: '4', vi: 'Ứng dụng tin học', en: 'Applied informatics' },
-    spreadLabels: ['Nhiệm vụ 1: sơ đồ tư duy có đính kèm', 'Nhiệm vụ 2, 3: bài trình chiếu', 'Tự kiểm tra'],
-    pages: [
-      { number: 30, blocks: [
-        { t: 'banner' },
-        { t: 'goals', lead: { vi: 'Sau bài học này em sẽ:', en: 'After this lesson you will:' }, items: [
-          { vi: 'Sử dụng được hình ảnh, biểu đồ, video một cách hợp lí.', en: 'Be able to use pictures, {charts|chart} and videos sensibly.' },
-          { vi: 'Tạo được sơ đồ tư duy có đính kèm văn bản, hình ảnh, video và trang tính.', en: 'Make a {mind map|mind-map} with attached text, pictures, videos and spreadsheets.' },
-          { vi: 'Tạo được bài trình chiếu có sử dụng hình ảnh, biểu đồ và video hợp lí.', en: 'Make a {presentation} that uses pictures, charts and videos sensibly.' }
-        ] },
-        { t: 'p', badge: 'fire', vi: 'Trong Bài 7 em đã biết cách sử dụng sơ đồ tư duy và bài trình chiếu trong trao đổi và hợp tác. Em cũng biết cách sử dụng hình ảnh, biểu đồ và video hợp lí để trình bày thông tin. Bài học này hướng dẫn em tạo sơ đồ tư duy có dữ liệu đính kèm và bài trình chiếu sử dụng hình ảnh, biểu đồ, video hợp lí đồng thời hướng dẫn em thực hành sử dụng bài trình chiếu và sơ đồ tư duy trong trao đổi, hợp tác.', en: 'In Lesson 7 you learned to use mind maps and presentations to exchange information and collaborate, and to use pictures, charts and videos sensibly. This lesson shows you how to make a mind map with attached data and a presentation with sensible pictures, charts and videos, and how to practise using them for exchange and collaboration.' },
-        { t: 'h2', n: '1', vi: 'Nhiệm vụ 1: Sử dụng phần mềm tạo sơ đồ tư duy có đính kèm dữ liệu', en: 'Task 1: Using software to make a mind map with attached data' },
-        { t: 'h3', vi: 'Yêu cầu', en: 'Requirements' },
-        { t: 'p', plain: true, vi: 'Sử dụng phần mềm tạo sơ đồ tư duy như minh hoạ trong Hình 7.1 với dữ liệu đính kèm đã chuẩn bị hoặc được cung cấp, ví dụ:', en: 'Use mind-map software to make the map in Figure 7.1 with attached data that you have prepared or been given, for example:' },
-        { t: 'list', items: [
-          { vi: 'Tệp bảng tính có tên là KinhPhi.xlsx để tính toán chi phí triển lãm (Hình 8.1).', en: 'A {spreadsheet} file named KinhPhi.xlsx to calculate the cost of the exhibition (Figure 8.1).' },
-          { vi: 'Tệp hình ảnh có tên là Pascaline.png, minh hoạ cho máy tính cơ học Pascaline.', en: 'A picture file named Pascaline.png illustrating the Pascaline mechanical calculator.' },
-          { vi: 'Tệp văn bản có tên là CharlesBabbage.docx chứa tiểu sử nhà khoa học Charles Babbage.', en: 'A text file named CharlesBabbage.docx with the biography of the scientist Charles Babbage.' },
-          { vi: 'Đường liên kết đến video về nhà khoa học Charles Babbage trên Internet.', en: 'A {hyperlink} to a video about Charles Babbage on the {internet}.' }
-        ] },
-        { t: 'fig', art: 'sheet81', no: '8.1', vi: 'Bảng tính chi phí cho phần nội dung Lược sử công cụ tính toán', en: 'The cost spreadsheet for “History of Computing Tools”' },
-        { t: 'h3', vi: 'Hướng dẫn', en: 'Guide' },
-        { t: 'h3', vi: 'a) Tạo sơ đồ tư duy', en: 'a) Make the mind map' },
-        { t: 'list', items: [
-          { vi: 'Khởi động phần mềm tạo sơ đồ tư duy MindMaple Lite.', en: 'Start the mind-map software MindMaple Lite.' },
-          { vi: 'Tạo một sơ đồ tư duy mới với chủ đề chính và các chủ đề nhánh như Hình 7.1.', en: 'Create a new mind map with the main {topic} and sub-topics as in Figure 7.1.' },
-          { vi: 'Lưu tệp với tên LuocSu.emm.', en: 'Save the file with the {file name|file-name} LuocSu.emm.' }
-        ] },
-        { t: 'h3', vi: 'b) Đính kèm tệp', en: 'b) Attach files' },
-        { t: 'list', items: [
-          { vi: 'Chọn nhánh của sơ đồ tư duy cần đính kèm tệp.', en: 'Select the node of the mind map to which you want to {attach|attach} a file.' },
-          { vi: 'Chọn **Insert/Attachment/Attachment** như minh hoạ trong Hình 8.2.', en: 'Choose **Insert/Attachment/Attachment** as shown in Figure 8.2.' }
-        ] }
-      ] },
-
-      { number: 31, blocks: [
-        { t: 'fig', art: 'ribbon82', no: '8.2', vi: 'Đính kèm tệp vào sơ đồ tư duy', en: 'Attaching a file to the mind map', wide: true },
-        { t: 'fig', art: 'open83', no: '8.3', vi: 'Chọn tệp từ thư mục lưu trữ để chèn vào sơ đồ tư duy', en: 'Choosing a file from the folder to insert into the mind map', wide: true },
-        { t: 'list', items: [
-          { vi: 'Khi hộp thoại mở tệp xuất hiện, chọn tệp cần chèn như minh hoạ ở Hình 8.3. Nháy chuột chọn **Open**. Biểu tượng tệp đính kèm xuất hiện ở nhánh của sơ đồ (Hình 7.1).', en: 'When the file-open {dialog box|dialog} appears, choose the file to insert as in Figure 8.3 and click **Open**. The attachment icon appears on the node of the map (Figure 7.1).' },
-          { vi: 'Thực hiện tương tự để hoàn thành việc đính kèm các tệp văn bản, hình ảnh, bảng tính vào sơ đồ tư duy.', en: 'Do the same to attach the text, picture and spreadsheet files to the mind map.' }
-        ] },
-        { t: 'h3', vi: 'c) Đính kèm đường liên kết', en: 'c) Attach a hyperlink' },
-        { t: 'list', items: [
-          { vi: 'Chọn nhánh của sơ đồ tư duy cần đính kèm đường liên kết.', en: 'Select the node that needs the {hyperlink}.' },
-          { vi: 'Chọn **Insert/Hyperlink**. Khi hộp thoại **Hyperlink** xuất hiện, sao chép đường liên kết đến video vào ô **Link to:** (Hình 8.4).', en: 'Choose **Insert/Hyperlink**. When the **Hyperlink** dialog box appears, copy the link to the video into the **Link to:** box (Figure 8.4).' }
-        ] },
-        { t: 'fig', art: 'link84', no: '8.4', vi: 'Chèn đường liên kết đến video trên Internet', en: 'Inserting a link to a video on the Internet', wide: true },
-        { t: 'list', items: [{ vi: 'Chọn **OK** để hoàn thành việc chèn đường liên kết.', en: 'Click **OK** to finish {inserting|insert-video} the link.' }] }
-      ] },
-
-      { number: 32, blocks: [
-        { t: 'h2', n: '2', vi: 'Nhiệm vụ 2: Trình bày sơ đồ tư duy', en: 'Task 2: Presenting the mind map' },
-        { t: 'h3', vi: 'Yêu cầu', en: 'Requirements' },
-        { t: 'p', plain: true, vi: 'Trình bày sơ đồ tư duy trước nhóm để các thành viên trao đổi, bổ sung nội dung cho sơ đồ tư duy.', en: 'Present the mind map to the group so that members can discuss and add content to it.' },
-        { t: 'h3', vi: 'Hướng dẫn', en: 'Guide' },
-        { t: 'list', items: [
-          { vi: 'Lựa chọn một trong các cách sử dụng sơ đồ tư duy để trình bày thông tin (mà em đã học ở Bài 7). Chọn một thành viên đóng vai trò trưởng nhóm trình bày nội dung chuẩn bị về *Lược sử công cụ tính toán*.', en: 'Choose one of the ways of using a mind map to present information (learned in Lesson 7). Choose a member as group leader to present the prepared content on the *History of Computing Tools*.' },
-          { vi: 'Trao đổi, thảo luận để bổ sung thêm nội dung cần chuẩn bị.', en: 'Discuss to add more content that needs preparing.' },
-          { vi: 'Phân công công việc để các thành viên của nhóm tiếp tục hoàn thành những nội dung cần chuẩn bị.', en: 'Share out the work so members can continue finishing the content to be prepared.' }
-        ] },
-        { t: 'h2', n: '3', vi: 'Nhiệm vụ 3: Tạo bài trình chiếu có sử dụng hình ảnh, sơ đồ, video hợp lí', en: 'Task 3: Making a presentation with sensible pictures, diagrams and videos' },
-        { t: 'h3', vi: 'Yêu cầu', en: 'Requirements' },
-        { t: 'p', plain: true, vi: 'Tạo bài trình chiếu chủ đề *Lược sử công cụ tính toán* có sử dụng hình ảnh, sơ đồ, video hợp lí.', en: 'Make a presentation on *History of Computing Tools* that uses pictures, diagrams and videos sensibly.' },
-        { t: 'h3', vi: 'Hướng dẫn', en: 'Guide' },
-        { t: 'list', items: [
-          { vi: 'Khởi động phần mềm trình chiếu.', en: 'Start the presentation software.' },
-          { vi: 'Tạo trang tiêu đề, nhập tiêu đề *Lược sử công cụ tính toán*.', en: 'Create a title {slide}, and type the title *History of Computing Tools*.' },
-          { vi: 'Tạo trang dàn ý. Nhập nội dung theo mẫu ở Hình 8.5.', en: 'Create an {outline slide|outline}. Enter the content as in Figure 8.5.' },
-          { vi: 'Sử dụng mẫu có sẵn (tìm trên Internet hoặc giáo viên cung cấp) để tạo sơ đồ dòng thời gian về *Lược sử công cụ tính toán* tương tự Hình 8.6.', en: 'Use a ready-made template (found on the Internet or given by the teacher) to make a {timeline} of the *History of Computing Tools* like Figure 8.6.' }
-        ] },
-        { t: 'fig', art: 'outline85', no: '8.5', vi: 'Nội dung trang dàn ý', en: 'The content of the outline slide' }
-      ] },
-
-      { number: 33, blocks: [
-        { t: 'fig', art: 'timeline86', no: '8.6', vi: 'Sơ đồ dòng thời gian Lược sử công cụ tính toán', en: 'Timeline of the history of computing tools', wide: true },
-        { t: 'list', items: [
-          { vi: 'Tạo thêm trang chiếu để trình bày nội dung về Blaise Pascal và máy tính cơ học đầu tiên. Chèn hình ảnh minh hoạ máy tính Pascaline vào trang chiếu.', en: 'Add a slide on Blaise Pascal and the first mechanical calculator. Insert a picture of the Pascaline into the slide.' },
-          { vi: 'Tạo thêm trang chiếu để trình bày nội dung về Charles Babbage và máy tính đa năng. Nháy chuột chọn **Insert**, chọn **Video/Insert Video from This Device** để chèn thêm video minh hoạ đã chuẩn bị vào trang chiếu.', en: 'Add a slide on Charles Babbage and the general-purpose machine. Click **Insert**, then **Video/Insert Video from This Device** to insert the prepared video into the slide.' },
-          { vi: 'Lưu bài trình chiếu với tên là LuocSuMayTinh.', en: 'Save the presentation with the name LuocSuMayTinh.' }
-        ] },
-        { t: 'head', kind: 'practice', vi: 'Luyện tập', en: 'Practice' },
-        { t: 'ask', style: 'alpha', lead: { vi: 'Em thực hiện các yêu cầu sau với bài trình chiếu LuocSuMayTinh:', en: 'Do the following with the presentation LuocSuMayTinh:' }, items: [
-          { vi: 'Lựa chọn một trong các cách sử dụng bài trình chiếu trình bày thông tin ở Bài 7 để một thành viên đóng vai trò trưởng nhóm trình bày trước tập thể.', en: 'Choose one of the ways of using a presentation from Lesson 7 so that a member acting as group leader presents to everyone.' },
-          { vi: 'Các thành viên trao đổi, thảo luận để rà soát nội dung bài trình chiếu theo các yêu cầu được nêu trong Nhiệm vụ 3.', en: 'Members discuss and review the content of the presentation against the requirements of Task 3.' },
-          { vi: 'Chỉnh sửa bài trình chiếu theo kết quả thảo luận ở Câu b.', en: 'Edit the presentation according to the result of the discussion in part b.' }
-        ] },
-        { t: 'head', kind: 'apply', vi: 'Vận dụng', en: 'Apply' },
-        { t: 'p', plain: true, vi: 'Em hãy sử dụng phần mềm để bổ sung vào bài trình chiếu LuocSuMayTinh nội dung về đặc điểm của máy tính từng thế hệ. Yêu cầu: Sử dụng công cụ trực quan một cách hợp lí. Sau đó hãy phân công một bạn trong nhóm chia sẻ bài trình chiếu với các bạn khác để cùng hoàn chỉnh sản phẩm cho **Triển lãm tin học**.', en: 'Use software to add to LuocSuMayTinh the characteristics of each {generation|generation} of computers. Requirement: use visual tools sensibly. Then assign a group member to share the presentation with the others to finish the product together for the **Informatics Exhibition**.' }
-      ] },
-
-      { number: 34, blocks: [
-        { t: 'head', kind: 'extra', vi: 'Mở rộng: tự kiểm tra', en: 'Extension: self-check' },
-        { t: 'quiz', title: { vi: 'Luyện tập', en: 'Practice' }, items: [
-          { id: 'q1', vi: 'Để đính kèm tệp vào một nhánh của sơ đồ tư duy, em chọn lệnh nào?', en: 'Which command attaches a file to a node of the mind map?',
-            options: [{ vi: 'Insert/Attachment/Attachment', en: 'Insert/Attachment/Attachment' }, { vi: 'File/Print', en: 'File/Print' }, { vi: 'View/Zoom', en: 'View/Zoom' }, { vi: 'Review/Spelling', en: 'Review/Spelling' }],
-            answer: 0, whyVi: 'Theo Hình 8.2, lệnh đính kèm nằm ở thẻ Insert.', whyEn: 'In Figure 8.2 the attach command is on the Insert tab.' },
-          { id: 'q2', vi: 'Muốn gắn đường liên kết video vào nhánh, em chọn lệnh nào?', en: 'Which command adds a video link to a node?',
-            options: [{ vi: 'Insert/Hyperlink', en: 'Insert/Hyperlink' }, { vi: 'Home/Bold', en: 'Home/Bold' }, { vi: 'Tools/Options', en: 'Tools/Options' }, { vi: 'File/Exit', en: 'File/Exit' }],
-            answer: 0, whyVi: 'Dán đường liên kết vào ô Link to của hộp thoại Hyperlink.', whyEn: 'Paste the link into the Link to box of the Hyperlink dialog box.' },
-          { id: 'q3', vi: 'Để chèn video có sẵn trong máy vào trang chiếu, em dùng lệnh nào?', en: 'To insert a video stored on the computer into a slide, use:',
-            options: [{ vi: 'Insert/Video/Insert Video from This Device', en: 'Insert/Video/Insert Video from This Device' }, { vi: 'Design/Themes', en: 'Design/Themes' }, { vi: 'View/Ruler', en: 'View/Ruler' }, { vi: 'File/Close', en: 'File/Close' }],
-            answer: 0, whyVi: 'Đây là lệnh được nêu trong Nhiệm vụ 3.', whyEn: 'This is the command given in Task 3.' }
-        ] },
-        { t: 'summary', title: { vi: 'Tóm tắt bài học', en: 'Lesson summary' }, items: [
-          { vi: 'Sơ đồ tư duy có thể đính kèm tệp (Insert/Attachment) và đường liên kết (Insert/Hyperlink).', en: 'A mind map can carry attached files (Insert/Attachment) and hyperlinks (Insert/Hyperlink).' },
-          { vi: 'Bài trình chiếu gồm trang tiêu đề, trang dàn ý, sơ đồ dòng thời gian, hình ảnh và video.', en: 'A presentation has a title slide, an outline slide, a timeline, pictures and videos.' },
-          { vi: 'Trình bày, thảo luận, phân công và chỉnh sửa cùng nhóm để hoàn thiện sản phẩm.', en: 'Present, discuss, share out work and edit together to finish the product.' }
-        ] },
-        { t: 'vocab', title: { vi: 'Từ vựng trong bài', en: 'Words from this lesson' }, hint: 'Bấm vào từ để xem ví dụ, bấm loa để nghe.',
-          keys: ['hyperlink', 'topic', 'slide', 'insert-video', 'file-name', 'outline', 'dialog', 'generation', 'attach', 'timeline', 'mind-map', 'presentation'] }
-      ] }
+  D.lessons['tin9-bai8'] = bai('8', 'Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tác || Practice: Using visual tools to share information and work together', { number: '4', vi: 'Ứng dụng tin học', en: 'Applied informatics' }, ['Nhiệm vụ 1: sơ đồ có đính kèm', 'Nhiệm vụ 2, 3: trình bày, trình chiếu', 'Tự kiểm tra'], {
+    30: [
+      goals('Dùng hình ảnh, biểu đồ, video một cách hợp lí. || Use pictures, charts and videos well.', 'Tạo được sơ đồ tư duy có đính kèm văn bản, ảnh, video, trang tính. || Make a {mind map|mind-map} with attached texts, pictures, videos and spreadsheets.', 'Tạo được bài trình chiếu có hình ảnh, biểu đồ, video hợp lí. || Make a {presentation|presentation} with suitable pictures, charts and videos.'),
+      p('Bài trước, nhóm Hà đã có ý tưởng cho dự án **Nước sạch quê em**. Hôm nay em làm sản phẩm thật. Em có thể dùng dự án của nhóm em. || In the last lesson, Ha’s group planned **Clean Water in Our Village**. Today you make the real thing. You may use your own project.', 'fire'),
+      h2(1, 'Nhiệm vụ 1. Sơ đồ tư duy có đính kèm || Task 1. A mind map with attachments'),
+      p('**Yêu cầu.** Vẽ sơ đồ trên máy và đính kèm ít nhất ba loại tệp. || **Task.** Draw the map on a computer and attach at least three kinds of files.'),
+      h3('Chuẩn bị || Get ready'),
+      p('Tạo một thư mục NuocSach và để mọi tệp vào đó. Đặt tên tệp rõ ràng, không dấu: || Make a folder NuocSach and put all files in it. Use clear {file names|file-name} without accents:'),
+      tb(['Tệp || File', 'Nội dung || Content'], ['gieng.jpg', 'Ảnh giếng nước do nhóm chụp || Your own photo of a well'], ['phongvan.docx', 'Câu trả lời phỏng vấn || Interview answers'], ['chiphi.xlsx', 'Chi phí làm bình lọc || Cost of the filter'])
+    ],
+    31: [
+      h3('Bảng chi phí trong chiphi.xlsx (đồng) || The cost table in chiphi.xlsx (dong)'),
+      sheet('ABCD', 1, ['Vật liệu || Material', 'Số lượng || Number', 'Đơn giá || Price', 'Tiền || Cost'], ['Chai nhựa 5 lít || 5-litre bottle', '2', '5000', '10000'], ['Than hoạt tính (gói) || Charcoal (pack)', '1', '35000', '35000'], ['Cát, sỏi (túi) || Sand, gravel (bag)', '2', '10000', '20000'], ['Tổng || Total', '', '', '65000']),
+      p('Công thức ở D2 là =B2*C2, sao chép xuống D4; ở D5 là =SUM(D2:D4). || The formula in D2 is =B2*C2, copied down to D4. In D5 it is =SUM(D2:D4).'),
+      h3('Các bước || Steps'),
+      ol('Mở phần mềm sơ đồ tư duy trường em đang dùng. Tạo chủ đề chính “Nước sạch quê em” và bốn nhánh. || Open your school’s mind-map software. Make the main {topic|topic} “Clean Water” and four branches.', 'Chọn một nhánh, tìm lệnh đính kèm tệp (thường là hình chiếc kẹp giấy, trong thẻ Insert), rồi chọn tệp. || Select a branch. Find the attach command (often a paper clip in the Insert tab). Choose the file.', 'Với video trên mạng: chép địa chỉ, chọn nhánh, dùng lệnh chèn liên kết (Hyperlink), dán vào rồi bấm OK. || For an online video: copy its address, select a branch, use the {Hyperlink|hyperlink} command, paste and press OK.', 'Bấm thử từng biểu tượng xem tệp có mở được không. Lưu lại. || Click every icon to check that the file opens. Save.'),
+      tip('Khi gửi sơ đồ cho bạn, nhớ gửi cả tệp đính kèm hoặc đặt tất cả vào thư mục dùng chung. Nếu không, bạn bấm vào sẽ không mở được. || When you send the map, send the attached files too, or use a shared folder. Otherwise they will not open.')
+    ],
+    32: [
+      h2(2, 'Nhiệm vụ 2. Trình bày sơ đồ trước nhóm || Task 2. Present the map to your group'),
+      p('**Yêu cầu.** Một bạn trình bày, cả nhóm góp ý và chia việc. || **Task.** One student presents; the group gives ideas and shares the jobs.'),
+      tb(['Vai || Role', 'Việc || Job', 'Câu mẫu || Sample sentence'], ['Người trình bày || Presenter', 'Đi từng nhánh, mở tệp đính kèm || Go through each branch, open the files', 'Nhánh này nói về… || This branch is about…'], ['Người hỏi || Questioner', 'Hỏi chỗ chưa rõ || Ask about unclear points', 'Bạn lấy số liệu này ở đâu? || Where did you get this data?'], ['Thư kí || Secretary', 'Ghi góp ý, ai làm gì, bao giờ xong || Write ideas, who does what, by when', 'Mai làm phần này trước thứ Sáu. || Mai does this part before Friday.']),
+      h2(3, 'Nhiệm vụ 3. Bài trình chiếu || Task 3. The presentation'),
+      p('**Yêu cầu.** Làm bài trình chiếu 5 trang có đủ ảnh, biểu đồ hoặc dòng thời gian, và video ngắn. || **Task.** Make five {slides|slide} with a picture, a chart or timeline, and a short video.'),
+      tb(['Trang || Slide', 'Nội dung || Content', 'Hình thức || Form'], ['1', 'Tên dự án, tên nhóm || Project and group name', 'Một ảnh lớn || One big picture'], ['2', 'Dàn ý || {Outline|outline}', 'Danh sách 3 ý || A list of 3 points'], ['3', 'Các mốc làm việc || Project dates', 'Dòng thời gian || Timeline'], ['4', 'Kết quả đo || Test results', 'Biểu đồ cột || Column chart'], ['5', 'Cách lọc nước || How to filter water', 'Video dưới 1 phút || A video under 1 minute'])
+    ],
+    33: [
+      fig('line8', '8.1', 'Dòng thời gian dự án của nhóm Hà || The timeline of the group’s project'),
+      h3('Chèn video có sẵn trong máy || Insert a video from your computer'),
+      p('Trong PowerPoint: chọn thẻ **Insert**, chọn **Video**, chọn **This Device**, rồi chọn tệp. Tên lệnh có thể khác một chút tuỳ phiên bản. || In PowerPoint: choose **Insert**, **Video**, **This Device**, then the file ({insert a video|insert-video}). Names may differ a little by version.'),
+      tip('Ảnh và video tự chụp, tự quay là tốt nhất. Nếu lấy của người khác thì xin phép và ghi nguồn. || Your own photos and videos are best. If they belong to others, ask and name the source.'),
+      head('practice', 'Luyện tập || Practice'),
+      ex('practice', 1, 'Trình bày thử trước nhóm bạn. Nhóm bạn chấm theo bốn câu hỏi, mỗi câu trả lời “rồi” hoặc “chưa”: || Present to another group. They answer four questions with “yes” or “not yet”:'),
+      ol('Ngồi cuối lớp có đọc được chữ không? || Can people at the back read the text?', 'Mỗi trang có một ý chính không? || Is there one main idea on each slide?', 'Ảnh, biểu đồ có giúp hiểu nhanh hơn không? || Do the pictures and charts help?', 'Có ghi nguồn không? || Are the sources named?'),
+      ex('apply', 1, 'Sửa sản phẩm theo góp ý. Chia sẻ bản cuối cho cả lớp bằng một trong bốn cách đã học ở Bài 7. || Improve your work using the comments. Share the final version in one of the four ways from Lesson 7.')
+    ],
+    34: [
+      quiz(q('q1', 'Muốn người xem bấm vào một nhánh để mở video trên mạng, em dùng: || To let viewers open an online video from a branch, you use:', ['Chèn liên kết (Hyperlink) || Insert a hyperlink', 'Đổi màu chữ || Change text colour', 'In sơ đồ || Print the map', 'Xoá nhánh || Delete the branch'], 0, 'Liên kết mở thẳng trang có video. || The link opens the page with the video.'),
+        q('q2', 'Em gửi sơ đồ cho bạn nhưng bạn không mở được ảnh đính kèm. Lí do hay gặp là: || Your friend gets the map but cannot open the attached photo. A common reason is:', ['Chưa gửi kèm tệp ảnh || You did not send the photo file', 'Sơ đồ quá đẹp || The map is too pretty', 'Bạn ngồi xa || Your friend sits far away', 'Ảnh có màu || The photo has colours'], 0, 'Sơ đồ có thể chỉ giữ đường dẫn tới tệp trên máy em. || The map may only keep the path to a file on your computer.'),
+        q('q3', '2 chai giá 5 000 đồng, 1 gói than 35 000 đồng, 2 túi cát 10 000 đồng. Tổng là: || Two bottles at 5 000 dong, one pack at 35 000 and two bags at 10 000. The total is:', ['50 000 đồng || 50 000 dong', '65 000 đồng || 65 000 dong', '55 000 đồng || 55 000 dong', '80 000 đồng || 80 000 dong'], 1, '10 000 + 35 000 + 20 000 = 65 000. || 10 000 + 35 000 + 20 000 = 65 000.')),
+      sum('Để mọi tệp trong một thư mục, đặt tên rõ ràng, rồi mới đính kèm. || Put all files in one folder with clear names, then attach them.', 'Trình bày, nghe góp ý, chia việc, sửa lại. || Present, listen, share the jobs, improve.', 'Mỗi trang chiếu một ý; chọn ảnh, biểu đồ, video đúng việc. || One idea per slide; choose the right picture, chart or video.'),
+      voc('hyperlink topic slide insert-video file-name outline attach timeline mind-map presentation')
     ]
-  };
+  });
 })();

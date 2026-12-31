@@ -1,0 +1,38 @@
+{
+ "em1": {
+  "doc": "Bây giờ em là chú chim đói bụng. Bắt nhanh bốn con bướm em thấy trước tiên nhé!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bây giờ em là chú chim đỏi bụng bắt nhanh bốn con bướm em thấy trước tiên nhá",
+  "khop": 0.98,
+  "nhip": 4.4,
+  "can_nguoi_nghe": false
+ },
+ "em2": {
+  "doc": "Con nào dễ thấy thì dễ bị bắt. Chọn lọc tự nhiên bắt đầu như vậy đó.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "con nào dễ thấy thì dễ bị bắt chọn lọc tự nhiên bắt đầu như vậy đó",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "em3": {
+  "doc": "Em thử thêm vài lần nữa, rồi so sánh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em thử thêm vài lần nữa rồi so sánh nhá",
+  "khop": 0.97,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "[cham]Bướm sẫm khó bị thấy hơn trên thân cây sẫm. Nhiều con sống sót và sinh con, nên bướm sẫm trở nên phổ biến.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bướm sẫm khó bị thấy hơn trên thân cây sẫm nhiều con sống sót và sinh con nên bướm sẫm trở nên phổ biến",
+  "khop": 1.0,
+  "nhip": 3.5,
+  "can_nguoi_nghe": false
+ }
+}

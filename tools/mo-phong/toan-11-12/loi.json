@@ -1,0 +1,362 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Toà lâu đài cao sừng sững! Làm sao biết nó cao bao nhiêu?"
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Trèo lên tận đỉnh để thả dây ư? Nguy hiểm lắm!"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Chỉ cần chiếc giác kế này, và một chút toán học!"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Không trèo lên, muốn biết lâu đài cao bao nhiêu thì cần đo những gì?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Khởi động bên bờ sông nhé! Ba địa điểm tạo thành một tam giác. Em nhìn xem góc nào là góc vuông."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Đoạn trên bờ thì đo bằng thước dây, góc thì đo bằng giác kế. Vậy khoảng cách qua sông tính thế nào?"
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Tới lâu đài rồi! Đặt giác kế ở điểm M, ngắm lên đỉnh. Em tìm xem đoạn nào không đo trực tiếp được."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Lùi ra xa hai mươi mét, tới điểm N, rồi ngắm lại. Em nhìn góc ngắm thay đổi thế nào."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đủ số đo rồi, ta tính thôi! Em nhìn hai phần của chiều cao lâu đài."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Đo khoảng cách. Đo góc bằng giác kế. Dùng tang để tính độ dài cần tìm."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Đo khoảng cách và góc, rồi dùng tang để tính chiều cao. Không cần trèo!"
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc bạn học sinh ngắm đỉnh lâu đài từ điểm N."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Tăng đoạn MN, xem chiều cao tính được có thay đổi không."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào chiếc giác kế."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Tam giác này vuông ở đỉnh B. Với góc C, AB là cạnh đối, còn BC là cạnh kề."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Khoảng cách qua sông bằng bảy mươi nhân tang năm mươi lăm độ, được khoảng một trăm mét."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Chân đỉnh tháp nằm bên trong lâu đài, nên không đo tới đó được. Một góc ở điểm M là chưa đủ."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Càng lùi ra xa, góc ngắm lên đỉnh càng nhỏ. Bây giờ ta có hai góc và đoạn MN."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Phần phía trên giác kế cao khoảng hai mươi mốt phẩy hai mươi tư mét. Cộng thêm một phẩy sáu mét của giác kế, lâu đài cao khoảng hai mươi hai phẩy tám mươi tư mét."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Nhờ tam giác vuông, ta đo được cả những nơi không tới được."
+ ],
+ [
+  "ob",
+  "",
+  "vi",
+  "Tia nắng, toà tháp và cái bóng tạo thành một tam giác vuông. Bóng dài tám phẩy sáu mét, góc ba mươi tư độ, nên tháp cao khoảng năm phẩy tám mét. Làm tròn đến mét, ta được sáu mét."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Thang dài ba mét. Muốn góc với mặt đất là sáu mươi lăm độ, chân thang phải cách tường khoảng một phẩy hai mươi bảy mét."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Đường vuông góc với bờ sông tạo ra góc vuông tại B."
+ ],
+ [
+  "y01",
+  "mau",
+  "vi",
+  "AB nằm đối diện với góc C."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Tang bằng cạnh đối chia cho cạnh kề."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Cạnh đối bằng cạnh kề nhân với tang góc đối."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Có hào nước và tường thành chắn, không kéo thước tới đó được."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Càng đứng xa, góc ngắm càng nhỏ."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Góc được đo từ ngang tầm giác kế, nên phải cộng thêm phần bên dưới."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Hai mươi mốt phẩy hai mươi tư cộng một phẩy sáu."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em tìm ô vuông nhỏ màu đỏ đánh dấu góc vuông."
+ ],
+ [
+  "h01",
+  "mau",
+  "vi",
+  "Em nhìn cạnh AB. Cạnh này nằm sát góc C hay nằm đối diện?"
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Tỉ số nào dùng cạnh đối và cạnh kề?"
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Tang bằng cạnh đối chia cạnh kề, em hãy suy ra cạnh đối."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn vòng nước quanh lâu đài."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em so hai góc ngắm ở điểm M và điểm N."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn đoạn màu cam ở sát mặt đất."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nhớ cộng cả đoạn màu cam."
+ ],
+ [
+  "q01",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Với góc C, AB là cạnh gì?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. AB được tính thế nào?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Lâu đài cao khoảng bao nhiêu mét?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How can we find the height without climbing?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Measure a distance and an angle. Then use tangent to find the height. No climbing needed!"
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "How tall is it?"
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Don't climb the tower!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Use an angle."
+ ],
+ [
+  "w_the",
+  "mau",
+  "en",
+  "This is a theodolite."
+ ],
+ [
+  "w_ang",
+  "mau",
+  "en",
+  "This is an angle."
+ ],
+ [
+  "w_hei",
+  "mau",
+  "en",
+  "This is the height."
+ ],
+ [
+  "w_rig",
+  "mau",
+  "en",
+  "This is a right angle."
+ ],
+ [
+  "w_opp",
+  "mau",
+  "en",
+  "This is the opposite side."
+ ],
+ [
+  "w_adj",
+  "mau",
+  "en",
+  "This is the adjacent side."
+ ],
+ [
+  "w_hyp",
+  "mau",
+  "en",
+  "This is the hypotenuse."
+ ],
+ [
+  "w_cas",
+  "mau",
+  "en",
+  "This is a castle."
+ ],
+ [
+  "w_riv",
+  "mau",
+  "en",
+  "This is a river."
+ ],
+ [
+  "w_sha",
+  "mau",
+  "en",
+  "This is a shadow."
+ ],
+ [
+  "w_lad",
+  "mau",
+  "en",
+  "This is a ladder."
+ ],
+ [
+  "w_tap",
+  "mau",
+  "en",
+  "This is a tape measure."
+ ]
+]

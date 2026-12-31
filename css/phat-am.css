@@ -1,0 +1,55 @@
+/* ==========================================================================
+   MICRO CHẤM ĐỘ CHUẨN PHÁT ÂM (js/speak-check.js), lấy từ repo MinhLinhTinhcode/eduverse-khkt bản 3.0.
+   ≥ 80% xanh lá · 60–79% vàng · < 60% đỏ. Nhận dạng trên máy khi trình duyệt hỗ trợ.
+   ========================================================================== */
+.sc-words { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.6; }
+.sc-w { padding: 0 4px; border-radius: 6px; }
+.sc-w.is-ok { background: var(--green-l); color: #0f6b3c; }
+.sc-w.is-near { background: var(--sun-l); color: #7a5600; }
+.sc-w.is-miss { background: var(--red-l); color: #a3171c; text-decoration: underline wavy; }
+.sc-v { margin: 4px 0 0; font-size: 1.05rem; }
+.sc-v b { font-size: 1.3rem; }
+.sc-heard { margin: 2px 0 0; color: var(--muted); }
+.sc-live { margin: 0; font-weight: 800; color: #c4373c; }
+.sc-consent { padding: 10px 12px; border: 1px solid #e1a800; border-radius: 12px; background: var(--sun-l); }
+.sc-consent p { margin: 0 0 6px; }
+.sc-meter { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 6px 0 2px; }
+.sc-meter span { display: block; height: 100%; border-radius: inherit; background: currentColor; }
+.sc-meter.is-green, .sc-v.is-green, .sc-key .is-green { color: #13803f; }
+.sc-meter.is-yellow, .sc-v.is-yellow, .sc-key .is-yellow { color: #8a6100; }
+.sc-meter.is-red, .sc-v.is-red, .sc-key .is-red { color: #b4232a; }
+.sc-meter.is-yellow span { background: #f0b400; }
+.sc-v strong { padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.sc-key { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 4px 0 0; font-size: .85rem; }
+.sc-key span::before { content: "●"; margin-right: 4px; }
+.sc-fix { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sc-pw { min-height: 44px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; cursor: pointer; }
+.sc-vn { margin: 2px 0 6px; font-size: 1.05rem; }
+.vn-read { font-family: inherit; font-style: normal; font-size: .9em; color: var(--pen); }
+.vrow__vi .vn-read { display: block; }
+.ilab-word p.vn-read { margin: 0; }
+.sc-vn b { color: var(--pen); letter-spacing: .02em; }
+.sc-vn small { color: var(--muted); }
+.sc-rec { display: grid; gap: 6px; }
+.sc-time { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sc-time span { display: block; height: 100%; background: #c4373c; transition: width .25s linear; }
+.sc-now { margin: 0; min-height: 1.4em; font-style: italic; color: var(--muted); }
+.sc-rec .btn { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .sc-time span { transition: none; } }
+.nz__sc { width: min(100%, 720px); margin-top: 10px; text-align: left; }
+html[data-theme="dark"] .sc-w.is-ok { color: #c4eed8; }
+html[data-theme="dark"] .sc-w.is-near { color: #eee1c4; }
+html[data-theme="dark"] .sc-w.is-miss { color: #e7abad; }
+html[data-theme="dark"] .sc-live { color: #e4a0a3; }
+html[data-theme="dark"] .ed-err li { color: #e7abad; }
+html[data-theme="dark"] .sc-meter.is-green { color: #baebce; }
+html[data-theme="dark"] .sc-v.is-green { color: #baebce; }
+html[data-theme="dark"] .sc-key .is-green { color: #baebce; }
+html[data-theme="dark"] .sc-meter.is-yellow { color: #ecdebe; }
+html[data-theme="dark"] .sc-v.is-yellow { color: #ecdebe; }
+html[data-theme="dark"] .sc-key .is-yellow { color: #ecdebe; }
+html[data-theme="dark"] .sc-meter.is-red { color: #e57b80; }
+html[data-theme="dark"] .sc-v.is-red { color: #e57b80; }
+html[data-theme="dark"] .sc-key .is-red { color: #e57b80; }
+.sc-okline { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: .92rem; }
+.sc-okline input { width: 22px; height: 22px; flex: none; }

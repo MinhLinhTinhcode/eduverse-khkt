@@ -1,44 +1,3 @@
-/* Trang bài học đi kèm SGK (Bài 11 mẫu) — học từ bản remix buimai123/eduverse-khkt (phiên bản 2.0).
-   Gồm các lớp gd- dùng chung (thanh đầu bài, nút, danh sách) và ks-/kd- của trang bài, chế độ dạy. */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.gd-ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.gd-en { display: block; color: var(--muted); font-size: .9em; font-weight: 400; line-height: 1.35; }
-:where(.gd-top, .gd-page, .gd-tabs, .gd-lbar, .gd-read, .gd-inner) :where(a, button, summary, input, select):focus-visible { outline: 3px solid var(--sun-b); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
-.gd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--sea-d); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.gd-btn:hover { border-color: var(--sea); }
-.gd-btn--sea { border-color: var(--sea); background: var(--sea); color: #fff; }
-.gd-btn--sea:hover { background: var(--sea-d); }
-.gd-btn--sun { border: 0; background: var(--sun-b); color: #12304a; font-size: 1.1rem; padding: 10px 28px; }
-.gd-btn--sun:hover { background: #ffd560; }
-.gd-btn:disabled { opacity: .45; cursor: default; }
-.gd-btn svg { width: 20px; height: 20px; }
-.gd-bar { display: block; height: 8px; border-radius: 4px; background: rgba(18, 48, 74, .12); overflow: hidden; }
-.gd-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c, var(--sea)); }
-.gd-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.gd-seg button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; }
-.gd-seg button[aria-checked="true"] { border-color: var(--sea); background: var(--soft); color: var(--sea-d); }
-.gd-back .gd-ic, .gd-lbar__b .gd-ic { transform: rotate(180deg); }
-.gd-list { margin-top: 12px !important; border: 1.5px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
-.gd-list > li + li { border-top: 1px solid var(--line); }
-.gd-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 60px; padding: 8px 20px; color: var(--ink); text-decoration: none; }
-a.gd-row { flex-wrap: nowrap; } a.gd-row:hover { background: var(--foam); }
-.gd-row b { display: block; font-weight: 600; } .gd-row small { color: var(--muted); font-size: .92rem; } .gd-row__p { flex: 1; } .gd-row__p .gd-bar { margin-top: 6px; }
-.gd-lbar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--line); }
-.gd-lbar__in { display: flex; align-items: center; gap: 12px; max-width: 920px; min-height: 60px; margin: 0 auto; padding: 6px 16px 0; }
-.gd-lbar__b { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 12px; color: var(--ink); } .gd-lbar__b:hover { background: var(--foam); }
-.gd-lbar__t { flex: 1; min-width: 0; margin: 0; line-height: 1.25; }
-.gd-lbar__t small { display: block; color: var(--muted); font-size: .88rem; }
-.gd-lbar__t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.02rem; font-weight: 700; }
-.gd-ltabs { display: flex; max-width: 920px; margin: 0 auto; padding: 0 16px; }
-.gd-ltabs a { display: flex; align-items: center; min-height: 46px; padding: 0 18px; border-bottom: 4px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
-.gd-ltabs a[aria-current] { border-color: var(--sea); color: var(--sea-d); }
-.gd-inner, .gd-inner.practice { max-width: 920px; margin: 0 auto; padding: 24px 16px 72px; }
-@media (max-width: 720px) {
-  .gd-lbar__in { flex-wrap: wrap; gap: 0 6px; padding: 4px 8px 0; } .gd-lbar__t { flex: 1 1 60%; } .gd-lbar__t b { -webkit-line-clamp: 1; }
-  .gd-ltabs { padding: 0 8px; } .gd-ltabs a { flex: 1 1 auto; justify-content: center; padding: 0 4px; font-size: .95rem; white-space: nowrap; }
-}
-@media print { .gd-lbar { display: none !important; } }
-
 /* Trang bài học đi kèm sách (ks-) và chế độ dạy trên lớp (kd-). Dùng biến màu của giao-dien.css. */
 .ks { max-width: 760px !important; font-size: 1.05rem; line-height: 1.5; }
 .ks h2 { margin: 32px 0 12px; font-size: 1.35rem; line-height: 1.3; font-weight: 700; } .ks h3 { margin: 0 0 8px; font-size: 1.2rem; }
@@ -153,12 +112,9 @@ html[data-theme="dark"] .ks-buoc .ks-pa .is-dung, html[data-theme="dark"] .ks-pa
 .kd-man h1[lang], .kd-mau, .kd-doc span[lang], .kd-tu b { color: var(--anh); } .kd-man .kd-vi { color: var(--ink-2); font-weight: 400; } .kd-tu b { font-size: 2.35em; font-weight: 800; } .kd-tu .ipa { color: var(--xam); font-size: .85em; } .kd-man .kd-tu .kd-vi { color: var(--ink); font-size: 1.3em; font-weight: 600; } .kd-doc strong { color: var(--ink); font-weight: 800; } .kd-doc span[lang] { font-size: 1.45em; font-weight: 700; } .kd-bia .kd-en { color: var(--anh); } .kd-hoi .ks-pa b { font-size: 1.15em; } .kd-hoi .ks-pa small { font-size: .85em; } .kd-ct { font-size: .95em; }
 @media (max-width: 600px) { .ks-tu > div > p:first-child b { font-size: 1.6rem; } .ks-doc .ks-en--to { font-size: 1.25rem; } .kd-tu b { font-size: 1.6em; } .ks-chon .ks-nghe { flex: 1 1 100%; } }
 .ks-tu .ipa { display: block; margin: 2px 0; } .ks .gd-row > small { flex: none; white-space: nowrap; }
-/* Chế độ dạy trên lớp: toàn màn hình, ẩn thanh điều hướng của app */
-body.is-day #dsb, body.is-day #tabbar, body.is-day .cloudbtn, body.is-day .gask { display: none !important; }
-body.is-day, body.has-dsb.is-day { padding-left: 0 !important; padding-bottom: 0 !important; }
-/* Chế độ tối: chữ xanh đậm trên nền tối không đọc được → đổi sang xanh sáng */
-html[data-theme="dark"] .gd-ltabs a[aria-current] { color: #7cc8f7; border-color: #7cc8f7; }
-html[data-theme="dark"] :is(.ks, .ks-note, .ks-phu, .gd-page) a:not([class]), html[data-theme="dark"] .ks-phu a, html[data-theme="dark"] .ks-note a { color: #7cc8f7; }
-html[data-theme="dark"] .ks-viet button[aria-pressed="true"] { background: #2f86bd; color: #fff; }
-html[data-theme="dark"] .ks-muc a.is-sel, html[data-theme="dark"] .ks-muc a.is-sel :is(b, small) { color: #e8f4fc; }
-html[data-theme="dark"] .ks-muc a, html[data-theme="dark"] .ks-muc a :is(b, small) { color: #e8f4fc; }
+
+/* Luyện tập hỏi Anh trước, hỏi lại bằng tiếng Việt (2.2) */
+.ks-hoi .ks-hoi__en { display: block; color: var(--anh); } .ks-goi { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; color: var(--ink-2); font-size: 1.05rem; } .ks-goi b { color: var(--anh); }
+.ks-xin { margin: 14px 0; } .ks-on { margin: 10px 0 0; } .ks-pd .ks-nut { margin: 12px 0 0; }
+.ks-nut { display: flex; flex-wrap: wrap; gap: 10px; } .ks-kq .ks-nut { margin-top: 16px; } .ks-viec { margin: 20px 0; } .ks-viec h3 { margin: 0 0 10px; font-size: 1.25rem; } .ks-viec ul { margin: 0 0 12px; padding: 0; list-style: none; } .ks-viec li { padding: 12px 0; border-bottom: 1px solid var(--line); } .ks-viec li b { color: var(--anh); font-size: 1.1rem; } .ks-viec li span { display: block; }
+.ks-pd + .ks-hoi { margin-top: 20px; } .ks .ks-kq h2 { margin-top: 0; padding-top: 0; } .ks-on button, .ks-viec li button { margin: 6px 6px 0 0; vertical-align: middle; }

@@ -33,29 +33,10 @@
       if (window.Fx && on) { try { window.Fx.floatAt && window.Fx.floatAt(s, '⭐ Đã lưu'); } catch (x) { /* bỏ qua */ } }
       return;
     }
-    const a = e.target.closest && e.target.closest('[data-ai-word]');
-    if (a) ask(a);
   });
-  function ask(btn) {
-    const key = btn.getAttribute('data-ai-word'), g = GLOSS[key], box = btn.parentNode.querySelector('.vpop__aibox'); if (!g || !box) return;
-    box.hidden = false;
-    const cache = (() => { try { return window.sessionStorage.getItem('ai.' + key); } catch (e) { return null; } })();
-    const show = (t, err) => { box.className = 'vpop__aibox' + (err ? ' is-err' : ''); box.textContent = t; window.dispatchEvent(new Event('resize')); };
-    if (cache) { show(cache); return; }
-    const u = window.Auth && window.Auth.user && window.Auth.user();
-    if (!u) { show('Hãy đăng nhập để hỏi trợ lý AI.', true); return; }
-    if (!window.Cloud || !window.Cloud.call) { show('Cần kết nối mạng để hỏi trợ lý.', true); return; }
-    btn.disabled = true; show('Đang hỏi trợ lý…');
-    window.Cloud.call('POST', '/ai/explain', { word: plain(g.word), vi: g.vi, ctx: g.ctx ? String(g.ctx.body || g.ctx) : '' }).then((r) => {
-      btn.disabled = false;
-      if (r && r.ok && r.text) { try { window.sessionStorage.setItem('ai.' + key, r.text); } catch (x) { /* bỏ qua */ } show(r.text); }
-      else if (r && r.off) show('Trợ lý AI chưa được bật. Thầy cô cần đặt khoá Gemini miễn phí ở Cloudflare.', true);
-      else show((r && r.error) || 'Chưa hỏi được, thử lại sau.', true);
-    }).catch(() => { btn.disabled = false; show('Không kết nối được trợ lý.', true); });
-  }
   /* HTML thêm vào hộp giải nghĩa (app.js gọi) */
   function starBtn(key) { const on = has(key); return '<button type="button" class="say say--lg vpop__star' + (on ? ' is-on' : '') + '" data-save-word="' + esc(key) + '" aria-pressed="' + on + '" title="' + (on ? 'Đã lưu vào Sổ từ' : 'Lưu vào Sổ từ') + '" aria-label="Lưu từ vào Sổ từ">⭐</button>'; }
-  function aiBlock(key) { return '<div class="vpop__ai"><button type="button" class="vpop__aibtn" data-ai-word="' + esc(key) + '">💬 Giải thích thêm</button><div class="vpop__aibox" hidden></div></div>'; }
+  function aiBlock() { return ''; }      // trợ lý AI đã gỡ: không gửi dữ liệu học sinh ra ngoài
 
   /* ---------- Trang Sổ từ ---------- */
   function entries() {

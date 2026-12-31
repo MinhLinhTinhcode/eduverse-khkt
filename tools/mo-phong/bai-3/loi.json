@@ -1,0 +1,356 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Dây kéo đưa đoàn tàu lên cao dần. Sắp tới đỉnh rồi!"
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Từ đây, đoàn tàu không có động cơ. Chỉ có độ cao."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Vậy mà nó lao đi, nhanh như một chiếc ô tô trên cao tốc!"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Không có động cơ, đoàn tàu vẫn leo được đồi tiếp theo. Theo em, nó leo được cao nhất tới đâu?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đoàn tàu ở đỉnh cao nhất, và gần như đứng yên. Em nhìn thanh năng lượng nhé."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Lao xuống nào! Em xem phần màu xanh và phần màu cam thay đổi ra sao."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Đây là điểm thấp nhất, cũng là lúc đoàn tàu chạy nhanh nhất!"
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Giờ đoàn tàu leo lên đồi thứ hai, và chậm dần. Em nhìn độ dài của cả thanh năng lượng."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Qua vòng lộn, rồi vào ga! Phanh ép vào tàu, và nóng lên."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Cơ năng của một vật bằng tổng động năng và thế năng của nó. Động năng và thế năng có thể chuyển hoá qua lại lẫn nhau."
+ ],
+ [
+  "fin",
+  "[cham]Tàu không thể leo cao hơn ngọn đồi đầu tiên. Tàu không có động cơ, nên cơ năng không tăng thêm.",
+  "vi",
+  "Tàu không thể leo cao hơn ngọn đồi đầu tiên. Tàu không có động cơ, nên cơ năng không tăng thêm."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tàu tới chỗ có động năng lớn nhất."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo tàu lên đỉnh đồi thứ hai."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Bật ma sát, rồi xem tàu chạy hết đường."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Ở đỉnh cao nhất, đoàn tàu gần như đứng yên. Thế năng lớn nhất, còn động năng gần bằng không."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Đoàn tàu lao xuống: độ cao giảm, tốc độ tăng. Thế năng chuyển hoá thành động năng."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Ở điểm thấp nhất, tốc độ lớn nhất, nên động năng lớn nhất."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Đoàn tàu leo lên: động năng lại chuyển hoá thành thế năng. Nếu bỏ qua ma sát, cơ năng được bảo toàn. Vì vậy, đồi sau không thể cao hơn đồi đầu."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Khi phanh, ma sát biến cơ năng thành nhiệt năng. Cơ năng giảm dần, và đoàn tàu dừng lại."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Cơ năng giảm, nhưng năng lượng không mất đi. Nó chỉ chuyển hoá sang dạng khác."
+ ],
+ [
+  "lk",
+  "mau",
+  "vi",
+  "Con lắc đơn cũng giống như tàu lượn."
+ ],
+ [
+  "lk2",
+  "mau",
+  "vi",
+  "Từ A xuống O, thế năng chuyển hoá thành động năng."
+ ],
+ [
+  "lk3",
+  "mau",
+  "vi",
+  "Từ O lên B, động năng chuyển hoá thành thế năng."
+ ],
+ [
+  "lk4",
+  "mau",
+  "vi",
+  "Vì có lực cản, con lắc lên thấp dần."
+ ],
+ [
+  "ms",
+  "mau",
+  "vi",
+  "Bật ma sát! Em nhìn phần màu đỏ: cơ năng đang chuyển hoá dần thành nhiệt năng."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Đoàn tàu ở cao nhất, nên thế năng lớn nhất."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Càng xuống thấp, đoàn tàu chạy càng nhanh."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Phần màu xanh ngắn lại, phần màu cam dài ra."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Đoàn tàu chạy nhanh nhất, nên động năng lớn nhất."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Tàu lên cao và chậm lại: động năng thành thế năng."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Thanh năng lượng vẫn dài như cũ, nên cơ năng được bảo toàn."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Phần xanh và phần cam đều đã hết."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Ma sát ở phanh làm phanh nóng lên."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn xem thanh năng lượng đang có màu gì."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em xem con số tốc độ khi tàu lao xuống."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em xem phần màu nào đang dài ra."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn xem thanh năng lượng đang có màu gì."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em xem độ cao của đoàn tàu đang tăng hay giảm."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em so độ dài của cả thanh, lúc trước và bây giờ."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Cơ năng là phần màu xanh cộng phần màu cam."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nhìn chiếc phanh: vì sao nó đỏ lên?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Thế năng chuyển hoá thành gì?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Nếu bỏ qua ma sát, cơ năng có đổi không?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Cơ năng đã chuyển hoá thành gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How high can the train climb?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "The train cannot climb higher than the first hill. It has no engine, so its mechanical energy cannot increase."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "The train goes up."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "There is no engine."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Here we go!"
+ ],
+ [
+  "w_trn",
+  "mau",
+  "en",
+  "This is a train."
+ ],
+ [
+  "w_trk",
+  "mau",
+  "en",
+  "This is the track."
+ ],
+ [
+  "w_hil",
+  "mau",
+  "en",
+  "This is a hill."
+ ],
+ [
+  "w_lop",
+  "mau",
+  "en",
+  "This is a loop."
+ ],
+ [
+  "w_lif",
+  "mau",
+  "en",
+  "This is the lift hill."
+ ],
+ [
+  "w_sta",
+  "mau",
+  "en",
+  "This is the station."
+ ],
+ [
+  "w_brk",
+  "mau",
+  "en",
+  "Look at the brakes."
+ ],
+ [
+  "w_pen",
+  "mau",
+  "en",
+  "This is a pendulum."
+ ]
+]

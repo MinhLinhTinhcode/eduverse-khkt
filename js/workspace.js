@@ -21,8 +21,10 @@
   const plain = (s) => window.TextbookFmt.plain(s);
 
   const TABS = [
-    { id: 'noi-dung', ico: '📖', vi: 'Đọc bài', path: '' },
-    { id: 'bai-tap', ico: '✏️', vi: 'Luyện tập', path: '/luyen-tap' },
+    { id: 'tro-choi', ico: '🎮', vi: 'Trò chơi khởi động', path: '/tro-choi' },
+    { id: 'noi-dung', ico: '📖', vi: 'Nội dung sách', path: '' },
+    { id: 'bai-tap', ico: '📝', vi: 'Bài tập &amp; Trắc nghiệm', path: '/luyen-tap' },
+    { id: 'xep-hang', ico: '🏆', vi: 'Bảng xếp hạng', path: '/xep-hang' },
     { id: 'giao-vien', ico: '⚙️', vi: 'Quản lý giáo viên', path: '/giao-vien', teacher: true }
   ];
   const teacherOn = () => !!(window.Classroom && window.Classroom.teacherOn());

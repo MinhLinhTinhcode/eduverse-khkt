@@ -1,0 +1,374 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là xe tải Tí Hon. Hôm nay mình đi giao hàng."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mình sẽ chạy qua cây cầu treo này. Em nhìn sợi dây cáp cong cong kìa!"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Cuối đường có một chiếc cổng vòm. Liệu mình có chui lọt không nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Cổng rộng sáu mét, cao bốn mét rưỡi. Xe rộng hai mét, cao ba mét. Theo em, xe có đi qua được không?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Lên cầu thôi! Em nhìn sợi dây cáp và điểm O ở giữa cầu."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Đỉnh tháp cao bảy mươi lăm mét, cách tâm cầu hai trăm mét. Em đọc toạ độ của đỉnh tháp nhé."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Xe dừng ở điểm H, cách tâm cầu một trăm mét. Em xem dây cáp ở đó cao bao nhiêu."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Tới cổng vòm rồi! Em so đường cong này với dây cáp của cây cầu."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Mép xe cách giữa cổng một mét. Em xem ở chỗ đó cổng cao bao nhiêu."
+ ],
+ [
+  "sum",
+  "",
+  "vi",
+  "Đồ thị hàm số y bằng a x bình phương, với a khác không, là một parabol có đỉnh ở gốc O. Biết một điểm, ta tìm được a, rồi tính được mọi chiều cao."
+ ],
+ [
+  "fin",
+  "[cham]Ở mép xe, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được.",
+  "vi",
+  "Ở mép xe, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc xe tải dừng ở điểm H."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Tăng chiều cao của xe, xem khi nào xe không qua được cổng."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào đỉnh của parabol."
+ ],
+ [
+  "g0",
+  "",
+  "vi",
+  "Dây cáp của cầu treo có dạng một parabol. Đỉnh của parabol nằm ở giữa cầu. Ta chọn đỉnh này làm gốc toạ độ O."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Đỉnh tháp nằm trên parabol. Thay hai số hai trăm và bảy mươi lăm vào hàm số, ta tìm được hệ số a."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Thay hoành độ một trăm vào hàm số, ta được chiều cao dây cáp là mười tám phẩy bảy mươi lăm mét."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Cổng vòm cũng là một parabol, nhưng quay xuống dưới, nên hệ số a nhỏ hơn không."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Cách giữa cổng một mét, cổng cao bốn mét. Xe chỉ cao ba mét, nên xe đi qua được."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Chỉ với một công thức, ta biết trước được xe có qua cổng hay không."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Trục tung là trục đối xứng của parabol. Gập đôi theo trục này, hai nửa dây cáp chồng khít lên nhau."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Thả một vật từ độ cao mười chín phẩy sáu mét. Quãng đường rơi bằng bốn phẩy chín nhân t bình phương. Sau hai giây, vật chạm đất."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Đồ thị của hàm số y bằng a x bình phương, với a khác không, là một parabol."
+ ],
+ [
+  "y01",
+  "",
+  "vi",
+  "Đỉnh của parabol là điểm O, cũng là gốc toạ độ."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Hoành độ là hai trăm, tung độ là bảy mươi lăm."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Bảy mươi lăm chia cho hai trăm bình phương, ta được a."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Lấy a nhân với một trăm bình phương."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Khi a nhỏ hơn không, parabol nằm phía dưới trục hoành."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Bốn mét rưỡi trừ đi nửa mét, còn bốn mét."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Ở mép xe, cổng cao bốn mét, xe chỉ cao ba mét."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn dây cáp: nó cong hay thẳng?"
+ ],
+ [
+  "h01",
+  "mau",
+  "vi",
+  "Em tìm điểm thấp nhất của dây cáp."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Hoành độ viết trước, tung độ viết sau."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Đỉnh tháp nằm trên parabol, nên toạ độ của nó thoả mãn công thức."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Dây cáp cong, nên không thể lấy một nửa của bảy mươi lăm."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn xem parabol này nằm trên hay nằm dưới trục hoành."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Bốn mét rưỡi là chiều cao ở chính giữa cổng."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em so chiều cao của xe với chiều cao của cổng ở mép xe."
+ ],
+ [
+  "q01",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Đỉnh của parabol nằm ở đâu?"
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Muốn tìm hệ số a, ta làm gì?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Xe tải có đi qua được cổng không?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Can the truck go through the archway?"
+ ],
+ [
+  "e_fin",
+  "The arch is four metres high at the truck's edge. The truck is three metres high, so it can pass.",
+  "en",
+  "The arch is 4 metres high at the truck's edge. The truck is 3 metres high, so it can pass."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a little truck."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "I will cross this bridge."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Can I go through the archway?"
+ ],
+ [
+  "w_par",
+  "mau",
+  "en",
+  "This is a parabola."
+ ],
+ [
+  "w_ver",
+  "mau",
+  "en",
+  "This is the vertex of the parabola."
+ ],
+ [
+  "w_axi",
+  "mau",
+  "en",
+  "This is the axis of symmetry."
+ ],
+ [
+  "w_bri",
+  "mau",
+  "en",
+  "This is a suspension bridge."
+ ],
+ [
+  "w_cab",
+  "mau",
+  "en",
+  "This is a cable."
+ ],
+ [
+  "w_tow",
+  "mau",
+  "en",
+  "This is a tower."
+ ],
+ [
+  "w_arc",
+  "mau",
+  "en",
+  "This is an archway."
+ ],
+ [
+  "w_tru",
+  "mau",
+  "en",
+  "This is a truck."
+ ],
+ [
+  "w_hei",
+  "mau",
+  "en",
+  "This is the height."
+ ],
+ [
+  "w_wid",
+  "mau",
+  "en",
+  "This is the width of the truck."
+ ],
+ [
+  "w_sea",
+  "mau",
+  "en",
+  "This is the sea."
+ ],
+ [
+  "w_bal",
+  "mau",
+  "en",
+  "This is a falling ball."
+ ],
+ [
+  "do1",
+  "",
+  "vi",
+  "Đố em nhé! Xe này có đi qua được cổng không?"
+ ],
+ [
+  "do2",
+  "",
+  "vi",
+  "Muốn biết trước, em tính chiều cao của cổng ở mép xe, rồi so với chiều cao của xe."
+ ]
+]

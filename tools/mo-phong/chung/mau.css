@@ -1,0 +1,30 @@
+/* Thêm cho các trang dựng theo tệp mẫu của giáo viên: nút Về bài học, nhãn bản nháp, vùng chạm ≥ 44 px */
+.bk { position: absolute; z-index: 4; left: 10px; top: 12px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 24px; background: #fffffff0; color: #0a55c4; font-weight: 800; font-size: 16px; text-decoration: none; white-space: nowrap; }
+.nhap { position: absolute; z-index: 7; left: 10px; top: 63px; padding: 1px 9px; border-radius: 9px; background: #fff3d6; color: #6e4700; font-size: 12.5px; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.nhap { z-index: 2; } .bk[hidden] + .nhap { top: 10px; z-index: 7; }
+.ic { min-width: 44px !important; min-height: 44px !important; }
+.mt { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 4px; } .mt i { font-style: normal; font-size: .72em; }
+.opts.duo button[aria-pressed=true] { background: #0a55c4; border-color: #073d8f; color: #fff; }
+/* tên mức to nằm phía trên, không đè phụ đề ở phía dưới */
+.bigl { bottom: auto !important; top: 86px; } .bigl .k { font-size: clamp(22px, 3vw, 38px) !important; } .bigl .v { font-size: 18px !important; }
+@media (max-width: 420px) { .bk { padding: 0 10px; font-size: 15px; left: 8px; } .top { right: 8px !important; gap: 5px !important; } .ic { width: 44px !important; height: 44px !important; } .nhap { font-size: 11.5px; left: 8px; } }
+/* Điện thoại: phụ đề chữ nhỏ sát đáy khung, tên bộ phận và số đường sức nằm hàng trên */
+@media (max-width: 560px) {
+  .sub { padding: 0 8px 5px !important; } .sub span, .wide .sub span { font-size: 13.5px !important; line-height: 1.3; padding: 3px 9px !important; }
+  .app:not(.wide) .hud { position: absolute; left: 8px; right: 8px; top: 82px; padding: 0; align-items: flex-start; justify-content: space-between !important; }
+  .app:not(.wide) .low { top: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .names { min-height: 44px; padding: 4px 12px; font-size: 14px; margin-left: auto; } .app:not(.wide):not([data-b="3"]) .names { display: none; }
+  .cnt { padding: 4px 11px !important; font-size: 13.5px !important; } .cnt b { font-size: 22px !important; }
+  .slot { min-height: 50px !important; gap: 6px !important; padding-bottom: 8px !important; } .bank { gap: 6px !important; }
+  .bigl { top: 84px !important; } .app:not(.wide) .bigl { padding-right: 118px; } .bigl div { padding: 4px 12px 6px; } .bigl .k { font-size: 19px !important; } .bigl .v { font-size: 14.5px !important; }
+  .lab { padding: 6px 12px 8px !important; } .lab::after { display: none; } .lab .k { font-size: 19px !important; } .lab .v { font-size: 15px !important; }
+}
+/* hình 2D dự phòng: nhãn đã nằm trong ảnh, tên bộ phận hiện ở chỗ cố định */
+.nhe .rt { display: none !important; } .nhe .lab { transform: none !important; left: 50% !important; top: 118px !important; translate: -50% 0; } .nhe .lab::after { display: none; } .nhe #cv { cursor: default; }
+/* nhiệm vụ ở mục Khám phá */
+.n:has(> .nv) { opacity: 1; } .nv { display: inline-block; color: #10243e; font-size: 17px; font-weight: 700; line-height: 1.35; } .nv b { display: inline-block; margin-right: 4px; padding: 0 9px; border-radius: 10px; background: #0a55c4; color: #fff; font-size: 14.5px; line-height: 1.6; } .nv.xong { color: #0b6b4e; }
+
+/* nút bấm được: bàn tay; nút đang khoá: con trỏ cấm và dấu ✕ (đáp án đang chờ hình chạy xong thì không gắn ✕) */
+button:not(:disabled), a[href], summary, input[type=range] { cursor: pointer; }
+button:disabled { cursor: not-allowed !important; }
+button.go:disabled, #nx:disabled { opacity: 1 !important; border: 2px dashed #8fa3b3 !important; background: #fff !important; color: #51677a !important; box-shadow: none !important; } button.go:disabled::before, #nx:disabled::before { content: "✕" / ""; margin-right: .45em; }

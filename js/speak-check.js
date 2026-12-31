@@ -192,7 +192,7 @@
   function consentHTML() {
     return '<div class="sc-consent"><p>Để biết em nói có rõ không, trình duyệt cần <b>nhận dạng giọng nói</b>. Trên nhiều máy, giọng nói được gửi tới dịch vụ của hãng trình duyệt (Google, Apple, Microsoft) để nhận dạng. EduVerse không ghi âm và không lưu giọng nói của em.</p>' +
       '<p>Học sinh dưới 18 tuổi: hỏi thầy cô hoặc bố mẹ trước khi đồng ý.</p>' +
-      '<label class="stg__row"><input type="checkbox" data-sc-ok> <span>Em đồng ý dùng nhận dạng giọng nói. Có thể tắt lại trong Cài đặt → Giọng đọc.</span></label></div>';
+      '<label class="stg__row"><input type="checkbox" data-sc-ok> <span>Em đồng ý dùng nhận dạng giọng nói. Bỏ dấu tích này để tắt.</span></label></div>';
   }
   /* Gắn vào một vùng: el chứa nút [data-sc-say] (thuộc tính data-sc-target = câu mẫu) và vùng [data-sc-out]. */
   function bind(rootEl) {

@@ -1,4 +1,4 @@
-/* (Lấy từ bản remix buimai123/eduverse-khkt 2.0, sửa đường dẫn số phiên bản sang js/toi.js.) Mục Luyện nói: đủ câu dùng ngay, có cách đọc, tìm không dấu, không mất tiến độ cũ. */
+/* Mục Luyện nói: đủ câu dùng ngay, có cách đọc, tìm không dấu, không mất tiến độ cũ. */
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm';
 const kho = {}; const w = { localStorage: { getItem: (k) => kho[k] || null, setItem: (k, v) => { kho[k] = v; } }, addEventListener() {} }; w.window = w; w.document = { addEventListener() {} };
 const c = vm.createContext(w);
@@ -27,6 +27,6 @@ test('Nhóm câu nào cũng có hình riêng, không trùng', () => {
   let nang = 0; [...w.HinhVe.ds, ...w.HinhVe.dsMon.map((k) => 'd-' + k)].forEach((k) => { const n = fs.statSync('img/hinh/' + k + '.webp').size; nang += n; assert.ok(n < 60000, k + ' ' + n); }); assert.ok(nang < 1200000, String(nang));
 });
 test('Số phiên bản khớp nhau; phông chữ có đủ tệp', () => {
-  const v = JSON.parse(fs.readFileSync('package.json', 'utf8')).version.replace(/\.0$/, ''); assert.ok(fs.readFileSync('js/toi.js', 'utf8').includes("BAN = '" + v + ' ')); assert.ok(fs.readFileSync('PHIEN_BAN.md', 'utf8').includes('## ' + v + ' '));
+  const v = JSON.parse(fs.readFileSync('package.json', 'utf8')).version.replace(/\.0$/, ''); assert.ok(fs.readFileSync('js/giao-dien.js', 'utf8').includes("BAN = '" + v + ' ')); assert.ok(fs.readFileSync('PHIEN_BAN.md', 'utf8').includes('## ' + v + ' '));
   const css = fs.readFileSync('css/styles.css', 'utf8'); [...css.matchAll(/url\(\.\.\/(fonts\/[^)]+)\)/g)].forEach((m) => assert.ok(fs.existsSync(m[1]), m[1])); assert.ok(!/fonts\.googleapis/.test(fs.readFileSync('index.html', 'utf8')));
 });

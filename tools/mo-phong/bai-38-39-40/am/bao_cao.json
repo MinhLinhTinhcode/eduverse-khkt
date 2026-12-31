@@ -1,0 +1,232 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Gene là một đoạn của phân tử DNA.",
+  "nghe_lai": [
+   "Dên là một đoạn của phương tử DNA.",
+   "gen là một đoạn của phân tử dna"
+  ],
+  "khop": 0.88,
+  "toc": 0.95,
+  "giay": 3.12
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "a rờ en a chỉ có một mạch.",
+  "nghe_lai": [
+   "A zna chỉ có một mạch.",
+   "a chỉ có một mạch"
+  ],
+  "khop": 0.8,
+  "toc": 1.0,
+  "giay": 1.82
+ },
+ "y11": {
+  "lang": "vi",
+  "text": "a rờ en a không có tê. A liên kết với u.",
+  "nghe_lai": [
+   "A z n a không có tây, a liên kết với u.",
+   "a dna không có t liên kết với u"
+  ],
+  "khop": 0.78,
+  "toc": 0.95,
+  "giay": 3.79
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "em a rờ en a truyền đạt thông tin di truyền.",
+  "nghe_lai": [
+   "MRG-NA chuyển đạt thông tin di chuyển.",
+   "mar truyền đạt thông tin di chuyển"
+  ],
+  "khop": 0.71,
+  "toc": 0.95,
+  "giay": 3.14
+ },
+ "y21": {
+  "lang": "vi",
+  "text": "DNA nằm trong nhân tế bào.",
+  "nghe_lai": [
+   "DNA nằm trong nhân tý bào.",
+   "dna nằm trong nhân tế bào"
+  ],
+  "khop": 1.0,
+  "toc": 0.92,
+  "giay": 1.73
+ },
+ "y30": {
+  "lang": "vi",
+  "text": "Codon là bộ ba nucleotide liền kề trên em a rờ en a.",
+  "nghe_lai": [
+   "Cordon là bộ ba núc liêu ti liền kể trên MRR N.A.",
+   "coon là bộ ba nút lioty liền kề trên mar"
+  ],
+  "khop": 0.63,
+  "toc": 0.95,
+  "giay": 3.89
+ },
+ "y31": {
+  "lang": "vi",
+  "text": "tê a rờ en a vận chuyển amino acid tương ứng.",
+  "nghe_lai": [
+   "Tây A giờ, ENA vận chuyển amino acid tương ứng.",
+   "tia vận chuyển amino axit tương ứng"
+  ],
+  "khop": 0.86,
+  "toc": 0.95,
+  "giay": 4.61
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Phần cuộn xoắn là kiến thức mở rộng.",
+  "nghe_lai": [
+   "Phần cuộn soán là kiến thức mở rộng.",
+   "phần cuộn xoắn là kiến thức mở rộng"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.17
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "Em nhìn đoạn màu vàng, nó nằm trên phân tử nào?",
+  "nghe_lai": [
+   "Em nhìn đoạn màu vàng, nó nằm trên phân tử nào.",
+   "em nhìn đoạn màu vàng nó nằm trên phân tử nào"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.86
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em đếm số sợi màu đỏ.",
+  "nghe_lai": [
+   "Em đếm số sợi màu đỏ.",
+   "em đếm số sợi màu đỏ"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.66
+ },
+ "h11": {
+  "lang": "vi",
+  "text": "Em tìm chữ A ở mạch dưới, rồi nhìn chữ ngay trên nó.",
+  "nghe_lai": [
+   "Em tìm chữ \"a\" ở mặt dưới rồi nhìn chữ ngay trên nó.",
+   "em tìm chữ a ở mạch dưới rồi nhìn chữ ngay trên nó"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.78
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em nhìn sợi màu đỏ đang nằm ở đâu.",
+  "nghe_lai": [
+   "Em nhìn sợi màu đỏ đang nằm ở đâu?",
+   "em nhìn sợi màu đỏ đang nằm ở đâu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.12
+ },
+ "h21": {
+  "lang": "vi",
+  "text": "Em nhìn sợi màu vàng đang nằm ở đâu.",
+  "nghe_lai": [
+   "Em nhìn sợi màu vàng đang nằm ở đâu?",
+   "em nhìn sợi màu vàng đang nằm ở đâu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.24
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em đếm số nucleotide trong ô màu vàng.",
+  "nghe_lai": [
+   "Em đếm số nút leotie trong ôm màu vàng.",
+   "em đếm số nucrioty trong ô màu vàng"
+  ],
+  "khop": 0.88,
+  "toc": 0.95,
+  "giay": 2.47
+ },
+ "h31": {
+  "lang": "vi",
+  "text": "Em nhìn quả cầu gắn trên đầu mỗi tê a rờ en a.",
+  "nghe_lai": [
+   "Em nhìn quả cầu gắn trên đầu mỗi tây Azzer N.A.",
+   "em nhìn quả cầu gắn trên đầu mỗi t"
+  ],
+  "khop": 0.89,
+  "toc": 0.95,
+  "giay": 3.58
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em so hình dạng lúc đầu và lúc sau.",
+  "nghe_lai": [
+   "Em so hình dạng lúc đầu và lúc sau.",
+   "em so hình dạng lúc đầu và lúc sau"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.3
+ },
+ "q11": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. A trên mạch khuôn liên kết với gì?",
+  "nghe_lai": [
+   "Câu tiếp theo, A trên mạch khuôn liên kết với gì?",
+   "câu tiếp theo a trên mạch khuôn liên kết với gì"
+  ],
+  "khop": 1.0,
+  "toc": 1.0,
+  "giay": 3.65
+ },
+ "q21": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. DNA ở đâu?",
+  "nghe_lai": [
+   "Câu tiếp theo, DNA ở đâu?",
+   "câu tiếp theo dna ở đâu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.14
+ },
+ "q31": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Mỗi codon mã hoá cho cái gì?",
+  "nghe_lai": [
+   "Câu tiếp theo, mỗi cô đơn mả hóa cho cái gì?",
+   "câu tiếp theo mỗi câun mã hóa cho cái gì"
+  ],
+  "khop": 0.9,
+  "toc": 0.95,
+  "giay": 3.41
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Đây là cả tế bào. Nhân ở bên trái, tế bào chất ở bên phải.",
+  "nghe_lai": [
+   "Đây là cả tế bào, nhân ở bên trái, tế bào chất ở bên phải.",
+   "đây là cả tế bào nhân ở bên trái tế bào chất ở bên phải"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.33
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein.",
+  "nghe_lai": [
+   "A gene is copied into messenger RNA. The RNA leaves the nucleus. A ribosome reads it to make a protein."
+  ],
+  "khop": 1.0,
+  "toc": 0.76,
+  "giay": 9.38
+ }
+}

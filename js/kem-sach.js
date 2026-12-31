@@ -1,5 +1,4 @@
 /* ==========================================================================
-   (Học từ bản remix buimai123/eduverse-khkt, phiên bản 2.0.)
    TRANG BÀI HỌC ĐI KÈM SÁCH: Sách, Từ và câu, Thí nghiệm, Luyện tập; và "Dạy bài này"
    --------------------------------------------------------------------------
    Chỉ dùng cho bài có dữ liệu trong window.KEM (js/data/kem-*.js). Bài khác giữ trang cũ.
@@ -14,7 +13,7 @@
   const mem = { get: (k, d) => { try { return window.localStorage.getItem('eduverse.' + k) || d; } catch (e) { return d; } }, set: (k, v) => { try { window.localStorage.setItem('eduverse.' + k, v); } catch (e) { /* bỏ qua */ } } };
   const has = (content) => !!KEM[content];
   let cur = null;                 // { k, g, l, base, part }
-  const fresh = () => ({ doan: null, giai: null, do: {}, q: 0, ans: [] });
+  const fresh = () => ({ doan: null, giai: null, do: {}, q: 0, ans: [], ans2: [], mo: {} });
   let st = fresh(), stKey = '';
 
   /* ---------- Phần tính, tách khỏi giao diện ---------- */
@@ -23,10 +22,17 @@
     I: (U, R) => (typeof U === 'number' && typeof R === 'number' && isFinite(U) && isFinite(R) && R > 0 ? U / R : null)
   };
   const so = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
-  function diem(qs, ans) {
+  /* Điểm môn học: đúng ở lần hỏi tiếng Anh hoặc lần hỏi lại bằng tiếng Việt. Vướng tiếng Anh không làm mất điểm môn học. */
+  function diem(qs, ans, ans2) {
     const o = { hoc: [0, 0], anh: [0, 0] };
-    qs.forEach((q, i) => { o[q.mon][1]++; if (ans[i] === q.dung) o[q.mon][0]++; });
+    qs.forEach((q, i) => { o[q.mon][1]++; if (ans[i] === q.dung || (q.mon === 'hoc' && ans2 && ans2[i] === q.dung)) o[q.mon][0]++; });
     return o;
+  }
+  /* Tìm nguyên nhân sai. ds: [{ anh: đúng khi hỏi tiếng Anh, viet: đúng khi hỏi lại tiếng Việt }].
+     Học sinh có thể đoán đúng nên luôn là "có thể"; dưới 4 câu thì không kết luận. */
+  function chanDoan(ds) {
+    const n = ds.length, ta = ds.filter((x) => !x.anh && x.viet).length, kt = ds.filter((x) => !x.anh && !x.viet).length;
+    return { n: n, tiengAnh: ta, kienThuc: kt, ketLuan: n < 4 ? 'chua-du' : kt >= 2 && kt >= ta ? 'co-the-chua-hieu-bai' : ta >= 2 ? 'co-the-vuong-tieng-anh' : 'on' };
   }
 
   /* ---------- Mảnh dùng chung ---------- */
@@ -47,7 +53,7 @@
 
   function head(g, l, active) {
     const b = '#/' + g.slug + '/' + l.slug, T = [['sach', 'Sách', b], ['tu-va-cau', 'Từ và câu', b + '/tu-va-cau'], ['thi-nghiem', 'Thí nghiệm', b + '/thi-nghiem'], ['luyen-tap', 'Luyện tập', b + '/luyen-tap']];
-    return '<header class="gd-lbar"><div class="gd-lbar__in"><a class="gd-lbar__b" href="#/' + g.slug + '" aria-label="Về danh sách bài">' + '<svg class="gd-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' + '</a>' +
+    return '<header class="gd-lbar"><div class="gd-lbar__in"><a class="gd-lbar__b" href="#/' + g.slug + '" aria-label="Về danh sách bài">' + window.Gd.ic('next') + '</a>' +
       '<p class="gd-lbar__t"><small>' + esc(g.subject.replace('Khoa học tự nhiên', 'KHTN')) + ', bài ' + esc(l.number) + '</small><b>' + esc(l.vi) + '</b></p>' +
       '<a class="gd-btn ks-day" href="' + b + '/day">Dạy bài này</a></div><nav class="gd-ltabs" aria-label="Các phần của bài">' +
       T.map((t) => '<a href="' + t[2] + '"' + (t[0] === active ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav></header>';
@@ -82,8 +88,8 @@
   }
 
   /* ---------- 3. Thí nghiệm: Dự đoán, Quan sát, Giải thích ---------- */
-  const nut = (ds, sel, dung, act, khoa, vietChinh) => '<div class="ks-pa">' + ds.map((c, i) => '<button type="button" data-ks-' + act + '="' + i + '"' + (khoa ? ' disabled' : '') + ' class="' + (sel === i ? 'is-sel' : '') + (khoa && i === dung ? ' is-dung' : '') + (khoa && sel === i && i !== dung ? ' is-sai' : '') + '">' +
-    (c[1] ? (vietChinh ? '<b>' + esc(c[0]) + '</b><small lang="en">' + esc(c[1]) + '</small>' : '<b lang="en">' + esc(c[1]) + '</b><small>' + esc(c[0]) + '</small>') : '<b' + (vietChinh === false ? ' lang="en"' : '') + '>' + esc(c[0]) + '</b>') + '</button>').join('') + '</div>';
+  const nut = (ds, sel, dung, act, khoa, vietChinh, thuTu) => '<div class="ks-pa">' + ((o) => (thuTu ? thuTu.map((i) => o[i]) : o))(ds.map((c, i) => '<button type="button" data-ks-' + act + '="' + i + '"' + (khoa ? ' disabled' : '') + ' class="' + (sel === i ? 'is-sel' : '') + (khoa && i === dung ? ' is-dung' : '') + (khoa && sel === i && i !== dung ? ' is-sai' : '') + '">' +
+    (c[1] ? (vietChinh ? '<b>' + rich(c[0]) + '</b><small lang="en">' + rich(c[1]) + '</small>' : '<b lang="en">' + rich(c[1]) + '</b><small>' + rich(c[0]) + '</small>') : '<b' + (vietChinh === false ? ' lang="en"' : '') + '>' + rich(c[0]) + '</b>') + '</button>')).join('') + '</div>';
   function dongHo(U, I, max) {
     const a = I == null ? 0 : Math.min(I / max, 1), g = (-60 + a * 120) * Math.PI / 180, x = 100 + 46 * Math.sin(g), y = 104 - 46 * Math.cos(g);
     let v = ''; for (let i = 0; i <= 5; i++) { const t = (-60 + i * 24) * Math.PI / 180, s = Math.sin(t), c = Math.cos(t); v += '<path d="M' + (100 + 74 * s).toFixed(1) + ' ' + (104 - 74 * c).toFixed(1) + 'L' + (100 + 84 * s).toFixed(1) + ' ' + (104 - 84 * c).toFixed(1) + '"/><text x="' + (100 + 60 * s).toFixed(1) + '" y="' + (108 - 60 * c).toFixed(1) + '">' + so(max / 5 * i) + '</text>'; }
@@ -113,24 +119,57 @@
       (st.doan == null ? '<li class="is-cho"><h3>Quan sát ' + EN('Observe') + '</h3><p>Em chọn dự đoán trước đã nhé.</p></li>' : '<li><h3>Quan sát ' + EN('Observe') + '</h3>' + '<p>Bấm từng hiệu điện thế và đọc ampe kế. ' + (xong ? 'Em đã đo ' + n + ' lần.' : 'Đo ít nhất 3 lần.') + '</p>' + doHTML() + '</li>') +
       (st.doan != null && xong ? '<li><h3>Giải thích ' + EN('Explain') + '</h3>' + '<p>' + EN(t.giaiThich.en, 'ks-en--to') + VI(t.giaiThich.vi) + '</p>' + nut(t.giaiThich.chon, st.giai, t.giaiThich.dung, 'giai', st.giai != null) + (st.giai != null ? '<p class="ks-pd">' + (st.giai === t.giaiThich.dung ? 'Đúng rồi. ' : 'Chưa đúng. ') + 'Dự đoán của em ' + (st.doan === t.duDoan.dung ? 'khớp' : 'khác') + ' với kết quả đo.</p>' + ketLuan(t) : '') + '</li>' : '<li class="is-cho"><h3>Giải thích ' + EN('Explain') + '</h3><p>Mở ra khi em đo đủ 3 lần.</p></li>') + '</ol>' +
       '<p class="ks-at"><b>An toàn</b> ' + esc(t.anToan[0]) + EN(t.anToan[1]) + '</p>' +
-      '<h2>Tự lắp mạch và thí nghiệm khác</h2><ul class="gd-list">' + ((window.ThiNghiem && window.ThiNghiem.byId('inq-ohm')) ? '<li><a class="gd-row" href="#/thi-nghiem/inq-ohm"><span><b>Thí nghiệm đầy đủ 6 bước, nói kết luận vào micro</b>' + EN('Full 6-step lab with speaking') + '</span><small>Bậc 1–4</small></a></li>' : '') + t.them.map((id) => { const x = (window.ThiNghiem && window.ThiNghiem.byId(id)); return x ? '<li><a class="gd-row" href="#/thi-nghiem/' + id + '"><span><b>' + esc(x.vi) + '</b>' + EN(x.en) + '</span><small>Trang ' + x.page + '</small></a></li>' : ''; }).join('') + '</ul>' + tiep('luyen-tap', 'Luyện tập');
+      '<h2>Tự lắp mạch và thí nghiệm khác</h2><ul class="gd-list">' + t.them.map((id) => { const x = window.Gd.labById(id); return x ? '<li><a class="gd-row" href="#/thi-nghiem/' + id + '"><span><b>' + esc(x.vi) + '</b>' + EN(x.en) + '</span><small>Trang ' + x.page + '</small></a></li>' : ''; }).join('') + '</ul>' + tiep('luyen-tap', 'Luyện tập');
   }
 
-  /* ---------- 4. Luyện tập: từng câu một, hai điểm riêng ---------- */
-  function cauHTML(q, i, khoa) {
-    const a = st.ans[i];
-    return '<p class="ks-hoi">' + (it() && q.en ? EN(q.en, 'ks-en--to') + VI(q.vi) : '<b>' + esc(q.vi) + '</b>' + (q.en ? EN(q.en) : '')) + '</p>' + nut(q.chon.map((c) => [c[0], c[1]]), a, q.dung, 'tl', khoa, q.mon === 'anh' ? false : !it());
+  /* ---------- 4. Luyện tập: từng câu một, hai điểm riêng ----------
+     Câu môn học hỏi bằng tiếng Anh trước. Chưa đúng, hoặc em xin đọc tiếng Việt, thì hỏi lại đúng ý đó bằng tiếng Việt,
+     đáp án xáo chỗ khác và chưa lộ đáp án đúng. */
+  const bo = () => st.bo || cur.k.cauHoi;
+  const rich = (s) => (/\$/.test(s) ? window.TextbookFmt.vi(s) : esc(s));
+  const hat = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  const xoay = (n, k) => Array.from({ length: n }, (_, i) => (i + k) % n);
+  const thuTu = (q, lan) => xoay(q.chon.length, (hat(q.vi) + lan) % q.chon.length);      // lần hỏi lại: mọi đáp án đều đổi chỗ
+  const goiY = (en) => cur.k.tu.map((x) => D.glossary[x[0]]).filter((g) => new RegExp('\\b' + g.word.replace(/[^a-z ]/gi, '.') + 's?\\b', 'i').test(en));
+  const nutLab = (y) => { const c = window.ChuongTrinh && window.ChuongTrinh.yc(y); return c ? '<a class="gd-btn" href="#/thi-nghiem/' + c.lab + '">Làm lại thí nghiệm</a>' + moSach(c.trang, 'gd-btn') + 'Mở SGK trang ' + c.trang + '</a>' : ''; };
+  const nutSau = () => '<p class="ks-tiep"><button type="button" class="gd-btn gd-btn--sea" data-ks-sau>' + (st.q + 1 === bo().length ? 'Xem kết quả' : 'Câu tiếp theo') + '</button></p>';
+  function haiLan(q) {
+    const a = st.ans[st.q], b = st.ans2[st.q], hoiViet = st.mo[st.q] || (a != null && a !== q.dung), xong = a === q.dung || b != null;
+    if (!hoiViet && !xong) {
+      const g = it() ? [] : goiY(q.en);
+      return '<p class="ks-hoi"><b class="ks-hoi__en" lang="en">' + rich(q.en) + '</b></p>' + (g.length ? '<p class="ks-goi">' + g.map((x) => '<span><b lang="en">' + esc(x.word) + '</b> ' + esc(x.vi) + '</span>').join('') + '</p>' : '') +
+        nut(q.chon.map((c) => [c[1] || c[0]]), null, q.dung, 'tl', false, false, thuTu(q, 0)) + '<p class="ks-xin"><button type="button" class="gd-btn" data-ks-mo>Đọc câu này bằng tiếng Việt</button></p>';
+    }
+    if (!xong) return '<div class="ks-pd" role="status"><b>' + (st.mo[st.q] ? 'Mình đọc bằng tiếng Việt nhé.' : 'Chưa khớp. Mình thử lại câu này bằng tiếng Việt nhé.') + '</b></div><p class="ks-hoi"><b>' + rich(q.vi) + '</b></p>' + nut(q.chon.map((c) => [c[0]]), null, q.dung, 'tl2', false, undefined, thuTu(q, 1));
+    const dungAnh = a === q.dung, dungViet = b === q.dung, chon = dungAnh ? a : b;
+    return '<p class="ks-hoi"><b>' + rich(q.vi) + '</b>' + '<span class="ks-en" lang="en">' + rich(q.en) + '</span></p>' + nut2(q, chon, thuTu(q, dungAnh ? 0 : 1)) +
+      '<div class="ks-pd" role="status"><b>' + (dungAnh ? 'Đúng rồi, em hiểu ngay bằng tiếng Anh!' : dungViet ? 'Đúng rồi, em nắm được bài!' : 'Mình xem lại phần này nhé.') + '</b> ' + rich(q.vi2) +
+      (dungAnh ? '' : dungViet ? '<p class="ks-on">Đọc lại câu tiếng Anh một lần nữa: <b lang="en">' + rich(q.en) + '</b>' + (/\$/.test(q.en) ? '' : nghe(q.en)) + '</p>' : '<p class="ks-nut">' + nutLab(q.y) + '</p>') + '</div>' + nutSau();
+  }
+  const nut2 = (q, sel, tt) => '<div class="ks-pa">' + tt.map((i) => '<button type="button" disabled class="' + (i === q.dung ? 'is-dung' : sel === i ? 'is-sai' : '') + '"><b>' + rich(q.chon[i][0]) + '</b>' + (q.chon[i][1] && q.chon[i][1] !== q.chon[i][0] ? '<small lang="en">' + rich(q.chon[i][1]) + '</small>' : '') + '</button>').join('') + '</div>';
+  const motLan = (q) => { const a = st.ans[st.q], roi = a != null; return '<p class="ks-hoi"><b>' + esc(q.vi) + '</b></p>' + nut(q.chon.map((c) => [c[0]]), a, q.dung, 'tl', roi, false, thuTu(q, 0)) + (roi ? '<div class="ks-pd" role="status"><b>' + (a === q.dung ? 'Đúng rồi!' : 'Chưa đúng, xem lại nhé.') + '</b> ' + esc(q.vi2) + '</div>' + nutSau() : ''); };
+  /* Bộ câu khác: 5 câu môn học của bài (ưu tiên yêu cầu cần đạt khác nhau, câu chưa gặp) và 3 câu tiếng Anh. */
+  function boKhac() {
+    const ngan = window.CAUHOI && window.CAUHOI['khtn9-dien'] ? window.CAUHOI['khtn9-dien'].tatCa().filter((q) => q.bai === cur.l.content && q.y && !q.kem) : []; if (ngan.length < 5) return null;
+    const gap = st.gap || {}, r = ngan.map((q) => [gap[q.id] || 0, Math.random(), q]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[2]), lay = [];
+    r.forEach((q) => { if (lay.length < 5 && !lay.some((z) => z.y === q.y)) lay.push(q); }); r.forEach((q) => { if (lay.length < 5 && lay.indexOf(q) < 0) lay.push(q); });
+    lay.forEach((q) => { gap[q.id] = (gap[q.id] || 0) + 1; }); st.gap = gap;
+    const anh = cur.k.cauHoi.filter((q) => q.mon === 'anh'), o = []; lay.forEach((q, i) => { o.push(Object.assign({ mon: 'hoc' }, q)); if (i < 3 && anh[i]) o.push(anh[i]); });
+    return o;
+  }
+  function ketQua(qs) {
+    const d = diem(qs, st.ans, st.ans2), hang = (t, x) => '<li><span>' + t + '</span><b>' + x[0] + '/' + x[1] + '</b></li>', hoc = qs.map((q, i) => ({ q: q, anh: st.ans[i] === q.dung, viet: st.ans2[i] === q.dung })).filter((x) => x.q.mon === 'hoc');
+    const ta = hoc.filter((x) => !x.anh && x.viet), kt = hoc.filter((x) => !x.anh && !x.viet), yc = kt.map((x) => x.q.y).filter((y, i, a) => y && a.indexOf(y) === i), ngay = hoc.length - ta.length - kt.length, truocTA = chanDoan(hoc).ketLuan === 'co-the-vuong-tieng-anh';
+    const vKT = yc.length ? '<div class="ks-viec"><h3>Xem lại phần này</h3>' + yc.map((y) => '<p class="ks-nut">' + nutLab(y) + '</p>').join('') + '</div>' : '';
+    const vTA = ta.length ? '<div class="ks-viec"><h3>Em đã hiểu bài, giờ luyện thêm câu tiếng Anh</h3><ul>' + ta.map((x) => '<li><b lang="en">' + rich(x.q.en) + '</b><span>' + rich(x.q.vi) + '</span>' + (/\$/.test(x.q.en) ? '' : nghe(x.q.en)) + '</li>').join('') + '</ul><p class="ks-nut"><a class="gd-btn" href="' + cur.base + '/tu-va-cau">Ôn từ và câu</a></p></div>' : '';
+    return '<div class="ks-kq"><h2>Em đã làm xong!</h2><ul>' + hang('Môn học', d.hoc) + hang('Tiếng Anh', d.anh) + '</ul><p>' + (ngay ? 'Em hiểu ngay ' + ngay + ' câu môn học bằng tiếng Anh. ' : '') + 'Hai điểm tính riêng: vướng tiếng Anh không làm mất điểm môn học.</p><div class="ks-nut"><button type="button" class="gd-btn gd-btn--sun" data-ks-khac>Làm bộ câu khác</button><button type="button" class="gd-btn" data-ks-lai>Làm lại bộ này</button></div></div>' +
+      (truocTA ? vTA + vKT : vKT + vTA) +
+      '<h2>Luyện thêm</h2><ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/the-nho"><span><b>Thẻ ghi nhớ từ vựng</b></span></a></li><li><a class="gd-row" href="' + cur.base + '/cuoi-tiet"><span><b>Bài tập cuối tiết</b></span></a></li></ul>';
   }
   function pLT() {
-    const qs = cur.k.cauHoi;
-    if (st.q >= qs.length) {
-      const d = diem(qs, st.ans), hang = (t, x) => '<li><span>' + t + '</span><b>' + x[0] + '/' + x[1] + '</b></li>';
-      return '<div class="ks-kq"><h2>Em đã làm xong!</h2><ul>' + hang('Môn học', d.hoc) + hang('Tiếng Anh', d.anh) + '</ul><p>Hai điểm tính riêng. Sai tiếng Anh không làm mất điểm môn học.</p><div class="ks-nut"><button type="button" class="gd-btn gd-btn--sea" data-ks-lai>Làm lại</button><a class="gd-btn" href="#/' + cur.g.slug + '">Chọn bài khác</a></div></div>' +
-        '<h2>Luyện thêm</h2><ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/the-nho"><span><b>Thẻ ghi nhớ từ vựng</b></span></a></li><li><a class="gd-row" href="' + cur.base + '/cuoi-tiet"><span><b>Bài tập cuối tiết</b></span></a></li></ul>';
-    }
-    const q = qs[st.q], a = st.ans[st.q], roi = a != null;
-    return nhanh() + '<div class="ks-tien"><span>Câu ' + (st.q + 1) + '/' + qs.length + '</span><span class="gd-bar" aria-hidden="true"><i style="width:' + (st.q + (roi ? 1 : 0)) / qs.length * 100 + '%"></i></span><span>' + (q.mon === 'hoc' ? 'Môn học' : 'Tiếng Anh') + '</span></div>' + cauHTML(q, st.q, roi) +
-      (roi ? '<div class="ks-pd" role="status"><b>' + (a === q.dung ? 'Đúng rồi!' : 'Chưa đúng, xem lại nhé.') + '</b> ' + esc(q.vi2) + '</div><p class="ks-tiep"><button type="button" class="gd-btn gd-btn--sea" data-ks-sau>' + (st.q + 1 === qs.length ? 'Xem kết quả' : 'Câu tiếp theo') + '</button></p>' : '');
+    const qs = bo(); if (st.q >= qs.length) return ketQua(qs);
+    const q = qs[st.q], xong = q.mon === 'anh' ? st.ans[st.q] != null : st.ans[st.q] === q.dung || st.ans2[st.q] != null;
+    return nhanh() + '<div class="ks-tien"><span>Câu ' + (st.q + 1) + '/' + qs.length + '</span><span class="gd-bar" aria-hidden="true"><i style="width:' + (st.q + (xong ? 1 : 0)) / qs.length * 100 + '%"></i></span><span>' + (q.mon === 'hoc' ? 'Môn học' : 'Tiếng Anh') + '</span></div>' + (q.mon === 'hoc' && q.en ? haiLan(q) : motLan(q));
   }
 
   /* ---------- Phiếu in A4 ---------- */
@@ -156,7 +195,7 @@
     return '<h2>Thầy cô dạy bằng tiếng Anh đến mức nào?</h2><ul class="ks-muc">' + T.map((x) => { const ph = x[2].buoc ? x[2].buoc.reduce((a, b) => a + b.phut, 0) : 0;
       return '<li>' + (ph ? '<a href="' + cur.base + '/day/' + x[0] + '/1" class="' + (String(x[0]) === m ? 'is-sel' : '') + '"><span><b>' + x[1] + '. ' + esc(x[2].ten) + '</b><small>' + esc(x[2].mo) + '</small></span><em>' + ph + ' phút</em></a>' : '<p><span><b>' + x[1] + '. ' + esc(x[2].ten) + '</b><small>Chưa có cho bài này.</small></span></p>') + '</li>'; }).join('') + '</ul>' +
       '<div class="ks-hd"><p><b>Trên máy chiếu, ti vi:</b> chữ lớn, không hiện lời giáo viên. Chuyển bước bằng phím mũi tên hoặc bút trình chiếu.</p><p><b>Trên điện thoại của giáo viên:</b> mở cùng mức này để xem lời nói từng câu, có nghĩa và nút nghe. Hai máy chuyển bước riêng.</p></div>' +
-      '<ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/phieu"><span><b>Phiếu học tập song ngữ</b><small>Một trang A4, để in</small></span></a></li><li><a class="gd-row" target="_blank" rel="noopener noreferrer" href="' + esc(k.sgv) + '"><span><b>Sách giáo viên</b><small>Mở trang của Nhà xuất bản Giáo dục Việt Nam</small></span></a></li><li><a class="gd-row" href="' + cur.base + '/giao-vien"><span><b>Giao bài, chấm điểm</b></span></a></li></ul>';
+      '<ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/phieu"><span><b>Phiếu học tập song ngữ</b><small>Một trang A4, để in</small></span></a></li><li><a class="gd-row" target="_blank" rel="noopener noreferrer" href="' + esc(k.sgv) + '"><span><b>Sách giáo viên</b><small>Mở trang của Nhà xuất bản Giáo dục Việt Nam</small></span></a></li><li><a class="gd-row" href="' + cur.base + '/giao-vien"><span><b>Giao bài, chấm điểm</b></span></a></li></ul>' + (window.ChuongTrinh ? '<h2>Hiểu sai hay gặp</h2>' + window.ChuongTrinh.sua(+cur.l.content.split('bai')[1]) + '<p class="ks-nut"><a class="gd-btn" href="#/chuong-trinh">Yêu cầu cần đạt và duyệt câu hỏi</a></p>' : '');
   }
   function slide(b) {
     const k = cur.k, t = k.thiNghiem;
@@ -214,11 +253,12 @@
       conLai = cur.k.day[muc].buoc[cur.buoc - 1].phut * 60; document.body.classList.add('is-day');
       h.app.innerHTML = '<div id="kd"></div>'; veDay(); window.scrollTo(0, 0); return true;
     }
-    if (part === 'luyen-tap' && st.q >= cur.k.cauHoi.length) { st.q = 0; st.ans = []; }
+    if (part === 'luyen-tap' && st.q >= bo().length) lamLai();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     h.app.innerHTML = head(g, l, part) + '<main id="main" class="gd-inner ks"><div id="ks"></div></main>'; ve(); window.scrollTo(0, 0); return true;
   }
 
+  function lamLai() { st.q = 0; st.ans = []; st.ans2 = []; st.mo = {}; }
   document.addEventListener('click', (e) => {
     const t = e.target.closest ? e.target.closest('button') : null; if (!t || !cur) return; const d = t.dataset;
     if (!t.closest('#ks') && !t.closest('#kd')) return;
@@ -228,13 +268,15 @@
     else if (d.ksDoan) { st.doan = +d.ksDoan; lai('[data-ks-doan="' + d.ksDoan + '"]'); }
     else if (d.ksGiai) { st.giai = +d.ksGiai; lai(); }
     else if (d.ksU) { st.U = +d.ksU; st.do[st.U] = 1; lai('[data-ks-u="' + d.ksU + '"]'); }
-    else if (d.ksTl) { st.ans[st.q] = +d.ksTl; lai('[data-ks-sau]'); const f = $('[data-ks-sau]'); if (f) f.scrollIntoView({ block: 'nearest' }); }
+    else if (d.ksTl || d.ksTl2) { if (d.ksTl) st.ans[st.q] = +d.ksTl; else st.ans2[st.q] = +d.ksTl2; const f0 = $('[data-ks-sau]'); lai('[data-ks-sau]'); const f = $('[data-ks-sau]'); if (f) f.scrollIntoView({ block: 'nearest' }); else if (!f0) window.scrollTo(0, 0); }
+    else if ('ksMo' in d) { st.mo[st.q] = 1; ve(); window.scrollTo(0, 0); }
     else if (d.ksDayTl) { st.ans[cur.k.day[cur.muc].buoc[cur.buoc - 1].hoi] = +d.ksDayTl; lai(); }
     else if ('ksSau' in d) {
       st.q++; ve(); window.scrollTo(0, 0);
-      if (st.q === cur.k.cauHoi.length && window.Practice && window.Practice.record) { const s = diem(cur.k.cauHoi, st.ans); window.Practice.record(cur.l.content, 'kem', s.hoc[0] + s.anh[0], st.q); }
+      if (st.q === bo().length && window.Practice && window.Practice.record) { const s = diem(bo(), st.ans, st.ans2); window.Practice.record(cur.l.content, 'kem', s.hoc[0] + s.anh[0], st.q); }
     }
-    else if ('ksLai' in d) { st.q = 0; st.ans = []; ve(); }
+    else if ('ksLai' in d) { lamLai(); ve(); window.scrollTo(0, 0); }
+    else if ('ksKhac' in d) { st.bo = boKhac(); lamLai(); ve(); window.scrollTo(0, 0); }
     else if ('ksIn' in d) window.print();
     else if (d.kd === 'toi') buoc(1);
     else if (d.kd === 'lui') buoc(-1);
@@ -252,5 +294,5 @@
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); buoc(-1); }
   });
 
-  window.KemSach = { has: has, route: route, head: head, kiemTra: kiemTra, phys: PHYS, diem: diem };
+  window.KemSach = { has: has, route: route, head: head, kiemTra: kiemTra, phys: PHYS, diem: diem, chanDoan: chanDoan, thuTu: thuTu };
 })();

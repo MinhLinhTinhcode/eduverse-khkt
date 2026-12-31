@@ -1,0 +1,344 @@
+[
+ [
+  "i1",
+  "[thuong]Đây là một tế bào.",
+  "vi",
+  "Đây là một tế bào."
+ ],
+ [
+  "i2",
+  "[thuong]Bên trong là nhân, nhỏ xíu.",
+  "vi",
+  "Bên trong là nhân, nhỏ xíu."
+ ],
+ [
+  "i3",
+  "[thuong]Trong nhân có các nhiễm sắc thể.",
+  "vi",
+  "Trong nhân có các nhiễm sắc thể."
+ ],
+ [
+  "i4",
+  "[nhanh]Duỗi một nhiễm sắc thể ra… || [cham]ta gặp sợi DNA!",
+  "vi",
+  "Duỗi một nhiễm sắc thể ra… ta gặp sợi DNA!"
+ ],
+ [
+  "pred",
+  "[ratcham]Tổng chiều dài DNA trong nhân lên tới hàng mét, mà nhân thì bé tí! | Làm sao nhét vừa?",
+  "vi",
+  "Tổng chiều dài DNA trong nhân lên tới hàng mét, mà nhân thì bé tí! Làm sao nhét vừa?"
+ ],
+ [
+  "o0",
+  "[ratcham]Sợi DNA đang duỗi thẳng. | Nhìn độ dày của sợi, rồi nhìn thước đo.",
+  "vi",
+  "Sợi DNA đang duỗi thẳng. Nhìn độ dày của sợi, rồi nhìn thước đo."
+ ],
+ [
+  "o1",
+  "[thuong]Những hạt tròn là protein histone. | [nhanh]Trông có giống chuỗi ngọc không?",
+  "vi",
+  "Những hạt tròn là protein histone. Trông có giống chuỗi ngọc không?"
+ ],
+ [
+  "o2",
+  "[nhanh]Chuỗi hạt vừa cuộn lại! | [thuong]Thước đo thay đổi thế nào?",
+  "vi",
+  "Chuỗi hạt vừa cuộn lại! Thước đo thay đổi thế nào?"
+ ],
+ [
+  "o3",
+  "[nhanh]Cuộn nữa, cuộn nữa! | [thuong]Đố em tìm được đoạn gene màu vàng.",
+  "vi",
+  "Cuộn nữa, cuộn nữa! Đố em tìm được đoạn gene màu vàng."
+ ],
+ [
+  "o4",
+  "[thuong]Sợi duỗi ra, DNA nhân đôi, rồi cùng cuộn lại. | [cham]Bây giờ có mấy phân tử DNA?",
+  "vi",
+  "Sợi duỗi ra, DNA nhân đôi, rồi cùng cuộn lại. Bây giờ có mấy phân tử DNA?"
+ ],
+ [
+  "sum",
+  "[cham]DNA không hề bị cắt. DNA liên kết với protein histone tạo thành sợi nhiễm sắc, rồi cuộn xoắn qua nhiều mức.",
+  "vi",
+  "DNA không hề bị cắt. DNA liên kết với protein histone tạo thành sợi nhiễm sắc, rồi cuộn xoắn qua nhiều mức."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "[cham]DNA liên kết với protein histone tạo thành sợi nhiễm sắc. Sợi nhiễm sắc cuộn xoắn qua nhiều mức độ, tạo nên nhiễm sắc thể.",
+  "vi",
+  "DNA liên kết với protein histone tạo thành sợi nhiễm sắc. Sợi nhiễm sắc cuộn xoắn qua nhiều mức độ, tạo nên nhiễm sắc thể."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How does long DNA fit in a tiny nucleus?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "DNA wraps around histone proteins and coils many times. This packs long DNA into a small chromosome."
+ ],
+ [
+  "w_dna",
+  "mau",
+  "en",
+  "DNA."
+ ],
+ [
+  "w_pair",
+  "mau",
+  "en",
+  "Base pair."
+ ],
+ [
+  "w_histone",
+  "mau",
+  "en",
+  "Histone protein."
+ ],
+ [
+  "w_fibre",
+  "mau",
+  "en",
+  "Chromatin fibre."
+ ],
+ [
+  "w_chrom",
+  "mau",
+  "en",
+  "Chromosome."
+ ],
+ [
+  "w_sis",
+  "mau",
+  "en",
+  "Sister chromatids."
+ ],
+ [
+  "w_cen",
+  "mau",
+  "en",
+  "Centromere."
+ ],
+ [
+  "w_gene",
+  "mau",
+  "en",
+  "Gene."
+ ],
+ [
+  "w_nuc",
+  "mau",
+  "en",
+  "Nucleus."
+ ],
+ [
+  "w_cell",
+  "mau",
+  "en",
+  "Cell."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Sợi đang duỗi thẳng."
+ ],
+ [
+  "y10",
+  "[ratcham]Sợi quấn vào hạt nên ngắn lại.",
+  "vi",
+  "Sợi quấn vào hạt nên ngắn lại."
+ ],
+ [
+  "y11",
+  "[cham]DNA vẫn là một sợi liền.",
+  "vi",
+  "DNA vẫn là một sợi liền."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Chuỗi hạt cuộn lại thành sợi dày."
+ ],
+ [
+  "y21",
+  "[cham]DNA vẫn là một sợi liền.",
+  "vi",
+  "DNA vẫn là một sợi liền."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Cuộn thêm nhiều mức nên rất gọn."
+ ],
+ [
+  "y31",
+  "[cham]DNA vẫn là một sợi liền.",
+  "vi",
+  "DNA vẫn là một sợi liền."
+ ],
+ [
+  "y40",
+  "[cham]Mỗi chromatid có một phân tử DNA.",
+  "vi",
+  "Mỗi chromatid có một phân tử DNA."
+ ],
+ [
+  "h00",
+  "Em nhìn thước Độ dài, đang đầy hay ngắn?",
+  "vi",
+  "Em nhìn thước Độ dài: đang đầy hay ngắn?"
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "So thước Độ dài với lúc trước nhé."
+ ],
+ [
+  "h11",
+  "Em dò theo sợi, có chỗ nào hở không?",
+  "vi",
+  "Em dò theo sợi: có chỗ nào hở không?"
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "So thước Độ dài với lúc trước nhé."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Kéo thanh Duỗi thử xem, sợi có rời ra không?"
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Thước Độ dài còn lại bao nhiêu?"
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Kéo thanh Duỗi thử xem, sợi có rời ra không?"
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Kéo thanh Duỗi rồi đếm số sợi nhé."
+ ],
+ [
+  "q11",
+  "[cham]Câu tiếp theo. DNA có bị đứt không?",
+  "vi",
+  "Câu tiếp theo. DNA có bị đứt không?"
+ ],
+ [
+  "q21",
+  "[cham]Câu tiếp theo. DNA có bị đứt không?",
+  "vi",
+  "Câu tiếp theo. DNA có bị đứt không?"
+ ],
+ [
+  "q31",
+  "[cham]Câu tiếp theo. DNA có bị đứt không?",
+  "vi",
+  "Câu tiếp theo. DNA có bị đứt không?"
+ ],
+ [
+  "g0",
+  "[cham]Sợi DNA duỗi thẳng, rất mảnh và dài.",
+  "vi",
+  "Sợi DNA duỗi thẳng, rất mảnh và dài."
+ ],
+ [
+  "g1",
+  "[cham]DNA quấn quanh các hạt protein histone, giống như chuỗi ngọc.",
+  "vi",
+  "DNA quấn quanh các hạt protein histone, giống như chuỗi ngọc."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Chuỗi hạt cuộn lại thành sợi nhiễm sắc, dày và ngắn hơn."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Sợi nhiễm sắc cuộn xoắn thêm nhiều mức, thành nhiễm sắc thể."
+ ],
+ [
+  "g4",
+  "[cham]Đây là nhiễm sắc thể kép, gồm hai chromatid chị em, có hai phân tử DNA.",
+  "vi",
+  "Đây là nhiễm sắc thể kép, gồm hai chromatid chị em, có hai phân tử DNA."
+ ],
+ [
+  "gen1",
+  "[cham]Đoạn màu vàng là một gene. Em dõi theo nó khi sợi cuộn lại nhé.",
+  "vi",
+  "Đoạn màu vàng là một gene. Em dõi theo nó khi sợi cuộn lại nhé."
+ ],
+ [
+  "gen0",
+  "[cham]Đã tắt màu của gene.",
+  "vi",
+  "Đã tắt màu của gene."
+ ],
+ [
+  "doi1",
+  "[cham]Sợi duỗi ra, DNA nhân đôi, rồi hai phân tử DNA cùng cuộn lại.",
+  "vi",
+  "Sợi duỗi ra, DNA nhân đôi, rồi hai phân tử DNA cùng cuộn lại."
+ ],
+ [
+  "doi0",
+  "[cham]Trở về một phân tử DNA.",
+  "vi",
+  "Trở về một phân tử DNA."
+ ],
+ [
+  "nv0",
+  "[cham]Kéo tới lúc DNA quấn quanh hạt histone.",
+  "vi",
+  "Kéo tới lúc DNA quấn quanh hạt histone."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Cuộn sợi thật gọn thành nhiễm sắc thể."
+ ],
+ [
+  "nv2",
+  "[cham]Làm ra nhiễm sắc thể có hai chromatid.",
+  "vi",
+  "Làm ra nhiễm sắc thể có hai chromatid."
+ ]
+]

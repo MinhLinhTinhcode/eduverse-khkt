@@ -1,0 +1,296 @@
+[
+ [
+  "i1",
+  "[thuong]Vịnh Hạ Long có rất nhiều đảo đá vôi.",
+  "vi",
+  "Vịnh Hạ Long có rất nhiều đảo đá vôi."
+ ],
+ [
+  "i2",
+  "[thuong]Trong lòng đảo là những hang động tuyệt đẹp.",
+  "vi",
+  "Trong lòng đảo là những hang động tuyệt đẹp."
+ ],
+ [
+  "i3",
+  "[thuong]Và mọi chuyện bắt đầu từ… || [cham]một giọt nước!",
+  "vi",
+  "Và mọi chuyện bắt đầu từ… một giọt nước!"
+ ],
+ [
+  "pred",
+  "[nhanh]Đá vôi cứng như thế, vậy mà bên trong lại rỗng thành hang! | [cham]Cái gì đã đục rỗng nó?",
+  "vi",
+  "Đá vôi cứng như thế, vậy mà bên trong lại rỗng thành hang! Cái gì đã đục rỗng nó?"
+ ],
+ [
+  "o0",
+  "[nhanh]Giọt mưa đang lao qua không khí. | [thuong]Nó lấy thêm khí gì?",
+  "vi",
+  "Giọt mưa đang lao qua không khí. Nó lấy thêm khí gì?"
+ ],
+ [
+  "o1",
+  "[thuong]Nước len vào khe nứt của đá vôi. Nếu là mưa acid, đá còn bị ăn mòn mạnh hơn. | [cham]Nhìn khe nứt nhé…",
+  "vi",
+  "Nước len vào khe nứt của đá vôi. Nếu là mưa acid, đá còn bị ăn mòn mạnh hơn. Nhìn khe nứt nhé…"
+ ],
+ [
+  "o2",
+  "[thuong]Nước rút đi, chỉ còn một giọt đọng trên trần hang. | [cham]Thứ gì bay ra? Thứ gì bám lại?",
+  "vi",
+  "Nước rút đi, chỉ còn một giọt đọng trên trần hang. Thứ gì bay ra? Thứ gì bám lại?"
+ ],
+ [
+  "o3",
+  "[nhanh]Từng giọt, từng giọt, hết năm này sang năm khác! | [thuong]Trần hang và sàn hang có gì mới?",
+  "vi",
+  "Từng giọt, từng giọt, hết năm này sang năm khác! Trần hang và sàn hang có gì mới?"
+ ],
+ [
+  "o4",
+  "[thuong]Rất nhiều năm nữa trôi qua. | [cham]Hai khối đá ở giữa hang sẽ ra sao?",
+  "vi",
+  "Rất nhiều năm nữa trôi qua. Hai khối đá ở giữa hang sẽ ra sao?"
+ ],
+ [
+  "sum",
+  "[cham]Đá vôi tan dần trong nước có khí carbon dioxide, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá.",
+  "vi",
+  "Đá vôi tan dần trong nước có khí carbon dioxide, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "[cham]Nước mưa có khí carbon dioxide hoà tan dần đá vôi. Qua rất nhiều năm, hang động hình thành.",
+  "vi",
+  "Nước mưa có khí carbon dioxide hoà tan dần đá vôi. Qua rất nhiều năm, hang động hình thành."
+ ],
+ [
+  "g0",
+  "[cham]Nước mưa rơi qua không khí, lấy thêm khí carbon dioxide.",
+  "vi",
+  "Nước mưa rơi qua không khí, lấy thêm khí carbon dioxide."
+ ],
+ [
+  "g1",
+  "[cham]Thành phần chính của đá vôi là calcium carbonate. Chất này tan dần trong nước có khí carbon dioxide, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động.",
+  "vi",
+  "Thành phần chính của đá vôi là calcium carbonate. Chất này tan dần trong nước có khí carbon dioxide, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động."
+ ],
+ [
+  "g2",
+  "[cham]Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành calcium carbonate rắn, khí carbon dioxide và hơi nước.",
+  "vi",
+  "Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành calcium carbonate rắn, khí carbon dioxide và hơi nước."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Từng lớp mỏng chồng lên nhau. Từ trần mọc xuống là nhũ đá. Từ sàn mọc lên là măng đá."
+ ],
+ [
+  "g4",
+  "",
+  "vi",
+  "Sau rất nhiều năm, nhũ đá và măng đá gặp nhau, thành cột đá."
+ ],
+ [
+  "g5",
+  "",
+  "vi",
+  "Nhũ đá lớn rất chậm. Khi thăm hang, các em không chạm, không bẻ nhũ đá nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How can water make a cave?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "Rainwater with carbon dioxide slowly dissolves limestone. Over many years, this makes a cave."
+ ],
+ [
+  "w_bay",
+  "mau",
+  "en",
+  "Welcome to Ha Long Bay."
+ ],
+ [
+  "w_cave",
+  "mau",
+  "en",
+  "A cave."
+ ],
+ [
+  "w_drop",
+  "mau",
+  "en",
+  "A drop of water."
+ ],
+ [
+  "w_co2",
+  "mau",
+  "en",
+  "Carbon dioxide."
+ ],
+ [
+  "w_rock",
+  "mau",
+  "en",
+  "Limestone."
+ ],
+ [
+  "w_tite",
+  "mau",
+  "en",
+  "A stalactite."
+ ],
+ [
+  "w_mite",
+  "mau",
+  "en",
+  "A stalagmite."
+ ],
+ [
+  "w_col",
+  "mau",
+  "en",
+  "A column."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "[cham]Đó là khí carbon dioxide trong không khí.",
+  "vi",
+  "Đó là khí carbon dioxide trong không khí."
+ ],
+ [
+  "y10",
+  "[cham]Đá vôi tan dần trong nước có khí carbon dioxide, tạo ra muối tan.",
+  "vi",
+  "Đá vôi tan dần trong nước có CO₂, tạo ra muối tan."
+ ],
+ [
+  "y20",
+  "[cham]Muối tan chuyển hoá, giải phóng khí carbon dioxide.",
+  "vi",
+  "Muối tan chuyển hoá, giải phóng khí CO₂."
+ ],
+ [
+  "y21",
+  "[cham]Calcium carbonate rắn đọng lại thành lớp rất mỏng.",
+  "vi",
+  "CaCO₃ rắn đọng lại thành lớp rất mỏng."
+ ],
+ [
+  "y30",
+  "Nhũ đá mọc từ trần hang xuống.",
+  "vi",
+  "Stalactite có chữ C: ceiling, trần hang."
+ ],
+ [
+  "y31",
+  "Măng đá mọc từ sàn hang lên.",
+  "vi",
+  "Stalagmite có chữ G: ground, sàn hang."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Cột đá nối trần hang với sàn hang."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em đọc nhãn trên các hạt bay vào giọt mưa."
+ ],
+ [
+  "h10",
+  "Em nhìn khe nứt, rộng ra hay hẹp lại?",
+  "vi",
+  "Em nhìn khe nứt: rộng ra hay hẹp lại?"
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em đọc nhãn trên các hạt đang bay ra."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em nhìn vòng màu kem quanh giọt nước."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em chạm vào khối đá treo trên trần để xem tên."
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Em nhìn khối đá nằm ngay dưới giọt nước rơi."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em nhìn khối đá lớn ở giữa hang."
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Thứ gì bám lại trên trần?"
+ ],
+ [
+  "q31",
+  "",
+  "vi",
+  "Câu tiếp theo. Măng đá mọc từ đâu?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Đây là cả hòn đảo đá vôi, nhìn từ xa."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc nước hoà tan đá vôi thành hang."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Tìm khối đá mọc từ trần hang xuống."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc nhũ đá gặp măng đá."
+ ]
+]

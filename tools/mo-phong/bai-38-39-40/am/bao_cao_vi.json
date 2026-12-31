@@ -1,0 +1,380 @@
+{
+ "i1": {
+  "doc": "[nhanh]Tóc của em làm từ gì? | [thuong]Từ một loại prô tê in tên là kê ra tin!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tóc của em làm từ gì / từ một loại protein tên là keartine",
+  "khop": 0.95,
+  "nhip": 6.0,
+  "can_nguoi_nghe": true
+ },
+ "i2": {
+  "doc": "[thuong]Tế bào tạo ra prô tê in theo thông tin di truyền trong nhân.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tế bào tạo ra protein theo thông tin di chuyển trong nhân",
+  "khop": 1.0,
+  "nhip": 5.9,
+  "can_nguoi_nghe": true
+ },
+ "i3": {
+  "doc": "[thuong]Thông tin ấy nằm trên gen, | [cham]một đoạn của phân tử đê en a.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "thông tin ấy nằm trên gen / một đoạn của phân tử dna",
+  "khop": 0.95,
+  "nhip": 5.4,
+  "can_nguoi_nghe": true
+ },
+ "pred": {
+  "doc": "[thuong]gen ở trong nhân. prô tê in lại được tổng hợp ở ri bô xôm, bên ngoài nhân! | [cham]Thông tin ra ngoài bằng cách nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gen ở trong nhân protein lại được tổng hợp ở ribosom bên ngoài nhân / thông tin ra ngoài bằng cách nào",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ },
+ "o4": {
+  "doc": "[thuong]Chuỗi pô li pép tít dài dần ra. | [cham]Hình dạng của nó đang thay đổi…",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chuỗi poly pep tiết dài dần ra / hình dạng của nó đang thay đổi",
+  "khop": 0.98,
+  "nhip": 5.2,
+  "can_nguoi_nghe": true
+ },
+ "sum": {
+  "doc": "[cham]Phiên mã là quá trình tổng hợp a rờ en a dựa trên gen. Dịch mã là quá trình tổng hợp chuỗi pô li pép tít dựa trên em a rờ en a.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phiên mã là quá trình tổng hợp a dựa trên gen dịch mã là quá trình tổng hợp chuỗi poly peptit dựa trên a",
+  "khop": 0.93,
+  "nhip": 3.9,
+  "can_nguoi_nghe": true
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "[cham]gen là một đoạn của phân tử đê en a, mang thông tin di truyền. Trong hình, gen là đoạn màu vàng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gen là một đoạn của phân tử dna mang thông tin di truyền trong hình gen là đoạn màu vàng",
+  "khop": 0.99,
+  "nhip": 4.5,
+  "can_nguoi_nghe": true
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "[cham]gen là một đoạn của phân tử đê en a.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gen là một đoạn của phân tử dna",
+  "khop": 0.96,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ },
+ "y10": {
+  "doc": "[cham]a rờ en a chỉ có một mạch.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "a dna chỉ có một mạch",
+  "khop": 0.94,
+  "nhip": 6.3,
+  "can_nguoi_nghe": true
+ },
+ "y11": {
+  "doc": "[cham]a rờ en a không có tê. A liên kết với u.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "a dna không có t a liên kết với u",
+  "khop": 0.94,
+  "nhip": 5.5,
+  "can_nguoi_nghe": true
+ },
+ "y40": {
+  "doc": "Phần cuộn xoắn là kiến thức mở rộng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phần cuộn xoắn là kiến thức mở rộng",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em nhìn đoạn màu vàng, nó nằm trên phân tử nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn đoạn màu vàng nó nằm trên phân tử nào",
+  "khop": 1.0,
+  "nhip": 6.1,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em đếm số sợi màu đỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm số sợi màu đỏ",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em tìm chữ A ở mạch dưới, rồi nhìn chữ ngay trên nó.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em tìm chữ a ở mạch dưới rồi nhìn chữ ngay trên nó",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em nhìn sợi màu đỏ đang nằm ở đâu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn sợi màu đỏ đang nằm ở đâu",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "Em nhìn sợi màu vàng đang nằm ở đâu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn sợi màu vàng đang nằm ở đâu",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "[cham]Em đếm số nu clê ô tít trong ô màu vàng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm số nu letit trong ô màu vàng",
+  "khop": 0.96,
+  "nhip": 5.9,
+  "can_nguoi_nghe": true
+ },
+ "h40": {
+  "doc": "Em so hình dạng lúc đầu và lúc sau.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so hình dạng lúc đầu và lúc sau",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. A trên mạch khuôn liên kết với gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo a trên mạch khu liên kết với gì",
+  "khop": 0.97,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "q31": {
+  "doc": "[cham]Câu tiếp theo. Mỗi cô đon mã hoá cho cái gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo mỗi côn mã hóa cho cái gì",
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "toan": {
+  "doc": "Đây là cả tế bào. Nhân ở bên trái, tế bào chất ở bên phải.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là cả tế bào nhân ở bên trái tế bào chất ở bên phải",
+  "khop": 1.0,
+  "nhip": 5.9,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "[cham]Tìm một a mi nô a xít.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm một amino axit",
+  "khop": 1.0,
+  "nhip": 7.4,
+  "can_nguoi_nghe": true
+ },
+ "o0": {
+  "doc": "[thuong]Đây là phân tử đê en a. | Đoạn màu vàng kia có gì đặc biệt?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là phân tử dna / đoạn màu vàng kia có gì đặc biệt",
+  "khop": 0.93,
+  "nhip": 7.4,
+  "can_nguoi_nghe": true
+ },
+ "o1": {
+  "doc": "[ratcham]a rờ en a pô li mê ra vào việc! Nó tách hai mạch đê en a và tổng hợp em a rờ en a. | Các nu clê ô tít liên kết với nhau thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "a na polymera vào việc nó tách hai mạch dna và tổng hợp marna / các nu lê otit liên kết với nhau thế nào",
+  "khop": 0.92,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "o2": {
+  "doc": "[thuong]em a rờ en a tới lỗ trên màng nhân. | [cham]Phân tử nào đi ra, phân tử nào ở lại?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "marna tới lỗ trên màng nhân / phân tử nào đi ra phân tử nào ở lại",
+  "khop": 0.94,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "o3": {
+  "doc": "[ratcham]ri bô xôm bắt đầu dịch mã. | Mỗi cô đon gồm mấy nu clê ô tít? tê a rờ en a mang gì tới?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ri bosom bắt đầu dịch mã / mỗi côn gồm mấy nu letit tia mang gì tới",
+  "khop": 0.84,
+  "nhip": 4.5,
+  "can_nguoi_nghe": true
+ },
+ "fin": {
+  "doc": "[cham]gen được phiên mã thành em a rờ en a. em a rờ en a ra khỏi nhân. ri bô xôm dịch mã em a rờ en a, tạo nên prô tê in.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gen được phiên mã thành marna ra khỏi nhân reboxon dịch mã marna tạo nên protein",
+  "khop": 0.88,
+  "nhip": 3.5,
+  "can_nguoi_nghe": true
+ },
+ "g1": {
+  "doc": "[cham]a rờ en a pô li mê ra tách hai mạch đê en a, dùng một mạch làm khuôn để tổng hợp em a rờ en a. Các nu clê ô tít liên kết theo nguyên tắc bổ sung. Đây là phiên mã.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "agha polymer tách hai mạch dna dùng một mạch làm khuôn để tổng hợp marna các nu letit liên kết theo nguyên tắc bổ sung đây là phiên mã",
+  "khop": 0.94,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ },
+ "g2": {
+  "doc": "[cham]em a rờ en a đi ra tế bào chất, nơi có ri bô xôm. đê en a ở lại trong nhân.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em a rna đi ra tế bào chất nơi có ribosom để em a ở lại trong nhân",
+  "khop": 0.96,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "g3": {
+  "doc": "[cham]Mỗi bộ ba nu clê ô tít liền kề trên em a rờ en a là một cô đon. tê a rờ en a mang a mi nô a xít tương ứng tới. Các a mi nô a xít nối nhau thành chuỗi pô li pép tít. Đây là dịch mã.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mỗi bộ bau letit liền kề trên marna là một coonna mang amino axit tương ứng tới các amino axit nối nhau thành chuỗi poly petit đây là dịch mã",
+  "khop": 0.94,
+  "nhip": 4.6,
+  "can_nguoi_nghe": true
+ },
+ "g4": {
+  "doc": "[cham]Gặp cô đon kết thúc, chuỗi pô li pép tít rời ra, rồi cuộn xoắn thành prô tê in. Ví dụ, kê ra tin cấu tạo nên tóc.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gặp côn kết thúc chuỗi poly peptit rời ra rồi cuộn xoắn thành protein ví dụ kê ra tín cấu tạo nên tóc",
+  "khop": 0.99,
+  "nhip": 4.5,
+  "can_nguoi_nghe": true
+ },
+ "g5": {
+  "doc": "[ratcham]Như vậy, gen quy định em a rờ en a, em a rờ en a quy định prô tê in, và prô tê in biểu hiện thành tính trạng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "như vậy gen quy định marna quy định protein và protein biểu hiện thành tính trạng",
+  "khop": 0.92,
+  "nhip": 4.1,
+  "can_nguoi_nghe": true
+ },
+ "y20": {
+  "doc": "[cham]em a rờ en a truyền đạt thông tin di truyền.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "marna truyền đạt thông tin di chuyển",
+  "khop": 0.95,
+  "nhip": 6.1,
+  "can_nguoi_nghe": true
+ },
+ "y21": {
+  "doc": "[cham]đê en a nằm trong nhân tế bào.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "dna nằm trong nhân tế bào",
+  "khop": 0.95,
+  "nhip": 7.5,
+  "can_nguoi_nghe": true
+ },
+ "y30": {
+  "doc": "[cham]cô đon là bộ ba nu clê ô tít liền kề trên em a rờ en a.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "coron là bộ ba nu letit liền kề trên marna",
+  "khop": 0.93,
+  "nhip": 6.8,
+  "can_nguoi_nghe": true
+ },
+ "y31": {
+  "doc": "[cham]tê a rờ en a vận chuyển a mi nô a xít tương ứng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giờ ea vận chuyển amino axit tương ứng",
+  "khop": 0.94,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "h31": {
+  "doc": "[ratcham]Em nhìn quả cầu gắn trên đầu mỗi tê a rờ en a.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn quả cầu gắn trên đầu mỗi tia",
+  "khop": 0.89,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ },
+ "q21": {
+  "doc": "[cham]Câu tiếp theo. đê en a ở đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo dna ở đâu",
+  "khop": 0.95,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ },
+ "nv0": {
+  "doc": "[cham]Tìm gen trên phân tử đê en a.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm gen trên phân tử dna",
+  "khop": 0.95,
+  "nhip": 6.4,
+  "can_nguoi_nghe": true
+ },
+ "nv1": {
+  "doc": "[cham]Kéo tới lúc em a rờ en a ra khỏi nhân.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc em a dở em a ra khỏi nhân",
+  "khop": 0.96,
+  "nhip": 4.4,
+  "can_nguoi_nghe": true
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "bai-14": {
+  "i1": "[nhanh]Một hòn than đen sì… có thể thắp sáng cả căn phòng! | [cham]Bằng cách nào?",
+  "i2": "[nhanh]Than cháy, toả nhiệt rất mạnh. Nước nóng lên, sôi, rồi hoá hơi.",
+  "i3": "[nhanh]Hơi nước ào ra, đẩy tua-bin quay tít!",
+  "i4": "[thuong]Tua-bin kéo theo một khung dây, quay giữa hai cực nam châm. | Và điện sinh ra ở đó.",
+  "pred": "[nhanh]Khung vẫn quay, nam châm vẫn ở đó. Vậy mà có lúc… || [cham]dòng điện bằng không! | [thuong]Theo em, đó là lúc nào?",
+  "o0": "[thuong]Mặt khung đang vuông góc với đường sức từ. | Đếm số đường sức, rồi nhìn ngọn đèn. | [cham]Có gì lạ không?",
+  "o1": "[nhanh]Quay thêm một phần tư vòng! | [thuong]Điều gì vừa thay đổi?",
+  "o2": "[nhanh]Nửa vòng rồi! | [thuong]Em đoán xem, đèn sẽ thế nào?",
+  "o3": "[thuong]Khung lại song song với đường sức. Nhìn đồ thị nhé… || [cham]Dòng điện đã đổi chiều!"
+ },
+ "bai-17": {
+  "i1": "[nhanh]Ngoài khơi, gió mạnh và ổn định hơn trong đất liền.",
+  "i2": "[thuong]Vì thế người ta dựng ở đó những tua-bin gió khổng lồ.",
+  "i3": "[nhanh]Bên trong nó giấu những gì? | Mình chui vào xem!",
+  "pred": "[nhanh]Trong gió không có sẵn điện. | [thuong]Vậy tua-bin gió lấy điện từ đâu ra?",
+  "o0": "[nhanh]Gió ập tới! | [thuong]Bộ phận nào đón gió đầu tiên?",
+  "o1": "[nhanh]Mở vỏ ra! | [thuong]Đây là trục gắn với cánh. Nó quay nhanh hay chậm?",
+  "o2": "[thuong]Các bánh răng ăn khớp với nhau. Đây là hộp số. | Trục nào quay nhanh hơn?",
+  "o3": "[nhanh]Tới trái tim của tua-bin: máy phát điện! | [thuong]Phần nào quay, phần nào đứng yên?",
+  "o4": "[thuong]Điện bắt đầu hành trình về nhà. | Em dò theo dây cáp, từ biển vào đất liền."
+ },
+ "bai-18-20": {
+  "i1": "[nhanh]Máy bay cần vật liệu vừa nhẹ, vừa bền.",
+  "i2": "[thuong]Nhôm nguyên chất thì nhẹ. | Nhưng lại mềm!",
+  "i3": "[thuong]Lời giải là hợp kim của nhôm.",
+  "pred": "[nhanh]Chỉ thêm một ít nguyên tố khác, nhôm mềm đã cứng hơn hẳn! | [cham]Vì sao vậy?",
+  "o0": "[nhanh]Phóng to miếng nhôm lên rất nhiều lần! | [thuong]Các nguyên tử này có giống nhau không?",
+  "o1": "[nhanh]Viên bi thép ấn xuống! | [thuong]Nhìn các lớp nguyên tử, rồi nhìn mặt nhôm.",
+  "o2": "[thuong]Giờ ta thêm đồng và một số nguyên tố khác. | Em tìm những nguyên tử mới nhé.",
+  "o3": "[nhanh]So tài! Hai viên bi, lực ấn bằng nhau. | [cham]Bên nào lõm sâu hơn?",
+  "o4": "[thuong]Đây là thép. | Em có thấy những nguyên tử nhỏ xíu màu đen không?"
+ },
+ "bai-20": {
+  "i1": "[nhanh]Cầu, nhà cửa, xe cộ: đâu đâu cũng có sắt thép.",
+  "i2": "[thuong]Vậy mà trong tự nhiên, sắt thường ở dạng hợp chất, nằm trong quặng.",
+  "i3": "[thuong]Muốn có gang từ quặng, người ta cần một chiếc lò khổng lồ. || [cham]Lò cao!",
+  "pred": "[thuong]Trong quặng, sắt đang liên kết với oxygen. | [cham]Làm thế nào tách được sắt ra?",
+  "o0": "[thuong]Lò cao được cắt đôi để em nhìn vào trong. | Nguyên liệu vào lò từ đâu?",
+  "o1": "[nhanh]Thổi không khí nóng vào, than cốc cháy rực! | [thuong]Em nhìn trong kính phóng to.",
+  "o2": "[thuong]Khí CO gặp quặng sắt. | [cham]Nó lấy đi thứ gì?",
+  "o3": "[thuong]Đá vôi giúp tạo ra xỉ. Nhìn xuống đáy lò: | xỉ và gang lỏng, cái nào nổi lên trên?",
+  "o4": "[nhanh]Mở cửa lò! | [thuong]Gang lỏng, xỉ và khí thải ra ở những đâu? | [cham]Nhớ nhé: khí CO rất độc."
+ },
+ "bai-24-26-27": {
+  "i1": "[nhanh]Nải chuối chín đang lặng lẽ toả ra một chất khí. | [cham]Đó là ethylene.",
+  "i2": "[thuong]Đem ủ, đường trong chuối lên men thành ethylic alcohol, rồi thành giấm, có acetic acid.",
+  "i3": "[nhanh]Bất ngờ chưa? | [thuong]Cả ba chất đều có hai nguyên tử carbon!",
+  "pred": "[thuong]Ethylic alcohol và acetic acid đều có hai nguyên tử carbon. | [nhanh]Vậy mà chỉ acetic acid làm giấm chua! | [cham]Vì sao?",
+  "o0": "[thuong]Đây là phân tử ethylene. | Nhìn kĩ chỗ nối giữa hai nguyên tử carbon.",
+  "o1": "[nhanh]Trong nhà máy, nước cộng vào ethylene, cần có acid và nhiệt độ. | [thuong]Nhóm nguyên tử nào vừa xuất hiện?",
+  "o2": "[thuong]Giờ tới lượt oxygen, với sự giúp sức của men giấm. | Đầu bên phải của phân tử thay đổi thế nào?",
+  "o3": "[thuong]Ba phân tử đứng cạnh nhau. | Chúng giống nhau ở điểm nào?",
+  "o4": "[nhanh]Thử tài quỳ tím! | [thuong]Ba lọ, ba mẩu giấy quỳ tím ẩm. | [cham]Giấy nào đổi màu?"
+ },
+ "bai-25": {
+  "i1": "[nhanh]Đổ xăng, nổ máy, xe lao đi!",
+  "i2": "[thuong]Xăng ấy được làm từ dầu mỏ.",
+  "i3": "[thuong]Còn dầu mỏ… đang nằm sâu dưới đáy biển.",
+  "pred": "[thuong]Dưới giàn khoan này có dầu. | [cham]Dầu nằm ở đâu?",
+  "o0": "[nhanh]Cắt khối đất đá ra xem! | [thuong]Phần màu đen là đá chứa dầu. | [cham]Dầu nằm trong những khe rất nhỏ của đá, không phải một hồ dầu.",
+  "o1": "[thuong]Lại gần hơn. Mỏ dầu có mấy lớp? | Lớp nào ở trên, lớp nào ở dưới?",
+  "o2": "[nhanh]Mũi khoan đi xuống! | [thuong]Nó sẽ dừng ở lớp nào?",
+  "o3": "[nhanh]Dầu lên rồi! | [thuong]Em nhìn trong ống dẫn, rồi nhìn con tàu.",
+  "o4": "[thuong]Dầu thô đã tới nhà máy lọc dầu. | Mỗi tầng của tháp cho ta sản phẩm gì?"
+ },
+ "bai-30": {
+  "i1": "[thuong]Hạt gạo chứa rất nhiều tinh bột.",
+  "i2": "[thuong]Chiếc nón lá thì nhiều cellulose.",
+  "i3": "[nhanh]Khác nhau xa thế, | [cham]mà đều được xây từ glucose!",
+  "pred": "[nhanh]Cơm thì ta tiêu hoá được, giấy thì không! | [thuong]Mà cả hai đều xây từ glucose. | [cham]Vì sao?",
+  "o0": "[thuong]Đây là các đơn vị glucose. | Em nhìn kĩ hai hàng, và nhớ hình dạng của chúng nhé.",
+  "o1": "[nhanh]Các glucose nối thành mạch, từng phân tử nước tách ra! | [cham]Để ý nhé: chỗ nối ở hai mạch không giống nhau.",
+  "o2": "[thuong]Từ đây, hai mạch rẽ hai hướng. | Mạch nào xoắn, mạch nào thẳng?",
+  "o3": "[nhanh]Nhỏ vài giọt iodine! | [cham]Hàng nào sẽ đổi màu?",
+  "o4": "[thuong]Enzyme trong cơ thể người vào cuộc. | [cham]Nó xử lí được chất nào?"
+ },
+ "bai-34": {
+  "i1": "[thuong]Vịnh Hạ Long có rất nhiều đảo đá vôi.",
+  "i2": "[thuong]Trong lòng đảo là những hang động tuyệt đẹp.",
+  "i3": "[thuong]Và mọi chuyện bắt đầu từ… || [cham]một giọt nước!",
+  "pred": "[nhanh]Đá vôi cứng như thế, vậy mà bên trong lại rỗng thành hang! | [cham]Cái gì đã đục rỗng nó?",
+  "o0": "[nhanh]Giọt mưa đang lao qua không khí. | [thuong]Nó lấy thêm khí gì?",
+  "o1": "[thuong]Nước len vào khe nứt của đá vôi. Nếu là mưa acid, đá còn bị ăn mòn mạnh hơn. | [cham]Nhìn khe nứt nhé…",
+  "o2": "[thuong]Nước rút đi, chỉ còn một giọt đọng trên trần hang. | [cham]Thứ gì bay ra? Thứ gì bám lại?",
+  "o3": "[nhanh]Từng giọt, từng giọt, hết năm này sang năm khác! | [thuong]Trần hang và sàn hang có gì mới?",
+  "o4": "[thuong]Rất nhiều năm nữa trôi qua. | [cham]Hai khối đá ở giữa hang sẽ ra sao?"
+ },
+ "bai-38-39-40": {
+  "i1": "[nhanh]Tóc của em làm từ gì? | [thuong]Từ một loại protein tên là keratin!",
+  "i2": "[thuong]Tế bào tạo ra protein theo thông tin di truyền trong nhân.",
+  "i3": "[thuong]Thông tin ấy nằm trên gene, | [cham]một đoạn của phân tử DNA.",
+  "pred": "[thuong]Gene ở trong nhân. Protein lại được tổng hợp ở ribosome, bên ngoài nhân! | [cham]Thông tin ra ngoài bằng cách nào?",
+  "o0": "[thuong]Đây là phân tử DNA. | Đoạn màu vàng kia có gì đặc biệt?",
+  "o1": "[nhanh]RNA polymerase vào việc! Nó tách hai mạch DNA và tổng hợp mRNA. | [thuong]Các nucleotide liên kết với nhau thế nào?",
+  "o2": "[thuong]mRNA tới lỗ trên màng nhân. | [cham]Phân tử nào đi ra, phân tử nào ở lại?",
+  "o3": "[thuong]Ribosome bắt đầu dịch mã. | Mỗi codon gồm mấy nucleotide? tRNA mang gì tới?",
+  "o4": "[thuong]Chuỗi polypeptide dài dần ra. | [cham]Hình dạng của nó đang thay đổi…"
+ },
+ "bai-42": {
+  "i1": "[thuong]Đây là một tế bào.",
+  "i2": "[thuong]Bên trong là nhân, nhỏ xíu.",
+  "i3": "[thuong]Trong nhân có các nhiễm sắc thể.",
+  "i4": "[nhanh]Duỗi một nhiễm sắc thể ra… || [cham]ta gặp sợi DNA!",
+  "pred": "[nhanh]Tổng chiều dài DNA trong nhân lên tới hàng mét, mà nhân thì bé tí! | [cham]Làm sao nhét vừa?",
+  "o0": "[thuong]Sợi DNA đang duỗi thẳng. | Nhìn độ dày của sợi, rồi nhìn thước đo.",
+  "o1": "[thuong]Những hạt tròn là protein histone. | [nhanh]Trông có giống chuỗi ngọc không?",
+  "o2": "[nhanh]Chuỗi hạt vừa cuộn lại! | [thuong]Thước đo thay đổi thế nào?",
+  "o3": "[nhanh]Cuộn nữa, cuộn nữa! | [thuong]Đố em tìm được đoạn gene màu vàng.",
+  "o4": "[thuong]Sợi duỗi ra, DNA nhân đôi, rồi cùng cuộn lại. | [cham]Bây giờ có mấy phân tử DNA?"
+ },
+ "bai-43": {
+  "i1": "[thuong]Lúc đầu, trong quả trứng gà chỉ có một tế bào hợp tử.",
+  "i2": "[nhanh]Vậy mà gà con nở ra có tới hàng tỉ tế bào!",
+  "i3": "[thuong]Bí quyết là… | [cham]tế bào biết phân chia.",
+  "pred": "[thuong]Một tế bào sắp tách làm hai. | [cham]Các nhiễm sắc thể sẽ được chia thế nào?",
+  "o0": "[thuong]Đây là một tế bào mẹ. | Trong nhân có mấy nhiễm sắc thể?",
+  "o1": "[nhanh]Tế bào chuẩn bị phân chia! | [thuong]Các nhiễm sắc thể xếp ở đâu?",
+  "o2": "[nhanh]Tách đôi rồi! | [thuong]Có mấy tế bào? Mỗi tế bào có mấy nhiễm sắc thể?",
+  "o3": "[thuong]Đây là tế bào khác, tham gia tạo giao tử. | [cham]Lần này, cái gì tách nhau ra?",
+  "o4": "[nhanh]Chưa hết! Hai tế bào này còn phân chia thêm một lần nữa. | [thuong]Em đếm lại nhé."
+ }
+}

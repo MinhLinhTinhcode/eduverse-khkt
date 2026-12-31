@@ -1,0 +1,350 @@
+[
+ [
+  "i1",
+  "[thuong]Than đá nằm sâu trong lòng đất, chứa rất nhiều carbon.",
+  "vi",
+  "Than đá nằm sâu trong lòng đất, chứa rất nhiều carbon."
+ ],
+ [
+  "i2",
+  "[nhanh]Nhà máy đốt than để làm ra điện.",
+  "vi",
+  "Nhà máy đốt than để làm ra điện."
+ ],
+ [
+  "i3",
+  "[thuong]Than cháy hết rồi, vậy carbon đi đâu? | [nhanh]Mình đi theo một nguyên tử carbon nhé!",
+  "vi",
+  "Than cháy hết rồi, vậy carbon đi đâu? Mình đi theo một nguyên tử carbon nhé!"
+ ],
+ [
+  "pred",
+  "[nhanh]Cả đống than to, đốt xong chỉ còn một ít tro! | [cham]Carbon ở trong than đã đi đâu?",
+  "vi",
+  "Cả đống than to, đốt xong chỉ còn một ít tro! Carbon ở trong than đã đi đâu?"
+ ],
+ [
+  "o0",
+  "[thuong]Quả cầu màu cam là nguyên tử carbon của chúng ta. | Nó đang đi cùng những nguyên tử nào?",
+  "vi",
+  "Quả cầu màu cam là nguyên tử carbon của chúng ta. Nó đang đi cùng những nguyên tử nào?"
+ ],
+ [
+  "o1",
+  "[nhanh]Khí này bay tới lá cỏ! | [thuong]Lá lấy khí gì, và thải ra khí gì?",
+  "vi",
+  "Khí này bay tới lá cỏ! Lá lấy khí gì, và thải ra khí gì?"
+ ],
+ [
+  "o2",
+  "[thuong]Trâu đang gặm cỏ. | [cham]Carbon đi vào đâu, rồi đi ra đâu?",
+  "vi",
+  "Trâu đang gặm cỏ. Carbon đi vào đâu, rồi đi ra đâu?"
+ ],
+ [
+  "o3",
+  "[thuong]Lần này, cây cối bị vùi lấp rất lâu trong lòng đất. | [cham]Chúng biến thành gì?",
+  "vi",
+  "Lần này, cây cối bị vùi lấp rất lâu trong lòng đất. Chúng biến thành gì?"
+ ],
+ [
+  "o4",
+  "[nhanh]Than được đào lên, đem đốt! | [thuong]Khí gì đang bay ra từ ống khói?",
+  "vi",
+  "Than được đào lên, đem đốt! Khí gì đang bay ra từ ống khói?"
+ ],
+ [
+  "sum",
+  "",
+  "vi",
+  "Cây hấp thụ khí carbon dioxide khi quang hợp. Hô hấp và đốt nhiên liệu đưa khí này trở lại không khí. Cứ thế, carbon đi thành một vòng khép kín."
+ ],
+ [
+  "fin",
+  "[cham]Đốt than tạo ra khí carbon dioxide. Vì vậy, carbon đi vào không khí. Rồi cây lại lấy khí này.",
+  "vi",
+  "Đốt than tạo ra khí carbon dioxide. Vì vậy, carbon đi vào không khí. Rồi cây lại lấy khí này."
+ ],
+ [
+  "g0",
+  "",
+  "vi",
+  "Trong không khí, carbon nằm trong khí carbon dioxide. Mỗi phân tử có một nguyên tử carbon và hai nguyên tử oxygen."
+ ],
+ [
+  "g1",
+  "",
+  "vi",
+  "Cây xanh hấp thụ khí carbon dioxide để quang hợp. Carbon ở lại trong cây, còn khí oxygen bay ra."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Trâu ăn cỏ, carbon đi vào cơ thể trâu. Khi trâu hô hấp, carbon lại ra không khí, trong khí carbon dioxide."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Khi cây cối bị vùi lấp, sau hàng trăm triệu năm, chúng biến thành than đá."
+ ],
+ [
+  "g4",
+  "",
+  "vi",
+  "Khi con người đào than lên đốt, carbon trở lại không khí rất nhanh."
+ ],
+ [
+  "g5",
+  "",
+  "vi",
+  "Đốt nhiều nhiên liệu hoá thạch làm khí carbon dioxide tăng, Trái Đất nóng lên. Ta cần tiết kiệm năng lượng và trồng thêm cây."
+ ],
+ [
+  "lk",
+  "",
+  "vi",
+  "Đây là cả chu trình carbon. Mũi tên xanh là hấp thụ, mũi tên cam là phát thải."
+ ],
+ [
+  "lt",
+  "",
+  "vi",
+  "Trồng thêm cây, cây hấp thụ nhiều khí carbon dioxide hơn."
+ ],
+ [
+  "lb",
+  "",
+  "vi",
+  "Đốt nhiều than, khí carbon dioxide trong không khí tăng lên."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Where does carbon go when coal burns?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "Burning coal makes carbon dioxide. So the carbon goes into the air. Plants take in this gas."
+ ],
+ [
+  "w_c1",
+  "mau",
+  "en",
+  "This is coal."
+ ],
+ [
+  "w_c2",
+  "mau",
+  "en",
+  "This is a power station."
+ ],
+ [
+  "w_c3",
+  "mau",
+  "en",
+  "This is a carbon atom."
+ ],
+ [
+  "w_car",
+  "mau",
+  "en",
+  "This is carbon."
+ ],
+ [
+  "w_co2",
+  "mau",
+  "en",
+  "This is carbon dioxide."
+ ],
+ [
+  "w_oxy",
+  "mau",
+  "en",
+  "This is oxygen."
+ ],
+ [
+  "w_leaf",
+  "mau",
+  "en",
+  "This is a leaf."
+ ],
+ [
+  "w_buf",
+  "mau",
+  "en",
+  "This is a buffalo."
+ ],
+ [
+  "w_coal",
+  "mau",
+  "en",
+  "This is coal."
+ ],
+ [
+  "w_plant",
+  "mau",
+  "en",
+  "This is a power station."
+ ],
+ [
+  "w_sea",
+  "mau",
+  "en",
+  "This is the ocean."
+ ],
+ [
+  "w_tree",
+  "mau",
+  "en",
+  "This is a tree."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "Phân tử carbon dioxide có một nguyên tử carbon, hai nguyên tử oxygen.",
+  "vi",
+  "CO₂ có một nguyên tử carbon, hai nguyên tử oxygen."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Đó là quá trình quang hợp, cần có ánh sáng."
+ ],
+ [
+  "y11",
+  "",
+  "vi",
+  "Carbon ở lại trong cây."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Carbon có trong các chất hữu cơ của cỏ."
+ ],
+ [
+  "y21",
+  "",
+  "vi",
+  "Đó là quá trình hô hấp. Cây cối cũng hô hấp."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Than đá là nhiên liệu hoá thạch, hình thành hàng trăm triệu năm."
+ ],
+ [
+  "y40",
+  "Carbon cháy trong khí oxygen, tạo thành khí carbon dioxide và toả nhiều nhiệt.",
+  "vi",
+  "C + O₂ → CO₂, toả nhiều nhiệt."
+ ],
+ [
+  "y41",
+  "Khí carbon dioxide tăng làm Trái Đất nóng lên.",
+  "vi",
+  "CO₂ tăng làm Trái Đất nóng lên."
+ ],
+ [
+  "h00",
+  "Em đếm nhé, một quả cầu xê và hai quả cầu ô.",
+  "vi",
+  "Em đếm: một quả cầu C và hai quả cầu O."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em nhìn khí nào bay đến lá."
+ ],
+ [
+  "h11",
+  "",
+  "vi",
+  "Em đọc chữ trên hai quả cầu đang bay lên."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em nhìn quả cầu cam nằm ở đâu sau khi trâu ăn."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em đếm các quả cầu đi ra từ mũi trâu."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em nhìn lớp màu đen, chỗ quả cầu cam dừng lại."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em đọc chữ trên các quả cầu ở miệng ống khói."
+ ],
+ [
+  "h41",
+  "",
+  "vi",
+  "Em nhìn bầu trời: nhiều hay ít phân tử hơn lúc đầu?"
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Khí nào bay ra?"
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Trâu thở ra khí gì?"
+ ],
+ [
+  "q41",
+  "Câu tiếp theo. khí carbon dioxide trong không khí thế nào?",
+  "vi",
+  "Câu tiếp theo. CO₂ trong không khí thế nào?"
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc con trâu trả carbon về không khí."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc carbon nằm trong than đá."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Trồng thêm cây, rồi xem bầu trời thay đổi thế nào."
+ ]
+]

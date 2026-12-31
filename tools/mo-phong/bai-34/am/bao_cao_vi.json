@@ -1,0 +1,353 @@
+{
+ "i1": {
+  "doc": "[thuong]Vịnh Hạ Long có rất nhiều đảo đá vôi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "vịnh hạ long có rất nhiều đảo đá vôi",
+  "khop": 1.0,
+  "nhip": 6.1,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "[thuong]Trong lòng đảo là những hang động tuyệt đẹp.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong lòng đảo là những hang động tuyệt đẹp",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "[thuong]Và mọi chuyện bắt đầu từ… || [cham]một giọt nước!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "và mọi chuyện bắt đầu từ / một giọt nước",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "pred": {
+  "doc": "[nhanh]Đá vôi cứng như thế, vậy mà bên trong lại rỗng thành hang! | [cham]Cái gì đã đục rỗng nó?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đá vôi cứng như thế vậy mà bên trong lại rỗng thành hang / cái gì đã đục rộng nó",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "o0": {
+  "doc": "[nhanh]Giọt mưa đang lao qua không khí. | [thuong]Nó lấy thêm khí gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giọt mưa đang lao qua không khí / nó lấy thêm khí gì",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "[thuong]Nước len vào khe nứt của đá vôi. Nếu là mưa a xít, đá còn bị ăn mòn mạnh hơn. | [cham]Nhìn khe nứt nhé…",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nước len vào khe nứt của đá vôi nếu là mưa axit đá còn bị ăn mòn mạnh hơn / nhìn khè nứt nhá",
+  "khop": 0.92,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "o2": {
+  "doc": "[thuong]Nước rút đi, chỉ còn một giọt đọng trên trần hang. | [cham]Thứ gì bay ra? Thứ gì bám lại?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nước rút đi chỉ còn một giọt đọng trên trần hang / thứ gì bay ra thứ gì bám lại",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "o3": {
+  "doc": "[nhanh]Từng giọt, từng giọt, hết năm này sang năm khác! | [thuong]Trần hang và sàn hang có gì mới?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "từng giọt từng giọt hết năm này sang năm khác / chuẩn hàng và sàn hàng có gì mới",
+  "khop": 0.98,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "[thuong]Rất nhiều năm nữa trôi qua. | [cham]Hai khối đá ở giữa hang sẽ ra sao?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "rất nhiều năm nữa trôi qua / hai khối đá ở giữa hang sẽ ra sao",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "sum": {
+  "doc": "[cham]Đá vôi tan dần trong nước có khí các bon đai ốc xai, tạo thành hang động. Trong hang, muối tan lại chuyển hoá thành đá vôi rắn, tạo nên nhũ đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đá vôi tan dần trong nước có khí các bondai orc size tạo thành hang động trong hang muối tan lại chuyển hóa thành đá vôi rắn tạo nên nhũ đá",
+  "khop": 0.98,
+  "nhip": 3.8,
+  "can_nguoi_nghe": true
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "[cham]Nước mưa rơi qua không khí, lấy thêm khí các bon đai ốc xai.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nước mưa rơi qua không khí lấy thêm khí các bondai ốc xài",
+  "khop": 1.0,
+  "nhip": 3.4,
+  "can_nguoi_nghe": true
+ },
+ "g1": {
+  "doc": "[cham]Thành phần chính của đá vôi là can xi các bô nát. Chất này tan dần trong nước có khí các bon đai ốc xai, tạo ra muối tan. Đá vôi bị bào mòn, tạo thành hang động.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "thành phần chính của đá vôi là canxi cacbonat chất này tan dần trong nước có khí các bondai ốc size tạo ra mối tan đá vôi bị quào mòn tạo thành hang động",
+  "khop": 0.97,
+  "nhip": 4.4,
+  "can_nguoi_nghe": true
+ },
+ "g2": {
+  "doc": "[cham]Nước rút đi. Trên trần hang, muối tan chuyển hoá lại thành can xi các bô nát rắn, khí các bon đai ốc xai và hơi nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nước rút đi trên trần hang muối tan chuyển hóa lại thành canxi cacbonat rắn khí các bondai ốc sai và hơi nước",
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": true
+ },
+ "g3": {
+  "doc": "Từng lớp mỏng chồng lên nhau. Từ trần mọc xuống là nhũ đá. Từ sàn mọc lên là măng đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "từng lớp mỏng tròng lên nhau từ trần mọc xuống là nhũ đá từ sàn mọc lên là măng đá",
+  "khop": 1.0,
+  "nhip": 3.6,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "Sau rất nhiều năm, nhũ đá và măng đá gặp nhau, thành cột đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "sau rất nhiều năm nhũ đá và măng đá gặp nhau thành cột đá",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "g5": {
+  "doc": "Nhũ đá lớn rất chậm. Khi thăm hang, các em không chạm, không bẻ nhũ đá nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhũ đá lớn rất chậm khi thăm hang các em không chạm không bẻ nhú đá nhá",
+  "khop": 0.98,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "[cham]Đó là khí các bon đai ốc xai trong không khí.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đó là khí cacbondai ốc xài trong không khí",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "y10": {
+  "doc": "[cham]Đá vôi tan dần trong nước có khí các bon đai ốc xai, tạo ra muối tan.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đá vôi tan dần trong nước có khí các bondai ốc sài tạo ra mối tan",
+  "khop": 0.99,
+  "nhip": 3.4,
+  "can_nguoi_nghe": true
+ },
+ "y20": {
+  "doc": "[cham]Muối tan chuyển hoá, giải phóng khí các bon đai ốc xai.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "muối tan chuyển hóa giải phóng khí các bon daioxi",
+  "khop": 0.97,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "y21": {
+  "doc": "[cham]can xi các bô nát rắn đọng lại thành lớp rất mỏng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "canxi cacbonat rắn đọng lại thành lớp rất mỏng",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "y30": {
+  "doc": "Nhũ đá mọc từ trần hang xuống.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhũ đá mọc từ trần hang xuống",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "y31": {
+  "doc": "Măng đá mọc từ sàn hang lên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "măng đã mọc từ sàn hang lên",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Cột đá nối trần hang với sàn hang.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cột đã nối trần hàng với sàn hàng",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em đọc nhãn trên các hạt bay vào giọt mưa.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đọc nhãn trên các hạt bay vào giọt mưa",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em nhìn khe nứt, rộng ra hay hẹp lại?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn khe nứt rộng ra hay hẹp lại",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em đọc nhãn trên các hạt đang bay ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đọc nhãn trên các hạt đang bay ra",
+  "khop": 1.0,
+  "nhip": 5.9,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "Em nhìn vòng màu kem quanh giọt nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn vòng màu kem quanh giọt nước",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Em chạm vào khối đá treo trên trần để xem tên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em chạm vào khối đá treo trên trần để xem tên",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "h31": {
+  "doc": "Em nhìn khối đá nằm ngay dưới giọt nước rơi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn khối đá nằm ngay dưới giọt nước rơi",
+  "khop": 1.0,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em nhìn khối đá lớn ở giữa hang.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn khối đá lớn ở giữa hang",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Thứ gì bám lại trên trần?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo thứ gì bám lại trên trần",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. Măng đá mọc từ đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo măng đã mọc từ đâu",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "toan": {
+  "doc": "Đây là cả hòn đảo đá vôi, nhìn từ xa.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là cả hòn đảo đá vôi nhìn từ xa",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc nước hoà tan đá vôi thành hang.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc nước hòa tan đá vôi thành hang",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Tìm khối đá mọc từ trần hang xuống.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm khối đá mọc từ trần hang xuống",
+  "khop": 1.0,
+  "nhip": 6.1,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc nhũ đá gặp măng đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc nhụ đá gặp măng đá",
+  "khop": 1.0,
+  "nhip": 5.8,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "[cham]Nước mưa có khí các bon đai ốc xai hoà tan dần đá vôi. Qua rất nhiều năm, hang động hình thành.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nước mưa có khí các bon đai ốc sai hòa tan dần đá vôi qua rất nhiều năm hang động hình thành",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": true
+ }
+}

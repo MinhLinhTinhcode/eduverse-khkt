@@ -1,6 +1,6 @@
 /* Nạp các tệp mã trình duyệt vào một "window" giả để kiểm thử hàm tính toán thuần bằng Node. */
-import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function load(files) {
   const noop = () => {};
   const el = () => ({ addEventListener: noop, removeEventListener: noop, setAttribute: noop, appendChild: noop, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, style: {}, querySelector: () => null, querySelectorAll: () => [] });

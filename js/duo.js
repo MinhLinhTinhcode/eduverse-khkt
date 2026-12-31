@@ -1,6 +1,6 @@
 /* ==========================================================================
    HỌC NHANH (kiểu Duolingo): mỗi màn hình một câu, nút to, đúng sai báo ngay,
-   câu sai được hỏi lại ở cuối, không trừ tim, thanh tiến độ, XP và chuỗi ngày.
+   câu sai được hỏi lại ở cuối, có tim, thanh tiến độ, XP và chuỗi ngày.
    + LỘ TRÌNH: các bài của một môn xếp thành đường đi, bấm một cái là học.
    Câu hỏi lấy từ Practice.build (câu trắc nghiệm trong bài + từ điển thuật ngữ),
    nên bài nào có dữ liệu là học nhanh được ngay, không cần soạn thêm.
@@ -13,6 +13,8 @@
   const fmt = () => window.TextbookFmt;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plain = (s) => fmt().plain(s);
+  /* Chữ có công thức $…$ thì vẽ công thức, không để lộ mã LaTeX. */
+  const rich = (s) => (/(^|[^\\])\$/.test(String(s)) ? fmt().vi(String(s).replace(/\{([^{}|$]+)\|[^{}$]+\}/g, '$1')) : esc(plain(s)));
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const MODE = 'cuoi-tiet';
@@ -47,7 +49,7 @@
   }
   function optHTML(q, o, i) {
     const body = q.quiz
-      ? '<span class="duo__ot"><span class="vi">' + fmt().vi(o.vi) + '</span>' + (o.en ? '<span class="en" lang="en">' + esc(plain(o.en)) + '</span>' : '') + '</span>'
+      ? '<span class="duo__ot"><span class="vi">' + fmt().vi(o.vi) + '</span>' + (o.en && o.en !== o.vi ? '<span class="en" lang="en">' + rich(o.en) + '</span>' : '') + '</span>'
       : '<span class="duo__ot"><span class="vi">' + esc(o) + '</span></span>';
     return '<button type="button" class="duo__opt" data-i="' + i + '"><span class="duo__k" aria-hidden="true">' + (i + 1) + '</span>' + body + '</button>';
   }
@@ -86,12 +88,11 @@
     if (!silent && cb) cb(completed);
   }
 
-  /* Không trừ tim, không dừng phiên khi sai (CLAUDE.md mục 10): chỉ hiện số câu đã đúng. */
-  const heartsHTML = () => '<span class="duo__hearts duo__hearts--count" aria-label="Đã đúng ' + S.done + ' câu">✓ ' + S.done + '</span>';
+  const heartsHTML = () => '<span class="duo__hearts" aria-label="Còn ' + S.hearts + ' tim">♥ ' + S.hearts + '</span>';
   function head() {
     const pct = Math.round(S.done / S.total * 100);
     return '<header class="duo__top"><button type="button" class="duo__x" data-exit aria-label="Thoát">✕</button>' +
-      '<div class="duo__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' + (P.sfxBtn ? P.sfxBtn() : '') + heartsHTML() + '</header>';
+      '<div class="duo__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' + (P.sfxBtn ? P.sfxBtn() : '') + '</header>';
   }
 
   function render() {
@@ -137,7 +138,9 @@
     S.combo = ok ? (S.combo || 0) + 1 : 0;
     if (ok) { S.done++; if (!q._retry) S.firstTry.add(q._id); }
     else {
-      if (!q._retry) S.queue.push(Object.assign({}, q, { _retry: true }));   /* làm lại một lần ở cuối, không phạt */
+      /* Không trừ tim: làm sai thì câu đó quay lại, không bị dừng giữa chừng. */
+      const again = Object.assign({}, q, { _retry: true });
+      S.queue.push(again);
     }
     const foot = $('[data-foot]', root);
     foot.className = 'duo__foot ' + (ok ? 'is-ok' : 'is-bad');
@@ -145,7 +148,7 @@
     foot.innerHTML = '<div class="duo__foot-in duo__foot-in--fb"><div class="duo__fb"><p class="duo__verdict"><span class="duo__ico" aria-hidden="true">' + (ok ? '✓' : '✕') + '</span> ' +
       (ok ? esc(P.cheer(true, S.combo)) : esc(P.cheer(false, 0)) + '<span class="duo__ans">Đáp án đúng: <b>' + esc(P.answerText(q)) + '</b></span>') + '</p>' + (why ? '<div class="duo__why">' + why + '</div>' : '') + '</div>' +
       '<button type="button" class="duo__go" data-next autofocus>TIẾP TỤC</button></div>';
-    const hs = $('.duo__hearts', root); if (hs) { hs.outerHTML = heartsHTML();  }
+    const hs = $('.duo__hearts', root); if (hs) { hs.outerHTML = heartsHTML(); if (!ok) { const h2 = $('.duo__hearts', root); h2.classList.add('is-hit'); } }
     const nb = $('[data-next]', root); if (nb) nb.focus();
   }
   const OKS = ['Chính xác!', 'Giỏi lắm!', 'Tuyệt vời!', 'Đúng rồi!', 'Quá đỉnh!'];
@@ -153,6 +156,7 @@
 
   function next() {
     if (!root || S.phase !== 'fb') return;
+    if (S.hearts <= 0) { S.phase = 'out'; return render(); }
     S.i++;
     if (S.i >= S.queue.length) { S.phase = 'result'; return render(); }
     render();

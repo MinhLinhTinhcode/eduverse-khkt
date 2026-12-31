@@ -1,0 +1,232 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Quặng sắt, than cốc, đá vôi vào từ miệng lò.",
+  "nghe_lai": [
+   "quặng sắt cốc đá vôi vào từ miệng lò",
+   "quặng sắt cốc đá vôi vào từ miệng lò"
+  ],
+  "khop": 0.95,
+  "toc": 0.95,
+  "giay": 3.84
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Khí đi lên, nguyên liệu đi xuống.",
+  "nghe_lai": [
+   "khí đi lên nguyên liệu đi xuống",
+   "khí đi lên nguyên liệu đi xuống"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.09
+ },
+ "y11": {
+  "lang": "vi",
+  "text": "Than cốc cháy tạo khí carbon dioxide, rồi khí này gặp than cốc nóng, tạo thành khí carbon monoxide.",
+  "nghe_lai": [
+   "than cốc cháy tạo khí cacbon dioxit rồi khí này gặp than cốc nóng tạo thành khí cacbonoxit",
+   "than cốc cháy tạo khí cacbon dioxit rồi khí này gặp than cốc nóng tạo thành khí cacbonoxit"
+  ],
+  "khop": 0.86,
+  "toc": 0.95,
+  "giay": 7.63
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "Khí carbon monoxide lấy oxygen, trở thành khí carbon dioxide.",
+  "nghe_lai": [
+   "khí carbon moci lấy oxy trở thành khí cacbonioxit",
+   "khí carbon moci lấy oxy trở thành khí cacbonioxit"
+  ],
+  "khop": 0.74,
+  "toc": 1.0,
+  "giay": 4.73
+ },
+ "y21": {
+  "lang": "vi",
+  "text": "Sắt nóng chảy hoà tan ít carbon, thành gang lỏng.",
+  "nghe_lai": [
+   "sắt nóng chảy hòa tan ít cacbon thành gang lỏng",
+   "sắt nóng chảy hòa tan ít cacbon thành gang lỏng"
+  ],
+  "khop": 0.9,
+  "toc": 0.9,
+  "giay": 3.6
+ },
+ "y30": {
+  "lang": "vi",
+  "text": "Xỉ nhẹ nên nổi lên trên.",
+  "nghe_lai": [
+   "xỉ nhẹ nên nổi lên trên",
+   "xỉ nhẹ nên nổi lên trên"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.56
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Khí thải đi theo ống lớn ở gần miệng lò.",
+  "nghe_lai": [
+   "khí thải đi theo ống lớn ở gần miệng lò",
+   "khí thải đi theo ống lớn ở gần miệng lò"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.58
+ },
+ "y41": {
+  "lang": "vi",
+  "text": "Gang lỏng nặng, ở dưới cùng, nên cửa thấp hơn.",
+  "nghe_lai": [
+   "gang lỏng ở dưới cùng nên cửa thấp hơn",
+   "gang lỏng ở dưới cùng nên cửa thấp hơn"
+  ],
+  "khop": 0.95,
+  "toc": 0.95,
+  "giay": 4.46
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "Em nhìn xe chở nguyên liệu chạy lên tới đâu.",
+  "nghe_lai": [
+   "em nhìn xe chở nguyên liệu chạy lên tới đâu",
+   "em nhìn xe chở nguyên liệu chạy lên tới đâu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.91
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em tìm nhãn Không khí nóng.",
+  "nghe_lai": [
+   "em tìm nhãn không khí nóng",
+   "em tìm nhãn không khí nóng"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.56
+ },
+ "h11": {
+  "lang": "vi",
+  "text": "Em xem hai phân tử cuối cùng trong kính.",
+  "nghe_lai": [
+   "em xem hai phân tử cuối cùng trong kính",
+   "em xem hai phân tử cuối cùng trong kính"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.1
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em nhìn quả cầu màu đỏ đi theo khí nào.",
+  "nghe_lai": [
+   "em nhìn quả cầu màu đỏ đi theo khí nào",
+   "em nhìn quả cầu màu đỏ đi theo khí nào"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.45
+ },
+ "h21": {
+  "lang": "vi",
+  "text": "Em đọc chữ trên hai quả cầu ở giữa kính.",
+  "nghe_lai": [
+   "em đọc chữ trên hai quả cầu ở giữa kính",
+   "em đọc chữ trên hai quả cầu ở giữa kính"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.01
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em nhìn hai lớp lỏng ở đáy lò, lớp nào ở trên.",
+  "nghe_lai": [
+   "em nhìn hai lớp lỏng ở đáy lò lớp nào ở trên",
+   "em nhìn hai lớp lỏng ở đáy lò lớp nào ở trên"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 5.33
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em tìm nhãn Khí thải.",
+  "nghe_lai": [
+   "em tìm nhãn khí thải",
+   "em tìm nhãn khí thải"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.39
+ },
+ "h41": {
+  "lang": "vi",
+  "text": "Em so cửa bên phải và cửa bên trái.",
+  "nghe_lai": [
+   "em so cửa bên phải và cửa bên trái",
+   "em so cửa bên phải và cửa bên trái"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.1
+ },
+ "q11": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Cuối cùng tạo thành khí gì?",
+  "nghe_lai": [
+   "câu tiếp theo cuối cùng tạo thành khí gì",
+   "câu tiếp theo cuối cùng tạo thành khí gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.74
+ },
+ "q21": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Trong kính còn lại chất gì?",
+  "nghe_lai": [
+   "câu tiếp theo trong kính còn lại chất gì",
+   "câu tiếp theo trong kính còn lại chất gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.95
+ },
+ "q41": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Cửa nào thấp hơn?",
+  "nghe_lai": [
+   "câu tiếp theo cửa nào thấp hơn",
+   "câu tiếp theo cửa nào thấp hơn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.66
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Đây là toàn cảnh lò cao.",
+  "nghe_lai": [
+   "đây là toàn cảnh lò cao",
+   "đây là toàn cảnh lò cao"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.54
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Molten iron is left.",
+  "nghe_lai": [
+   "Coke burns and makes carbon monoxide. This gas takes oxygen from iron ore. Molten iron is left."
+  ],
+  "khop": 1.0,
+  "toc": 0.72,
+  "giay": 9.17
+ }
+}

@@ -1,0 +1,344 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Tế Bào Cụ, một trong những tế bào đầu tiên."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Ngày xưa, Trái Đất chỉ có đá, nước và khí, chưa hề có sự sống."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Vậy mình từ đâu mà có nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Theo khoa học hiện đại, sự sống trên Trái Đất bắt đầu từ đâu?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là Trái Đất khi mới hình thành. Em nhìn các phân tử đang bay lơ lửng."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Gặp điều kiện thích hợp, các phân tử nhỏ kết hợp với nhau. Em xem chúng tạo thành những gì."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Trong nước, các phân tử phospholipid xếp lại. Em xem chúng tạo thành hình gì."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Bên trong giọt nhỏ, RNA tự sao chép. Em xem phân tử mới nào xuất hiện."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Từ tế bào sơ khai, sự sống phát triển tiếp. Em nhìn thứ tự các sinh vật xuất hiện."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Sự sống phát sinh qua tiến hoá hoá học và tiến hoá tiền sinh học, rồi phát triển nhờ tiến hoá sinh học."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Sự sống bắt đầu từ những phân tử đơn giản, tạo nên phân tử lớn hơn, rồi tới tế bào đầu tiên và muôn loài."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc lớp màng kép khép kín."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo tới lúc có đủ các nhóm sinh vật."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào phân tử DNA."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Trái Đất khi mới hình thành chỉ có các chất vô cơ, chưa có sinh vật nào."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Đây là tiến hoá hoá học. Từ các chất vô cơ hình thành chất hữu cơ đơn giản, rồi tới chất phức tạp như RNA và protein."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Các phân tử phospholipid tạo thành lớp màng kép, bao lấy các phân tử lớn, tạo thành giọt nhỏ."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "RNA có trước và tự sao chép được. RNA làm khuôn tổng hợp nên DNA. DNA lưu giữ thông tin di truyền ổn định hơn."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Từ tế bào sơ khai xuất hiện sinh vật nhân sơ, rồi sinh vật nhân thực, sinh vật đa bào, và thế giới sống đa dạng ngày nay."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Từ những phân tử bé xíu, tới cả em và mình hôm nay."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Vi khuẩn hiếu khí và vi khuẩn quang hợp đi vào sống chung trong một tế bào cổ. Từ đó hình thành sinh vật đơn bào nhân thực."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Mọi sinh vật đều có chung tổ tiên. Một nhánh là sinh vật nhân sơ, nhánh kia là sinh vật nhân thực, gồm nguyên sinh vật, thực vật, nấm và động vật."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Khi đó chưa có sinh vật nào."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Đó là amino acid, nucleotide, lipid và carbohydrate."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Các nucleotide nối nhau thành chuỗi RNA."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Phospholipid xếp thành hai lớp, tạo nên màng kép."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "RNA có trước, rồi làm khuôn tổng hợp DNA."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "DNA có hai mạch, sao chép chính xác hơn RNA."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Sinh vật nhân sơ là những cơ thể đơn bào đơn giản."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn quanh: có thấy cây cỏ hay con vật nào không?"
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn các phân tử mới: chúng là thành phần của cơ thể sống."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em đọc tên của chuỗi dài nhiều màu."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em tìm phân tử có đầu tròn và hai chiếc đuôi."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhớ lại xem trong giọt nhỏ lúc đầu có gì."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn xem loại nào có hai mạch xoắn vào nhau."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn từ trái sang phải."
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Nhiều nucleotide nối lại thành gì?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Loại nào lưu giữ thông tin ổn định hơn?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Where did life on Earth begin?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "Life began with simple molecules. They built bigger ones. Then came the first cells, and later all living things."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a very old cell."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Once, there was no life here."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "So where did I come from?"
+ ],
+ [
+  "w_vol",
+  "mau",
+  "en",
+  "This is a volcano."
+ ],
+ [
+  "w_lig",
+  "mau",
+  "en",
+  "This is lightning."
+ ],
+ [
+  "w_sea",
+  "mau",
+  "en",
+  "This is the ocean."
+ ],
+ [
+  "w_ino",
+  "mau",
+  "en",
+  "This is a simple molecule."
+ ],
+ [
+  "w_ami",
+  "mau",
+  "en",
+  "This is an amino acid."
+ ],
+ [
+  "w_rna",
+  "mau",
+  "en",
+  "This is R N A."
+ ],
+ [
+  "w_lip",
+  "mau",
+  "en",
+  "This is a phospholipid."
+ ],
+ [
+  "w_mem",
+  "mau",
+  "en",
+  "This is a membrane."
+ ],
+ [
+  "w_dna",
+  "mau",
+  "en",
+  "This is D N A."
+ ],
+ [
+  "w_pro",
+  "mau",
+  "en",
+  "This is a prokaryote."
+ ],
+ [
+  "w_euk",
+  "mau",
+  "en",
+  "This is a eukaryote."
+ ],
+ [
+  "w_alg",
+  "mau",
+  "en",
+  "These are algae."
+ ]
+]

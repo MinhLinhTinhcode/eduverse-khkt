@@ -1,0 +1,155 @@
+{
+ "h00": {
+  "lang": "vi",
+  "text": "Em so cỡ và màu của các quả cầu.",
+  "nghe_lai": [
+   "em so cỡ và màu của các quả cầu",
+   "em so cỡ và màu của các quả cầu"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.35
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em nhìn các hàng phía trên, có lệch so với hàng dưới không?",
+  "nghe_lai": [
+   "em nhìn các hàng phía trên có lệch so với hàng dưới không",
+   "em nhìn các hàng phía trên có lệch so với hàng dưới không"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.9
+ },
+ "h11": {
+  "lang": "vi",
+  "text": "Em nhìn mặt khối nhôm dưới viên bi.",
+  "nghe_lai": [
+   "em nhìn mặt khối nhom dưới viên bi",
+   "em nhìn mặt khối nhom dưới viên bi"
+  ],
+  "khop": 0.88,
+  "toc": 0.88,
+  "giay": 3.34
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em xem nguyên tử màu nào nhiều nhất.",
+  "nghe_lai": [
+   "em xem nguyên tử màu nào nhiều nhất",
+   "em xem nguyên tử màu nào nhiều nhất"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.62
+ },
+ "h21": {
+  "lang": "vi",
+  "text": "Em so quả cầu màu cam, màu xanh với quả cầu màu bạc.",
+  "nghe_lai": [
+   "em xo quả cầu màu cam màu xanh với quả cầu màu bạc",
+   "em xo quả cầu màu cam màu xanh với quả cầu màu bạc"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.96
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em so hai khối, khối nào còn thẳng hàng?",
+  "nghe_lai": [
+   "em so hai khối nào còn thẳng hàng",
+   "em so hai khối nào còn thẳng hàng"
+  ],
+  "khop": 0.94,
+  "toc": 0.95,
+  "giay": 2.52
+ },
+ "h31": {
+  "lang": "vi",
+  "text": "Em so vết lõm trên hai khối kim loại.",
+  "nghe_lai": [
+   "em so vết lõm trên hai khối kim loại",
+   "em so vết lõm trên hai khối kim loại"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.54
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em tìm quả cầu nhỏ màu đen.",
+  "nghe_lai": [
+   "em tìm quả cầu nhỏ màu đen",
+   "em tìm quả cầu nhỏ màu đen"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.61
+ },
+ "q11": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Mặt nhôm bị gì?",
+  "nghe_lai": [
+   "câu tiếp theo mặt nhom bị gì",
+   "câu tiếp theo mặt nhom bị gì"
+  ],
+  "khop": 0.86,
+  "toc": 0.88,
+  "giay": 2.38
+ },
+ "q21": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Nguyên tử thêm vào có cỡ thế nào?",
+  "nghe_lai": [
+   "câu tiếp theo nguyên tử thêm vào có cỡ thế nào",
+   "câu tiếp theo nguyên tử thêm vào có cỡ thế nào"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.34
+ },
+ "q31": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Vết lõm nào nông hơn?",
+  "nghe_lai": [
+   "câu tiếp theo vết lõm nào nông hơn",
+   "câu tiếp theo vết lõm nào nông hơn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.76
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Em nhìn tất cả các khối kim loại nhé.",
+  "nghe_lai": [
+   "em nhìn tất cả các khối kim loại nhá",
+   "em nhìn tất cả các khối kim loại nhá"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 2.83
+ },
+ "y31": {
+  "lang": "vi",
+  "text": "Đuy-ra cứng hơn nhôm nhiều.",
+  "nghe_lai": [
+   "đui ra cứng hơn nhom nhiều",
+   "đui ra cứng hơn nhom nhiều"
+  ],
+  "khop": 0.67,
+  "toc": 0.88,
+  "giay": 2.02
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "In an alloy, atoms have different sizes. The layers of atoms cannot slide easily, so alloys are usually harder.",
+  "nghe_lai": [
+   "In an alloy, atoms have different sizes. The layers of atoms cannot slide easily, so alloys are usually harder."
+  ],
+  "khop": 1.0,
+  "toc": 0.72,
+  "giay": 9.65
+ }
+}

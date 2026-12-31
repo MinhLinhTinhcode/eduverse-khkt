@@ -1,14 +1,15 @@
 /* ==========================================================================
    TOÁN 8 (TẬP MỘT) — CHƯƠNG I: ĐA THỨC   (bộ Kết nối tri thức với cuộc sống)
    --------------------------------------------------------------------------
-     'toan8-bai1'   Bài 1. Đơn thức                          (tr. 6–9)
-     'toan8-bai2'   Bài 2. Đa thức                           (tr. 10–13)
-     'toan8-bai3'   Bài 3. Phép cộng, phép trừ đa thức       (tr. 14–17)
-     'toan8-bai4'   Bài 4. Phép nhân đa thức                 (tr. 18–21)
-     'toan8-bai5'   Bài 5. Phép chia đa thức cho đơn thức    (tr. 22–25)
-     'toan8-ltc1'   Luyện tập chung                          (tr. 26–27)
-     'toan8-btcc1'  Bài tập cuối chương I                    (tr. 28–29)
+     'toan8-bai1'   Bài 1. Đơn thức                          (SGK trang 5–10)
+     'toan8-bai2'   Bài 2. Đa thức                           (SGK trang 11–14)
+     'toan8-bai3'   Bài 3. Phép cộng, phép trừ đa thức       (SGK trang 15–16)
+     'toan8-bai4'   Bài 4. Phép nhân đa thức                 (SGK trang 19–21)
+     'toan8-bai5'   Bài 5. Phép chia đa thức cho đơn thức    (SGK trang 22–24)
+     'toan8-ltc1'   Luyện tập chung                          (SGK trang 25–26)
+     'toan8-btcc1'  Bài tập cuối chương I                    (SGK trang 27–28)
 
+   Đối chiếu SGK ngày 23/12/2026 (bản 2.4). number trong pages chỉ là số thứ tự của app, không phải số trang SGK.
    Lời văn được biên soạn lại, không chép nguyên văn sách giáo khoa.
    Số liệu các ví dụ giữ để kiểm tra được kết quả. Quy ước viết giống
    file lesson-toan9-chuong-ii.js (T`...`, $...$, {term|key}, **đậm**).
@@ -76,7 +77,7 @@
   const vd = (no, body) => ({ t: 'ex', kind: 'apply', no, body });
   const head = (kind, vi, en) => ({ t: 'head', kind, vi, en });
   const goals = (...items) => ({ t: 'goals', lead: { vi: 'Sau bài học này em sẽ:', en: 'After this lesson you will:' }, items });
-  const bt = (no, vi, en) => p('**' + no + '.** ' + vi, '**' + no + '.** ' + en);
+  const bt = (no, vi, en) => p('**Câu ' + no + '.** ' + vi, '**Question ' + no + '.** ' + en);
   const it = (vi, en) => ({ vi, en });
   const Q = (id, vi, en, opts, answer, whyVi, whyEn) => ({ id, vi, en, options: opts.map((o) => ({ vi: o[0], en: o[1] })), answer, whyVi, whyEn });
   const O = (s) => [s, s]; /* đáp án là biểu thức, dùng chung hai thứ tiếng */
@@ -92,13 +93,13 @@
   /* ========================================================================
      BÀI 1. ĐƠN THỨC
      ======================================================================== */
-  lesson('toan8-bai1', '1', 'Đơn thức', 'Monomials', ['Khái niệm đơn thức, thu gọn, bậc', 'Đơn thức đồng dạng, nhân đơn thức'], [
+  lesson('toan8-bai1', '1', 'Đơn thức', 'Monomials', ['Khái niệm đơn thức, thu gọn, bậc', 'Đơn thức đồng dạng, cộng và trừ'], [
     { number: 6, blocks: [
       { t: 'banner' },
       goals(
         it(T`Nhận biết đơn thức, phần hệ số và phần biến.`, T`Recognise a {monomial}, its {coefficient} and its variable part.`),
         it(T`Thu gọn đơn thức và tìm bậc của đơn thức.`, T`{Simplify|simplify} a monomial and find its {degree}.`),
-        it(T`Cộng, trừ đơn thức đồng dạng và nhân hai đơn thức.`, T`Add and subtract {like terms|like-terms} and multiply two monomials.`)
+        it(T`Nhận biết đơn thức đồng dạng, cộng và trừ hai đơn thức đồng dạng.`, T`Recognise {like terms|like-terms}, then add and subtract them.`)
       ),
       p(T`Một hình chữ nhật có chiều dài $2x$ (cm) và chiều rộng $x$ (cm). Diện tích của nó là $2x\cdot x=2x^2$ (cm²). Biểu thức $2x^2$ gồm một số nhân với biến viết dưới dạng luỹ thừa. Những biểu thức như vậy gọi là gì?`,
         T`A rectangle has length $2x$ cm and width $x$ cm. Its area is $2x\cdot x=2x^2$ cm². The expression $2x^2$ is a number times a variable written as a power. What do we call expressions like this?`),
@@ -118,8 +119,8 @@
       p(T`Một đơn thức đã **thu gọn** khi nó gồm một số (gọi là **hệ số**) nhân với các biến, mỗi biến chỉ xuất hiện một lần và viết dưới dạng luỹ thừa. Chẳng hạn $-6x^3y$ có hệ số $-6$, phần biến $x^3y$.`,
         T`A monomial is **simplified** when it is one number (the **{coefficient}**) times variables, each variable appearing once as a power. For instance $-6x^3y$ has coefficient $-6$ and variable part $x^3y$.`),
       key([
-        p(T`**Bậc của đơn thức** (có hệ số khác 0, đã thu gọn) là tổng các số mũ của tất cả các biến trong đơn thức. Số thực khác 0 là đơn thức bậc 0.`,
-          T`The **{degree}** of a simplified monomial with non-zero coefficient is the sum of the {exponents|exponent} of all its variables. A non-zero number is a monomial of degree 0.`)
+        p(T`**Bậc của đơn thức** (có hệ số khác 0, đã thu gọn) là tổng các số mũ của tất cả các biến trong đơn thức. Số thực khác 0 là đơn thức bậc 0. Số 0 cũng là đơn thức nhưng không có bậc.`,
+          T`The **{degree}** of a simplified monomial with non-zero coefficient is the sum of the {exponents|exponent} of all its variables. A non-zero number is a monomial of degree 0. The number 0 is also a monomial, but it has no degree.`)
       ], { vi: 'Bậc của đơn thức', en: 'Degree of a monomial' }),
       ex(2, [p(T`Thu gọn đơn thức $2x\cdot(-3)\cdot x^2\cdot y$, rồi chỉ ra hệ số, phần biến và bậc.`, T`{Simplify} $2x\cdot(-3)\cdot x^2\cdot y$, then give its coefficient, variable part and degree.`)],
         [p(T`Nhân các số: $2\cdot(-3)=-6$. Nhân các biến: $x\cdot x^2=x^3$. Vậy đơn thức là $-6x^3y$, hệ số $-6$, phần biến $x^3y$, bậc $3+1=4$.`,
@@ -137,33 +138,29 @@
       ex(4, [p(T`Trong các cặp sau, cặp nào đồng dạng? a) $3x^2y$ và $-5x^2y$; b) $2xy^2$ và $2x^2y$. Tính $3x^2y+(-5x^2y)$.`, T`Which pairs are like terms? a) $3x^2y$ and $-5x^2y$; b) $2xy^2$ and $2x^2y$. Compute $3x^2y+(-5x^2y)$.`)],
         [p(T`a) đồng dạng (cùng phần biến $x^2y$); b) không (phần biến $xy^2$ khác $x^2y$). $3x^2y+(-5x^2y)=(3-5)x^2y=-2x^2y$.`,
           T`a) are like terms (same variable part $x^2y$); b) are not ($xy^2$ differs from $x^2y$). $3x^2y+(-5x^2y)=(3-5)x^2y=-2x^2y$.`)]),
-      lt(3, [p(T`Tính $7xy^2-2xy^2+xy^2$.`, T`Compute $7xy^2-2xy^2+xy^2$.`)]),
-      h2('4', 'Nhân hai đơn thức', 'Multiplying monomials'),
-      p(T`Để nhân hai đơn thức, ta nhân các hệ số với nhau, nhân các phần biến với nhau (cùng cơ số thì cộng số mũ: $x^m\cdot x^n=x^{m+n}$).`,
-        T`To multiply two monomials, multiply the coefficients and multiply the variable parts (same base: add the exponents, $x^m\cdot x^n=x^{m+n}$).`)
+      lt(3, [p(T`Tính $7xy^2-2xy^2+xy^2$.`, T`Compute $7xy^2-2xy^2+xy^2$.`)])
     ] },
     { number: 9, blocks: [
-      ex(5, [p(T`Tính $(2x^2y)\cdot(-3xy^3)$ và cho biết bậc của kết quả.`, T`Compute $(2x^2y)\cdot(-3xy^3)$ and state the degree of the result.`)],
-        [p(T`Hệ số: $2\cdot(-3)=-6$. Biến: $x^2\cdot x=x^3$, $y\cdot y^3=y^4$. Kết quả $-6x^3y^4$, bậc $3+4=7$.`,
-          T`Coefficients: $2\cdot(-3)=-6$. Variables: $x^2\cdot x=x^3$, $y\cdot y^3=y^4$. The result is $-6x^3y^4$, of degree $3+4=7$.`)]),
+      ex(5, [p(T`Hai đơn thức $x^2y^3$ và $x^3y^2$ có cùng bậc. Chúng có đồng dạng không?`, T`The monomials $x^2y^3$ and $x^3y^2$ have the same degree. Are they like terms?`)],
+        [p(T`Cả hai có bậc $5$, nhưng phần biến khác nhau nên không đồng dạng, không cộng gọn được.`, T`Both have degree $5$, but their variable parts are different. They are not like terms, so we cannot combine them.`)]),
       head('practice', 'Bài tập', 'Exercises'),
-      bt('1.1', T`Trong các biểu thức $2x^2y$, $x+y$, $\frac{1}{3}$, $5x-1$, $-xy^2z$, biểu thức nào là đơn thức?`, T`Which of $2x^2y$, $x+y$, $\frac{1}{3}$, $5x-1$, $-xy^2z$ are monomials?`),
-      bt('1.2', T`Thu gọn các đơn thức và tìm bậc: a) $3x\cdot 2xy$; b) $(-2)x^2\cdot(-3)y\cdot x$.`, T`Simplify and find the degree: a) $3x\cdot 2xy$; b) $(-2)x^2\cdot(-3)y\cdot x$.`),
-      bt('1.3', T`Tính: a) $5x^2-8x^2$; b) $4ab+3ab-ab$.`, T`Compute: a) $5x^2-8x^2$; b) $4ab+3ab-ab$.`),
-      bt('1.4', T`Tính giá trị của $3x^2y^3$ tại $x=2$, $y=-1$.`, T`Find the value of $3x^2y^3$ at $x=2$, $y=-1$.`),
-      bt('1.5', T`Tính: a) $(-3x^2)\cdot(4xy)$; b) $\left(\frac{1}{2}ab^2\right)\cdot(6a^2b)$.`, T`Compute: a) $(-3x^2)\cdot(4xy)$; b) $\left(\frac{1}{2}ab^2\right)\cdot(6a^2b)$.`),
+      bt('1', T`Trong các biểu thức $2x^2y$, $x+y$, $\frac{1}{3}$, $5x-1$, $-xy^2z$, biểu thức nào là đơn thức?`, T`Which of $2x^2y$, $x+y$, $\frac{1}{3}$, $5x-1$, $-xy^2z$ are monomials?`),
+      bt('2', T`Thu gọn các đơn thức và tìm bậc: a) $3x\cdot 2xy$; b) $(-2)x^2\cdot(-3)y\cdot x$.`, T`Simplify and find the degree: a) $3x\cdot 2xy$; b) $(-2)x^2\cdot(-3)y\cdot x$.`),
+      bt('3', T`Tính: a) $5x^2-8x^2$; b) $4ab+3ab-ab$.`, T`Compute: a) $5x^2-8x^2$; b) $4ab+3ab-ab$.`),
+      bt('4', T`Tính giá trị của $3x^2y^3$ tại $x=2$, $y=-1$.`, T`Find the value of $3x^2y^3$ at $x=2$, $y=-1$.`),
+      bt('5', T`Cho $M=5x^2y$ và $N=-2x^2y$. Tính $M+N$, $M-N$ rồi tính giá trị của $M+N$ tại $x=1$, $y=4$.`, T`Let $M=5x^2y$ and $N=-2x^2y$. Find $M+N$ and $M-N$, then the value of $M+N$ at $x=1$, $y=4$.`),
       quiz([
         Q('q1', 'Biểu thức nào là đơn thức?', 'Which expression is a monomial?', [[O('$x+2$')[0], '$x+2$'], ['$-3x^2y$', '$-3x^2y$'], ['$\\frac{3}{x}$', '$\\frac{3}{x}$'], ['$x-y$', '$x-y$']], 1, 'Chỉ $-3x^2y$ là tích của số và biến.', 'Only $-3x^2y$ is a product of a number and variables.'),
         Q('q2', 'Bậc của đơn thức $-6x^3y$ là:', 'The degree of $-6x^3y$ is:', [['3', '3'], ['4', '4'], ['6', '6'], ['−6', '−6']], 1, 'Tổng số mũ $3+1=4$.', 'The sum of exponents is $3+1=4$.'),
         Q('q3', 'Hệ số của đơn thức $-\\frac{2}{3}x^2y$ là:', 'The coefficient of $-\\frac{2}{3}x^2y$ is:', [['$-\\frac{2}{3}$', '$-\\frac{2}{3}$'], ['$\\frac{2}{3}$', '$\\frac{2}{3}$'], ['$2$', '$2$'], ['$-2$', '$-2$']], 0, 'Số đứng trước phần biến là $-\\frac{2}{3}$.', 'The number in front of the variable part is $-\\frac{2}{3}$.'),
         Q('q4', '$3x^2y+(-5x^2y)=$', '$3x^2y+(-5x^2y)=$', [['$-2x^2y$', '$-2x^2y$'], ['$2x^2y$', '$2x^2y$'], ['$-2x^4y^2$', '$-2x^4y^2$'], ['$-8x^2y$', '$-8x^2y$']], 0, 'Cộng hệ số $3-5=-2$, giữ phần biến.', 'Add coefficients $3-5=-2$ and keep the variable part.'),
-        Q('q5', '$(2x^2y)\\cdot(-3xy^3)=$', '$(2x^2y)\\cdot(-3xy^3)=$', [['$-6x^3y^4$', '$-6x^3y^4$'], ['$-6x^2y^3$', '$-6x^2y^3$'], ['$6x^3y^4$', '$6x^3y^4$'], ['$-x^3y^4$', '$-x^3y^4$']], 0, 'Hệ số $-6$; $x^2\\cdot x=x^3$; $y\\cdot y^3=y^4$.', 'Coefficient $-6$; $x^2\\cdot x=x^3$; $y\\cdot y^3=y^4$.'),
+        Q('q5', 'Đơn thức nào đồng dạng với $2x^2y^3$?', 'Which monomial is a like term of $2x^2y^3$?', [['$2x^3y^2$', '$2x^3y^2$'], ['$-7x^2y^3$', '$-7x^2y^3$'], ['$2xy^3$', '$2xy^3$'], ['$x^2+y^3$', '$x^2+y^3$']], 1, 'Cùng phần biến $x^2y^3$, chỉ khác hệ số.', 'The variable part $x^2y^3$ is the same; only the coefficient differs.'),
         Q('q6', 'Giá trị của $4x^2y$ tại $x=-1$, $y=3$ là:', 'The value of $4x^2y$ at $x=-1$, $y=3$ is:', [['12', '12'], ['−12', '−12'], ['6', '6'], ['−6', '−6']], 0, '$4\\cdot1\\cdot3=12$ vì $(-1)^2=1$.', '$4\\cdot1\\cdot3=12$ because $(-1)^2=1$.')
       ]),
       summary([
         it('Đơn thức là số, biến hoặc tích của các số và biến; bậc là tổng các số mũ của biến.', 'A monomial is a number, a variable or a product of them; its degree is the sum of the exponents.'),
         it('Đơn thức đồng dạng cùng phần biến; cộng trừ bằng cách cộng trừ hệ số.', 'Like terms share the variable part; add or subtract their coefficients.'),
-        it('Nhân hai đơn thức: nhân hệ số, nhân phần biến (cộng số mũ cùng cơ số).', 'To multiply monomials, multiply coefficients and variable parts (add exponents of the same base).')
+        it('Hai đơn thức cùng bậc chưa chắc đồng dạng: phải so phần biến.', 'Monomials of the same degree are not always like terms: compare the variable parts.')
       ]),
       vocab(['monomial', 'coefficient', 'variable', 'degree', 'exponent', 'like-terms', 'simplify', 'algebraic-expression'])
     ] }
@@ -220,10 +217,10 @@
     ] },
     { number: 13, blocks: [
       head('practice', 'Bài tập', 'Exercises'),
-      bt('2.1', T`Chỉ ra các hạng tử và hạng tử tự do của $3x^2-4x+7$.`, T`List the terms and the constant term of $3x^2-4x+7$.`),
-      bt('2.2', T`Thu gọn và tìm bậc: a) $x^2y+3xy-2x^2y+xy$; b) $2x^3-x^2+5-2x^3+x^2$.`, T`Simplify and find the degree: a) $x^2y+3xy-2x^2y+xy$; b) $2x^3-x^2+5-2x^3+x^2$.`),
-      bt('2.3', T`Tính giá trị của $M=x^2+3xy-y^2$ tại $x=2$, $y=-1$.`, T`Find the value of $M=x^2+3xy-y^2$ at $x=2$, $y=-1$.`),
-      bt('2.4', T`Một hình chữ nhật có chiều rộng $x$ (cm), chiều dài hơn chiều rộng 5 cm. Viết đa thức biểu thị chu vi và diện tích, rồi tính khi $x=4$.`,
+      bt('1', T`Chỉ ra các hạng tử và hạng tử tự do của $3x^2-4x+7$.`, T`List the terms and the constant term of $3x^2-4x+7$.`),
+      bt('2', T`Thu gọn và tìm bậc: a) $x^2y+3xy-2x^2y+xy$; b) $2x^3-x^2+5-2x^3+x^2$.`, T`Simplify and find the degree: a) $x^2y+3xy-2x^2y+xy$; b) $2x^3-x^2+5-2x^3+x^2$.`),
+      bt('3', T`Tính giá trị của $M=x^2+3xy-y^2$ tại $x=2$, $y=-1$.`, T`Find the value of $M=x^2+3xy-y^2$ at $x=2$, $y=-1$.`),
+      bt('4', T`Một hình chữ nhật có chiều rộng $x$ (cm), chiều dài hơn chiều rộng 5 cm. Viết đa thức biểu thị chu vi và diện tích, rồi tính khi $x=4$.`,
         T`A rectangle has width $x$ cm and length 5 cm more. Write polynomials for the perimeter and area, then evaluate at $x=4$.`),
       quiz([
         Q('q1', 'Đa thức $2x^2y-3xy+5$ có bao nhiêu hạng tử?', 'How many terms does $2x^2y-3xy+5$ have?', [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], 1, 'Ba hạng tử: $2x^2y$, $-3xy$, $5$.', 'Three terms: $2x^2y$, $-3xy$, $5$.'),
@@ -279,10 +276,10 @@
     ] },
     { number: 17, blocks: [
       head('practice', 'Bài tập', 'Exercises'),
-      bt('3.1', T`Tính: a) $(x^2+3x-2)+(2x^2-x+4)$; b) $(5x^3-x)-(2x^3+3x-1)$.`, T`Compute: a) $(x^2+3x-2)+(2x^2-x+4)$; b) $(5x^3-x)-(2x^3+3x-1)$.`),
-      bt('3.2', T`Cho $A=x^2+2x-1$, $B=2x^2-3x+5$. Tính $A+B$ và $A-B$.`, T`Given $A=x^2+2x-1$, $B=2x^2-3x+5$, find $A+B$ and $A-B$.`),
-      bt('3.3', T`Tìm $Q$ biết $Q-(x^2-4x)=2x^2+x-3$.`, T`Find $Q$ if $Q-(x^2-4x)=2x^2+x-3$.`),
-      bt('3.4', T`Tính giá trị của $(2x^2-x)-(x^2-3x)$ tại $x=-2$.`, T`Find the value of $(2x^2-x)-(x^2-3x)$ at $x=-2$.`),
+      bt('1', T`Tính: a) $(x^2+3x-2)+(2x^2-x+4)$; b) $(5x^3-x)-(2x^3+3x-1)$.`, T`Compute: a) $(x^2+3x-2)+(2x^2-x+4)$; b) $(5x^3-x)-(2x^3+3x-1)$.`),
+      bt('2', T`Cho $A=x^2+2x-1$, $B=2x^2-3x+5$. Tính $A+B$ và $A-B$.`, T`Given $A=x^2+2x-1$, $B=2x^2-3x+5$, find $A+B$ and $A-B$.`),
+      bt('3', T`Tìm $Q$ biết $Q-(x^2-4x)=2x^2+x-3$.`, T`Find $Q$ if $Q-(x^2-4x)=2x^2+x-3$.`),
+      bt('4', T`Tính giá trị của $(2x^2-x)-(x^2-3x)$ tại $x=-2$.`, T`Find the value of $(2x^2-x)-(x^2-3x)$ at $x=-2$.`),
       quiz([
         Q('q1', '$(2x^2-3x+1)+(x^2+5x-4)=$', '$(2x^2-3x+1)+(x^2+5x-4)=$', [['$3x^2+2x-3$', '$3x^2+2x-3$'], ['$3x^2-2x-3$', '$3x^2-2x-3$'], ['$x^2-8x+5$', '$x^2-8x+5$'], ['$3x^2+2x+5$', '$3x^2+2x+5$']], 0, 'Cộng từng nhóm đồng dạng.', 'Add each group of like terms.'),
         Q('q2', '$-(a-b+c)=$', '$-(a-b+c)=$', [['$-a+b-c$', '$-a+b-c$'], ['$-a-b-c$', '$-a-b-c$'], ['$-a+b+c$', '$-a+b+c$'], ['$a-b+c$', '$a-b+c$']], 0, 'Đổi dấu mọi hạng tử trong ngoặc.', 'Change every sign inside.'),
@@ -304,22 +301,27 @@
     { number: 18, blocks: [
       { t: 'banner' },
       goals(
-        it(T`Nhân đơn thức với đa thức.`, T`Multiply a {monomial} by a {polynomial}.`),
+        it(T`Nhân hai đơn thức, nhân đơn thức với đa thức.`, T`Multiply two {monomials|monomial}, and a monomial by a {polynomial}.`),
         it(T`Nhân đa thức với đa thức.`, T`Multiply a polynomial by a polynomial.`),
         it(T`Rút gọn biểu thức có phép nhân.`, T`{Simplify} expressions that contain products.`)
       ),
-      h2('1', 'Nhân đơn thức với đa thức', 'Monomial times polynomial'),
+      h2('1', 'Nhân đơn thức với đơn thức, với đa thức', 'Multiplying a monomial by a monomial or a polynomial'),
+      p(T`Muốn nhân hai đơn thức, ta nhân các hệ số với nhau và nhân các phần biến với nhau. Cùng một biến thì cộng số mũ: $x^m\cdot x^n=x^{m+n}$.`,
+        T`To multiply two monomials, multiply the coefficients and multiply the variable parts. For the same variable, add the exponents: $x^m\cdot x^n=x^{m+n}$.`),
+      ex(1, [p(T`Tính $(2x^2y)\cdot(-3xy^3)$ và cho biết bậc của kết quả.`, T`Compute $(2x^2y)\cdot(-3xy^3)$ and state the degree of the result.`)],
+        [p(T`Hệ số: $2\cdot(-3)=-6$. Biến: $x^2\cdot x=x^3$, $y\cdot y^3=y^4$. Kết quả $-6x^3y^4$, bậc $3+4=7$.`,
+          T`Coefficients: $2\cdot(-3)=-6$. Variables: $x^2\cdot x=x^3$, $y\cdot y^3=y^4$. The result is $-6x^3y^4$, of degree $3+4=7$.`)]),
       key([
         p(T`Muốn nhân một đơn thức với một đa thức, ta nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích lại: $A(B+C)=AB+AC$ (tính chất phân phối).`,
           T`To multiply a monomial by a polynomial, multiply it by each term and add the products: $A(B+C)=AB+AC$ (the {distributive law}).`)
       ], { vi: 'Quy tắc nhân', en: 'The rule' }),
-      ex(1, [p(T`{Expand|expand}: a) $2x(x^2-3x+4)$; b) $-3xy(x^2-2y)$.`, T`{Expand}: a) $2x(x^2-3x+4)$; b) $-3xy(x^2-2y)$.`)],
+      ex(2, [p(T`Khai triển: a) $2x(x^2-3x+4)$; b) $-3xy(x^2-2y)$.`, T`{Expand}: a) $2x(x^2-3x+4)$; b) $-3xy(x^2-2y)$.`)],
         [p(T`a) $2x\cdot x^2-2x\cdot3x+2x\cdot4=2x^3-6x^2+8x$. b) $-3xy\cdot x^2+(-3xy)(-2y)=-3x^3y+6xy^2$.`,
           T`a) $2x\cdot x^2-2x\cdot3x+2x\cdot4=2x^3-6x^2+8x$. b) $-3xy\cdot x^2+(-3xy)(-2y)=-3x^3y+6xy^2$.`)]),
       lt(1, [p(T`Khai triển $x(x^2-2x+3)$.`, T`Expand $x(x^2-2x+3)$.`)])
     ] },
     { number: 19, blocks: [
-      ex(2, [p(T`Rút gọn $x(x+2)-x(x-3)$.`, T`{Simplify} $x(x+2)-x(x-3)$.`)],
+      ex(3, [p(T`Rút gọn $x(x+2)-x(x-3)$.`, T`{Simplify} $x(x+2)-x(x-3)$.`)],
         [p(T`$=x^2+2x-x^2+3x=5x$.`, T`$=x^2+2x-x^2+3x=5x$.`)]),
       vd(1, [p(T`Một mảnh đất hình chữ nhật có chiều rộng $x$ (m) và chiều dài $2x+5$ (m). Viết biểu thức diện tích và tính khi $x=10$.`, T`A rectangular plot has width $x$ m and length $2x+5$ m. Write its area and evaluate at $x=10$.`)])
     ] },
@@ -329,25 +331,26 @@
         p(T`Muốn nhân một đa thức với một đa thức, ta nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích lại và thu gọn.`,
           T`To multiply two polynomials, multiply each term of one by every term of the other, add the products and {simplify}.`)
       ], { vi: 'Quy tắc nhân đa thức', en: 'Polynomial product' }),
-      ex(3, [p(T`Tính: a) $(x-3)(2x+5)$; b) $(x+2)(x^2-3x+1)$.`, T`Compute: a) $(x-3)(2x+5)$; b) $(x+2)(x^2-3x+1)$.`)],
+      ex(4, [p(T`Tính: a) $(x-3)(2x+5)$; b) $(x+2)(x^2-3x+1)$.`, T`Compute: a) $(x-3)(2x+5)$; b) $(x+2)(x^2-3x+1)$.`)],
         [p(T`a) $2x^2+5x-6x-15=2x^2-x-15$. b) $x^3-3x^2+x+2x^2-6x+2=x^3-x^2-5x+2$.`,
           T`a) $2x^2+5x-6x-15=2x^2-x-15$. b) $x^3-3x^2+x+2x^2-6x+2=x^3-x^2-5x+2$.`)]),
-      ex(4, [p(T`Rút gọn $x(x-1)-(x+2)(x-3)$.`, T`{Simplify} $x(x-1)-(x+2)(x-3)$.`)],
+      ex(5, [p(T`Rút gọn $x(x-1)-(x+2)(x-3)$.`, T`{Simplify} $x(x-1)-(x+2)(x-3)$.`)],
         [p(T`$(x+2)(x-3)=x^2-x-6$ nên biểu thức $=x^2-x-(x^2-x-6)=6$. Giá trị không phụ thuộc vào $x$.`,
           T`$(x+2)(x-3)=x^2-x-6$, so the expression is $x^2-x-(x^2-x-6)=6$, independent of $x$.`)])
     ] },
     { number: 21, blocks: [
       head('practice', 'Bài tập', 'Exercises'),
-      bt('4.1', T`Khai triển: a) $3x(x^2-2x+1)$; b) $-2xy(3x-y)$.`, T`Expand: a) $3x(x^2-2x+1)$; b) $-2xy(3x-y)$.`),
-      bt('4.2', T`Tính: a) $(x+3)(x-4)$; b) $(2x-1)(x^2+x-2)$.`, T`Compute: a) $(x+3)(x-4)$; b) $(2x-1)(x^2+x-2)$.`),
-      bt('4.3', T`Rút gọn: a) $x(x+1)-(x-2)(x+3)$; b) $(x+1)(x-1)-x^2$.`, T`Simplify: a) $x(x+1)-(x-2)(x+3)$; b) $(x+1)(x-1)-x^2$.`),
-      bt('4.4', T`Chứng minh $(x-1)(x^2+x+1)=x^3-1$.`, T`Show that $(x-1)(x^2+x+1)=x^3-1$.`),
+      bt('1', T`Khai triển: a) $3x(x^2-2x+1)$; b) $-2xy(3x-y)$.`, T`Expand: a) $3x(x^2-2x+1)$; b) $-2xy(3x-y)$.`),
+      bt('2', T`Tính: a) $(x+3)(x-4)$; b) $(2x-1)(x^2+x-2)$.`, T`Compute: a) $(x+3)(x-4)$; b) $(2x-1)(x^2+x-2)$.`),
+      bt('3', T`Rút gọn: a) $x(x+1)-(x-2)(x+3)$; b) $(x+1)(x-1)-x^2$.`, T`Simplify: a) $x(x+1)-(x-2)(x+3)$; b) $(x+1)(x-1)-x^2$.`),
+      bt('4', T`Chứng minh $(x-1)(x^2+x+1)=x^3-1$.`, T`Show that $(x-1)(x^2+x+1)=x^3-1$.`),
       quiz([
         Q('q1', '$2x(x^2-3x+4)=$', '$2x(x^2-3x+4)=$', [['$2x^3-6x^2+8x$', '$2x^3-6x^2+8x$'], ['$2x^3-3x^2+4x$', '$2x^3-3x^2+4x$'], ['$2x^3+6x^2+8x$', '$2x^3+6x^2+8x$'], ['$x^3-6x^2+8x$', '$x^3-6x^2+8x$']], 0, 'Nhân $2x$ với từng hạng tử.', 'Multiply $2x$ by each term.'),
         Q('q2', '$(x-3)(2x+5)=$', '$(x-3)(2x+5)=$', [['$2x^2-x-15$', '$2x^2-x-15$'], ['$2x^2+x-15$', '$2x^2+x-15$'], ['$2x^2-x+15$', '$2x^2-x+15$'], ['$2x^2-11x-15$', '$2x^2-11x-15$']], 0, '$2x^2+5x-6x-15$.', '$2x^2+5x-6x-15$.'),
         Q('q3', '$(x+2)(x^2-3x+1)=$', '$(x+2)(x^2-3x+1)=$', [['$x^3-x^2-5x+2$', '$x^3-x^2-5x+2$'], ['$x^3+x^2-5x+2$', '$x^3+x^2-5x+2$'], ['$x^3-x^2+5x+2$', '$x^3-x^2+5x+2$'], ['$x^3-5x^2-x+2$', '$x^3-5x^2-x+2$']], 0, '$x^3-3x^2+x+2x^2-6x+2$.', '$x^3-3x^2+x+2x^2-6x+2$.'),
         Q('q4', 'Rút gọn $x(x-1)-(x+2)(x-3)$ được:', 'Simplify $x(x-1)-(x+2)(x-3)$:', [['6', '6'], ['−6', '−6'], ['$2x-6$', '$2x-6$'], ['$x^2-6$', '$x^2-6$']], 0, 'Các hạng tử chứa $x$ triệt tiêu, còn $6$.', 'The $x$ terms cancel, leaving $6$.'),
-        Q('q5', '$(x-1)(x^2+x+1)=$', '$(x-1)(x^2+x+1)=$', [['$x^3-1$', '$x^3-1$'], ['$x^3+1$', '$x^3+1$'], ['$x^3-x-1$', '$x^3-x-1$'], ['$x^2-1$', '$x^2-1$']], 0, '$x^3+x^2+x-x^2-x-1=x^3-1$.', '$x^3+x^2+x-x^2-x-1=x^3-1$.')
+        Q('q5', '$(x-1)(x^2+x+1)=$', '$(x-1)(x^2+x+1)=$', [['$x^3-1$', '$x^3-1$'], ['$x^3+1$', '$x^3+1$'], ['$x^3-x-1$', '$x^3-x-1$'], ['$x^2-1$', '$x^2-1$']], 0, '$x^3+x^2+x-x^2-x-1=x^3-1$.', '$x^3+x^2+x-x^2-x-1=x^3-1$.'),
+        Q('q6', '$(2x^2y)\\cdot(-3xy^3)=$', '$(2x^2y)\\cdot(-3xy^3)=$', [['$-6x^3y^4$', '$-6x^3y^4$'], ['$-6x^2y^3$', '$-6x^2y^3$'], ['$6x^3y^4$', '$6x^3y^4$'], ['$-x^3y^4$', '$-x^3y^4$']], 0, 'Hệ số $-6$; $x^2\\cdot x=x^3$; $y\\cdot y^3=y^4$.', 'Coefficient $-6$; $x^2\\cdot x=x^3$; $y\\cdot y^3=y^4$.')
       ]),
       summary([
         it('Nhân đơn thức với đa thức: nhân với từng hạng tử rồi cộng lại.', 'Monomial times polynomial: multiply each term and add.'),
@@ -364,7 +367,7 @@
     { number: 22, blocks: [
       { t: 'banner' },
       goals(
-        it(T`Chia một đơn thức cho một đơn thức.`, T`Divide a {monomial} by a monomial.`),
+        it(T`Biết khi nào một đơn thức chia hết cho một đơn thức, và thực hiện phép chia.`, T`Know when a {monomial} is {divisible by|divisible-by} another monomial, and divide them.`),
         it(T`Chia một đa thức cho một đơn thức.`, T`Divide a {polynomial} by a monomial.`)
       ),
       h2('1', 'Chia đơn thức cho đơn thức', 'Monomial divided by monomial'),
@@ -372,6 +375,8 @@
         T`A monomial $A$ is **{divisible by|divisible-by}** $B\ne0$ if every variable of $B$ is in $A$ with at least the same exponent. Then divide the coefficients and the powers of the same base: $x^m:x^n=x^{m-n}$ ($m\ge n$).`),
       ex(1, [p(T`Tính: a) $12x^3y^2:4xy$; b) $(-15x^4y^3):(5x^2y)$.`, T`Compute: a) $12x^3y^2:4xy$; b) $(-15x^4y^3):(5x^2y)$.`)],
         [p(T`a) $(12:4)x^{3-1}y^{2-1}=3x^2y$. b) $(-15:5)x^{4-2}y^{3-1}=-3x^2y^2$.`, T`a) $(12:4)x^{3-1}y^{2-1}=3x^2y$. b) $(-15:5)x^{4-2}y^{3-1}=-3x^2y^2$.`)]),
+      ex(2, [p(T`Vì sao $6x^2y$ không chia hết cho $2xy^2$?`, T`Why is $6x^2y$ not {divisible by|divisible-by} $2xy^2$?`)],
+        [p(T`Số mũ của $y$ trong $2xy^2$ là $2$, lớn hơn số mũ của $y$ trong $6x^2y$ là $1$. Vậy đây không phải phép chia hết.`, T`In $2xy^2$ the exponent of $y$ is $2$, which is greater than its exponent $1$ in $6x^2y$. So the division is not exact.`)]),
       lt(1, [p(T`Tính $18x^4y^2:(-6x^2y)$.`, T`Compute $18x^4y^2:(-6x^2y)$.`)])
     ] },
     { number: 23, blocks: [
@@ -380,21 +385,21 @@
         p(T`Muốn chia một đa thức cho một đơn thức (trường hợp mỗi hạng tử chia hết cho đơn thức), ta chia từng hạng tử của đa thức cho đơn thức rồi cộng các kết quả lại.`,
           T`To divide a polynomial by a monomial (when every term is divisible), divide each term by the monomial and add the results.`)
       ], { vi: 'Quy tắc chia', en: 'Division rule' }),
-      ex(2, [p(T`Tính $(6x^3y^2-9x^2y+3xy):3xy$.`, T`Compute $(6x^3y^2-9x^2y+3xy):3xy$.`)],
+      ex(3, [p(T`Tính $(6x^3y^2-9x^2y+3xy):3xy$.`, T`Compute $(6x^3y^2-9x^2y+3xy):3xy$.`)],
         [p(T`$=6x^3y^2:3xy-9x^2y:3xy+3xy:3xy=2x^2y-3x+1$.`, T`$=6x^3y^2:3xy-9x^2y:3xy+3xy:3xy=2x^2y-3x+1$.`)]),
-      ex(3, [p(T`Tính $(8x^4-4x^3+2x^2):2x^2$.`, T`Compute $(8x^4-4x^3+2x^2):2x^2$.`)],
+      ex(4, [p(T`Tính $(8x^4-4x^3+2x^2):2x^2$.`, T`Compute $(8x^4-4x^3+2x^2):2x^2$.`)],
         [p(T`$=4x^2-2x+1$.`, T`$=4x^2-2x+1$.`)])
     ] },
     { number: 24, blocks: [
-      ex(4, [p(T`Rút gọn rồi tính giá trị của $A=(9x^2y^3-6xy^2):3xy^2$ tại $x=2$, $y=-1$.`, T`{Simplify} then evaluate $A=(9x^2y^3-6xy^2):3xy^2$ at $x=2$, $y=-1$.`)],
+      ex(5, [p(T`Rút gọn rồi tính giá trị của $A=(9x^2y^3-6xy^2):3xy^2$ tại $x=2$, $y=-1$.`, T`{Simplify} then evaluate $A=(9x^2y^3-6xy^2):3xy^2$ at $x=2$, $y=-1$.`)],
         [p(T`$A=3xy-2$. Tại $x=2$, $y=-1$: $A=3\cdot2\cdot(-1)-2=-8$.`, T`$A=3xy-2$. At $x=2$, $y=-1$: $A=3\cdot2\cdot(-1)-2=-8$.`)]),
       vd(1, [p(T`Diện tích một hình chữ nhật là $6x^2+9x$ (m²), chiều rộng $3x$ (m). Tìm chiều dài.`, T`A rectangle has area $6x^2+9x$ m² and width $3x$ m. Find its length.`)])
     ] },
     { number: 25, blocks: [
       head('practice', 'Bài tập', 'Exercises'),
-      bt('5.1', T`Tính: a) $15x^5y^3:5x^2y$; b) $(-8a^3b^2):(4ab)$.`, T`Compute: a) $15x^5y^3:5x^2y$; b) $(-8a^3b^2):(4ab)$.`),
-      bt('5.2', T`Tính: a) $(10x^3-5x^2):5x$; b) $(12x^4y-8x^3y^2+4x^2y):4x^2y$.`, T`Compute: a) $(10x^3-5x^2):5x$; b) $(12x^4y-8x^3y^2+4x^2y):4x^2y$.`),
-      bt('5.3', T`Tìm đa thức $P$ biết $P\cdot 2x=6x^3-4x^2+2x$.`, T`Find $P$ if $P\cdot2x=6x^3-4x^2+2x$.`),
+      bt('1', T`Tính: a) $15x^5y^3:5x^2y$; b) $(-8a^3b^2):(4ab)$.`, T`Compute: a) $15x^5y^3:5x^2y$; b) $(-8a^3b^2):(4ab)$.`),
+      bt('2', T`Tính: a) $(10x^3-5x^2):5x$; b) $(12x^4y-8x^3y^2+4x^2y):4x^2y$.`, T`Compute: a) $(10x^3-5x^2):5x$; b) $(12x^4y-8x^3y^2+4x^2y):4x^2y$.`),
+      bt('3', T`Tìm đa thức $P$ biết $P\cdot 2x=6x^3-4x^2+2x$.`, T`Find $P$ if $P\cdot2x=6x^3-4x^2+2x$.`),
       quiz([
         Q('q1', '$12x^3y^2:4xy=$', '$12x^3y^2:4xy=$', [['$3x^2y$', '$3x^2y$'], ['$3x^3y^2$', '$3x^3y^2$'], ['$8x^2y$', '$8x^2y$'], ['$3x^4y^3$', '$3x^4y^3$']], 0, 'Chia hệ số $12:4=3$; trừ số mũ.', 'Divide $12:4=3$; subtract exponents.'),
         Q('q2', '$(-15x^4y^3):(5x^2y)=$', '$(-15x^4y^3):(5x^2y)=$', [['$-3x^2y^2$', '$-3x^2y^2$'], ['$3x^2y^2$', '$3x^2y^2$'], ['$-3x^6y^4$', '$-3x^6y^4$'], ['$-10x^2y^2$', '$-10x^2y^2$']], 0, '$-15:5=-3$; $x^{4-2}y^{3-1}$.', '$-15:5=-3$; $x^{4-2}y^{3-1}$.'),
@@ -416,13 +421,13 @@
     { number: 26, blocks: [
       { t: 'banner' },
       head('practice', 'Bài tập', 'Exercises'),
-      bt('1.6', T`Thu gọn rồi tìm bậc của đa thức $x^2y+2xy^2-3x^2y+xy^2+7$.`, T`Simplify and find the degree of $x^2y+2xy^2-3x^2y+xy^2+7$.`),
-      bt('1.7', T`Cho $A=2x^2-x+3$ và $B=x^2+4x-1$. Tính $A+B$, $A-B$, $A\cdot B$ (khai triển, thu gọn).`, T`Given $A=2x^2-x+3$, $B=x^2+4x-1$, find $A+B$, $A-B$ and $A\cdot B$ (expand and simplify).`),
-      bt('1.8', T`Rút gọn $(x+3)(x-3)-x(x-2)$ rồi tính giá trị tại $x=1$.`, T`Simplify $(x+3)(x-3)-x(x-2)$ and evaluate at $x=1$.`)
+      bt('1', T`Thu gọn rồi tìm bậc của đa thức $x^2y+2xy^2-3x^2y+xy^2+7$.`, T`Simplify and find the degree of $x^2y+2xy^2-3x^2y+xy^2+7$.`),
+      bt('2', T`Cho $A=2x^2-x+3$ và $B=x^2+4x-1$. Tính $A+B$, $A-B$, $A\cdot B$ (khai triển, thu gọn).`, T`Given $A=2x^2-x+3$, $B=x^2+4x-1$, find $A+B$, $A-B$ and $A\cdot B$ (expand and simplify).`),
+      bt('3', T`Rút gọn $(x+3)(x-3)-x(x-2)$ rồi tính giá trị tại $x=1$.`, T`Simplify $(x+3)(x-3)-x(x-2)$ and evaluate at $x=1$.`)
     ] },
     { number: 27, blocks: [
-      bt('1.9', T`Tính $(15x^3y^2-10x^2y^3+5xy):5xy$.`, T`Compute $(15x^3y^2-10x^2y^3+5xy):5xy$.`),
-      bt('1.10', T`Một hình chữ nhật có chiều dài $x+4$ (m), chiều rộng $x$ (m). Nếu tăng mỗi chiều thêm 2 m thì diện tích tăng thêm bao nhiêu? Viết dưới dạng đa thức.`,
+      bt('4', T`Tính $(15x^3y^2-10x^2y^3+5xy):5xy$.`, T`Compute $(15x^3y^2-10x^2y^3+5xy):5xy$.`),
+      bt('5', T`Một hình chữ nhật có chiều dài $x+4$ (m), chiều rộng $x$ (m). Nếu tăng mỗi chiều thêm 2 m thì diện tích tăng thêm bao nhiêu? Viết dưới dạng đa thức.`,
         T`A rectangle is $x+4$ m by $x$ m. If each side grows by 2 m, how much does the area increase? Give a polynomial.`),
       quiz([
         Q('q1', 'Thu gọn $x^2y+2xy^2-3x^2y+xy^2+7$:', 'Simplify $x^2y+2xy^2-3x^2y+xy^2+7$:', [['$-2x^2y+3xy^2+7$', '$-2x^2y+3xy^2+7$'], ['$-2x^2y+xy^2+7$', '$-2x^2y+xy^2+7$'], ['$2x^2y+3xy^2+7$', '$2x^2y+3xy^2+7$'], ['$-4x^2y+3xy^2+7$', '$-4x^2y+3xy^2+7$']], 0, '$1-3=-2$ và $2+1=3$.', '$1-3=-2$ and $2+1=3$.'),
@@ -440,16 +445,16 @@
     { number: 28, blocks: [
       { t: 'banner' },
       head('practice', 'A. Trắc nghiệm', 'A. Multiple choice'),
-      bt('1.11', T`Bậc của đa thức $x^3y-2x^2y^2+xy-5$ là: A. 2; B. 3; C. 4; D. 5.`, T`The degree of $x^3y-2x^2y^2+xy-5$ is: A. 2; B. 3; C. 4; D. 5.`),
-      bt('1.12', T`Kết quả của $(x-2)(x+2)$ là: A. $x^2-4$; B. $x^2+4$; C. $x^2-2x+4$; D. $x^2-4x-4$.`, T`The result of $(x-2)(x+2)$ is: A. $x^2-4$; B. $x^2+4$; C. $x^2-2x+4$; D. $x^2-4x-4$.`),
-      bt('1.13', T`Đơn thức đồng dạng với $3x^2y$ là: A. $3xy^2$; B. $-x^2y$; C. $x^2$; D. $3x^2y^2$.`, T`A like term of $3x^2y$ is: A. $3xy^2$; B. $-x^2y$; C. $x^2$; D. $3x^2y^2$.`),
-      bt('1.14', T`Kết quả của $6x^3y^2:2xy$ là: A. $3x^2y$; B. $3x^3y$; C. $4x^2y$; D. $3x^2y^2$.`, T`The result of $6x^3y^2:2xy$ is: A. $3x^2y$; B. $3x^3y$; C. $4x^2y$; D. $3x^2y^2$.`),
+      bt('1', T`Bậc của đa thức $x^3y-2x^2y^2+xy-5$ là: A. 2; B. 3; C. 4; D. 5.`, T`The degree of $x^3y-2x^2y^2+xy-5$ is: A. 2; B. 3; C. 4; D. 5.`),
+      bt('2', T`Kết quả của $(x-2)(x+2)$ là: A. $x^2-4$; B. $x^2+4$; C. $x^2-2x+4$; D. $x^2-4x-4$.`, T`The result of $(x-2)(x+2)$ is: A. $x^2-4$; B. $x^2+4$; C. $x^2-2x+4$; D. $x^2-4x-4$.`),
+      bt('3', T`Đơn thức đồng dạng với $3x^2y$ là: A. $3xy^2$; B. $-x^2y$; C. $x^2$; D. $3x^2y^2$.`, T`A like term of $3x^2y$ is: A. $3xy^2$; B. $-x^2y$; C. $x^2$; D. $3x^2y^2$.`),
+      bt('4', T`Kết quả của $6x^3y^2:2xy$ là: A. $3x^2y$; B. $3x^3y$; C. $4x^2y$; D. $3x^2y^2$.`, T`The result of $6x^3y^2:2xy$ is: A. $3x^2y$; B. $3x^3y$; C. $4x^2y$; D. $3x^2y^2$.`),
       head('practice', 'B. Tự luận', 'B. Written problems'),
-      bt('1.15', T`Thu gọn và tính giá trị của $P=x^2-2xy+y^2+2xy-y^2$ tại $x=-3$.`, T`Simplify and evaluate $P=x^2-2xy+y^2+2xy-y^2$ at $x=-3$.`)
+      bt('5', T`Thu gọn và tính giá trị của $P=x^2-2xy+y^2+2xy-y^2$ tại $x=-3$.`, T`Simplify and evaluate $P=x^2-2xy+y^2+2xy-y^2$ at $x=-3$.`)
     ] },
     { number: 29, blocks: [
-      bt('1.16', T`Tính: a) $(2x-3)(x^2-x+1)$; b) $(x^3-2x^2+x):x$.`, T`Compute: a) $(2x-3)(x^2-x+1)$; b) $(x^3-2x^2+x):x$.`),
-      bt('1.17', T`Chứng minh biểu thức $(x+1)(x+2)-x(x+3)$ có giá trị không phụ thuộc vào $x$.`, T`Show that $(x+1)(x+2)-x(x+3)$ does not depend on $x$.`),
+      bt('6', T`Tính: a) $(2x-3)(x^2-x+1)$; b) $(x^3-2x^2+x):x$.`, T`Compute: a) $(2x-3)(x^2-x+1)$; b) $(x^3-2x^2+x):x$.`),
+      bt('7', T`Chứng minh biểu thức $(x+1)(x+2)-x(x+3)$ có giá trị không phụ thuộc vào $x$.`, T`Show that $(x+1)(x+2)-x(x+3)$ does not depend on $x$.`),
       quiz([
         Q('q1', 'Bậc của $x^3y-2x^2y^2+xy-5$ là:', 'The degree of $x^3y-2x^2y^2+xy-5$ is:', [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], 2, 'Hai hạng tử đầu đều có bậc $4$.', 'The first two terms both have degree $4$.'),
         Q('q2', '$(x-2)(x+2)=$', '$(x-2)(x+2)=$', [['$x^2-4$', '$x^2-4$'], ['$x^2+4$', '$x^2+4$'], ['$x^2-2x+4$', '$x^2-2x+4$'], ['$x^2-4x-4$', '$x^2-4x-4$']], 0, '$x^2+2x-2x-4$.', '$x^2+2x-2x-4$.'),

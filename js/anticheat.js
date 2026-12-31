@@ -49,7 +49,7 @@
       report(opt.kind, opt.ref, why);
       if (opt.onViolation) { try { opt.onViolation(why); } catch (x) { /* bỏ qua */ } }
       const U = window.Auth && window.Auth.user && window.Auth.user();
-      if (opt.relock === false || !U || !window.Auth.checkPin) { toast(why + (opt.leaveText || ' Bài làm bị xoá, bạn phải làm lại từ đầu.')); if (opt.onLeave) opt.onLeave(why); return; }
+      if (opt.relock === false || !U || U.cloud || !window.Auth.checkPin) { toast(why + (opt.leaveText || ' Bài làm bị xoá, bạn phải làm lại từ đầu.')); if (opt.onLeave) opt.onLeave(why); return; }
       /* Khoá màn hình: che hết nội dung và bắt nhập lại mật khẩu tài khoản rồi mới làm lại từ đầu. */
       locked = 1; if (opt.onLeave) opt.onLeave(why);
       const ov = document.createElement('div'); ov.className = 'gd__lock'; ov.setAttribute('role', 'alertdialog'); ov.setAttribute('aria-modal', 'true');

@@ -136,24 +136,10 @@
 
   const plain = (s) => fmt().plain(s);
   const lessonName = (key) => { const L = D.lessons[key]; return L ? 'Bài ' + L.number + '. ' + L.title.vi : key; };
-  /* Khối lớp của một bài (theo catalog), để danh sách giao bài chỉ hiện bài của lớp đó. */
-  function gradeOfKey(key) {
-    const g = D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === key)));
-    return g ? String(g.id) : '';
-  }
-  /* Giao bài: chọn môn TRƯỚC, danh sách bài chỉ của môn đó (không trộn bài của mọi môn). */
-  function subjOf(key) { const g = D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === key))); return g ? g.slug : ''; }
-  function subjOptions(gid, key) {
-    const cur = subjOf(key);
-    return D.grades.filter((g) => g.available && g.topics && String(g.id) === String(gid) && g.topics.some((t) => t.lessons.some((l) => l.content && D.lessons[l.content] && items(l.content).length)))
-      .map((g) => '<option value="' + esc(g.slug) + '"' + (g.slug === cur ? ' selected' : '') + '>' + esc(g.subject) + '</option>').join('');
-  }
-  function lessonOptions(selected, gid, slug) {
+  function lessonOptions(selected) {
     let html = '';
     D.grades.forEach((g) => {
       if (!g.available || !g.topics) return;
-      if (gid && String(g.id) !== String(gid)) return;
-      if (slug && g.slug !== slug) return;
       let opts = '';
       g.topics.forEach((t) => t.lessons.forEach((l) => {
         if (l.content && D.lessons[l.content] && items(l.content).length) {
@@ -237,14 +223,10 @@
       return '<section class="tdash tdash--off"><h2 class="prac__h">Quản lý lớp học</h2><p class="prac__intro">Khu vực này dành cho giáo viên: tạo mã bài tập, chấm điểm bằng mã kết quả, dùng trợ lí AI và góc giao tiếp tiếng Anh. Bạn đang ở chế độ Học sinh.</p>' +
         '<button type="button" class="btn btn--primary" data-role-set="teacher">👩‍🏫 Chuyển sang chế độ Giáo viên</button></section>';
     }
-    const gid = (preKey && gradeOfKey(preKey)) || (window.Grade ? window.Grade.cur() : '9');
-    const pg = preKey && D.grades.find((x) => x.topics && x.topics.some((t) => t.lessons.some((l) => l.content === preKey)));   /* mở từ một bài: chỉ môn đó */
-    const inGrade = (k) => gradeOfKey(k) === String(gid);
-    const first = preKey && items(preKey).length ? preKey : (Object.keys(D.lessons).find((k) => items(k).length && inGrade(k)) || Object.keys(D.lessons).find((k) => items(k).length) || '');
+    const first = preKey && items(preKey).length ? preKey : (Object.keys(D.lessons).find((k) => items(k).length) || '');
     return '<section class="tdash">' + subNav() +
       '<div class="tcard"><h2 class="prac__h">1. Tạo bài tập nhanh</h2>' +
-      (pg ? '' : '<label class="tfilter">Môn <select data-asg-subj>' + subjOptions(gid, first) + '</select></label>') +
-      '<label class="tfilter">Bài học (' + esc(pg ? pg.subject : 'lớp ' + gid) + ') <select data-asg-lesson>' + lessonOptions(first, gid, pg ? pg.slug : subjOf(first)) + '</select></label>' +
+      '<label class="tfilter">Bài học <select data-asg-lesson>' + lessonOptions(first) + '</select></label>' +
       '<div class="tbtns"><button type="button" class="btn btn--ghost btn--sm" data-q-all>Chọn tất cả</button><button type="button" class="btn btn--ghost btn--sm" data-q-none>Bỏ chọn</button><span class="prac__note" data-q-count></span></div>' +
       '<div class="qlist" data-qlist>' + qPicker(first) + '</div>' +
       '<div class="tbtns"><button type="button" class="btn btn--primary" data-make>Tạo mã bài tập</button></div>' +
@@ -255,7 +237,7 @@
       '<p class="prac__intro">Học sinh làm xong sẽ nhận một <b>mã kết quả</b> (bắt đầu bằng KQ1.). Dán các mã vào ô dưới, mỗi mã một dòng.</p>' +
       '<textarea rows="4" data-paste class="tarea" placeholder="KQ1.eyJ2Ijox…" aria-label="Dán mã kết quả của học sinh"></textarea>' +
       '<div class="tbtns"><button type="button" class="btn btn--primary" data-add>Ghi nhận kết quả</button><button type="button" class="btn btn--ghost btn--sm" data-csv>Xuất CSV (Excel)</button><button type="button" class="btn btn--ghost btn--sm" data-clear>Xoá danh sách</button></div>' +
-      '<p class="prac__msg" data-msg aria-live="polite"></p><div data-results>' + resultHTML('') + '</div></div>' + '</section>';   /* 23/12: bỏ trợ lí AI (khoá API nằm trên trình duyệt, trái CLAUDE.md) và bảng câu giao tiếp (đã có ở Nói ngay) */
+      '<p class="prac__msg" data-msg aria-live="polite"></p><div data-results>' + resultHTML('') + '</div></div>' + (window.AI && !(window.MayChu && window.MayChu.co()) ? window.AI.panel(first) : '') + (window.Phrases ? window.Phrases.panel() : '') + '</section>';
   }
   function mountDashboard(root) {
     if (!$('.tdash', root)) return;
@@ -270,12 +252,6 @@
     };
     count();
     sel.addEventListener('change', () => { $('[data-qlist]', root).innerHTML = qPicker(sel.value); $('[data-codebox]', root).hidden = true; count(); });
-    const subj = $('[data-asg-subj]', root);
-    if (subj) subj.addEventListener('change', () => {
-      const gid = gradeOfKey(sel.value) || (window.Grade ? window.Grade.cur() : '9');
-      sel.innerHTML = lessonOptions('', gid, subj.value);
-      sel.dispatchEvent(new Event('change'));
-    });
     root.addEventListener('change', (e) => { if (e.target.matches('[data-q]')) count(); });
     $('[data-q-all]', root).addEventListener('click', () => { $$('[data-q]', root).forEach((c) => { c.checked = true; }); count(); });
     $('[data-q-none]', root).addEventListener('click', () => { $$('[data-q]', root).forEach((c) => { c.checked = false; }); count(); });

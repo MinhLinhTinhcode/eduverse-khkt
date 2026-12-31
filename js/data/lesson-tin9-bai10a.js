@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   const D = (window.TEXTBOOK = window.TEXTBOOK || {});
+  const { p, h2, h3, goals, act, tip, ask, ul, ol, tb, sheet, fig, code, head, ex, q, quiz, sum, voc, bai } = window.SOAN;
   D.lessons = D.lessons || {};
   D.glossary = D.glossary || {};
   const g = (word, ipa, pos, vi, ctx, en, viEx) => ({ word, ipa, pos, vi, ctx, ex: { en, vi: viEx } });
@@ -49,130 +50,44 @@
       'Is the family’s income and spending balanced?', 'Thu nhập và chi tiêu của gia đình đã cân đối chưa?')
   });
 
-  const ex = (items) => items;
 
-  D.lessons['tin9-bai10a'] = {
-    gradeId: 9, number: '10a', book: 'Tin học 9',
-    title: { vi: 'Sử dụng hàm COUNTIF', en: 'Using the COUNTIF function' },
-    topic: { number: 'a', label: 'Định hướng', vi: 'Sử dụng bảng tính điện tử nâng cao', en: 'Advanced use of spreadsheets' },
-    spreadLabels: ['Mở đầu; hàm COUNTIF', 'Công thức, địa chỉ tuyệt đối; thực hành', 'Luyện tập, vận dụng; tự kiểm tra'],
-    pages: [
-      { number: 41, blocks: [
-        { t: 'banner' },
-        { t: 'goals', lead: { vi: 'Sau bài học này em sẽ:', en: 'After this lesson you will:' }, items: [
-          { vi: 'Sử dụng được hàm đếm theo điều kiện COUNTIF trong giải quyết bài toán thực tế về quản lí tài chính.', en: 'Be able to use the conditional counting function {COUNTIF|countif} to solve a real {financial management|financial-management} problem.' }
-        ] },
-        { t: 'p', badge: 'fire', vi: 'Trong các bài học trước, em đã sử dụng công cụ xác thực dữ liệu để nhập dữ liệu chính xác cho bảng tính quản lí tài chính gia đình. Để việc chi tiêu của gia đình được kiểm soát thường xuyên hoặc định kì theo khoảng thời gian nào đó tuỳ vào mỗi gia đình, dữ liệu thu và chi cần được tổng hợp để trả lời những câu hỏi sau:', en: 'In earlier lessons you used {Data Validation|data-validation} to enter accurate data in the family-finance spreadsheet. So that a family can control its spending regularly or periodically, depending on the family, the income and expense data must be {summarised|summarise} to answer these questions:' },
-        { t: 'list', items: [
-          { vi: 'Mỗi khoản chi đã được chi bao nhiêu lần?', en: 'How many times has each {expense} been paid?' },
-          { vi: 'Mỗi khoản thu đã được thu bao nhiêu lần?', en: 'How many times has each {income} been received?' },
-          { vi: 'Tổng số tiền đã chi tiêu của từng khoản chi là bao nhiêu?', en: 'What is the total amount spent on each expense?' },
-          { vi: 'Tổng số tiền thu nhập của từng khoản thu là bao nhiêu?', en: 'What is the total income from each source?' },
-          { vi: 'Thu nhập và chi tiêu của gia đình đã cân đối chưa?', en: 'Are the family’s income and spending in {balance}?' }
-        ] },
-        { t: 'p', plain: true, vi: 'Những bài học tiếp theo của chủ đề này sẽ hướng dẫn em trả lời các câu hỏi trên, giúp cho việc chi tiêu của gia đình được kiểm soát hiệu quả.', en: 'The next lessons of this topic show you how to answer these questions, so the family’s spending is controlled effectively.' },
-        { t: 'h2', n: '1', vi: 'Hàm COUNTIF', en: 'The COUNTIF function' },
-        { t: 'activity', no: 1, title: { vi: 'Các khoản chi được tổng hợp như thế nào?', en: 'How are the expenses summarised?' },
-          vi: 'Giả sử dữ liệu chi tiêu đã cập nhật trong vùng A3:D10 (Hình 10a.1). Theo em, công thức tại các ô G2, G3,…, G10 là gì để em có thể biết số lần chi tiêu của mỗi khoản?',
-          en: 'Suppose the spending data are already entered in the range A3:D10 (Figure 10a.1). In your opinion, what {formula} goes in cells G2, G3, …, G10 so that you can tell how many times each expense occurred?',
-          items: [], style: 'plain' },
-        { t: 'fig', art: 'sheet10a1', no: '10a.1', vi: 'Bảng dữ liệu về các khoản chi', en: 'The data table of expenses', wide: true }
-      ] },
-
-      { number: 42, blocks: [
-        { t: 'p', badge: 'book', vi: 'Để đếm số ô tính mà dữ liệu của ô thoả mãn một điều kiện nào đó, em sử dụng hàm đếm theo điều kiện COUNTIF. Bảng 10a.1 dưới đây là một số ví dụ sử dụng hàm này.', en: 'To count the cells whose data meet some {condition|test-condition}, use the conditional counting function {COUNTIF|countif}. Table 10a.1 gives a few examples.' },
-        { t: 'h3', vi: 'Bảng 10a.1. Một số ví dụ sử dụng hàm COUNTIF', en: 'Table 10a.1. Some examples of using COUNTIF' },
-        { t: 'table', head: true, rows: [
-          ['STT', { vi: 'Yêu cầu tính toán', en: 'What to calculate' }, { vi: 'Công thức tính', en: 'Formula' }],
-          ['1', { vi: 'Đếm số ô trong vùng A1:A4 chứa giá trị số lớn hơn 100.', en: 'Count the cells in A1:A4 that hold a number greater than 100.' }, '=COUNTIF(A1:A4,">100")'],
-          ['2', { vi: 'Đếm số ô trong vùng A1:A4 chứa từ Yes.', en: 'Count the cells in A1:A4 that contain the word Yes.' }, '=COUNTIF(A1:A4,"Yes")'],
-          ['3', { vi: 'Đếm số ô trong vùng A1:A4 chứa xâu kí tự bắt đầu bằng chữ cái Y.', en: 'Count the cells in A1:A4 holding text that starts with the letter Y.' }, '=COUNTIF(A1:A4,"Y*")'],
-          ['4', { vi: 'Đếm số ô trong vùng A1:A4 chứa giá trị giống như ô D2.', en: 'Count the cells in A1:A4 whose value equals that of cell D2.' }, '=COUNTIF(A1:A4,D2)']
-        ] },
-        { t: 'p', plain: true, vi: 'Công thức chung của COUNTIF là: **=COUNTIF(range, criteria)**. Trong đó, ý nghĩa của các tham số như sau:', en: 'The general {formula} of COUNTIF is **=COUNTIF(range, criteria)**. The parameters mean:' },
-        { t: 'list', items: [
-          { vi: '**range**: phạm vi chứa các ô tính cần kiểm tra để đếm.', en: '**{range}**: the range of cells to be checked and counted.' },
-          { vi: '**criteria**: điều kiện kiểm tra các ô tính trong phạm vi range.', en: '**{criteria}**: the condition used to check the cells in the range.' }
-        ] },
-        { t: 'p', plain: true, vi: 'Trong Hình 10a.1, để biết mỗi khoản chi đã được chi bao nhiêu lần, em dùng hàm COUNTIF để đếm số ô tính trong vùng B3:B10 chứa mỗi khoản chi. Như vậy, công thức ở ô G2 là =COUNTIF(\\$B\\$3:\\$B\\$10,"Ở") cho biết khoản Ở đã được chi bao nhiêu lần. Tuy nhiên, tên của khoản chi này đã được lưu ở ô F2, vì vậy công thức tại ô G2 được sửa lại là =COUNTIF(\\$B\\$3:\\$B\\$10,F2) như Hình 10a.2. Khi sao chép công thức này sang các ô còn lại từ G3 đến G10, công thức sẽ trả về kết quả là số lần chi của các khoản chi còn lại.', en: 'In Figure 10a.1, to find how many times each expense was paid, use COUNTIF to count the cells in B3:B10 that hold that expense. So the formula in G2 is =COUNTIF(\\$B\\$3:\\$B\\$10,"Ở"), telling how many times Ở (Housing) was paid. But since the name of this expense is already stored in F2, the formula in G2 is rewritten as =COUNTIF(\\$B\\$3:\\$B\\$10,F2), as in Figure 10a.2. When you {copy this formula|copy-formula} to the remaining cells G3 to G10, it returns how many times each of the other expenses was paid.' },
-        { t: 'fig', art: 'sheet10a2', no: '10a.2', vi: 'Công thức tính số lần chi của mỗi khoản chi', en: 'The formula that counts how many times each expense was paid', wide: true },
-        { t: 'tip', items: [
-          { vi: 'Hàm COUNTIF đếm số ô tính trong vùng dữ liệu (range) thoả mãn điều kiện (criteria).', en: 'COUNTIF counts the cells in a data range that meet the criteria.' },
-          { vi: 'Công thức: =COUNTIF(range, criteria). range là phạm vi chứa các ô tính cần kiểm tra để đếm; criteria là điều kiện kiểm tra các ô tính trong phạm vi range.', en: 'Formula: =COUNTIF(range, criteria). The range holds the cells to check and count; the criteria is the condition for the cells in the range.' }
-        ], plain: true }
-      ] },
-
-      { number: 43, blocks: [
-        { t: 'ask', style: 'alpha', lead: { vi: 'Trong Hình 10a.2, công thức ở ô G2 là =COUNTIF(\\$B\\$3:\\$B\\$10,F2). Em hãy trả lời các câu hỏi sau:', en: 'In Figure 10a.2 the formula in G2 is =COUNTIF(\\$B\\$3:\\$B\\$10,F2). Answer:' }, items: [
-          { vi: 'Khi sao chép công thức trên sang các ô G3,…, G10 công thức sẽ thay đổi như thế nào?', en: 'When this formula is copied to G3, …, G10, how does it change?' },
-          { vi: 'Nếu bỏ các dấu \\$ thì công thức ở ô G2 sẽ là =COUNTIF(B3:B10,F2). Sau khi sao chép công thức này sang các ô từ G3 đến G10, kết quả trả về tại các ô đó có đúng không? Tại sao?', en: 'Without the \\$ signs the formula in G2 would be =COUNTIF(B3:B10,F2). After copying it to G3 through G10, are the results right? Why?' }
-        ] },
-        { t: 'tip', items: [
-          { vi: 'Gợi ý: dấu \\$ giữ nguyên địa chỉ khi sao chép. \\$B\\$3:\\$B\\$10 là địa chỉ tuyệt đối, còn F2 là địa chỉ tương đối nên đổi thành F3, F4,… khi sao chép xuống.', en: 'Hint: the \\$ sign keeps an address fixed when copying. \\$B\\$3:\\$B\\$10 is an {absolute reference|absolute-reference}, while F2 is a {relative reference|relative-reference} and becomes F3, F4, … when copied down.' }
-        ], plain: true },
-        { t: 'h2', n: '2', vi: 'Thực hành: Sử dụng hàm COUNTIF', en: 'Practice: Using the COUNTIF function' },
-        { t: 'p', plain: true, vi: '**Nhiệm vụ:** Sử dụng hàm COUNTIF để tổng hợp chi tiêu theo mỗi khoản.', en: '**Task:** Use COUNTIF to summarise spending by expense.' },
-        { t: 'h3', vi: 'Hướng dẫn', en: 'Guide' },
-        { t: 'h3', vi: 'a) Tính số lần chi của mỗi khoản chi trong trang tính Chi tiêu', en: 'a) Count how many times each expense was paid on the Chi tiêu worksheet' },
-        { t: 'list', items: [
-          { vi: 'Mở tệp bảng tính TaiChinhGiaDinh.xlsx, chọn trang tính **Chi tiêu**.', en: 'Open TaiChinhGiaDinh.xlsx and choose the **Chi tiêu** {worksheet}.' },
-          { vi: 'Nhập dữ liệu cho trang tính để được kết quả tương tự như Hình 10a.1.', en: 'Enter data so the result looks like Figure 10a.1.' },
-          { vi: 'Tại ô G2, nhập công thức =COUNTIF(\\$B\\$3:\\$B\\$10,F2) như minh hoạ trong Hình 10a.2.', en: 'In G2 type =COUNTIF(\\$B\\$3:\\$B\\$10,F2) as in Figure 10a.2.' },
-          { vi: 'Sao chép công thức trong ô G2 sang các ô từ G3 đến G10.', en: 'Copy the formula in G2 to the cells G3 to G10.' },
-          { vi: 'Lưu bảng tính.', en: 'Save the spreadsheet.' }
-        ] },
-        { t: 'h3', vi: 'b) Tính số lần thu của mỗi khoản thu trong trang tính Thu nhập', en: 'b) Count how many times each income was received on the Thu nhập worksheet' },
-        { t: 'list', items: [
-          { vi: 'Chọn trang tính **Thu nhập**.', en: 'Choose the **Thu nhập** worksheet.' },
-          { vi: 'Nhập dữ liệu cho trang tính để được nội dung tương tự như Hình 10a.3.', en: 'Enter data so the content looks like Figure 10a.3.' }
-        ] },
-        { t: 'fig', art: 'thu10a3', no: '10a.3', vi: 'Bảng dữ liệu về các khoản thu', en: 'The data table of income', wide: true },
-        { t: 'list', items: [
-          { vi: 'Tại ô G2, nhập công thức =COUNTIF(\\$B\\$3:\\$B\\$8,F2) để tính số lần thu của khoản Lương (Hình 10a.4).', en: 'In G2 type =COUNTIF(\\$B\\$3:\\$B\\$8,F2) to count how many times Lương (salary) was received (Figure 10a.4).' }
-        ] },
-        { t: 'fig', art: 'thu10a4', no: '10a.4', vi: 'Nhập công thức tại ô G2', en: 'Typing the formula in cell G2', wide: true }
-      ] },
-
-      { number: 44, blocks: [
-        { t: 'list', items: [
-          { vi: 'Sao chép công thức trong ô G2 sang các ô từ G3 đến G6 để tính số lần thu của các khoản thu còn lại (Hình 10a.5).', en: 'Copy the formula in G2 to the cells G3 to G6 to count the other income items (Figure 10a.5).' },
-          { vi: 'Lưu tệp.', en: 'Save the file.' }
-        ] },
-        { t: 'fig', art: 'thu10a5', no: '10a.5', vi: 'Sao chép công thức trong ô G2 sang các ô từ G3 đến G6', en: 'Copying the formula in G2 to the cells G3 to G6', wide: true },
-        { t: 'head', kind: 'practice', vi: 'Luyện tập', en: 'Practice' },
-        { t: 'olist', style: 'num', items: [
-          { vi: 'Em hãy bổ sung thêm một số dòng dữ liệu thu, chi vào cả hai trang tính **Thu nhập** và **Chi tiêu**. Hãy điều chỉnh công thức COUNTIF ở cột G để kết quả tổng hợp số lần thu, chi của mỗi khoản được chính xác.', en: 'Add some more rows of income and expense data to both the **Thu nhập** and **Chi tiêu** worksheets. Adjust the COUNTIF formula in column G so the counts of income and expenses stay accurate.' },
-          { vi: 'Em hãy thực hiện cuộc khảo sát về việc chọn trường THPT của các bạn trong lớp. Nhập thông tin mà em thu thập được vào bảng tính và sử dụng hàm COUNTIF để tổng hợp kết quả khảo sát như minh hoạ ở Hình 10a.6.', en: 'Run a {survey} among your classmates about choosing a high school. Enter the information you collect in a spreadsheet and use COUNTIF to summarise the results as in Figure 10a.6.' }
-        ] },
-        { t: 'fig', art: 'survey10a6', no: '10a.6', vi: 'Kết quả khảo sát về việc chọn trường THPT', en: 'Survey results about choosing a high school', wide: true },
-        { t: 'head', kind: 'apply', vi: 'Vận dụng', en: 'Apply' },
-        { t: 'p', plain: true, vi: 'Em hãy mở bảng tính KinhPhiTrienLam.xlsx đã tạo ở phần Vận dụng, Bài 9a và sử dụng hàm COUNTIF để tính số lần thu của mỗi khoản thu, số lần chi của mỗi khoản chi của dự án **Triển lãm tin học**. Lưu tệp sau khi hoàn thành công việc.', en: 'Open KinhPhiTrienLam.xlsx, made in the Apply part of Lesson 9a, and use COUNTIF to count how many times each income and each expense of the **Informatics Exhibition** project occurred. Save the file when you finish.' }
-      ] },
-
-      { number: 45, blocks: [
-        { t: 'head', kind: 'extra', vi: 'Mở rộng: tự kiểm tra', en: 'Extension: self-check' },
-        { t: 'quiz', title: { vi: 'Luyện tập', en: 'Practice' }, items: [
-          { id: 'q1', vi: 'Hàm COUNTIF dùng để làm gì?', en: 'What is COUNTIF used for?',
-            options: [{ vi: 'Đếm số ô thoả mãn một điều kiện', en: 'Counting the cells that meet a condition' }, { vi: 'Tính tổng các ô', en: 'Adding up cells' }, { vi: 'Tìm số lớn nhất', en: 'Finding the largest number' }, { vi: 'Sắp xếp dữ liệu', en: 'Sorting data' }],
-            answer: 0, whyVi: 'COUNTIF đếm số ô tính trong vùng dữ liệu thoả mãn điều kiện.', whyEn: 'COUNTIF counts the cells in a range that meet the condition.' },
-          { id: 'q2', vi: 'Công thức chung của COUNTIF là gì?', en: 'What is the general formula of COUNTIF?',
-            options: [{ vi: '=COUNTIF(range, criteria)', en: '=COUNTIF(range, criteria)' }, { vi: '=COUNTIF(criteria)', en: '=COUNTIF(criteria)' }, { vi: '=COUNTIF(sum_range)', en: '=COUNTIF(sum_range)' }, { vi: '=COUNTIF(range; criteria; sum)', en: '=COUNTIF(range; criteria; sum)' }],
-            answer: 0, whyVi: 'Hàm có hai tham số: range và criteria.', whyEn: 'The function has two parameters: range and criteria.' },
-          { id: 'q3', vi: 'Công thức =COUNTIF(A1:A4,">100") đếm gì?', en: 'What does =COUNTIF(A1:A4,">100") count?',
-            options: [{ vi: 'Số ô trong A1:A4 có giá trị lớn hơn 100', en: 'Cells in A1:A4 with a value greater than 100' }, { vi: 'Tổng các số lớn hơn 100', en: 'The sum of numbers greater than 100' }, { vi: 'Số ô chứa chữ 100', en: 'Cells containing the text 100' }, { vi: 'Số ô bằng 100', en: 'Cells equal to 100' }],
-            answer: 0, whyVi: 'Điều kiện ">100" chọn các ô có giá trị lớn hơn 100; kết quả là số lượng ô đó.', whyEn: 'The condition ">100" selects cells greater than 100; the result is how many.' },
-          { id: 'q4', vi: 'Vì sao trong =COUNTIF(\\$B\\$3:\\$B\\$10,F2) phải có các dấu \\$ ở vùng B3:B10?', en: 'Why must the range B3:B10 carry \\$ signs in =COUNTIF(\\$B\\$3:\\$B\\$10,F2)?',
-            options: [{ vi: 'Để vùng dữ liệu không đổi khi sao chép công thức', en: 'So the range does not change when the formula is copied' }, { vi: 'Để tính ra số tiền', en: 'To produce an amount of money' }, { vi: 'Để định dạng ô', en: 'To format the cell' }, { vi: 'Không có tác dụng gì', en: 'They have no effect' }],
-            answer: 0, whyVi: 'Địa chỉ tuyệt đối giữ nguyên vùng B3:B10; F2 là địa chỉ tương đối nên đổi theo từng dòng.', whyEn: 'An absolute reference keeps B3:B10 fixed; F2 is relative and follows each row.' }
-        ] },
-        { t: 'summary', title: { vi: 'Tóm tắt bài học', en: 'Lesson summary' }, items: [
-          { vi: 'Hàm COUNTIF đếm số ô tính trong vùng dữ liệu thoả mãn điều kiện.', en: 'COUNTIF counts the cells in a data range that meet a condition.' },
-          { vi: 'Công thức: =COUNTIF(range, criteria).', en: 'Formula: =COUNTIF(range, criteria).' },
-          { vi: 'Dùng địa chỉ tuyệt đối (\\$B\\$3:\\$B\\$10) cho vùng dữ liệu và địa chỉ tương đối (F2) cho điều kiện để sao chép công thức xuống các ô bên dưới.', en: 'Use an absolute reference (\\$B\\$3:\\$B\\$10) for the range and a relative one (F2) for the criteria so the formula can be copied down.' }
-        ] },
-        { t: 'vocab', title: { vi: 'Từ vựng trong bài', en: 'Words from this lesson' }, hint: 'Bấm vào từ để xem ví dụ, bấm loa để nghe.',
-          keys: ['countif', 'formula', 'range', 'criteria', 'test-condition', 'absolute-reference', 'relative-reference', 'copy-formula', 'wildcard', 'survey', 'summarise', 'balance', 'worksheet', 'expense', 'income'] }
-      ] }
+  D.lessons['tin9-bai10a'] = bai('10a', 'Sử dụng hàm COUNTIF || Using the COUNTIF function', { number: 'a', label: 'Định hướng', vi: 'Sử dụng bảng tính điện tử nâng cao', en: 'Advanced use of spreadsheets' }, ['Đếm có điều kiện', 'Địa chỉ tuyệt đối; thực hành', 'Luyện tập; tự kiểm tra'], {
+    41: [
+      goals('Dùng được hàm COUNTIF để đếm theo điều kiện trong bài toán quản lí tài chính. || Use {COUNTIF|countif} to count with a condition when managing money.'),
+      p('Mẹ hỏi Khoa: “Tháng này nhà mình chi cho ăn uống mấy lần?” Khoa ngồi đếm từng dòng. Với 8 dòng thì được, nhưng nếu có 300 dòng thì sao? || Mum asks Khoa: “How many times did we pay for food this month?” Khoa counts row by row. That works for 8 rows. What about 300?', 'fire'),
+      h2(1, 'Hàm COUNTIF || The COUNTIF function'),
+      act(1, 'Đếm thử bằng mắt || Count by eye', 'Mở trang Chi tiêu ở Bài 9a. Đếm xem mỗi khoản chi xuất hiện mấy lần trong cột B. Em đã nhìn vào vùng nào và so với điều gì? || Look at the expense sheet in Lesson 9a. Count how often each item appears in column B. Which cells did you look at, and what did you compare them with?')
+    ],
+    42: [
+      p('Khi đếm, em làm hai việc: nhìn vào một **vùng ô** và so từng ô với một **điều kiện**. Hàm COUNTIF làm đúng như vậy: || When you count, you look at a **{range|range}** of cells and compare each with a **{condition|criteria}**. COUNTIF does the same:', 'book'),
+      p('**=COUNTIF(range, criteria)** || **=COUNTIF(range, criteria)**'),
+      ul('**range**: vùng ô cần xem. || **range**: the cells to check.', '**criteria**: điều kiện để được đếm. || **criteria**: the condition for counting.'),
+      ul('**=COUNTIF(B3:B10,"Ăn uống")** đếm các ô chứa chữ Ăn uống. || It counts cells that contain Ăn uống.', '**=COUNTIF(C3:C10,">1000")** đếm các ô có số lớn hơn 1000. || It counts cells with a number above 1000.', '**=COUNTIF(B3:B10,"Nh*")** đếm các ô bắt đầu bằng Nh. Dấu * thay cho mọi kí tự. || It counts cells that start with Nh. The {* sign|wildcard} means any characters.', '**=COUNTIF(B3:B10,E3)** đếm các ô giống ô E3. || It counts cells that match E3.'),
+      tip('Điều kiện là chữ hoặc có dấu so sánh thì đặt trong dấu nháy kép. Địa chỉ ô thì không. || Put text and comparisons in quotation marks. Do not use them for cell addresses.')
+    ],
+    43: [
+      h3('Một công thức cho cả cột || One formula for the whole column'),
+      p('Ở F3 em gõ =COUNTIF(B3:B10,E3) rồi sao chép xuống F4. Công thức thành =COUNTIF(B4:B11,E4): vùng đếm bị trượt xuống và bỏ sót dòng 3! || In F3 you type =COUNTIF(B3:B10,E3) and {copy|copy-formula} it to F4. It becomes =COUNTIF(B4:B11,E4): the range slides down and misses row 3!'),
+      p('Dấu \\$ giữ chặt địa chỉ. Viết **=COUNTIF(\\$B\\$3:\\$B\\$10,E3)** thì khi sao chép, vùng đếm đứng yên, chỉ E3 đổi thành E4, E5… || The \\$ sign locks an address. With **=COUNTIF(\\$B\\$3:\\$B\\$10,E3)**, the range stays and only E3 changes to E4, E5…'),
+      tb(['', 'Địa chỉ tuyệt đối || {Absolute|absolute-reference}', 'Địa chỉ tương đối || {Relative|relative-reference}'], ['Viết || Written', '\\$B\\$3', 'E3'], ['Khi sao chép xuống || When copied down', 'Đứng yên || Stays', 'Đổi theo || Changes'], ['Dùng cho || Use it for', 'Vùng dữ liệu || The data range', 'Ô điều kiện của từng dòng || Each row’s condition']),
+      h2(2, 'Thực hành: đếm số lần chi || Practice: count the payments'),
+      ol('Mở TaiChinhNhaKhoa.xlsx, trang Chi tiêu. Gõ “Số lần” vào F2. || Open TaiChinhNhaKhoa.xlsx, sheet Chi tiêu. Type “Số lần” in F2.', 'Ở F3 gõ =COUNTIF(\\$B\\$3:\\$B\\$10,E3), nhấn Enter. || In F3 type =COUNTIF(\\$B\\$3:\\$B\\$10,E3) and press Enter.', 'Sao chép F3 xuống F4:F8. So với bảng dưới. || Copy F3 down to F4:F8. Compare with the table below.')
+    ],
+    44: [
+      sheet('EF', 2, ['Khoản chi || Item', 'Số lần || Times'], ['Ăn uống', '2'], ['Nhà ở', '2'], ['Học tập', '1'], ['Đi lại', '1'], ['Giải trí', '1'], ['Tiết kiệm', '1']),
+      tip('Tự kiểm tra: cộng cột Số lần phải bằng số dòng dữ liệu. 2 + 2 + 1 + 1 + 1 + 1 = 8. || Check: the times must add up to the number of rows. 2 + 2 + 1 + 1 + 1 + 1 = 8.'),
+      head('practice', 'Luyện tập || Practice'),
+      ex('practice', 1, 'Viết công thức đếm số lần chi từ 1500 (nghìn đồng) trở lên. Kết quả là mấy? || Write a formula that counts payments of 1500 (thousand dong) or more. What is the result?', '=COUNTIF(C3:C10,">=1500"). Kết quả 4: các số 1500, 1800, 1500, 2500. || =COUNTIF(C3:C10,">=1500"). The result is 4: 1500, 1800, 1500 and 2500.'),
+      ex('practice', 2, 'Thêm hai dòng 11, 12 vào bảng. Phải sửa công thức thế nào để đếm đủ? || You add rows 11 and 12. How must the formula change?', 'Đổi vùng thành \\$B\\$3:\\$B\\$12. Cách khác: từ đầu chọn vùng rộng hơn, ví dụ \\$B\\$3:\\$B\\$30, vì ô trống không được đếm. || Change the range to \\$B\\$3:\\$B\\$12. Or use a larger range from the start, such as \\$B\\$3:\\$B\\$30. Empty cells are not counted.'),
+      ex('apply', 1, 'Hỏi 10 bạn: “Bạn đến trường bằng gì?” (đi bộ, xe đạp, xe máy, xe buýt). Nhập vào bảng tính và dùng COUNTIF để tổng hợp. Không ghi tên các bạn. || Ask 10 friends: “How do you go to school?” (on foot, bicycle, motorbike, bus). Enter the answers and use COUNTIF. Do not write names.')
+    ],
+    45: [
+      quiz(q('q1', 'Hàm COUNTIF dùng để: || COUNTIF is used to:', ['Đếm ô thoả mãn một điều kiện || Count cells that meet a condition', 'Cộng các số || Add numbers', 'Tìm số lớn nhất || Find the largest number', 'Sắp xếp || Sort'], 0, 'Count là đếm, if là nếu. || Count, if.'),
+        q('q2', 'Vùng B3:B6 chứa: Ăn uống, Nhà ở, Ăn uống, Đi lại. =COUNTIF(B3:B6,"Ăn uống") cho: || B3:B6 holds Ăn uống, Nhà ở, Ăn uống, Đi lại. =COUNTIF(B3:B6,"Ăn uống") gives:', ['1', '2', '3', '4'], 1, 'Có hai ô chứa Ăn uống. || Two cells contain Ăn uống.'),
+        q('q3', 'Công thức nào viết đúng? || Which formula is correct?', ['=COUNTIF(C3:C10,>1000)', '=COUNTIF(C3:C10,">1000")', '=COUNTIF(">1000",C3:C10)', '=COUNTIF(C3:C10)'], 1, 'Vùng trước, điều kiện sau; điều kiện so sánh đặt trong nháy kép. || Range first, then the condition in quotation marks.'),
+        q('q4', 'Sao chép =COUNTIF(\\$B\\$3:\\$B\\$10,E3) xuống một dòng thì được: || Copying =COUNTIF(\\$B\\$3:\\$B\\$10,E3) down one row gives:', ['=COUNTIF(\\$B\\$4:\\$B\\$11,E4)', '=COUNTIF(\\$B\\$3:\\$B\\$10,E3)', '=COUNTIF(\\$B\\$3:\\$B\\$10,E4)', '=COUNTIF(\\$B\\$4:\\$B\\$11,E3)'], 2, 'Địa chỉ có \\$ đứng yên, E3 đổi thành E4. || Addresses with \\$ stay; E3 becomes E4.')),
+      sum('=COUNTIF(range, criteria) đếm các ô thoả mãn điều kiện. || =COUNTIF(range, criteria) counts cells that meet a condition.', 'Khoá vùng dữ liệu bằng \\$ trước khi sao chép. || Lock the data range with \\$ before copying.', 'Kiểm tra: tổng số lần bằng số dòng. || Check: the total equals the number of rows.'),
+      voc('countif formula range criteria test-condition absolute-reference relative-reference copy-formula wildcard survey summarise worksheet expense income')
     ]
-  };
+  });
 })();

@@ -1,12 +1,14 @@
 /* ==========================================================================
-   HÌNH VẼ — TIN HỌC 9, BÀI 12a – 17 (vẽ SVG riêng cho dự án, không phải ảnh sách)
-     if12a1  Hình 12a.1  hàm IF chọn một trong hai kết quả
-     fam13a1 Hình 13a.1  bảng tổng hợp thu – chi và số dư
-     bar13a2 Hình 13a.2  biểu đồ cột chi tiêu theo khoản
+   HÌNH VẼ — TIN HỌC 9 (vẽ SVG riêng cho dự án, không phải ảnh sách)
+     amp65a, amp65b  Hình 6.1, 6.2  mắc ampe kế đúng và sai
+     mind7   Hình 7.1    sơ đồ tư duy của nhóm Hà
+     line8   Hình 8.1    dòng thời gian dự án
+     if12    Hình 12a.1  hàm IF chọn một trong hai kết quả
+     cot13   Hình 13a.1  biểu đồ cột thu và chi
      ps14a   Hình 14.1   các bước giải quyết vấn đề
      ipo15a  Hình 15.1   đầu vào – xử lí – đầu ra
-     flow15b Hình 15.2   sơ đồ khối tìm số lớn nhất
-     flow16a Hình 16.1   sơ đồ khối chương trình tính tiền điện
+     flow14b Hình 14.2   sơ đồ khối máy tưới cây
+     flow15b Hình 15.2   sơ đồ khối tính tiền in
      job17a  Hình 17.1   các nhóm nghề liên quan tin học
    ========================================================================== */
 (function () {
@@ -26,78 +28,92 @@
   const dia = (cx, cy, w, h, fill) => '<polygon points="' + cx + ',' + (cy - h / 2) + ' ' + (cx + w / 2) + ',' + cy + ' ' + cx + ',' + (cy + h / 2) + ' ' + (cx - w / 2) + ',' + cy + '" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="2"/>';
   const oval = (cx, cy, w, h, fill) => '<rect x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + h / 2 + '" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="2"/>';
 
-  const if12a1 = () => svg('0 0 460 210', 'Hàm IF kiểm tra điều kiện C2>B2 rồi trả về Vượt mức hoặc Trong mức',
-    oval(70, 105, 100, 40, C.penL) + bil(70, 100, 'Dữ liệu', 'Data', { a: 'middle', s: 11 }) +
-    arrow(120, 105, 170, 105) + dia(240, 105, 130, 80, C.sunL) + t(240, 102, 'C2 > B2 ?', { a: 'middle', s: 13, b: 1 }) + t(240, 118, 'logical_test', { a: 'middle', s: 9, i: 1 }) +
-    arrow(240, 65, 240, 40, C.green) + arrow(240, 145, 240, 172, C.red) +
-    t(252, 56, 'Đúng / TRUE', { s: 10, b: 1, c: C.green }) + t(252, 160, 'Sai / FALSE', { s: 10, b: 1, c: C.red }) +
-    line(240, 40, 300, 40, C.green, 2) + arrow(300, 40, 330, 40, C.green) + line(240, 172, 300, 172, C.red, 2) + arrow(300, 172, 330, 172, C.red) +
-    rect(330, 20, 120, 40, C.greenL, { r: 8 }) + bil(390, 36, '"Vượt mức"', 'value_if_true', { a: 'middle', s: 12 }) +
-    rect(330, 152, 120, 40, C.redL, { r: 8 }) + bil(390, 168, '"Trong mức"', 'value_if_false', { a: 'middle', s: 12 }));
+  /* Hàm IF: một điều kiện, hai kết quả */
+  const if12 = () => svg('0 0 460 230', 'Hàm IF kiểm tra tỉ lệ có lớn hơn 50 phần trăm không, rồi ghi Cao hơn mức hoặc Trong mức',
+    dia(112, 115, 214, 104, C.sunL) + t(112, 112, 'Tỉ lệ > 50% ?', { a: 'middle', s: 18, b: 1 }) + t(112, 133, 'D3>50%', { a: 'middle', s: 16 }) +
+    line(112, 63, 112, 40, '#14794b') + arrow(112, 40, 254, 40, '#14794b') + t(124, 30, 'Đúng / True', { s: 17, b: 1, c: '#14794b' }) +
+    line(112, 167, 112, 190, C.red) + arrow(112, 190, 254, 190, C.red) + t(124, 215, 'Sai / False', { s: 17, b: 1, c: C.red }) +
+    rect(258, 14, 196, 54, C.redL, { r: 10 }) + bil(356, 36, 'Cao hơn mức', 'above the guide', { a: 'middle', s: 18 }) +
+    rect(258, 163, 196, 54, C.greenL, { r: 10 }) + bil(356, 185, 'Trong mức', 'within the guide', { a: 'middle', s: 18 }));
 
-  const famRows = [['Lương', 'Thu', '12,000'], ['Học bổng', 'Thu', '1,500'], ['Ăn uống', 'Chi', '4,200'], ['Học tập', 'Chi', '1,300'], ['Đi lại', 'Chi', '800'], ['Giải trí', 'Chi', '600']];
-  const fam13a1 = () => {
-    let s = rect(4, 4, 452, 232, '#fff', { r: 4, w: 1.5 }) + t(16, 26, 'Quản lí tài chính gia đình – Tháng 10 (nghìn đồng)', { s: 12, b: 1 });
-    ['Khoản mục', 'Loại', 'Số tiền'].forEach((h, i) => { s += rect(16 + i * 80, 36, 80, 22, C.penL, { r: 0, w: 0.8, s: C.grey }) + t(56 + i * 80, 51, h, { a: 'middle', s: 10, b: 1 }); });
-    famRows.forEach((r, ri) => r.forEach((c, i) => { s += rect(16 + i * 80, 58 + ri * 22, 80, 22, '#fff', { r: 0, w: 0.6, s: C.grey }) + t(56 + i * 80, 73 + ri * 22, c, { a: 'middle', s: 10, c: r[1] === 'Thu' ? C.green : C.ink }); }));
-    const x = 280;
-    s += t(x + 80, 30, 'Tổng hợp', { a: 'middle', s: 11, b: 1 });
-    [['Tổng thu', '=SUMIF(B:B,"Thu",C:C)', '13,500'], ['Tổng chi', '=SUMIF(B:B,"Chi",C:C)', '6,900'], ['Số dư', '=Thu − Chi', '6,600'], ['Nhận xét', '=IF(Số dư>=0, …)', 'Còn dư']].forEach((r, i) => {
-      s += rect(x, 40 + i * 44, 80, 40, C.sunL, { r: 0, w: 0.8, s: C.grey }) + t(x + 40, 64 + i * 44, r[0], { a: 'middle', s: 10, b: 1 }) +
-        rect(x + 80, 40 + i * 44, 160 - 44, 40, '#fff', { r: 0, w: 0.8, s: C.grey }) + t(x + 80 + 58, 56 + i * 44, r[1], { a: 'middle', s: 7.5, c: C.violet }) + t(x + 80 + 58, 72 + i * 44, r[2], { a: 'middle', s: 11, b: 1, c: i === 3 ? C.green : C.ink });
-    });
-    return svg('0 0 460 240', 'Bảng tổng hợp thu chi gia đình', s);
+  /* Thu 11 500, chi 10 000 (nghìn đồng): cùng số liệu với Bài 9a–13a */
+  const cot13 = () => {
+    const H = 170, max = 12000, y0 = 200; let s = '';
+    [0, 4000, 8000, 12000].forEach((v) => { const y = y0 - v / max * H; s += line(74, y, 450, y, v ? C.greyL : C.ink, v ? 1.5 : 2) + t(66, y + 6, v ? v / 1000 + ' 000' : '0', { a: 'end', s: 16 }); });
+    [['Thu nhập', 'Income', 11500, C.teal], ['Chi tiêu', 'Expenses', 10000, C.pen]].forEach((r, i) => { const h = r[2] / max * H, x = 122 + i * 170; s += rect(x, y0 - h, 96, h, r[3], { r: 4 }) + t(x + 48, y0 - h + 24, r[2] / 1000 >= 11 ? '11 500' : '10 000', { a: 'middle', s: 18, b: 1, c: '#fff' }) + bil(x + 48, 222, r[0], r[1], { a: 'middle', s: 18 }); });
+    return svg('0 0 460 250', 'Biểu đồ cột: thu nhập 11 500, chi tiêu 10 000 nghìn đồng', s);
   };
 
-  const bar13a2 = () => {
-    const d = [['Ăn uống', 4200], ['Học tập', 1300], ['Đi lại', 800], ['Giải trí', 600]], max = 4500, H = 140, x0 = 60;
-    let s = line(x0, 20, x0, 20 + H, C.ink, 2) + line(x0, 20 + H, 440, 20 + H, C.ink, 2);
-    [0, 1500, 3000, 4500].forEach((v) => { const y = 20 + H - (v / max) * H; s += line(x0 - 4, y, x0, y, C.ink, 1.5) + t(x0 - 8, y + 3, v, { a: 'end', s: 9 }) + (v ? line(x0, y, 440, y, C.greyL, 1) : ''); });
-    d.forEach((r, i) => { const h = (r[1] / max) * H, x = x0 + 24 + i * 88; s += rect(x, 20 + H - h, 52, h, [C.pen, C.teal, C.violet, C.red][i], { r: 3, w: 1.5 }) + t(x + 26, 20 + H - h - 5, r[1], { a: 'middle', s: 10, b: 1 }) + t(x + 26, 20 + H + 16, r[0], { a: 'middle', s: 10 }); });
-    return svg('0 0 460 200', 'Biểu đồ cột chi tiêu theo từng khoản', s + t(230, 196, 'Chi tiêu theo khoản (nghìn đồng) / Spending by item', { a: 'middle', s: 9.5, i: 1 }));
+  /* Sơ đồ tư duy của nhóm Hà; kẹp giấy hoặc dấu liên kết ở mỗi nhánh */
+  const mind7 = () => {
+    const N = [['Nguồn nước', 'Water sources', 'ảnh / photo', C.tealL, 6, 12], ['Số liệu', 'Data', 'trang tính / sheet', C.sunL, 262, 12], ['Cách lọc nước', 'Filtering', 'liên kết / link', C.greenL, 6, 196], ['Phỏng vấn', 'Interview', 'văn bản / text', C.violetL, 262, 196]];
+    let s = N.map((r) => line(230, 142, r[4] + 96, r[5] + 42, C.grey, 4)).join('') + oval(230, 142, 216, 60, C.penL) + bil(230, 138, 'Nước sạch quê em', 'Clean water', { a: 'middle', s: 19 });
+    N.forEach((r) => { s += rect(r[4], r[5], 192, 80, r[3], { r: 12 }) + bil(r[4] + 96, r[5] + 23, r[0], r[1], { a: 'middle', s: 18 }) + '<circle cx="' + (r[4] + 18) + '" cy="' + (r[5] + 63) + '" r="6" fill="' + C.pen + '"/>' + t(r[4] + 104, r[5] + 69, r[2], { a: 'middle', s: 16, c: C.pen }); });
+    return svg('0 0 460 284', 'Sơ đồ tư duy: Nước sạch quê em, bốn nhánh nguồn nước, số liệu, cách lọc nước, phỏng vấn; mỗi nhánh có tệp hoặc liên kết', s);
   };
 
+  const line8 = () => {
+    const M = [['Tuần 1', 'Chụp ảnh', 'Take photos', C.tealL], ['Tuần 2', 'Đo nước', 'Test water', C.sunL], ['Tuần 3', 'Làm bình lọc', 'Make a filter', C.greenL], ['Tuần 4', 'Trình bày', 'Present', C.violetL]];
+    let s = arrow(10, 100, 452, 100, C.pen);
+    M.forEach((r, i) => { const x = 62 + i * 108, tren = i % 2 === 0, y = tren ? 8 : 124; s += line(x, tren ? 68 : 100, x, tren ? 100 : 124, C.grey) + rect(x - 60, y, 120, 58, r[3], { r: 10 }) + bil(x, y + 24, r[1], r[2], { a: 'middle', s: 18 }) + '<circle cx="' + x + '" cy="100" r="8" fill="' + C.pen + '"/>' + t(x, tren ? 126 : 84, r[0], { a: 'middle', s: 17, b: 1, c: C.pen }); });
+    return svg('0 0 460 190', 'Dòng thời gian dự án: tuần 1 chụp ảnh, tuần 2 đo nước, tuần 3 làm bình lọc, tuần 4 trình bày', s);
+  };
+
+  /* Mạch đo dòng điện, vẽ bằng kí hiệu: đúng là nối tiếp với đèn; sai là nối thẳng vào hai cực của nguồn */
+  const mach = (dung) => {
+    const w = dung ? C.pen : C.red, k = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + (c === 'A' ? '#fff' : C.sunL) + '" stroke="' + C.ink + '" stroke-width="3"/>' + (c === 'A' ? t(x, y + 8, 'A', { a: 'middle', s: 24, b: 1 }) : line(x - 17, y - 17, x + 17, y + 17, C.ink, 3) + line(x + 17, y - 17, x - 17, y + 17, C.ink, 3));
+    const nguon = '<rect x="136" y="30" width="28" height="40" fill="#fff"/>' + line(142, 34, 142, 66, C.ink, 3) + line(158, 42, 158, 58, C.ink, 7) + t(124, 40, '+', { a: 'middle', s: 22, b: 1 }) + t(178, 38, '−', { a: 'middle', s: 22, b: 1 });
+    return svg('0 0 300 230', dung ? 'Mạch đúng: nguồn, ampe kế và bóng đèn nối tiếp thành một vòng' : 'Mạch sai: ampe kế nối thẳng vào hai cực của nguồn, không có bóng đèn',
+      '<rect x="40" y="50" width="220" height="110" rx="4" fill="none" stroke="' + w + '" stroke-width="4"/>' + nguon + (dung ? k(100, 160, 'A') + k(200, 160, 'den') : k(150, 160, 'A')) +
+      t(150, 214, dung ? '✓ Nối tiếp / In series' : '✗ Không làm thế này', { a: 'middle', s: 20, b: 1, c: dung ? '#14794b' : C.red }));
+  };
+  const amp65a = () => mach(true), amp65b = () => mach(false);
+
+  const io = (x, y, w, h, fill) => '<polygon points="' + (x + 10) + ',' + y + ' ' + (x + w) + ',' + y + ' ' + (x + w - 10) + ',' + (y + h) + ' ' + x + ',' + (y + h) + '" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="2"/>';
   const ps14a = () => {
-    const st = [['1. Xác định vấn đề', 'Identify the problem', C.penL], ['2. Tìm cách giải', 'Find solutions', C.tealL], ['3. Chọn và thiết kế', 'Choose and design', C.sunL], ['4. Thực hiện', 'Carry out', C.greenL], ['5. Kiểm tra, đánh giá', 'Test and evaluate', C.violetL]];
+    const st = [['Tìm hiểu', 'vấn đề', 'Understand', C.penL], ['Phân tích', 'vấn đề', 'Analyse', C.tealL], ['Lựa chọn', 'giải pháp', 'Choose', C.sunL], ['Thực hiện', 'giải pháp', 'Carry out', C.greenL], ['Đánh giá', 'kết quả', 'Evaluate', C.violetL]];
     let s = '';
-    st.forEach((r, i) => { const x = 8 + i * 90; s += rect(x, 50, 80, 76, r[2], { r: 10 }) + bil(x + 40, 82, r[0].split('. ')[0] + '.', '', { a: 'middle', s: 14 }) + t(x + 40, 76, r[0].replace(/^\d\. /, '').slice(0, 14), { a: 'middle', s: 9, b: 1 }) + t(x + 40, 100, r[1].slice(0, 16), { a: 'middle', s: 8, i: 1 }); if (i < 4) s += arrow(x + 80, 88, x + 90, 88); });
-    s += '<path d="M410 126 Q410 168 250 168 Q90 168 50 128" fill="none" stroke="' + C.red + '" stroke-width="2" stroke-dasharray="5 4"/><polygon points="50,128 46,142 58,136" fill="' + C.red + '"/>' + bil(230, 156, 'Chưa đạt: quay lại và điều chỉnh', 'Not good enough: go back and adjust', { a: 'middle', s: 10, c: C.red });
-    return svg('0 0 460 190', 'Năm bước giải quyết vấn đề', s);
+    st.forEach((r, i) => { const x = 6 + i * 91; s += rect(x, 20, 80, 96, r[3], { r: 10 }) + t(x + 40, 42, String(i + 1), { a: 'middle', s: 18, b: 1 }) + t(x + 40, 62, r[0], { a: 'middle', s: 16, b: 1 }) + t(x + 40, 80, r[1], { a: 'middle', s: 16, b: 1 }) + t(x + 40, 100, r[2], { a: 'middle', s: 14, i: 1 }); if (i < 4) s += arrow(x + 80, 68, x + 91, 68); });
+    s += line(410, 116, 410, 136, C.red) + line(410, 136, 137, 136, C.red) + arrow(137, 136, 137, 118, C.red) + bil(274, 156, 'Chưa tốt thì quay lại và sửa', 'Not good yet: go back and improve', { a: 'middle', s: 17, c: C.red });
+    return svg('0 0 460 180', 'Năm bước giải quyết vấn đề', s);
   };
 
-  const ipo15a = () => svg('0 0 460 170', 'Bài toán tin học gồm đầu vào, xử lí và đầu ra',
-    rect(14, 40, 120, 80, C.penL, { r: 10 }) + bil(74, 76, 'Đầu vào', 'Input', { a: 'middle', s: 14 }) + t(74, 108, 'dữ liệu cho trước', { a: 'middle', s: 9 }) +
-    arrow(134, 80, 170, 80) + rect(170, 30, 120, 100, C.sunL, { r: 10 }) + bil(230, 72, 'Xử lí', 'Process', { a: 'middle', s: 14 }) + t(230, 104, 'thuật toán', { a: 'middle', s: 9 }) + t(230, 116, 'algorithm', { a: 'middle', s: 8.5, i: 1 }) +
-    arrow(290, 80, 326, 80) + rect(326, 40, 120, 80, C.greenL, { r: 10 }) + bil(386, 76, 'Đầu ra', 'Output', { a: 'middle', s: 14 }) + t(386, 108, 'kết quả cần tìm', { a: 'middle', s: 9 }) +
-    t(230, 156, 'Ví dụ: dãy số 4, 9, 2  →  tìm số lớn nhất  →  9', { a: 'middle', s: 11, b: 1 }));
+  const flow14b = () => svg('0 0 460 380', 'Sơ đồ khối máy tưới cây: đo độ ẩm, nếu dưới 40 phần trăm thì bơm 1 phút, chờ 1 giờ rồi lặp lại đến khi tắt máy',
+    oval(170, 20, 110, 30, C.greyL) + t(170, 25, 'Bắt đầu', { a: 'middle', s: 17, b: 1 }) + arrow(170, 35, 170, 56) +
+    io(90, 56, 160, 36, C.penL) + t(170, 79, 'Đo độ ẩm đất', { a: 'middle', s: 17, b: 1 }) + arrow(170, 92, 170, 112) +
+    dia(170, 145, 196, 68, C.sunL) + t(170, 150, 'Độ ẩm < 40% ?', { a: 'middle', s: 17, b: 1 }) +
+    arrow(268, 145, 306, 145, C.green) + t(286, 132, 'Đúng', { a: 'middle', s: 15, b: 1, c: '#14794b' }) + rect(306, 122, 146, 46, C.greenL, { r: 4 }) + t(379, 141, 'Bơm 1 phút', { a: 'middle', s: 17, b: 1 }) + t(379, 160, 'rồi tắt', { a: 'middle', s: 17, b: 1 }) +
+    line(379, 168, 379, 219) + arrow(379, 219, 242, 219) + arrow(170, 178, 170, 202, C.red) + t(180, 194, 'Sai', { s: 15, b: 1, c: C.red }) +
+    rect(98, 202, 144, 34, C.tealL, { r: 4 }) + t(170, 224, 'Chờ 1 giờ', { a: 'middle', s: 17, b: 1 }) + arrow(170, 236, 170, 256) +
+    dia(170, 288, 236, 68, C.sunL) + t(170, 293, 'Có người tắt máy ?', { a: 'middle', s: 17, b: 1 }) +
+    line(52, 288, 24, 288, C.red) + line(24, 288, 24, 74, C.red) + arrow(24, 74, 94, 74, C.red) + t(38, 278, 'Sai', { a: 'middle', s: 15, b: 1, c: C.red }) +
+    arrow(170, 320, 170, 344, C.green) + t(180, 337, 'Đúng', { s: 15, b: 1, c: '#14794b' }) + oval(170, 360, 110, 30, C.greyL) + t(170, 365, 'Kết thúc', { a: 'middle', s: 17, b: 1 }));
 
-  const flow15b = () => svg('0 0 460 250', 'Sơ đồ khối tìm số lớn nhất trong ba số',
-    oval(90, 22, 100, 30, C.greyL) + t(90, 27, 'Bắt đầu', { a: 'middle', s: 11, b: 1 }) + arrow(90, 37, 90, 56) +
-    '<polygon points="30,56 150,56 140,86 20,86" fill="' + C.penL + '" stroke="' + C.ink + '" stroke-width="2"/>' + t(85, 76, 'Nhập a, b, c', { a: 'middle', s: 11 }) + arrow(85, 86, 85, 106) +
-    rect(25, 106, 120, 30, C.sunL, { r: 4 }) + t(85, 126, 'max ← a', { a: 'middle', s: 12, b: 1 }) + arrow(85, 136, 85, 160) +
-    dia(85, 186, 130, 54, C.tealL) + t(85, 184, 'b > max ?', { a: 'middle', s: 11, b: 1 }) + t(85, 198, 'c > max ?', { a: 'middle', s: 8, i: 1 }) +
-    arrow(150, 186, 230, 186, C.green) + t(190, 180, 'Đúng', { a: 'middle', s: 9, c: C.green, b: 1 }) +
-    rect(230, 166, 130, 40, C.sunL, { r: 4 }) + t(295, 183, 'max ← giá trị', { a: 'middle', s: 11, b: 1 }) + t(295, 197, 'lớn hơn', { a: 'middle', s: 9 }) +
-    arrow(85, 213, 85, 230, C.red) + t(96, 226, 'Sai', { s: 9, c: C.red, b: 1 }) + line(295, 206, 295, 232, C.ink, 2) + line(295, 232, 150, 232, C.ink, 2) +
-    '<polygon points="30,230 160,230 150,248 20,248" fill="' + C.greenL + '" stroke="' + C.ink + '" stroke-width="2"/>' + t(90, 243, 'Đưa ra max', { a: 'middle', s: 10.5 }) +
-    t(280, 40, 'Ý tưởng: lấy số đầu làm “max”,', { s: 11, b: 1 }) + t(280, 54, 'so sánh lần lượt với các số còn lại;', { s: 11, b: 1 }) + t(280, 68, 'số nào lớn hơn thì thay vào max.', { s: 11, b: 1 }) +
-    t(280, 90, 'Idea: take the first number as “max”,', { s: 9.5, i: 1 }) + t(280, 103, 'compare it with the others and replace', { s: 9.5, i: 1 }) + t(280, 116, 'max whenever a number is greater.', { s: 9.5, i: 1 }));
+  const ipo15a = () => svg('0 0 460 150', 'Bài toán tính tiền in: đầu vào là số trang, đầu ra là số tiền',
+    rect(8, 25, 124, 90, C.penL, { r: 10 }) + bil(70, 56, 'Đầu vào', 'Input', { a: 'middle', s: 18 }) + t(70, 102, 'số trang: 60', { a: 'middle', s: 15, b: 1 }) +
+    arrow(132, 70, 166, 70) + rect(166, 15, 128, 110, C.sunL, { r: 10 }) + bil(230, 56, 'Tính tiền in', 'Find the price', { a: 'middle', s: 17 }) + t(230, 106, 'máy tính làm', { a: 'middle', s: 16 }) +
+    arrow(294, 70, 328, 70) + rect(328, 25, 124, 90, C.greenL, { r: 10 }) + bil(390, 56, 'Đầu ra', 'Output', { a: 'middle', s: 18 }) + t(390, 102, 'số tiền: 29 000 đ', { a: 'middle', s: 14, b: 1 }));
 
-  const flow16a = () => svg('0 0 460 250', 'Sơ đồ khối chương trình tính tiền điện theo hai mức giá',
-    oval(120, 20, 110, 28, C.greyL) + t(120, 25, 'Bắt đầu', { a: 'middle', s: 11, b: 1 }) + arrow(120, 34, 120, 52) +
-    '<polygon points="55,52 185,52 175,78 45,78" fill="' + C.penL + '" stroke="' + C.ink + '" stroke-width="2"/>' + t(115, 70, 'Nhập số kWh = k', { a: 'middle', s: 11 }) + arrow(115, 78, 115, 98) +
-    dia(115, 128, 150, 60, C.sunL) + t(115, 126, 'k ≤ 50 ?', { a: 'middle', s: 12, b: 1 }) +
-    arrow(190, 128, 262, 128, C.green) + t(226, 121, 'Đúng', { a: 'middle', s: 9, b: 1, c: C.green }) + rect(262, 108, 170, 40, C.greenL, { r: 4 }) + t(347, 132, 'tien ← k × 1800', { a: 'middle', s: 12, b: 1 }) +
-    arrow(115, 158, 115, 180, C.red) + t(126, 172, 'Sai', { s: 9, b: 1, c: C.red }) + rect(25, 180, 180, 40, C.redL, { r: 4 }) + t(115, 197, 'tien ← 50×1800', { a: 'middle', s: 11, b: 1 }) + t(115, 212, '+ (k−50)×2000', { a: 'middle', s: 11, b: 1 }) +
-    line(347, 148, 347, 238, C.ink, 2) + line(205, 200, 240, 200, C.ink, 2) + line(240, 200, 240, 238, C.ink, 2) + line(115, 220, 115, 238, C.ink, 2) + line(115, 238, 347, 238, C.ink, 2) +
-    t(380, 215, 'Đưa ra tien', { a: 'middle', s: 11, b: 1 }) + t(380, 229, '(rồi Kết thúc)', { a: 'middle', s: 9, i: 1 }));
+  const flow15b = () => svg('0 0 460 440', 'Sơ đồ khối tính tiền in: nhập số trang, hỏi lại nếu không nằm trong 1 đến 200, tính theo hai mức giá, xuất số tiền',
+    oval(230, 20, 110, 30, C.greyL) + t(230, 25, 'Bắt đầu', { a: 'middle', s: 17, b: 1 }) + arrow(230, 35, 230, 56) +
+    io(140, 56, 180, 36, C.penL) + t(230, 79, 'Nhập so_trang', { a: 'middle', s: 17, b: 1 }) + arrow(230, 92, 230, 112) +
+    dia(230, 144, 260, 68, C.sunL) + t(230, 149, '1 ≤ so_trang ≤ 200 ?', { a: 'middle', s: 17, b: 1 }) +
+    line(100, 144, 60, 144, C.red) + line(60, 144, 60, 74, C.red) + arrow(60, 74, 143, 74, C.red) + t(82, 134, 'Sai', { a: 'middle', s: 15, b: 1, c: C.red }) +
+    arrow(230, 176, 230, 202, C.green) + t(240, 194, 'Đúng', { s: 15, b: 1, c: '#14794b' }) + dia(230, 232, 220, 62, C.sunL) + t(230, 237, 'so_trang > 50 ?', { a: 'middle', s: 17, b: 1 }) +
+    line(120, 232, 110, 232, C.red) + arrow(110, 232, 110, 282, C.red) + t(98, 262, 'Sai', { a: 'end', s: 15, b: 1, c: C.red }) + line(340, 232, 350, 232, C.green) + arrow(350, 232, 350, 282, C.green) + t(362, 262, 'Đúng', { s: 15, b: 1, c: '#14794b' }) +
+    rect(8, 282, 204, 48, C.tealL, { r: 4 }) + t(110, 301, 'so_tien ←', { a: 'middle', s: 17, b: 1 }) + t(110, 322, 'so_trang × 500', { a: 'middle', s: 17, b: 1 }) +
+    rect(232, 282, 222, 48, C.greenL, { r: 4 }) + t(343, 301, 'so_tien ← 50 × 500', { a: 'middle', s: 17, b: 1 }) + t(343, 322, '+ (so_trang − 50) × 400', { a: 'middle', s: 16, b: 1 }) +
+    line(110, 330, 110, 346) + line(343, 330, 343, 346) + line(110, 346, 343, 346) + arrow(230, 346, 230, 362) +
+    io(140, 362, 180, 32, C.penL) + t(230, 383, 'Xuất so_tien', { a: 'middle', s: 17, b: 1 }) + arrow(230, 394, 230, 408) + oval(230, 422, 110, 28, C.greyL) + t(230, 427, 'Kết thúc', { a: 'middle', s: 17, b: 1 }));
 
   const job17a = () => {
-    const J = [['Phát triển phần mềm', 'Software development', C.penL], ['Mạng và an toàn thông tin', 'Networks and security', C.tealL], ['Dữ liệu và trí tuệ nhân tạo', 'Data and AI', C.violetL], ['Thiết kế số', 'Digital design', C.sunL], ['Giáo dục và hỗ trợ', 'Education and support', C.greenL], ['Nghề khác dùng tin học', 'Other jobs using IT', C.redL]];
-    let s = '<circle cx="230" cy="105" r="44" fill="' + C.ink + '"/>' + t(230, 102, 'Tin học', { a: 'middle', s: 14, b: 1, c: '#fff' }) + t(230, 118, 'Informatics', { a: 'middle', s: 9.5, i: 1, c: '#fff' });
-    J.forEach((j, i) => { const col = i % 2, row = (i / 2) | 0, x = col ? 296 : 14, y = 14 + row * 66; s += line(col ? 296 : 170, y + 24, col ? 262 : 198, 105, C.grey, 2) + rect(x, y, 150, 48, j[2], { r: 10 }) + bil(x + 75, y + 20, j[0], j[1], { a: 'middle', s: 10 }); });
-    return svg('0 0 460 210', 'Các nhóm nghề liên quan đến tin học', s);
+    const J = [[['Phân tích và', 'phát triển', 'phần mềm'], 'Software', C.penL, 6], [['Cơ sở dữ liệu', 'và mạng', 'máy tính'], 'Data, networks', C.tealL, 158], [['Đồ hoạ và', 'truyền thông', 'đa phương tiện'], 'Multimedia', C.sunL, 310]];
+    let s = rect(100, 4, 260, 48, C.ink, { r: 22 }) + t(230, 25, 'Nghề nghiệp trong tin học', { a: 'middle', s: 17, b: 1, c: '#fff' }) + t(230, 43, 'Jobs in computing', { a: 'middle', s: 14, i: 1, c: '#fff' });
+    s += line(190, 52, 152, 78, C.grey) + line(270, 52, 382, 78, C.grey) + rect(52, 78, 204, 50, C.violetL, { r: 8 }) + bil(154, 99, 'Khoa học máy tính', 'Computer Science', { a: 'middle', s: 17 }) + rect(304, 78, 152, 50, C.redL, { r: 8 }) + bil(380, 99, 'Tin học ứng dụng', 'Applied Informatics', { a: 'middle', s: 16 });
+    [[110, 79], [200, 232], [382, 382]].forEach((q) => { s += line(q[0], 128, q[1], 154, C.grey); });
+    J.forEach((j) => { s += rect(j[3], 154, 146, 98, j[2], { r: 10 }); j[0].forEach((x, i) => { s += t(j[3] + 73, 176 + i * 20, x, { a: 'middle', s: 16, b: 1 }); }); s += t(j[3] + 73, 240, j[1], { a: 'middle', s: 14, i: 1 }); });
+    return svg('0 0 460 258', 'Ba nhóm nghề và hai hướng trong tin học', s);
   };
 
-  Object.assign(T.art, { if12a1, fam13a1, bar13a2, ps14a, ipo15a, flow15b, flow16a, job17a });
+  Object.assign(T.art, { if12, cot13, amp65a, amp65b, mind7, line8, ps14a, flow14b, ipo15a, flow15b, job17a });
 })();

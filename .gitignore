@@ -1,0 +1,6 @@
+dist/
+node_modules/
+*.evbk
+.dev.vars
+.wrangler/
+__pycache__/

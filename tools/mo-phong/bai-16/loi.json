@@ -1,0 +1,344 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Giọt, mình sống ở ngoài biển."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mình rất muốn lên tới đỉnh núi kia. Xa và cao quá!"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Mình không có chân, cũng không có cánh. Ai sẽ giúp mình đây?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Theo em, nhờ đâu mà nước biển lên được tới tận đỉnh núi?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Em nhìn những tia sáng chiếu xuống mặt biển. Năng lượng này từ đâu tới?"
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Mặt biển ấm lên rồi. Em xem Giọt biến đổi thế nào, và nhìn cả rừng cây nữa nhé."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Lên cao, không khí lạnh hơn. Em xem hơi nước tụ lại thành gì."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Đám mây đã bay tới núi! Em xem Giọt làm gì tiếp theo."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Giọt đang ở trên núi rồi. Em dõi theo Giọt, và nhìn cả dòng nước chảy dưới lòng đất."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Nước bốc hơi. Hơi nước ngưng tụ thành mây, rồi thành mưa. Nước chảy về đại dương."
+ ],
+ [
+  "fin",
+  "[cham]Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống núi.",
+  "vi",
+  "Mặt Trời làm nước biển nóng lên. Nước bốc hơi, tạo thành mây. Mưa rơi xuống núi."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Kéo tới lúc hơi nước ngưng tụ thành mây."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Thử tắt Mặt Trời, xem điều gì xảy ra."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào nước ngầm."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Mặt Trời chiếu sáng, làm nóng nước biển và không khí."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Ánh sáng mặt trời làm nước bốc hơi. Cây cối cũng thoát hơi nước lên khí quyển."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Hơi nước ngưng tụ thành mây. Gió đưa mây vào đất liền."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Các giọt nước trong mây lớn dần, nặng dần, rồi rơi xuống thành mưa."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Nước mặt và nước ngầm chảy xuống đại dương, khép kín vòng tuần hoàn."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Cả hành trình này đều nhờ năng lượng của Mặt Trời."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Thử tưởng tượng Mặt Trời ngừng chiếu sáng. Nước không còn bốc hơi, không có mây, không có mưa. Vòng tuần hoàn dừng lại."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Mặt Trời làm các vùng nóng lên khác nhau. Không khí chuyển động từ nơi này sang nơi khác, tạo thành gió. Gió làm quay tua bin."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Mặt Trời làm nóng nước và khí quyển."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Nước lỏng chuyển thành hơi nước, bay lên cao."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Cây cối cũng thoát hơi nước lên khí quyển."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Hơi nước ngưng tụ thành những giọt nước rất nhỏ, tạo nên mây."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hơi nước phải ngưng tụ thành mây rồi mới có mưa."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Nước mặt và nước ngầm đều chảy xuống đại dương."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Mặt Trời đưa nước lên cao, nên mới có dòng chảy xuống."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn xem các tia sáng bắt đầu từ đâu."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Mây chưa có đâu. Em nhìn Giọt: Giọt mờ đi và đang bay lên."
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em nhìn các hạt nhỏ bay lên từ khu rừng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn chỗ Giọt vừa bay tới."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhớ lại xem Giọt ở đâu ngay trước khi rơi xuống."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Nước luôn chảy từ nơi cao xuống nơi thấp."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nhớ lại: cái gì đã đưa Giọt từ biển lên cao?"
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Hơi nước còn đến từ đâu, ngoài nước biển?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Năng lượng của dòng chảy bắt nguồn từ đâu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How does sea water reach the mountain top?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "The Sun heats the sea. Water evaporates and forms clouds. Rain falls on the mountain."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a water drop."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "I want to reach the mountain."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Who can help me?"
+ ],
+ [
+  "w_sun",
+  "mau",
+  "en",
+  "This is the Sun."
+ ],
+ [
+  "w_sea",
+  "mau",
+  "en",
+  "This is the sea."
+ ],
+ [
+  "w_vap",
+  "mau",
+  "en",
+  "This is water vapour."
+ ],
+ [
+  "w_clo",
+  "mau",
+  "en",
+  "This is a cloud."
+ ],
+ [
+  "w_rai",
+  "mau",
+  "en",
+  "This is rain."
+ ],
+ [
+  "w_riv",
+  "mau",
+  "en",
+  "This is a river."
+ ],
+ [
+  "w_mou",
+  "mau",
+  "en",
+  "This is a mountain."
+ ],
+ [
+  "w_tre",
+  "mau",
+  "en",
+  "This is a tree."
+ ],
+ [
+  "w_gro",
+  "mau",
+  "en",
+  "This is groundwater."
+ ],
+ [
+  "w_win",
+  "mau",
+  "en",
+  "This is a wind turbine."
+ ],
+ [
+  "w_wav",
+  "mau",
+  "en",
+  "This is a wave."
+ ],
+ [
+  "w_dro",
+  "mau",
+  "en",
+  "This is a water drop."
+ ]
+]

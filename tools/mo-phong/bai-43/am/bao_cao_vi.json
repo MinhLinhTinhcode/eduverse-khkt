@@ -1,0 +1,380 @@
+{
+ "i1": {
+  "doc": "[thuong]Lúc đầu, trong quả trứng gà chỉ có một tế bào hợp tử.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lúc đầu trong quả trứng gà chỉ có một tế bào hợp tử",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "[nhanh]Vậy mà gà con nở ra có tới hàng tỉ tế bào!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "vậy mà gà con nở ra có tới hàng tỷ tế bào",
+  "khop": 1.0,
+  "nhip": 7.2,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "[thuong]Bí quyết là… | [cham]tế bào biết phân chia.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bí quyết là / tế bào biết phân chia",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "pred": {
+  "doc": "[thuong]Một tế bào sắp tách làm hai. | [cham]Các nhiễm sắc thể sẽ được chia thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "một tế bào sắp tách làm hai / các nhiễm sắc thể sẽ được chia thế nào",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "o0": {
+  "doc": "[thuong]Đây là một tế bào mẹ. | Trong nhân có mấy nhiễm sắc thể?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là một tế bào mẹ / trong nhân có mấy nhiễm sắc thể",
+  "khop": 1.0,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "[nhanh]Tế bào chuẩn bị phân chia! | [thuong]Các nhiễm sắc thể xếp ở đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tế bào chuẩn bị phân chia / các nhiễm sắc thể sếp ở đâu",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "o2": {
+  "doc": "[nhanh]Tách đôi rồi! | [thuong]Có mấy tế bào? Mỗi tế bào có mấy nhiễm sắc thể?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tách đôi rồi / có mấy tế bào mỗi tế bào có mấy nhiễm sắc thể",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "o3": {
+  "doc": "[thuong]Đây là tế bào khác, tham gia tạo giao tử. | [cham]Lần này, cái gì tách nhau ra?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là tế bào khác tham gia tạo giao tử / lần này cái gì tách nhau ra",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "[nhanh]Chưa hết! Hai tế bào này còn phân chia thêm một lần nữa. | [thuong]Em đếm lại nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chưa hết hai tế bào này còn phân chia thêm một lần nữa / em đếm lại nhá",
+  "khop": 0.91,
+  "nhip": 5.5,
+  "can_nguoi_nghe": true
+ },
+ "sum": {
+  "doc": "[cham]Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nguyên phân tạo hai tế bào con giống tế bào mẹ giảm phân tạo bốn tế bào con có số nhiễm sắc thể giảm đi một nửa",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "[cham]Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhiễm sắc thể nhân đôi một lần rồi tách nhau ra ở nguyên phân mỗi tế bào còn nhận một bộ nhiễm sắc thể đầy đủ",
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "Tế bào mẹ này có bốn nhiễm sắc thể, xếp thành hai cặp tương đồng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tế bào mẹ này có bốn nhiễm sắc thể xếp thành hai cặp tương đồng",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "g1": {
+  "doc": "Trước khi phân chia, mỗi nhiễm sắc thể nhân đôi, thành nhiễm sắc thể kép. Ở kì đầu, chúng co ngắn lại. Ở kì giữa, chúng xếp thành một hàng ở giữa tế bào.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trước khi phân chia mỗi nhiễm sắc thể nhân đôi thành nhiễm sắc thể kép ở kỳ đầu chúng co ngắn lại ở kỳ giữa chúng xếp thành một hàng ở giữa tế bào",
+  "khop": 1.0,
+  "nhip": 3.6,
+  "can_nguoi_nghe": false
+ },
+ "g2": {
+  "doc": "[cham]Ở kì sau, hai crô ma tít tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ở kỳ sau hai cromat tách nhau đi về hai cực của tế bào ở kỳ cuối tế bào chất phân chia kết quả là hai tế bào con giống tế bào mẹ đó là nguyên phân",
+  "khop": 0.99,
+  "nhip": 4.3,
+  "can_nguoi_nghe": true
+ },
+ "g3": {
+  "doc": "Giảm phân diễn ra ở tế bào tham gia sinh sản hữu tính. Nhiễm sắc thể cũng nhân đôi một lần. Lần phân chia thứ nhất, hai nhiễm sắc thể của mỗi cặp tương đồng tách nhau ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giảm phân diễn ra ở tế bào tham gia sinh sản hữu tính nhiễm sắc thể cũng nhân đôi một lần phân chia thứ nhất hai nhiễm sắc thể của mỗi cặp tương đồng tách nhau ra",
+  "khop": 0.99,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "[cham]Lần phân chia thứ hai, các crô ma tít tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lần phân chia thứ hai các comatit tách nhau kết quả là bốn tế bào con có số nhiễm sắc thể giảm đi một nửa",
+  "khop": 0.99,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "g5": {
+  "doc": "Nguyên phân giúp cơ thể lớn lên. Giảm phân tạo ra giao tử.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nguyên phân giúp cơ thể lớn lên giảm phân tạo ra giao tử",
+  "khop": 1.0,
+  "nhip": 4.2,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "Bốn nhiễm sắc thể, thành hai cặp tương đồng. Mỗi cặp có một xanh, một đỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bốn nhiễm sắc thể thành hai cặp tương đồng mỗi cặp có một xanh một đỏ",
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
+ },
+ "y10": {
+  "doc": "[cham]Nhiễm sắc thể đơn thành nhiễm sắc thể kép, có hai crô ma tít.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhiễm sắc thể đơn thành nhiễm sắc thể kép có hai cromatit",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "y11": {
+  "doc": "[cham]Nhiễm sắc thể xếp thành một hàng ở giữa tế bào.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhiễm sắc thể xếp thành một hàng ở giữa tế bào",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "y20": {
+  "doc": "Một tế bào mẹ tạo ra hai tế bào con.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "một tế bào mẹ tạo ra hai tế bào con",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "y21": {
+  "doc": "Bốn nhiễm sắc thể, giống tế bào mẹ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bốn nhiễm sắc thể giống tế bào mẹ",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "y30": {
+  "doc": "Hai nhiễm sắc thể tương đồng tách nhau. nhiễm sắc thể vẫn là nhiễm sắc thể kép.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "hai nhiễm sắc thể tương đồng tách nhau nhiễm sắc thể vẫn là nhiễm sắc thể kép",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Hai lần phân chia. Một thành hai, hai thành bốn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "hai lần phân chia một thành hai hai thành bốn",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "y41": {
+  "doc": "Từ bốn còn hai, giảm đi một nửa.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "từ bốn còn hai giảm đi một nửa",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em đếm cả sợi màu xanh và sợi màu đỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm cả sợi màu xanh và sợi màu đỏ",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em chạm vào một nhiễm sắc thể, nó có một sợi hay hai sợi?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em chạm vào một nhiễm sắc thể nó có một sợi hay hai sợi",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em nhìn hàng nhiễm sắc thể, ở giữa hay ở mép?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn hàng nhiễm sắc thế ở giữa hay ở mép",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em đếm các khối tròn màu cam.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm các khối tròn màu cam",
+  "khop": 1.0,
+  "nhip": 6.5,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm các sợi trong một tế bào con tế bào mẹ có bốn",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em đếm các khối tròn màu cam.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm các khối tròn màu cam",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "h41": {
+  "doc": "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm các sợi trong một tế bào con tế bào mẹ có bốn",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Ở kì giữa, nhiễm sắc thể xếp ở đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo ở kỳ giữa nhiễm sắc thể sếp ở đâu",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo số nhiễm sắc thể mỗi tế bào con",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo số nhiễm sắc thể muỗi tế bào con",
+  "khop": 0.99,
+  "nhip": 5.9,
+  "can_nguoi_nghe": false
+ },
+ "toan": {
+  "doc": "Hai cách phân chia đứng cạnh nhau. Em so sánh thử nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "hai cách phân chia đứng cạnh nhau em so sánh thử nhá",
+  "khop": 0.98,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc nhiễm sắc thể xếp thành một hàng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc nhiễm sắc thể xếp thành một hàng",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc nguyên phân xong.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc nguyên phân xong",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc có bốn tế bào con.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc có bốn tế bào con",
+  "khop": 1.0,
+  "nhip": 6.8,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Mỗi phía có cả nhiễm sắc thể hình chữ ích hay chỉ một nửa chữ ích?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mỗi phía có cả nhiễm sắc thể hình chữ x hay chỉ một nửa chữ x",
+  "khop": 0.92,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ }
+}

@@ -21,7 +21,7 @@
    10 000 khả năng). Ai đăng ký "Giáo viên" cũng được. "Mã tài khoản" chứa dấu vết
    PIN và toàn bộ tiến độ, hãy giữ kín như mật khẩu. Không đưa dữ liệu nhạy cảm vào.
 
-   API: Auth.user(), Auth.users(), Auth.register(o), Auth.login(u, pin), Auth.logout(),
+   API: Auth.user(), Auth.users(), Auth.adopt(o), Auth.forget(u), Auth.login(u, pin), Auth.logout(),
         Auth.exportToken(), Auth.importToken(text, {overwrite}), Auth.level(),
         Auth.chip(variant), Auth.loginButton(variant), Auth.open(tab), Auth.notice(msg)
    ========================================================================== */
@@ -30,7 +30,7 @@
   const USERS = 'eduverse_users', SESSION = 'eduverse_session', LOCK = 'eduverse_lock';
   const SHARED = { 'sgk.board': 1 };                          // dùng chung cả máy
   const NO_EXPORT = { 'sgk.ai.cfg': 1, 'sgk.ai.cache': 1 };   // khoá API và bộ nhớ đệm không đưa vào mã
-  const NAME_RE = /^[a-z0-9_]{3,20}$/, PIN_RE = /^\d{4}$/, TOKEN = 'EVA1.';
+  const NAME_RE = /^[a-z0-9_]{3,20}$/, CLOUD_RE = /^[a-z0-9]{2,6}-[a-z0-9]{2,16}$/, PIN_RE = /^\d{4}$/, TOKEN = 'EVA1.';
   /* Mật khẩu mới: 6–64 kí tự, có ít nhất 1 chữ và 1 số. PIN 4 số cũ vẫn đăng nhập được nhưng sẽ được nhắc đổi. */
   const pwErr = (v) => { v = String(v || ''); if (v.length < 6 || v.length > 64) return 'Mật khẩu cần từ 6 đến 64 kí tự.'; if (!/[A-Za-z\u00C0-\u1EF9]/.test(v) || !/\d/.test(v)) return 'Mật khẩu cần có ít nhất 1 chữ cái và 1 chữ số.'; return ''; };
   const UPG = 'eduverse_pw_old';
@@ -59,11 +59,13 @@
   const makeSalt = () => { try { const a = new Uint32Array(3); window.crypto.getRandomValues(a); return Array.prototype.map.call(a, (n) => n.toString(36)).join(''); } catch (e) { return Math.random().toString(36).slice(2) + Date.now().toString(36); } };
 
   /* ---------- Danh sách tài khoản ---------- */
-  const listUsers = () => { const a = readJSON(USERS, []); return Array.isArray(a) ? a.filter((u) => u && NAME_RE.test(u.username || '')) : []; };
+  const listUsers = () => { const a = readJSON(USERS, []); return Array.isArray(a) ? a.filter((u) => u && (NAME_RE.test(u.username || '') || (u.cloud && CLOUD_RE.test(u.username || '')))) : []; };
   const saveUsers = (a) => rs(USERS, JSON.stringify(a));
   const findUser = (name) => listUsers().find((u) => u.username === name) || null;
 
   let current = null;
+  /* Máy dùng chung: mở lại sau 30 phút nghỉ thì coi như đã đăng xuất. */
+  { const c = readJSON('eduverse_chung', null); if (c && !(Date.now() - c.t < 1800000)) { rd(SESSION); rd('eduverse_chung'); } }
   { const s = rg(SESSION); if (s) current = findUser(s); }
 
   /* ---------- Bộ chặn: đổi khoá sgk.* theo tài khoản đang dùng ---------- */
@@ -120,33 +122,9 @@
   /* ======================================================================
      Nghiệp vụ
      ====================================================================== */
-  function register(o) {
-    const name = String(o.name || '').trim().replace(/\s+/g, ' ');
-    const username = String(o.username || '').trim().toLowerCase();
-    const role = o.role === 'teacher' ? 'teacher' : 'student', pin = String(o.pin || '');
-    if (name.length < 2 || name.length > 50) return { ok: false, error: 'Họ và tên cần từ 2 đến 50 kí tự.' };
-    if (!NAME_RE.test(username)) return { ok: false, error: 'Tên đăng nhập gồm 3–20 kí tự: chữ thường không dấu, số hoặc dấu gạch dưới, viết liền.' };
-    { const pe = pwErr(pin); if (pe) return { ok: false, error: pe }; }
-    if (findUser(username)) return { ok: false, error: 'Tên đăng nhập này đã có trên máy. Hãy chọn tên khác.' };
-    const salt = makeSalt();
-    const acc = { username: username, name: name, role: role, salt: salt, hash: hashPin(pin, salt, username), created: Date.now() };
-    const all = listUsers(); all.push(acc);
-    if (!saveUsers(all)) return { ok: false, error: 'Trình duyệt đang chặn lưu dữ liệu, không tạo được tài khoản.' };
-    clearData(username);
-    const base = o.migrate ? guestData() : {};
-    base['sgk.role'] = role;
-    base['sgk.teacher.on'] = JSON.stringify(role === 'teacher');
-    let prog = {}; try { prog = JSON.parse(base['sgk.prog'] || '{}') || {}; } catch (e) { prog = {}; }
-    if (!prog.nick) prog.nick = username;                    // biệt danh = tên đăng nhập, không phải họ tên thật
-    base['sgk.prog'] = JSON.stringify(Object.assign({ xp: 0, days: [], best: {} }, prog));
-    writeData(username, base);
-    rs(SESSION, username);
-    return { ok: true, user: acc };
-  }
-
   function login(username, pin) {
     const acc = findUser(String(username || '').toLowerCase());
-    if (!acc) return { ok: false, error: 'Không tìm thấy tài khoản này.' };
+    if (!acc || acc.cloud) return { ok: false, error: 'Không tìm thấy tài khoản này trên máy.' };
     const left = lockLeft(acc.username);
     if (left) return { ok: false, error: 'Nhập sai nhiều lần. Hãy thử lại sau ' + left + ' giây.' };
     if (hashPin(String(pin || ''), acc.salt, acc.username) !== acc.hash) { failPin(acc.username); return { ok: false, error: 'Mật khẩu chưa đúng.' }; }
@@ -158,6 +136,15 @@
   }
 
   function logout() { rd(SESSION); }
+  /* Tài khoản ở máy chủ nhà trường: máy này chỉ giữ mã, vai trò và tiến độ, không giữ mật khẩu. Mã luôn có dấu gạch nối nên không trùng tài khoản cũ. */
+  function adopt(o) {
+    if (!CLOUD_RE.test(o.username || '')) return false;
+    const cu = findUser(o.username), acc = Object.assign({}, cu || { created: Date.now() }, { username: o.username, name: o.name, role: o.role, kind: o.kind, cloud: true });
+    if (!saveUsers(listUsers().filter((u) => u.username !== o.username).concat(acc))) return false;
+    if (!cu) { clearData(o.username); writeData(o.username, { 'sgk.role': o.role, 'sgk.teacher.on': JSON.stringify(o.role === 'teacher') }); }
+    rs(SESSION, o.username); return true;
+  }
+  function forget(username) { saveUsers(listUsers().filter((u) => u.username !== username)); clearData(username); if (rg(SESSION) === username) rd(SESSION); }
 
   /* ---------- Cập nhật hồ sơ ---------- */
   function updateUser(patch) {
@@ -264,10 +251,10 @@
 
   function tabsHTML(active) {
     const t = (id, label) => '<button type="button" class="auth__tab' + (active === id ? ' is-on' : '') + '" role="tab" aria-selected="' + (active === id) + '" data-auth-tab="' + id + '">' + label + '</button>';
-    return '<div class="auth__tabs" role="tablist">' + t('login', 'Đăng nhập') + t('register', 'Tạo tài khoản mới') + t('restore', 'Khôi phục từ mã') + '</div>';
+    return '<div class="auth__tabs" role="tablist">' + t('login', 'Đăng nhập') + t('restore', 'Khôi phục từ mã') + '</div>';
   }
   function panelLogin() {
-    const us = listUsers();
+    const us = listUsers().filter((u) => !u.cloud);
     const list = us.map((u, i) => '<label class="auth__acct"><input type="radio" name="auth-who" value="' + esc(u.username) + '"' + (i === 0 ? ' checked' : '') + '>' +
       avHTML(u) + '<span class="auth__who"><b>' + esc(u.name) + '</b><small>@' + esc(u.username) + ' · ' + ROLE_VI[u.role] + ' · Cấp ' + levelOf(u.username) + '</small></span></label>').join('');
     return '<form class="auth__form" data-auth-login autocomplete="off">' +
@@ -275,15 +262,6 @@
       field('auth-user-l', us.length ? 'Hoặc nhập tên đăng nhập khác (tài khoản ở máy khác)' : 'Tên đăng nhập', '<input id="auth-user-l" name="user" type="text" maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="username"' + (us.length ? '' : ' required') + '>', us.length ? 'Để trống nếu muốn dùng tài khoản đã chọn ở trên.' : 'Tên đăng nhập bạn đã tạo, ví dụ hocsinh01.') +
       field('auth-pin', 'Mật khẩu', '<input id="auth-pin" name="pin" type="password" maxlength="64" autocomplete="current-password" required>') +
       msg('auth-msg-l') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Đăng nhập</button><button type="button" class="btn btn--ghost" data-auth-close>Dùng với tư cách Khách</button></div></form>';
-  }
-  function panelRegister() {
-    const hasGuest = Object.keys(guestData()).length > 0 && !current;
-    return '<form class="auth__form" data-auth-register autocomplete="off">' +
-      field('auth-name', 'Họ và tên thật', '<input id="auth-name" name="name" type="text" maxlength="50" autocomplete="off" required>') +
-      field('auth-user', 'Tên đăng nhập', '<input id="auth-user" name="username" type="text" maxlength="20" autocapitalize="off" spellcheck="false" autocomplete="off" required>', 'Viết liền, không dấu: chữ thường, số hoặc dấu gạch dưới (3–20 kí tự).') +
-      field('auth-pin2', 'Mật khẩu', '<input id="auth-pin2" name="pin" type="password" minlength="6" maxlength="64" autocomplete="new-password" required>', 'Từ 6 kí tự, có ít nhất 1 chữ cái và 1 chữ số. Hãy nhớ mật khẩu này, mình không xem lại được.') +
-      (hasGuest ? '<label class="auth__chk"><input type="checkbox" name="migrate" checked><span>Chuyển điểm XP và tiến độ đang có trên máy này (Khách) vào tài khoản mới</span></label>' : '') +
-      msg('auth-msg-r') + '<div class="auth__act"><button type="submit" class="btn btn--primary">Tạo tài khoản</button></div></form>';
   }
   function panelRestore() {
     return '<form class="auth__form" data-auth-restore>' +
@@ -356,13 +334,13 @@
   function open(tab, sub) {
     const d = ensureDialog();
     if (sub) ptab = sub;
-    if (current && tab !== 'login' && tab !== 'register' && tab !== 'restore') tab = 'profile';
+    if (current && tab !== 'login' && tab !== 'restore') tab = 'profile';
     if (current && tab === 'profile') {
       d.innerHTML = '<div class="auth__box">' + closeBtn() + panelProfile() + '</div>';
     } else {
-      tab = tab === 'register' || tab === 'restore' ? tab : 'login';
-      d.innerHTML = '<div class="auth__box">' + closeBtn() + '<h2 id="auth-title" class="auth__title">Tài khoản</h2><p class="auth__lead">Mỗi tài khoản có điểm XP, cấp độ và bài tập riêng trên thiết bị này. Chưa cần thì cứ dùng với tư cách Khách.</p>' +
-        tabsHTML(tab) + '<div class="auth__panel">' + (tab === 'register' ? panelRegister() : tab === 'restore' ? panelRestore() : panelLogin()) + '</div></div>';
+      tab = tab === 'restore' ? tab : 'login';
+      d.innerHTML = '<div class="auth__box">' + closeBtn() + '<h2 id="auth-title" class="auth__title">Tài khoản</h2><p class="auth__lead">Đây là tài khoản cũ nằm trên máy này. App không tạo thêm tài khoản kiểu này nữa; kết quả đã có vẫn giữ nguyên.</p>' +
+        tabsHTML(tab) + '<div class="auth__panel">' + (tab === 'restore' ? panelRestore() : panelLogin()) + '</div></div>';
     }
     if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
     const f = d.querySelector(current && d.querySelector('.auth__tabs--p') ? 'button.auth__tab.is-on' : 'input:not([type=radio]):not([type=checkbox]), textarea, button.auth__tab.is-on');
@@ -380,9 +358,11 @@
     if (t.dataset.authAv !== undefined) { if (updateUser({ avatar: t.dataset.authAv })) { open('profile', 'set'); refreshChips(); } return; }
     if (t.dataset.authHue !== undefined) { if (updateUser({ hue: Number(t.dataset.authHue) })) { open('profile', 'set'); refreshChips(); } return; }
     if (t.dataset.authOpen === 'profile' && t.dataset.authDirect === undefined && !t.closest('dialog')) { window.location.hash = '#/tai-khoan'; return; }
+    if (t.dataset.authOpen === 'login' && window.MayChu && window.MayChu.co()) { window.location.hash = '#/dang-nhap'; return; }
     if (t.dataset.authOpen !== undefined) { open(t.dataset.authOpen, t.dataset.authOpen === 'profile' ? 'me' : undefined); return; }
     if (t.dataset.authTab !== undefined) { open(t.dataset.authTab); return; }
     if (t.dataset.authClose !== undefined) { if (dlg) dlg.close(); return; }
+    if (t.dataset.authLogout !== undefined && current && current.cloud && window.MayChu) { window.MayChu.ra(); return; }
     if (t.dataset.authLogout !== undefined) { logout(); reload(); return; }
     if (t.dataset.authSwitch !== undefined) { logout(); reload(); return; }
     if (t.dataset.authExport !== undefined) { const box = dlg.querySelector('[data-auth-exportbox]'); box.hidden = false; const ta = box.querySelector('textarea'); ta.value = exportToken(); ta.focus(); ta.select(); return; }
@@ -409,13 +389,7 @@
       const fail = (m) => { setMsg('auth-msg-l', m); f.elements.pin.value = ''; f.elements.pin.focus(); };
       if (!uname) { fail('Hãy nhập tên đăng nhập.'); return; }
       if (listUsers().some((x) => x.username === uname)) { const r = login(uname, pw); if (r.ok) reload(); else fail(r.error); return; }
-      if (!window.Cloud || !window.Cloud.remoteLogin) { fail('Tài khoản này chưa có trên máy. Hãy dùng "Khôi phục từ mã" hoặc kết nối mạng.'); return; }
-      setMsg('auth-msg-l', 'Đang đăng nhập…');
-      window.Cloud.remoteLogin(uname, pw).then((r) => { if (r.ok) reload(); else fail(r.error); });
-    } else if (f.matches && f.matches('[data-auth-register]')) {
-      e.preventDefault();
-      const r = register({ name: f.elements.name.value, username: f.elements.username.value, pin: f.elements.pin.value, migrate: !!(f.elements.migrate && f.elements.migrate.checked) });
-      if (r.ok) reload(); else setMsg('auth-msg-r', r.error);
+      fail('Tài khoản này không có trên máy. Hãy dùng "Khôi phục từ mã".');
     } else if (f.matches && f.matches('[data-auth-rename]')) {
       e.preventDefault();
       const name = String(f.elements.name.value || '').trim().replace(/\s+/g, ' ');
@@ -480,7 +454,7 @@
 
   window.Auth = {
     user: () => current, isLoggedIn: () => !!current, users: listUsers,
-    register: register, login: login, logout: logout,
+    login: login, logout: logout, adopt: adopt, forget: forget, guestGet: (k) => rg(k),
     exportToken: exportToken, importToken: importToken, changePin: changePin, update: updateUser, level: () => (current ? levelOf(current.username) : 0),
     chip: chip, loginButton: loginButton, open: open, notice: notice, checkPin: (p) => (current ? checkPin(p) : { ok: true })
   };

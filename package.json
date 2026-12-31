@@ -1,10 +1,17 @@
 {
-  "version": "3.0.0",
   "name": "eduverse",
+  "version": "2.28.1",
   "private": true,
   "type": "module",
   "scripts": {
+    "gom": "node tools/build.mjs",
+    "dong-goi": "node tools/dong-goi.mjs",
     "test": "node --test tests/*.test.mjs",
-    "soat-cau-vi-du": "node scripts/kiem-tra-cau-vi-du.mjs --md"
+    "soat-cau-vi-du": "node scripts/kiem-tra-cau-vi-du.mjs --md",
+    "mo-phong": "node tools/mo-phong/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "^0.170.0"
   }
 }

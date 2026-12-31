@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "[thuong]Lúc đầu, trong quả trứng gà chỉ có một tế bào hợp tử.",
+  "vi",
+  "Lúc đầu, trong quả trứng gà chỉ có một tế bào hợp tử."
+ ],
+ [
+  "i2",
+  "[nhanh]Vậy mà gà con nở ra có tới hàng tỉ tế bào!",
+  "vi",
+  "Vậy mà gà con nở ra có tới hàng tỉ tế bào!"
+ ],
+ [
+  "i3",
+  "[thuong]Bí quyết là… | [cham]tế bào biết phân chia.",
+  "vi",
+  "Bí quyết là… tế bào biết phân chia."
+ ],
+ [
+  "pred",
+  "[thuong]Một tế bào sắp tách làm hai. | [cham]Các nhiễm sắc thể sẽ được chia thế nào?",
+  "vi",
+  "Một tế bào sắp tách làm hai. Các nhiễm sắc thể sẽ được chia thế nào?"
+ ],
+ [
+  "o0",
+  "[thuong]Đây là một tế bào mẹ. | Trong nhân có mấy nhiễm sắc thể?",
+  "vi",
+  "Đây là một tế bào mẹ. Trong nhân có mấy nhiễm sắc thể?"
+ ],
+ [
+  "o1",
+  "[nhanh]Tế bào chuẩn bị phân chia! | [thuong]Các nhiễm sắc thể xếp ở đâu?",
+  "vi",
+  "Tế bào chuẩn bị phân chia! Các nhiễm sắc thể xếp ở đâu?"
+ ],
+ [
+  "o2",
+  "[nhanh]Tách đôi rồi! | [thuong]Có mấy tế bào? Mỗi tế bào có mấy nhiễm sắc thể?",
+  "vi",
+  "Tách đôi rồi! Có mấy tế bào? Mỗi tế bào có mấy nhiễm sắc thể?"
+ ],
+ [
+  "o3",
+  "[thuong]Đây là tế bào khác, tham gia tạo giao tử. | [cham]Lần này, cái gì tách nhau ra?",
+  "vi",
+  "Đây là tế bào khác, tham gia tạo giao tử. Lần này, cái gì tách nhau ra?"
+ ],
+ [
+  "o4",
+  "[nhanh]Chưa hết! Hai tế bào này còn phân chia thêm một lần nữa. | [thuong]Em đếm lại nhé.",
+  "vi",
+  "Chưa hết! Hai tế bào này còn phân chia thêm một lần nữa. Em đếm lại nhé."
+ ],
+ [
+  "sum",
+  "[cham]Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "vi",
+  "Nguyên phân tạo hai tế bào con giống tế bào mẹ. Giảm phân tạo bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "[cham]Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ.",
+  "vi",
+  "Nhiễm sắc thể nhân đôi một lần, rồi tách nhau ra. Ở nguyên phân, mỗi tế bào con nhận một bộ nhiễm sắc thể đầy đủ."
+ ],
+ [
+  "g0",
+  "",
+  "vi",
+  "Tế bào mẹ này có bốn nhiễm sắc thể, xếp thành hai cặp tương đồng."
+ ],
+ [
+  "g1",
+  "",
+  "vi",
+  "Trước khi phân chia, mỗi nhiễm sắc thể nhân đôi, thành nhiễm sắc thể kép. Ở kì đầu, chúng co ngắn lại. Ở kì giữa, chúng xếp thành một hàng ở giữa tế bào."
+ ],
+ [
+  "g2",
+  "[cham]Ở kì sau, hai chromatid tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân.",
+  "vi",
+  "Ở kì sau, hai chromatid tách nhau, đi về hai cực của tế bào. Ở kì cuối, tế bào chất phân chia. Kết quả là hai tế bào con giống tế bào mẹ. Đó là nguyên phân."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Giảm phân diễn ra ở tế bào tham gia sinh sản hữu tính. Nhiễm sắc thể cũng nhân đôi một lần. Lần phân chia thứ nhất, hai nhiễm sắc thể của mỗi cặp tương đồng tách nhau ra."
+ ],
+ [
+  "g4",
+  "[cham]Lần phân chia thứ hai, các chromatid tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa.",
+  "vi",
+  "Lần phân chia thứ hai, các chromatid tách nhau. Kết quả là bốn tế bào con, có số nhiễm sắc thể giảm đi một nửa."
+ ],
+ [
+  "g5",
+  "",
+  "vi",
+  "Nguyên phân giúp cơ thể lớn lên. Giảm phân tạo ra giao tử."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How does a cell share its chromosomes?"
+ ],
+ [
+  "e_fin",
+  "",
+  "en",
+  "Chromosomes copy once. Then the copies separate. In mitosis, each new cell gets a full set of chromosomes."
+ ],
+ [
+  "w_egg",
+  "mau",
+  "en",
+  "This is an egg."
+ ],
+ [
+  "w_chick",
+  "mau",
+  "en",
+  "This is a baby chick."
+ ],
+ [
+  "w_div",
+  "mau",
+  "en",
+  "The cell divides."
+ ],
+ [
+  "w_chrom",
+  "mau",
+  "en",
+  "This is a chromosome."
+ ],
+ [
+  "w_sis",
+  "mau",
+  "en",
+  "These are sister chromatids."
+ ],
+ [
+  "w_cen",
+  "mau",
+  "en",
+  "This is the centromere."
+ ],
+ [
+  "w_pair",
+  "mau",
+  "en",
+  "This is a homologous pair."
+ ],
+ [
+  "w_nuc",
+  "mau",
+  "en",
+  "This is the nucleus."
+ ],
+ [
+  "w_spin",
+  "mau",
+  "en",
+  "This is the spindle."
+ ],
+ [
+  "w_dau",
+  "mau",
+  "en",
+  "These are daughter cells."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "Bốn nhiễm sắc thể, thành hai cặp tương đồng. Mỗi cặp có một xanh, một đỏ.",
+  "vi",
+  "4 NST, thành hai cặp tương đồng: một xanh, một đỏ."
+ ],
+ [
+  "y10",
+  "[cham]Nhiễm sắc thể đơn thành nhiễm sắc thể kép, có hai chromatid.",
+  "vi",
+  "NST đơn thành NST kép, có hai chromatid."
+ ],
+ [
+  "y11",
+  "[cham]Nhiễm sắc thể xếp thành một hàng ở giữa tế bào.",
+  "vi",
+  "NST xếp thành một hàng ở giữa tế bào."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Một tế bào mẹ tạo ra hai tế bào con."
+ ],
+ [
+  "y21",
+  "Bốn nhiễm sắc thể, giống tế bào mẹ.",
+  "vi",
+  "4 NST, giống tế bào mẹ."
+ ],
+ [
+  "y30",
+  "Hai nhiễm sắc thể tương đồng tách nhau. nhiễm sắc thể vẫn là nhiễm sắc thể kép.",
+  "vi",
+  "Hai NST tương đồng tách nhau. NST vẫn là NST kép."
+ ],
+ [
+  "y40",
+  "Hai lần phân chia. Một thành hai, hai thành bốn.",
+  "vi",
+  "Hai lần phân chia: 1 thành 2, 2 thành 4."
+ ],
+ [
+  "y41",
+  "Từ bốn còn hai, giảm đi một nửa.",
+  "vi",
+  "Từ 4 còn 2: giảm đi một nửa."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em đếm cả sợi màu xanh và sợi màu đỏ."
+ ],
+ [
+  "h10",
+  "Em chạm vào một nhiễm sắc thể, nó có một sợi hay hai sợi?",
+  "vi",
+  "Em chạm vào một NST: nó có một sợi hay hai sợi?"
+ ],
+ [
+  "h11",
+  "Em nhìn hàng nhiễm sắc thể, ở giữa hay ở mép?",
+  "vi",
+  "Em nhìn hàng NST: ở giữa hay ở mép?"
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em đếm các khối tròn màu cam."
+ ],
+ [
+  "h21",
+  "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "vi",
+  "Em đếm các sợi trong một tế bào con. Tế bào mẹ có 4."
+ ],
+ [
+  "h30",
+  "Mỗi phía có cả nhiễm sắc thể hình chữ ích hay chỉ một nửa chữ ích?",
+  "vi",
+  "Mỗi phía có cả NST hình chữ X hay chỉ một nửa chữ X?"
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em đếm các khối tròn màu cam."
+ ],
+ [
+  "h41",
+  "Em đếm các sợi trong một tế bào con. Tế bào mẹ có bốn.",
+  "vi",
+  "Em đếm các sợi trong một tế bào con. Tế bào mẹ có 4."
+ ],
+ [
+  "q11",
+  "Câu tiếp theo. Ở kì giữa, nhiễm sắc thể xếp ở đâu?",
+  "vi",
+  "Câu tiếp theo. Ở kì giữa, NST xếp ở đâu?"
+ ],
+ [
+  "q21",
+  "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "vi",
+  "Câu tiếp theo. Số NST mỗi tế bào con?"
+ ],
+ [
+  "q41",
+  "Câu tiếp theo. Số nhiễm sắc thể mỗi tế bào con?",
+  "vi",
+  "Câu tiếp theo. Số NST mỗi tế bào con?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Hai cách phân chia đứng cạnh nhau. Em so sánh thử nhé."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc nhiễm sắc thể xếp thành một hàng."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc nguyên phân xong."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc có bốn tế bào con."
+ ]
+]

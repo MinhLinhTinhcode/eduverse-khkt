@@ -1,0 +1,380 @@
+{
+ "i1": {
+  "doc": "[nhanh]Mưa vừa tạnh! | [thuong]Nhưng trong không khí vẫn còn rất nhiều giọt nước nhỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mưa vừa tạnh / nhưng trong không khí vẫn còn rất nhiều giọt nước nhỏ",
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "[nhanh]Nắng lên, chiếu vào những giọt nước ấy…",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nặng lên chiếu vào những giọt nước ấy",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "[thuong]Và cầu vồng hiện ra! | [cham]Bảy màu ấy từ đâu tới?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "và cầu vồng hiện ra / bảy màu ấy từ đâu tới",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "pred": {
+  "doc": "[nhanh]Nắng thì trắng, nước thì trong suốt. Vậy mà lại ra bảy màu! | [cham]Màu của cầu vồng từ đâu ra?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nắng thì trắng nước thì trong suốt vậy mà lại ra bảy màu / màu của cầu vồng từ đâu ra",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "o0": {
+  "doc": "[thuong]Nhìn các tia nắng, rồi nhìn bóng của bạn nhỏ trên mặt đất. | [cham]Mặt Trời đang ở phía nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhìn các tia nắng rồi nhìn bóng của bạn nhỏ trên mặt đất / mặt trời đang ở phía nào",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "[nhanh]Bay vào trong một giọt nước! | [thuong]Tia sáng trắng vừa chạm mặt nước. Nó có đi thẳng nữa không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bay vào trong một giọt nước / tia sáng trắng vừa chạm mặt nước nó có đi thẳng nữa không",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "o2": {
+  "doc": "[thuong]Tia sáng tới mặt sau của giọt nước rồi. | [cham]Nó đi tiếp, hay quay lại?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tia sáng tới mặt sau của giọt nước rồi / nó đi tiếp hay quay lại",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "o3": {
+  "doc": "[nhanh]Ánh sáng ra khỏi giọt nước! | [thuong]Em đếm các màu, rồi đọc góc của tia đỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng ra khỏi giọt nước / em đếm các màu rồi đọc góc của tia đỏ",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "[thuong]Giờ nhìn từng giọt nước một. | [cham]Mỗi giọt gửi màu nào tới mắt bạn nhỏ?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giờ nhìn từng giọt nước một / mỗi giọt gửi màu nào tới mắt bạn nhỏ",
+  "khop": 1.0,
+  "nhip": 4.4,
+  "can_nguoi_nghe": false
+ },
+ "sum": {
+  "doc": "Ánh sáng trắng đi vào giọt nước, đổi hướng, và tách thành bảy màu. Mỗi màu ra theo một góc riêng, nên mắt ta thấy cầu vồng hình cung.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng trắng đi vào giọt nước đổi hướng và tách thành bảy màu mỗi màu ra theo một góc riêng nên mắt ta thấy cầu vồng hình cung",
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhé",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "Ánh nắng đi vào giọt mưa. Nước làm ánh sáng đổi hướng và tách thành bảy màu. Ta nhìn thấy cầu vồng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh nắng đi vào giọt mưa nước làm ánh sáng đổi hướng và tách thành bảy màu ta nhìn thấy cầu vồng",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "Sau cơn mưa, trong không khí còn nhiều giọt nước. Mặt Trời ở sau lưng bạn nhỏ, chiếu thẳng vào các giọt nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "sau cơn mưa trong không khí còn nhiều giọt nước mặt trời ở sau lưng bạn nhỏ chiếu thẳng vào các giọt nước",
+  "khop": 1.0,
+  "nhip": 3.3,
+  "can_nguoi_nghe": false
+ },
+ "g1": {
+  "doc": "Ánh sáng trắng đi từ không khí vào nước thì bị khúc xạ, nghĩa là đổi hướng. Tia tím lệch nhiều nhất, tia đỏ lệch ít nhất.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng trắng đi từ không khí vào nước thì bị khúc xạ nghĩa là đổi hướng tia tím lệch nhiều nhất tia đỏ lệch ít nhất",
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
+ },
+ "g2": {
+  "doc": "Đến mặt sau của giọt nước, tia sáng bị phản xạ và quay trở lại.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến mặt sau của giọt nước tia sáng bị phản xạ và quay trở lại",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ },
+ "g3": {
+  "doc": "Khi ra khỏi giọt nước, ánh sáng khúc xạ lần nữa. Bảy màu tách xa nhau. Tia đỏ hợp với tia nắng một góc bốn mươi hai độ, tia tím bốn mươi độ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi ra khỏi giọt nước ánh sáng khúc xạ lần nữa bảy màu tách xa nhau tia đỏ hợp với tia nắng một góc bốn mươi hai độ tia tím bốn mươi độ",
+  "khop": 1.0,
+  "nhip": 3.6,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "Giọt ở cao gửi tia đỏ đến mắt. Giọt ở thấp gửi tia tím. Vì thế màu đỏ ở trên, màu tím ở dưới.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giọt ở cao gửi tia đỏ đến mắt giọt ở thấp gửi tia tím vì thế màu đỏ ở trên màu tím ở dưới",
+  "khop": 1.0,
+  "nhip": 3.5,
+  "can_nguoi_nghe": false
+ },
+ "g5": {
+  "doc": "Những giọt nước có cùng một góc nhìn xếp thành hình cung. Đó chính là cầu vồng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "những giọt nước có cùng một góc nhìn xếp thành hình cung đó chính là cầu vồng",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "lk": {
+  "doc": "Lăng kính thuỷ tinh cũng tách ánh sáng trắng thành bảy màu, giống như giọt nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "làng kính thủy tinh cũng tách ánh sáng trắng thành bảy màu giống như giọt nước",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "Muốn thấy cầu vồng, em đứng quay lưng về phía Mặt Trời.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "muốn thấy cầu vồng em đứng quay lưng về phía mặt trời",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "y10": {
+  "doc": "Từ không khí vào nước, ánh sáng bị khúc xạ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "từ không khí vào nước ánh sáng bị khúc xạ",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "y11": {
+  "doc": "Tím lệch nhiều nhất, đỏ lệch ít nhất nên các màu tách ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tím lệch nhiều nhất đỏ lệch ít nhất nên các màu tách ra",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "y20": {
+  "doc": "Tia sáng phản xạ ở mặt sau giọt nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tia sáng phản xạ ở mặt sau giọt nước",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "y30": {
+  "doc": "Đỏ, da cam, vàng, lục, lam, chàm, tím.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đỏ da cam vàng lục lam tràm tím",
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
+ },
+ "y31": {
+  "doc": "So với tia nắng, tia đỏ lệch bốn mươi hai độ, tia tím bốn mươi độ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "so với tia nắng tia đỏ bốn mươi hai độ tia tím bốn mươi độ",
+  "khop": 0.96,
+  "nhip": 3.6,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Giọt ở cao gửi tia đỏ, giọt ở thấp gửi tia tím.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "giọt ở cao gửi tia đỏ giọt ở thấp gửi tia tím",
+  "khop": 1.0,
+  "nhip": 4.2,
+  "can_nguoi_nghe": false
+ },
+ "y41": {
+  "doc": "Bảy màu của cầu vồng đến từ những giọt nước khác nhau.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bảy màu của cầu vồng đến từ những giọt nước khác nhau",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em nhìn các tia nắng bay từ đâu tới.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn các tia nắng bay từ đầu tới",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em nhìn chỗ có chữ Khúc xạ: tia sáng có bị gãy không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn chỗ có chữ khúc sợ tia sáng có bị gãy không",
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em so hai tia với hướng của tia nắng lúc đầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so hai tia với hướng của tia nắng lúc đầu",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em nhìn chỗ có chữ Phản xạ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn chỗ có chữ phản xạ",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Em đếm: đỏ, cam, vàng, lục, lam, chàm, tím.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm đỏ cam vàng lục lam chàm tím",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "h31": {
+  "doc": "Em đọc số trên nhãn Đỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đọc số trên nhãn đỏ",
+  "khop": 1.0,
+  "nhip": 5.8,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em nhìn cầu vồng, tìm màu ở mép ngoài.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn cầu vồng tìm màu ở mép ngoài",
+  "khop": 1.0,
+  "nhip": 6.1,
+  "can_nguoi_nghe": false
+ },
+ "h41": {
+  "doc": "Em chọn một giọt, nhìn xem tia nào đi từ giọt đó đến mắt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em chọn một giọt nhìn xem tia nào đi từ giọt đó đến mắt",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Tia màu nào lệch nhiều nhất?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo tia màu nào lệch nhiều nhất",
+  "khop": 1.0,
+  "nhip": 6.5,
+  "can_nguoi_nghe": false
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. Góc của tia đỏ là bao nhiêu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo góc của tia đỏ là bao nhiêu",
+  "khop": 1.0,
+  "nhip": 7.4,
+  "can_nguoi_nghe": false
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Mỗi giọt gửi đến mắt mấy màu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo mỗi giọt gửi đến mắt mấy màu",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc tia sáng phản xạ trong giọt nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc tia sáng phản xạ trong giọt nước",
+  "khop": 1.0,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Tìm và chạm vào ánh sáng tím.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm và chạm vào ánh sáng tím",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc cầu vồng hiện ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc cầu vồng hiện ra",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ }
+}

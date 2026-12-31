@@ -349,13 +349,12 @@
   function home(tab) {
     const T = tabs(), G = T[tab].g, thay = tab === 'thay', tt = G.reduce((n, g) => n + g.items.length, 0), tk = G.reduce((n, g) => n + countKnown(g), 0);
     const chip = (r) => (pref().tieng ? '<button type="button" data-say="' + esc(sayOf(r.x.en)) + '"' : '<a href="' + link(tab, r) + '"') + ' class="cn-h cn" data-nc="' + esc(r.x.en) + '"><b lang="en">' + esc(r.x.en) + '</b><span>' + esc(r.x.vi) + '</span>' + docHTML(r.x.en) + (pref().tieng ? '</button>' : '</a>');
-    shell('<header class="tk__h"><h1 class="tk__t">Luyện nói tiếng Anh trong lớp</h1></header>' +
+    shell('<header class="tk__h"><h1 class="tk__t">Giao tiếp tiếng Anh trong lớp</h1></header>' +
       '<p class="tk__tabs">' + Object.keys(T).map((k) => '<a href="#/giao-tiep/' + k + '"' + (k === tab ? ' class="is-on" aria-current="page"' : '') + '>' + T[k].vi + '</a>').join('') + '</p>' +
       '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
       '<div data-nc-nha><h2 class="tk__h2">' + (thay ? 'Mẫu câu thường dùng' : 'Mẫu câu khi chưa hiểu bài') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
       '<h2 class="tk__h2">' + (thay ? 'Chọn hoạt động trong tiết học' : 'Chọn tình huống giao tiếp') + '</h2>' +
       '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '<small>' + g.items.length + ' câu</small>' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
-      '<a class="tk__lab" href="#/luyen-noi">' + (window.HinhVe ? window.HinhVe.mon('dien') : '') + '<span><b>Nói về thí nghiệm</b><small>Từ khoá và câu kết luận của các thí nghiệm, có micro chấm độ chuẩn</small></span></a>' +
       (thay ? '' : '<p class="tk__mix"><a class="btn btn--primary" href="#/giao-tiep/em/tat-ca/quiz">Luyện tập 8 câu ngẫu nhiên</a></p><p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>' + opts(tab));
     wire(tab, () => home(tab));
     const kq = $('[data-nc-kq]'), nha = $('[data-nc-nha]');
@@ -385,7 +384,7 @@
     const nut = (en) => '<button type="button" class="nz__b n3--xanh" data-say="' + esc(sayOf(en)) + '">' + SPK + 'Nghe</button><button type="button" class="nz__b n3--ngoc" data-say="' + esc(sayOf(en)) + '" data-rate="0.6">Chậm</button>';
     H.app.innerHTML = '<main id="main" class="nz tk' + (showDoc(tab) ? ' is-doc' : '') + '"><header class="nz__d"><a class="nz__b" href="' + base + '">Đóng</a><span>' + (i + 1) + '/' + g.items.length + '</span>' + (tab === 'em' ? '<button type="button" class="nz__b" data-ok aria-pressed="' + known(x) + '">Đã thuộc</button>' : '<button type="button" class="nz__b" data-nc-tuy="doc" aria-pressed="' + showDoc(tab) + '">Cách đọc</button>') + '</header>' +
       '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p>' + docHTML(x.en) + '<p class="nz__n">' + nut(x.en) + '' + (SCK ? '<button type="button" class="nz__b n3--do" data-sc-say data-sc-target="' + esc(sayOf(x.en)) + '"' + (SCOK ? '' : ' disabled') + '>' + MIC + '<span>Nói thử</span></button>' : '') + '<button type="button" class="nz__b n3--do" data-thu' + (SCK ? ' hidden' : '') + '>' + MIC + '<span>Ghi âm</span></button><button type="button" class="nz__b n3--tim" data-lai hidden>Nghe lại</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
-      (SCK ? (SCOK ? '' : '<div class="nz__sc" data-nz-consent>' + window.SpeakCheck.consentHTML() + '</div>') + '<div class="nz__sc ln-out" data-sc-out aria-live="polite"></div>' : '') +
+      (SCK ? '<div class="nz__sc" data-nz-consent>' + (SCOK ? '<label class="sc-okline"><input type="checkbox" data-sc-ok checked> Đã đồng ý nhận dạng giọng nói. Bỏ dấu tích để tắt.</label>' : window.SpeakCheck.consentHTML()) + '</div><div class="nz__sc ln-out" data-sc-out aria-live="polite"></div>' : '') +
       (dap ? '<div class="nz__dap"><p>' + (tab === 'thay' ? 'Học sinh có thể đáp' : 'Người nghe có thể đáp') + '</p>' + dap.map((d) => '<div><span><b lang="en">' + esc(d[0]) + '</b><span class="cn__vi">' + esc(d[1]) + '</span>' + docHTML(d[0]) + '</span><button type="button" class="tk__b" data-say="' + esc(d[0]) + '" aria-label="Nghe: ' + esc(d[0]) + '">' + SPK + '</button></div>').join('') + '</div>' : '') + '</section>' +
       '<footer class="nz__c"><a class="nz__b"' + (i ? ' href="' + base + '/cau/' + (i - 1) + '"' : ' aria-disabled="true"') + '>Câu trước</a><a class="nz__b nz__b--ch"' + (i < g.items.length - 1 ? ' href="' + base + '/cau/' + (i + 1) + '"' : ' href="' + base + '"') + '>' + (i < g.items.length - 1 ? 'Câu tiếp' : 'Xong') + '</a></footer></main>';
     window.scrollTo(0, 0);
@@ -394,6 +393,7 @@
       window.SpeakCheck.bind(main);
       main.addEventListener('change', (e) => { if (e.target.matches('[data-sc-ok]')) { const b = $('[data-sc-say]', main); if (b) b.disabled = !e.target.checked; } });
       window.SpeakCheck.localMode('en-US').then((m) => { if (m === 'available') { const c = $('[data-nz-consent]', main); if (c) c.remove(); const b = $('[data-sc-say]', main); if (b) { b.disabled = false; b.dataset.local = '1'; } } });
+      /* Nói chuẩn từ 80% (máy nghe rõ gần hết các từ): tự đánh dấu đã thuộc. Thưởng cho nói được, không phạt khi sai. */
       main.addEventListener('sc:result', (e) => { if (tab === 'em' && e.detail && e.detail.r && e.detail.r.pct >= 80 && !known(x)) { mark(x, true); const ok = $('[data-ok]'); if (ok) ok.setAttribute('aria-pressed', 'true'); } });
     }
     const ok = $('[data-ok]'); if (ok) ok.onclick = () => { const on = !known(x); mark(x, on); ok.setAttribute('aria-pressed', on); };

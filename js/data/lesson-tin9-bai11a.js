@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   const D = (window.TEXTBOOK = window.TEXTBOOK || {});
+  const { p, h2, h3, goals, act, tip, ask, ul, ol, tb, sheet, fig, code, head, ex, q, quiz, sum, voc, bai } = window.SOAN;
   D.lessons = D.lessons || {};
   D.glossary = D.glossary || {};
   const g = (word, ipa, pos, vi, ctx, en, viEx) => ({ word, ipa, pos, vi, ctx, ex: { en, vi: viEx } });
@@ -26,75 +27,37 @@
       'The third parameter is optional.', 'Tham số thứ ba là tuỳ chọn.')
   });
 
-  D.lessons['tin9-bai11a'] = {
-    gradeId: 9, number: '11a', book: 'Tin học 9',
-    title: { vi: 'Sử dụng hàm SUMIF', en: 'Using the SUMIF function' },
-    topic: { number: 'a', label: 'Định hướng', vi: 'Sử dụng bảng tính điện tử nâng cao', en: 'Advanced use of spreadsheets' },
-    spreadLabels: ['Mở đầu; hàm SUMIF', 'Ví dụ, công thức; tự kiểm tra'],
-    pages: [
-      { number: 45, blocks: [
-        { t: 'banner' },
-        { t: 'goals', lead: { vi: 'Sau bài học này em sẽ:', en: 'After this lesson you will:' }, items: [
-          { vi: 'Biết sử dụng hàm tính tổng theo điều kiện SUMIF để giải quyết bài toán quản lí tài chính gia đình.', en: 'Know how to use the conditional sum function {SUMIF|sumif} to solve the family {financial management|financial-management} problem.' }
-        ] },
-        { t: 'p', badge: 'fire', vi: 'Trong bài học trước, em đã sử dụng hàm đếm theo điều kiện để biết được số lần thu, chi theo từng khoản mục. Bài học này sẽ hướng dẫn em tính tổng theo các khoản chi tiêu, giúp quản lí tài chính gia đình hiệu quả.', en: 'In the last lesson you used the conditional counting function to find how many times each income or expense item occurred. This lesson shows how to compute totals by expense, which helps manage family finances effectively.' },
-        { t: 'h2', n: '1', vi: 'Hàm SUMIF', en: 'The SUMIF function' },
-        { t: 'activity', no: 1, title: { vi: 'Tổng hợp chi tiêu theo từng khoản', en: 'Summarising spending by expense' },
-          vi: 'Hình 11a.1 là trang tính Chi tiêu đã được bổ sung thêm cột Tổng tiền. Theo em, con số 920 ở ô H2 mang ý nghĩa gì? Công thức ở ô H2 liên quan đến những dữ liệu nào trong vùng dữ liệu A3:D10?',
-          en: 'Figure 11a.1 shows the Chi tiêu {worksheet} with a new Tổng tiền (Total) column. What does the number 920 in H2 mean? Which data in the range A3:D10 does the {formula} in H2 use?',
-          items: [], style: 'plain' },
-        { t: 'fig', art: 'sum11a1', no: '11a.1', vi: 'Trang tính Chi tiêu đã bổ sung thêm cột Tổng tiền', en: 'The Chi tiêu worksheet with a Tổng tiền column added', wide: true },
-        { t: 'p', badge: 'book', vi: 'Trong bài toán quản lí tài chính gia đình, em cần biết tổng số tiền thu, chi theo từng khoản để cân đối sao cho hợp lí. Ví dụ: với việc chi tiêu, nhìn vào dữ liệu tổng hợp, em có thể tránh được việc chi quá nhiều cho những nhu cầu không thiết yếu. Để tính tổng số tiền theo từng khoản mục, em sử dụng hàm tính tổng theo điều kiện SUMIF.', en: 'In family financial management you need the {total|total} income and expense of each item to balance them sensibly. For example, from the summarised data you can avoid spending too much on non-essential needs. To total the money by item, use the conditional sum function SUMIF.' },
-        { t: 'p', plain: true, vi: 'Công thức chung của hàm SUMIF là: **=SUMIF(range, criteria, [sum_range])**. Trong đó, ý nghĩa của các tham số như sau:', en: 'The general formula of SUMIF is **=SUMIF(range, criteria, [sum_range])**. The parameters mean:' },
-        { t: 'list', items: [
-          { vi: '**range**: phạm vi chứa các giá trị cần kiểm tra hoặc tính tổng các giá trị nếu không có tham số sum_range.', en: '**{range}**: the range holding the values to check, or to add up if there is no sum_range.' },
-          { vi: '**criteria**: điều kiện kiểm tra.', en: '**{criteria}**: the condition to test.' },
-          { vi: '**sum_range** (tuỳ chọn): phạm vi chứa các giá trị cần tính tổng; nếu sum_range bị bỏ qua thì tính tổng các ô trong tham số range thoả mãn điều kiện.', en: '**{sum_range|sum-range}** ({optional}): the range holding the values to add up; if sum_range is left out, the cells in range that meet the condition are added.' }
-        ] },
-        { t: 'p', plain: true, vi: 'Có hai dạng sử dụng hàm SUMIF như ví dụ trong Bảng 11a.1.', en: 'SUMIF can be used in two forms, as in the examples of Table 11a.1.' }
-      ] },
-
-      { number: 46, blocks: [
-        { t: 'h3', vi: 'Bảng 11a.1. Ví dụ sử dụng hàm SUMIF', en: 'Table 11a.1. Examples of using SUMIF' },
-        { t: 'table', head: true, rows: [
-          [{ vi: 'Công thức tính', en: 'Formula' }, { vi: 'Ý nghĩa', en: 'Meaning' }],
-          ['=SUMIF(A1:A5,">5")', { vi: 'Giả sử vùng dữ liệu A1:A5 chứa các số 5, 3, 7, 8, 2; công thức sẽ tính tổng các giá trị lớn hơn 5 trong vùng A1:A5. Kết quả là 15.', en: 'Suppose A1:A5 holds 5, 3, 7, 8, 2; the formula adds the values greater than 5 in A1:A5. The result is 15.' }],
-          ['=SUMIF(A2:A5,"Khoa",B2:B5)', { vi: 'Tính tổng các giá trị trong vùng B2:B5 với các ô tương ứng trong vùng A2:A5 có giá trị là "Khoa". Kết quả trả về là tổng tiền mà Khoa đã chi (750,000 trong ví dụ: 500,000 + 250,000).', en: 'Adds the values in B2:B5 whose matching cells in A2:A5 equal "Khoa". The result is the total Khoa spent (750,000 in the example: 500,000 + 250,000).' }]
-        ] },
-        { t: 'p', plain: true, vi: 'Trong Hình 11a.1, tại ô H2, em dùng hàm SUMIF để tính tổng tiền của khoản chi Ở. Trong đó, phạm vi chứa giá trị cần kiểm tra ở cột Khoản chi là B3:B10, điều kiện kiểm tra là tên của khoản chi Ở, phạm vi chứa các giá trị cần tính tổng ở cột Số tiền là D3:D10. Do đó, công thức tại ô H2 là =SUMIF(B3:B10,"Ở",D3:D10).', en: 'In Figure 11a.1, in H2 you use SUMIF to total the money for the expense Ở (Housing). The range to check, in the Khoản chi column, is B3:B10; the criteria is the name of the expense Ở; the range to add, in the Số tiền column, is D3:D10. So the formula in H2 is =SUMIF(B3:B10,"Ở",D3:D10).' },
-        { t: 'p', plain: true, vi: 'Nhưng vì tên khoản chi Ở đã được lưu ở ô F2 nên để dữ liệu đảm bảo chính xác khi sao chép sang các ô khác, điều kiện kiểm tra cần thay đổi thành F2 và các địa chỉ trong công thức phải là địa chỉ tuyệt đối. Khi đó, công thức tại ô H2 là =SUMIF(\\$B\\$3:\\$B\\$10,F2,\\$D\\$3:\\$D\\$10) như minh hoạ trong Hình 11a.2.', en: 'But since the name Ở is already stored in F2, to stay accurate when copied to other cells the criteria must become F2 and the ranges in the formula must be {absolute references|absolute-reference}. The formula in H2 is then =SUMIF(\\$B\\$3:\\$B\\$10,F2,\\$D\\$3:\\$D\\$10), as in Figure 11a.2.' },
-        { t: 'fig', art: 'sum11a2', no: '11a.2', vi: 'Công thức tính tổng số tiền của khoản chi Ở', en: 'The formula that totals the money of the expense Ở', wide: true },
-        { t: 'tip', items: [
-          { vi: 'Hàm SUMIF tính tổng giá trị của những ô thoả mãn một điều kiện nào đó.', en: 'SUMIF adds the values of the cells that meet a condition.' },
-          { vi: 'Công thức: =SUMIF(range, criteria, [sum_range]). range: phạm vi chứa các giá trị cần kiểm tra hoặc tính tổng nếu không có sum_range; criteria: điều kiện kiểm tra; sum_range (tuỳ chọn): phạm vi chứa các giá trị cần tính tổng.', en: 'Formula: =SUMIF(range, criteria, [sum_range]). range holds the values to check (or to add when there is no sum_range); criteria is the condition; sum_range (optional) holds the values to add.' }
-        ], plain: true }
-      ] },
-
-      { number: 47, blocks: [
-        { t: 'head', kind: 'extra', vi: 'Mở rộng: tự kiểm tra', en: 'Extension: self-check' },
-        { t: 'p', plain: true, vi: '*Bản mẫu của sách chỉ có phần lí thuyết của bài này; các phần Thực hành, Luyện tập và Vận dụng sẽ được bổ sung sau.*', en: '*The sample of the book contains only the theory part of this lesson; the Practice, Exercises and Apply parts will be added later.*' },
-        { t: 'quiz', title: { vi: 'Luyện tập', en: 'Practice' }, items: [
-          { id: 'q1', vi: 'Hàm SUMIF dùng để làm gì?', en: 'What is SUMIF used for?',
-            options: [{ vi: 'Tính tổng các ô thoả mãn một điều kiện', en: 'Adding the cells that meet a condition' }, { vi: 'Đếm số ô thoả mãn điều kiện', en: 'Counting the cells that meet a condition' }, { vi: 'Tìm giá trị nhỏ nhất', en: 'Finding the smallest value' }, { vi: 'Làm tròn số', en: 'Rounding numbers' }],
-            answer: 0, whyVi: 'SUMIF cộng giá trị của những ô thoả mãn điều kiện; đếm là việc của COUNTIF.', whyEn: 'SUMIF adds the values of cells meeting a condition; counting is COUNTIF’s job.' },
-          { id: 'q2', vi: 'Trong =SUMIF(range, criteria, [sum_range]), tham số nào là tuỳ chọn?', en: 'In =SUMIF(range, criteria, [sum_range]), which parameter is optional?',
-            options: [{ vi: 'sum_range', en: 'sum_range' }, { vi: 'range', en: 'range' }, { vi: 'criteria', en: 'criteria' }, { vi: 'Cả ba tham số', en: 'All three' }],
-            answer: 0, whyVi: 'Tham số trong dấu [ ] là tuỳ chọn; nếu bỏ qua, SUMIF cộng các ô trong range.', whyEn: 'The parameter in [ ] is optional; if omitted SUMIF adds the cells in range.' },
-          { id: 'q3', vi: '=SUMIF(A1:A5,">5") với A1:A5 là 5, 3, 7, 8, 2 cho kết quả bao nhiêu?', en: '=SUMIF(A1:A5,">5") with A1:A5 = 5, 3, 7, 8, 2 returns what?',
-            options: [{ vi: '15', en: '15' }, { vi: '2', en: '2' }, { vi: '25', en: '25' }, { vi: '8', en: '8' }],
-            answer: 0, whyVi: 'Các số lớn hơn 5 là 7 và 8, tổng bằng 15.', whyEn: 'The numbers greater than 5 are 7 and 8, whose sum is 15.' },
-          { id: 'q4', vi: 'Ở ô H2 của Hình 11a.2, vùng cần tính tổng tiền là vùng nào?', en: 'In cell H2 of Figure 11a.2, which range is added up?',
-            options: [{ vi: '\\$D\\$3:\\$D\\$10', en: '\\$D\\$3:\\$D\\$10' }, { vi: '\\$B\\$3:\\$B\\$10', en: '\\$B\\$3:\\$B\\$10' }, { vi: 'F2', en: 'F2' }, { vi: '\\$A\\$3:\\$A\\$10', en: '\\$A\\$3:\\$A\\$10' }],
-            answer: 0, whyVi: 'Cột Số tiền là D3:D10; B3:B10 là vùng kiểm tra khoản chi, F2 là điều kiện.', whyEn: 'The Amount column is D3:D10; B3:B10 is the range checked and F2 the criteria.' }
-        ] },
-        { t: 'summary', title: { vi: 'Tóm tắt bài học', en: 'Lesson summary' }, items: [
-          { vi: 'Hàm SUMIF tính tổng giá trị của những ô thoả mãn một điều kiện.', en: 'SUMIF adds the values of the cells that meet a condition.' },
-          { vi: 'Công thức: =SUMIF(range, criteria, [sum_range]).', en: 'Formula: =SUMIF(range, criteria, [sum_range]).' },
-          { vi: 'Công thức tính tổng tiền của một khoản chi: =SUMIF(\\$B\\$3:\\$B\\$10,F2,\\$D\\$3:\\$D\\$10); sao chép xuống để tính cho các khoản còn lại.', en: 'To total one expense: =SUMIF(\\$B\\$3:\\$B\\$10,F2,\\$D\\$3:\\$D\\$10); copy it down for the other expenses.' }
-        ] },
-        { t: 'vocab', title: { vi: 'Từ vựng trong bài', en: 'Words from this lesson' }, hint: 'Bấm vào từ để xem ví dụ, bấm loa để nghe.',
-          keys: ['sumif', 'sum-range', 'total', 'optional', 'range', 'criteria', 'formula', 'absolute-reference', 'countif', 'financial-management'] }
-      ] }
+  D.lessons['tin9-bai11a'] = bai('11a', 'Sử dụng hàm SUMIF || Using the SUMIF function', { number: 'a', label: 'Định hướng', vi: 'Sử dụng bảng tính điện tử nâng cao', en: 'Advanced use of spreadsheets' }, ['Cộng có điều kiện', 'Thực hành, luyện tập, tự kiểm tra'], {
+    45: [
+      goals('Dùng được hàm SUMIF để tính tổng theo điều kiện trong bài toán quản lí tài chính gia đình. || Use {SUMIF|sumif} to add with a condition when managing family money.'),
+      p('COUNTIF cho biết nhà Khoa chi cho ăn uống 2 lần. Nhưng mẹ muốn biết: “Hết bao nhiêu tiền?” Đếm không đủ, phải **cộng**. || COUNTIF says the family paid for food twice. But Mum wants to know: “How much was it?” Counting is not enough; we must **add**.', 'fire'),
+      h2(1, 'Hàm SUMIF || The SUMIF function'),
+      act(1, 'Cộng thử bằng tay || Add by hand', 'Trong trang Chi tiêu, tìm các dòng có khoản Ăn uống rồi cộng số tiền ở cột C. Em đã nhìn cột nào để **chọn dòng**, cột nào để **cộng**? || On the expense sheet, find the rows with Ăn uống and add the amounts in column C. Which column helped you **choose rows**, and which did you **add**?'),
+      p('Em nhìn cột B để chọn dòng, rồi cộng ở cột C: 1500 + 1400 = 2900. Hàm SUMIF làm đúng hai việc đó: || You used column B to choose rows and added column C: 1500 + 1400 = 2900. SUMIF does the same two jobs:', 'book'),
+      p('**=SUMIF(range, criteria, [sum_range])** || **=SUMIF(range, criteria, [sum_range])**'),
+      ul('**range**: vùng để kiểm tra điều kiện. || **{range|range}**: the cells to check.', '**criteria**: điều kiện. || **{criteria|criteria}**: the condition.', '**sum_range**: vùng để cộng. Nếu bỏ trống, hàm cộng luôn các ô trong range. || **{sum_range|sum-range}**: the cells to add. If you leave it out, the function adds the cells in range.')
+    ],
+    46: [
+      ul('**=SUMIF(B3:B10,"Ăn uống",C3:C10)** cho tổng tiền ăn uống: **2900**. || It gives the {total|total} for food: **2900**.', '**=SUMIF(C3:C10,">1500")** cộng các số lớn hơn 1500, chỉ dùng một vùng: **4300**. || It adds the numbers above 1500, with one range only: **4300**.'),
+      p('Ở công thức thứ hai, máy cộng 1800 + 2500 = 4300. Hai số 1500 không được cộng vì chúng **không lớn hơn** 1500. || In the second formula, the computer adds 1800 + 2500 = 4300. The two 1500s are left out because they are **not above** 1500.'),
+      p('Để sao chép cho cả cột, khoá hai vùng dữ liệu và dùng ô chứa tên khoản: **=SUMIF(\\$B\\$3:\\$B\\$10,E3,\\$C\\$3:\\$C\\$10)** || To copy it down a column, lock both ranges and use the cell with the item’s name: **=SUMIF(\\$B\\$3:\\$B\\$10,E3,\\$C\\$3:\\$C\\$10)**'),
+      tip('COUNTIF đếm **bao nhiêu lần**, SUMIF cộng **bao nhiêu tiền**. || {COUNTIF|countif} counts **how many times**; SUMIF adds **how much**.', 'range và sum_range phải bắt đầu cùng dòng, dài bằng nhau. || range and sum_range must start on the same row and have the same length.'),
+      h2(2, 'Thực hành: tính tổng tiền mỗi khoản || Practice: total for each item'),
+      ol('Mở TaiChinhNhaKhoa.xlsx, trang Chi tiêu. Gõ “Tổng tiền” vào G2. || Open TaiChinhNhaKhoa.xlsx, sheet Chi tiêu. Type “Tổng tiền” in G2.', 'Ở G3 gõ công thức vừa học, rồi sao chép xuống G4:G8. || In G3 type the formula above and copy it down to G4:G8.', 'Ở G9 gõ =SUM(G3:G8), so với =SUM(C3:C10). || In G9 type =SUM(G3:G8) and compare it with =SUM(C3:C10).'),
+      sheet('EFG', 2, ['Khoản chi || Item', 'Số lần || Times', 'Tổng tiền || Total'], ['Ăn uống', '2', '2900'], ['Nhà ở', '2', '800'], ['Học tập', '1', '1800'], ['Đi lại', '1', '500'], ['Giải trí', '1', '1500'], ['Tiết kiệm', '1', '2500'], ['Tổng', '8', '10000'])
+    ],
+    47: [
+      head('practice', 'Luyện tập || Practice'),
+      ex('practice', 1, 'Trang Thu nhập của nhà Khoa (nghìn đồng) như dưới đây. Viết công thức tính tổng tiền làm thêm. || Here is the family’s income sheet (thousand dong). Write a formula for the total of extra work.', '=SUMIF(B3:B6,"Làm thêm",C3:C6). Kết quả: 1500 + 1000 = 2500. || =SUMIF(B3:B6,"Làm thêm",C3:C6). Result: 1500 + 1000 = 2500.'),
+      sheet('ABC', 2, ['Ngày || Date', 'Khoản thu || Item', 'Số tiền || Amount'], ['1/10', 'Lương', '8000'], ['8/10', 'Làm thêm', '1500'], ['15/10', 'Thưởng', '1000'], ['22/10', 'Làm thêm', '1000']),
+      ex('practice', 2, 'Bạn Long viết =SUMIF(C3:C10,"Ăn uống",B3:B10) và nhận kết quả 0. Bạn sai ở đâu? || Long writes =SUMIF(C3:C10,"Ăn uống",B3:B10) and gets 0. What is wrong?', 'Bạn đổi chỗ hai vùng. Tên khoản chi nằm ở cột B nên B3:B10 phải đứng trước. || The two ranges are swapped. The names are in column B, so B3:B10 must come first.'),
+      ex('apply', 1, 'Mở bảng quỹ em làm ở Bài 9a. Dùng SUMIF tính tổng mỗi khoản thu và mỗi khoản chi. Viết một nhận xét. || Open your fund table from Lesson 9a. Use SUMIF for each income and expense item. Write one comment.'),
+      quiz(q('q1', 'Hàm SUMIF dùng để: || SUMIF is used to:', ['Đếm ô || Count cells', 'Cộng các ô thoả mãn điều kiện || Add cells that meet a condition', 'Làm tròn số || Round numbers', 'Tìm số nhỏ nhất || Find the smallest number'], 1, 'Đếm là việc của COUNTIF. || Counting is the job of COUNTIF.'),
+        q('q2', 'Trong =SUMIF(B3:B10,"Đi lại",C3:C10), vùng được cộng là: || In =SUMIF(B3:B10,"Đi lại",C3:C10), the cells added are in:', ['B3:B10', '"Đi lại"', 'C3:C10', 'Cả hai vùng || Both ranges'], 2, 'Tham số thứ ba là vùng cộng. || The third argument is the sum range.'),
+        q('q3', 'Vùng C3:C6 chứa 200, 500, 800, 300. =SUMIF(C3:C6,">=300") cho: || C3:C6 holds 200, 500, 800, 300. =SUMIF(C3:C6,">=300") gives:', ['1300', '1600', '1800', '3'], 1, '500 + 800 + 300 = 1600. || 500 + 800 + 300 = 1600.'),
+        q('q4', 'Cách kiểm tra bảng tổng hợp đúng hay sai là: || To check the summary table:', ['Tổng các khoản phải bằng tổng cột Số tiền || The item totals must equal the total of the Amount column', 'Xem màu có đẹp không || See if the colours are nice', 'Đếm số cột || Count the columns', 'Không cần kiểm tra || No check is needed'], 0, 'Nếu lệch, có khoản bị sót hoặc gõ sai tên. || If they differ, an item is missing or misspelled.')),
+      sum('=SUMIF(range, criteria, [sum_range]) cộng các ô thoả mãn điều kiện. || =SUMIF(range, criteria, [sum_range]) adds cells that meet a condition.', 'range để chọn dòng, sum_range để cộng. || range chooses rows; sum_range is added.', 'Kiểm tra: tổng các khoản bằng tổng cột Số tiền. || Check: item totals equal the Amount total.'),
+      voc('sumif sum-range total optional range criteria formula absolute-reference countif financial-management')
     ]
-  };
+  });
 })();

@@ -433,6 +433,7 @@
         ACT('', 'Quan sát Hình 48.1', 'Study Figure 48.1', 'Mô tả quá trình tạo cây biến đổi gene theo các bước trong hình.', 'Describe how a genetically modified plant is made, step by step.'),
         FIGB('ch48a', '48.1', 'Công nghệ tạo cây biến đổi gene (sơ đồ tự vẽ lại)', 'Making a genetically modified plant (own redrawn diagram)'),
         P('Ví dụ: ngô Bt kháng sâu (gene tạo protein diệt sâu có nguồn gốc từ vi khuẩn Bacillus thuringiensis), “lúa vàng” chuyển gene tổng hợp β-carotene giúp cơ thể người tạo vitamin A, đu đủ mang gene kháng virus gây bệnh…', 'Examples: Bt maize resists pests (the pest-killing protein gene comes from the bacterium Bacillus thuringiensis), golden rice carries a gene for β-carotene so the body can make vitamin A, and papaya carries a gene for resistance to a disease virus.'),
+        { t: 'mohinh', sgk: 'khtn9-bai48', trang: 207, href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         SIM('w48-trans')
       ] },
       { number: 208, blocks: [
@@ -512,6 +513,7 @@
         SIM('w49-mustard'),
         P('Hình 49.3: khối lượng gà lấy thịt tăng từ 905 g (1957) lên 1 808 g (1978) và 4 200 g (2005) nhờ chọn giống.', 'Figure 49.3: the weight of meat chickens rose from 905 g (1957) to 1 808 g (1978) and 4 200 g (2005) through selective breeding.'),
         FIGB('ch49c', '49.3', 'Khối lượng gà qua các năm (số liệu sách, tỉ số do máy tính tính)', 'Chicken weight over the years (book data, ratios computed)', false),
+        { t: 'mohinh', sgk: 'khtn9-bai49', trang: 212, href: 'mo-phong/bai-49/?canh=ga#bai-49', vi: 'Mô hình 3D: Gà siêu thịt', en: '3D model: Meat Chickens', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         ASK([['1. Cây nào là nguồn gốc của các loại rau cải trong Hình 49.2?', '1. Which plant is the source of the vegetables in Figure 49.2?'], ['2. Mục đích chọn lọc của con người là gì?', '2. What is the aim of human selection?'], ['3. Kể tên ba loại cây trồng khác được tạo ra bằng chọn lọc nhân tạo.', '3. Name three other crops made by artificial selection.']]),
         SIM('w49-breed')
       ] },
@@ -520,6 +522,7 @@
         P('Những cá thể thích nghi hơn với môi trường có khả năng sống sót và sinh sản cao hơn, để lại nhiều con cho thế hệ sau, nên số cá thể mang đặc điểm thích nghi (biến dị di truyền) tăng dần trong quần thể. Đây là {natural selection|g17-natural-selection}, dẫn đến tiến hoá thích nghi.', 'Individuals better suited to their environment survive and reproduce more, leave more offspring, so individuals with the adaptive (heritable) trait become more common. This is {natural selection|g17-natural-selection}, leading to adaptive evolution.'),
         ACT('', 'Quan sát Hình 49.4: bướm Biston betularia', 'Study Figure 49.4: the Biston betularia moth', 'Ở nước Anh thế kỉ XIX, thân cây bạch dương sẫm dần do khói công nghiệp; bướm sáng ngày càng bị chim bắt, bướm tối trở nên phổ biến. Phân tích vì sao.', 'In 19th-century England tree trunks darkened with industrial smoke; light moths were increasingly eaten and dark moths became common. Analyse why.'),
         FIGB('ch49d', '49.4', 'Bướm sáng và tối trên thân cây sáng và thân cây bị bồ hóng (tự vẽ, kèm hoa văn)', 'Light and dark moths on clean and sooty trunks (own drawing, with patterns)'),
+        { t: 'mohinh', sgk: 'khtn9-bai49', trang: 213, href: 'mo-phong/bai-49/#bai-49', vi: 'Mô hình 3D: Chuyện của Bướm Sẫm', en: '3D model: The Story of a Dark Moth', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         SIM('w49-moth'),
         ASK([['1. Màu sắc của quần thể bướm thay đổi thế nào?', '1. How did moth colour change?'], ['2. Chọn lọc tự nhiên tác động vào kiểu hình hay kiểu gene?', '2. Does natural selection act on phenotype or genotype?'], ['3. Sự đa dạng màu bướm do ô nhiễm hay do nguyên nhân khác?', '3. Is the colour variety due to pollution or something else?']]),
         P('Tần số gene (allele) quy định đặc điểm thích nghi tăng dần qua các thế hệ. Cơ chế tương tự giải thích hiện tượng côn trùng kháng thuốc trừ sâu, vi khuẩn kháng kháng sinh, virus kháng vaccine.', 'The frequency of the allele for the adaptive trait rises across generations. The same mechanism explains insects resisting pesticides, bacteria resisting antibiotics and viruses resisting vaccines.'),
@@ -626,6 +629,7 @@
         TIP([['Bài trình bày khoa học về lịch sử sự sống, giữ giọng trung tính, không bình luận về niềm tin tôn giáo. Các mốc thời gian chưa rõ trên bản scan được để thành tham số có thể sửa, kèm “kiểm tra”.', 'This lesson presents the scientific history of life in a neutral voice, without commenting on religious belief. Dates unclear in the scan are left as editable parameters marked “check”.']]),
         H2('I', 'Các giai đoạn phát sinh và phát triển sự sống trên Trái Đất', 'Stages in the origin and development of life'),
         FIGB('ch51a', '51.1', 'Các giai đoạn phát sinh sự sống (vẽ lại giản lược; thứ tự chất cần kiểm tra)', 'Stages in the origin of life (simplified redraw; order of substances to be checked)'),
+        { t: 'mohinh', sgk: 'khtn9-bai51', trang: 219, href: 'mo-phong/bai-51/#bai-51', vi: 'Mô hình 3D: Từ phân tử đến tế bào', en: '3D model: From Molecules to Cells', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         ASK([['1. Sự sống phát sinh và phát triển qua những giai đoạn nào?', '1. Through which stages did life arise and develop?'], ['2. Nguồn gốc của thế giới sinh vật là gì?', '2. What is the origin of the living world?']]),
         H3('1. Sự phát sinh sự sống theo quan điểm hiện đại', '1. The origin of life, in the modern view'),
         P('a) {Chemical evolution|g17-chemical-evolution}: trong điều kiện thích hợp, từ C, H, O, N của các phân tử vô cơ trong khí quyển nguyên thuỷ hình thành các hợp chất đơn giản hơn, rồi các phân tử hữu cơ đơn giản (amino acid, nucleotide, carbohydrate, lipid), rồi các hợp chất hữu cơ phức tạp (RNA, DNA, protein, phospholipid).', 'a) {Chemical evolution|g17-chemical-evolution}: under suitable conditions, from C, H, O and N of inorganic molecules in the early atmosphere formed simpler compounds, then simple organic molecules (amino acids, nucleotides, carbohydrates, lipids), then complex organic compounds (RNA, DNA, proteins, phospholipids).'),
@@ -638,11 +642,13 @@
         H3('2. Sự phát triển sự sống theo quan điểm hiện đại', '2. The development of life, in the modern view'),
         P('a) Sinh vật nhân thực xuất hiện từ sinh vật nhân sơ: từ tế bào sơ khai, dưới tác dụng của chọn lọc tự nhiên hình thành các tế bào nhân sơ (vi khuẩn, vi khuẩn cổ); sau đó vi khuẩn quang hợp và vi khuẩn hiếu khí sống {symbiosis|g17-symbiosis} với tế bào nhân sơ lớn, tạo sinh vật đơn bào nhân thực (Hình 51.2).', 'a) Eukaryotes arose from prokaryotes: from protocells, natural selection produced prokaryotic cells (bacteria, archaea); later photosynthetic and aerobic bacteria lived in {symbiosis|g17-symbiosis} with a large prokaryotic cell, producing unicellular eukaryotes (Figure 51.2).'),
         FIGB('ch51b', '51.2', 'Sự xuất hiện sinh vật nhân thực đơn bào (tự vẽ)', 'Origin of unicellular eukaryotes (own drawing)'),
+        { t: 'mohinh', sgk: 'khtn9-bai51', trang: 220, href: 'mo-phong/bai-51/?canh=nhanthuc&trang=220#bai-51', vi: 'Mô hình 3D: Tế bào nhân thực', en: '3D model: The Eukaryotic Cell', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         SIM('w51-euk')
       ] },
       { number: 221, blocks: [
         P('b) Sinh vật đa bào: một số sinh vật nhân thực đơn bào cộng sinh tạo dạng đa bào; sinh vật đa bào đầu tiên là các tảo nhỏ, xuất hiện khoảng 1,8 tỉ năm trước. Khí hậu Trái Đất thay đổi, các đợt đại tuyệt chủng xảy ra, sau đó lại phát sinh loài mới (Hình 51.3).', 'b) Multicellular life: some unicellular eukaryotes living together formed multicellular types; the first multicellular organisms were small algae, about 1.8 billion years ago. Earth’s climate changed, mass extinctions occurred, and new species arose afterwards (Figure 51.3).'),
         FIGB('ch51c', '51.3', 'Sơ đồ sinh giới (tự vẽ)', 'A scheme of the living world (own drawing)'),
+        { t: 'mohinh', sgk: 'khtn9-bai51', trang: 221, href: 'mo-phong/bai-51/?canh=cay&trang=221#bai-51', vi: 'Mô hình 3D: Cây sự sống', en: '3D model: The Tree of Life', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         ASK([['Trình bày quá trình phát triển của sinh giới.', 'Describe how the living world developed.']]),
         SIM('w51-kingdom'),
         SIM('w51-timeline')

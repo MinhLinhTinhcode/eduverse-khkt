@@ -1,0 +1,155 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Tất cả đường sức đều xuyên qua khung.",
+  "nghe_lai": [
+   "Tất cả đường sức đều xuyên qua khung.",
+   "tất cả đường sức đều xuyên qua khung"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.14
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Không đường sức nào xuyên qua khung.",
+  "nghe_lai": [
+   "Không đường sức nào xuyên qua khung.",
+   "không đường sức nào xuyên qua khung"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.93
+ },
+ "y01": {
+  "lang": "vi",
+  "text": "Đèn tắt, dòng điện bằng không.",
+  "nghe_lai": [
+   "Đen tắt rong điện bằng không.",
+   "đèn tắt dòng điện bằng không"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.75
+ },
+ "y11": {
+  "lang": "vi",
+  "text": "Đèn sáng nhất, dòng điện lớn nhất.",
+  "nghe_lai": [
+   "Đèn sáng nhất, dòng điện lớn nhất.",
+   "đèn sáng nhất dòng điện lớn nhất"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.45
+ },
+ "h0": {
+  "lang": "vi",
+  "text": "Em nhìn số đường sức ở góc dưới mô hình.",
+  "nghe_lai": [
+   "Em nhìn số đường sức ở góc dưới mô hình.",
+   "em nhìn số đường sức ở góc dưới mô hình"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 4.18
+ },
+ "h1": {
+  "lang": "vi",
+  "text": "Em nhìn ngọn đèn, và chấm vàng trên đồ thị.",
+  "nghe_lai": [
+   "Em nhìn ngọn đèn và chấm vàng trên đồ thị.",
+   "em nhìn ngọn đèn và chấm vàng trên đồ thị"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.74
+ },
+ "q1": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Dòng điện lúc này thế nào?",
+  "nghe_lai": [
+   "Câu tiếp theo, dòng điện lúc này thế nào?",
+   "câu tiếp theo dòng điện lúc này thế nào"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.69
+ },
+ "quay": {
+  "lang": "vi",
+  "text": "Khung dây đang quay. Số đường sức xuyên qua khung thay đổi liên tục, nên có dòng điện xoay chiều.",
+  "nghe_lai": [
+   "khung dây đang quay. Số đường sức xuyên qua khung thay đổi liên tục nên có dòng điện xoay chiều.",
+   "khung dây đang quay số đường sức xuyên qua khung thay đổi liên tục nên có dòng điện xoay chiều"
+  ],
+  "khop": 1.0,
+  "toc": 1.0,
+  "giay": 8.81
+ },
+ "dung": {
+  "lang": "vi",
+  "text": "Đang dừng hình. Đây là một khoảnh khắc lúc khung đang quay.",
+  "nghe_lai": [
+   "Đang dừng hình. Đây là một khoảnh khắc lúc khung đang quay.",
+   "đang dừng hình đây là một khoảnh khắc lúc khung đang quay"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.04
+ },
+ "goc0": {
+  "lang": "vi",
+  "text": "Khung vuông góc với đường sức. Dòng điện bằng không.",
+  "nghe_lai": [
+   "Khung vuông góc với đường sức, ròng điện bằng không.",
+   "khung vuông góc với đường sức dòng điện bằng không"
+  ],
+  "khop": 1.0,
+  "toc": 0.9,
+  "giay": 3.48
+ },
+ "goc90": {
+  "lang": "vi",
+  "text": "Khung song song với đường sức. Dòng điện lớn nhất.",
+  "nghe_lai": [
+   "Khung song song với đường sức, dòng định lớn nhất.",
+   "khung song với đường sức dòng điện lớn nhất"
+  ],
+  "khop": 0.95,
+  "toc": 0.95,
+  "giay": 4.63
+ },
+ "nhanh": {
+  "lang": "vi",
+  "text": "Khung quay nhanh hơn, dòng điện lớn hơn.",
+  "nghe_lai": [
+   "Khung quay nhanh hơn, dòng điện lớn hơn.",
+   "khung quay nhanh hơn dòng điện lớn hơn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.05
+ },
+ "cham": {
+  "lang": "vi",
+  "text": "Khung quay chậm lại, dòng điện nhỏ hơn.",
+  "nghe_lai": [
+   "Không quay chậm lại, rong điện nhỏ hơn.",
+   "khung quay chậm lại dòng điện nhỏ hơn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.76
+ },
+ "e_fin": {
+  "lang": "en",
+  "text": "The current is zero when the most field lines pass through the coil.",
+  "nghe_lai": [
+   "The current is zero when the most field lines pass through the coil."
+  ],
+  "khop": 1.0,
+  "toc": 0.72,
+  "giay": 4.85
+ }
+}

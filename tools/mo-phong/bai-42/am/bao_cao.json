@@ -1,0 +1,79 @@
+{
+ "g2": {
+  "lang": "vi",
+  "text": "Chuỗi hạt cuộn lại thành sợi nhiễm sắc, dày và ngắn hơn.",
+  "nghe_lai": [
+   "chuỗi hạt lại thành sợi nhiễm sắc dày và ngắn hơn",
+   "chuỗi hạt lại thành sợi nhiễm sắc dày và ngắn hơn"
+  ],
+  "khop": 0.96,
+  "toc": 0.95,
+  "giay": 5.09
+ },
+ "g3": {
+  "lang": "vi",
+  "text": "Sợi nhiễm sắc cuộn xoắn thêm nhiều mức, thành nhiễm sắc thể.",
+  "nghe_lai": [
+   "sợi nhiễm sắc cuộn xoắn thêm nhiều mức thành nhiễm sắc thể",
+   "sợi nhiễm sắc cuộn xoắn thêm nhiều mức thành nhiễm sắc thể"
+  ],
+  "khop": 1.0,
+  "toc": 1.0,
+  "giay": 4.42
+ },
+ "g4": {
+  "lang": "vi",
+  "text": "Đây là nhiễm sắc thể kép, gồm hai chromatid chị em, có hai phân tử DNA.",
+  "nghe_lai": [
+   "đây là nhiễm sắc thể kép gồm hai cromatit chị em có hai phân tử dna",
+   "đây là nhiễm sắc thể kép gồm hai cromatit chị em có hai phân tử dna"
+  ],
+  "khop": 0.94,
+  "toc": 0.95,
+  "giay": 6.38
+ },
+ "gen1": {
+  "lang": "vi",
+  "text": "Đoạn màu vàng là một gene. Em dõi theo nó khi sợi cuộn lại nhé.",
+  "nghe_lai": [
+   "đoạn màu vàng là một dê em dõi theo nó khi sợi cuộn lại nhá",
+   "đoạn màu vàng là một dê em dõi theo nó khi sợi cuộn lại nhá"
+  ],
+  "khop": 0.93,
+  "toc": 0.95,
+  "giay": 5.35
+ },
+ "gen0": {
+  "lang": "vi",
+  "text": "Đã tắt màu của gene.",
+  "nghe_lai": [
+   "đã tắt màu của gen",
+   "đã tắt màu của gen"
+  ],
+  "khop": 0.8,
+  "toc": 0.95,
+  "giay": 1.39
+ },
+ "doi1": {
+  "lang": "vi",
+  "text": "Sợi duỗi ra, DNA nhân đôi, rồi hai phân tử DNA cùng cuộn lại.",
+  "nghe_lai": [
+   "sợi ruỗi da nhân đôi rồi hai phân tử dna cùng cuộn lại",
+   "sợi ruỗi da nhân đôi rồi hai phân tử dna cùng cuộn lại"
+  ],
+  "khop": 0.96,
+  "toc": 0.9,
+  "giay": 6.79
+ },
+ "doi0": {
+  "lang": "vi",
+  "text": "Trở về một phân tử DNA.",
+  "nghe_lai": [
+   "trở về một phân tử dna",
+   "trở về một phân tử dna"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.02
+ }
+}

@@ -1,0 +1,332 @@
+[
+ [
+  "i1",
+  "[nhanh]Nải chuối chín đang lặng lẽ toả ra một chất khí. | [cham]Đó là ethylene.",
+  "vi",
+  "Nải chuối chín đang lặng lẽ toả ra một chất khí. Đó là ethylene."
+ ],
+ [
+  "i2",
+  "[thuong]Đem ủ, đường trong chuối lên men thành ethylic alcohol, rồi thành giấm, có acetic acid.",
+  "vi",
+  "Đem ủ, đường trong chuối lên men thành ethylic alcohol, rồi thành giấm, có acetic acid."
+ ],
+ [
+  "i3",
+  "[nhanh]Bất ngờ chưa? | [thuong]Cả ba chất đều có hai nguyên tử carbon!",
+  "vi",
+  "Bất ngờ chưa? Cả ba chất đều có hai nguyên tử carbon!"
+ ],
+ [
+  "pred",
+  "[ratcham]Ethylic alcohol và acetic acid đều có hai nguyên tử carbon. | Vậy mà chỉ acetic acid làm giấm chua! | Vì sao?",
+  "vi",
+  "Ethylic alcohol và acetic acid đều có hai nguyên tử carbon. Vậy mà chỉ acetic acid làm giấm chua! Vì sao?"
+ ],
+ [
+  "o0",
+  "[thuong]Đây là phân tử ethylene. | Nhìn kĩ chỗ nối giữa hai nguyên tử carbon.",
+  "vi",
+  "Đây là phân tử ethylene. Nhìn kĩ chỗ nối giữa hai nguyên tử carbon."
+ ],
+ [
+  "o1",
+  "[nhanh]Trong nhà máy, nước cộng vào ethylene, cần có acid và nhiệt độ. | [thuong]Nhóm nguyên tử nào vừa xuất hiện?",
+  "vi",
+  "Trong nhà máy, nước cộng vào ethylene, cần có acid và nhiệt độ. Nhóm nguyên tử nào vừa xuất hiện?"
+ ],
+ [
+  "o2",
+  "[thuong]Giờ tới lượt oxygen, với sự giúp sức của men giấm. | Đầu bên phải của phân tử thay đổi thế nào?",
+  "vi",
+  "Giờ tới lượt oxygen, với sự giúp sức của men giấm. Đầu bên phải của phân tử thay đổi thế nào?"
+ ],
+ [
+  "o3",
+  "[thuong]Ba phân tử đứng cạnh nhau. | Chúng giống nhau ở điểm nào?",
+  "vi",
+  "Ba phân tử đứng cạnh nhau. Chúng giống nhau ở điểm nào?"
+ ],
+ [
+  "o4",
+  "[nhanh]Thử tài quỳ tím! | [thuong]Ba lọ, ba mẩu giấy quỳ tím ẩm. | [cham]Giấy nào đổi màu?",
+  "vi",
+  "Thử tài quỳ tím! Ba lọ, ba mẩu giấy quỳ tím ẩm. Giấy nào đổi màu?"
+ ],
+ [
+  "sum",
+  "[cham]Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm COOH, nên có tính acid.",
+  "vi",
+  "Cả ba chất đều có hai nguyên tử carbon. Chỉ acetic acid có nhóm COOH, nên có tính acid."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "[cham]Giấm chua vì acetic acid có nhóm COOH.",
+  "vi",
+  "Giấm chua vì acetic acid có nhóm COOH."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What makes vinegar sour?"
+ ],
+ [
+  "e_fin",
+  "Vinegar is sour because acetic acid has a C O O H group.",
+  "en",
+  "Vinegar is sour because acetic acid has a COOH group."
+ ],
+ [
+  "w_ban",
+  "mau",
+  "en",
+  "Ripe bananas."
+ ],
+ [
+  "w_vin",
+  "mau",
+  "en",
+  "Table vinegar."
+ ],
+ [
+  "w_two",
+  "mau",
+  "en",
+  "Each one has two carbon atoms."
+ ],
+ [
+  "w_eth",
+  "mau",
+  "en",
+  "Ethylene gas."
+ ],
+ [
+  "w_alc",
+  "mau",
+  "en",
+  "Ethylic alcohol."
+ ],
+ [
+  "w_ac",
+  "mau",
+  "en",
+  "Acetic acid."
+ ],
+ [
+  "w_three",
+  "mau",
+  "en",
+  "Here are three molecules."
+ ],
+ [
+  "w_test",
+  "mau",
+  "en",
+  "The litmus test."
+ ],
+ [
+  "w_c",
+  "mau",
+  "en",
+  "Carbon."
+ ],
+ [
+  "w_h",
+  "mau",
+  "en",
+  "Hydrogen."
+ ],
+ [
+  "w_o",
+  "mau",
+  "en",
+  "Oxygen."
+ ],
+ [
+  "w_dbl",
+  "mau",
+  "en",
+  "A double bond."
+ ],
+ [
+  "w_oh",
+  "mau",
+  "en",
+  "The hydroxyl group."
+ ],
+ [
+  "w_cooh",
+  "mau",
+  "en",
+  "The carboxyl group."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "Water."
+ ],
+ [
+  "w_lit",
+  "mau",
+  "en",
+  "Litmus paper."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Đó là liên kết đôi."
+ ],
+ [
+  "y10",
+  "[ratcham]Ô hát là nhóm đặc trưng của ethylic alcohol.",
+  "vi",
+  "–OH là nhóm đặc trưng của ethylic alcohol."
+ ],
+ [
+  "y11",
+  "[cham]Liên kết kém bền trong liên kết đôi bị phá vỡ.",
+  "vi",
+  "Liên kết kém bền trong liên kết đôi bị phá vỡ."
+ ],
+ [
+  "y20",
+  "[ratcham]Nhóm xê ô ô hát. Một phân tử nước tách ra.",
+  "vi",
+  "Nhóm –COOH. Một phân tử nước tách ra."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Ba phân tử khác nhau ở phần tô vàng."
+ ],
+ [
+  "y40",
+  "[ratcham]Nhóm xê ô ô hát làm acetic acid có tính acid.",
+  "vi",
+  "Nhóm –COOH làm acetic acid có tính acid."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em đếm số thanh nối giữa hai quả cầu đen."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em đếm số quả cầu đỏ vừa thêm vào."
+ ],
+ [
+  "h11",
+  "[cham]Em đếm lại số thanh nối giữa hai carbon.",
+  "vi",
+  "Em đếm lại số thanh nối giữa hai carbon."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em đếm số quả cầu đỏ ở cuối phân tử."
+ ],
+ [
+  "h30",
+  "[cham]Ethylene không có quả cầu đỏ nào.",
+  "vi",
+  "Ethylene không có quả cầu đỏ nào."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em nhìn lọ nào có giấy màu đỏ."
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Liên kết đôi còn không?"
+ ],
+ [
+  "g0",
+  "[cham]Đây là ethylene. Hai nguyên tử carbon nối với nhau bằng liên kết đôi.",
+  "vi",
+  "Đây là ethylene. Hai nguyên tử carbon nối với nhau bằng liên kết đôi."
+ ],
+ [
+  "g1",
+  "[ratcham]Thêm nước. Phân tử nước cộng vào ethylene, tạo thành ethylic alcohol, có nhóm ô hát.",
+  "vi",
+  "Thêm nước. Phân tử nước cộng vào ethylene, tạo thành ethylic alcohol, có nhóm –OH."
+ ],
+ [
+  "g2",
+  "[ratcham]Thêm oxygen. Ethylic alcohol tác dụng với oxygen, nhờ men giấm, tạo thành acetic acid và nước.",
+  "vi",
+  "Thêm oxygen. Ethylic alcohol tác dụng với oxygen, nhờ men giấm, tạo thành acetic acid và nước."
+ ],
+ [
+  "g3",
+  "[cham]Ba phân tử đều có hai nguyên tử carbon, nhưng khác nhau ở nhóm nguyên tử.",
+  "vi",
+  "Ba phân tử đều có hai nguyên tử carbon, nhưng khác nhau ở nhóm nguyên tử."
+ ],
+ [
+  "g4",
+  "[cham]Thử quỳ tím. Chỉ giấy trong lọ acetic acid hoá đỏ.",
+  "vi",
+  "Thử quỳ tím. Chỉ giấy trong lọ acetic acid hoá đỏ."
+ ],
+ [
+  "gx",
+  "",
+  "vi",
+  "Vậy là cấu tạo phân tử khác nhau, nên tính chất của ba chất khác nhau."
+ ],
+ [
+  "dac",
+  "",
+  "vi",
+  "Đây là mô hình đặc. Các nguyên tử nằm sát nhau."
+ ],
+ [
+  "rong",
+  "",
+  "vi",
+  "Đây là mô hình rỗng. Em nhìn rõ các liên kết."
+ ],
+ [
+  "nv0",
+  "[cham]Tìm liên kết đôi trong ethylene.",
+  "vi",
+  "Tìm liên kết đôi trong ethylene."
+ ],
+ [
+  "nv1",
+  "[cham]Kéo tới lúc có acetic acid.",
+  "vi",
+  "Kéo tới lúc có acetic acid."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc giấy quỳ tím đổi màu."
+ ]
+]

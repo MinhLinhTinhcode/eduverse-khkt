@@ -1,0 +1,317 @@
+{
+ "i1": {
+  "doc": "[thuong]Hạt gạo chứa rất nhiều tinh bột.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "hạt gạo chứa rất nhiều tinh bột",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "[thuong]Chiếc nón lá thì nhiều xen lu lốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chiếc nón lá thì nhiều sen lu lốt",
+  "khop": 1.0,
+  "nhip": 6.7,
+  "can_nguoi_nghe": true
+ },
+ "i3": {
+  "doc": "[nhanh]Khác nhau xa thế, | [cham]mà đều được xây từ glu cốt!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khác nhau xa thế / mà đều được xây từ lu cốt",
+  "khop": 0.97,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ },
+ "pred": {
+  "doc": "[nhanh]Cơm thì ta tiêu hoá được, giấy thì không! | [thuong]Mà cả hai đều xây từ glu cốt. | [cham]Vì sao?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cơm thì ta tiêu hóa được giấy thì không / mà cả hai đều xây từ lu cốt / vì sao",
+  "khop": 0.98,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "o1": {
+  "doc": "[nhanh]Các glu cốt nối thành mạch, từng phân tử nước tách ra! | [cham]Để ý nhé: chỗ nối ở hai mạch không giống nhau.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các lưu cốt nối thành mạch từng phân tử nước tách ra / để ý nhé chỗ nối ở hai mạch không giống nhau",
+  "khop": 0.98,
+  "nhip": 4.6,
+  "can_nguoi_nghe": true
+ },
+ "o2": {
+  "doc": "[thuong]Từ đây, hai mạch rẽ hai hướng. | Mạch nào xoắn, mạch nào thẳng?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "từ đầy hai mạch rẽ hai hướng / mạch nào xoắn mạch nào thẳng",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "o3": {
+  "doc": "[ratcham]Nhỏ vài giọt ai ô đin! | Hàng nào sẽ đổi màu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhỏ vài giọt ion / hàng nào sẽ đổi màu",
+  "khop": 0.89,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "o4": {
+  "doc": "[thuong]en zim trong cơ thể người vào cuộc. | [cham]Nó xử lí được chất nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "enzim trong cơ thể người vào cuộc / nó xử lý được chất nào",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "sum": {
+  "doc": "[cham]Tinh bột bị thuỷ phân thành glu cốt nhờ en zim trong cơ thể người. Cơ thể người không có en zim thuỷ phân xen lu lốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tinh bột bị thủy phân thành glu cốt nhờ enzim trong cơ thể người cơ thể người không có enzim thủy phân xen lu lốt",
+  "khop": 1.0,
+  "nhip": 3.6,
+  "can_nguoi_nghe": true
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "[cham]Tinh bột và xen lu lốt đều tạo từ glu cốt. Cơ thể người có en zim thuỷ phân tinh bột, nhưng không có en zim thuỷ phân xen lu lốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tinh bột và sen lu lốt đều tạo từ glu cốt cơ thể người có enzim thủy phân tinh bột nhưng không có enzim thủy phân xen lu lốt",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": true
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 4.6,
+  "can_nguoi_nghe": false
+ },
+ "y10": {
+  "doc": "Mỗi chỗ nối tách ra một phân tử nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mỗi chỗ nối tách ra một phân tử nước",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "y20": {
+  "doc": "Mạch tinh bột xoắn như lò xo.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mạch tinh bột xoắn như lò xo",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "y21": {
+  "doc": "Các mạch thẳng nằm sát nhau nên rất bền.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các mạch thẳng nằm sát nhau nên rất bền",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "[cham]Cơ thể người chỉ có en zim thuỷ phân tinh bột.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cơ thể người chỉ có enzim thủy phân tinh bột",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "h00": {
+  "doc": "Em nhớ lại: các đơn vị ở hai hàng tên là gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhớ lại các đơn vị ở hai hàng tên là gì",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "[cham]Em dò từ glu cốt đầu đến glu cốt cuối.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em dò từ gu cốt đầu đến gu cốt cuối",
+  "khop": 0.96,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "h20": {
+  "doc": "Em nhìn hàng nào giống lò xo.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn hàng nào giống lo sợ",
+  "khop": 1.0,
+  "nhip": 7.8,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "[cham]Em xoay mô hình để nhìn các mạch xen lu lốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em xoay mô hình để nhìn các mạch sen lu lốt",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": true
+ },
+ "h30": {
+  "doc": "Em nhìn màu của từng hàng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn màu của từng hàng",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "q21": {
+  "doc": "[cham]Câu tiếp theo. xen lu lốt xếp thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo xem lu lốt xếp thế nào",
+  "khop": 0.96,
+  "nhip": 5.8,
+  "can_nguoi_nghe": true
+ },
+ "g0": {
+  "doc": "[cham]Tinh bột và xen lu lốt đều được tạo nên từ các đơn vị glu cốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tinh bột và sen lu lốt đều được tạo nên từ các đơn vị glot",
+  "khop": 0.98,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "g1": {
+  "doc": "[cham]Các glu cốt nối với nhau thành mạch dài.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các lưu cốt nối với nhau thành mạch dài",
+  "khop": 0.97,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "g2": {
+  "doc": "[cham]Mạch tinh bột xoắn lại. Mạch xen lu lốt thẳng, xếp thành bó.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mạch tinh bột xoắn lại mạch sen lưu lốt thẳng xếp thành bót",
+  "khop": 0.98,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "g3": {
+  "doc": "[cham]Nhỏ ai ô đin. Chỉ tinh bột chuyển sang màu xanh tím.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhỏ iodine chỉ tinh bột chuyển sang màu xanh tím",
+  "khop": 0.97,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "g4": {
+  "doc": "[cham]Thêm en zim vào. Trong cơ thể người, en zim chỉ thuỷ phân tinh bột thành glu cốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "thêm enzim vào trong cơ thể người enzim chỉ thủy phân tinh bột thành lu cốt",
+  "khop": 0.99,
+  "nhip": 4.2,
+  "can_nguoi_nghe": true
+ },
+ "gx": {
+  "doc": "[cham]Cùng tạo nên từ glu cốt, nhưng mạch khác nhau nên tính chất khác nhau.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cùng tạo nên từ lu cốt nhưng mạch khác nhau nên tính chất khác nhau",
+  "khop": 0.99,
+  "nhip": 4.5,
+  "can_nguoi_nghe": true
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc mạch xoắn lại, rồi chạm vào tinh bột.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc mạch xoắn lại rồi chạm vào tinh bột",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc tinh bột chuyển màu xanh tím.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc tinh bột chuyển màu xanh tím",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "[cham]Tìm en zim trong cơ thể người.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm enzim trong cơ thể người",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "o0": {
+  "doc": "[thuong]Đây là các đơn vị glu cốt. | Em nhìn kĩ hai hàng, và nhớ hình dạng của chúng nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là các đơn vị lu cốt / em nhìn kỹ hai hàng và nhớ hình dạng của chúng nhá",
+  "khop": 0.97,
+  "nhip": 6.0,
+  "can_nguoi_nghe": true
+ },
+ "y00": {
+  "doc": "[cham]Đều xây từ glu cốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đều xây từ gu cốt",
+  "khop": 0.96,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "y30": {
+  "doc": "[cham]ai ô đin chui vào lòng xoắn của tinh bột.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "i ô đin chui vào lòng xoắn của tinh bột",
+  "khop": 0.98,
+  "nhip": 5.4,
+  "can_nguoi_nghe": true
+ },
+ "h40": {
+  "doc": "[cham]Em nhìn hàng nào có glu cốt rời ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn hàng nào có lu cốt rời ra",
+  "khop": 0.98,
+  "nhip": 5.6,
+  "can_nguoi_nghe": true
+ }
+}

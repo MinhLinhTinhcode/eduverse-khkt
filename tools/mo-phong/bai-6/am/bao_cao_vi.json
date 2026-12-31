@@ -1,0 +1,380 @@
+{
+ "i1": {
+  "doc": "Em gọi video cho một người ở tận nước ngoài. Hình và tiếng đến gần như ngay lập tức!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em gọi video cho một người ở tận nước ngoài hình và tính đến gần như ngay lập tức",
+  "khop": 0.98,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "Phần lớn chúng đi trong những sợi cáp nằm dưới đáy biển.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phần lớn chúng đi trong những sợi cáp nằm dưới đáy biển",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "Bên trong cáp là các sợi thuỷ tinh mảnh như sợi tóc, và ánh sáng chạy trong đó. Vì sao ánh sáng không lọt ra ngoài nhỉ?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bên trong cáp là các sợi thủy tinh như sợi tóc và ánh sáng chạy trong đó vì sao ánh sáng không lọt ra ngoài nhỉ",
+  "khop": 0.98,
+  "nhip": 4.3,
+  "can_nguoi_nghe": false
+ },
+ "pred": {
+  "doc": "Ánh sáng chạy trong sợi thuỷ tinh dài hàng nghìn ki lô mét. Theo em, vì sao nó không lọt ra ngoài?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng chạy trong sợi thủy tinh dài hàng nghìn ki lô mét theo em vì sao nó không lọt ra ngoài",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "o0": {
+  "doc": "Đây là một đoạn cáp quang, được bóc dần từng lớp. Em nhìn vào trong cùng xem có gì nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là một đoạn cá quang được bóc dần từng lớp em nhìn vào trong cùng xem có gì nhá",
+  "khop": 0.98,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "Mình chui vào một sợi quang! Tia sáng chạm vào mặt ngăn giữa lõi và vỏ. Em nhìn xem nó đi đâu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mình chui vào một sợi quang tia sáng chạm vào mặt ngăn giữa lõi và vỏ em nhìn xem nó đi đâu",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "o2": {
+  "doc": "Bây giờ, tăng dần góc tới. Em nhìn tia màu cam: nó nằm sát dần xuống rồi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "bây giờ tăng dần góc tới em nhìn tia màu cam nó nằm sát dần xuống rồi",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "o3": {
+  "doc": "Tăng góc tới thêm một chút nữa. Ồ! Em nhìn xem, tia màu cam đâu rồi?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tăng góc tới thêm một chút nữa ồ em nhìn xem tia màu cam đâu rồi",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "Lùi ra xa để nhìn cả sợi quang. Sợi bị uốn cong, em nhìn xem ánh sáng có đi tới nơi không.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lùi ra xa để nhìn cả sợi quang sợi bị uốn cong em nhìn xem ánh sáng có đi tới nơi không",
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
+ },
+ "sum": {
+  "doc": "Ánh sáng đi từ lõi có chiết suất lớn ra vỏ có chiết suất nhỏ hơn. Khi góc tới lớn hơn hoặc bằng góc tới hạn, toàn bộ tia sáng bị phản xạ. Đó là phản xạ toàn phần.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng đi từ lõi có chiết xuất ra vỏ có chiết xuất nhỏ hơn khi góc tới lớn hơn hoặc bằng góc tới hạn toàn bộ tia sáng bị phản xạ đó là phản xạ toàn phần",
+  "khop": 0.97,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "Ánh sáng đi vào sợi quang, chạm vào thành lõi với góc tới lớn. Toàn bộ ánh sáng bị phản xạ, nên nó ở lại bên trong.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng đi vào sợi quang chạm vào thành lõi với góc tới lớn toàn bộ ánh sáng bị phản xạ nên nó ở lại bên trong",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "nv0": {
+  "doc": "Kéo tới đúng góc tới hạn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới đúng góc tới hạn",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Làm cho tia khúc xạ biến mất.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "làm cho tia khúc xạ biến mất",
+  "khop": 1.0,
+  "nhip": 6.7,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "Chạm vào lõi của sợi quang.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chạm vào lõi của sợi quang",
+  "khop": 1.0,
+  "nhip": 5.9,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "Cáp quang là một bó nhiều sợi quang. Các lớp bọc bên ngoài giữ cho sợi quang không bị gãy và không bị ướt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cáp quang là một bó nhiều sợi quang các lớp bọc bên ngoài giữ cho sợi quang không bị gãy và không bị ướt",
+  "khop": 1.0,
+  "nhip": 4.0,
+  "can_nguoi_nghe": false
+ },
+ "g1": {
+  "doc": "Sợi quang có lõi ở giữa, vỏ ở ngoài. Khi góc tới còn nhỏ, một phần ánh sáng bị khúc xạ ra vỏ, tia khúc xạ lệch ra xa pháp tuyến.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "sợi quang có lõi ở giữa vỏ ở ngoài khi góc tới còn nhỏ một phần ánh sáng bị khúc xạ ra vỏ tia khúc xạch ra xa pháp tuyến",
+  "khop": 0.99,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g2": {
+  "doc": "Tăng góc tới, góc khúc xạ cũng tăng. Khi góc khúc xạ bằng chín mươi độ, góc tới lúc đó gọi là góc tới hạn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tăng góc tới góc khúc xạ cũng tăng khi góc khúc xạ bằng chín mươi độ góc tới lúc đó gọi là góc tới hạn",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g3": {
+  "doc": "Góc tới lớn hơn góc tới hạn thì không còn tia khúc xạ. Toàn bộ ánh sáng bị phản xạ trở lại. Đó là phản xạ toàn phần.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "góc tới lớn hơn góc tới hạn thì không còn tia khúc xạ toàn bộ ánh sáng bị phản xạ trở lại đó là phản xạ toàn phần",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "Phản xạ toàn phần lặp lại rất nhiều lần, nên ánh sáng đi theo sợi quang tới tận đầu bên kia, kể cả khi sợi bị uốn cong.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phản xạ toàn phần lặp lại rất nhiều lần nên ánh sáng đi theo sợi quang tới tận đầu bên kia kể cả khi sợi bị uốn cong",
+  "khop": 1.0,
+  "nhip": 4.2,
+  "can_nguoi_nghe": false
+ },
+ "g5": {
+  "doc": "Nhờ vậy, sợi quang truyền được dữ liệu đi rất xa. Trong y học, sợi quang giúp bác sĩ nhìn vào bên trong cơ thể.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhờ vậy sợi quang truyền được dữ liệu đi rất xa trong y học sợi quang giúp bác sĩ nhìn vào bên trong cơ thể",
+  "khop": 1.0,
+  "nhip": 3.5,
+  "can_nguoi_nghe": false
+ },
+ "lk": {
+  "doc": "Tia nước cũng giữ được ánh sáng! Nước có chiết suất lớn hơn không khí, nên ánh sáng bị phản xạ toàn phần và uốn theo dòng nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tia nước cũng giữ được ánh sáng nước có chiết xuất lớn hơn không khí nên ánh sáng bị phản xạ toàn phần và uống theo dòng nước",
+  "khop": 0.99,
+  "nhip": 3.3,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "Mỗi sợi là một dây thuỷ tinh trong suốt, rất mảnh.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mỗi sợi là một dây thủy tinh trong suốt rất mạnh",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "y10": {
+  "doc": "Tia ra vỏ là tia khúc xạ, màu cam.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tia ra vỏ là tia khúc xạ màu cam",
+  "khop": 1.0,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
+ },
+ "y11": {
+  "doc": "Chiết suất vỏ nhỏ hơn lõi, nên góc khúc xạ lớn hơn góc tới.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chiết xuất vỏ nhỏ hơn lõi nên góc khúc xạ lớn hơn góc tới",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "y20": {
+  "doc": "Góc tới lúc này là góc tới hạn, khoảng sáu mươi chín độ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "góc tới lúc này là góc giới hạn khoảng sáu mươi chín độ",
+  "khop": 0.98,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ },
+ "y30": {
+  "doc": "Góc tới lớn hơn góc tới hạn thì chỉ còn tia phản xạ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "góc tới lớn hơn góc tới hạn thì chỉ còn tia phản xạ",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "y31": {
+  "doc": "Toàn bộ ánh sáng bị phản xạ trở lại lõi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "toàn bộ ánh sáng bị phản xạ trở lại lõi",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Ánh sáng phản xạ toàn phần rất nhiều lần trong sợi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "ánh sáng phản xạ toàn phần rất nhiều lần trong sợi",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "y41": {
+  "doc": "Có hai điều kiện. Chiết suất của lõi lớn hơn chiết suất của vỏ, và góc tới lớn hơn hoặc bằng góc tới hạn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "có hai điều kiện chiết xuất của lõi lớn hơn chiết xuất của vỏ và góc tới lớn hơn hoặc bằng góc tới hạn",
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em đếm các sợi mảnh có đầu phát sáng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đếm các sợi mảnh có đầu phát sáng",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em nhìn tia màu cam ở phía trên đường ngăn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn tia màu cam ở phía trên đường ngăn",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em so tia màu cam với đường nét đứt đi thẳng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so tia màu cam với đường nét đứt đi thẳng",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em nhìn tia màu cam: nó nằm sát mặt ngăn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn tia màu cam nó nằm sát mặt ngăn",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Em tìm tia màu cam ở phía trên đường ngăn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em tìm tia màu cam ở phía trên đường ngăn",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "h31": {
+  "doc": "Em so độ sáng của hai tia màu xanh.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so độ sáng của hai tia màu xanh",
+  "khop": 1.0,
+  "nhip": 6.8,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em dò theo tia sáng tới đầu bên phải.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em dò theo tia sáng tới đầu bên phải",
+  "khop": 1.0,
+  "nhip": 5.8,
+  "can_nguoi_nghe": false
+ },
+ "h41": {
+  "doc": "Em so hai số ghi trên nhãn Lõi và Vỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em xóa hai số ghi trên nhãn lõi và vỏ",
+  "khop": 0.98,
+  "nhip": 6.9,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Tia khúc xạ lệch về phía nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo tia khúc xạch về phía nào",
+  "khop": 0.97,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "q31": {
+  "doc": "Câu tiếp theo. Tia phản xạ thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo tia phản xạ thế nào",
+  "khop": 1.0,
+  "nhip": 4.5,
+  "can_nguoi_nghe": false
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Chiết suất của lõi so với vỏ thế nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo chiết xuất của lõi so với vỏ thế nào",
+  "khop": 1.0,
+  "nhip": 5.8,
+  "can_nguoi_nghe": false
+ }
+}

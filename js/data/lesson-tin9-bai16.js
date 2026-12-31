@@ -1,8 +1,9 @@
 /* ==========================================================================
    TIN HỌC 9 — CHỦ ĐỀ 5. GIẢI QUYẾT VẤN ĐỀ VỚI SỰ TRỢ GIÚP CỦA MÁY TÍNH
-     'tin9-bai16'  Bài 16. Thực hành: Lập chương trình máy tính (tr. 64–67)
-   NỘI DUNG NGUYÊN BẢN do nhóm dự án soạn. Mã minh hoạ viết bằng Python vì cú pháp ngắn,
-   dễ đọc; GV nên chuyển sang ngôn ngữ lập trình mà sách và nhà trường sử dụng.
+     'tin9-bai16'  Bài 16. Thực hành: Lập chương trình máy tính (SGK trang 83–86)
+   Đối chiếu SGK Kết nối tri thức ngày 23/12/2026, bản 2.4: theo đúng mục tiêu, trình tự và thuật ngữ của sách.
+   Ví dụ, số liệu, hình vẽ do dự án tự soạn, KHÔNG chép SGK. Chờ giáo viên Tin học duyệt.
+   number trong pages chỉ là số thứ tự của app, không phải số trang SGK (xem js/data/sgk-links.js).
    ========================================================================== */
 (function () {
   'use strict';
@@ -16,10 +17,10 @@
   Object.assign(D.glossary, {
     program: g('program', '/ˈprəʊ.ɡræm/', 'n', 'chương trình máy tính',
       'Dãy lệnh viết bằng ngôn ngữ lập trình để máy tính thực hiện một công việc.',
-      'The program asks for the number of kWh.', 'Chương trình hỏi số kWh điện.'),
+      'The program asks for the number of pages.', 'Chương trình hỏi số trang.'),
     'programming-language': g('programming language', '/ˈprəʊ.ɡræm.ɪŋ ˈlæŋ.ɡwɪdʒ/', 'n', 'ngôn ngữ lập trình',
       'Ngôn ngữ có quy tắc riêng dùng để viết chương trình.',
-      'Python is a popular programming language.', 'Python là một ngôn ngữ lập trình phổ biến.'),
+      'Scratch is a block-based programming language.', 'Scratch là ngôn ngữ lập trình dùng khối lệnh.'),
     'source-code': g('source code', '/sɔːs kəʊd/', 'n', 'mã nguồn',
       'Văn bản các câu lệnh do người lập trình viết, trước khi máy tính chạy.',
       'Save the source code in a file with the .py ending.', 'Lưu mã nguồn vào tệp có đuôi .py.'),
@@ -34,7 +35,7 @@
       'Run the program and type 120.', 'Chạy chương trình và gõ 120.'),
     integer: g('integer', '/ˈɪn.tɪ.dʒər/', 'n', 'số nguyên',
       'Số không có phần thập phân, như −3, 0, 25.',
-      'Convert the text into an integer with int().', 'Đổi chuỗi thành số nguyên bằng int().'),
+      'The number of pages must be an integer.', 'Số trang phải là số nguyên.'),
     string: g('string', '/strɪŋ/', 'n', 'chuỗi kí tự',
       'Dãy kí tự đặt trong dấu nháy, như "Xin chào".',
       'The string "Hello" has five characters.', 'Chuỗi "Hello" có năm kí tự.'),
@@ -53,99 +54,119 @@
     gradeId: 9, number: '16', book: 'Tin học 9',
     title: { vi: 'Thực hành: Lập chương trình máy tính', en: 'Practice: Writing a computer program' },
     topic: { number: '5', vi: 'Giải quyết vấn đề với sự trợ giúp của máy tính', en: 'Solving problems with the help of computers' },
-    spreadLabels: ['Từ thuật toán đến chương trình', 'Rẽ nhánh, lặp; gỡ lỗi; tự kiểm tra'],
+    spreadLabels: ['Nhiệm vụ 1: chương trình tính tiền in', 'Nhiệm vụ 2: chương trình quỹ lớp'],
     pages: [
       { number: 64, blocks: [
         { t: 'banner' },
         { t: 'goals', lead: { vi: 'Sau bài học này em sẽ:', en: 'After this lesson you will:' }, items: [
-          { vi: 'Viết, chạy và sửa được chương trình đơn giản có nhập dữ liệu, rẽ nhánh và lặp.', en: 'Write, {run|run} and fix a simple {program|program} with input, branches and loops.' },
-          { vi: 'Biết đọc thông báo lỗi và gỡ lỗi bằng dữ liệu thử.', en: 'Know how to read an {error message|error-message} and {debug|debug} with test data.' }
+          { vi: 'Dùng được cấu trúc tuần tự, rẽ nhánh và lặp khi mô tả thuật toán.', en: 'Use sequence, branches and loops to describe an algorithm.' },
+          { vi: 'Giải thích được chương trình là thuật toán viết bằng ngôn ngữ mà máy tính hiểu và chạy được.', en: 'Explain that a {program|program} is an algorithm in a language the computer can {run|run}.' }
         ] },
-        P('Ở Bài 15, em đã viết thuật toán bằng mã giả. Bây giờ em chuyển thuật toán đó thành chương trình để máy tính tự chạy. Bài này dùng ngôn ngữ Python làm ví dụ vì cú pháp ngắn gọn; nếu lớp em dùng ngôn ngữ khác, em vẫn áp dụng cùng các ý tưởng.',
-          'In Lesson 15 you wrote algorithms in pseudocode. Now you turn an algorithm into a program that the computer runs by itself. This lesson uses Python as the example because its {syntax|syntax} is short; if your class uses another language, the same ideas still apply.', { badge: 'fire' }),
-        { t: 'h2', n: '1', vi: 'Từ thuật toán đến chương trình', en: 'From algorithm to program' },
-        { t: 'activity', no: 1, title: { vi: 'Bài toán tính tiền điện', en: 'The electricity bill problem' },
-          vi: 'Một hộ gia đình trả 1 800 đồng cho mỗi kWh trong 50 kWh đầu và 2 000 đồng cho mỗi kWh từ kWh thứ 51 trở đi. Hãy nêu đầu vào, đầu ra và cho biết thuật toán cần cấu trúc điều khiển nào.',
-          en: 'A household pays 1 800 dong per kWh for the first 50 kWh and 2 000 dong per kWh from the 51st kWh on. State the input and output and say which control structure the algorithm needs.', items: [], style: 'plain' },
-        P('Đầu vào là số kWh đã dùng k. Đầu ra là số tiền phải trả. Vì cách tính khác nhau tuỳ k ≤ 50 hay k > 50 nên cần cấu trúc rẽ nhánh (Hình 16.1).',
-          'The input is the kWh used, k. The output is the amount to pay. Since the calculation differs depending on whether k ≤ 50 or k > 50, a branch is needed (Figure 16.1).'),
-        { t: 'fig', art: 'flow16a', no: '16.1', vi: 'Sơ đồ khối tính tiền điện theo hai mức giá', en: 'Flowchart of the electricity bill with two price levels', wide: true }
+        P('Bài này dùng **Scratch**, giống SGK. Em mở Scratch trên máy, nhìn sơ đồ ở Bài 15 rồi ghép khối lệnh theo từng nhiệm vụ.',
+          'This lesson uses **Scratch**, like your textbook. Open Scratch, look at the flowchart in Lesson 15 and join the blocks for each task.', { badge: 'fire' }),
+        { t: 'h2', n: '1', vi: 'Nhiệm vụ 1. Tính tiền in tài liệu', en: 'Task 1. The printing price' },
+        P('**Yêu cầu.** Nhập số trang (từ 1 đến 200), cho biết số tiền. 50 trang đầu giá 500 đồng một trang, từ trang thứ 51 giá 400 đồng một trang.',
+          '**Task.** Input the number of pages (1 to 200) and show the price. The first 50 pages cost 500 dong each; from page 51 on, 400 dong each.'),
+        { t: 'steps', items: [
+          { label: { vi: 'Bước 1', en: 'Step 1' }, vi: 'Tạo hai biến: so_trang (đầu vào) và so_tien (đầu ra).', en: 'Make two variables: so_trang (input) and so_tien (output).' },
+          { label: { vi: 'Bước 2', en: 'Step 2' }, vi: 'Tìm khối lệnh ứng với từng hình trong sơ đồ khối Hình 15.2.', en: 'Find the block for each shape in the flowchart, Figure 15.2.' },
+          { label: { vi: 'Bước 3', en: 'Step 3' }, vi: 'Ghép các khối đúng thứ tự như Chương trình 16.1.', en: 'Join the blocks in order, as in Program 16.1.' }
+        ] },
+        { t: 'h3', vi: 'Hai kiểu lặp', en: 'Two kinds of loop' },
+        P('Sơ đồ Hình 15.2 nhập số trang rồi mới kiểm tra: đó là lặp với điều kiện **sau**. Khối “lặp lại cho đến khi” của Scratch kiểm tra ngay từ đầu: đó là lặp với điều kiện **trước**. Vì vậy ta hỏi một lần ở ngoài vòng lặp, rồi hỏi lại ở bên trong nếu số trang chưa hợp lệ.',
+          'Figure 15.2 inputs the pages first and then checks: the condition comes **after**. The Scratch block “repeat until” checks first: the condition comes **before**. So we ask once outside the loop, and ask again inside it if the number is not valid.')
       ] },
 
       { number: 65, blocks: [
-        { t: 'h3', vi: 'Chương trình Python tính tiền điện', en: 'The Python program for the bill' },
-        { t: 'code', lang: 'Python', text: '# Tính tiền điện hai mức giá\nk = int(input("Nhập số kWh: "))\nif k <= 50:\n    tien = k * 1800\nelse:\n    tien = 50 * 1800 + (k - 50) * 2000\nprint("Số tiền phải trả:", tien, "đồng")', cap: { vi: 'Chương trình 16.1: tính tiền điện', en: 'Program 16.1: computing the electricity bill' } },
+        { t: 'scratch', rows: [
+          ['su-kien', 0, 'khi bấm vào cờ xanh', 'when green flag clicked'],
+          ['cam-bien', 0, 'hỏi [Em in bao nhiêu trang?] và đợi', 'ask [How many pages?] and wait'],
+          ['dieu-khien', 0, 'lặp lại cho đến khi <không phải <<trả lời < 1> hoặc <trả lời > 200>>>', 'repeat until <not <<answer < 1> or <answer > 200>>>'],
+          ['cam-bien', 1, 'hỏi [Nhập lại, từ 1 đến 200] và đợi', 'ask [Type again, 1 to 200] and wait'],
+          ['bien', 0, 'đặt so_trang thành (trả lời)', 'set so_trang to (answer)'],
+          ['dieu-khien', 0, 'nếu <so_trang > 50> thì', 'if <so_trang > 50> then'],
+          ['bien', 1, 'đặt so_tien thành (50 * 500 + (so_trang - 50) * 400)', 'set so_tien to (50 * 500 + (so_trang - 50) * 400)'],
+          ['dieu-khien', 0, 'nếu không thì', 'else'],
+          ['bien', 1, 'đặt so_tien thành (so_trang * 500)', 'set so_tien to (so_trang * 500)'],
+          ['hien-thi', 0, 'nói (kết hợp [Số tiền: ] và so_tien) trong 5 giây', 'say (join [Price: ] and so_tien) for 5 seconds']
+        ], cap: { vi: 'Chương trình 16.1. Tính tiền in', en: 'Program 16.1. The printing price' } },
+        { t: 'h3', vi: 'Gỡ lỗi bằng dữ liệu kiểm thử', en: 'Debugging with test data' },
+        P('Chạy chương trình với từng dòng trong Bảng 16.1 rồi so với kết quả mong đợi. Khác nhau nghĩa là chương trình có lỗi, cần tìm và sửa.',
+          'Run the program with each row of Table 16.1 and compare. If the result is different, there is a mistake to find and fix ({debug|debug}).'),
         { t: 'table', head: true, rows: [
-          [{ vi: 'Dòng lệnh', en: 'Line' }, { vi: 'Ý nghĩa', en: 'Meaning' }],
-          ['k = int(input("..."))', { vi: 'Hiện lời nhắc, nhận dữ liệu gõ vào (là chuỗi), đổi thành số nguyên bằng int() và lưu vào biến k.', en: 'Shows the prompt, receives the typed text (a {string|string}), converts it to an {integer|integer} with int() and stores it in variable k.' }],
-          ['if k <= 50:', { vi: 'Kiểm tra điều kiện; dấu hai chấm báo bắt đầu khối lệnh.', en: 'Tests the condition; the colon starts the block.' }],
-          ['    tien = k * 1800', { vi: 'Các dòng thụt vào là lệnh thuộc khối if; * là phép nhân.', en: 'Lines {indented|indentation} belong to the if block; * is multiplication.' }],
-          ['else:', { vi: 'Khối lệnh chạy khi điều kiện sai.', en: 'The block that runs when the condition is false.' }],
-          ['print(...)', { vi: 'Đưa kết quả ra màn hình.', en: 'Shows the result on screen.' }]
+          [{ vi: 'so_trang', en: 'so_trang' }, { vi: 'Kết quả mong đợi', en: 'Expected result' }, { vi: 'Thử điều gì?', en: 'What does it test?' }],
+          ['30', '15000', { vi: 'Dưới 50 trang', en: 'Below 50 pages' }],
+          ['50', '25000', { vi: 'Vừa đủ 50 trang', en: 'Exactly 50 pages' }],
+          ['51', '25400', { vi: 'Vừa vượt 50 trang', en: 'Just over 50 pages' }],
+          ['200', '85000', { vi: 'Số trang lớn nhất', en: 'The largest number' }],
+          ['0', { vi: 'Hỏi lại', en: 'Asks again' }, { vi: 'Số trang quá nhỏ', en: 'Too few pages' }],
+          ['250', { vi: 'Hỏi lại', en: 'Asks again' }, { vi: 'Số trang quá lớn', en: 'Too many pages' }]
         ] },
-        { t: 'ex', kind: 'example', no: 1, body: [
-          P('Chạy Chương trình 16.1 với k = 40 và k = 120. Kết quả mong đợi là gì?', 'Run Program 16.1 with k = 40 and k = 120. What results do you expect?')
-        ], solution: [
-          P('Với k = 40: 40 × 1 800 = 72 000 đồng. Với k = 120: 50 × 1 800 + 70 × 2 000 = 90 000 + 140 000 = 230 000 đồng. Hai giá trị này là hai ca kiểm thử; nên thử thêm k = 50 (đúng ranh giới): 50 × 1 800 = 90 000 đồng.', 'With k = 40: 40 × 1 800 = 72 000 dong. With k = 120: 50 × 1 800 + 70 × 2 000 = 90 000 + 140 000 = 230 000 dong. These two are {test cases|test-case}; also try k = 50 (exactly on the boundary): 50 × 1 800 = 90 000 dong.')
-        ] },
-        { t: 'tip', items: [
-          { vi: 'Python phân biệt chữ hoa, chữ thường và dùng thụt lề (thường 4 dấu cách) để nhóm lệnh. Dòng bắt đầu bằng # là chú thích, máy bỏ qua.', en: 'Python is case-sensitive and uses indentation (usually 4 spaces) to group lines. A line starting with # is a {comment|comment}, ignored by the computer.' }
-        ] }
+        P('Bảng 16.1. Dữ liệu kiểm thử bài toán tính tiền in (đơn vị: đồng)', 'Table 16.1. Test data for the printing price (in dong)')
       ] },
 
       { number: 66, blocks: [
-        { t: 'h2', n: '2', vi: 'Cấu trúc lặp và gỡ lỗi', en: 'Loops and debugging' },
-        { t: 'code', lang: 'Python', text: '# Tính tổng 1 + 2 + ... + n\nn = int(input("Nhập n: "))\nS = 0\nfor i in range(1, n + 1):\n    S = S + i\nprint("Tổng là", S)', cap: { vi: 'Chương trình 16.2: tính tổng bằng vòng lặp for', en: 'Program 16.2: a sum with a for loop' } },
-        P('Lệnh range(1, n + 1) tạo các giá trị i = 1, 2, …, n (không gồm n + 1). Mỗi lần lặp, biến S được cộng thêm i. Với n = 4, chương trình in ra 10.', 'The command range(1, n + 1) produces i = 1, 2, …, n (not including n + 1). Each pass adds i to S. With n = 4 the program prints 10.'),
-        { t: 'h3', vi: 'Các lỗi thường gặp', en: 'Common mistakes' },
+        { t: 'h2', n: '2', vi: 'Nhiệm vụ 2. Quỹ lớp', en: 'Task 2. The class fund' },
+        P('**Yêu cầu.** Nhập lần lượt số tiền góp (nghìn đồng), nhập 0 để dừng. Cho biết tổng số tiền; nếu chưa có ai góp thì báo cho biết.',
+          '**Task.** Type the money given each time (in thousand dong), and 0 to stop. Show the total; if nobody gave money, say so.'),
+        P('Cần ba biến: x (đầu vào), tong và dem (đầu ra).', 'We need three variables: x (input), tong and dem (output).'),
+        { t: 'scratch', rows: [
+          ['su-kien', 0, 'khi bấm vào cờ xanh', 'when green flag clicked'],
+          ['bien', 0, 'đặt tong thành (0)', 'set tong to (0)'],
+          ['bien', 0, 'đặt dem thành (0)', 'set dem to (0)'],
+          ['cam-bien', 0, 'hỏi [Số tiền góp? Nhập 0 để dừng] và đợi', 'ask [How much? Type 0 to stop] and wait'],
+          ['bien', 0, 'đặt x thành (trả lời)', 'set x to (answer)'],
+          ['dieu-khien', 0, 'lặp lại cho đến khi <x = 0>', 'repeat until <x = 0>'],
+          ['bien', 1, 'đặt tong thành (tong + x)', 'set tong to (tong + x)'],
+          ['bien', 1, 'đặt dem thành (dem + 1)', 'set dem to (dem + 1)'],
+          ['cam-bien', 1, 'hỏi [Số tiền tiếp theo? Nhập 0 để dừng] và đợi', 'ask [Next amount? Type 0 to stop] and wait'],
+          ['bien', 1, 'đặt x thành (trả lời)', 'set x to (answer)'],
+          ['dieu-khien', 0, 'nếu <dem = 0> thì', 'if <dem = 0> then'],
+          ['hien-thi', 1, 'nói [Chưa có ai góp] trong 5 giây', 'say [No money yet] for 5 seconds'],
+          ['dieu-khien', 0, 'nếu không thì', 'else'],
+          ['hien-thi', 1, 'nói (kết hợp [Tổng quỹ: ] và tong) trong 5 giây', 'say (join [Total: ] and tong) for 5 seconds']
+        ], cap: { vi: 'Chương trình 16.2. Quỹ lớp', en: 'Program 16.2. The class fund' } },
         { t: 'table', head: true, rows: [
-          [{ vi: 'Lỗi', en: 'Mistake' }, { vi: 'Biểu hiện', en: 'Symptom' }, { vi: 'Cách sửa', en: 'Fix' }],
-          [{ vi: 'Thiếu dấu hai chấm sau if, else, for', en: 'Missing colon after if, else, for' }, { vi: 'Thông báo lỗi cú pháp ở dòng đó.', en: 'A syntax error is reported on that line.' }, { vi: 'Thêm dấu hai chấm.', en: 'Add the colon.' }],
-          [{ vi: 'Thụt lề sai', en: 'Wrong indentation' }, { vi: 'Lỗi thụt lề, hoặc chạy sai khối.', en: 'An indentation error or the wrong block runs.' }, { vi: 'Căn các dòng cùng khối bằng số dấu cách bằng nhau.', en: 'Align the lines of a block with the same number of spaces.' }],
-          [{ vi: 'Quên int() khi nhập số', en: 'Forgetting int() when reading a number' }, { vi: 'Lỗi khi so sánh hoặc nhân chuỗi với số.', en: 'An error when comparing or multiplying text with a number.' }, { vi: 'Đổi sang số bằng int().', en: 'Convert with int().' }],
-          [{ vi: 'Sai điều kiện ranh giới (< thay vì <=)', en: 'Wrong boundary condition (< instead of <=)' }, { vi: 'Không có thông báo lỗi nhưng kết quả sai ở k = 50.', en: 'No error message but a wrong result at k = 50.' }, { vi: 'Thử các giá trị ở ranh giới.', en: 'Test the boundary values.' }]
+          [{ vi: 'Nhập', en: 'Type' }, { vi: 'Kết quả mong đợi', en: 'Expected result' }],
+          ['20, 50, 10, 0', '80'], ['100, 0', '100'], ['0', { vi: 'Chưa có ai góp', en: 'No money yet' }], ['-20, 0', { vi: 'Dữ liệu chưa hợp lí, cần sửa chương trình', en: 'Bad data: the program must be improved' }]
         ] },
-        { t: 'tip', items: [
-          { vi: 'Khi chương trình báo lỗi, em hãy đọc dòng cuối của thông báo lỗi trước: nó cho biết loại lỗi và số dòng. Sửa từng lỗi một rồi chạy lại.', en: 'When the program reports a mistake, read the last line of the error message first: it tells the kind of mistake and the line number. Fix one mistake at a time and run again.' }
+        { t: 'h3', vi: 'Bảng 16.2. Lỗi hay gặp khi ghép khối', en: 'Table 16.2. Common mistakes' },
+        { t: 'table', head: true, rows: [
+          [{ vi: 'Em thấy', en: 'You see' }, { vi: 'Có thể do', en: 'Possible reason' }],
+          [{ vi: 'Chương trình cộng mãi, không dừng', en: 'The program adds forever' }, { vi: 'Quên hỏi lại x ở trong vòng lặp', en: 'x is not asked again inside the loop' }],
+          [{ vi: 'Tổng chỉ bằng số cuối cùng', en: 'The total is only the last number' }, { vi: 'Đặt tong về 0 ở trong vòng lặp', en: 'tong is set to 0 inside the loop' }],
+          [{ vi: 'Phép tính với số thập phân bị sai', en: 'Decimal numbers go wrong' }, { vi: 'Gõ dấu phẩy, ví dụ 0,5. Scratch dùng dấu chấm: 0.5', en: 'A comma was typed, as in 0,5. Scratch uses a point: 0.5' }]
         ] }
       ] },
 
       { number: 67, blocks: [
-        { t: 'head', kind: 'practice', vi: 'Thực hành và luyện tập', en: 'Practice and exercises' },
-        { t: 'ex', kind: 'hands', no: 1, body: [
-          P('Thực hành trên máy tính:', 'Practice on the computer:'),
-          { t: 'olist', items: [
-            { vi: 'Gõ Chương trình 16.1 vào trình soạn thảo, lưu tệp tienDien.py và chạy.', en: 'Type Program 16.1 into the editor, save it as tienDien.py and run it.' },
-            { vi: 'Thử các giá trị k = 40, 50, 51, 120 và đối chiếu với kết quả em tính tay.', en: 'Try k = 40, 50, 51 and 120 and compare with your hand calculation.' },
-            { vi: 'Cố ý xoá dấu hai chấm sau else, chạy lại, đọc thông báo lỗi rồi sửa.', en: 'Deliberately delete the colon after else, run again, read the error message and fix it.' },
-            { vi: 'Sửa chương trình để có ba mức giá: 50 kWh đầu 1 800 đồng, 50 kWh tiếp theo 2 000 đồng, từ kWh thứ 101 trở đi 2 500 đồng.', en: 'Change the program to have three price levels: 1 800 dong for the first 50 kWh, 2 000 dong for the next 50 kWh, 2 500 dong from the 101st kWh on.' }
-          ], style: 'num' }
-        ] },
-        { t: 'ex', kind: 'practice', no: 1, body: [
-          P('Viết chương trình nhập số nguyên n và in "chẵn" nếu n chia hết cho 2, ngược lại in "lẻ". (Gợi ý: dùng n % 2 == 0.)', 'Write a program that reads an integer n and prints "chẵn" (even) if n is divisible by 2, otherwise "lẻ" (odd). (Hint: use n % 2 == 0.)')
-        ], solution: [
-          { t: 'code', lang: 'Python', text: 'n = int(input("Nhập n: "))\nif n % 2 == 0:\n    print("chẵn")\nelse:\n    print("lẻ")' }
-        ] },
-        { t: 'ex', kind: 'apply', no: 1, body: [
-          P('Viết chương trình nhập 5 điểm kiểm tra bằng vòng lặp for, tính điểm trung bình và in kết quả "Đạt" nếu từ 5 trở lên.', 'Write a program that reads 5 test marks with a for loop, computes the average and prints "Đạt" (Pass) if it is 5 or more.')
-        ] },
+        { t: 'head', kind: 'practice', vi: 'Thực hành và luyện tập', en: 'Hands-on and practice' },
+        { t: 'ex', kind: 'hands', no: 1, body: [P('Làm trên máy tính:', 'On the computer:'), { t: 'olist', style: 'num', items: [
+          { vi: 'Ghép Chương trình 16.1, chạy thử đủ các dòng của Bảng 16.1.', en: 'Build Program 16.1 and try every row of Table 16.1.' },
+          { vi: 'Ghép Chương trình 16.2, chạy thử với bốn bộ dữ liệu.', en: 'Build Program 16.2 and try the four sets of data.' },
+          { vi: 'Ghi lại lỗi em gặp và cách em sửa.', en: 'Write down each mistake and how you fixed it.' }
+        ] }] },
+        { t: 'ex', kind: 'practice', no: 1, body: [P('Ở Chương trình 16.1, bạn Lan nhập 12.5 trang và máy vẫn tính tiền. Số trang như vậy có hợp lí không? Sửa chương trình thế nào?', 'In Program 16.1, Lan types 12.5 pages and still gets a price. Is that number reasonable? How can we fix the program?')],
+          solution: [P('Không hợp lí, vì số trang phải là số nguyên. Có thể thêm điều kiện hỏi lại khi trả lời khác với giá trị làm tròn của nó.', 'It is not, because the number of pages must be an integer. We can ask again when the answer is different from its rounded value.')] },
+        { t: 'ex', kind: 'practice', no: 2, body: [P('Sửa Chương trình 16.2 để số âm không được cộng vào quỹ.', 'Change Program 16.2 so that negative numbers are not added.')],
+          solution: [P('Trong vòng lặp, chỉ cộng tong và dem khi x > 0: đặt hai khối đó vào khối “nếu <x > 0> thì”.', 'Inside the loop, change tong and dem only when x > 0: put both blocks inside “if <x > 0> then”.')] },
+        { t: 'ex', kind: 'apply', no: 1, body: [P('Viết chương trình Scratch nhập số nguyên dương n rồi nói n là số chẵn hay số lẻ.', 'Write a Scratch program that takes a positive integer n and says whether it is even or odd.')] },
         { t: 'quiz', title: { vi: 'Tự kiểm tra', en: 'Self-check' }, items: [
-          Q('q1', 'Chương trình máy tính là:', 'A computer program is:', [['Dãy lệnh viết bằng ngôn ngữ lập trình', 'A series of commands in a programming language'], ['Một loại bàn phím', 'A kind of keyboard'], ['Một tệp ảnh', 'An image file'], ['Một trang web', 'A web page']], 0, 'Chương trình là các lệnh để máy tính thực hiện.', 'A program is commands for the computer to carry out.'),
-          Q('q2', 'Lệnh nào đổi dữ liệu nhập thành số nguyên?', 'Which command converts the input to an integer?', [['print()', 'print()'], ['int()', 'int()'], ['range()', 'range()'], ['else', 'else']], 1, 'int() đổi chuỗi thành số nguyên.', 'int() converts a string to an integer.'),
-          Q('q3', 'Trong Python, khối lệnh của if được xác định bằng:', 'In Python the block of an if is marked by:', [['Dấu ngoặc nhọn', 'Curly braces'], ['Thụt lề', 'Indentation'], ['Màu chữ', 'Text colour'], ['Dấu chấm phẩy', 'Semicolons']], 1, 'Python dùng thụt lề để nhóm lệnh.', 'Python uses indentation to group commands.'),
-          Q('q4', 'Với k = 120, Chương trình 16.1 in ra số tiền:', 'For k = 120, Program 16.1 prints the amount:', [['216 000', '216 000'], ['230 000', '230 000'], ['240 000', '240 000'], ['90 000', '90 000']], 1, '90 000 + 70 × 2 000 = 230 000.', '90 000 + 70 × 2 000 = 230 000.'),
-          Q('q5', 'Chương trình 16.2 với n = 5 in ra:', 'Program 16.2 with n = 5 prints:', [['10', '10'], ['15', '15'], ['5', '5'], ['20', '20']], 1, '1+2+3+4+5 = 15.', '1+2+3+4+5 = 15.'),
-          Q('q6', 'Dòng bắt đầu bằng # trong Python là:', 'A line starting with # in Python is:', [['Lệnh in', 'A print command'], ['Chú thích', 'A comment'], ['Lỗi', 'An error'], ['Vòng lặp', 'A loop']], 1, 'Chú thích được máy bỏ qua.', 'Comments are ignored by the computer.'),
-          Q('q7', 'Gỡ lỗi nghĩa là:', 'Debugging means:', [['Xoá chương trình', 'Deleting the program'], ['Tìm và sửa lỗi', 'Finding and fixing mistakes'], ['Tắt máy', 'Turning off the computer'], ['Đổi tên tệp', 'Renaming the file']], 1, 'Gỡ lỗi là tìm và sửa lỗi.', 'Debugging is finding and fixing mistakes.'),
-          Q('q8', 'Vì sao nên thử k = 50 khi kiểm tra chương trình tiền điện?', 'Why try k = 50 when testing the bill program?', [['Vì 50 là giá trị ở ranh giới của điều kiện', 'Because 50 is a boundary value of the condition'], ['Vì 50 đẹp', 'Because 50 looks nice'], ['Vì máy chỉ nhận 50', 'Because the computer accepts only 50'], ['Không có lí do', 'No reason']], 0, 'Lỗi hay xảy ra ở ranh giới như < và <=.', 'Mistakes often occur at boundaries such as < versus <=.')
+          Q('q1', 'Chương trình máy tính là:', 'A computer program is:', [['Thuật toán viết bằng ngôn ngữ máy tính hiểu được', 'An algorithm in a language the computer understands'], ['Một loại bàn phím', 'A kind of keyboard'], ['Một tệp ảnh', 'An image file'], ['Một sơ đồ vẽ tay', 'A drawing on paper']], 0, 'Máy tính hiểu và thực hiện được các lệnh đó.', 'The computer understands and follows its commands.'),
+          Q('q2', 'Khối “nếu … thì … nếu không thì …” thuộc cấu trúc:', 'The block “if … then … else …” is a:', [['Tuần tự', 'Sequence'], ['Rẽ nhánh', 'Branch'], ['Lặp', 'Loop'], ['Biến', 'Variable']], 1, 'Máy chọn một trong hai hướng.', 'The computer chooses one of two paths.'),
+          Q('q3', 'Với so_trang = 51, Chương trình 16.1 nói số tiền là:', 'With so_trang = 51, Program 16.1 says:', [['25500', '25500'], ['25400', '25400'], ['20400', '20400'], ['25000', '25000']], 1, '50 × 500 + 1 × 400 = 25 400.', '50 × 500 + 1 × 400 = 25 400.'),
+          Q('q4', 'Nhập 250 vào Chương trình 16.1 thì máy:', 'We type 250 in Program 16.1. The computer:', [['Báo 105000', 'Says 105000'], ['Dừng hẳn', 'Stops'], ['Hỏi lại số trang', 'Asks for the pages again'], ['Báo 0', 'Says 0']], 2, '250 lớn hơn 200 nên vòng lặp hỏi lại.', '250 is over 200, so the loop asks again.'),
+          Q('q5', 'Khối “lặp lại cho đến khi” kiểm tra điều kiện:', 'The block “repeat until” checks its condition:', [['Trước mỗi lần lặp', 'Before each round'], ['Sau khi chương trình kết thúc', 'After the program ends'], ['Không bao giờ', 'Never'], ['Chỉ khi có lỗi', 'Only when there is a mistake']], 0, 'Đó là lặp với điều kiện trước.', 'The condition comes before the loop body.'),
+          Q('q6', 'Nhập 5, 15, 30, 0 vào Chương trình 16.2, tổng quỹ là:', 'We type 5, 15, 30, 0 in Program 16.2. The total is:', [['30', '30'], ['20', '20'], ['50', '50'], ['0', '0']], 2, '5 + 15 + 30 = 50.', '5 + 15 + 30 = 50.'),
+          Q('q7', 'Gỡ lỗi nghĩa là:', 'Debugging means:', [['Xoá chương trình', 'Deleting the program'], ['Tìm và sửa chỗ sai trong chương trình', 'Finding and fixing mistakes in the program'], ['Tắt máy', 'Turning off the computer'], ['Đổi tên biến', 'Renaming a variable']], 1, 'Ta chạy thử với dữ liệu kiểm thử để tìm lỗi.', 'We run the program with test data to find mistakes.'),
+          Q('q8', 'Vì sao cần thử cả 0 trang và 250 trang?', 'Why do we also test 0 pages and 250 pages?', [['Để xem chương trình xử lí dữ liệu không hợp lệ thế nào', 'To see how the program handles bad data'], ['Vì khách hay in 0 trang', 'Because customers often print 0 pages'], ['Để chương trình chạy nhanh hơn', 'To make the program faster'], ['Không có lí do', 'For no reason']], 0, 'Người dùng có thể gõ nhầm, chương trình cần hỏi lại.', 'People can mistype, so the program should ask again.')
         ] },
         { t: 'summary', title: { vi: 'Tóm tắt bài học', en: 'Lesson summary' }, items: [
-          { vi: 'Chương trình được viết từ thuật toán: nhập dữ liệu, xử lí (rẽ nhánh, lặp), đưa kết quả.', en: 'A program is written from an algorithm: input, processing (branch, loop), output.' },
-          { vi: 'Phải theo cú pháp: dấu hai chấm, thụt lề, int() khi nhập số.', en: 'Follow the syntax: colons, indentation, int() when reading numbers.' },
-          { vi: 'Gỡ lỗi bằng cách đọc thông báo lỗi và thử các ca kiểm thử, nhất là giá trị ở ranh giới.', en: 'Debug by reading error messages and trying test cases, especially boundary values.' }
+          { vi: 'Chương trình là thuật toán viết bằng ngôn ngữ lập trình, ghép từ ba cấu trúc: tuần tự, rẽ nhánh, lặp.', en: 'A program is an algorithm in a programming language, built from sequence, branches and loops.' },
+          { vi: 'Chạy thử với nhiều bộ dữ liệu, cả hợp lệ và không hợp lệ, để tìm và sửa lỗi.', en: 'Test with different data, good and bad, to find and fix mistakes.' }
         ] },
         { t: 'vocab', title: { vi: 'Từ vựng trong bài', en: 'Words from this lesson' }, hint: 'Bấm vào từ để xem ví dụ, bấm loa để nghe.',
-          keys: ['program', 'programming-language', 'source-code', 'syntax', 'debug', 'run', 'data-type', 'integer', 'string', 'indentation', 'comment', 'error-message'] }
+          keys: ['program', 'programming-language', 'run', 'debug', 'test-case', 'program-variable', 'branch', 'loop', 'integer'] }
       ] }
     ]
   };

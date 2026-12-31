@@ -1,0 +1,320 @@
+[
+ [
+  "i1",
+  "[nhanh]Ngoài khơi, gió mạnh và ổn định hơn trong đất liền.",
+  "vi",
+  "Ngoài khơi, gió mạnh và ổn định hơn trong đất liền."
+ ],
+ [
+  "i2",
+  "[thuong]Vì thế người ta dựng ở đó những tua-bin gió khổng lồ.",
+  "vi",
+  "Vì thế người ta dựng ở đó những tua-bin gió khổng lồ."
+ ],
+ [
+  "i3",
+  "[nhanh]Bên trong nó giấu những gì? | Mình chui vào xem!",
+  "vi",
+  "Bên trong nó giấu những gì? Mình chui vào xem!"
+ ],
+ [
+  "pred",
+  "[nhanh]Trong gió không có sẵn điện. | [thuong]Vậy tua-bin gió lấy điện từ đâu ra?",
+  "vi",
+  "Trong gió không có sẵn điện. Vậy tua-bin gió lấy điện từ đâu ra?"
+ ],
+ [
+  "o0",
+  "[nhanh]Gió ập tới! | [thuong]Bộ phận nào đón gió đầu tiên?",
+  "vi",
+  "Gió ập tới! Bộ phận nào đón gió đầu tiên?"
+ ],
+ [
+  "o1",
+  "[nhanh]Mở vỏ ra! | [thuong]Đây là trục gắn với cánh. Nó quay nhanh hay chậm?",
+  "vi",
+  "Mở vỏ ra! Đây là trục gắn với cánh. Nó quay nhanh hay chậm?"
+ ],
+ [
+  "o2",
+  "[thuong]Các bánh răng ăn khớp với nhau. Đây là hộp số. | Trục nào quay nhanh hơn?",
+  "vi",
+  "Các bánh răng ăn khớp với nhau. Đây là hộp số. Trục nào quay nhanh hơn?"
+ ],
+ [
+  "o3",
+  "[nhanh]Tới trái tim của tua-bin: máy phát điện! | [thuong]Phần nào quay, phần nào đứng yên?",
+  "vi",
+  "Tới trái tim của tua-bin: máy phát điện! Phần nào quay, phần nào đứng yên?"
+ ],
+ [
+  "o4",
+  "[thuong]Điện bắt đầu hành trình về nhà. | Em dò theo dây cáp, từ biển vào đất liền.",
+  "vi",
+  "Điện bắt đầu hành trình về nhà. Em dò theo dây cáp, từ biển vào đất liền."
+ ],
+ [
+  "sum",
+  "[cham]Gió làm quay cánh. Hộp số làm trục quay nhanh hơn. Máy phát điện tạo ra dòng điện.",
+  "vi",
+  "Gió làm quay cánh. Hộp số làm trục quay nhanh hơn. Máy phát điện tạo ra dòng điện."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "[cham]Gió làm quay các cánh. Hộp số làm trục máy phát quay nhanh hơn. Nam châm quay bên trong các cuộn dây, tạo ra dòng điện.",
+  "vi",
+  "Gió làm quay các cánh. Hộp số làm trục máy phát quay nhanh hơn. Nam châm quay bên trong các cuộn dây, tạo ra dòng điện."
+ ],
+ [
+  "g0",
+  "[cham]Năng lượng gió là năng lượng tái tạo, luôn có sẵn. Gió đẩy các cánh của tua-bin, làm chúng quay.",
+  "vi",
+  "Năng lượng gió là năng lượng tái tạo, luôn có sẵn. Gió đẩy các cánh của tua-bin, làm chúng quay."
+ ],
+ [
+  "g1",
+  "",
+  "vi",
+  "Các cánh gắn với trục chính. Trục này rất to, nhưng quay chậm."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Trong hộp số, bánh răng lớn ăn khớp với bánh răng nhỏ. Bánh răng nhỏ quay nhanh hơn. Vì vậy, trục máy phát quay nhanh hơn trục cánh."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Trong máy phát điện, nam châm quay giữa các cuộn dây. Số đường sức từ xuyên qua cuộn dây biến thiên, nên xuất hiện dòng điện xoay chiều."
+ ],
+ [
+  "g4",
+  "",
+  "vi",
+  "Điện đi theo dây cáp trong tháp, qua cáp ngầm dưới biển, về đất liền, tới từng ngôi nhà."
+ ],
+ [
+  "g5",
+  "[cham]Điện gió không phát thải khí nhà kính. Nhưng tua-bin gây tiếng ồn, cần nhiều vốn đầu tư, và ảnh hưởng đến các loài chim.",
+  "vi",
+  "Điện gió không phát thải khí nhà kính. Nhưng tua-bin gây tiếng ồn, cần nhiều vốn đầu tư, và ảnh hưởng đến các loài chim."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How does wind make electricity?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Wind turns the blades. The gearbox makes the shaft spin faster. Magnets spin inside coils and make electricity."
+ ],
+ [
+  "w_wind",
+  "mau",
+  "en",
+  "The wind is blowing."
+ ],
+ [
+  "w_tb",
+  "mau",
+  "en",
+  "This is a wind turbine."
+ ],
+ [
+  "w_in",
+  "mau",
+  "en",
+  "What is inside?"
+ ],
+ [
+  "w_blade",
+  "mau",
+  "en",
+  "This is a blade."
+ ],
+ [
+  "w_shaft",
+  "mau",
+  "en",
+  "This is the main shaft."
+ ],
+ [
+  "w_gear",
+  "mau",
+  "en",
+  "This is the gearbox."
+ ],
+ [
+  "w_fast",
+  "mau",
+  "en",
+  "This is the fast shaft."
+ ],
+ [
+  "w_gen",
+  "mau",
+  "en",
+  "This is the generator."
+ ],
+ [
+  "w_mag",
+  "mau",
+  "en",
+  "This is a magnet."
+ ],
+ [
+  "w_coil",
+  "mau",
+  "en",
+  "This is a coil."
+ ],
+ [
+  "w_tower",
+  "mau",
+  "en",
+  "This is the tower."
+ ],
+ [
+  "w_cable",
+  "mau",
+  "en",
+  "This is a cable."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "[ratcham]Gió có năng lượng, làm cánh quay.",
+  "vi",
+  "Gió có năng lượng, làm cánh quay."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Trục chính quay chậm cùng với cánh."
+ ],
+ [
+  "y20",
+  "Cánh quay một vòng, trục máy phát quay chín vòng.",
+  "vi",
+  "Cánh quay 1 vòng, trục máy phát quay 9 vòng."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Nam châm quay, cuộn dây đứng yên."
+ ],
+ [
+  "y31",
+  "Đó là dòng điện xoay chiều, như ở Bài mười bốn.",
+  "vi",
+  "Đó là dòng điện xoay chiều, như ở Bài 14."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Cáp đi trong tháp rồi nằm dưới đáy biển."
+ ],
+ [
+  "y41",
+  "",
+  "vi",
+  "Đây là một ưu điểm của năng lượng gió."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em nhìn các vệt trắng thổi vào cánh."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em nhìn vạch đỏ trên trục, xem nó quay một vòng lâu hay mau."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em so số vòng ghi trên hai nhãn."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em nhìn phần màu xanh, đỏ ở giữa."
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Em nhìn các đốm sáng chạy ra khỏi máy phát."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em nhìn theo đốm sáng chạy dưới đáy biển."
+ ],
+ [
+  "h41",
+  "[cham]Em nhìn tua-bin, có ống khói không?",
+  "vi",
+  "Em nhìn tua-bin: có ống khói không?"
+ ],
+ [
+  "q31",
+  "",
+  "vi",
+  "Câu tiếp theo. Máy phát tạo ra gì?"
+ ],
+ [
+  "q41",
+  "",
+  "vi",
+  "Câu tiếp theo. Điện gió có thải khí nhà kính không?"
+ ],
+ [
+  "toan",
+  "",
+  "vi",
+  "Đây là cả hành trình của điện gió, từ biển về đất liền."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Chạm vào bộ phận đón gió."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Kéo tới lúc nhìn rõ các bánh răng."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Tìm nam châm trong máy phát điện."
+ ]
+]

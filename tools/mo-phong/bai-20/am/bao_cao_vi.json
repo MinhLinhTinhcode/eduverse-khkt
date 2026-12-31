@@ -1,0 +1,380 @@
+{
+ "i1": {
+  "doc": "[nhanh]Cầu, nhà cửa, xe cộ: đâu đâu cũng có sắt thép.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cầu nhà cửa xe cộ đâu đâu cũng có sắt thép",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "[thuong]Muốn có gang từ quặng, người ta cần một chiếc lò khổng lồ. || [cham]Lò cao!",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "muốn có gang từ quặng người ta cần một chiếc lò khổng lồ / lò cao",
+  "khop": 1.0,
+  "nhip": 4.1,
+  "can_nguoi_nghe": false
+ },
+ "pred": {
+  "doc": "[thuong]Trong quặng, sắt đang liên kết với ô xi gen. | [cham]Làm thế nào tách được sắt ra?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong quặng sắt đang liên kết với oxy / làm thế nào tách được sắt ra",
+  "khop": 0.95,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "o0": {
+  "doc": "[thuong]Lò cao được cắt đôi để em nhìn vào trong. | Nguyên liệu vào lò từ đâu?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lò cao được cắt đôi để em nhìn vào trong / nguyên liệu vào lò từ đâu",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "[nhanh]Thổi không khí nóng vào, than cốc cháy rực! | [thuong]Em nhìn trong kính phóng to.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "thổi không khí nóng vào than cốc cháy rực / em nhìn trong kính phóng to",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "o2": {
+  "doc": "[thuong]khí xê ô gặp quặng sắt. | [cham]Nó lấy đi thứ gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khí co gặp quặng sắt / nó lấy đi thứ gì",
+  "khop": 0.91,
+  "nhip": 5.2,
+  "can_nguoi_nghe": true
+ },
+ "o3": {
+  "doc": "[thuong]Đá vôi giúp tạo ra xỉ. Nhìn xuống đáy lò: | xỉ và gang lỏng, cái nào nổi lên trên?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đã vôi giúp tạo ra sỉ nhìn xuống đáy lò / sỉ và gang lỏng cái nào nổi lên trên",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "[nhanh]Mở cửa lò! | [thuong]Gang lỏng, xỉ và khí thải ra ở những đâu? | [cham]Nhớ nhé: khí xê ô rất độc.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mở cửa lò / gang lỏng sỉ và khí thải ra ở những đâu / nhớ nhé khí co rất độc",
+  "khop": 0.91,
+  "nhip": 4.8,
+  "can_nguoi_nghe": true
+ },
+ "sum": {
+  "doc": "[cham]Than cốc cháy, tạo ra khí xê ô. khí xê ô lấy ô xi gen của quặng, tạo thành sắt. Sắt nóng chảy hoà tan một ít các bon, thành gang lỏng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than cốc cháy tạo ra khí co khí co lấy oxy của quặng tạo thành sắt nóng chảy hòa tan một ít các bon thành gang lỏng",
+  "khop": 0.94,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ },
+ "fin": {
+  "doc": "[cham]Than cốc cháy, tạo ra khí xê ô. khí xê ô lấy ô xi gen ra khỏi quặng sắt. Còn lại là sắt nóng chảy.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than cốc cháy tạo ra khí co khí co lấy oxygen ra khỏi quặng sắt còn lại là sắt nóng chảy",
+  "khop": 0.96,
+  "nhip": 4.9,
+  "can_nguoi_nghe": true
+ },
+ "g0": {
+  "doc": "Nguyên liệu gồm quặng sắt, đá vôi và than cốc. Tất cả được đưa vào qua miệng lò, rồi chuyển dần từ trên xuống.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nguyên liệu gồm quặng sắt đá vôi và than cốc tất cả được đưa vào qua miệng lò rồi chuyển dần từ trên xuống",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g1": {
+  "doc": "[cham]Không khí nóng được thổi từ dưới lên. Than cốc cháy tạo thành khí các bon đai ốc xai. Khí này gặp than cốc nóng, tạo thành khí xê ô.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "không khí nóng được thổi từ dưới lên than cốc cháy tạo thành khí cacbondai ốc xài khí này gặp than cốc nóng tạo thành khí co",
+  "khop": 0.98,
+  "nhip": 3.1,
+  "can_nguoi_nghe": true
+ },
+ "g2": {
+  "doc": "[cham]khí xê ô phản ứng với các ốc xai của sắt trong quặng, tạo thành sắt. Sắt nóng chảy hoà tan một lượng nhỏ các bon, tạo thành gang lỏng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khí co phản ứng với các ốc sai của sắt trong quặng tạo thành sắt nóng chảy hòa tan một lượng nhỏ các bon tạo thành gang lỏng",
+  "khop": 0.97,
+  "nhip": 3.5,
+  "can_nguoi_nghe": true
+ },
+ "g3": {
+  "doc": "[cham]Đá vôi bị phân huỷ, rồi kết hợp với các ốc xai lẫn trong quặng, tạo thành xỉ. Xỉ nhẹ, nổi lên trên gang lỏng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đã vôi bị phân hủy rồi kết hợp với các ốc sai lẫn trong quặng tạo thành sỉ sỉ nhẹ nổi lên trên gang lỏng",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": true
+ },
+ "g4": {
+  "doc": "Gang lỏng và xỉ được đưa ra qua hai cửa khác nhau. Khí thải ra ngoài qua cửa ở gần miệng lò.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gang lỏng và sỉ được đưa ra qua hai cửa khác nhau khí thải ra ngoài qua cửa ở gần miệng lò",
+  "khop": 1.0,
+  "nhip": 3.9,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "y10": {
+  "doc": "Khí đi lên, nguyên liệu đi xuống.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khí đi lên nguyên liệu đi xuống",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "y11": {
+  "doc": "[cham]Than cốc cháy tạo khí các bon đai ốc xai, rồi khí này gặp than cốc nóng, tạo thành khí xê ô.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "than cốc cháy tạo khí các bon dai oxy rồi khí này gặp than cốc nóng tạo thành khí co",
+  "khop": 0.96,
+  "nhip": 5.0,
+  "can_nguoi_nghe": true
+ },
+ "y21": {
+  "doc": "[cham]Sắt nóng chảy hoà tan ít các bon, thành gang lỏng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "sắt nóng chảy hòa tan ít các bon thành gang lỏng",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": true
+ },
+ "y30": {
+  "doc": "Xỉ nhẹ nên nổi lên trên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "xỉ nhẹ nên nổi lên trên",
+  "khop": 1.0,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Khí thải đi theo ống lớn ở gần miệng lò.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khí thải đi theo ống lớn ở gần miệng lò",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "y41": {
+  "doc": "Gang lỏng nặng, ở dưới cùng, nên cửa thấp hơn.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gang lỏng nặng ở dưới cùng nên cửa thấp hơn",
+  "khop": 1.0,
+  "nhip": 4.2,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em nhìn xe chở nguyên liệu chạy lên tới đâu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn xe chở nguyên liệu chạy lên tới đâu",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em tìm nhãn Không khí nóng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em tìm nhãn không khí nóng",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em xem hai phân tử cuối cùng trong kính.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em xem hai phân tử cuối cùng trong kính",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em nhìn quả cầu màu đỏ đi theo khí nào.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn quả cầu màu đỏ đi theo khí nào",
+  "khop": 1.0,
+  "nhip": 7.1,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "Em đọc chữ trên hai quả cầu ở giữa kính.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em đọc chữ trên hai quả cầu ở giữa kính",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Em nhìn hai lớp lỏng ở đáy lò, lớp nào ở trên.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn hai lớp lỏng ở đáy lò lớp nào ở trên",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em tìm nhãn Khí thải.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em tìm nhãn khí thải",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "h41": {
+  "doc": "Em so cửa bên phải và cửa bên trái.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so cửa bên phải và cửa bên trái",
+  "khop": 1.0,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Cuối cùng tạo thành khí gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo cuối cùng tạo thành khí gì",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Trong kính còn lại chất gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo trong kính còn lại chất gì",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Cửa nào thấp hơn?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cầu tiếp theo cửa nào thấp hơn",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "toan": {
+  "doc": "Đây là toàn cảnh lò cao.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là toàn cảnh lò cao",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "nv0": {
+  "doc": "Chạm vào than cốc.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "chạm vào than cốc",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Kéo tới lúc quặng biến thành sắt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc quặng biến thành sắt",
+  "khop": 1.0,
+  "nhip": 5.6,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "Tìm lớp xỉ nổi trên gang lỏng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm lớp xì nổi trên gang lòng",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "[thuong]Vậy mà trong tự nhiên, sắt thường ở dạng hợp chất, nằm trong quặng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "vậy mà trong tự nhiên sắt thường ở dạng hợp chất nằm trong quẳng",
+  "khop": 1.0,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một cầu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "g5": {
+  "doc": "Gang cứng và giòn, dùng để đúc chi tiết máy, ống nước và nắp cống. Khí thải của lò phải được xử lí để bảo vệ môi trường.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "gang cứng và giòn dùng để đúc chi tiết máy ống nước và nắp khí thải của lò phải được xử lý để bảo vệ môi trường",
+  "khop": 0.98,
+  "nhip": 3.6,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "Quặng sắt, than cốc, đá vôi vào từ miệng lò.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "quặng sắt cốc đã vôi vào từ miệng lò",
+  "khop": 0.93,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "y20": {
+  "doc": "[ratcham]khí xê ô lấy ô xi gen, trở thành khí các bon đai ốc xai.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khí co lấy oxy trở thành khí các bondai ốc xài",
+  "khop": 0.92,
+  "nhip": 4.7,
+  "can_nguoi_nghe": true
+ }
+}

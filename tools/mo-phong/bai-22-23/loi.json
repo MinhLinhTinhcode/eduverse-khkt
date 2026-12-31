@@ -1,0 +1,362 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là Carbon. Mình có tới bốn cánh tay."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mình nắm tay các bạn hydrogen, tạo thành khí gas trong bếp nhà em."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Mỗi khi bật bếp, chuyện gì sẽ xảy ra với tụi mình nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Khi ngọn lửa bếp gas đang cháy, theo em, các nguyên tử của khí gas đi đâu?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là phân tử methane. Em đếm xem Carbon nắm tay mấy bạn hydrogen."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Các bạn Carbon còn nắm tay nhau, tạo thành mạch dài. Em đếm số nguyên tử ở mỗi phân tử nhé."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Đây là bình gas trong bếp. Em nhìn vào kính phóng to, xem trong bình có những phân tử nào."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta đốt khí gas trong một chiếc bình khô, rồi rót nước vôi trong vào. Em nhìn thành bình và nước vôi."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Giờ ta nhìn tận từng nguyên tử. Em xem chúng tách ra rồi nắm tay ai."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Alkane là hydrocarbon mạch hở, chỉ có liên kết đơn. Alkane cháy tạo ra khí carbon dioxide và nước, toả nhiệt mạnh."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Butane cháy trong oxygen. Các nguyên tử sắp xếp lại, tạo thành carbon dioxide và nước, đồng thời toả nhiệt."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Tăng số nguyên tử carbon tới khi được phân tử butane."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo tới lúc nước vôi trong bị vẩn đục."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Tìm và chạm vào ngọn lửa."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Carbon luôn có hoá trị bốn. Trong methane, một nguyên tử carbon liên kết với bốn nguyên tử hydrogen."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Methane, ethane, propane, butane đều là alkane. Thêm một nguyên tử carbon thì thêm hai nguyên tử hydrogen."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Propane và butane dễ hoá lỏng, nên được dùng cho bếp gas và bật lửa."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Thành bình mờ đi vì có hơi nước. Nước vôi trong vẩn đục vì có khí carbon dioxide."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Khi cháy, các nguyên tử không mất đi. Chúng sắp xếp lại thành carbon dioxide và nước, toả nhiệt mạnh."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Từ khí gas trong bình thành ngọn lửa nấu cơm nhà em."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Cùng có bốn carbon và mười hydrogen, nhưng mạch bên trái không có nhánh, còn mạch bên phải có nhánh. Đó là hai chất khác nhau."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Khi thiếu oxygen, alkane cháy không hoàn toàn, tạo ra muội than và khí carbon monoxide rất độc. Em nhớ mở cửa cho thoáng khi nấu bếp gas."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Carbon có hoá trị bốn, nên nối với bốn nguyên tử hydrogen."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Mỗi lần dài thêm, phân tử có thêm một carbon và hai hydrogen."
+ ],
+ [
+  "y11",
+  "mau",
+  "vi",
+  "Alkane chỉ có liên kết đơn."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Propane và butane dễ hoá lỏng, dễ chứa trong bình."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hơi nước sinh ra khi cháy, gặp thành bình thì đọng lại."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Khí carbon dioxide làm nước vôi trong vẩn đục."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Carbon và hydrogen đều kết hợp với oxygen."
+ ],
+ [
+  "y41",
+  "mau",
+  "vi",
+  "Vì toả nhiều nhiệt nên alkane được dùng làm nhiên liệu."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đếm các viên bi trắng quanh Carbon."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em so methane với ethane: ethane có thêm mấy viên bi màu trắng?"
+ ],
+ [
+  "h11",
+  "mau",
+  "vi",
+  "Em nhìn giữa hai bạn Carbon: có một thanh nối hay hai thanh?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em đọc tên các phân tử trong kính phóng to."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Bình lúc đầu khô ráo. Em nghĩ xem chất gì hay làm mờ cửa kính?"
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhớ lại: khí nào làm nước vôi trong vẩn đục?"
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn các phân tử mới: có viên bi đỏ ở mọi phân tử."
+ ],
+ [
+  "h41",
+  "mau",
+  "vi",
+  "Em nghĩ tới chiếc nồi đang đặt trên bếp."
+ ],
+ [
+  "q11",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Các nguyên tử carbon nối với nhau bằng liên kết gì?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Nước vôi trong vẩn đục vì có khí gì?"
+ ],
+ [
+  "q41",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Phản ứng này toả nhiệt hay thu nhiệt?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Where do the atoms go when gas burns?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Butane burns in oxygen. Its atoms rearrange to form carbon dioxide and water, giving out heat."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a carbon atom."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "I live in the gas cylinder."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What happens when I burn?"
+ ],
+ [
+  "w_car",
+  "mau",
+  "en",
+  "This is a carbon atom."
+ ],
+ [
+  "w_hyd",
+  "mau",
+  "en",
+  "This is a hydrogen atom."
+ ],
+ [
+  "w_bon",
+  "mau",
+  "en",
+  "This is a single bond."
+ ],
+ [
+  "w_met",
+  "mau",
+  "en",
+  "This is methane."
+ ],
+ [
+  "w_but",
+  "mau",
+  "en",
+  "This is butane."
+ ],
+ [
+  "w_cyl",
+  "mau",
+  "en",
+  "This is a gas cylinder."
+ ],
+ [
+  "w_sto",
+  "mau",
+  "en",
+  "This is a gas stove."
+ ],
+ [
+  "w_fla",
+  "mau",
+  "en",
+  "This is a flame."
+ ],
+ [
+  "w_flk",
+  "mau",
+  "en",
+  "This is a flask."
+ ],
+ [
+  "w_lim",
+  "mau",
+  "en",
+  "This is lime water."
+ ],
+ [
+  "w_co2",
+  "mau",
+  "en",
+  "This is carbon dioxide."
+ ],
+ [
+  "w_h2o",
+  "mau",
+  "en",
+  "This is a water molecule."
+ ]
+]

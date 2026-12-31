@@ -3,6 +3,25 @@
 > Nguồn: tệp "Đánh giá EduVerse và bộ prompt nâng cấp" (23/12/2026), mục **Prompt tổng**.
 > Lưu nguyên văn để các lần sau không phải dán lại.
 
+> **CẬP NHẬT 23/12/2026 — ưu tiên hơn phần bên dưới khi trái nhau** (repo `MinhLinhTinhcode/eduverse-khkt`)
+>
+> - App **đi kèm SGK, không thay SGK**. Nút "Mở SGK trang N" mở thẻ mới tới taphuan.nxbgd.vn (`#page=N`). Không nhúng iframe, không vượt chặn, không chép chữ hay hình SGK. Đường dẫn chỉ ở `js/data/sgk-links.js`.
+> - Nội dung dựng lại trước đây (trừ Tin học 9 Bài 1–17 và Toán 8 chương I đã đối chiếu SGK ở bản 2.4, 2.5): không soạn thêm, không xoá; để ở mục phụ "Tóm tắt trong app", nhãn "chưa đối chiếu".
+> - Mỗi bài **4 phần**: Sách, Từ và câu, Thí nghiệm (Dự đoán, Quan sát, Giải thích), Luyện tập (hai điểm riêng). Khuôn dữ liệu: `js/data/kem-khtn9-bai11.js`; giao diện: `js/kem-sach.js`. Thay cho "7 bước" ở mục 3.
+> - Học sinh chỉ có **một nút**: Nhiều / Ít tiếng Việt. Thay cho thang 4 bậc ở mục 4. Mức 1–4 là của **giáo viên**, mặc định Mức 1; Mức 4 chỉ mở khi bài đã được duyệt.
+> - **Phân cấp chữ** (cuối `css/kem-sach.css`): trọng tâm tiếng Anh to nhất, đậm, xanh; nghĩa Việt cỡ vừa, đen; phiên âm và chú thích xám, nét thường; ví dụ và giải thích có nhãn, vạch bên trái. Không đặt hai vai trò cùng cỡ và cùng màu.
+> - Câu lời thầy cô tối đa 12 từ, có nghĩa, nghe thường, nghe chậm, câu trả lời gợi ý.
+> - Bài chưa duyệt vẫn hiện nhưng ghi nhãn "bản nháp". Chỉ giáo viên thật được đổi `duyet`.
+> - Cấp 3 làm sau cùng, ở khu riêng, tách khỏi phần dự thi.
+> - Giáo viên hướng dẫn yêu cầu (23/12/2026): mỗi lần sửa thì làm hoàn chỉnh, kiểm tra đạt, tăng số phiên bản (`package.json`, `BAN` trong `js/giao-dien.js`, `PHIEN_BAN.md`), đẩy lên `main` và lưu thêm nhánh `phien-ban-X.Y`. Tài liệu lưu hành nội bộ không đưa vào repo công khai.
+> - **Mục tiêu từ 23/12/2026** (góp ý chuyên gia): giá trị thật cho người học và học liệu đúng chương trình; công cụ giáo viên; bảo mật, dữ liệu, đồng bộ. Không thêm chức năng ngoài ba việc này. Lộ trình: 2.1 dữ liệu và bảo mật (đã xong phần mã), 2.2 học liệu, 2.3 nút mở SGK cho mọi bài, 2.4 đối chiếu Tin học 9 Bài 14–17 và Toán 8 với SGK, 2.5 viết lại Tin học 9 Bài 1–13a, 2.6 giao bài (đã xong phần mã), 2.7 nhắc nhở (đã xong phần mã), 2.8 phân tích năng lực (đã xong phần mã), 3.0 dạy thử.
+> - **Giá trị cốt lõi:** sai câu tiếng Anh thì hỏi lại ý đó bằng tiếng Việt (xáo đáp án, chưa lộ đáp án). Đúng: "có thể vướng tiếng Anh"; vẫn sai: "có thể chưa hiểu bài". Dưới 4 câu: "chưa đủ dữ liệu". Nhãn chỉ giáo viên thấy.
+> - **Học liệu:** nội dung yêu cầu cần đạt chỉ chép từ văn bản của Bộ do giáo viên cung cấp, ghi tên văn bản, số trang; không nhớ lại, không đoán. Chỉ câu đã duyệt được tính kết quả.
+> - **Dự thi KHKT (Thông tư 84/2026/TT-BGDĐT, Điều 14 đến 16):** AI không viết hộ nhật ký nghiên cứu, số liệu, kết quả thử, kết luận của học sinh; không ghi lùi ngày. Việc AI đã làm phải khai báo trung thực. `NHAT_KY.md` là nhật ký phát triển phần mềm, không phải nhật ký nghiên cứu. Không xoá lịch sử Git.
+> - **Dữ liệu học sinh:** không thu họ tên, ngày sinh, liên hệ, ảnh, giọng nói, vị trí. Chưa có đồng ý thì không gửi gì lên máy chủ. Máy chủ kiểm tra quyền ở mọi đường gọi. Không gửi dữ liệu học sinh cho AI. Dữ liệu thử là dữ liệu mẫu.
+> - **Cơ sở dữ liệu:** thay đổi bảng bằng tệp mới trong `db/migrations/`, chạy lại không hỏng, có tệp quay lại. Đổi dữ liệu thật hoặc xoá dữ liệu thì hỏi trước. Không đụng repo, trang, cơ sở dữ liệu của MinhLinhTinhcode.
+> - Linh vật đã chọn: cá heo **xanh** 3D (bản cam trắng đã bỏ). Phông chữ: **Nunito**.
+
 ```text
 BẠN LÀ một nhóm chuyên gia làm việc chung: kỹ sư phần mềm giáo dục cấp cao;
 năm chuyên gia giảng dạy THCS các môn Toán, Vật lí, Hoá học, Sinh học, Tin học,
@@ -144,14 +163,21 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, không phải yêu cầu)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.12)
 
-- Web tĩnh + Cloudflare Pages Functions (`functions/api/[[path]].js`) + D1 (`DB`, lược đồ ở `db/schema.sql`).
-  `wrangler.toml` đặt `pages_build_output_dir = "."`: toàn bộ thư mục gốc được phục vụ công khai.
-- Mã nguồn ở `js/`, nội dung bài ở `js/data/lesson-*.js`, danh mục ở `js/data/catalog.js`.
-  Bản chạy dùng **một** bundle `js/eduverse.<hash>.js` do công cụ build gom lại; `index.html` chỉ trỏ tới bundle đó.
-- Khi tải tay lên GitHub: tải bundle mới **trước**, `index.html` **sau cùng**, rồi xoá bundle cũ.
-  Sai thứ tự sẽ ra trang trắng (sửa tạm bằng Ctrl+Shift+R).
-- Tiến độ người dùng nằm trong localStorage, các khoá `sgk.*` (có tiền tố theo tên tài khoản, xem `js/auth.js`)
-  và được đồng bộ qua `PUT /data`. Không đổi tên hay định dạng các khoá này nếu chưa có bước chuyển đổi.
-- Bí mật chỉ đặt ở Cloudflare (`PEPPER`, `GEMINI_API_KEY`), không ghi vào repo.
+- Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
+- Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.
+- Đưa lên Cloudflare: `node tools/dong-goi.mjs` tạo `dist/` (chỉ tệp học sinh cần). Tiêu đề bảo mật ở `_headers`; CSP cấm mã nội tuyến, nên không viết `<script>` hay `onclick` trong HTML.
+- GitHub Pages phục vụ cả repo, không có máy chủ: app tự nhận ra và ẩn phần tài khoản (`js/may-chu.js`, có hằng `DIA_CHI` để chỉ sang bản có tài khoản).
+- Trình duyệt chạy một bundle `js/eduverse.<hash>.js` gom từ `tools/index.template.html`; không sửa `index.html` bằng tay. Gom lại bằng `npm run gom`.
+- Tiến độ ở localStorage khoá `sgk.*`, có tiền tố theo tài khoản. Không đổi tên hay định dạng. Danh sách khoá được đồng bộ phải giống nhau ở `js/gop-du-lieu.js` và `server/duong-goi.js`. Tài khoản máy chủ luôn có dấu gạch nối nên không trùng tài khoản cũ trên máy.
+- Trang đầu của từng bài trong SGK: bảng `TRANG` ở `js/data/sgk-links.js` (`SGK.bai(id)`). Thêm bài mới thì thêm số trang ở đó; số trang trong địa chỉ `#/...` chỉ là của app, không đổi để giữ tiến độ.
+- Học liệu có gắn yêu cầu cần đạt: `js/data/yccd.js`, `js/data/cau-hoi-khtn9-dien.js`; trang duyệt `js/chuong-trinh.js` (`#/chuong-trinh`). Thêm hoặc sửa câu thì chạy `node tools/ra-soat.mjs > docs/RA_SOAT_KHTN9_DIEN.md`. Bài tính kết quả chỉ lấy câu qua `ChuongTrinh.tinhKetQua`.
+- Bài Tin học 9 Bài 1–13a soạn bằng khuôn `js/data/soan.js` (chuỗi "tiếng Việt || English"). Bảng tính Bài 9a–13a dùng chung một bộ số liệu; sửa một số thì kiểm thử sẽ báo mọi bảng lệch.
+- Giao bài (2.6): máy chủ `server/giao-bai.js`, hàm chấm thuần `server/cham.js`, giao diện `js/giao-bai.js`, bảng ở `db/migrations/0003_giao_bai.sql`. Câu công khai chỉ để luyện tập, máy chủ so dấu vết với bản đã duyệt (`dauCau` phải giống `dau` trong `js/chuong-trinh.js`). Câu lấy điểm chỉ ở `ev_private_items`; không đưa vào repo, không gửi đáp án cho học sinh trước hạn.
+- Quy định dùng AI của bài giao (2.10) nằm trong cột `acts` dạng `ai-khong`, `ai-tra`, `ai-khai`; đọc qua `viecBai`, `aiBai` ở `server/giao-bai.js`, chữ ở `QD_AI` trong `js/giao-bai.js`.
+- Thông báo (2.7): luật và lời ở `server/nhac.js` (hàm thuần, giờ Việt Nam), bảng ở `db/migrations/0004_thong_bao.sql`. Không có tác vụ chạy nền: lời nhắc tự động được xét khi học sinh gọi `GET /notices`. Mỗi sự kiện một `ukey` để không sinh trùng. Đổi nội dung phiếu đồng ý thì tăng `PHIEU` ở máy chủ và số in trên phiếu. Thử ban ngày hoặc ban đêm bằng biến `LECH_GIO` của `tools/may-chu-thu.mjs`.
+- Năng lực (2.8): hàm thuần `server/nang-luc.js`, giao diện `js/nang-luc.js` (dùng các mảnh `GiaoBai.tay`), cách tính `docs/CACH_TINH_NANG_LUC.md`. Không lưu kết quả; chỉ lưu ngưỡng và nhóm đổi tay (`0005_nang_luc.sql`). Tên gọn của yêu cầu cần đạt (`YCCD.gon`) do app đặt, không phải chữ của Bộ. `GET /my-skills` không bao giờ trả mức hay phần trăm.
+- Thêm bảng có dữ liệu học sinh thì thêm vào `xoaNguoi`, `BANG` (sao lưu), phần rút đồng ý và `GET /my-data`.
+- Bản thử chạy ở `eduverse-thu.pages.dev` (Cloudflare Pages, tự triển khai khi đẩy lên `main`): đổi bảng dữ liệu thì chạy tệp SQL ở D1 `eduverse-thu` TRƯỚC khi đẩy. Bản này chỉ có học sinh mẫu.
+- Kiểm thử: `npm test`; `tests/e2e-giao-dien.mjs` (mọi trang); `tests/e2e-tai-khoan.mjs`, `tests/e2e-giao-bai.mjs` với `tools/may-chu-thu.mjs`.

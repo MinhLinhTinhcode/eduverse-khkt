@@ -1,0 +1,122 @@
+[
+ [
+  "p_excellent",
+  "cu",
+  "en",
+  "Excellent!"
+ ],
+ [
+  "p_welldone",
+  "cu",
+  "en",
+  "Well done!"
+ ],
+ [
+  "p_greatjob",
+  "cu",
+  "en",
+  "Great job!"
+ ],
+ [
+  "w_goodtry",
+  "cu",
+  "en",
+  "Good try!"
+ ],
+ [
+  "w_almost",
+  "cu",
+  "en",
+  "Almost!"
+ ],
+ [
+  "e_y0",
+  "mau",
+  "en",
+  "Excellent!"
+ ],
+ [
+  "e_y1",
+  "mau",
+  "en",
+  "Well done!"
+ ],
+ [
+  "e_y2",
+  "mau",
+  "en",
+  "Great job!"
+ ],
+ [
+  "e_n0",
+  "mau",
+  "en",
+  "Good try! Look again."
+ ],
+ [
+  "e_n1",
+  "mau",
+  "en",
+  "Almost! Try again."
+ ],
+ [
+  "v_y0",
+  "",
+  "vi",
+  "Tuyệt vời!"
+ ],
+ [
+  "v_y1",
+  "",
+  "vi",
+  "Giỏi lắm!"
+ ],
+ [
+  "v_y2",
+  "",
+  "vi",
+  "Làm tốt lắm!"
+ ],
+ [
+  "v_n",
+  "",
+  "vi",
+  "Chưa đúng rồi. Không sao, em nhìn lại mô hình nhé."
+ ],
+ [
+  "chon",
+  "",
+  "vi",
+  "Để xem em đoán đúng không nhé! Em bấm nút màu cam đi nào."
+ ],
+ [
+  "tiep",
+  "",
+  "vi",
+  "Em bấm Tiếp nhé."
+ ],
+ [
+  "s_no",
+  "",
+  "vi",
+  "Chưa đúng chỗ. Em đọc gợi ý bên dưới nhé."
+ ],
+ [
+  "nvok0",
+  "",
+  "vi",
+  "Đúng rồi! Nhiệm vụ tiếp theo nhé."
+ ],
+ [
+  "nvok1",
+  "",
+  "vi",
+  "Tuyệt vời! Chỉ còn một nhiệm vụ nữa thôi."
+ ],
+ [
+  "nvhet",
+  "[cham]Xuất sắc! Em đã xong cả ba nhiệm vụ. Giờ em cứ tự do khám phá nhé.",
+  "vi",
+  "Xuất sắc! Em đã xong cả ba nhiệm vụ. Giờ em cứ tự do khám phá nhé."
+ ]
+]

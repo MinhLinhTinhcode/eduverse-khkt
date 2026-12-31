@@ -1,0 +1,35 @@
+{
+ "chon": {
+  "lang": "vi",
+  "text": "Em bấm nút màu cam để xem mình đoán đúng không nhé.",
+  "nghe_lai": [
+   "Em bấm nút màu cam để xem mình đoán đúng không nhé.",
+   "em bấm nút màu cam để xem mình đoán đúng không nhá"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.58
+ },
+ "tiep": {
+  "lang": "vi",
+  "text": "Em bấm Tiếp nhé.",
+  "nghe_lai": [
+   "Em bấm tiếp nha.",
+   "em bấm tiếp nhá"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.06
+ },
+ "s_no": {
+  "lang": "vi",
+  "text": "Chưa đúng chỗ. Em đọc gợi ý bên dưới nhé.",
+  "nghe_lai": [
+   "Chưa đúng chỗ. Em, em đọc gợi ý bên dưới nha.",
+   "chưa đúng chỗ em đọc gợi ý bên dưới nhá"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.68
+ }
+}

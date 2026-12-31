@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HIỆU ỨNG: thông báo thành tựu, lên cấp, nhận XP, pháo giấy, đồng xu rơi
+   HIỆU ỨNG: thông báo thành tựu, lên cấp, nhận XP, pháo giấy
    ========================================================================== */
 (function () {
   'use strict';
@@ -61,29 +61,6 @@
     const e = $new('div', 'fxxp fxxp--at', esc(text)); e.style.left = x + 'px'; e.style.top = y + 'px'; layer().appendChild(e); window.setTimeout(() => e.remove(), 1500);
   }
 
-  /* Đồng xu rơi: 5–10 phút một lần; hiếm khi có tia chớp rơi rất nhanh (thành tích ẩn) */
-  let timer = null;
-  const wait = () => (5 + Math.random() * 5) * 60000;
-  function schedule(ms) { if (timer) window.clearTimeout(timer); timer = window.setTimeout(tick, ms == null ? wait() : ms); }
-  function tick() {
-    if (document.visibilityState !== 'visible') { schedule(30000); return; }
-    spawn(Math.random() < 0.12); schedule();
-  }
-  function spawn(rare) {
-    const b = $new('button', 'fxdrop ' + (rare ? 'fxdrop--bolt' : 'fxdrop--coin'), rare ? '⚡' : '🪙');
-    b.type = 'button'; b.setAttribute('aria-label', rare ? 'Tia chớp rơi nhanh, bấm để bắt' : 'Đồng xu rơi, bấm để nhặt 10 xu');
-    b.style.left = (6 + Math.random() * 84) + 'vw';
-    if (reduce) b.style.top = (20 + Math.random() * 40) + 'vh';
-    layer().appendChild(b);
-    const life = rare ? 2400 : (reduce ? 12000 : 9500);
-    const gone = window.setTimeout(() => b.remove(), life);
-    b.addEventListener('click', (e) => {
-      window.clearTimeout(gone); const r = b.getBoundingClientRect(); b.remove();
-      if (rare) { if (window.Coins) window.Coins.unlockHidden('storm'); }
-      else { if (window.Coins) window.Coins.addBonus(10); floatAt('+10 xu 🪙', r.left, r.top); confetti(18, (r.left + r.width / 2) / window.innerWidth * 100, (r.top / window.innerHeight) * 100); }
-      e.stopPropagation();
-    });
-  }
   /* Thành tựu nhỏ kiểu game kinh dị sinh tồn: bảng tối đập vào, rung màn hình, chữ giật nhiễu */
   function thud() {
     try {
@@ -91,7 +68,7 @@
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       const c = new AC(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
       o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.28);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.35 * (window.Prefs ? window.Prefs.vol() / 0.7 : 1)), t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
       o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.36); window.setTimeout(() => c.close(), 600);
     } catch (e) { /* bỏ qua */ }
   }
@@ -112,6 +89,5 @@
     t.appendChild(s); window.setTimeout(() => s.remove(), 600);
     if (e.pointerType === 'touch' || e.pointerType === 'mouse') { const h = document.createElement('span'); h.className = 'hand'; h.setAttribute('aria-hidden', 'true'); h.textContent = '👆'; h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px'; document.body.appendChild(h); window.setTimeout(() => h.remove(), 520); }
   }, true);
-  schedule();
-  window.Fx = { mini: mini, confetti: confetti, popup: popup, achievement: achievement, levelUp: levelUp, xp: xp, spawn: spawn, floatAt: floatAt, schedule: schedule };
+  window.Fx = { mini: mini, confetti: confetti, popup: popup, achievement: achievement, levelUp: levelUp, xp: xp, floatAt: floatAt };
 })();

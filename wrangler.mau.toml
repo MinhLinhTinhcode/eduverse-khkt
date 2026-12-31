@@ -1,0 +1,10 @@
+# MẪU, KHÔNG DÙNG TRỰC TIẾP. Nhà trường cấu hình trong trang Cloudflare theo docs/HUONG_DAN_MAY_CHU.md.
+# Bản cũ của tệp này ghi mã cơ sở dữ liệu của nhóm khác; đã gỡ để không bao giờ nối nhầm.
+name = "eduverse-truong"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eduverse-truong"
+database_id = "ĐIỀN-MÃ-CỦA-NHÀ-TRƯỜNG"

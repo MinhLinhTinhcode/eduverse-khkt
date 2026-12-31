@@ -37,7 +37,7 @@
       document.body.appendChild(el);
     } catch (e) { /* bỏ qua */ }
   }
-  window.setTimeout(ask, 1800);
+  /* Bản gọn: không bật hộp hỏi che màn hình; chọn lớp ngay ở trang Học hoặc trang Tôi. */
   /* Số gọn: 1.2K, 3.4M, 5B (dưới 1000 giữ nguyên). Làm tròn xuống để không báo nhiều hơn thực tế. */
   function fmt(n) {
     n = Number(n); if (!isFinite(n)) return '0';

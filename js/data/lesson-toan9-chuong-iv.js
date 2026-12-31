@@ -393,7 +393,8 @@
           tip({
             vi: T`*Gợi ý.* Tròn đúng: $\tan\alpha=\frac{AB}{BC}$ nên $AB=a\cdot\tan\alpha=70\cdot\tan 55°\approx 100{,}0$ (m).`,
             en: T`*Hint.* Tròn is right: $\tan\alpha=\frac{AB}{BC}$, so $AB=a\cdot\tan\alpha=70\cdot\tan 55°\approx 100.0$ m.`
-          })
+          }),
+          { t: 'mohinh', sgk: 'toan9-bai11', trang: 72, href: 'mo-phong/toan-11-12/#bai-11', vi: 'Mô hình 3D: Đo mà không cần trèo', en: '3D model: Measure Without Climbing', note: 'Bản nháp · chỉ tải khi em bấm mở' }
         ]
       },
 
@@ -482,6 +483,7 @@
           p(T`Để đo chiều cao một toà lâu đài (H.4.11), người ta đặt {giác kế|theodolite} thẳng đứng tại điểm $M$ rồi quay ống ngắm sao cho nhìn thấy đỉnh $P'$ dưới góc nhọn $\alpha$. Sau đó đặt giác kế tại điểm $N$ với $NM=20$ m thì nhìn thấy đỉnh $P'$ dưới góc nhọn $\beta$ ($\beta<\alpha$). Biết giác kế cao 1,6 m, hãy tính chiều cao của toà lâu đài.`,
             T`To measure the height of a castle (Fig. 4.11), a {theodolite} is set up upright at point $M$ and its sight is turned until the top $P'$ is seen at the acute angle $\alpha$. The theodolite is then placed at point $N$ with $NM=20$ m and the top $P'$ is seen at the acute angle $\beta$ ($\beta<\alpha$). The instrument is 1.6 m tall. Find the height of the castle.`),
           fig('castle411', '4.11', 'Đo chiều cao toà lâu đài', 'Measuring the height of a castle'),
+          { t: 'mohinh', sgk: 'toan9-bai12', trang: 74, href: 'mo-phong/toan-11-12/#bai-12', vi: 'Mô hình 3D: Đo mà không cần trèo', en: '3D model: Measure Without Climbing', note: 'Bản nháp · chỉ tải khi em bấm mở' },
           h2('1', 'Hệ thức giữa cạnh huyền và cạnh góc vuông', 'Relation between the hypotenuse and a leg'),
           h3('Công thức tính cạnh góc vuông theo cạnh huyền và sin, côsin của các góc nhọn', 'A leg in terms of the hypotenuse and the sine or cosine of the acute angles'),
           act('1', { vi: 'Viết tỉ số lượng giác', en: 'Write the ratios' },

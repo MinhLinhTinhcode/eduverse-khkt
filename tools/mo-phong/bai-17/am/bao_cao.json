@@ -1,0 +1,189 @@
+{
+ "y00": {
+  "lang": "vi",
+  "text": "Gió có năng lượng, làm cánh quay.",
+  "nghe_lai": [
+   "gió có năng lượng làm cánh",
+   "gió có năng lượng làm cánh"
+  ],
+  "khop": 0.92,
+  "toc": 0.95,
+  "giay": 2.9
+ },
+ "y10": {
+  "lang": "vi",
+  "text": "Trục chính quay chậm cùng với cánh.",
+  "nghe_lai": [
+   "trục chính quay chậm cùng với cánh",
+   "trục chính quay chậm cùng với cánh"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.52
+ },
+ "y20": {
+  "lang": "vi",
+  "text": "Cánh quay một vòng, trục máy phát quay chín vòng.",
+  "nghe_lai": [
+   "cánh quay một vòng chụp máy phát quay chín vòng",
+   "cánh quay một vòng chụp máy phát quay chín vòng"
+  ],
+  "khop": 0.9,
+  "toc": 0.95,
+  "giay": 3.17
+ },
+ "y30": {
+  "lang": "vi",
+  "text": "Nam châm quay, cuộn dây đứng yên.",
+  "nghe_lai": [
+   "nam châm quay cuộn dây đứng yên",
+   "nam châm quay cuộn dây đứng yên"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.23
+ },
+ "y31": {
+  "lang": "vi",
+  "text": "Đó là dòng điện xoay chiều, như ở Bài mười bốn.",
+  "nghe_lai": [
+   "đó là dòng điện xoay chiều như ở bài mười bốn",
+   "đó là dòng điện xoay chiều như ở bài mười bốn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 5.04
+ },
+ "y40": {
+  "lang": "vi",
+  "text": "Cáp đi trong tháp rồi nằm dưới đáy biển.",
+  "nghe_lai": [
+   "cáp đi trong tháp rồi nằm dưới đáy biển",
+   "cáp đi trong tháp rồi nằm dưới đáy biển"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.74
+ },
+ "y41": {
+  "lang": "vi",
+  "text": "Đây là một ưu điểm của năng lượng gió.",
+  "nghe_lai": [
+   "đây là một ưu điểm của năng lượng gió",
+   "đây là một ưu điểm của năng lượng gió"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.18
+ },
+ "h00": {
+  "lang": "vi",
+  "text": "Em nhìn các vệt trắng thổi vào cánh.",
+  "nghe_lai": [
+   "em nhìn các vẹt trắng thổi vào cánh",
+   "em nhìn các vẹt trắng thổi vào cánh"
+  ],
+  "khop": 0.88,
+  "toc": 0.88,
+  "giay": 2.74
+ },
+ "h10": {
+  "lang": "vi",
+  "text": "Em nhìn vạch đỏ trên trục, xem nó quay một vòng lâu hay mau.",
+  "nghe_lai": [
+   "em nhìn vạch đỏ trên trục xem nó quay một vòng lâu hay mau",
+   "em nhìn vạch đỏ trên trục xem nó quay một vòng lâu hay mau"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 4.49
+ },
+ "h20": {
+  "lang": "vi",
+  "text": "Em so số vòng ghi trên hai nhãn.",
+  "nghe_lai": [
+   "em so số vòng ghi trên hai nhãn",
+   "em so số vòng ghi trên hai nhãn"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 1.97
+ },
+ "h30": {
+  "lang": "vi",
+  "text": "Em nhìn phần màu xanh, đỏ ở giữa.",
+  "nghe_lai": [
+   "em nhìn phần màu xanh đỏ ở giữa",
+   "em nhìn phần màu xanh đỏ ở giữa"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.98
+ },
+ "h31": {
+  "lang": "vi",
+  "text": "Em nhìn các đốm sáng chạy ra khỏi máy phát.",
+  "nghe_lai": [
+   "em nhìn các đốm sáng chạy ra khỏi máy phát",
+   "em nhìn các đốm sáng chạy ra khỏi máy phát"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.31
+ },
+ "h40": {
+  "lang": "vi",
+  "text": "Em nhìn theo đốm sáng chạy dưới đáy biển.",
+  "nghe_lai": [
+   "em nhìn theo đốm sáng chạy dưới đáy biển",
+   "em nhìn theo đốm sáng chạy dưới đáy biển"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.96
+ },
+ "h41": {
+  "lang": "vi",
+  "text": "Em nhìn tua-bin, có ống khói không?",
+  "nghe_lai": [
+   "em nhìn tua pin có ống khói không",
+   "em nhìn tua pin có ống khói không"
+  ],
+  "khop": 0.88,
+  "toc": 0.88,
+  "giay": 2.54
+ },
+ "q31": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Máy phát tạo ra gì?",
+  "nghe_lai": [
+   "câu tiếp theo máy phát tạo ra gì",
+   "câu tiếp theo máy phát tạo ra gì"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 2.5
+ },
+ "q41": {
+  "lang": "vi",
+  "text": "Câu tiếp theo. Điện gió có thải khí nhà kính không?",
+  "nghe_lai": [
+   "câu tiếp theo điện gió có thải khí nhà kính không",
+   "câu tiếp theo điện gió có thải khí nhà kính không"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.55
+ },
+ "toan": {
+  "lang": "vi",
+  "text": "Đây là toàn cảnh điện gió, từ biển về đất liền.",
+  "nghe_lai": [
+   "đây là toàn cảnh điện gió từ biển về đất liền",
+   "đây là toàn cảnh điện gió từ biển về đất liền"
+  ],
+  "khop": 1.0,
+  "toc": 0.95,
+  "giay": 3.82
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "i1": {
+  "doc": "[thuong]Sáng sớm, trong rừng cao su.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "sáng sớm trong rừng cao su",
+  "khop": 1.0,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "i2": {
+  "doc": "[cham]Người cạo mủ rạch một đường trên vỏ cây. | Mủ trắng chảy ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "người cạo mủ gạch một đường trên vỏ cây / mù trắng chảy ra",
+  "khop": 0.97,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "i3": {
+  "doc": "[nhanh]Từ thứ mủ lỏng ấy, làm ra lốp xe vừa bền, vừa đàn hồi! | [cham]Bằng cách nào?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "từ thứ mù lỏng ấy làm ra lốp xe vừa bền vừa đàn hồi / bằng cách nào",
+  "khop": 1.0,
+  "nhip": 5.0,
+  "can_nguoi_nghe": false
+ },
+ "pred": {
+  "doc": "[nhanh]Lốp xe lăn hàng nghìn ki lô mét, bị ép, bị xóc, vẫn trở lại như cũ! | [cham]Vì sao lốp xe vừa bền vừa đàn hồi?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lốp xe lăn hàng nghìn ki lô mét bị ép bị sốc vẫn trở lại như cũ / vì sao lốp xe vừa bền vừa đàn hồi",
+  "khop": 1.0,
+  "nhip": 5.1,
+  "can_nguoi_nghe": false
+ },
+ "o0": {
+  "doc": "[thuong]Dòng màu trắng kia là mủ cao su. | Nó chảy từ đâu ra?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "dòng màu trắng kia là màu cao su / nó chảy từ đâu ra",
+  "khop": 0.98,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "o1": {
+  "doc": "[nhanh]Phóng to vào bên trong mủ! | [thuong]Các hạt nhỏ đang làm gì với nhau?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "phóng to vào bên trong mụ / các hạt nhỏ đang làm gì với nhau",
+  "khop": 1.0,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "o2": {
+  "doc": "[nhanh]Thêm lưu huỳnh, rồi đun nóng! | [thuong]Để ý những hạt màu vàng nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "thêm lưu hình rồi đun nóng / để ý những hạt màu vàng nhá",
+  "khop": 0.95,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "o3": {
+  "doc": "[nhanh]Kéo căng, rồi thả! | [cham]Mẫu nào trở về như cũ?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo căng rồi thả / mẫu nào trở về như cũ",
+  "khop": 1.0,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "o4": {
+  "doc": "[nhanh]Trời mưa, lốp xe lăn qua hòn đá! | [thuong]Nhìn chỗ lốp chạm hòn đá, rồi nhìn các giọt nước.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trời mưa lốp xe lăn qua hòn đá / nhìn chỗ lốp chạm hòn đá rồi nhìn các giọt nước",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "sum": {
+  "doc": "Nhiều hạt nhỏ nối lại thành mạch dài, gọi là polymer. Lưu huỳnh nối các mạch thành mạng không gian, nên cao su bền và đàn hồi tốt.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "nhiều hạt nhỏ nối lại thành mạch dài gọi là polymer lưu hình nối các mạch thành mạng không gian nên cao su bền và đàn hồi tốt",
+  "khop": 0.99,
+  "nhip": 4.9,
+  "can_nguoi_nghe": false
+ },
+ "fin": {
+  "doc": "Các đơn vị nhỏ nối thành mạch dài. Lưu huỳnh nối các mạch thành một mạng bền chắc. Vì thế cao su kéo ra rồi lại trở về như cũ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "các đơn vị nhỏ nối thành mạch dài lưu hình nối các mạch thành một mạng bền vì thế cao su kéo ra rồi lại trở về như cũ",
+  "khop": 0.97,
+  "nhip": 4.4,
+  "can_nguoi_nghe": false
+ },
+ "g0": {
+  "doc": "Cao su thiên nhiên được lấy từ mủ cây cao su. Khi vỏ cây được rạch, mủ chảy theo rãnh xuống bát.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cao su thiên nhiên được lấy từ mủ cây cao su khi vỏ cây được dạch mủ chảy theo rãnh xuống bát",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g1": {
+  "doc": "Trong mủ có những phân tử rất dài. Mỗi phân tử gồm rất nhiều đơn vị nhỏ, gọi là mắt xích, nối với nhau. Đó là polymer.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "trong mủ có những phân tử rất dài mỗi phân tử gồm rất nhiều đơn vị nhỏ gọi là mắt xích nối với nhau đó là polymer",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g2": {
+  "doc": "Khi đun nóng với lưu huỳnh, các mạch được nối với nhau bằng cầu nối lưu huỳnh, tạo thành mạng không gian. Đó là cao su lưu hoá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "khi đun nóng với lưu hình các mạch được nối với nhau bằng cầu nối lưu hình tạo thành mạng không gian đó là cao su lưu hóa",
+  "khop": 0.99,
+  "nhip": 3.7,
+  "can_nguoi_nghe": false
+ },
+ "g3": {
+  "doc": "Kéo cao su chưa lưu hoá, các mạch trượt đi, thả ra không trở lại hẳn như cũ. Cao su lưu hoá có cầu nối giữ lại, nên trở về hình dạng ban đầu.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo cao su chưa lưu hóa các mạch trượt đi thả ra không trở lại hẳn như cũ cao su lưu hóa có cầu nối giữ lại nên trở về hình dạng ban đầu",
+  "khop": 1.0,
+  "nhip": 3.8,
+  "can_nguoi_nghe": false
+ },
+ "g4": {
+  "doc": "Lốp xe làm từ cao su lưu hoá. Lốp đàn hồi, chịu mài mòn, không thấm nước và không thấm khí.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lốp xe làm từ cao su lưu hóa lốp đàn hồi chịu mài mòn không thấm nước và không thấm khí",
+  "khop": 1.0,
+  "nhip": 4.4,
+  "can_nguoi_nghe": false
+ },
+ "g5": {
+  "doc": "Lốp xe cũ rất lâu phân huỷ. Ta cần thu gom để tái chế, không đốt bỏ.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "lốp xe có rất lâu phân hủy ta cần thu gom để tái chế không đốt bỏ",
+  "khop": 0.98,
+  "nhip": 6.7,
+  "can_nguoi_nghe": false
+ },
+ "lk": {
+  "doc": "[thuong]Polymer có ba loại mạch. | [cham]Mạch không phân nhánh, | [cham]mạch có phân nhánh, | [cham]và mạng không gian.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "polymer có ba loại mạch / mạch không phân / mạch có phân / và mạng không gian",
+  "khop": 0.8,
+  "nhip": 4.1,
+  "can_nguoi_nghe": true
+ },
+ "exp": {
+  "doc": "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em hiểu rồi đấy giờ em thử ghép thành một câu tiếng anh nhá",
+  "khop": 0.98,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "kp": {
+  "doc": "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đến lượt em rồi em thử làm ba nhiệm vụ nhỏ này nhá",
+  "khop": 0.97,
+  "nhip": 4.8,
+  "can_nguoi_nghe": false
+ },
+ "y00": {
+  "doc": "Mủ trắng chảy theo rãnh xuống bát.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "màu trắng chảy theo rãnh xuống bát",
+  "khop": 0.98,
+  "nhip": 5.7,
+  "can_nguoi_nghe": false
+ },
+ "y10": {
+  "doc": "Mỗi hạt là một mắt xích. Cả mạch là một polymer.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "mỗi hạt là một mắt xích cả mạch là một polymer",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "y11": {
+  "doc": "[ratcham]Đây là mạch không phân nhánh.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đây là mạch không phân",
+  "khop": 0.88,
+  "nhip": 5.4,
+  "can_nguoi_nghe": true
+ },
+ "y20": {
+  "doc": "Cầu nối lưu huỳnh giữ các mạch với nhau.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cầu nối lưu hình giữ các mạch với nhau",
+  "khop": 0.98,
+  "nhip": 4.2,
+  "can_nguoi_nghe": false
+ },
+ "y21": {
+  "doc": "Cao su lưu hoá có mạng không gian.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cao su lưu hoa có mạng không gian",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "y30": {
+  "doc": "Cầu nối giữ các mạch, không cho trượt đi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cầu nối giữa các mạch không cho trượt đi",
+  "khop": 0.98,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "y40": {
+  "doc": "Đó là tính đàn hồi.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "đó là tính đàn hồi",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "y41": {
+  "doc": "Cao su không thấm nước, không thấm khí.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "cao su không thấm nước không thấm khí",
+  "khop": 1.0,
+  "nhip": 5.2,
+  "can_nguoi_nghe": false
+ },
+ "h00": {
+  "doc": "Em nhìn dòng màu trắng chảy từ vết rạch.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn dòng màu trắng chảy từ vết rạch",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "h10": {
+  "doc": "Em nhìn các hạt: rời nhau hay đã nối với nhau?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn các hạt rời nhau hay đã nối với nhau",
+  "khop": 1.0,
+  "nhip": 5.3,
+  "can_nguoi_nghe": false
+ },
+ "h11": {
+  "doc": "Em dò theo một mạch, xem có chỗ nào rẽ ra không.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em dò theo một mạch xem có chỗ nào rẽ ra không",
+  "khop": 1.0,
+  "nhip": 6.5,
+  "can_nguoi_nghe": false
+ },
+ "h20": {
+  "doc": "Em nhìn các hạt màu vàng.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn các hạt màu vàng",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "h21": {
+  "doc": "Em nhìn cả sáu mạch: còn rời nhau không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn cả sáu mạch còn rời nhau không",
+  "khop": 1.0,
+  "nhip": 5.5,
+  "can_nguoi_nghe": false
+ },
+ "h30": {
+  "doc": "Em so độ dài hai mẫu lúc này.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em so độ dài hai mẫu lúc này",
+  "khop": 1.0,
+  "nhip": 6.4,
+  "can_nguoi_nghe": false
+ },
+ "h40": {
+  "doc": "Em nhìn đáy lốp khi rời khỏi hòn đá.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn đáy lốp khi rời khỏi hòn đá",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "h41": {
+  "doc": "Em nhìn các giọt nước trên hông lốp.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "em nhìn các giọt nước trên hông lốp",
+  "khop": 1.0,
+  "nhip": 5.9,
+  "can_nguoi_nghe": false
+ },
+ "q11": {
+  "doc": "Câu tiếp theo. Mạch này có nhánh không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo mạch này có nhánh không",
+  "khop": 1.0,
+  "nhip": 6.0,
+  "can_nguoi_nghe": false
+ },
+ "q21": {
+  "doc": "Câu tiếp theo. Các mạch tạo thành gì?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo các mạch tạo thành gì",
+  "khop": 1.0,
+  "nhip": 6.2,
+  "can_nguoi_nghe": false
+ },
+ "q41": {
+  "doc": "Câu tiếp theo. Nước có thấm vào lốp không?",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "câu tiếp theo nước có thấm vào lốp không",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ },
+ "nv0": {
+  "doc": "Kéo tới lúc các mạch nối thành mạng không gian.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc các mạch nối thành mạng không gian",
+  "khop": 1.0,
+  "nhip": 5.4,
+  "can_nguoi_nghe": false
+ },
+ "nv1": {
+  "doc": "Tìm và chạm vào lưu huỳnh.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "tìm và chạm vào lưu hình",
+  "khop": 0.97,
+  "nhip": 6.3,
+  "can_nguoi_nghe": false
+ },
+ "nv2": {
+  "doc": "Kéo tới lúc hai mẫu cao su được thả ra.",
+  "giong": "M2",
+  "toc_do": 1.65,
+  "nghe_lai": "kéo tới lúc hai mẫu cao su được thả ra",
+  "khop": 1.0,
+  "nhip": 4.7,
+  "can_nguoi_nghe": false
+ }
+}

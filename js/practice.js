@@ -16,6 +16,8 @@
   const fmt = () => window.TextbookFmt;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plain = (s) => fmt().plain(s);
+  /* Chữ có công thức $…$ thì vẽ công thức, không để lộ mã LaTeX. */
+  const rich = (s) => (/(^|[^\\])\$/.test(String(s)) ? fmt().vi(String(s).replace(/\{([^{}|$]+)\|[^{}$]+\}/g, '$1')) : esc(plain(s)));
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
@@ -42,6 +44,7 @@
     return { nick: '', xp: 0, days: [], best: {} };
   }
   let prog = load();
+  window.addEventListener('eduverse-dong-bo', () => { prog = load(); });      // vừa gộp kết quả từ máy khác
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) { /* bỏ qua */ } }
   const level = () => Math.floor(prog.xp / 100) + 1;
   /* Báo kết quả của một thuật ngữ cho bộ ôn từ thông minh (review.js). Không có review.js thì bỏ qua. */
@@ -52,9 +55,8 @@
   let actx = null;
   function tone(f, t0, dur, type, vol) {
     const o = actx.createOscillator(), g = actx.createGain();
-    const PF = window.Prefs, k = PF ? PF.vol() / 0.7 : 1;            /* âm lượng và kiểu âm thanh chọn ở Cài đặt */
-    o.type = PF ? PF.wave(type || 'sine') : (type || 'sine'); o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, (vol || 0.15) * k), t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
   }
   function sfx(name) {
@@ -90,7 +92,7 @@
     sfx('done');
     const b = (prog.best[lessonKey] = prog.best[lessonKey] || {});
     const old = b[mode] ? b[mode].s : 0;
-    const gain = Math.max(0, score - old) * MODES[mode].xp;
+    const gain = Math.max(0, score - old) * (MODES[mode] ? MODES[mode].xp : 0);
     if (!b[mode] || score >= b[mode].s) b[mode] = { s: score, t: total, d: day() };
     prog.xp += gain;
     if (prog.days.indexOf(day()) < 0) prog.days.push(day());
@@ -228,7 +230,7 @@
   document.addEventListener('change', (e) => { const c = e.target && e.target.matches && e.target.matches('[data-ef]'); if (c) { try { window.localStorage.setItem('sgk.enfirst', e.target.checked ? '1' : '0'); } catch (er) { /* bỏ qua */ } } });
   function promptHTML(q, i, withNo) {
     const no = withNo ? '<b class="q__no">Câu ' + (i + 1) + '.</b> ' : '';
-    if (q.ef && q.kind === 'mc' && q.quiz && q.pen) return '<p class="prac__en" lang="en">' + no + esc(plain(q.pen)) + '</p>' + viBtn() + '<p class="prac__vi" hidden>' + fmt().vi(q.pvi) + '</p>';
+    if (q.ef && q.kind === 'mc' && q.quiz && q.pen) return '<p class="prac__en" lang="en">' + no + rich(q.pen) + '</p>' + viBtn() + '<p class="prac__vi" hidden>' + fmt().vi(q.pvi) + '</p>';
     if (q.kind === 'mc' && q.quiz) return '<p class="vi">' + no + fmt().vi(q.pvi) + '</p>';
     const e = GLOSS[q.key];
     if (q.ef) {
@@ -246,11 +248,11 @@
     return '<p class="vi">' + no + 'Điền từ còn thiếu vào chỗ trống:</p><p class="prac__sent" lang="en">' + esc(q.sentence) + '</p><p class="en prac__hint">Gợi ý: ' + esc(q.hintVi || e.vi) + '</p>';
   }
   function optionHTML(q, o, oi) {
-    const body = q.ef && q.quiz && o.en ? '<span lang="en">' + esc(plain(o.en)) + '</span><span class="opt__vi" hidden>' + esc(plain(o.vi)) + '</span>' : q.quiz ? '<span class="vi">' + fmt().vi(o.vi) + '</span>' : '<span class="vi">' + esc(o) + '</span>';
+    const body = q.ef && q.quiz && o.en ? '<span lang="en">' + rich(o.en) + '</span><span class="opt__vi" hidden>' + esc(plain(o.vi)) + '</span>' : q.quiz ? '<span class="vi">' + fmt().vi(o.vi) + '</span>' : '<span class="vi">' + esc(o) + '</span>';
     return '<button type="button" class="opt" data-i="' + oi + '"><span class="opt__k" aria-hidden="true">' + 'ABCD'.charAt(oi) + '</span><span class="opt__body">' + body + '</span><span class="opt__mark" aria-hidden="true"></span></button>';
   }
   const whyHTML = (q) => (q.whyVi || q.whyEn) ?
-    '<div class="prac__why">' + (q.whyVi ? '<p class="vi">' + fmt().vi(q.whyVi) + '</p>' : '') + (q.whyEn ? '<p class="en" lang="en">' + esc(plain(q.whyEn)) + '</p>' : '') + '</div>' : '';
+    '<div class="prac__why">' + (q.whyVi ? '<p class="vi">' + fmt().vi(q.whyVi) + '</p>' : '') + (q.whyEn ? '<p class="en" lang="en">' + rich(q.whyEn) + '</p>' : '') + '</div>' : '';
   const isRight = (q, v) => q.kind === 'mc' ? v === q.answer : q.answers.indexOf(norm(v || '')) >= 0;
   const answerText = (q) => q.kind === 'mc' ? (q.quiz ? plain(q.options[q.answer].vi) : q.options[q.answer]) : wordOf(q.key);
 
@@ -431,30 +433,27 @@
     const key = qs.map((q, i) => (i + 1) + '. ' + L.charAt(q.answer)).join('  ·  ');
     const vocab = keys.map((k) => '<tr><td lang="en">' + esc(wordOf(k)) + '</td><td>' + esc(GLOSS[k].ipa || '') + '</td><td></td></tr>').join('');
     const w = window.open('', '_blank'); if (!w) { alert('Trình duyệt đang chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên rồi thử lại.'); return; }
-    w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Worksheet</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:2px;margin-top:22px}.f{display:flex;gap:24px;margin:14px 0}.f span{flex:1;border-bottom:1px solid #111;padding-bottom:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:5px 8px;text-align:left}ol{padding-left:22px}li p{margin:8px 0 2px;font-weight:600}li ol{font-weight:400}.k{page-break-before:always}button{padding:6px 14px;margin-bottom:10px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">🖨️ Print</button><h1>Worksheet: ' + esc(title) + '</h1><div class="f"><span>Name:</span><span>Class:</span><span>Date:</span></div>' +
+    w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Worksheet</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:2px;margin-top:22px}.f{display:flex;gap:24px;margin:14px 0}.f span{flex:1;border-bottom:1px solid #111;padding-bottom:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:5px 8px;text-align:left}ol{padding-left:22px}li p{margin:8px 0 2px;font-weight:600}li ol{font-weight:400}.k{page-break-before:always}button{padding:6px 14px;margin-bottom:10px}@media print{button{display:none}}</style></head><body><button>🖨️ Print</button><h1>Worksheet: ' + esc(title) + '</h1><div class="f"><span>Name:</span><span>Class:</span><span>Date:</span></div>' +
       (vocab ? '<h2>Part A. Key vocabulary — write the Vietnamese meaning</h2><table><tr><th>English</th><th>Pronunciation</th><th>Vietnamese</th></tr>' + vocab + '</table>' : '') +
       (body ? '<h2>Part B. Choose the best answer</h2><ol>' + body + '</ol>' : '') + '<div class="k"><h2>Answer key (teacher)</h2><p>' + key + '</p></div></body></html>');
-    w.document.close();
+    w.document.close(); w.document.querySelector('button').onclick = () => w.print();
   }
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-ws-en]') && hubCtx) worksheet(hubCtx); });
   function hub(g, meta, content, key, ws, mode) {
     const b = prog.best[key] || {};
-    const join = window.Classroom ? '<div class="join"><h2 class="prac__h prac__h--sm">Bài giáo viên giao</h2>' + window.Classroom.joinForm() + '</div>' : '';
     const card = (m) =>
       '<a class="hubcard hubcard--' + m + '" href="#/' + g.slug + '/' + meta.slug + '/' + m + '"><span class="hubcard__ico" aria-hidden="true">' + MODES[m].icon + '</span>' +
       '<span class="hubcard__t">' + MODES[m].vi + '<small class="en" lang="en">' + MODES[m].en + '</small></span><span class="hubcard__n">' + MODES[m].note + '</span>' + cell(b, m) + '</a>';
-    const fast = window.Duo && window.Duo.hasQuestions(content) ? '<a class="btn btn--go btn--lg hubgo" href="#/' + g.slug + '/' + meta.slug + '/hoc-nhanh"><span>⚡ Học nhanh 10 câu</span></a>' : '';
     hubCtx = { content: content, meta: meta, g: g };
     const efOnNow = (function () { try { return window.localStorage.getItem('sgk.enfirst') === '1'; } catch (e) { return false; } })();
     const hasQ = quizItems(content).length > 0 || vocabKeys(content).length > 0;
-    const efBar = hasQ ? '<div class="efbar"><label class="efbar__sw"><input type="checkbox" data-ef' + (efOnNow ? ' checked' : '') + '><span>🇬🇧 Làm bài bằng tiếng Anh</span></label><button type="button" class="btn btn--ghost btn--sm" data-ws-en>🖨️ Phiếu bài tập tiếng Anh</button></div>' : '';
-    const games = shown(true);
-    const gameSec = '<div class="hub hub--games">' + games.map(card).join('') + '</div>';
-    if (mode === 'tro-choi') {
-      return (ws ? '<h2 class="ws__h">Trò chơi khởi động<small class="en" lang="en">Warm-up games</small></h2>' : head(g, content, 'Trò chơi khởi động', meta)) +
-        '<p class="prac__intro">Chơi vài phút trước khi đọc bài, hoặc ôn lại từ vựng đúng lúc sắp quên. Mỗi trò chơi đều tích điểm XP.</p>' + gameSec;
-    }
-    return (ws ? '<h2 class="ws__h">Bài tập và trắc nghiệm<small class="en" lang="en">Exercises and quizzes</small></h2>' : head(g, content, 'Luyện tập', meta)) + fast + efBar + '<div class="hub">' + shown(false).map(card).join('') + '</div>' + extraAI(g, meta, key) + join;
+    /* Chỉ giữ bốn phần ôn từ vựng có ích; các trò khác vẫn còn mã, không bày ra. */
+    const games = ['the-nho', 'ghep-cap', 'nghe-chon', 'so-loi'].filter((m) => MODES[m]);
+    const go = window.Duo && window.Duo.hasQuestions(content) ? '<a class="gd-quick" href="#/' + g.slug + '/' + meta.slug + '/hoc-nhanh"><span><b>Luyện nhanh 10 câu</b><small>Khoảng 5 phút, có giải thích từng câu</small></span><em>Bắt đầu</em></a>' : '';
+    const teach = window.Roles && window.Roles.isTeacher();
+    return go + '<h2 class="gd-h3">Bài tập</h2>' + '<div class="hub">' + shown(false).map(card).join('') + '</div>' +
+      (hasQ ? '<div class="efbar"><label class="efbar__sw"><input type="checkbox" data-ef' + (efOnNow ? ' checked' : '') + '><span>Làm bài bằng tiếng Anh</span></label>' + (teach ? '<button type="button" class="btn btn--ghost btn--sm" data-ws-en>In phiếu tiếng Anh</button>' : '') + '</div>' : '') +
+      '<h2 class="gd-h3">Ôn từ vựng của bài</h2><div class="hub hub--games">' + games.map(card).join('') + '</div>' + extraAI(g, meta, key);
   }
   function head(g, content, sub, meta) {
     return '<header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a>›<a href="#/' + g.slug + '">' + esc(g.label || 'Lớp ' + g.id) + '</a>›' +

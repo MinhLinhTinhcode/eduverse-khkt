@@ -1,0 +1,332 @@
+[
+ [
+  "i1",
+  "",
+  "vi",
+  "Em gọi video cho một người ở tận nước ngoài. Hình và tiếng đến gần như ngay lập tức!"
+ ],
+ [
+  "i2",
+  "",
+  "vi",
+  "Phần lớn chúng đi trong những sợi cáp nằm dưới đáy biển."
+ ],
+ [
+  "i3",
+  "",
+  "vi",
+  "Bên trong cáp là các sợi thuỷ tinh mảnh như sợi tóc, và ánh sáng chạy trong đó. Vì sao ánh sáng không lọt ra ngoài nhỉ?"
+ ],
+ [
+  "pred",
+  "",
+  "vi",
+  "Ánh sáng chạy trong sợi thuỷ tinh dài hàng nghìn ki lô mét. Theo em, vì sao nó không lọt ra ngoài?"
+ ],
+ [
+  "o0",
+  "",
+  "vi",
+  "Đây là một đoạn cáp quang, được bóc dần từng lớp. Em nhìn vào trong cùng xem có gì nhé."
+ ],
+ [
+  "o1",
+  "",
+  "vi",
+  "Mình chui vào một sợi quang! Tia sáng chạm vào mặt ngăn giữa lõi và vỏ. Em nhìn xem nó đi đâu."
+ ],
+ [
+  "o2",
+  "",
+  "vi",
+  "Bây giờ, tăng dần góc tới. Em nhìn tia màu cam: nó nằm sát dần xuống rồi."
+ ],
+ [
+  "o3",
+  "",
+  "vi",
+  "Tăng góc tới thêm một chút nữa. Ồ! Em nhìn xem, tia màu cam đâu rồi?"
+ ],
+ [
+  "o4",
+  "",
+  "vi",
+  "Lùi ra xa để nhìn cả sợi quang. Sợi bị uốn cong, em nhìn xem ánh sáng có đi tới nơi không."
+ ],
+ [
+  "sum",
+  "",
+  "vi",
+  "Ánh sáng đi từ lõi có chiết suất lớn ra vỏ có chiết suất nhỏ hơn. Khi góc tới lớn hơn hoặc bằng góc tới hạn, toàn bộ tia sáng bị phản xạ. Đó là phản xạ toàn phần."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "fin",
+  "",
+  "vi",
+  "Ánh sáng đi vào sợi quang, chạm vào thành lõi với góc tới lớn. Toàn bộ ánh sáng bị phản xạ, nên nó ở lại bên trong."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới đúng góc tới hạn."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Làm cho tia khúc xạ biến mất."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Chạm vào lõi của sợi quang."
+ ],
+ [
+  "g0",
+  "",
+  "vi",
+  "Cáp quang là một bó nhiều sợi quang. Các lớp bọc bên ngoài giữ cho sợi quang không bị gãy và không bị ướt."
+ ],
+ [
+  "g1",
+  "",
+  "vi",
+  "Sợi quang có lõi ở giữa, vỏ ở ngoài. Khi góc tới còn nhỏ, một phần ánh sáng bị khúc xạ ra vỏ, tia khúc xạ lệch ra xa pháp tuyến."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Tăng góc tới, góc khúc xạ cũng tăng. Khi góc khúc xạ bằng chín mươi độ, góc tới lúc đó gọi là góc tới hạn."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Góc tới lớn hơn góc tới hạn thì không còn tia khúc xạ. Toàn bộ ánh sáng bị phản xạ trở lại. Đó là phản xạ toàn phần."
+ ],
+ [
+  "g4",
+  "",
+  "vi",
+  "Phản xạ toàn phần lặp lại rất nhiều lần, nên ánh sáng đi theo sợi quang tới tận đầu bên kia, kể cả khi sợi bị uốn cong."
+ ],
+ [
+  "g5",
+  "",
+  "vi",
+  "Nhờ vậy, sợi quang truyền được dữ liệu đi rất xa. Trong y học, sợi quang giúp bác sĩ nhìn vào bên trong cơ thể."
+ ],
+ [
+  "lk",
+  "",
+  "vi",
+  "Tia nước cũng giữ được ánh sáng! Nước có chiết suất lớn hơn không khí, nên ánh sáng bị phản xạ toàn phần và uốn theo dòng nước."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Mỗi sợi là một dây thuỷ tinh trong suốt, rất mảnh."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Tia ra vỏ là tia khúc xạ, màu cam."
+ ],
+ [
+  "y11",
+  "",
+  "vi",
+  "Chiết suất vỏ nhỏ hơn lõi, nên góc khúc xạ lớn hơn góc tới."
+ ],
+ [
+  "y20",
+  "Góc tới lúc này là góc tới hạn, khoảng sáu mươi chín độ.",
+  "vi",
+  "Góc tới lúc này là góc tới hạn, khoảng 69°."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Góc tới lớn hơn góc tới hạn thì chỉ còn tia phản xạ."
+ ],
+ [
+  "y31",
+  "",
+  "vi",
+  "Toàn bộ ánh sáng bị phản xạ trở lại lõi."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Ánh sáng phản xạ toàn phần rất nhiều lần trong sợi."
+ ],
+ [
+  "y41",
+  "Có hai điều kiện. Chiết suất của lõi lớn hơn chiết suất của vỏ, và góc tới lớn hơn hoặc bằng góc tới hạn.",
+  "vi",
+  "Có hai điều kiện: n₁ > n₂, và góc tới lớn hơn hoặc bằng góc tới hạn."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em đếm các sợi mảnh có đầu phát sáng."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em nhìn tia màu cam ở phía trên đường ngăn."
+ ],
+ [
+  "h11",
+  "",
+  "vi",
+  "Em so tia màu cam với đường nét đứt đi thẳng."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em nhìn tia màu cam: nó nằm sát mặt ngăn."
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em tìm tia màu cam ở phía trên đường ngăn."
+ ],
+ [
+  "h31",
+  "",
+  "vi",
+  "Em so độ sáng của hai tia màu xanh."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em dò theo tia sáng tới đầu bên phải."
+ ],
+ [
+  "h41",
+  "",
+  "vi",
+  "Em so hai số ghi trên nhãn Lõi và Vỏ."
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Tia khúc xạ lệch về phía nào?"
+ ],
+ [
+  "q31",
+  "",
+  "vi",
+  "Câu tiếp theo. Tia phản xạ thế nào?"
+ ],
+ [
+  "q41",
+  "",
+  "vi",
+  "Câu tiếp theo. Chiết suất của lõi so với vỏ thế nào?"
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Why does the light stay inside the fibre?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Light enters the fibre. It hits the wall at a large angle. All the light reflects. So it stays inside."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "This is a video call."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This is an undersea cable."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "This is an optical fibre."
+ ],
+ [
+  "w_cab",
+  "mau",
+  "en",
+  "This is a cable."
+ ],
+ [
+  "w_fib",
+  "mau",
+  "en",
+  "This is an optical fibre."
+ ],
+ [
+  "w_core",
+  "mau",
+  "en",
+  "This is the core."
+ ],
+ [
+  "w_clad",
+  "mau",
+  "en",
+  "This is the cladding."
+ ],
+ [
+  "w_inc",
+  "mau",
+  "en",
+  "This is the incident ray."
+ ],
+ [
+  "w_rfr",
+  "mau",
+  "en",
+  "This is the refracted ray."
+ ],
+ [
+  "w_rfl",
+  "mau",
+  "en",
+  "This is the reflected ray."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is water."
+ ]
+]

@@ -1,0 +1,338 @@
+[
+ [
+  "i1",
+  "[thuong]Sáng sớm, trong rừng cao su.",
+  "vi",
+  "Sáng sớm, trong rừng cao su."
+ ],
+ [
+  "i2",
+  "[cham]Người cạo mủ rạch một đường trên vỏ cây. | Mủ trắng chảy ra.",
+  "vi",
+  "Người cạo mủ rạch một đường trên vỏ cây. Mủ trắng chảy ra."
+ ],
+ [
+  "i3",
+  "[nhanh]Từ thứ mủ lỏng ấy, làm ra lốp xe vừa bền, vừa đàn hồi! | [cham]Bằng cách nào?",
+  "vi",
+  "Từ thứ mủ lỏng ấy, làm ra lốp xe vừa bền, vừa đàn hồi! Bằng cách nào?"
+ ],
+ [
+  "pred",
+  "[nhanh]Lốp xe lăn hàng nghìn ki lô mét, bị ép, bị xóc, vẫn trở lại như cũ! | [cham]Vì sao lốp xe vừa bền vừa đàn hồi?",
+  "vi",
+  "Lốp xe lăn hàng nghìn ki lô mét, bị ép, bị xóc, vẫn trở lại như cũ! Vì sao lốp xe vừa bền vừa đàn hồi?"
+ ],
+ [
+  "o0",
+  "[thuong]Dòng màu trắng kia là mủ cao su. | Nó chảy từ đâu ra?",
+  "vi",
+  "Dòng màu trắng kia là mủ cao su. Nó chảy từ đâu ra?"
+ ],
+ [
+  "o1",
+  "[nhanh]Phóng to vào bên trong mủ! | [thuong]Các hạt nhỏ đang làm gì với nhau?",
+  "vi",
+  "Phóng to vào bên trong mủ! Các hạt nhỏ đang làm gì với nhau?"
+ ],
+ [
+  "o2",
+  "[nhanh]Thêm lưu huỳnh, rồi đun nóng! | [thuong]Để ý những hạt màu vàng nhé.",
+  "vi",
+  "Thêm lưu huỳnh, rồi đun nóng! Để ý những hạt màu vàng nhé."
+ ],
+ [
+  "o3",
+  "[nhanh]Kéo căng, rồi thả! | [cham]Mẫu nào trở về như cũ?",
+  "vi",
+  "Kéo căng, rồi thả! Mẫu nào trở về như cũ?"
+ ],
+ [
+  "o4",
+  "[nhanh]Trời mưa, lốp xe lăn qua hòn đá! | [thuong]Nhìn chỗ lốp chạm hòn đá, rồi nhìn các giọt nước.",
+  "vi",
+  "Trời mưa, lốp xe lăn qua hòn đá! Nhìn chỗ lốp chạm hòn đá, rồi nhìn các giọt nước."
+ ],
+ [
+  "sum",
+  "",
+  "vi",
+  "Nhiều hạt nhỏ nối lại thành mạch dài, gọi là polymer. Lưu huỳnh nối các mạch thành mạng không gian, nên cao su bền và đàn hồi tốt."
+ ],
+ [
+  "fin",
+  "",
+  "vi",
+  "Các đơn vị nhỏ nối thành mạch dài. Lưu huỳnh nối các mạch thành một mạng bền chắc. Vì thế cao su kéo ra rồi lại trở về như cũ."
+ ],
+ [
+  "g0",
+  "",
+  "vi",
+  "Cao su thiên nhiên được lấy từ mủ cây cao su. Khi vỏ cây được rạch, mủ chảy theo rãnh xuống bát."
+ ],
+ [
+  "g1",
+  "",
+  "vi",
+  "Trong mủ có những phân tử rất dài. Mỗi phân tử gồm rất nhiều đơn vị nhỏ, gọi là mắt xích, nối với nhau. Đó là polymer."
+ ],
+ [
+  "g2",
+  "",
+  "vi",
+  "Khi đun nóng với lưu huỳnh, các mạch được nối với nhau bằng cầu nối lưu huỳnh, tạo thành mạng không gian. Đó là cao su lưu hoá."
+ ],
+ [
+  "g3",
+  "",
+  "vi",
+  "Kéo cao su chưa lưu hoá, các mạch trượt đi, thả ra không trở lại hẳn như cũ. Cao su lưu hoá có cầu nối giữ lại, nên trở về hình dạng ban đầu."
+ ],
+ [
+  "g4",
+  "",
+  "vi",
+  "Lốp xe làm từ cao su lưu hoá. Lốp đàn hồi, chịu mài mòn, không thấm nước và không thấm khí."
+ ],
+ [
+  "g5",
+  "",
+  "vi",
+  "Lốp xe cũ rất lâu phân huỷ. Ta cần thu gom để tái chế, không đốt bỏ."
+ ],
+ [
+  "lk",
+  "[thuong]Polymer có ba loại mạch. | [cham]Mạch không phân nhánh, | [cham]mạch có phân nhánh, | [cham]và mạng không gian.",
+  "vi",
+  "Polymer có ba loại mạch. Mạch không phân nhánh, mạch có phân nhánh, và mạng không gian."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Why is a tyre strong and stretchy?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Small units join to make a long chain. Sulfur links the chains into a strong network. So rubber springs back."
+ ],
+ [
+  "w_trees",
+  "mau",
+  "en",
+  "These are rubber trees."
+ ],
+ [
+  "w_lat0",
+  "mau",
+  "en",
+  "This is natural latex."
+ ],
+ [
+  "w_ty0",
+  "mau",
+  "en",
+  "This is a tyre."
+ ],
+ [
+  "w_latex",
+  "mau",
+  "en",
+  "This is natural latex."
+ ],
+ [
+  "w_tree",
+  "mau",
+  "en",
+  "This is a rubber tree."
+ ],
+ [
+  "w_mono",
+  "mau",
+  "en",
+  "This is a monomer."
+ ],
+ [
+  "w_poly",
+  "mau",
+  "en",
+  "This is a polymer."
+ ],
+ [
+  "w_sul",
+  "mau",
+  "en",
+  "This is sulfur."
+ ],
+ [
+  "w_net",
+  "mau",
+  "en",
+  "This is a network."
+ ],
+ [
+  "w_rub",
+  "mau",
+  "en",
+  "This is rubber."
+ ],
+ [
+  "w_tyre",
+  "mau",
+  "en",
+  "This is a tyre."
+ ],
+ [
+  "w_chain",
+  "mau",
+  "en",
+  "This is a chain."
+ ],
+ [
+  "exp",
+  "",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "y00",
+  "",
+  "vi",
+  "Mủ trắng chảy theo rãnh xuống bát."
+ ],
+ [
+  "y10",
+  "",
+  "vi",
+  "Mỗi hạt là một mắt xích. Cả mạch là một polymer."
+ ],
+ [
+  "y11",
+  "[ratcham]Đây là mạch không phân nhánh.",
+  "vi",
+  "Đây là mạch không phân nhánh."
+ ],
+ [
+  "y20",
+  "",
+  "vi",
+  "Cầu nối lưu huỳnh giữ các mạch với nhau."
+ ],
+ [
+  "y21",
+  "",
+  "vi",
+  "Cao su lưu hoá có mạng không gian."
+ ],
+ [
+  "y30",
+  "",
+  "vi",
+  "Cầu nối giữ các mạch, không cho trượt đi."
+ ],
+ [
+  "y40",
+  "",
+  "vi",
+  "Đó là tính đàn hồi."
+ ],
+ [
+  "y41",
+  "",
+  "vi",
+  "Cao su không thấm nước, không thấm khí."
+ ],
+ [
+  "h00",
+  "",
+  "vi",
+  "Em nhìn dòng màu trắng chảy từ vết rạch."
+ ],
+ [
+  "h10",
+  "",
+  "vi",
+  "Em nhìn các hạt: rời nhau hay đã nối với nhau?"
+ ],
+ [
+  "h11",
+  "",
+  "vi",
+  "Em dò theo một mạch, xem có chỗ nào rẽ ra không."
+ ],
+ [
+  "h20",
+  "",
+  "vi",
+  "Em nhìn các hạt màu vàng."
+ ],
+ [
+  "h21",
+  "",
+  "vi",
+  "Em nhìn cả sáu mạch: còn rời nhau không?"
+ ],
+ [
+  "h30",
+  "",
+  "vi",
+  "Em so độ dài hai mẫu lúc này."
+ ],
+ [
+  "h40",
+  "",
+  "vi",
+  "Em nhìn đáy lốp khi rời khỏi hòn đá."
+ ],
+ [
+  "h41",
+  "",
+  "vi",
+  "Em nhìn các giọt nước trên hông lốp."
+ ],
+ [
+  "q11",
+  "",
+  "vi",
+  "Câu tiếp theo. Mạch này có nhánh không?"
+ ],
+ [
+  "q21",
+  "",
+  "vi",
+  "Câu tiếp theo. Các mạch tạo thành gì?"
+ ],
+ [
+  "q41",
+  "",
+  "vi",
+  "Câu tiếp theo. Nước có thấm vào lốp không?"
+ ],
+ [
+  "nv0",
+  "",
+  "vi",
+  "Kéo tới lúc các mạch nối thành mạng không gian."
+ ],
+ [
+  "nv1",
+  "",
+  "vi",
+  "Tìm và chạm vào lưu huỳnh."
+ ],
+ [
+  "nv2",
+  "",
+  "vi",
+  "Kéo tới lúc hai mẫu cao su được thả ra."
+ ]
+]
