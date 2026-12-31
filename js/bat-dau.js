@@ -1,9 +1,10 @@
 /* ==========================================================================
-   LẦN ĐẦU MỞ APP: hai bước "Bạn là ai?" và "Học (dạy) môn gì?"
+   LẦN ĐẦU MỞ APP: "Bạn là ai?", một chạm là vào đúng giao diện. Kèm nút nhỏ đổi giao diện Học sinh, Giáo viên
    - Chỉ hỏi người mới. Máy đã có tiến độ, đã chọn vai trò hoặc đang đăng nhập thì không hỏi.
    - Chỉ hiện ở trang đầu (#/). Mở bằng đường dẫn tới bài học, bài giao, bài đo… thì không chặn.
    - Lưu ở khoá eduverse.batDau: { xong: true|false, mon: 'toan'|'khtn'|'lop'|'' }. Chỉ nằm trên máy, không đồng bộ.
-   Địa chỉ: #/bat-dau (bước 1), #/bat-dau/mon (bước 2).
+   mon còn giữ cho máy đã chọn môn ở bản 2.29 đến 2.35; bản mới không hỏi môn nữa.
+   Địa chỉ: #/bat-dau.
    ========================================================================== */
 (function () {
   'use strict';
@@ -31,25 +32,28 @@
 
   const hinh = (k, c) => (window.HinhVe ? window.HinhVe.canh(k, c) : '');
   const nut = (attr, h, vi, en) => '<li><button type="button" class="bdau-nut" ' + attr + '>' + h + '<span><b>' + vi + '</b><span lang="en">' + en + '</span></span></button></li>';
-  function khung(b, vi, en, ds, cuoi) {
-    return '<main id="main" class="gd-page bdau" data-buoc="' + b + '"><p class="bdau-b">Bước ' + b + '/2</p><h1 class="bdau-h" tabindex="-1">' + vi + '<span lang="en">' + en + '</span></h1><ul class="bdau-ds bdau-ds--' + b + '">' + ds + '</ul><p class="bdau-cuoi">' + cuoi + '</p>' + (window.Gd ? window.Gd.trongApp() : '') + '</main>';
+  function trang() {
+    return '<main id="main" class="gd-page bdau" data-buoc="1"><h1 class="bdau-h" tabindex="-1">Bạn là ai?<span lang="en">Who are you?</span></h1><ul class="bdau-ds bdau-ds--1">' + nut('data-bd-vai="student"', hinh('em-chao', 'bdau-hv'), 'Học sinh', 'Student') + nut('data-bd-vai="teacher"', hinh('chao', 'bdau-hv'), 'Giáo viên', 'Teacher') + '</ul>' + (window.Gd ? window.Gd.trongApp() : '') + '</main>';
   }
-  const BO = '<button type="button" class="bdau-phu" data-bd-bo>Bỏ qua</button>';
-  function trang(buoc) {
-    if (buoc !== 'mon') return khung(1, 'Bạn là ai?', 'Who are you?', nut('data-bd-vai="student"', hinh('em-chao', 'bdau-hv'), 'Học sinh', 'Student') + nut('data-bd-vai="teacher"', hinh('chao', 'bdau-hv'), 'Giáo viên', 'Teacher'), BO);
-    const gv = !!(window.Roles && window.Roles.isTeacher()), M = window.HinhVe ? window.HinhVe.mon : () => '';
-    return khung(2, gv ? 'Thầy cô dạy môn gì?' : 'Hôm nay em học môn gì?', gv ? 'Which subject do you teach?' : 'What are you learning today?',
-      nut('data-bd-mon="toan"', M('toan'), 'Toán', 'Mathematics') + nut('data-bd-mon="khtn"', M('hoa'), 'Khoa học tự nhiên', 'Natural Science') + nut('data-bd-mon="lop"', M('tin'), 'Tin học', 'Informatics'),
-      '<button type="button" class="bdau-phu" data-bd-lui>Quay lại</button>' + BO);
+  const toi = (h) => { if (window.location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else window.location.replace(h); };
+
+  /* Nút đổi giao diện: một nút nhỏ ghi giao diện đang dùng, một chạm là sang giao diện kia. vai: 'student' | 'teacher' */
+  function nutVai(vai) {
+    const gv = vai === 'teacher', T = ['Học sinh', 'Giáo viên'];
+    return '<button type="button" class="doi-vai" data-doi-vai="' + (gv ? 'student' : 'teacher') + '" aria-label="Đang ở giao diện ' + T[+gv] + '. Chạm để đổi sang ' + T[+!gv] + '"><img src="img/hinh/' + (gv ? 'chao' : 'linhvat') + '.webp" alt="" width="40" height="40" draggable="false"><b>' + T[+gv] + '</b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>';
   }
-  const toi = (h, thay) => { if (window.location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else if (thay) window.location.replace(h); else window.location.hash = h; };
+  function datVai(v) {
+    if (window.Talk) window.Talk.datVai(v === 'teacher' ? 'thay' : 'em');   /* trang Luyện nói mở đúng phần */
+    if (!dangNhap() && window.Roles) window.Roles.set(v);                   /* đang đăng nhập thì vai trò do tài khoản quyết định */
+  }
 
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-bd-vai], [data-bd-mon], [data-bd-bo], [data-bd-lui]'); if (!b) return;
-    if (b.hasAttribute('data-bd-vai')) { luu({ xong: false, mon: mon() }); if (window.Roles) window.Roles.set(b.getAttribute('data-bd-vai')); toi('#/bat-dau/mon'); }
-    else if (b.hasAttribute('data-bd-mon')) { luu({ xong: true, mon: b.getAttribute('data-bd-mon') }); toi('#/', true); }
-    else if (b.hasAttribute('data-bd-lui')) toi('#/bat-dau', true);
-    else { luu({ xong: true, mon: mon() }); toi('#/', true); }
+    const b = e.target.closest && e.target.closest('[data-bd-vai], [data-doi-vai]'); if (!b) return;
+    const v = b.dataset.bdVai || b.dataset.doiVai, noi = /^#\/giao-tiep/.test(window.location.hash);
+    if (b.dataset.bdVai) { luu({ xong: true, mon: mon() }); window.location.replace('#/'); datVai(v); toi('#/'); return; }
+    if (noi) window.location.replace('#/giao-tiep');                        /* bỏ phần đuôi "thay", "em" để trang vẽ lại theo vai mới */
+    datVai(v); toi(noi ? '#/giao-tiep' : '#/');
+    const m = document.querySelector('.doi-vai'); if (m) m.focus({ preventScroll: true });
   });
-  window.BatDau = { can: can, trang: trang, mon: mon, get: get };
+  window.BatDau = { can: can, trang: trang, mon: mon, get: get, nutVai: nutVai };
 })();

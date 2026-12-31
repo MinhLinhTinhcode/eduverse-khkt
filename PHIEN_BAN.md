@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.36 — 31/12/2026
+
+Bớt thao tác, bớt nút, theo góp ý của giáo viên hướng dẫn: thân thiện và dễ dùng đặt lên hàng đầu. Không đổi cơ sở dữ liệu.
+
+- **Nói thử một chạm:** bấm là micro mở, đọc xong (ngừng khoảng 2 giây) máy tự chấm phần trăm, đánh dấu từ chưa đúng và gần đúng; chạm từ đó để nghe mẫu. Bỏ ba bước Nghe, Nói theo, Tự nói.
+- Cách tính: phần trăm = (số từ đúng + một nửa số từ gần đúng) / tổng số từ. Máy chấm theo từ nghe được, chỉ để tham khảo.
+- **Đổi giao diện một chạm:** một nút nhỏ Học sinh / Giáo viên ở trang đầu và trang Luyện nói, thay cho hai nút to và đường dẫn "Đổi vai trò hoặc môn".
+- **Vào app một chạm:** chọn Học sinh hoặc Giáo viên là vào luôn, bỏ bước chọn môn và nút Bỏ qua.
+- Luyện nói bỏ dãy câu mẫu phải kéo ngang (các câu này vẫn có trong từng nhóm). Màn hình dịch xong: thanh tốc độ chuyển vào mục Thêm.
+- Linh vật trang đầu nhỏ hơn, có hoạt cảnh: nhún, bật nhảy, vẫy tay, nháy mắt.
+
 ## 2.35.1 — 31/12/2026
 
 - Nói để dịch: bỏ dòng "Người nói", vì đã chọn Học sinh hoặc Giáo viên ở trang Luyện nói. Vào từ mục Giáo viên thì linh vật đeo kính, vào từ mục Học sinh thì quàng khăn đỏ.

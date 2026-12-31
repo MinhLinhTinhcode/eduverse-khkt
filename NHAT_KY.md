@@ -602,3 +602,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** sửa giao diện, mã và bài kiểm thử.
 
 **Kết quả thử:** giả lập nghe và đọc trên máy thử, không phải micro thật.
+
+## 31/12/2026: bản 2.36, bớt thao tác
+
+**Giáo viên hướng dẫn yêu cầu:** Nói thử bấm là nói luôn, máy chấm phần trăm và đánh dấu chỗ sai; đổi Học sinh, Giáo viên bằng một chạm; đừng nhiều nút; linh vật trang đầu nhỏ hơn và có hành động dễ thương.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** sửa mã, dựng hoạt cảnh bằng Blender, viết kiểm thử.
+
+**Kết quả thử:** giả lập giọng nói trên máy thử, không phải micro thật, không phải người dùng.

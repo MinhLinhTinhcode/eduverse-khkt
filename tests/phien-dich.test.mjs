@@ -55,3 +55,16 @@ test('câu thường nói trong lớp, đủ cách gọi: dịch đúng, không 
   for (const [v, t, m] of [['thay', 'Mời bạn ngồi xuống', 'Sit down, please.'], ['thay', 'Mở sách giáo khoa trang 10', 'Open your books to page 10.'], ['thay', 'Các bạn mở sách trang năm', 'Open your books to page 5.'], ['thay', 'Mời em đứng lên', 'Stand up, please.'], ['thay', 'Mời bạn lên bảng', 'Come to the board, please.'], ['thay', 'Đóng cửa lại', 'Close the door, please.'], ['thay', 'Bật quạt lên', 'Turn on the fan, please.'], ['thay', 'Các em làm bài tập 7', 'Do exercise 7.'], ['thay', 'Nộp bài đi các em', 'Hand in your work, please.'], ['thay', 'Đúng rồi', "That's correct."], ['em', 'Mời bạn ngồi xuống', 'Sit down, please.'], ['em', 'Cô ơi em xong rồi', "I've finished."], ['em', 'Em mượn bút', 'May I borrow a pen, please?']]) co(t, 'vi', v, m);
   khong('Mời bạn Lan ngồi xuống', 'vi', 'thay'); khong('Các em đừng ngồi xuống', 'vi', 'thay'); khong('Các em không đúng giờ', 'vi', 'thay'); khong('Em không ngồi xuống', 'vi', 'em');
 });
+
+test('chấm câu vừa đọc: phần trăm khớp số từ đúng, đánh dấu đúng từ sai', () => {
+  const c = (en, ...n) => P.chamCau(en, n, W.SpeakCheck), CAU = 'Open your books to page 20.';
+  let r = c(CAU, 'open your books to page 20'); assert.equal(r.pct, 100); assert.equal(r.dung, 6); assert.equal(r.sai + r.gan, 0);
+  assert.equal(c(CAU, 'open your books to page twenty').pct, 100);
+  r = c(CAU, 'open your box to page 20'); assert.equal(r.tu[2], 'sai'); assert.equal(r.sai, 1); assert.equal(r.pct, 83);
+  r = c(CAU, 'open your book to page 20'); assert.equal(r.tu[2], 'gan'); assert.equal(r.pct, 92);
+  r = c(CAU, 'hello'); assert.equal(r.pct, 0); assert.equal(r.sai, 6);
+  r = c(CAU, ''); assert.equal(r.pct, 0); assert.equal(r.nghe, '');
+  assert.equal(c(CAU, 'open the door', 'open your books to page 20').pct, 100);   /* lấy bản nghe khớp nhất */
+  r = c('Don\'t worry.', 'don\'t worry'); assert.equal(r.pct, 100); assert.equal(c('...', 'a').pct, 0);
+  assert.equal(c('It\'s time for a warm-up.', 'it\'s time for a warm up').pct, 100);
+});
