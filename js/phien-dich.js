@@ -68,6 +68,11 @@
   }
   const chuan = (s, lang) => boDem(lang === 'vi' ? tuVi(s) : tuEn(s), lang).join(' ');
 
+  /* Khoá lỏng cho câu tiếng Việt: bỏ lời gọi và lời mời ở đầu câu, vì "Mời bạn ngồi xuống", "Các em ngồi xuống đi", "Ngồi xuống" là một ý.
+     Thầy cô: bỏ "mời, hãy, bây giờ" và "các em, em, các bạn, bạn, cả lớp". Học sinh: chỉ bỏ "dạ, thưa cô, cô ơi" (chữ "em" là người nói, phải giữ). */
+  const GOI = { thay: /^(?:(?:mời|hãy|nào|bây giờ|giờ|rồi) |(?:tất cả )?(?:các em học sinh|các em|các bạn|các con|cả lớp|lớp mình|em|bạn|con)(?! nào)(?: ơi| hãy)? )/, em: /^(?:dạ|vâng|ạ|thưa thầycô|thầycô ơi|bạn ơi) / };
+  function long(k, vai) { let x = k.replace(/ giáo khoa(?= |$)/g, '').replace(/ (?:các em|các bạn|cả lớp|em|với|thôi|nha)$/, (m) => (vai === 'thay' || !/em$/.test(m) ? '' : m)), y; if (vai === 'em') x = x.replace(/ thầycô ơi$/, ''); for (let i = 0; i < 4; i++) { y = x.replace(GOI[vai], ''); if (y === x || !y) break; x = y; } return boDem(x.split(' '), 'vi').join(' '); }
+
   /* ---------- Hai câu khác nhau về số, phủ định, tên riêng thì không bao giờ coi là một ---------- */
   const PHU = { vi: new Set(['không', 'chưa', 'đừng', 'chẳng', 'chả']), en: new Set(['not', 'no', 'never']) };
   const soCua = (w) => w.filter((x) => /^\d+$/.test(x)).join(','), phuCua = (w, l) => w.filter((x) => PHU[l].has(x)).join(',');
@@ -96,7 +101,7 @@
   const TRONG = /\.\.\.|…/;
   function lap(cau, khac, dien, gop) {
     const L = { em: { vi: [], en: [] }, thay: { vi: [], en: [] } }, theoEn = {};
-    const them = (vai, lang, s, x, kieu) => { const k = chuan(s, lang); if (k) L[vai][lang].push({ k: k, x: x, kieu: kieu }); };
+    const them = (vai, lang, s, x, kieu) => { const k = chuan(s, lang); if (k) L[vai][lang].push({ k: k, g: lang === 'vi' ? long(k, vai) : k, x: x, kieu: kieu }); };
     cau.forEach((c) => { const k = c.vai + '|' + c.en; if (!theoEn[k]) theoEn[k] = c; if (TRONG.test(c.en + c.vi)) return; const kieu = gop && gop[c.en] ? 'gop' : 'goc'; them(c.vai, 'en', gach(c.en), c, kieu); bienThe(c.vi).forEach((v) => them(c.vai, 'vi', v, c, kieu)); });
     /* Câu cho thay số: chỗ số thành "#" */
     const mau = [], thang = (s) => s.replace(/(^| )\d+(?= |$)/, '$1#');
@@ -120,7 +125,8 @@
       /* một câu nói có thể mang hai nghĩa ("Em chào cô ạ": lúc đến hay lúc về): giữ câu còn lại để người dùng tự chọn */
       if (a) { const kia = lang === 'vi' && a.kieu === 'goc' && T.find((z) => z.kieu === 'goc' && chuan(z.x.en, 'en') !== chuan(a.x.en, 'en')); return { c: a.x, kieu: a.kieu, kia: kia ? kia.x : null }; }
       const so = k.match(/(?:^| )(\d+)(?= |$)/);
-      if (so) { const h = k.replace(/(^| )\d+(?= |$)/, '$1#'); for (const m of TV.mau) { if (m.vai !== v) continue; const n = +so[1], K = lang === 'vi' ? m.vi : [m.en].concat(m.enKhac || []); if (n >= m.k[0] && n <= m.k[1] && K.some((z) => ganNhu(z, h, lang))) return { c: thaySo(m.x, n), kieu: 'so' }; } }
+      if (so) { const h = k.replace(/(^| )\d+(?= |$)/, '$1#'); for (const m of TV.mau) { if (m.vai !== v) continue; const n = +so[1], K = lang === 'vi' ? m.vi : [m.en].concat(m.enKhac || []); if (n >= m.k[0] && n <= m.k[1] && K.some((z) => ganNhu(z, h, lang) || (lang === 'vi' && long(z, v) === long(h, v)))) return { c: thaySo(m.x, n), kieu: 'so' }; } }
+      if (lang === 'vi') { const g = long(k, v), T2 = g.indexOf(' ') > 0 ? D.filter((z) => z.g === g && !khacNghia(z.k, k, lang)) : [], c = T2.find((z) => z.kieu === 'goc') || T2[0]; if (c) return { c: c.x, kieu: 'long' }; }
       const b = D.find((z) => ganNhu(z.k, k, lang)); if (b) return { c: b.x, kieu: 'nhe' };
     }
     return null;
@@ -134,7 +140,7 @@
     if (P.length > 1) { const L = P.map((s) => mot(s, o.lang, o.vai, TV)); return L.every(Boolean) ? ra(L) : { ok: false, thieu: P.filter((s, i) => !L[i]) }; }
     /* Máy nghe thường không ghi dấu chấm: thử tách làm hai câu có sẵn, khớp đúng cả hai */
     const w = String(text).trim().split(/\s+/);
-    for (let i = 2; i <= w.length - 2; i++) { const a = mot(w.slice(0, i).join(' '), o.lang, o.vai, TV), b = a && a.kieu !== 'nhe' && mot(w.slice(i).join(' '), o.lang, o.vai, TV); if (a && b && b.kieu !== 'nhe') return ra([a, b]); }
+    for (let i = 2; i <= w.length - 2; i++) { const a = mot(w.slice(0, i).join(' '), o.lang, o.vai, TV), b = a && !/nhe|long/.test(a.kieu) && mot(w.slice(i).join(' '), o.lang, o.vai, TV); if (a && b && !/nhe|long/.test(b.kieu)) return ra([a, b]); }
     return { ok: false, thieu: [String(text).trim()] };
   }
   /* Trong nhiều bản nghe được, ưu tiên bản có trong thư viện */

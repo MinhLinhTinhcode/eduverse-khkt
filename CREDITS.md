@@ -157,3 +157,4 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 - Phiên âm IPA (`js/data/ipa-cau.js`): sinh từ từ điển phát âm của Misaki / Kokoro (Apache 2.0) bằng `tools/tao-ipa-cau.py`, một số từ sửa tay. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
 - Bảng "Cách nói khác" (`js/data/cau-lop.js`): AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
 - Giọng đọc và nhận dạng giọng nói: của trình duyệt và máy người dùng.
+- Cách đi của màn hình (bảng, một nút micro, tấm nghe trượt lên): học theo app "Halo phiên dịch" (buimai123.github.io) trong video nhóm gửi ngày 31/12/2026; không dùng lại mã, hình hay linh vật của app đó. Hơn 50 câu thêm: AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]

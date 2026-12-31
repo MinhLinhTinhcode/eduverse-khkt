@@ -507,7 +507,7 @@
   function cauGoc() {
     if (GOC) return GOC; GOC = []; const co = {}, them = (en, vi, vai) => { const k = vai + '|' + en; if (!co[k]) { co[k] = 1; GOC.push({ en: en, vi: vi, vai: vai }); } };
     STUDENT.forEach((g) => g.items.forEach((x) => them(x[0], x[1], 'em'))); ((window.Phrases && window.Phrases.groups) || []).forEach((g) => g.items.forEach((x) => them(x[0], x[1], 'thay')));
-    Object.keys(C.dap).forEach((en) => { const vai = co['thay|' + en] ? 'em' : 'thay'; C.dap[en].forEach((d) => them(d[0], d[1], vai)); }); return GOC;
+    Object.keys(C.dap).forEach((en) => { const vai = co['thay|' + en] ? 'em' : 'thay'; C.dap[en].forEach((d) => them(d[0], d[1], vai)); }); (C.them || []).forEach((x) => them(x[1], x[2], x[0])); return GOC;
   }
   const thuVien = () => TV || (TV = window.PhienDich.lap(cauGoc(), C.khac, C.dien, C.gop));
   window.Talk = { render: render, tabs: tabs, search: search, cauGoc: cauGoc, thuVien: thuVien, docViet: (en) => docOf(window.PhienDich ? window.PhienDich.chuSo(en) : en), vai: () => pref().tab, datVai: (v) => { const p = pref(); p.tab = v; setPref(p); } };

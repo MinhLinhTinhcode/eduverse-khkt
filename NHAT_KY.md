@@ -536,3 +536,4 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Đã thử:** kiểm thử hàm và chạy cả luồng trên trình duyệt với micro, giọng đọc GIẢ LẬP ở 360 px và 1280 px.
 **Chưa thử:** điện thoại thật (Android, iPhone), giọng đọc thật, người học thật. Chưa hỏi ba người xem có nhầm với app khác không (mục 9.4).
+- Sửa theo video nhóm gửi ngày 31/12: câu "Mời bạn ngồi xuống" và "Mở sách giáo khoa trang 10" trước đó app chưa nhận ra; đã sửa cách so câu, thêm câu và làm lại màn hình.

@@ -5,7 +5,7 @@ const dich = (text, lang, vai, goi = 'cô') => P.tim(text, { lang, vai, goi }, T
 
 test('bộ câu mục 11, nói tiếng Việt: đúng kết quả Đợt 1', () => {
   co('Các em mở sách trang hai mươi nhé.', 'vi', 'thay', 'Open your books to page 20.'); co('Em ngồi xuống đi.', 'vi', 'thay', 'Sit down, please.'); co('Em không hiểu ạ.', 'vi', 'em', "I don't understand.");
-  khong('Đừng mở sách.', 'vi', 'thay'); khong('Hôm qua em bị ốm nên em chưa làm bài tập.', 'vi', 'em'); khong('Bạn Lan làm tốt lắm!', 'vi', 'thay'); khong('Mấy giờ rồi ạ?', 'vi', 'em');
+  khong('Đừng mở sách.', 'vi', 'thay'); khong('Hôm qua em bị ốm nên em chưa làm bài tập.', 'vi', 'em'); khong('Bạn Lan làm tốt lắm!', 'vi', 'thay'); co('Mấy giờ rồi ạ?', 'vi', 'em', 'What time is it?');
 });
 test('bộ câu mục 11, nói tiếng Anh: đúng kết quả Đợt 1', () => {
   co('May I go out?', 'en', 'em', 'Em xin phép ra ngoài ạ?'); co('Work in groups of four.', 'en', 'thay', 'Làm việc theo nhóm bốn người.'); co('I no understand.', 'en', 'em', 'Em chưa hiểu ạ.');
@@ -54,4 +54,8 @@ test('phụ đề: ước lượng tăng dần, đổi vị trí ký tự ra s�
 test('hai loại phiên âm: mọi câu có IPA Anh – Anh và Anh – Mỹ', () => {
   const thieu = W.Talk.cauGoc().filter((c) => !P.ipa(P.gach(c.en), 'en-GB') || !P.ipa(P.gach(c.en), 'en-US')); assert.deepEqual([...thieu.map((c) => c.en)], []);
   assert.equal(P.ipa('Open your books to page 20.', 'en-GB'), '/ˈəʊpən jɔː bʊks tə peɪdʒ ˈtwenti/'); assert.equal(P.ipa('Good morning, teacher.', 'en-US'), '/gʊd ˈmɔːrnɪŋ ˈtiːtʃər/'); assert.equal(P.ipa('Hello, zzzx.', 'en-GB'), '');
+});
+test('câu thường nói trong lớp, đủ cách gọi: dịch đúng, không nhầm sang câu khác', () => {
+  for (const [v, t, m] of [['thay', 'Mời bạn ngồi xuống', 'Sit down, please.'], ['thay', 'Mở sách giáo khoa trang 10', 'Open your books to page 10.'], ['thay', 'Các bạn mở sách trang năm', 'Open your books to page 5.'], ['thay', 'Mời em đứng lên', 'Stand up, please.'], ['thay', 'Mời bạn lên bảng', 'Come to the board, please.'], ['thay', 'Đóng cửa lại', 'Close the door, please.'], ['thay', 'Bật quạt lên', 'Turn on the fan, please.'], ['thay', 'Các em làm bài tập 7', 'Do exercise 7.'], ['thay', 'Nộp bài đi các em', 'Hand in your work, please.'], ['thay', 'Đúng rồi', "That's correct."], ['em', 'Mời bạn ngồi xuống', 'Sit down, please.'], ['em', 'Cô ơi em xong rồi', "I've finished."], ['em', 'Em mượn bút', 'May I borrow a pen, please?']]) co(t, 'vi', v, m);
+  khong('Mời bạn Lan ngồi xuống', 'vi', 'thay'); khong('Các em đừng ngồi xuống', 'vi', 'thay'); khong('Các em không đúng giờ', 'vi', 'thay'); khong('Em không ngồi xuống', 'vi', 'em');
 });

@@ -7,6 +7,8 @@ Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ba
 Luyện nói, Đợt 1 "Nói để dịch" (`#/giao-tiep/phien`).
 
 - Nói hoặc gõ tiếng Việt thì nghe câu tiếng Anh, và ngược lại. Câu lấy từ thư viện có sẵn, không gọi mạng. Không có câu thì báo thật và đưa tối đa ba câu gần giống.
+- Màn hình làm theo cách đi của app "Halo phiên dịch" trong video nhóm gửi: một bảng to, một nút micro, tấm nghe trượt từ dưới lên, ba nút lớn sau khi dịch. Hình, màu, linh vật là của EduVerse.
+- Nhận được nhiều cách gọi hơn ("Mời bạn…", "Các em…", "Các bạn…", "sách giáo khoa trang…"); thêm hơn 50 câu thường nói [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT].
 - Phụ đề sáng theo giọng, bốn chế độ. Thanh tốc độ 70–130 từ/phút.
 - Tập nói ba bước: Nghe, Nói theo từng cụm, Tự nói. "Câu của tôi" lưu tối đa 30 câu trên máy.
 - Hai loại phiên âm cho mọi câu trong Luyện nói: IPA (Anh – Anh hoặc Anh – Mỹ theo giọng đang chọn) và đọc kiểu Việt. Bật, tắt riêng từng loại.
