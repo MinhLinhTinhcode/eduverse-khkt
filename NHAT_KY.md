@@ -582,3 +582,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** gộp nhánh `khung-thi-nghiem` (2.32) với bản 2.29 của kho `buimai123`; dựng cử động linh vật bằng Blender; sửa nút và chữ.
 
 **Kết quả thử (máy thử, không phải người dùng):** `npm test` 250/250; e2e-giao-dien 10391/10391; e2e-bat-dau 136/136; e2e-khung-tn 147/147; e2e-noi-de-dich 173/173; e2e-tai-khoan 69/69; e2e-linh-vat 48/48. Chưa thử trên điện thoại thật.
+
+## 31/12/2026: bản 2.34, thẻ thí nghiệm
+
+**Giáo viên hướng dẫn yêu cầu:** ghi "KHTN 9 - Bài 11"; bỏ chữ "bản nháp" trên thẻ; bỏ nhãn "Làm thí nghiệm" trùng; ảnh đại diện đẹp hơn.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** dựng 12 ảnh bìa bằng Blender, sửa thẻ và cách ghi tên bài, viết `tests/e2e-the-thi-nghiem.mjs`.
+
+**Kết quả thử:** chạy trên máy thử, không phải người dùng. Chưa thử trên điện thoại thật.

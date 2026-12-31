@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.34 — 31/12/2026
+
+Thẻ thí nghiệm gọn và đẹp hơn, theo góp ý của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.
+
+- Tên bài ghi thống nhất "KHTN 9 - Bài 11" ở trang đầu, trang Thí nghiệm, thanh đầu bài học, phiếu in, giao bài.
+- Thẻ ở trang Thí nghiệm bỏ chữ "bản nháp". Nhãn "chờ giáo viên duyệt" vẫn còn bên trong từng bài, từng thí nghiệm.
+- Bỏ nhãn "Làm thí nghiệm", "Xem mô hình 3D" trùng ý; tên thẻ bỏ chữ "Thí nghiệm" ở đầu ("Định luật Ohm").
+- 12 ảnh bìa mới (`img/bia/`) cho 249 thẻ thí nghiệm trước đây dùng hình nhỏ trên nền trống.
+
 ## 2.33 — 31/12/2026 (nhánh `gop-2.33`, CHỜ DUYỆT)
 
 Gộp phần làm ở kho `buimai123/eduverse-khkt` (bản 2.29 bên đó) vào bản 2.32. Trang đầu dùng ảnh bìa của từng mô hình 3D.

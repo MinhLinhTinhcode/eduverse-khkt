@@ -54,7 +54,7 @@
   function head(g, l, active) {
     const b = '#/' + g.slug + '/' + l.slug, T = [['sach', 'Sách', b], ['tu-va-cau', 'Từ và câu', b + '/tu-va-cau'], ['thi-nghiem', 'Thí nghiệm', b + '/thi-nghiem'], ['luyen-tap', 'Luyện tập', b + '/luyen-tap']];
     return '<header class="gd-lbar"><div class="gd-lbar__in"><a class="gd-lbar__b" href="#/' + g.slug + '" aria-label="Về danh sách bài">' + window.Gd.ic('next') + '</a>' +
-      '<p class="gd-lbar__t"><small>' + esc(g.subject.replace('Khoa học tự nhiên', 'KHTN')) + ', bài ' + esc(l.number) + '</small><b>' + esc(l.vi) + '</b></p>' +
+      '<p class="gd-lbar__t"><small>' + esc(g.subject.replace('Khoa học tự nhiên', 'KHTN')) + ' - Bài ' + esc(l.number) + '</small><b>' + esc(l.vi) + '</b></p>' +
       '<a class="gd-btn ks-day" href="' + b + '/day">Dạy bài này</a></div><nav class="gd-ltabs" aria-label="Các phần của bài">' +
       T.map((t) => '<a href="' + t[2] + '"' + (t[0] === active ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav></header>';
   }
@@ -175,7 +175,7 @@
   /* ---------- Phiếu in A4 ---------- */
   function pPhieu() {
     const k = cur.k, t = k.thiNghiem;
-    return '<p class="ks-inra"><button type="button" class="gd-btn gd-btn--sea" data-ks-in>In phiếu</button> <a class="gd-btn" href="' + cur.base + '/day">Quay lại</a></p><article class="ks-phieu"><header><b>' + esc(sach().ten) + ', bài ' + esc(cur.l.number) + '. ' + esc(cur.l.vi) + '</b><span>Nhóm: ……………… Lớp: ………</span></header>' +
+    return '<p class="ks-inra"><button type="button" class="gd-btn gd-btn--sea" data-ks-in>In phiếu</button> <a class="gd-btn" href="' + cur.base + '/day">Quay lại</a></p><article class="ks-phieu"><header><b>' + esc(sach().ten) + ' - Bài ' + esc(cur.l.number) + '. ' + esc(cur.l.vi) + '</b><span>Nhóm: ……………… Lớp: ………</span></header>' +
       '<h2>1. Words / Từ khoá. Nối từ với nghĩa</h2><div class="ks-noi2"><ol>' + [0, 1, 2, 5].map((i) => '<li lang="en">' + esc(term(i).w) + '</li>').join('') + '</ol><ol type="a">' + [2, 5, 0, 1].map((i) => '<li>' + esc(term(i).vi) + '</li>').join('') + '</ol></div>' +
       '<h2>2. Predict / Dự đoán</h2><p lang="en">When the voltage doubles, I predict that the current will ☐ double ☐ halve ☐ stay the same.</p><p><i>Khi hiệu điện thế tăng gấp đôi, em dự đoán dòng điện sẽ tăng gấp đôi / giảm một nửa / không đổi.</i></p>' +
       '<h2>3. Observe / Quan sát. Ghi số chỉ ampe kế (R = ' + t.R + ' Ω)</h2><table><tr><th>U (V)</th>' + t.U.map((u) => '<td>' + u + '</td>').join('') + '</tr><tr><th>I (A)</th>' + t.U.map(() => '<td>&nbsp;</td>').join('') + '</tr><tr><th>U/I (Ω)</th>' + t.U.map((u) => '<td>' + (u ? '&nbsp;' : '×') + '</td>').join('') + '</tr></table>' +
@@ -199,7 +199,7 @@
   }
   function slide(b) {
     const k = cur.k, t = k.thiNghiem;
-    if (b.kieu === 'bia') return '<div class="kd-bia"><div><p>' + esc(sach().ten) + ', bài ' + esc(cur.l.number) + '</p><h1>' + esc(cur.l.vi) + '</h1>' + EN(cur.l.en, 'kd-en') + '<p class="kd-trang">SGK trang ' + (cur.muc === 2 ? t.trang : k.trang) + '</p></div><figure>' + qr(url()) + '<figcaption>Quét để vào bài<small>' + esc(url().replace(/^https?:\/\//, '')) + '</small></figcaption></figure></div>';
+    if (b.kieu === 'bia') return '<div class="kd-bia"><div><p>' + esc(sach().ten) + ' - Bài ' + esc(cur.l.number) + '</p><h1>' + esc(cur.l.vi) + '</h1>' + EN(cur.l.en, 'kd-en') + '<p class="kd-trang">SGK trang ' + (cur.muc === 2 ? t.trang : k.trang) + '</p></div><figure>' + qr(url()) + '<figcaption>Quét để vào bài<small>' + esc(url().replace(/^https?:\/\//, '')) + '</small></figcaption></figure></div>';
     if (b.kieu === 'tu') return '<ul class="kd-tu">' + b.tu.map((i) => { const x = term(i); return '<li><b lang="en">' + esc(x.w) + '</b><span class="ipa">' + esc(x.ipa) + '</span><span class="kd-vi">' + esc(x.vi) + '</span>' + nghe(x.w) + '</li>'; }).join('') + '</ul>';
     if (b.kieu === 'doc') return '<ul class="kd-doc">' + k.doc.map((d) => '<li><strong>' + esc(d[0]) + '</strong><span lang="en">' + esc(d[1]) + '</span>' + nghe(d[1]) + '</li>').join('') + '</ul>';
     if (b.kieu === 'dudoan') return '<div class="kd-hoi"><h1 lang="en">' + esc(t.duDoan.en) + '</h1><p class="kd-vi">' + esc(t.duDoan.vi) + '</p>' + nut(t.duDoan.chon, st.doan, t.duDoan.dung, 'doan', false) + '<p class="kd-mau" lang="en">I predict that the current will <u>' + (st.doan == null ? '…………' : esc(t.duDoan.chon[st.doan][1])) + '</u>.</p></div>';

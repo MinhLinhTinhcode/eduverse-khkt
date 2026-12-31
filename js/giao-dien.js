@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.33 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.34 (31/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -27,6 +27,10 @@
   /* Linh vật bạch tuộc vàng và dụng cụ: tệp ở img/hinh/, gọi qua js/hinh-ve.js. Dựng lại bằng tools/hinh-3d/. */
   const linhVat = (k) => window.HinhVe.canh(k || 'linhvat', 'gd-lv');
   const art = (k) => window.HinhVe.mon(k);
+  /* Cách ghi tên bài thống nhất: "KHTN 9 - Bài 11" */
+  const tenBai = (g, so) => (sub(g)[2].replace('Khoa học tự nhiên', 'KHTN') + ' ' + g.id + ' - ' + (so === 'ÔT' ? 'Ôn tập' : so === 'TC' ? 'Tra cứu' : 'Bài ' + so)).replace(/ /g, '\u00a0');
+  /* Ảnh bìa thí nghiệm (img/bia/): ảnh riêng cho định luật Ohm và kim loại, còn lại theo chủ đề */
+  const bia = (x) => '<img src="img/bia/' + (/^circ-(ohm|ohmlaw|tu-lap|wire|bands)$/.test(x.id) ? 'ohm' : /^(chem-(free|hcl|salt|water|zn)|ser-(water|acid|salt|predict))$/.test(x.id) ? 'kimloai' : x.topic) + '.webp" alt="" width="640" height="400" loading="lazy" decoding="async">';
   const IC = {
     hoc: 'M4 5.500C7 4.500 10 5 12 6.500c2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6.500v13', lab: 'M9 3h6M10 3v6l-5.500 9A2 2 0 0 0 6.200 21h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9',
     noi: 'M4 5h16v11H11l-5 4v-4H4zM8.500 9.500h7M8.500 12.500h4', toi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.6-4 3.600-6 7.500-6s6.900 2 7.500 6',
@@ -91,7 +95,7 @@
     if (!resume) { g = cua(chon) || grades.find((x) => /^khtn/.test(x.slug)) || grades[0]; l = g && (lessonsOf(g).find((x) => window.KemSach && window.KemSach.has(x.content)) || lessonsOf(g).find(hasContent)); }
     const name = u ? (u.cloud ? u.name : String(u.name || u.username).trim().split(/\s+/).pop()) : '';
     const day = gv && l && window.KemSach && window.KemSach.has(l.content), u0 = l ? '#/' + g.slug + '/' + l.slug : '';
-    const cta = l ? '<p class="gd-hero__s">' + (resume ? (gv ? 'Bài thầy cô mở gần đây' : 'Bài em đang học') : (gv ? 'Bài gợi ý' : 'Bắt đầu từ bài này nhé')) + '</p><p class="gd-hero__l">' + esc(sub(g)[2]) + ' ' + esc(g.id) + ', bài ' + esc(l.number) + '<b>' + esc(l.vi) + '</b></p>' +
+    const cta = l ? '<p class="gd-hero__s">' + (resume ? (gv ? 'Bài thầy cô mở gần đây' : 'Bài em đang học') : (gv ? 'Bài gợi ý' : 'Bắt đầu từ bài này nhé')) + '</p><p class="gd-hero__l">' + esc(tenBai(g, l.number)) + '<b>' + esc(l.vi) + '</b></p>' +
       '<p class="gd-hero__n"><a class="gd-btn gd-btn--sun" href="' + u0 + (day ? '/day' : '') + '">' + (gv ? (day ? 'Dạy bài này' : 'Mở bài') : (resume ? 'Học tiếp' : 'Bắt đầu học')) + '</a>' + (gv ? '<a class="gd-btn" href="#/giao-tiep/thay">Câu nói trên lớp</a>' : '') + '</p>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
     const chao = name ? 'Chào ' + esc(name) + '!' : gv ? 'Chào thầy cô!' : 'Chào em!';
     /* Mô hình 3D: ưu tiên đúng bài đang mở, rồi tới mô hình tiêu biểu của môn. Môn chưa có thì mời làm thí nghiệm. */
@@ -99,7 +103,7 @@
     const mh = (l && MO_HINH.find((m) => co(m, l.content))) || (mk === 'khtn' ? MO_HINH.find((m) => co(m, 'khtn9-bai16')) : MO_HINH.find((m) => dau(m, mk + '9-')));
     const tn = !mh && l && (labsOf(l.content)[0] || (window.Gd.labs().find((x) => x.topic === (mk === 'lop' ? 'tin' : mk))));
     const the = mh ? '<a class="gd-xem" href="' + mh.href + '"><span class="gd-xem__a gd-xem__a--anh"><img src="' + mh.href + 'anh/bia.webp" alt="" width="480" height="300" decoding="async"><em class="gd-3d">3D</em></span><span class="gd-xem__t"><b>' + esc(mh.vi.replace(/^Mô hình 3D: /, '')) + '</b>' + en(mh.en.replace(/^3D model: /, '')) + '<small>' + esc(mh.bai) + '</small></span><span class="gd-btn gd-btn--sea">Xem mô hình 3D</span></a>'
-      : tn ? '<a class="gd-xem" href="#/thi-nghiem/' + tn.id + '"><span class="gd-xem__a">' + art(tn.topic) + '</span><span class="gd-xem__t"><b>' + esc(tn.vi) + '</b>' + en(tn.en) + '</span><span class="gd-btn gd-btn--sea">Làm thí nghiệm</span></a>' : '';
+      : tn ? '<a class="gd-xem" href="#/thi-nghiem/' + tn.id + '"><span class="gd-xem__a gd-xem__a--anh">' + bia(tn) + '</span><span class="gd-xem__t"><b>' + esc(tn.vi) + '</b>' + en(tn.en) + '</span><span class="gd-btn gd-btn--sea">Làm thí nghiệm</span></a>' : '';
     if (cua(chon)) mon.sort((a, b) => (b.slug.indexOf(chon + '-') === 0) - (a.slug.indexOf(chon + '-') === 0));
     const labs = ['circ-ohm', 'chem-free', 'w42-scope'].map(labById).filter(Boolean);
     return '<main id="main" class="gd-page">' +
@@ -140,6 +144,8 @@
   ];
   /* Bài phân loại, ôn tập, bài tập vẫn nằm trong bài học; trang Thí nghiệm chỉ bày phần thao tác được với dụng cụ, mô hình. */
   const NOT_LAB = /^(ôn |phân loại|vai trò|ứng dụng|bài tập|ưu điểm|tác hại|tác động|thuật ngữ|ý nghĩa|nhận xét|em có biết|mốc thời gian|lịch sử|chất nào|bảng \d|so sánh|dự đoán hay|nguồn|chọn kim loại theo|sử dụng|đọc hình|nguyên phân hay|di truyền hay|hoà trộn hay|hydrocarbon hay|trò chơi)/i;
+  /* Trang này toàn thí nghiệm nên thẻ bỏ chữ "Thí nghiệm" ở đầu: "Thí nghiệm định luật Ohm" → "Định luật Ohm" */
+  const gonTen = (t) => { const s = t.replace(/^Thí nghiệm (?:\d+: )?(?!của |\d)/, '').replace('Bàn thí nghiệm tự do kim loại', 'Bàn thử kim loại'); return s.charAt(0).toUpperCase() + s.slice(1); };
   let LABS = null;
   function topicOf(g, l) {
     if (/^toan/.test(g.slug)) return 'toan';
@@ -153,7 +159,7 @@
     D.grades.filter((g) => g.available && !/^nv/.test(g.slug)).forEach((g) => lessonsOf(g).filter(hasContent).forEach((l) => D.lessons[l.content].pages.forEach((p) => p.blocks.forEach((b) => {
       if (b.t !== 'sim' || !S[b.id] || seen[b.id]) return; seen[b.id] = 1;
       const vi = S[b.id].vi.replace(/\s*\((Hình|Bảng|H\.|câu hỏi)[^)]*\)/g, '').trim();
-      LABS.push({ id: b.id, vi: vi, en: String(S[b.id].en || '').replace(/\s*\((Fig|Table|opening)[^)]*\)/gi, '').trim(), topic: topicOf(g, l), g: g, l: l, page: p.number, real: !NOT_LAB.test(vi) });
+      LABS.push({ id: b.id, vi: gonTen(vi), en: String(S[b.id].en || '').replace(/\s*\((Fig|Table|opening)[^)]*\)/gi, '').replace(/ experiment$/i, '').trim(), topic: topicOf(g, l), g: g, l: l, page: p.number, real: !NOT_LAB.test(vi) });
     }))));
     /* Bảng lắp mạch tự do: không nằm trong trang sách nào, đặt ngay sau thí nghiệm định luật Ohm */
     const o = LABS.findIndex((x) => x.id === 'circ-ohm'); if (o >= 0 && S['circ-tu-lap']) LABS.splice(o + 1, 0, Object.assign({}, LABS[o], { id: 'circ-tu-lap', vi: S['circ-tu-lap'].vi, en: S['circ-tu-lap'].en }));
@@ -163,39 +169,39 @@
   const labById = (id) => labs().find((x) => x.id === id);
   const labsOf = (content) => labs().filter((x) => x.l.content === content);
   /* Mô hình 3D: trang riêng trong mo-phong/ (tệp tách riêng, chạy với CSP sẵn có, dùng được khi mất mạng sau lần mở đầu) */
-  const MO_HINH = [{ content: 'khtn9-bai14', topic: 'tu', href: 'mo-phong/bai-14/', vi: 'Mô hình 3D: Từ hòn than đến ngọn đèn', en: '3D model: From Coal to Light', bai: 'KHTN 9, bài 14 · bản nháp' },
-    { content: 'khtn9-bai42', topic: 'sinh', href: 'mo-phong/bai-42/', vi: 'Mô hình 3D: Chuỗi ngọc sự sống', en: '3D model: From DNA to Chromosome', bai: 'KHTN 9, bài 42 · bản nháp' },
-    { content: ['khtn9-bai24', 'khtn9-bai26', 'khtn9-bai27'], topic: 'phantu', href: 'mo-phong/bai-24-26-27/', vi: 'Mô hình 3D: Nải chuối và lọ giấm', en: '3D model: Two Carbons, Three Substances', bai: 'KHTN 9, bài 24, 26, 27 · bản nháp' },
-    { content: ['khtn9-bai38', 'khtn9-bai39', 'khtn9-bai40'], topic: 'sinh', href: 'mo-phong/bai-38-39-40/', vi: 'Mô hình 3D: Từ gene đến protein', en: '3D model: From Gene to Protein', bai: 'KHTN 9, bài 38, 39, 40 · bản nháp' },
-    { content: 'khtn9-bai16', topic: 'nangluong', href: 'mo-phong/bai-16/', vi: 'Mô hình 3D: Chuyến đi của Giọt', en: '3D model: The Journey of a Water Drop', bai: 'KHTN 9, bài 16 · bản nháp' },
-    { content: 'khtn9-bai17', topic: 'nangluong', href: 'mo-phong/bai-17/', vi: 'Mô hình 3D: Bên trong tua-bin gió', en: '3D model: Inside a Wind Turbine', bai: 'KHTN 9, bài 17 · bản nháp' },
-    { content: ['khtn9-bai18', 'khtn9-bai20'], topic: 'hoa', href: 'mo-phong/bai-18-20/', vi: 'Mô hình 3D: Vì sao hợp kim cứng hơn?', en: '3D model: Why Are Alloys Harder?', bai: 'KHTN 9, bài 18, 20 · bản nháp' },
-    { content: 'khtn9-bai20', topic: 'hoa', href: 'mo-phong/bai-20/', vi: 'Mô hình 3D: Lò cao luyện gang', en: '3D model: Inside a Blast Furnace', bai: 'KHTN 9, bài 20 · bản nháp' },
-    { content: 'khtn9-bai25', topic: 'trai', href: 'mo-phong/bai-25/', vi: 'Mô hình 3D: Mỏ dầu dưới đáy biển', en: '3D model: The Oil Field Under the Sea', bai: 'KHTN 9, bài 25 · bản nháp' },
-    { content: 'khtn9-bai30', topic: 'phantu', href: 'mo-phong/bai-30/', vi: 'Mô hình 3D: Hạt gạo và chiếc nón lá', en: '3D model: Same Glucose, Different Chains', bai: 'KHTN 9, bài 30 · bản nháp' },
-    { content: 'khtn9-bai34', topic: 'trai', href: 'mo-phong/bai-34/', vi: 'Mô hình 3D: Giọt nước làm nên hang động', en: '3D model: How Water Builds a Cave', bai: 'KHTN 9, bài 34 · bản nháp' },
-    { content: 'khtn9-bai43', topic: 'sinh', href: 'mo-phong/bai-43/', vi: 'Mô hình 3D: Nhiễm sắc thể chia đôi', en: '3D model: Mitosis and Meiosis', bai: 'KHTN 9, bài 43 · bản nháp' },
-    { content: 'khtn9-bai3', topic: 'nangluong', href: 'mo-phong/bai-3/', vi: 'Mô hình 3D: Tàu lượn và cơ năng', en: '3D model: The Roller Coaster and Mechanical Energy', bai: 'KHTN 9, bài 3 · bản nháp' },
-    { content: 'khtn9-bai6', topic: 'quang', href: 'mo-phong/bai-6/', vi: 'Mô hình 3D: Tia sáng trong cáp quang', en: '3D model: Light in an Optical Fibre', bai: 'KHTN 9, bài 6 · bản nháp' },
-    { content: 'khtn9-bai7', topic: 'quang', href: 'mo-phong/bai-7/', vi: 'Mô hình 3D: Cầu vồng trong giọt mưa', en: '3D model: A Rainbow in a Raindrop', bai: 'KHTN 9, bài 7 · bản nháp' },
-    { content: 'khtn9-bai32', topic: 'phantu', href: 'mo-phong/bai-32/', vi: 'Mô hình 3D: Từ mủ cao su đến lốp xe', en: '3D model: From Latex to Tyre', bai: 'KHTN 9, bài 32 · bản nháp' },
-    { content: 'khtn9-bai35', topic: 'trai', href: 'mo-phong/bai-35/', vi: 'Mô hình 3D: Hành trình của carbon', en: '3D model: The Journey of Carbon', bai: 'KHTN 9, bài 35 · bản nháp' },
-    { content: 'khtn9-bai46', topic: 'sinh', href: 'mo-phong/bai-46/', vi: 'Mô hình 3D: Khi nhiễm sắc thể bị đứt', en: '3D model: When a Chromosome Breaks', bai: 'KHTN 9, bài 46 · bản nháp' },
-    { content: 'khtn9-bai48', topic: 'sinh', href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', bai: 'KHTN 9, bài 48 · bản nháp' },
-    { content: 'khtn9-bai2', topic: 'nangluong', href: 'mo-phong/bai-02/', vi: 'Mô hình 3D: Nhát búa trong lò rèn', en: '3D model: A Hammer Blow in the Forge', bai: 'KHTN 9, bài 2 · bản nháp' },
-    { content: 'khtn9-bai5', topic: 'quang', href: 'mo-phong/bai-5/', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', bai: 'KHTN 9, bài 5 · bản nháp' },
-    { content: 'khtn9-bai23', topic: 'phantu', href: 'mo-phong/bai-22-23/', vi: 'Mô hình 3D: Bốn cánh tay của Carbon', en: '3D model: Carbon\'s Four Arms', bai: 'KHTN 9, bài 22, 23 · bản nháp' },
-    { content: 'khtn9-bai28', topic: 'phantu', href: 'mo-phong/bai-28/', vi: 'Mô hình 3D: Giọt Dầu thành xà phòng', en: '3D model: From Oil to Soap', bai: 'KHTN 9, bài 28 · bản nháp' },
-    { content: 'khtn9-bai51', topic: 'sinh', href: 'mo-phong/bai-51/', vi: 'Mô hình 3D: Từ phân tử đến tế bào', en: '3D model: From Molecules to Cells', bai: 'KHTN 9, bài 51 · bản nháp' },
-    { content: 'khtn9-bai49', topic: 'sinh', href: 'mo-phong/bai-49/', vi: 'Mô hình 3D: Chuyện của Bướm Sẫm', en: '3D model: The Story of a Dark Moth', bai: 'KHTN 9, bài 49 · bản nháp' },
-    { content: 'khtn9-bai31', topic: 'phantu', href: 'mo-phong/bai-31/', vi: 'Mô hình 3D: Bí mật trong quả trứng luộc', en: '3D model: The Secret of a Boiled Egg', bai: 'KHTN 9, bài 31 · bản nháp' },
-    { content: ['khtn9-bai21', 'khtn9-bai35'], topic: 'hoa', href: 'mo-phong/bai-21/', vi: 'Mô hình 3D: Ruột bút chì và kim cương', en: '3D model: Pencil Lead and Diamond', bai: 'KHTN 9, bài 21, 35 · bản nháp' },
-    { content: ['toan9-bai11', 'toan9-bai12'], topic: 'toan', href: 'mo-phong/toan-11-12/', vi: 'Mô hình 3D: Đo mà không cần trèo', en: '3D model: Measure Without Climbing', bai: 'Toán 9, bài 11, 12 · bản nháp' },
-    { content: 'toan9-bai18', topic: 'toan', href: 'mo-phong/toan-18/', vi: 'Mô hình 3D: Tí Hon và chiếc cổng vòm', en: '3D model: The Little Truck and the Archway', bai: 'Toán 9, bài 18 · bản nháp' },
-    { content: 'toan9-bai31', topic: 'toan', href: 'mo-phong/toan-31-32/', vi: 'Mô hình 3D: Hình trụ, hình nón, hình cầu', en: '3D model: Cylinder, Cone and Sphere', bai: 'Toán 9, bài 31, 32 · bản nháp' }];
-  const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a gd-lab__a--anh"><img src="' + m.href + 'anh/bia.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><em class="gd-3d">3D</em></span><span class="gd-lab__t">' + (m.nhan ? '<em class="gd-lam">Xem mô hình 3D</em>' : '') + '<b>' + esc(m.vi.replace('Mô hình 3D: ', '')) + '</b>' + en(m.en.replace('3D model: ', '')) + '<small>' + esc(m.bai) + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
+  const MO_HINH = [{ content: 'khtn9-bai14', topic: 'tu', href: 'mo-phong/bai-14/', vi: 'Mô hình 3D: Từ hòn than đến ngọn đèn', en: '3D model: From Coal to Light', bai: 'KHTN 9 - Bài 14' },
+    { content: 'khtn9-bai42', topic: 'sinh', href: 'mo-phong/bai-42/', vi: 'Mô hình 3D: Chuỗi ngọc sự sống', en: '3D model: From DNA to Chromosome', bai: 'KHTN 9 - Bài 42' },
+    { content: ['khtn9-bai24', 'khtn9-bai26', 'khtn9-bai27'], topic: 'phantu', href: 'mo-phong/bai-24-26-27/', vi: 'Mô hình 3D: Nải chuối và lọ giấm', en: '3D model: Two Carbons, Three Substances', bai: 'KHTN 9 - Bài 24, 26, 27' },
+    { content: ['khtn9-bai38', 'khtn9-bai39', 'khtn9-bai40'], topic: 'sinh', href: 'mo-phong/bai-38-39-40/', vi: 'Mô hình 3D: Từ gene đến protein', en: '3D model: From Gene to Protein', bai: 'KHTN 9 - Bài 38, 39, 40' },
+    { content: 'khtn9-bai16', topic: 'nangluong', href: 'mo-phong/bai-16/', vi: 'Mô hình 3D: Chuyến đi của Giọt', en: '3D model: The Journey of a Water Drop', bai: 'KHTN 9 - Bài 16' },
+    { content: 'khtn9-bai17', topic: 'nangluong', href: 'mo-phong/bai-17/', vi: 'Mô hình 3D: Bên trong tua-bin gió', en: '3D model: Inside a Wind Turbine', bai: 'KHTN 9 - Bài 17' },
+    { content: ['khtn9-bai18', 'khtn9-bai20'], topic: 'hoa', href: 'mo-phong/bai-18-20/', vi: 'Mô hình 3D: Vì sao hợp kim cứng hơn?', en: '3D model: Why Are Alloys Harder?', bai: 'KHTN 9 - Bài 18, 20' },
+    { content: 'khtn9-bai20', topic: 'hoa', href: 'mo-phong/bai-20/', vi: 'Mô hình 3D: Lò cao luyện gang', en: '3D model: Inside a Blast Furnace', bai: 'KHTN 9 - Bài 20' },
+    { content: 'khtn9-bai25', topic: 'trai', href: 'mo-phong/bai-25/', vi: 'Mô hình 3D: Mỏ dầu dưới đáy biển', en: '3D model: The Oil Field Under the Sea', bai: 'KHTN 9 - Bài 25' },
+    { content: 'khtn9-bai30', topic: 'phantu', href: 'mo-phong/bai-30/', vi: 'Mô hình 3D: Hạt gạo và chiếc nón lá', en: '3D model: Same Glucose, Different Chains', bai: 'KHTN 9 - Bài 30' },
+    { content: 'khtn9-bai34', topic: 'trai', href: 'mo-phong/bai-34/', vi: 'Mô hình 3D: Giọt nước làm nên hang động', en: '3D model: How Water Builds a Cave', bai: 'KHTN 9 - Bài 34' },
+    { content: 'khtn9-bai43', topic: 'sinh', href: 'mo-phong/bai-43/', vi: 'Mô hình 3D: Nhiễm sắc thể chia đôi', en: '3D model: Mitosis and Meiosis', bai: 'KHTN 9 - Bài 43' },
+    { content: 'khtn9-bai3', topic: 'nangluong', href: 'mo-phong/bai-3/', vi: 'Mô hình 3D: Tàu lượn và cơ năng', en: '3D model: The Roller Coaster and Mechanical Energy', bai: 'KHTN 9 - Bài 3' },
+    { content: 'khtn9-bai6', topic: 'quang', href: 'mo-phong/bai-6/', vi: 'Mô hình 3D: Tia sáng trong cáp quang', en: '3D model: Light in an Optical Fibre', bai: 'KHTN 9 - Bài 6' },
+    { content: 'khtn9-bai7', topic: 'quang', href: 'mo-phong/bai-7/', vi: 'Mô hình 3D: Cầu vồng trong giọt mưa', en: '3D model: A Rainbow in a Raindrop', bai: 'KHTN 9 - Bài 7' },
+    { content: 'khtn9-bai32', topic: 'phantu', href: 'mo-phong/bai-32/', vi: 'Mô hình 3D: Từ mủ cao su đến lốp xe', en: '3D model: From Latex to Tyre', bai: 'KHTN 9 - Bài 32' },
+    { content: 'khtn9-bai35', topic: 'trai', href: 'mo-phong/bai-35/', vi: 'Mô hình 3D: Hành trình của carbon', en: '3D model: The Journey of Carbon', bai: 'KHTN 9 - Bài 35' },
+    { content: 'khtn9-bai46', topic: 'sinh', href: 'mo-phong/bai-46/', vi: 'Mô hình 3D: Khi nhiễm sắc thể bị đứt', en: '3D model: When a Chromosome Breaks', bai: 'KHTN 9 - Bài 46' },
+    { content: 'khtn9-bai48', topic: 'sinh', href: 'mo-phong/bai-48/', vi: 'Mô hình 3D: Cây trồng biến đổi gene', en: '3D model: Genetically Modified Crops', bai: 'KHTN 9 - Bài 48' },
+    { content: 'khtn9-bai2', topic: 'nangluong', href: 'mo-phong/bai-02/', vi: 'Mô hình 3D: Nhát búa trong lò rèn', en: '3D model: A Hammer Blow in the Forge', bai: 'KHTN 9 - Bài 2' },
+    { content: 'khtn9-bai5', topic: 'quang', href: 'mo-phong/bai-5/', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', bai: 'KHTN 9 - Bài 5' },
+    { content: 'khtn9-bai23', topic: 'phantu', href: 'mo-phong/bai-22-23/', vi: 'Mô hình 3D: Bốn cánh tay của Carbon', en: '3D model: Carbon\'s Four Arms', bai: 'KHTN 9 - Bài 22, 23' },
+    { content: 'khtn9-bai28', topic: 'phantu', href: 'mo-phong/bai-28/', vi: 'Mô hình 3D: Giọt Dầu thành xà phòng', en: '3D model: From Oil to Soap', bai: 'KHTN 9 - Bài 28' },
+    { content: 'khtn9-bai51', topic: 'sinh', href: 'mo-phong/bai-51/', vi: 'Mô hình 3D: Từ phân tử đến tế bào', en: '3D model: From Molecules to Cells', bai: 'KHTN 9 - Bài 51' },
+    { content: 'khtn9-bai49', topic: 'sinh', href: 'mo-phong/bai-49/', vi: 'Mô hình 3D: Chuyện của Bướm Sẫm', en: '3D model: The Story of a Dark Moth', bai: 'KHTN 9 - Bài 49' },
+    { content: 'khtn9-bai31', topic: 'phantu', href: 'mo-phong/bai-31/', vi: 'Mô hình 3D: Bí mật trong quả trứng luộc', en: '3D model: The Secret of a Boiled Egg', bai: 'KHTN 9 - Bài 31' },
+    { content: ['khtn9-bai21', 'khtn9-bai35'], topic: 'hoa', href: 'mo-phong/bai-21/', vi: 'Mô hình 3D: Ruột bút chì và kim cương', en: '3D model: Pencil Lead and Diamond', bai: 'KHTN 9 - Bài 21, 35' },
+    { content: ['toan9-bai11', 'toan9-bai12'], topic: 'toan', href: 'mo-phong/toan-11-12/', vi: 'Mô hình 3D: Đo mà không cần trèo', en: '3D model: Measure Without Climbing', bai: 'Toán 9 - Bài 11, 12' },
+    { content: 'toan9-bai18', topic: 'toan', href: 'mo-phong/toan-18/', vi: 'Mô hình 3D: Tí Hon và chiếc cổng vòm', en: '3D model: The Little Truck and the Archway', bai: 'Toán 9 - Bài 18' },
+    { content: 'toan9-bai31', topic: 'toan', href: 'mo-phong/toan-31-32/', vi: 'Mô hình 3D: Hình trụ, hình nón, hình cầu', en: '3D model: Cylinder, Cone and Sphere', bai: 'Toán 9 - Bài 31, 32' }];
+  const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a gd-lab__a--anh"><img src="' + m.href + 'anh/bia.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><em class="gd-3d">3D</em></span><span class="gd-lab__t">' + '<b>' + esc(m.vi.replace('Mô hình 3D: ', '')) + '</b>' + en(m.en.replace('3D model: ', '')) + '<small>' + esc(m.bai).replace(/ (?=.* - |- |\d+$)/g, '\u00a0') + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
   function labGrid(list, extra) {
-    return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a">' + art(x.topic) + '</span><span class="gd-lab__t">' + (khung(x.id) ? '<em class="gd-lam">Làm thí nghiệm</em>' : '') + '<b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(sub(x.g)[2].replace('Khoa học tự nhiên', 'KHTN')) + ' ' + esc(x.g.id) + ', bài ' + esc(x.l.number) + '</small></span></a></li>').join('') + '</ul>';
+    return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a gd-lab__a--anh">' + bia(x) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(tenBai(x.g, x.l.number)) + '</small></span></a></li>').join('') + '</ul>';
   }
   /* Sáu thẻ nên thử trước, đủ Vật lí, Hoá học, Sinh học, Toán. Mọi thí nghiệm khác nằm trong chủ đề và ô tìm. */
   const NEN_THU = [['Vật lí', 'mo-phong/bai-5/'], ['Vật lí', 'circ-ohm'], ['Hoá học', 'mo-phong/bai-28/'], ['Hoá học', 'chem-free'], ['Sinh học', 'mo-phong/bai-42/'], ['Toán', 'mo-phong/toan-18/']];
@@ -205,7 +211,7 @@
   let KHO = null, tuTim = '';
   const MON = { nangluong: 'vat li ly', quang: 'vat li ly', dien: 'vat li ly', tu: 'vat li ly', hoa: 'hoa hoc', phantu: 'hoa hoc', trai: 'hoa hoc', sinh: 'sinh hoc', toan: 'toan', tin: 'tin hoc' };
   function timTn(q) {
-    if (!KHO) KHO = MO_HINH.map((m) => ({ x: m, so: (m.bai.replace(/^[^,]*,/, '').match(/\d+/g) || []), t: ' ' + kd(m.vi + ' ' + m.en + ' ' + MON[m.topic] + (m.topic === 'toan' ? '' : ' khtn')) + ' ' }))
+    if (!KHO) KHO = MO_HINH.map((m) => ({ x: m, so: (m.bai.replace(/^.* - /, '').match(/\d+/g) || []), t: ' ' + kd(m.vi + ' ' + m.en + ' ' + MON[m.topic] + (m.topic === 'toan' ? '' : ' khtn')) + ' ' }))
       .concat(labs().map((x) => ({ x: x, so: [String(parseInt(x.l.number, 10))], t: ' ' + kd(x.vi + ' ' + x.en + ' ' + MON[x.topic] + (/^khtn/.test(x.g.slug) ? ' khtn' : '')) + ' ' })));
     const w = kd(q).split(' ').filter((x, i, a) => x && !(x === 'bai' && /^\d+$/.test(a[i + 1] || ''))); if (!w.length) return [];
     return KHO.filter((k) => w.every((x) => (/^\d+$/.test(x) ? k.so.includes(String(+x)) : k.t.indexOf(' ' + x) >= 0))).map((k) => k.x);
@@ -231,7 +237,7 @@
       '<p class="gd-one__f"><a class="gd-btn" href="#/' + x.g.slug + '/' + x.l.slug + '/' + x.page + '">Đọc bài ' + esc(x.l.number) + ': ' + esc(x.l.vi) + '</a></p></main>';
   }
   function lessonLabs(content) {
-    const a = labsOf(content), mh = MO_HINH.filter((m) => [].concat(m.content).includes(content)).map((m) => Object.assign({ nhan: 1 }, m)).map((m) => (Array.isArray(m.content) ? Object.assign({}, m, { href: m.href + '#' + content.replace(/^[a-z]+9-/, '').replace('bai', 'bai-') }) : m))   /* mở từ bài nào thì nút Về bài học quay lại bài đó */;
+    const a = labsOf(content), mh = MO_HINH.filter((m) => [].concat(m.content).includes(content)).map((m) => (Array.isArray(m.content) ? Object.assign({}, m, { href: m.href + '#' + content.replace(/^[a-z]+9-/, '').replace('bai', 'bai-') }) : m))   /* mở từ bài nào thì nút Về bài học quay lại bài đó */;
     return '<main id="main" class="gd-inner">' + (a.length || mh.length ? labGrid(a, mh) : '<p class="gd-empty">Bài này chưa có thí nghiệm. Em xem các thí nghiệm khác ở <a href="#/thi-nghiem">phòng thí nghiệm</a>.</p>') + '</main>';
   }
 
@@ -245,7 +251,7 @@
     else if (!n) T.splice(1, 1);
     if (!kem && (teacher() || active === 'giao-vien')) T.push(['giao-vien', 'Giáo viên', b + '/giao-vien']);
     return '<header class="gd-lbar"><div class="gd-lbar__in"><a class="gd-lbar__b" href="#/' + g.slug + '" aria-label="Về danh sách bài ' + esc(g.subject) + '">' + ic('next') + '</a>' +
-      '<p class="gd-lbar__t"><small>' + esc(sub(g)[2].replace('Khoa học tự nhiên', 'KHTN')) + ' ' + esc(g.id) + ', bài ' + esc(meta.number) + '</small><b>' + esc(meta.vi) + '</b></p>' + (tools || '') + '</div>' +
+      '<p class="gd-lbar__t"><small>' + esc(tenBai(g, meta.number)) + '</small><b>' + esc(meta.vi) + '</b></p>' + (tools || '') + '</div>' +
       '<nav class="gd-ltabs" aria-label="Các phần của bài">' + T.map((t) => '<a href="' + t[2] + '"' + (t[0] === active ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav></header>';
   }
 

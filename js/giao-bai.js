@@ -28,7 +28,7 @@
     return BAI[id];
   }
   const MON = [['khtn', 'KHTN'], ['toan', 'Toán'], ['lop', 'Tin học']], tenMon = (g) => MON.find((m) => g.slug.indexOf(m[0]) === 0)[1];
-  const tenBai = (id) => { const b = bai(id); return b ? tenMon(b.g) + ' ' + b.g.id + ', bài ' + b.l.number + ': ' + b.l.vi : id; };
+  const tenBai = (id) => { const b = bai(id); return b ? tenMon(b.g) + ' ' + b.g.id + ' - Bài ' + b.l.number + ': ' + b.l.vi : id; };
   /* Các việc giao được cho một bài: [mã, tên, địa chỉ, mở thẻ mới, chọn sẵn] */
   /* Quy định dùng AI trong từng bài giao: chữ cho giáo viên, câu cho học sinh, câu tiếng Anh */
   const QD_AI = [

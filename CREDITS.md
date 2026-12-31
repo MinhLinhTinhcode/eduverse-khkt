@@ -162,3 +162,5 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 ## Khung thí nghiệm và thí nghiệm định luật Ohm (bản 2.32) — bản nháp
 
 Hình dụng cụ, lời hướng dẫn và cách chia bốn chặng theo tệp mẫu "52. thi-nghiem-dinh-luat-ohm.html" do giáo viên hướng dẫn gửi ngày 31/12/2026. AI Claude tách mã sang `js/khung-tn.js`, `js/tn-ohm.js`, `css/khung-tn.css`. Hình vẽ bằng SVG, không dùng hình SGK.
+
+- Ảnh bìa thí nghiệm `img/bia/`: dự án tự dựng bằng Blender (`tools/hinh-3d/bia.py`). Đường bờ lục địa trên quả địa cầu lấy từ Natural Earth (miền công cộng), bản kèm trong gói geopandas 0.14.
