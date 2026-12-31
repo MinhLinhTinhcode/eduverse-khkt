@@ -592,3 +592,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** dựng 12 ảnh bìa bằng Blender, sửa thẻ và cách ghi tên bài, viết `tests/e2e-the-thi-nghiem.mjs`.
 
 **Kết quả thử:** chạy trên máy thử, không phải người dùng. Chưa thử trên điện thoại thật.
+
+## 31/12/2026: bản 2.35, trang Nói để dịch
+
+**Giáo viên hướng dẫn yêu cầu:** bỏ nút giọt nước, hai nút chiều dịch, tấm bảng giới thiệu và ô gõ; thay bằng một nút nhỏ chạm để đổi VI, EN, vì đây là phần luyện nói.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** sửa giao diện, mã và bài kiểm thử.
+
+**Kết quả thử:** giả lập nghe và đọc trên máy thử, không phải micro thật.

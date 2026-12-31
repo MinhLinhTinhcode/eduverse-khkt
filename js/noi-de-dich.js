@@ -21,7 +21,7 @@
 
   const I = {
     mic: '<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', loa: '<path fill="currentColor" stroke="none" d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12"/>', dung: '<rect x="6" y="6" width="12" height="12" rx="2.500" fill="currentColor" stroke="none"/>',
-    am: '<path d="M12 4c3 4 5 6.500 5 9.500a5 5 0 0 1-10 0C7 10.500 9 8 12 4z"/><path d="M19.500 9a7 7 0 0 1 0 8M4.500 9a7 7 0 0 0 0 8"/>', tat: '<path d="M12 4c3 4 5 6.500 5 9.500a5 5 0 0 1-10 0C7 10.500 9 8 12 4z"/><path d="M4 4l16 16"/>', luu: '<path d="M6 4h12v16l-6-4-6 4z"/>', xoa: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', but: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', sau: '<path d="M9 5l7 7-7 7"/>', phim: '<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>'
+    luu: '<path d="M6 4h12v16l-6-4-6 4z"/>', xoa: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', but: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', sau: '<path d="M9 5l7 7-7 7"/>'
   };
   const ic = (k) => '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>';
   const DAO = '<div class="nd-dao" aria-hidden="true"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path class="d1" d="M0 170V120c28-6 40-62 74-66 30-3 34 48 70 52 26 3 40-30 66-30 34 0 40 44 86 46v48zM820 170v-40c34-4 40-78 88-80 44-2 46 58 82 62 24 3 34-26 60-24 40 3 46 40 150 46v36z"/><path class="d2" d="M180 170v-26c30-2 38-52 78-54 36-2 46 44 84 48 60 6 90 2 118 32zM640 170c10-26 40-22 60-30 26-10 28-46 60-46 36 0 40 44 78 48 40 4 60 2 84 28z"/></svg><i class="nd-song"></i></div>';
@@ -62,7 +62,7 @@
     const moi = () => { luot++; hen.forEach(window.clearTimeout); hen = []; if (ctl) { ctl.daHuy = true; if (ctl.huy) ctl.huy(); ctl = null; } if (tatDoc) { const f = tatDoc; tatDoc = null; f(); } return luot; };
 
     function khung(inner, cls) {
-      H.app.innerHTML = H.nav(null) + '<main id="main" class="tk nd ' + (cls || '') + '"><header class="nd-h"><a class="tk__back" href="#/giao-tiep/' + vai() + '" aria-label="Quay lại Luyện nói">‹</a><h1>' + (view === 'luyen' ? 'Nói thử' : 'Nói để dịch') + '</h1><button type="button" class="nz__b nd-am" data-a="am" aria-pressed="' + amBat() + '" aria-label="Âm báo">' + ic(amBat() ? 'am' : 'tat') + '</button></header>' + inner + '<p class="sr-only" role="status" aria-live="polite" data-nd-bao></p>' + DAO + '</main>';
+      H.app.innerHTML = H.nav(null) + '<main id="main" class="tk nd ' + (cls || '') + '"><header class="nd-h"><a class="tk__back" href="#/giao-tiep/' + vai() + '" aria-label="Quay lại Luyện nói">‹</a><h1>' + (view === 'luyen' ? 'Nói thử' : 'Nói để dịch') + '</h1>' + (view === 'luyen' ? '' : doiTieng()) + '</header>' + inner + '<p class="sr-only" role="status" aria-live="polite" data-nd-bao></p>' + DAO + '</main>';
       if (view !== viewCu) { viewCu = view; window.scrollTo(0, 0); }
       const m = $('.nd'); m.onclick = bam; m.addEventListener('input', go); m.addEventListener('change', tha); m.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#nd-go').value.trim(); if (v) dich([v], lang0); });
     }
@@ -70,18 +70,20 @@
     const doi = (nhan, ten, ds, dang) => '<div class="nd-chon" role="group" aria-label="' + nhan + '"><span>' + nhan + '</span>' + ds.map((d) => '<button type="button" data-' + ten + '="' + d[0] + '" aria-pressed="' + (d[0] === dang) + '">' + d[1] + '</button>').join('') + '</div>';
     /* Cảnh chính: một tấm bảng màu biển, linh vật đứng trên sóng ngay dưới bảng */
     const bang = (than, hinh, cls) => '<section class="nd-canh ' + (cls || '') + '"><div class="nd-bang">' + than + '</div><div class="nd-bien">' + lv(hinh) + '<i></i></div></section>';
-    const chieu = () => '<div class="nd-chieu" role="group" aria-label="Chiều dịch">' + [['vi', 'Việt sang Anh'], ['en', 'Anh sang Việt']].map((d) => '<button type="button" data-chieu="' + d[0] + '" aria-pressed="' + (d[0] === lang0) + '">' + d[1] + '</button>').join('') + '</div>';
+    /* Một nút nhỏ, một chạm đổi tiếng sẽ nói: VI (nói tiếng Việt) hoặc EN (nói tiếng Anh) */
+    const doiTieng = () => '<button type="button" class="nd-doi nd-m--' + lang0 + '" data-a="doi-tieng" aria-label="Đang nói ' + TEN[lang0] + '. Chạm để đổi sang ' + KIA[lang0] + '"><span' + (lang0 === 'vi' ? ' class="on"' : '') + '>VI</span><span' + (lang0 === 'en' ? ' class="on"' : '') + '>EN</span></button>';
     const oGo = () => '<form class="nd-go"><label class="sr-only" for="nd-go">Hoặc gõ câu ở đây</label><input id="nd-go" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" maxlength="200" placeholder="Hoặc gõ câu ở đây"><button type="submit" class="nz__b">Dịch</button></form>';
     const TEN = { vi: 'tiếng Việt', en: 'tiếng Anh' }, KIA = { vi: 'tiếng Anh', en: 'tiếng Việt' };
     const viDu = () => (lang0 === 'en' ? 'May I go out?' : vai() === 'thay' ? 'Các em mở sách trang 10' : 'Em chưa hiểu ạ');
     const micTo = () => '<button type="button" class="nd-to nd-m--' + lang0 + '" data-nghe="' + lang0 + '"><span>' + ic('mic') + '</span><b>Bấm rồi nói ' + TEN[lang0] + '</b></button>';
-    const moiNoi = () => '<p class="nd-moi">Bạn nói ' + TEN[lang0] + ',<br>EduVerse đọc lại bằng ' + KIA[lang0] + '.</p>';
+    const bien = (hinh) => '<div class="nd-bien nd-bien--to">' + lv(hinh) + '<i></i></div>';
 
-    /* ---------- Màn hình chờ: bảng, một nút micro, ô gõ ---------- */
+    /* ---------- Màn hình chờ: linh vật và một nút micro. Ô gõ chỉ hiện khi micro không dùng được hoặc khi sửa câu ---------- */
     function cho(loi, giuChu) {
       view = 'cho'; tt = loi ? 'loi' : 'cho';
-      khung(chieu() + bang(loi ? '<div class="nd-loi" role="alert"><b>' + esc(loi.t) + '</b><p>' + esc(loi.v) + '</p></div>' : moiNoi(), loi ? 'co-gang' : 'linhvat', loi ? 'nd-canh--loi' : '') + micTo() + oGo() +
-        '<details class="nd-them nd-ai"><summary>Người nói: <span data-nd-ai>' + tenVai() + '</span></summary><div>' + doi('Người nói', 'vai', [['em', 'Học sinh'], ['thay', 'Giáo viên']], vai()) + doi('Gọi', 'goi', [['thầy', 'thầy'], ['cô', 'cô']], nho().goi) + '</div></details>', 'nd--cho');
+      const coGo = !!loi || giuChu !== undefined;
+      khung(bien(loi ? 'co-gang' : 'linhvat') + (loi ? '<div class="nd-loi" role="alert"><b>' + esc(loi.t) + '</b><p>' + esc(loi.v) + '</p></div>' : '') + micTo() + (coGo ? oGo() : '') +
+        '<details class="nd-them nd-ai"><summary>Người nói: <span data-nd-ai>' + tenVai() + '</span></summary><div>' + doi('Người nói', 'vai', [['em', 'Học sinh'], ['thay', 'Giáo viên']], vai()) + doi('Gọi', 'goi', [['thầy', 'thầy'], ['cô', 'cô']], nho().goi) + doi('Tiếng báo khi nghe', 'am', [['1', 'Bật'], ['0', 'Tắt']], amBat() ? '1' : '0') + '</div></details>', 'nd--cho');
       if (giuChu) $('#nd-go').value = giuChu; if (loi) { bao(loi.t + '. ' + loi.v); $('.nd-to b').textContent = loi.lai ? 'Thử lại' : 'Bấm rồi nói ' + TEN[lang0]; if (loi.go) $('#nd-go').focus(); }
     }
     const tenVai = () => (vai() === 'thay' ? 'Giáo viên' : 'Học sinh') + ', gọi ' + nho().goi;
@@ -92,7 +94,7 @@
         if (!SC || !SC.supported()) throw new Error('unsupported');
         if (navigator.onLine === false && !(await SC.localMode(tag)).startsWith('avail')) throw new Error('network');
         view = 'nghe'; tt = 'nghe';
-        khung(chieu() + bang(moiNoi(), 'linhvat') + '<div class="nd-man"></div><section class="nd-tam2 nd-m--' + tieng + '" role="dialog" aria-label="Đang nghe"><div class="nd-gon" aria-hidden="true"><i></i><i></i><i></i><span>' + ic('mic') + '</span></div><p class="nd-nhac" data-nd-nhac>Đang nghe… hãy nói</p><p class="nd-vd">Nói bằng ' + TEN[tieng] + ', ví dụ: “' + viDu() + '”</p><p class="nd-tam" data-nd-tam lang="' + tieng + '"></p>' + nut('noi-xong', 'Xong', 'nz__b--ch') + nut('ban-phim', ic('phim') + 'Nói bằng bàn phím') + '<p class="nd-rieng">' + SC.noiRo + '</p></section>', 'nd--nghe');
+        khung(bien('linhvat') + '<div class="nd-man"></div><section class="nd-tam2 nd-m--' + tieng + '" role="dialog" aria-label="Đang nghe"><div class="nd-gon" aria-hidden="true"><i></i><i></i><i></i><span>' + ic('mic') + '</span></div><p class="nd-nhac" data-nd-nhac>Đang nghe… hãy nói</p><p class="nd-vd">Nói bằng ' + TEN[tieng] + ', ví dụ: “' + viDu() + '”</p><p class="nd-tam" data-nd-tam lang="' + tieng + '"></p>' + nut('noi-xong', 'Xong', 'nz__b--ch') + '<p class="nd-rieng">' + SC.noiRo + '</p></section>', 'nd--nghe');
         bao('Đang nghe'); await am('nghe', amBat()); if (l !== luot) return;
         const c = ctl = {}, r = await SC.listen({ motCau: true, lang: tag, ctl: c, onTick: (t) => { if (l !== luot) return; const e = $('[data-nd-tam]'), n = $('[data-nd-nhac]'); if (e && t.text) e.textContent = t.text; if (n && !t.text && t.im > 6000) n.textContent = 'Nói to hơn một chút nhé'; } });
         if (l !== luot) return; ctl = null; await am('xong', amBat()); if (l !== luot) return; dich(r.alts, tieng);
@@ -102,7 +104,7 @@
     /* ---------- Dịch ---------- */
     function dich(ds, tieng) {
       const l = moi(); lang0 = tieng; tt = 'dich'; view = 'dich';
-      khung(chieu() + bang('<p class="nd-tam" data-nd-tam lang="' + tieng + '"></p><p class="nd-nghi">Đang tìm câu…</p><div class="nd-con nd-dich--' + tieng + '" aria-hidden="true"><i></i></div>', 'hoi-gv')); $('[data-nd-tam]').textContent = '“' + ds[0] + '”';
+      khung(bang('<p class="nd-tam" data-nd-tam lang="' + tieng + '"></p><p class="nd-nghi">Đang tìm câu…</p><div class="nd-con nd-dich--' + tieng + '" aria-hidden="true"><i></i></div>', 'hoi-gv')); $('[data-nd-tam]').textContent = '“' + ds[0] + '”';
       sau(() => { if (l !== luot) return; const c = P.chonNghe(ds, O(tieng), window.Talk.thuVien()); kq = { nghe: c.nghe, lang: tieng, ok: c.r.ok, en: c.r.en, vi: c.r.vi, kia: c.r.kia, gan: c.r.ok ? [] : P.ganGiong(c.nghe, O(tieng), window.Talk.search) }; them = false; ketQua(true); }, 420);
     }
 
@@ -229,16 +231,16 @@
       const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
       if (d.nghe) { nghe(d.nghe); return; } if (d.tu !== undefined) { docTu(d.tu); return; } if (d.w !== undefined) { ngheTu(+d.w); return; }
       if (d.gan) { const g = kq.gan[+d.gan]; kq = { nghe: P.gach(kq.lang === 'vi' ? g.vi : g.en, nho().goi), lang: kq.lang, ok: true, en: P.gach(g.en, nho().goi), vi: P.gach(g.vi, nho().goi), gan: [] }; ketQua(true); return; }
-      if (d.vai) { window.Talk.datVai(d.vai); cho(null, $('#nd-go').value); $('.nd-ai').open = true; return; }
+      if (d.vai) { window.Talk.datVai(d.vai); cho(null, $('#nd-go') ? $('#nd-go').value : undefined); $('.nd-ai').open = true; return; }
       if (d.goi) { datNho((o) => { o.goi = d.goi; }); $$('[data-goi]').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('[data-nd-ai]').textContent = tenVai(); return; }
-      if (d.chieu) { if (tt === 'dich') return; const v = $('#nd-go') ? $('#nd-go').value : ''; moi(); lang0 = d.chieu; cho(null, v); return; }
+      if (d.am) { const v = d.am === '1'; datNho((o) => { o.am[vai()] = v; }); $$('[data-am]').forEach((x) => x.setAttribute('aria-pressed', x === b)); am('nghe', v); return; }
       if (d.pd) { datNho((o) => { o.pd = d.pd; }); $$('[data-pd]').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('.nd-kq').className = 'nd-kq pd-' + d.pd; $('.nd-canh').className = 'nd-canh pd-' + d.pd; return; }
       if (d.giong) { window.GiongDoc.doi(d.giong); $$('[data-giong]').forEach((x) => x.setAttribute('aria-pressed', x === b)); return; }
       const A = {
-        am: () => { const v = !amBat(); datNho((o) => { o.am[vai()] = v; }); b.setAttribute('aria-pressed', v); b.innerHTML = ic(v ? 'am' : 'tat'); am('nghe', v && tt !== 'nghe' && tt !== 'doc'); },
+        'doi-tieng': () => { if (tt === 'dich') return; const o = $('#nd-go'), v = o && o.value ? o.value : undefined; moi(); lang0 = lang0 === 'vi' ? 'en' : 'vi'; cho(null, v); $('.nd-doi').focus(); bao('Bạn sẽ nói ' + TEN[lang0]); },
         'thu-lai': () => nghe(lang0),
         'noi-xong': () => { if (ctl && ctl.stop) ctl.stop(); }, bo: () => { moi(); cho(); }, sua: () => { const v = kq.nghe, g = kq.lang; moi(); lang0 = g; cho(null, v); const i = $('#nd-go'); i.focus(); i.select(); },
-        'cau-khac': () => { moi(); cho(); }, 'ban-phim': () => { moi(); cho(null, ''); $('#nd-go').focus(); H.toast('Bấm micro trên bàn phím điện thoại rồi nói.'); },
+        'cau-khac': () => { moi(); cho(); },
         kia: () => { kq = { nghe: kq.nghe, lang: kq.lang, ok: true, en: kq.kia.en, vi: kq.kia.vi, kia: { en: kq.en, vi: kq.vi }, gan: [] }; ketQua(true); },
         'nghe-lai': () => { if (tt === 'doc') { moi(); tt = 'xong'; nutNghe(false); $$('.dang-doc').forEach((x) => x.classList.remove('dang-doc')); } else if (view === 'luyen') luyenBuoc(1); else docKq(); },
         'noi-thu': () => luyenMo({ en: kq.en, vi: kq.vi }, 'kq'), luu: () => { const L = cauLuu(); if (L.length >= TOI_DA) { H.toast('Đã đủ ' + TOI_DA + ' câu. Xoá bớt ở “Câu của tôi” rồi lưu tiếp.'); return; } L.unshift({ en: kq.en, vi: kq.vi }); if (ghi1(KC, L)) { b.disabled = true; b.querySelector('span').textContent = 'Đã lưu'; } else H.toast('Máy không cho lưu. Hãy thử lại.'); },

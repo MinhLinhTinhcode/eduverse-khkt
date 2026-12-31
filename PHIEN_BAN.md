@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.35 — 31/12/2026
+
+Trang "Nói để dịch" gọn lại, chỉ tập trung vào nói, theo yêu cầu của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.
+
+- Một nút nhỏ VI | EN ở góc phải, một chạm đổi tiếng sẽ nói; micro đổi màu theo. Thay cho hai nút "Việt sang Anh", "Anh sang Việt".
+- Màn hình chờ chỉ còn linh vật và micro: bỏ tấm bảng giới thiệu, ô gõ câu, nút "Nói bằng bàn phím".
+- Ô gõ chỉ hiện khi micro không dùng được (ví dụ mở trong Zalo) hoặc khi bấm bút chì sửa câu nghe sai.
+- Nút giọt nước (tiếng báo khi micro bắt đầu, ngừng nghe) chuyển vào mục "Người nói", ghi rõ "Tiếng báo khi nghe".
+
 ## 2.34.2 — 31/12/2026
 
 - Nút "Câu nói trên lớp" ở trang đầu của giáo viên và tên trang Luyện nói đổi thành "Tiếng Anh trên lớp", theo ý giáo viên hướng dẫn.
