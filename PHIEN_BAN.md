@@ -2,6 +2,20 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.33 — 31/12/2026 (nhánh `gop-2.33`, CHỜ DUYỆT)
+
+Gộp phần làm ở kho `buimai123/eduverse-khkt` (bản 2.29 bên đó) vào bản 2.32. Trang đầu dùng ảnh bìa của từng mô hình 3D.
+
+- **Linh vật cử động** ở cả 24 hình: vẫy tay, phập phồng vây, chớp mắt. Ảnh tĩnh hiện trước, hình động tải sau. Máy đặt giảm chuyển động hoặc tiết kiệm dữ liệu thì giữ ảnh tĩnh.
+- **Luyện nói: nút chọn nhóm câu nhỏ lại** khoảng một nửa, hình bên trái, chữ bên phải. Tên trên nút còn 1 đến 3 chữ ("Giờ Khoa học tự nhiên" → "KHTN"); tên đầy đủ ở đầu trang của nhóm.
+- Rút gọn chữ trên một số nút: "Câu tiếp", "Bỏ qua", "Duyệt câu hỏi", "Xem tiếng Việt", "10 câu mới", "Ôn 6 câu".
+- **Vào app theo hai bước** cho người mới: "Bạn là ai?" rồi "Học (dạy) môn gì?". Chạm hai lần là tới trang đầu đúng vai trò, đúng môn. Có Bỏ qua, Quay lại, và "Đổi vai trò hoặc môn" ở trang đầu.
+- Không hỏi lại ở lần sau; không hỏi máy đã có tiến độ, đã chọn vai trò, đang đăng nhập, hoặc mở thẳng một bài bằng đường dẫn. Tiến độ cũ giữ nguyên. Lựa chọn chỉ nằm trên máy (`eduverse.batDau`), không gửi lên máy chủ.
+- **Trang đầu của giáo viên**: "Chào thầy cô!", nút "Dạy bài này" (bài chưa có phần dạy thì ghi "Mở bài") và "Câu nói trên lớp".
+- **Mô hình 3D lên trang đầu**: một mô hình của môn đang chọn. Tin học chưa có mô hình nên mời làm thí nghiệm.
+- **Linh vật mới: bạch tuộc vàng**, thay cá heo xanh ở cả 24 hình; học sinh quàng khăn đỏ, giáo viên đeo kính và nơ xanh.
+- Kiểm thử mới: `tests/e2e-bat-dau.mjs`. Không đổi cơ sở dữ liệu.
+
 ## 2.32 — 31/12/2026 (nhánh `khung-thi-nghiem`, CHỜ DUYỆT, chưa gộp)
 
 Khung thí nghiệm dùng chung (Prompt 1) và thí nghiệm định luật Ohm làm lại theo tệp mẫu 52.

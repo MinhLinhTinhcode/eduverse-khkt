@@ -138,7 +138,7 @@
     if (!hoiViet && !xong) {
       const g = it() ? [] : goiY(q.en);
       return '<p class="ks-hoi"><b class="ks-hoi__en" lang="en">' + rich(q.en) + '</b></p>' + (g.length ? '<p class="ks-goi">' + g.map((x) => '<span><b lang="en">' + esc(x.word) + '</b> ' + esc(x.vi) + '</span>').join('') + '</p>' : '') +
-        nut(q.chon.map((c) => [c[1] || c[0]]), null, q.dung, 'tl', false, false, thuTu(q, 0)) + '<p class="ks-xin"><button type="button" class="gd-btn" data-ks-mo>Đọc câu này bằng tiếng Việt</button></p>';
+        nut(q.chon.map((c) => [c[1] || c[0]]), null, q.dung, 'tl', false, false, thuTu(q, 0)) + '<p class="ks-xin"><button type="button" class="gd-btn" data-ks-mo>Xem tiếng Việt</button></p>';
     }
     if (!xong) return '<div class="ks-pd" role="status"><b>' + (st.mo[st.q] ? 'Mình đọc bằng tiếng Việt nhé.' : 'Chưa khớp. Mình thử lại câu này bằng tiếng Việt nhé.') + '</b></div><p class="ks-hoi"><b>' + rich(q.vi) + '</b></p>' + nut(q.chon.map((c) => [c[0]]), null, q.dung, 'tl2', false, undefined, thuTu(q, 1));
     const dungAnh = a === q.dung, dungViet = b === q.dung, chon = dungAnh ? a : b;
@@ -195,7 +195,7 @@
     return '<h2>Thầy cô dạy bằng tiếng Anh đến mức nào?</h2><ul class="ks-muc">' + T.map((x) => { const ph = x[2].buoc ? x[2].buoc.reduce((a, b) => a + b.phut, 0) : 0;
       return '<li>' + (ph ? '<a href="' + cur.base + '/day/' + x[0] + '/1" class="' + (String(x[0]) === m ? 'is-sel' : '') + '"><span><b>' + x[1] + '. ' + esc(x[2].ten) + '</b><small>' + esc(x[2].mo) + '</small></span><em>' + ph + ' phút</em></a>' : '<p><span><b>' + x[1] + '. ' + esc(x[2].ten) + '</b><small>Chưa có cho bài này.</small></span></p>') + '</li>'; }).join('') + '</ul>' +
       '<div class="ks-hd"><p><b>Trên máy chiếu, ti vi:</b> chữ lớn, không hiện lời giáo viên. Chuyển bước bằng phím mũi tên hoặc bút trình chiếu.</p><p><b>Trên điện thoại của giáo viên:</b> mở cùng mức này để xem lời nói từng câu, có nghĩa và nút nghe. Hai máy chuyển bước riêng.</p></div>' +
-      '<ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/phieu"><span><b>Phiếu học tập song ngữ</b><small>Một trang A4, để in</small></span></a></li><li><a class="gd-row" target="_blank" rel="noopener noreferrer" href="' + esc(k.sgv) + '"><span><b>Sách giáo viên</b><small>Mở trang của NXB Giáo dục Việt Nam</small></span></a></li><li><a class="gd-row" href="' + cur.base + '/giao-vien"><span><b>Giao bài, chấm điểm</b></span></a></li></ul>' + (window.ChuongTrinh ? '<h2>Hiểu sai hay gặp</h2>' + window.ChuongTrinh.sua(+cur.l.content.split('bai')[1]) + '<p class="ks-nut"><a class="gd-btn" href="#/chuong-trinh">Yêu cầu cần đạt và duyệt câu hỏi</a></p>' : '');
+      '<ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/phieu"><span><b>Phiếu học tập song ngữ</b><small>Một trang A4, để in</small></span></a></li><li><a class="gd-row" target="_blank" rel="noopener noreferrer" href="' + esc(k.sgv) + '"><span><b>Sách giáo viên</b><small>Mở trang của NXB Giáo dục Việt Nam</small></span></a></li><li><a class="gd-row" href="' + cur.base + '/giao-vien"><span><b>Giao bài, chấm điểm</b></span></a></li></ul>' + (window.ChuongTrinh ? '<h2>Hiểu sai hay gặp</h2>' + window.ChuongTrinh.sua(+cur.l.content.split('bai')[1]) + '<p class="ks-nut"><a class="gd-btn" href="#/chuong-trinh">Duyệt câu hỏi</a></p>' : '');
   }
   function slide(b) {
     const k = cur.k, t = k.thiNghiem;

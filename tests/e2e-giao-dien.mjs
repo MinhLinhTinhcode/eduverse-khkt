@@ -8,6 +8,7 @@ const ok = (name, c, x = '') => { n++; if (!c) bad.push(name + (x ? ' — ' + x 
 const DEAD = ['dien-dan', 'nhan-tin', 'ban-be', 'xep-hang', 'cuoc-thi'];
 for (const [w, h] of [[360, 740], [1280, 800]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
+  await p.addInitScript(() => { if (!localStorage.getItem('eduverse.batDau')) localStorage.setItem('eduverse.batDau', '{"xong":true,"mon":""}'); });   /* hai bước của người mới: xem e2e-bat-dau.mjs */
   await p.route((u) => !u.href.startsWith(B), (r) => r.abort());
   let errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(B); await p.waitForSelector('.gd-hero');
@@ -62,7 +63,7 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
   await p.evaluate(() => localStorage.setItem('sgk.role', 'teacher')); await p.reload(); await go('khtn-9/bai-11/giao-vien'); await p.waitForTimeout(400); { const o = await over(); ok(w + ' trang giáo viên', !o && !!(await p.$('.tcard')), o); }
   /* Bám chương trình: mọi yêu cầu, mọi câu mở được; ý kiến trên máy không gọi là "Đã duyệt" */
   for (const r of await p.evaluate(() => ['chuong-trinh', ...window.YCCD['khtn9-dien'].ds.map((y) => 'chuong-trinh/' + y.ma), ...window.ChuongTrinh.ds().map((q) => 'chuong-trinh/duyet/' + q.id)])) { await go(r); const o = await over(), t = await p.innerText('main'); ok(w + ' ' + r, !o && !errs.length && t.length > 80 && !/\$|undefined/.test(t), o || errs[0]); }
-  await go('chuong-trinh'); await p.click('text=Xem câu tiếp theo'); await p.click('button[value="tra"]'); ok(w + ' trả lại phải ghi lí do', /ghi rõ/.test(await p.innerText('.mc-loi')));
+  await go('chuong-trinh'); await p.click('text=Câu tiếp'); await p.click('button[value="tra"]'); ok(w + ' trả lại phải ghi lí do', /ghi rõ/.test(await p.innerText('.mc-loi')));
   await p.fill('textarea', 'Cần thêm đơn vị'); await p.click('button[value="tra"]'); await p.waitForTimeout(150); await p.click('button[value="duyet"]'); await p.waitForTimeout(150); await go('chuong-trinh');
   { const t = await p.innerText('main'); ok(w + ' đếm ý kiến trên máy', /1\/\d+ câu đã đánh dấu đạt, 1 câu cần sửa/.test(t.replace(/\s+/g, ' ')) && !/câu đã duyệt/.test(t)); }
   await go('khtn-9/bai-11/day'); ok(w + ' trang dạy có hiểu sai hay gặp', (await p.$$('.ct-sua')).length === 3);

@@ -23,7 +23,7 @@ test('Tìm bằng tiếng Việt, có dấu hoặc không', () => {
 });
 test('Nhóm câu nào cũng có hình riêng, không trùng', () => {
   const h = ['em', 'thay'].flatMap((t) => T[t].g.map((g) => g.hinh)); assert.equal(new Set(h).size, h.length); h.forEach((k) => { assert.ok(w.HinhVe.canh(k), k); });
-  let nang = 0; [...w.HinhVe.ds, ...w.HinhVe.dsMon.map((k) => 'd-' + k)].forEach((k) => { const n = fs.statSync('img/hinh/' + k + '.webp').size; nang += n; assert.ok(n < 60000, k + ' ' + n); }); assert.ok(nang < 1200000, String(nang));
+  let nang = 0; [...w.HinhVe.ds, ...w.HinhVe.dsMon.map((k) => 'd-' + k)].forEach((k) => { const n = fs.statSync('img/hinh/' + k + '.webp').size; nang += n; assert.ok(n < 60000, k + ' ' + n); }); assert.ok(nang < 1200000, String(nang)); let dong = 0; w.HinhVe.ds.forEach((k) => { const n = fs.statSync('img/hinh/dong/' + k + '.webp').size; dong += n; assert.ok(n < 300000, k + ' động ' + n); }); assert.ok(dong < 2500000, String(dong));
 });
 test('Số phiên bản khớp nhau; phông chữ có đủ tệp', () => {
   const v = JSON.parse(fs.readFileSync('package.json', 'utf8')).version.replace(/\.0$/, ''); assert.ok(fs.readFileSync('js/giao-dien.js', 'utf8').includes("BAN = '" + v + ' ')); assert.ok(fs.readFileSync('PHIEN_BAN.md', 'utf8').includes('## ' + v + ' '));

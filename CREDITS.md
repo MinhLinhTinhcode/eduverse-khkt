@@ -34,11 +34,13 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 
 Dịch vụ: Cloudflare Pages + D1 (máy chủ), Google Gemini API (trợ lí giải thích, chỉ khi nhà trường bật).
 
-## Bộ hình 3D cá heo và dụng cụ (img/hinh/)
+## Bộ hình 3D bạch tuộc vàng và dụng cụ (img/hinh/)
 
-Dựng riêng cho EduVerse ngày 23/12/2026 bằng Blender, do AI (Claude) viết mã dựng hình (tools/hinh-3d/) theo yêu cầu của giáo viên hướng dẫn. Giáo viên gửi một ảnh nhân vật trên Pinterest để tham khảo phong cách 3D (thân tròn, mắt to, ánh sáng mềm); không dùng ảnh đó và không sao chép nhân vật trong ảnh.
+Mười hình dụng cụ (`d-*.webp`) dựng ngày 23/12/2026; 24 hình bạch tuộc vàng dựng ngày 31/12/2026. Tất cả dựng bằng Blender, do AI (Claude) viết mã dựng hình (`tools/hinh-3d/`) theo yêu cầu của giáo viên hướng dẫn. Không dùng hình hay mô hình của nơi khác.
 
-Đã thử bản màu cam pha trắng; giáo viên hướng dẫn chọn giữ bản màu xanh.
+Bạch tuộc vàng: AI đề xuất nhân vật và dựng nhiều bản nháp; giáo viên hướng dẫn yêu cầu đổi linh vật, góp ý dáng, chọn màu vàng và chọn bản này. Chưa tra xem có trùng với linh vật nào khác hay không.
+
+Trước đó (23 đến 31/12/2026) app dùng cá heo xanh, dựng theo phong cách tham khảo từ một ảnh trên Pinterest; đã thay vì lo giống phong cách của ứng dụng khác. Hình cũ còn trong lịch sử Git.
 
 ## Mẫu câu giao tiếp trong lớp
 
@@ -65,7 +67,7 @@ Toàn bộ hình (than, lửa, hơi nước, nồi hơi, tua-bin, máy phát, b�
 | Giọng đọc tiếng Anh (thu sẵn thành MP3) | Piper, giọng `en_US-ljspeech-medium`. Dữ liệu LJ Speech (Keith Ito) | Dữ liệu miền công cộng; phần mềm Piper MIT |
 | Kiểm tra độ rõ của lời đọc (chỉ dùng khi làm, không có trong trang) | sherpa-onnx: Whisper small (tiếng Anh), zipformer tiếng Việt | Apache-2.0 / MIT |
 | Phông chữ trong trang | Nunito, Andika (đã có ở fonts/) | SIL OFL 1.1 |
-| Cá heo chúc mừng | img/hinh/chuc-mung.webp (của dự án) | Của dự án |
+| Bạch tuộc chúc mừng | img/hinh/chuc-mung.webp (của dự án) | Của dự án |
 
 ## Mô hình 3D "Chuỗi ngọc sự sống" (bản 2.15, mo-phong/bai-42/) — bản nháp
 
@@ -78,7 +80,7 @@ Hình (DNA, hạt histone, sợi nhiễm sắc, nhiễm sắc thể, nền biể
 | Kiểm tra độ rõ lời đọc (chỉ dùng khi làm) | sherpa-onnx, Whisper small | Apache-2.0 / MIT |
 | Tiếng kêu khi chọn, đúng, sai | Tạo bằng Web Audio ngay trong trình duyệt, không có tệp | — |
 | Phông chữ | Nunito, Andika (dùng chung `fonts/`) | SIL OFL 1.1 |
-| Cá heo chúc mừng | `img/hinh/chuc-mung.webp` (dùng chung) | Của dự án |
+| Bạch tuộc chúc mừng | `img/hinh/chuc-mung.webp` (dùng chung) | Của dự án |
 
 Tiếng Việt chưa có giọng đọc: chờ tệp giọng Bắc chuẩn do nhóm gửi.
 
@@ -92,7 +94,7 @@ Hình dựng bằng mã trong `tools/mo-phong/bai-14/src/` (than, lửa, nồi h
 | Giọng tiếng Anh – Anh (23 câu, `mo-phong/bai-14/am/`) và lời khen dùng chung (`mo-phong/chung/am/`) | Piper `en_GB-cori-medium`, dữ liệu LibriVox của Cori Samuel | Miền công cộng; Piper MIT |
 | Giọng tiếng Việt | **Chưa có** — giọng máy (Piper vi_VN-vais1000) đã bỏ theo yêu cầu; chờ bản thu giọng Bắc của nhóm | — |
 | Tiếng kêu chọn / đúng / sai | Tạo bằng Web Audio trong `mo-phong/chung/phan-hoi.js`, không có tệp | — |
-| Phông Nunito, Andika; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
+| Phông Nunito, Andika; linh vật bạch tuộc | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
 
 ## Mô phỏng 3D "Nải chuối và lọ giấm" (bản 2.17, mo-phong/bai-24-26-27/) — bản nháp
 
@@ -106,7 +108,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | Giọng tiếng Việt (23 câu) | Supertonic 3, giọng nữ đầu tiên — https://github.com/supertone-inc/supertonic, lấy từ bản phát hành sherpa-onnx | Mã MIT; mô hình OpenRAIL-M |
 | Kiểm tra độ rõ lời đọc (chỉ dùng khi làm) | sherpa-onnx: Whisper small, zipformer tiếng Việt | Apache-2.0 / MIT |
 | Tiếng kêu chọn, đúng, sai | Tạo bằng Web Audio, không có tệp | — |
-| Phông Nunito, Andika; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
+| Phông Nunito, Andika; linh vật bạch tuộc | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
 
 ## Mười một mô hình 3D theo mẫu của giáo viên (bản 2.18, 2.19) — bản nháp
 
@@ -119,7 +121,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | Giọng tiếng Anh – Anh, cả Bài 42 và lời khen chung | Kokoro-82M v1.0, giọng bf_emma — https://huggingface.co/hexgrad/Kokoro-82M | Apache 2.0 |
 | Giọng tiếng Việt: thu lại toàn bộ ở bản 2.21 | Supertonic 3, giọng nam có sẵn M2 (máy đọc, không nhái người thật) — https://github.com/supertone-inc/supertonic | Mã MIT; mô hình OpenRAIL-M |
 | Bốn mẫu nghe thử 28/12/2026 (đã chọn M2) | Supertonic 3, bốn giọng có sẵn M2, M5, M4 (nam), F3 (nữ). Giọng tổng hợp, không nhái người thật | Mã MIT; mô hình BigScience OpenRAIL-M: phải ghi rõ là giọng máy, không dùng để giả giọng người khác |
-| Phông Nunito; cá heo | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
+| Phông Nunito; linh vật bạch tuộc | Dùng chung `fonts/`, `img/hinh/chuc-mung.webp` | SIL OFL 1.1; của dự án |
 
 ## Bảy mô hình 3D số 12–18 (bản 2.23) — bản nháp
 
@@ -130,7 +132,7 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 | three.js r170 — dùng chung `mo-phong/chung/three.min.js` | https://threejs.org | MIT |
 | Giọng tiếng Anh – Anh (có sẵn trong tệp mẫu) | Kokoro-82M, giọng bf_emma | Apache 2.0 |
 | Giọng tiếng Việt: Bài 3, 46, 48 có sẵn trong tệp mẫu; Bài 6, 7, 32, 35 thu lại | Supertonic 3, giọng nam có sẵn M2 (máy đọc, không nhái người thật) | Mã MIT; mô hình OpenRAIL-M |
-| Phông Nunito; cá heo | SIL OFL 1.1; bộ hình EduVerse | |
+| Phông Nunito; linh vật bạch tuộc | SIL OFL 1.1; bộ hình EduVerse | |
 
 ## Bốn mô hình 3D số 19, 20, 22, 23 (bản 2.24) — bản nháp
 

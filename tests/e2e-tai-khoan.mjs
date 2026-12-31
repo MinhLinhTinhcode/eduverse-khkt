@@ -7,6 +7,7 @@ const ok = (t, c, x = '') => { n++; if (!c) { bad.push(t + (x ? ' — ' + x : ''
 const may = async (w = 360, h = 740) => {
   const c = await b.newContext({ viewport: { width: w, height: h }, acceptDownloads: true }), p = await c.newPage(); p.setDefaultTimeout(8000);
   p.on('pageerror', (e) => ok('lỗi mã', false, e.message)); p.on('console', (m) => { if (/Content Security Policy|Refused to/.test(m.text())) ok('CSP chặn', false, m.text().slice(0, 200)); }); p.on('dialog', (d) => d.accept());
+  await p.addInitScript(() => { if (!localStorage.getItem('eduverse.batDau')) localStorage.setItem('eduverse.batDau', '{"xong":true,"mon":""}'); });
   await p.goto(B); await p.waitForSelector('.gd-hero'); return { c, p, w };
 };
 const go = async (m, r) => { await m.p.evaluate((x) => { location.hash = '#/' + x; }, r); await m.p.waitForTimeout(350); };

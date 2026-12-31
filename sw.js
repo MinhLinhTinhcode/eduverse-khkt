@@ -1,6 +1,6 @@
 /* EduVerse service worker: mạng trước, mất mạng thì dùng bản đã lưu.
    Không lưu /api và không bao giờ giữ bản cũ khi có mạng, nên không gây lỗi trang trắng. */
-const CACHE = 'eduverse-v7';
+const CACHE = 'eduverse-v8';
 /* Lưu sẵn trang chính, kiểu dáng và mã ngay lần mở đầu, để bài đã mở vẫn dùng được khi mất mạng.
    Địa chỉ tính theo thư mục đặt app (chạy được cả ở gốc tên miền lẫn thư mục con của GitHub Pages). */
 /* Hình minh hoạ: lưu thêm sau, thiếu hình nào cũng không làm hỏng phần chính. */

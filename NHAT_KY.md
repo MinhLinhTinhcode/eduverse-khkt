@@ -555,3 +555,30 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** tách mã của tệp mẫu thành khung `js/khung-tn.js` và kịch bản `js/tn-ohm.js`; dùng lại bộ giải mạch `js/circuit-lab.js`; viết kiểm thử.
 
 **Chưa làm:** chưa thử trên điện thoại thật; chưa có bạn học sinh nào làm thử; câu chữ chờ giáo viên duyệt.
+
+## 31/12/2026 — bản 2.33 (ở kho buimai123 là bản 2.29): vào app theo hai bước, linh vật bạch tuộc vàng
+
+**Cô hướng dẫn yêu cầu và chọn:** hỏi giao diện mở đầu có hợp lý không và có nên vào theo từng bước; đổi linh vật cho đáng yêu, có thần thái, không sao chép Duolingo; góp ý dáng bị méo, chọn màu vàng; chọn bạch tuộc vàng.
+
+**Học sinh / nhóm quyết định:** (nhóm tự điền).
+
+**AI hỗ trợ (Claude)**
+- Nhận xét trang đầu cũ, đề xuất hai bước, viết mã `js/bat-dau.js`, sửa trang đầu theo vai trò, thêm thẻ mô hình 3D, viết kiểm thử `tests/e2e-bat-dau.mjs`.
+- Đề xuất và dựng các mẫu linh vật (bong bóng nói, mực, mèo, bạch tuộc); viết mã dựng 24 hình bạch tuộc.
+
+**Kết quả thử (31/12/2026, máy thử của AI)**
+- `npm test` 216/216; hai bước và trang đầu 136/136 (360 px, 1280 px, mất mạng); mọi trang 10383/10383; tài khoản với máy chủ thử 69/69.
+
+**Chưa làm được / cần người thật**
+- Chưa thử trên điện thoại thật, chưa thử với học sinh, giáo viên thật. Chưa tra trùng linh vật.
+- Nhóm học sinh chưa góp ý hai màn hình mới và linh vật.
+
+## 31/12/2026: bản 2.33, gộp hai kho; linh vật cử động; nút gọn
+
+**Giáo viên hướng dẫn yêu cầu:** linh vật sống động, có hoạt động; nút chọn nhóm câu nhỏ lại; tên trên nút ngắn gọn.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** gộp nhánh `khung-thi-nghiem` (2.32) với bản 2.29 của kho `buimai123`; dựng cử động linh vật bằng Blender; sửa nút và chữ.
+
+**Kết quả thử (máy thử, không phải người dùng):** `npm test` 250/250; e2e-giao-dien 10391/10391; e2e-bat-dau 136/136; e2e-khung-tn 147/147; e2e-noi-de-dich 173/173; e2e-tai-khoan 69/69; e2e-linh-vat 48/48. Chưa thử trên điện thoại thật.

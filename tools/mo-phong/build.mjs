@@ -2,7 +2,7 @@
    mo-phong/chung/  : three.min.js, phong.css, mau.css, am/ (lời khen dùng chung)
    mo-phong/bai-NN/ (hoặc bai-24-26-27/) : index.html, app.js, style.css, am/*.mp3
    Mã, thư viện, âm thanh, kiểu dáng là tệp riêng cùng tên miền: chạy được với Content-Security-Policy của EduVerse
-   (script-src 'self', không có mã viết thẳng trong trang). Phông chữ và hình cá heo dùng chung với app (../../fonts, ../../img). */
+   (script-src 'self', không có mã viết thẳng trong trang). Phông chữ và hình linh vật dùng chung với app (../../fonts, ../../img). */
 import { build } from 'esbuild';
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 const D = path.dirname(fileURLToPath(import.meta.url)), GOC = path.resolve(D, '../..'), OUT = path.join(GOC, 'mo-phong');

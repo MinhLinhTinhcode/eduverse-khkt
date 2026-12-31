@@ -266,6 +266,9 @@
   const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
   /* Mỗi câu nhớ khoá tiến độ gốc (nhóm + số thứ tự), nên sắp xếp lại không mất phần đã thuộc. */
   const HINH = { chao: ['em-chao', 205], 'xin-phep': ['xin-phep', 32], 'hoi-gv': ['hoi-gv', 265], 'tra-loi': ['tra-loi', 150], nhom: ['em-nhom', 48], tin: ['tin', 225], toan: ['toan', 350], khtn: ['khtn', 170], 'cam-on': ['cam-on', 335], 'suc-khoe': ['suc-khoe', 190], 'ra-choi': ['ra-choi', 100] };
+  /* Tên ngắn trên nút; tên đầy đủ ở đầu trang của nhóm */
+  const GON = { chao: 'Chào hỏi', 'hoi-gv': 'Nhờ giúp', 'tra-loi': 'Trả lời', nhom: 'Làm nhóm', tin: 'Tin học', toan: 'Toán', khtn: 'KHTN', 'cam-on': 'Cảm ơn', 'suc-khoe': 'Sức khoẻ', 'ra-choi': 'Ra chơi', 'mo-sach': 'Mở sách', hoi: 'Hỏi đáp', 'khen-ngoi': 'Khen ngợi', 'gv-toan': 'Toán', 'gv-khtn': 'KHTN', 'gv-tin': 'Tin học', ve: 'Cuối giờ' };
+  const tenGon = (tab, g) => (tab === 'thay' && g.id === 'chao' ? g.vi : GON[g.id] || g.vi);
   const ve = (k, cls) => (window.HinhVe ? window.HinhVe.canh(k, cls) : '');
   let CACHE = null;
   function tabs() {
@@ -346,8 +349,8 @@
       '<p class="tk__tabs">' + Object.keys(T).map((k) => '<a href="#/giao-tiep/' + k + '"' + (k === tab ? ' class="is-on" aria-current="page"' : '') + '>' + T[k].vi + '</a>').join('') + '</p>' +
       (window.NoiDeDich ? window.NoiDeDich.vao() : '') + '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
       '<div data-nc-nha>' + (window.NoiDeDich ? window.NoiDeDich.cuaToi() : '') + '<h2 class="tk__h2">' + (thay ? 'Mẫu câu thường dùng' : 'Mẫu câu khi chưa hiểu bài') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
-      '<h2 class="tk__h2">' + (thay ? 'Chọn hoạt động trong tiết học' : 'Chọn tình huống giao tiếp') + '</h2>' +
-      '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '<small>' + g.items.length + ' câu</small>' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
+      '<h2 class="tk__h2">' + (thay ? 'Chọn hoạt động' : 'Chọn tình huống') + '</h2>' +
+      '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '" title="' + esc(g.vi) + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<span class="tk__ct"><b>' + esc(tenGon(tab, g)) + '</b>' + (thay ? '<small>' + g.items.length + ' câu</small>' : '<small>' + countKnown(g) + '/' + g.items.length + ' câu</small>') + '</span></a>').join('') + '</div>' +
       (thay ? '' : '<p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>');
     wire(tab); $$('[data-nd-xoa]').forEach((b) => { b.onclick = () => { window.NoiDeDich.xoa(+b.dataset.ndXoa); home(tab); const d = $('[data-nd-cua]'); if (d) d.open = true; }; });
     const kq = $('[data-nc-kq]'), nha = $('[data-nc-nha]');
@@ -360,7 +363,7 @@
     let body;
     if (tab === 'thay') {
       const more = rs.slice(g.ngay), nhom = (lv, t) => { const a = more.filter((r) => r.x.lv.lv === lv); return a.length ? '<h2 class="tk__h2">' + t + ' <small>mức ' + lv + '</small></h2>' + list(tab, a) : ''; };
-      body = '<h2 class="tk__h2">Mẫu câu cơ bản</h2>' + list(tab, rs.slice(0, g.ngay)) + nhom('A2', 'Mẫu câu bổ sung') + nhom('B1', 'Mẫu câu trung cấp') + nhom('B2', 'Mẫu câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Ôn 6 mẫu câu trước giờ dạy</a></div>';
+      body = '<h2 class="tk__h2">Mẫu câu cơ bản</h2>' + list(tab, rs.slice(0, g.ngay)) + nhom('A2', 'Mẫu câu bổ sung') + nhom('B1', 'Mẫu câu trung cấp') + nhom('B2', 'Mẫu câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Ôn 6 câu</a></div>';
     } else body = list(tab, rs) + '<div class="tk__bar"><a class="btn" href="' + base + '/the">Học bằng thẻ</a><a class="btn btn--primary" href="' + base + '/quiz">Luyện tập</a></div>';
     shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + '<p class="tk__s">' + (tab === 'em' ? 'Đã thuộc ' + countKnown(g) + '/' : '') + g.items.length + ' câu</p>' + body);
     wire(tab);

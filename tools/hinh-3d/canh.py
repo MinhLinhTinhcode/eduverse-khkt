@@ -55,47 +55,49 @@ def house(c,s):
     box((c[0],c[1],c[2]),(1.0*s,.7*s,.8*s),M('tuong','#fff0cf',rough=.5),(0,0,-14),.05);poly([(-.78,0),(.78,0),(0,.72)],.95*s,M('mai','#ff6a2b',rough=.35,coat=.4),(c[0],c[1],c[2]+.38*s),(0,0,-14),.07,s);box((c[0]-.10*s,c[1]-.36*s,c[2]-.12*s),(.28*s,.08,.5*s),M('cua','#2b8fe0',rough=.4),(0,0,-14),.03)
 def spark(cs,col): 
     for a,b in cs: tube([a,b],.05,M('tia'+col,col,rough=.3,coat=.5))
-H=heo
-C={
- 'chao':lambda:(H(dict(ao='thay',non=False,L=42)),sun((1.45,.3,2.75),.75)),
- 'trat-tu':lambda:(H(dict(ao='thay',non=False,mieng='o',L=-40,R=-40)),bubble((1.42,.1,2.70),.80,'#8b5cf6'),text('Shh',M('sh','#ffffff',rough=.3),(1.42,-.14,2.72),.62,(0,0,0),.03)),
- 'mo-sach':lambda:(H(dict(ao='thay',non=False,L=-25,R=-25,mieng='cuoi',mat='cuoi')),book((0,-1.62,.22),.92)),
- 'hoi':lambda:(H(dict(ao='thay',non=False,mat='len',mieng='cuoi',L=35)),bubble((1.35,.1,2.72),.72,'#ffc21a'),hoi((1.35,-.12,2.68),.50,'#8a3b00')),
- 'khen-ngoi':lambda:(H(dict(ao='thay',non=False,mat='cuoi',L=42,R=-35)),star((1.32,-.1,2.62),.48,(0,-12,0)),spark([((-1.5,0,2.35),(-1.72,0,2.6)),((-.95,0,2.65),(-1.02,0,2.95)),((-1.75,0,1.9),(-2.02,0,1.98))],'#25b877')),
- 'mon-hoc':lambda:(H(dict(ao='thay',non=False,L=-35,R=-35)),flask((1.15,-1.2,-.18),.9,'#23c07c'),setsq((-1.18,-1.2,.34),.64,(0,-8,0))),
- 've':lambda:(H(dict(ao='thay',non=False,mat='cuoi',L=42)),house((1.28,.3,2.45),.84)),
- 'em-chao':lambda:(H(dict(L=42)),sun((1.62,.3,2.62),.66)),
- 'xin-phep':lambda:(H(dict(L=60,mat='len',mieng='o')),spark([((-1.55,-.2,2.45),(-1.72,-.2,2.72)),((-1.18,-.2,2.62),(-1.2,-.2,2.94)),((-1.80,-.2,2.12),(-2.08,-.2,2.22))],'#ffab1a')),
- 'hoi-gv':lambda:(H(dict(mat='len',mieng='meu',L=-35)),hoi((1.5,0,2.52),.82,'#8b5cf6')),
- 'tra-loi':lambda:(H(dict(L=20)),bubble((1.5,.1,2.62),.66,'#23b877',tick=True)),
- 'tin':lambda:(H(dict(L=-30,R=-30,mieng='cuoi')),laptop((0,-1.66,.32),.92)),
- 'toan':lambda:(H(dict(L=20,mieng='cuoi')),setsq((1.12,-1.15,.52),.78,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.68,0,2.62),1.1),text('÷',M('mot','#8b5cf6',rough=.25,coat=.6),(-1.62,0,2.35),1.0,(0,-10,0))),
- 'khtn':lambda:(H(dict(L=-30,R=-30)),flask((1.16,-1.25,-.12),.95,'#8b5cf6'),kinhbh(),[sph((1.16+a,-1.2,b-.06),r,M('bb%d'%i,'#b79bff',rough=.1,coat=1,sss=.2)) for i,(a,b,r) in enumerate(((.06,1.32,.10),(.24,1.62,.075),(.02,1.86,.055)))]),
- 'cam-on':lambda:(H(dict(mat='nham',mieng='cuoi',L=-28,R=-28)),heart((0,-1.55,.34),.62),heart((1.65,0,2.55),.30,(0,14,0),'#ff8fa0'),heart((-1.7,0,2.35),.22,(0,-14,0),'#ff8fa0')),
- 'suc-khoe':lambda:(H(dict(non=False,mat='nham',mieng='meu',L=-45,R=-45)),tube([(.12,-1.28,.86),(.72,-1.75,1.02)],.055,M('nk','#ffffff',rough=.2,coat=.8)),tube([(.60,-1.66,.99),(.74,-1.77,1.025)],.066,M('nkd','#ff3030',rough=.2,coat=.8)),sph((-.05,-.42,2.02),.5,M('tui','#bfeaff',rough=.15,sss=.2,coat=1),(1.15,.75,.42),(38,0,0)),sph((-.05,-.22,2.30),.13,M('nap','#ff5a5a',rough=.3,coat=.5)),[sph((x,-.2,z),q,M('gi%d'%i,'#6fd0ff',rough=.05,coat=1),(.8,.8,1.2)) for i,(x,z,q) in enumerate(((1.35,2.15,.12),(-1.32,1.95,.10)))]),
- 'ra-choi':lambda:(H(dict(mat='cuoi',L=42)),ball((1.18,-1.2,.16),.46)),
- 'chuc-mung':lambda:(H(dict(mat='cuoi',L=48,R=-30)),star((1.36,0,2.60),.46,(0,12,0)),spark([((-1.55,0,2.2),(-1.8,0,2.3)),((-1.05,0,2.72),(-1.1,0,2.98))],'#25b877')),
- 'co-gang':lambda:(H(dict(L=40,mieng='cuoi')),heart((1.6,0,2.55),.42,(0,12,0))),
- 'gv-toan':lambda:(H(dict(ao='thay',non=False,L=30,mieng='cuoi')),setsq((1.05,-1.2,.50),.76,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.50,0,2.62),1.0),text('÷',M('chia','#8b5cf6',rough=.25,coat=.6),(-1.42,0,2.5),.95,(0,-10,0))),
- 'gv-khtn':lambda:(H(dict(ao='thay',non=False,L=42,R=-30)),flask((1.12,-1.25,-.12),.95,'#23c07c'),[sph((1.12+a,-1.2,b),rr,M('bg%d'%i,'#7fe8b8',rough=.1,coat=1,sss=.2)) for i,(a,b,rr) in enumerate(((.06,1.26,.10),(.24,1.56,.075),(.02,1.80,.055)))]),
- 'gv-tin':lambda:(H(dict(ao='thay',non=False,L=-30,R=-30,mieng='cuoi')),laptop((0,-1.66,.30),.90)),
- 'nhom':lambda:(doi(),bubble((-.75,.6,2.62),.46,'#ffc21a'),bubble((.42,.6,2.72),.46,'#23b877')),
- 'em-nhom':lambda:(doi('ha'),star((-.62,.4,2.62),.42,(0,-10,0)),spark([((-1.25,.4,2.6),(-1.5,.4,2.72)),((-.02,.4,2.68),(.2,.4,2.84))],'#ff6a8a')),
- 'linhvat':lambda:(H(dict(L=42)),),
-}
-def dat(f,p,k,yaw=0):
-    a=set(bpy.data.objects);f();bpy.context.view_layer.update();T=Matrix.Translation(p)@Matrix.Rotation(math.radians(yaw),4,'Z')@Matrix.Scale(k,4)
-    for o in set(bpy.data.objects)-a: o.matrix_world=T@o.matrix_world
-def doi(m='cuoi'):
-    dat(lambda:heo(dict(L=-35,R=-35,mieng='ha')),(-.74,-.5,.0),.68,14);dat(lambda:heo(dict(non=False,mat='cuoi',mieng=m,L=-20,R=40)),(.78,.35,.42),.68,-14)
 def kinhbh():
     m=M('gong','#ff8a1f',rough=.3,coat=.6);g=M('trong','#c9f3ff',rough=.02,coat=1,trans=.97);P=[]
-    for (x,z,a0) in((.58,.12,0),(-.58,.12,90),(-.58,-.12,180),(.58,-.12,270)):
+    for (x,z,a0) in((.66,.16,0),(-.66,.16,90),(-.66,-.16,180),(.66,-.16,270)):
         for k in range(9): a=math.radians(a0+k*90/8);P.append((x+.24*math.cos(a),z+.24*math.sin(a)))
-    f=lambda q:(q[0],-1.06+.55*q[0]**2,1.36+q[1]);
+    f=lambda q:(q[0],-1.20+.42*q[0]**2,1.43+q[1]*1.18);
     tube([f(q) for q in P]+[f(P[0])],.06,m)
-def DUO(em):
-    pass
+from bach_tuoc import dung
+A0,B0=(-.86,-.2,1.0),(.86,-.2,1.0)
+UPR=[B0,(1.45,-.3,.90),(1.55,-.35,1.80)];UPL=[A0,(-1.45,-.3,.90),(-1.55,-.35,1.80)]
+HIPR=[B0,(1.62,-.25,.98),(1.02,-.62,.66)];HIPL=[A0,(-1.62,-.25,.98),(-1.02,-.62,.66)]
+OMR=[B0,(1.45,-.75,.62),(.74,-1.22,.62)];OML=[A0,(-1.45,-.75,.62),(-.74,-1.22,.62)]
+XR=[B0,(1.30,-.45,.72),(1.42,-.70,.46)];XL=[A0,(-1.30,-.45,.72),(-1.42,-.70,.46)]
+E=lambda **k:dict(dict(mieng='ha',nghieng=(0,4,-3),vay=(12,20),may=((.50,8),(.52,10)),L=HIPL,R=UPR),**k)     # hoc sinh: khan do
+T=lambda **k:E(**dict(dict(khan=False,kinh=True),**k))                                                      # giao vien: kinh, no xanh
+def bong(c,col,k): return lambda:bubble(c,k,col)
+C={
+ 'linhvat':(E(),None),
+ 'em-chao':(E(L=UPL,R=HIPR,nghieng=(0,-4,3)),lambda:sun((1.72,.2,2.75),.62)),
+ 'chao':(T(L=UPL,R=HIPR,nghieng=(0,-4,3)),lambda:sun((1.72,.2,2.75),.62)),
+ 'trat-tu':(T(mieng='o',L=XL,R=XR,nhin=(.25,.2)),lambda:(bubble((1.62,-.1,2.72),.76,'#8b5cf6'),text('Shh',M('sh','#ffffff',rough=.3),(1.62,-.32,2.74),.56,d=.02))),
+ 'mo-sach':(T(mieng='cuoi',nhin=(0,-.45),L=[A0,(-1.45,-.7,.7),(-1.02,-1.35,.40)],R=[B0,(1.45,-.7,.7),(1.02,-1.35,.40)],nghieng=(0,0,0)),lambda:book((0,-1.72,.30),.92)),
+ 'hoi':(T(mieng='cuoi',nhin=(.40,.5),R=HIPR,L=UPL),lambda:(bubble((1.60,-.1,2.72),.70,'#ff9b1f'),hoi((1.60,-.34,2.68),.48,'#ffffff'))),
+ 'khen-ngoi':(T(mat='cuoi',mieng='to',L=HIPL,R=UPR),lambda:(star((-1.55,-.1,2.55),.42,(0,12,0)),spark([((-1.98,0,2.05),(-2.22,0,2.12)),((-1.05,0,2.98),(-1.05,0,3.22))],'#2f7df0'))),
+ 've':(T(mat='cuoi',L=UPL,R=HIPR),lambda:house((1.72,.2,2.55),.78)),
+ 'xin-phep':(E(mieng='o',nhin=(0,.3),L=[A0,(-1.35,-.3,1.1),(-1.40,-.3,2.25)],R=XR),lambda:spark([((-1.72,-.2,2.62),(-1.92,-.2,2.80)),((-1.40,-.2,2.76),(-1.40,-.2,3.02)),((-1.86,-.2,2.30),(-2.12,-.2,2.36))],'#2f7df0')),
+ 'hoi-gv':(E(mieng='lech',nhin=(.40,.55),L=HIPL,R=OMR,may=((.48,0),(.62,8))),lambda:hoi((1.70,0,2.72),.78,'#8b5cf6')),
+ 'tra-loi':(E(L=UPL,R=HIPR),lambda:bubble((1.65,-.1,2.70),.68,'#2f7df0',tick=True)),
+ 'tin':(E(mieng='cuoi',nhin=(0,-.40),L=XL,R=XR,nghieng=(0,0,0)),lambda:laptop((0,-1.75,.36),.90)),
+ 'gv-tin':(T(mieng='cuoi',nhin=(0,-.40),L=XL,R=XR,nghieng=(0,0,0)),lambda:laptop((0,-1.75,.36),.90)),
+ 'toan':(E(L=UPL,R=[B0,(1.35,-.6,.8),(1.12,-1.05,.62)]),lambda:(setsq((1.42,-1.25,.62),.76,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.75,0,2.62),1.05),text('÷',M('chia','#8b5cf6',rough=.25,coat=.6),(-.70,0,3.05),.8,(0,-10,0)))),
+ 'gv-toan':(T(L=UPL,R=[B0,(1.35,-.6,.8),(1.12,-1.05,.62)]),lambda:(setsq((1.42,-1.25,.62),.76,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.75,0,2.62),1.05),text('÷',M('chia','#8b5cf6',rough=.25,coat=.6),(-.70,0,3.05),.8,(0,-10,0)))),
+ 'khtn':(E(L=HIPL,R=[B0,(1.35,-.6,.75),(1.18,-1.02,.62)]),lambda:(flask((1.42,-1.25,.02),.92,'#8b5cf6'),kinhbh(),[sph((1.42+a,-1.2,b+.06),q,M('bb%d'%i,'#b79bff',rough=.1,coat=1,sss=.2)) for i,(a,b,q) in enumerate(((.06,1.26,.10),(.22,1.54,.075),(.02,1.78,.055)))])),
+ 'gv-khtn':(T(L=UPL,R=[B0,(1.35,-.6,.75),(1.18,-1.02,.62)]),lambda:(flask((1.42,-1.25,.02),.92,'#23b0c0'),[sph((1.42+a,-1.2,b+.06),q,M('bg%d'%i,'#8fe6ee',rough=.1,coat=1,sss=.2)) for i,(a,b,q) in enumerate(((.06,1.26,.10),(.22,1.54,.075),(.02,1.78,.055)))])),
+ 'cam-on':(E(mat='cuoi',mieng='cuoi',L=OML,R=OMR,nghieng=(8,0,0)),lambda:(heart((0,-1.42,.62),.50),heart((1.60,0,2.65),.26,(0,14,0),'#ff8fa0'))),
+ 'co-gang':(E(mat=('mo','cuoi'),L=HIPL,R=[B0,(1.45,-.5,.75),(1.25,-1.0,1.40)]),lambda:heart((-1.55,0,2.60),.36,(0,-12,0))),
+ 'chuc-mung':(E(mat='cuoi',mieng='to',L=UPL,R=UPR,chan=1,nhay=.14,vay=(30,30),nghieng=(0,-3,0)),lambda:(star((-1.85,-.1,2.75),.25,(0,-18,0)),star((1.90,-.1,2.70),.28,(0,16,0)),spark([((-1.0,0,3.10),(-1.1,0,3.34)),((1.0,0,3.10),(1.1,0,3.34))],'#2f7df0'))),
+ 'ra-choi':(E(mat='cuoi',mieng='to',L=UPL,R=XR),lambda:ball((1.45,-1.15,.22),.46)),
+ 'suc-khoe':(E(mat='cuoi',mieng='cuoi',L=XL,R=XR,nghieng=(5,0,0),may=((.42,18),(.42,18))),lambda:(sph((-.02,-.40,2.42),.50,M('tui','#bfeaff',rough=.15,sss=.2,coat=1),(1.15,.75,.40),(34,0,0)),sph((-.02,-.22,2.66),.13,M('nap','#ff5a5a',rough=.3,coat=.5)),tube([(.16,-1.10,.98),(.74,-1.58,1.12)],.055,M('nk','#ffffff',rough=.2,coat=.8)),tube([(.62,-1.48,1.09),(.76,-1.60,1.125)],.066,M('nkd','#ff3030',rough=.2,coat=.8)))),
+ '_n1':(E(mieng='ha',nhin=(.35,.1),L=HIPL,R=UPR),lambda:bubble((-1.05,.1,3.05),.62,'#ff9b1f')),
+ '_n2':(E(mieng='cuoi',nhin=(-.35,-.1),L=XL,R=HIPR,khan=False),lambda:bubble((.95,.1,3.02),.62,'#2f7df0')),
+ '_e1':(E(mat='cuoi',mieng='to',L=HIPL,R=UPR),None),
+ '_e2':(E(mieng='ha',nhin=(-.3,0),L=UPL,R=HIPR,khan=False),lambda:star((1.25,0,2.95),.36,(0,10,0))),
+}
 def dna():
     A,B,R=M('a','#8b5cf6',rough=.25,sss=.1,coat=.6),M('b','#ff5f8f',rough=.25,sss=.1,coat=.6),M('r','#ffd04a',rough=.3,coat=.4);n=60
     f=lambda t,p:(.62*math.cos(t*4*math.pi*.75+p),.62*math.sin(t*4*math.pi*.75+p),2.6*t-.2)
@@ -144,10 +146,22 @@ def screen():
     for x,z,w,c in((-.45,1.75,.8,'#ff8a1f'),(-.1,1.42,1.0,'#23b877'),(-.35,1.09,.6,'#8b5cf6')): box((x,-.15,z),(w,.09,.2),M('k'+c,c,rough=.3,coat=.5),bev=.04)
     sph((.72,-.15,1.75),.13,M('ch','#ffc21a',rough=.3))
 D={'dien':bulb,'tu':magnet,'quang':prism,'nangluong':wind,'hoa':lambda:(flask((0,0,-.25),1.9,'#23c07c'),[sph((a,0,b),r,M('bh%d'%i,'#7fe8b8',rough=.1,coat=1,sss=.2)) for i,(a,b,r) in enumerate(((.05,2.22,.13),(.32,2.5,.09)))]),'phantu':mol,'trai':globe,'sinh':dna,'toan':lambda:(setsq((-.12,0,.95),1.28),text('+',M('cg','#8b5cf6',rough=.25,coat=.6),(.85,-.2,2.0),1.5)),'tin':screen}
+def vua(tep,ra,s=400,le=.03):
+    """cat sat hinh, dat giua o vuong"""
+    from PIL import Image
+    a=Image.open(tep).convert('RGBA');b=a.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox();w=int(max(b[2]-b[0],b[3]-b[1])*(1+2*le));o=Image.new('RGBA',(w,w));o.paste(a,(w//2-(b[0]+b[2])//2,w//2-(b[1]+b[3])//2));o.resize((s,s),Image.LANCZOS).save(ra,'WEBP',quality=88,method=6)
+def doi(a,b,ra):
+    from PIL import Image
+    A,B=[Image.open(x).convert('RGBA') for x in(a,b)];A,B=[q.crop(q.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox()) for q in(A,B)]
+    n=A.width;W=Image.new('RGBA',(int(n*2.2),int(n*2)));W.alpha_composite(B.resize((int(B.width*.88),int(B.height*.88)),Image.LANCZOS),(int(n*.74),0));W.alpha_composite(A,(0,int(n*.20)));W.save('cuoi/_doi.png');vua('cuoi/_doi.png',ra)
 if __name__=='__main__':
-    px,spp=int(sys.argv[1]),int(sys.argv[2]);os.makedirs("cuoi",exist_ok=True)
-    for k in sys.argv[3:]:
-        t=time.time();reset()
-        if k.startswith('d-'): D[k[2:]]();canh_may(px,spp,cam=(0,-9.2,2.2),look=(0,0,{'d-nangluong':.95,'d-quang':1.0,'d-tu':1.4,'d-hoa':1.0}.get(k,1.12)),lens={'d-nangluong':84,'d-quang':100,'d-tu':86}.get(k,92))
-        else: C[k]();canh_may(px,spp,cam=(-.9,-9.6,1.85),look={'mo-sach':(.02,0,1.16),'tin':(.02,0,1.18),'gv-tin':(.02,0,1.16),'nhom':(.10,0,1.42),'em-nhom':(.10,0,1.42),'ve':(.02,0,1.48),'xin-phep':(-.10,0,1.40),'khen-ngoi':(-.10,0,1.40)}.get(k,(.02,0,1.36)),lens=80 if k in('nhom','em-nhom') else 79 if k in('khen-ngoi','xin-phep') else 84)
-        chup(f'cuoi/{k}.png');print(k,round(time.time()-t),flush=True)
+    import time
+    px,spp=int(sys.argv[1]),int(sys.argv[2]);os.makedirs('cuoi',exist_ok=True)
+    for k in sys.argv[3:] or list(C):
+        t=time.time();f=f'cuoi/{k}.png'
+        if k.startswith('d-'): reset();D[k[2:]]();canh_may(px,spp,cam=(0,-9.2,2.2),look=(0,0,{'d-nangluong':.95,'d-quang':1.0,'d-tu':1.4,'d-hoa':1.0}.get(k,1.12)),lens={'d-nangluong':84,'d-quang':100,'d-tu':86}.get(k,92));chup(f)
+        else: o,them=C[k];dung(o,px,spp,f,them)
+        if k[0]!='_': vua(f,f'cuoi/{k}.webp')
+        print(k,round(time.time()-t),flush=True)
+    if os.path.exists('cuoi/_n2.png'): doi('cuoi/_n1.png','cuoi/_n2.png','cuoi/nhom.webp')
+    if os.path.exists('cuoi/_e2.png'): doi('cuoi/_e1.png','cuoi/_e2.png','cuoi/em-nhom.webp')

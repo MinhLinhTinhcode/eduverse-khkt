@@ -55,7 +55,7 @@
     let i = 0, score = 0;
     const step = () => {
       if (i >= qs.length) {
-        shell(grade, '<section class="adm__box vc__res"><h2>' + (score >= 9 ? '🎉 ' : '') + 'Bạn đúng ' + score + '/' + qs.length + ' câu</h2><p>' + (score >= 8 ? 'Rất tốt! Bạn nắm khá chắc từ vựng Toán lớp ' + esc(grade) + '.' : 'Hãy xem lại danh sách từ rồi thử lại nhé.') + '</p><p><button type="button" class="btn btn--primary" data-again>Làm lại với 10 câu mới</button> <a class="btn btn--ghost" href="#/tu-vung-toan/' + esc(grade) + '">Về danh sách từ</a></p></section>');
+        shell(grade, '<section class="adm__box vc__res"><h2>' + (score >= 9 ? '🎉 ' : '') + 'Bạn đúng ' + score + '/' + qs.length + ' câu</h2><p>' + (score >= 8 ? 'Rất tốt! Bạn nắm khá chắc từ vựng Toán lớp ' + esc(grade) + '.' : 'Hãy xem lại danh sách từ rồi thử lại nhé.') + '</p><p><button type="button" class="btn btn--primary" data-again>10 câu mới</button> <a class="btn btn--ghost" href="#/tu-vung-toan/' + esc(grade) + '">Về danh sách từ</a></p></section>');
         $('[data-again]').onclick = () => quiz(grade);
         if (window.Fx && score >= 9 && window.Fx.confetti) window.Fx.confetti();
         return;

@@ -258,7 +258,7 @@
   }
 
   /* ---------- Phần trên trang Luyện nói ---------- */
-  const vao = () => '<a class="nd-vao" href="#/giao-tiep/phien"><span class="nd-vao__i">' + ic('mic') + '</span><span><b>Nói để dịch</b><small>Nói tiếng Việt, nghe tiếng Anh. Và ngược lại.</small></span><i aria-hidden="true"></i></a>';
+  const vao = () => '<a class="nd-vao" href="#/giao-tiep/phien"><span class="nd-vao__i">' + ic('mic') + '</span><span><b>Nói để dịch</b><small>Nói tiếng Việt, nghe tiếng Anh</small></span><i aria-hidden="true"></i></a>';
   function cuaToi() {
     const L = cauLuu(); if (!L.length) return '';
     return '<details class="nd-cua" data-nd-cua><summary>Câu của tôi <small>' + L.length + ' câu, chỉ trên máy này</small></summary><ul>' + L.map((c, i) => '<li><span><b lang="en">' + esc(c.en) + '</b><span>' + esc(c.vi) + '</span></span><div><button type="button" class="nz__b n3--xanh" data-say="' + esc(c.en) + '" aria-label="Nghe: ' + esc(c.en) + '">' + ic('loa') + '</button><a class="nz__b" href="#/giao-tiep/phien/luyen/' + i + '">Nói thử</a><button type="button" class="nz__b" data-nd-xoa="' + i + '" aria-label="Xoá: ' + esc(c.en) + '">' + ic('xoa') + '</button></div></li>').join('') + '</ul></details>';
