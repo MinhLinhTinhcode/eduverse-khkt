@@ -609,6 +609,7 @@
   function setAccent(accent) {
     state.accent = accent;
     store.set('accent', accent);
+    document.dispatchEvent(new window.CustomEvent('giong:doi', { detail: accent }));
     $$('[data-accent]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.accent === accent)));
     /* "Microsoft Ryan Online (Natural) - English (United Kingdom)" → "Ryan Online (Natural)" */
     const name = Speech.voiceName(accent).replace(/^Microsoft\s+/i, '').replace(/\s+-\s+.*$/, '');
@@ -783,6 +784,35 @@
       /* Chrome đôi khi bỏ qua speak() ngay sau cancel(), nên chờ một nhịp ngắn. */
       window.setTimeout(() => { if (current === u) window.speechSynthesis.speak(u); }, 60);
     }
+
+    /* ---------- Đọc có báo bắt đầu, từng từ, kết thúc; tiếng Anh hoặc tiếng Việt (dùng cho "Nói để dịch") ----------
+       Không bao giờ lấy giọng tiếng này đọc tiếng kia; bỏ giọng robot và giọng hiệu ứng. */
+    const BO = /espeak|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|\b(eddy|flo|fred|grandma|grandpa|junior|kathy|ralph|reed|rocko|sandy|shelley)\b/i;
+    function giong(tieng) {
+      refresh(); const vi = tieng === 'vi', L = voices.filter((v) => lang(v).indexOf(vi ? 'vi' : 'en') === 0 && !BO.test(v.name + ' ' + (v.voiceURI || ''))), want = state.accent.toLowerCase();
+      const diem = (v) => (!vi && lang(v) === want ? 10 : 0) + (/natural|neural|enhanced|premium|siri/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/online/i.test(v.name) ? 1 : 0) + (v.default ? 0.5 : 0);
+      return L.sort((a, b) => diem(b) - diem(a))[0] || null;
+    }
+    /* 'co': có giọng; 'thieu': máy có danh sách giọng nhưng không có tiếng này; 'chua-ro': danh sách chưa tải xong */
+    const coGiong = (tieng) => (!supported ? 'khong' : giong(tieng) ? 'co' : voices.length ? 'thieu' : 'chua-ro');
+    /* o: { text, tieng: 'en' | 'vi', rate, batDau(), tu(viTriKyTu), xong(), loi(ma) }. Trả hàm dừng. Lỗi: 'khong' | 'thieu' | 'chan' (trình duyệt chặn) | 'cam' (không ra tiếng) */
+    function doc(o) {
+      if (!supported) { o.loi('khong'); return () => {}; }
+      const v = giong(o.tieng); if (!v && voices.length) { o.loi('thieu'); return () => {}; }
+      stop(); const u = new window.SpeechSynthesisUtterance(o.text); let het = false, chay = false, t1 = 0, t2 = 0;
+      const thoi = () => { het = true; window.clearTimeout(t1); window.clearTimeout(t2); if (current === u) current = null; };
+      if (v) u.voice = v; u.lang = v ? v.lang.replace('_', '-') : o.tieng === 'vi' ? 'vi-VN' : state.accent; u.rate = o.rate || 0.75; u.pitch = 1; u.volume = 1;
+      u.onstart = () => { if (het) return; chay = true; window.clearTimeout(t1); if (o.batDau) o.batDau(v ? v.voiceURI || v.name : ''); };
+      u.onboundary = (e) => { if (!het && o.tu && (!e.name || e.name === 'word')) o.tu(e.charIndex); };
+      u.onend = () => { if (het) return; thoi(); o.xong(); };
+      u.onerror = (e) => { if (het) return; thoi(); const m = e && e.error; if (m !== 'interrupted' && m !== 'canceled') o.loi(m === 'not-allowed' ? 'chan' : /voice|language|synthesis/.test(m || '') ? 'thieu' : 'cam'); };
+      current = u;
+      window.setTimeout(() => { if (!het && current === u) { window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } }, 60);
+      t1 = window.setTimeout(() => { if (!het && !chay) { thoi(); window.speechSynthesis.cancel(); o.loi('chan'); } }, 4000);   /* không thấy bắt đầu: thường do iPhone chặn, cần một lần chạm */
+      t2 = window.setTimeout(() => { if (!het) { thoi(); window.speechSynthesis.cancel(); o.xong(); } }, 6000 + o.text.length * 260);   /* không để treo khi giọng quên báo kết thúc */
+      return () => { if (het) return; thoi(); window.speechSynthesis.cancel(); };
+    }
+    window.GiongDoc = { doc: doc, dung: stop, co: coGiong, giong: () => state.accent, doi: (a) => setAccent(a) };
 
     return { supported: supported, speak: speak, stop: stop, voiceName: (accent) => { const v = pick(accent); return v ? v.name : ''; } };
   })();

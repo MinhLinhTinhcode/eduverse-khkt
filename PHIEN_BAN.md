@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.30 — 31/12/2026 (nhánh `noi-de-dich`, CHỜ DUYỆT, chưa gộp; đã gồm 2.29)
+
+Luyện nói, Đợt 1 "Nói để dịch" (`#/giao-tiep/phien`).
+
+- Nói hoặc gõ tiếng Việt thì nghe câu tiếng Anh, và ngược lại. Câu lấy từ thư viện có sẵn, không gọi mạng. Không có câu thì báo thật và đưa tối đa ba câu gần giống.
+- Phụ đề sáng theo giọng, bốn chế độ. Thanh tốc độ 70–130 từ/phút.
+- Tập nói ba bước: Nghe, Nói theo từng cụm, Tự nói. "Câu của tôi" lưu tối đa 30 câu trên máy.
+- Hai loại phiên âm cho mọi câu trong Luyện nói: IPA (Anh – Anh hoặc Anh – Mỹ theo giọng đang chọn) và đọc kiểu Việt. Bật, tắt riêng từng loại.
+- Màn hình theo chủ đề "Tiếng nói là sóng biển"; bốn âm báo tự tạo bằng mã.
+- Bảng "Cách nói khác" và phiên âm IPA là bản nháp [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT].
+
 ## 2.29 — 31/12/2026 (nhánh `giai-doan-2`, CHỜ DUYỆT, chưa gộp)
 
 Giai đoạn 2: gọn màn hình, không thêm mô hình.

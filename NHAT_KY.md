@@ -524,3 +524,15 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Viết nút "Thêm" và phần tự hiện nút cho từng nhiệm vụ.
 
 **Chưa làm:** chưa thử trên điện thoại thật; 6 thẻ "Nên thử trước" do AI chọn, chờ nhóm và giáo viên xem lại.
+
+## 31/12/2026 — bản 2.30: Luyện nói, Đợt 1 "Nói để dịch"
+
+**Nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: tệp "PROMPT nâng cấp Luyện nói", chỉ làm Đợt 1; thêm hai loại phiên âm.
+
+**AI hỗ trợ (Claude)**
+- Viết phần tìm câu, màn hình, ba bước tập nói, thanh tốc độ, phụ đề, bốn âm báo.
+- Soạn nháp bảng "Cách nói khác"; sinh IPA từ từ điển Misaki / Kokoro rồi sửa tay một số từ.
+- Hiểu "hai loại phiên âm" là IPA và cách đọc kiểu Việt; nhóm cần xác nhận.
+
+**Đã thử:** kiểm thử hàm và chạy cả luồng trên trình duyệt với micro, giọng đọc GIẢ LẬP ở 360 px và 1280 px.
+**Chưa thử:** điện thoại thật (Android, iPhone), giọng đọc thật, người học thật. Chưa hỏi ba người xem có nhầm với app khác không (mục 9.4).

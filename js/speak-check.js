@@ -90,11 +90,37 @@
     if (!C || typeof C.available !== 'function') return 'unknown';
     try { return await C.available({ langs: [lang || 'en-US'], processLocally: true }); } catch (e) { return 'unknown'; }
   }
+  /* Nghe MỘT CÂU (dùng cho "Nói để dịch"): hết câu thì trả kết quả, không tự bật nghe lại, tối đa 15 giây.
+     opts: { lang: 'vi-VN' | 'en-US', maxMs, ctl (nhận ctl.stop = nói xong, ctl.huy = bỏ), onTick({ text, im }) }.
+     Trả { transcript, alts[≤3], local }. Hết giờ mà không có chữ thì báo 'no-speech', không để treo (có iPhone micro sáng mà không ra chữ). */
+  async function ngheMotCau(opts) {
+    const C = SR(); if (!C) throw new Error('unsupported');
+    const lang = opts.lang || 'en-US', local = (await localMode(lang)) === 'available', total = Math.min(15000, opts.maxMs || 15000);
+    if (!local && !consent()) throw new Error('no-consent');
+    if (opts.ctl && opts.ctl.daHuy) throw new Error('aborted');
+    return new Promise((resolve, reject) => {
+      let r, xong = false, R = [], cho = 0; const t0 = Date.now();
+      const chu = (k) => R.map((x) => x[Math.min(k, x.length - 1)] || '').join(' ').replace(/\s+/g, ' ').trim();
+      const don = () => { xong = true; clearInterval(nhip); clearTimeout(cho); r.onresult = r.onerror = r.onend = null; };
+      const tra = () => { if (xong) return; don(); const a = [0, 1, 2].map(chu).filter((x, i, L) => x && L.indexOf(x) === i); try { r.abort && r.abort(); } catch (e) { /* đã dừng */ } if (a.length) resolve({ transcript: a[0], alts: a, local: local }); else reject(new Error('no-speech')); };
+      const hong = (m) => { if (xong) return; don(); try { r.abort && r.abort(); } catch (e) { /* bỏ qua */ } reject(new Error(m)); };
+      const dung = () => { if (xong || cho) return; try { r.stop(); } catch (e) { /* bỏ qua */ } cho = setTimeout(tra, 1200); };   /* xin dừng, chờ bản cuối; máy không trả lời thì tự kết thúc */
+      const nhip = setInterval(() => { const im = Date.now() - t0; if (opts.onTick) opts.onTick({ text: chu(0), im: im, total: total }); if (im >= total) dung(); }, 200);
+      if (opts.ctl) { opts.ctl.stop = dung; opts.ctl.huy = () => hong('aborted'); }
+      try { r = new C(); } catch (e) { clearInterval(nhip); reject(new Error('unsupported')); return; }
+      r.lang = lang; r.continuous = false; r.interimResults = true; r.maxAlternatives = 3; if (local) r.processLocally = true;
+      r.onresult = (ev) => { const S = ev.results || []; R = []; for (let i = 0; i < S.length; i++) { const a = []; for (let k = 0; k < Math.min(3, S[i].length); k++) if (S[i][k] && S[i][k].transcript) a.push(S[i][k].transcript.trim()); if (a.length) R.push(a); } if (opts.onTick) opts.onTick({ text: chu(0), im: Date.now() - t0, total: total }); };
+      r.onerror = (ev) => { const m = (ev && ev.error) || 'error'; if (m === 'no-speech') { tra(); return; } if (chu(0) && m !== 'not-allowed') { tra(); return; } hong(m); };
+      r.onend = tra;
+      try { r.start(); } catch (e) { hong('busy'); }
+    });
+  }
   /* Nghe liên tục tới hết thời gian (hoặc khi em bấm "Nói xong", hoặc khi đã nghe đủ mọi từ).
      Trả Promise<{ transcript, alts[], local }>; lỗi: 'unsupported' | 'no-consent' | 'not-allowed' | 'no-speech' | …
      opts: { lang, target, maxMs, ctl (nhận hàm ctl.stop), onTick({ text, left, total }) } */
   async function listen(opts) {
     opts = opts || {};
+    if (opts.motCau) return ngheMotCau(opts);
     const C = SR(); if (!C) throw new Error('unsupported');
     const lang = opts.lang || 'en-US';
     const lm = await localMode(lang);

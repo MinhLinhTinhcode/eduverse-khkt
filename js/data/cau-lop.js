@@ -30,6 +30,43 @@
     'Be quiet, please.': 'im lang dung noi chuyen on ao', 'May I go out?': 'xin ra ngoai di ra ngoai', 'May I go to the restroom?': 'nha ve sinh ra ngoai toilet', 'Good job!': 'gioi khen gioi lam tot', 'Well done!': 'gioi khen gioi', 'Excellent!': 'gioi khen gioi',
     'I\'m sorry I\'m late.': 'di muon tre', 'Open your books to page 10.': 'mo sach trang', 'Raise your hand, please.': 'gio tay phat bieu', 'Time\'s up!': 'het gio dung lai', 'Come to the board, please.': 'len bang', 'Your homework is...': 'bai tap ve nha', 'I don\'t understand.': 'khong hieu', 'Work in pairs.': 'lam cap doi', 'Work in groups of four.': 'chia nhom', 'I feel sick.': 'om met', 'Take out your notebooks.': 'lay vo mo vo'
   };
+  /* CÁCH NÓI KHÁC cho "Nói để dịch": [vai, tiếng đang nói, các cách nói cách nhau bằng |, câu tiếng Anh CÓ SẴN của vai đó].
+     "#" là chỗ của một con số, chỉ dùng với câu có trong DIEN. Không thêm câu dịch mới ở đây.
+     BẢN NHÁP, [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]. */
+  const KHAC = [
+    ['thay', 'vi', 'em ngồi xuống|ngồi xuống|các em ngồi xuống|mời em ngồi|mời các em ngồi|mời em ngồi xuống|cả lớp ngồi xuống', 'Sit down, please.'],
+    ['thay', 'vi', 'mở sách trang #|mở sách ra trang #|các em mở sách đến trang #|các em mở sách giáo khoa trang #|cả lớp mở sách trang #', 'Open your books to page 10.'],
+    ['thay', 'vi', 'trật tự|các em im lặng|cả lớp trật tự|cả lớp im lặng|im lặng|giữ trật tự', 'Be quiet, please.'],
+    ['thay', 'vi', 'giơ tay|em giơ tay lên|các em giơ tay lên|các em giơ tay', 'Raise your hand, please.'],
+    ['thay', 'vi', 'các em làm việc theo cặp|làm theo cặp|các em làm theo cặp', 'Work in pairs.'],
+    ['thay', 'vi', 'làm nhóm # người|làm việc nhóm # người|các em làm việc theo nhóm # người|các em làm nhóm # người|chia nhóm # người', 'Work in groups of four.'],
+    ['thay', 'vi', 'các em có # phút để làm bài', 'You have five minutes to finish.'],
+    ['thay', 'vi', 'các em hiểu chưa|em hiểu chưa|em có hiểu không|hiểu bài chưa|các em có hiểu bài không', 'Do you understand?'],
+    ['thay', 'vi', 'em lên bảng|mời em lên bảng|em lên bảng làm bài', 'Come to the board, please.'],
+    ['thay', 'vi', 'hết giờ|hết giờ rồi', 'Time\'s up!'],
+    ['thay', 'vi', 'em đừng lo|đừng lo', 'Don\'t worry.'],
+    ['thay', 'vi', 'em giỏi lắm|giỏi lắm|tốt lắm', 'Good job!'],
+    ['thay', 'vi', 'các em đọc theo cô|đọc theo cô', 'Repeat after me.'],
+    ['thay', 'en', 'open your book to page #|open your books page #|open your books at page #|open page #', 'Open your books to page 10.'],
+    ['thay', 'en', 'sit down', 'Sit down, please.'], ['thay', 'en', 'silence', 'Be quiet, please.'],
+    ['em', 'vi', 'em không hiểu|em chưa hiểu bài|em không hiểu bài|em không hiểu lắm', 'I don\'t understand.'],
+    ['em', 'vi', 'em ra ngoài được không|em xin ra ngoài|cho em ra ngoài|em xin phép ra ngoài một lát', 'May I go out?'],
+    ['em', 'vi', 'em đi vệ sinh được không|em xin đi vệ sinh|cho em đi vệ sinh', 'May I go to the restroom?'],
+    ['em', 'vi', 'cô nói lại được không|cô nói lại giúp em|cô nói lại được không ạ', 'Can you say it again, please?'],
+    ['em', 'vi', 'cô nói chậm lại được không|cô nói chậm thôi ạ|cô nói chậm giúp em', 'Can you speak slowly, please?'],
+    ['em', 'vi', 'cô giúp em được không|cô giúp em với', 'Can you help me, please?'],
+    ['em', 'vi', 'em bị ốm|em bị mệt', 'I feel sick.'],
+    ['em', 'vi', 'em xin lỗi em đến muộn|em xin lỗi em đi học muộn|em xin lỗi vì đi muộn', 'I\'m sorry I\'m late.'],
+    ['em', 'vi', 'em quên làm bài tập', 'Sorry, I forgot my homework.'],
+    ['em', 'vi', 'em xong rồi|em làm xong bài rồi', 'I\'ve finished.'],
+    ['em', 'vi', 'em mượn bút của bạn được không|bạn cho mình mượn bút', 'Can I borrow your pen?'],
+    ['em', 'en', 'i no understand|i not understand|i am not understand|i no understand teacher|i do not understand teacher', 'I don\'t understand.'],
+    ['em', 'en', 'can i go out|i go out ok|may i go outside', 'May I go out?'], ['em', 'en', 'can i go to the toilet|may i go to the toilet|can i go to the restroom', 'May I go to the restroom?'],
+    ['em', 'en', 'can you repeat|can you repeat please|say again please|please say again', 'Can you say it again, please?'], ['em', 'en', 'please speak slowly|speak slowly please|you speak slowly please', 'Can you speak slowly, please?'],
+    ['em', 'en', 'help me|please help me', 'Can you help me, please?'], ['em', 'en', 'i am finish|i finish|i am finished|i finished', 'I\'ve finished.'], ['em', 'en', 'sorry i am late|i am late', 'I\'m sorry I\'m late.']
+  ];
+  /* Câu cho thay số, kèm khoảng số được nhận. Câu có "..." thì số điền vào chỗ trống. */
+  const DIEN = { 'Open your books to page 10.': [1, 199], 'Let\'s open your book to page...': [1, 199], 'Look at the picture on page...': [1, 199], 'Work in groups of four.': [2, 20], 'Get into groups of four.': [2, 20], 'You have five minutes.': [2, 90], 'You have five minutes to finish.': [2, 90], 'You have five minutes left.': [2, 90], 'We need five more minutes.': [2, 90], 'The answer is ten.': [0, 199], 'Therefore, the answer is five.': [0, 199] };
   /* Người kia có thể đáp */
   const DAP = {
     'Good morning, class!': [['Good morning, teacher!', 'Em chào thầy/cô ạ!']], 'How are you today?': [['I\'m fine, thank you. And you?', 'Em khoẻ ạ, em cảm ơn. Còn thầy/cô ạ?']], 'Who\'s absent today?': [['Everyone is here.', 'Cả lớp có mặt đủ ạ.']],
@@ -61,5 +98,5 @@
     const s = String(en).toLowerCase().replace(/’/g, '\'').replace(/\//g, ' / ').replace(/[a-z0-9][a-z0-9'-]*/g, (w) => { if (!DOC[w]) { ok = false; return w; } return DOC[w]; });
     return ok ? s.replace(/["“”]/g, '').trim() : '';
   }
-  window.CauLop = { luc: LUC, gop: GOP, hay: HAY, cuu: CUU, tim: TIM, dap: DAP, doc: doc, chua: (en) => (String(en).toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || []).filter((w) => !DOC[w]) };
+  window.CauLop = { khac: KHAC, dien: DIEN, luc: LUC, gop: GOP, hay: HAY, cuu: CUU, tim: TIM, dap: DAP, doc: doc, chua: (en) => (String(en).toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || []).filter((w) => !DOC[w]) };
 })();

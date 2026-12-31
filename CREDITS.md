@@ -148,3 +148,12 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 ## Mô hình 3D số 25, 26, 27, 29, 30 (bản 2.28) — bản nháp
 
 `mo-phong/bai-22-23/`, `bai-28/`, `bai-5/`, `bai-51/`, `bai-02/` dựng từ tệp HTML do giáo viên hướng dẫn gửi (theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Trò "Nghe và tìm" do AI Claude thêm. Hình dựng bằng mã, không dùng hình SGK. three.js r170 (MIT); tiếng Anh Kokoro-82M giọng bf_emma (Apache 2.0); tiếng Việt Supertonic 3 (OpenRAIL-M), giọng máy.
+
+## Luyện nói "Nói để dịch" (bản 2.30) — bản nháp
+
+- Ý tưởng, các bước và chủ đề "Tiếng nói là sóng biển": theo tệp yêu cầu do nhóm gửi ngày 31/12/2026 (tệp có liệt kê các app đã đọc để học nguyên lí; không lấy hình, âm thanh, câu chữ của app nào).
+- Hình đảo, sóng, biểu tượng: AI Claude vẽ bằng SVG và CSS ngày 31/12/2026. Linh vật: hình có sẵn trong `img/hinh/`.
+- Bốn âm báo: AI Claude viết bằng Web Audio, tạo âm ngay lúc chạy; không có tệp âm thanh.
+- Phiên âm IPA (`js/data/ipa-cau.js`): sinh từ từ điển phát âm của Misaki / Kokoro (Apache 2.0) bằng `tools/tao-ipa-cau.py`, một số từ sửa tay. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
+- Bảng "Cách nói khác" (`js/data/cau-lop.js`): AI Claude soạn nháp. [CẦN GIÁO VIÊN TIẾNG ANH DUYỆT]
+- Giọng đọc và nhận dạng giọng nói: của trình duyệt và máy người dùng.
