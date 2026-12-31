@@ -49,7 +49,7 @@ Gộp phần làm ở kho `buimai123/eduverse-khkt` (bản 2.29 bên đó) vào 
 - **Linh vật mới: bạch tuộc vàng**, thay cá heo xanh ở cả 24 hình; học sinh quàng khăn đỏ, giáo viên đeo kính và nơ xanh.
 - Kiểm thử mới: `tests/e2e-bat-dau.mjs`. Không đổi cơ sở dữ liệu.
 
-## 2.32 — 31/12/2026 (nhánh `khung-thi-nghiem`, CHỜ DUYỆT, chưa gộp)
+## 2.32 — 31/12/2026 (nhánh `khung-thi-nghiem`, người dùng đồng ý đưa lên web ngày 31/12; nội dung vẫn chờ giáo viên duyệt)
 
 Khung thí nghiệm dùng chung (Prompt 1) và thí nghiệm định luật Ohm làm lại theo tệp mẫu 52.
 
