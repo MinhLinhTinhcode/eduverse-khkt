@@ -357,11 +357,11 @@ html[data-theme="dark"] :is(.cn-tuy button, .ks-chon button, .ks-pa button, .ks-
 @media (max-width: 600px) { .gd-read .vtbl--chu :is(th, td) { min-width: 2.2em; padding: .3em .35em; } .gd-read .vtbl--sheet :is(th, td) { min-width: 1.8em; padding: .2em .3em; } }
 
 /* Bản 2.9: nhắc khi mở trong ứng dụng khác */
-.gd-trong { margin: 0 0 18px; border-left: 5px solid #e0a100; } .gd-trong p { margin: 0 0 10px; max-width: none; line-height: 1.5; } .gd-trong__n { display: flex; flex-wrap: wrap; gap: 12px; } .gd-trong__o { width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 12px; border: 1.5px solid #6f8ea1; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; } .gd-trong-k { margin: 18px 0 0; }
+.bdau .gd-trong { margin: 22px 0 0; text-align: left; } .gd-trong { margin: 0 0 18px; border-left: 5px solid #e0a100; } .gd-trong p { margin: 0 0 10px; max-width: none; line-height: 1.5; } .gd-trong__n { display: flex; flex-wrap: wrap; gap: 12px; } .gd-trong__o { width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 12px; border: 1.5px solid #6f8ea1; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; } .gd-trong-k { margin: 18px 0 0; }
 
 /* Thẻ mô hình 3D (mở trang riêng) */
 .gd-lab--3d .gd-lab__a { position: relative; }
-.gd-3d { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 10px; background: #f47c20; color: #fff; font: 800 13px/1.4 Nunito, sans-serif; font-style: normal; }
+.gd-3d { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 10px; background: #b84a00; color: #fff; font: 800 16px/1.4 Nunito, sans-serif; font-style: normal; }
 .mh3d { display: flex; align-items: center; gap: 14px; margin: 14px 0; padding: 12px 16px; min-height: 64px; border: 2px solid #f6c49a; border-radius: 18px; background: linear-gradient(90deg, #fff6ee, #fff); color: var(--ink); text-decoration: none; box-shadow: 0 4px 0 #f6c49a; }
 .mh3d:hover { background: #fff0e3; } .mh3d:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 .mh3d__b { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #f47c20; color: #fff; font: 900 18px Nunito, sans-serif; }
