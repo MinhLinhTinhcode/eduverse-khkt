@@ -153,7 +153,7 @@
   const c = (vi, en) => ({ vi: sv(vi), en });   /* ô bảng song ngữ */
   const vt = (rows) => ({ t: 'table', math: true, rows });  /* bảng giá trị */
 
-  const topic = { label: 'Chương', labelEn: 'Chapter', number: 'VI', vi: 'Hàm số y = ax². Phương trình bậc hai', en: 'The function y = ax². Quadratic equations' };
+  const topic = { label: 'Chương', labelEn: 'Chapter', number: 'VI', vi: 'Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn', en: 'The function y = ax². Quadratic equations' };
 
   /* ========================================================================
      BÀI 18. HÀM SỐ y = ax² (a ≠ 0)

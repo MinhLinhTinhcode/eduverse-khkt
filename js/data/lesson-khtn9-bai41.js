@@ -25,7 +25,7 @@
   D.lessons["khtn9-bai41"] = {
     gradeId: 9, number: "41", book: 'Khoa học tự nhiên 9',
     title: { vi: "Đột biến gene", en: "Gene mutation" },
-    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel, cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
+    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
     spreadLabels: ["Khái niệm đột biến gene", "Ý nghĩa, tác hại"],
     pages: [
       { number: 178, blocks: [

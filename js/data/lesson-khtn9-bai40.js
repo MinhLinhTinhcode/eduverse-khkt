@@ -26,7 +26,7 @@
   D.lessons["khtn9-bai40"] = {
     gradeId: 9, number: "40", book: 'Khoa học tự nhiên 9',
     title: { vi: "Dịch mã và mối quan hệ từ gene đến tính trạng", en: "Translation and the relation from gene to trait" },
-    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel, cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
+    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
     spreadLabels: ["Mã di truyền", "Bảng mã, protein, dịch mã", "Gene và tính trạng"],
     pages: [
       { number: 173, blocks: [

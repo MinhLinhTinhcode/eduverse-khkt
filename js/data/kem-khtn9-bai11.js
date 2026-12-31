@@ -12,9 +12,10 @@
     mucTieu: [
       ['Biết điện trở cản trở dòng điện.', 'Know that resistance opposes the current.'],
       ['Nêu và dùng được định luật Ohm.', 'State and use Ohm’s law.'],
+      ['Tính được điện trở của một đoạn dây dẫn.', 'Calculate the resistance of a wire.'],
       ['Nói được kết quả thí nghiệm bằng một câu tiếng Anh.', 'Say the result of the experiment in English.']
     ],
-    phan: [[53, 'Điện trở', 'Resistance'], [54, 'Dòng điện phụ thuộc hiệu điện thế thế nào', 'How current depends on voltage'], [55, 'Định luật Ohm', 'Ohm’s law'], [57, 'Điện trở của dây dẫn', 'Resistance of a wire'], [58, 'Điện trở trong kĩ thuật', 'Resistors in engineering']],
+    phan: [[53, 'Điện trở', 'Resistance'], [54, 'Sự phụ thuộc của cường độ dòng điện vào hiệu điện thế', 'How the current depends on the voltage'], [55, 'Định luật Ohm', 'Ohm’s law'], [57, 'Điện trở của dây dẫn', 'The resistance of a wire'], [58, 'Em có biết: Điện trở trong kĩ thuật', 'Did you know: Resistors in engineering']],
     /* Lấy phiên âm, nghĩa, câu mẫu từ từ điển chung (glossary) theo khoá; kh = kí hiệu hiện trong ô tròn */
     tu: [['elec-current', 'I'], ['elec-voltage', 'U'], ['elec-resistance', 'R'], ['elec-circuit', 'svg:mach'], ['elec-resistor', 'svg:dientro'], ['elec-ammeter', 'A'], ['elec-voltmeter', 'V'], ['elec-ohms-law', 'Ω']],
     doc: [['I = U/R', 'I equals U over R', 'I bằng U chia R'], ['R = 6 Ω', 'R equals six ohms', 'R bằng sáu ôm'], ['U = 12 V', 'U equals twelve volts', 'U bằng mười hai vôn'], ['I = 0,5 A', 'I equals zero point five amperes', 'I bằng không phẩy năm ampe']],

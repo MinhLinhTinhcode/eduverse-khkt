@@ -25,7 +25,7 @@
   D.lessons["khtn9-bai39"] = {
     gradeId: 9, number: "39", book: 'Khoa học tự nhiên 9',
     title: { vi: "Tái bản DNA và phiên mã tạo RNA", en: "DNA replication and transcription to RNA" },
-    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel, cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
+    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
     spreadLabels: ["Tái bản DNA", "Phiên mã, so sánh và PCR"],
     pages: [
       { number: 170, blocks: [

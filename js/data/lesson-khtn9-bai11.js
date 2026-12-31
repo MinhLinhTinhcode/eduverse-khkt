@@ -3,7 +3,7 @@
      'khtn9-bai11'  Bài 11. Điện trở. Định luật Ohm (tr. 53–59)
    NỘI DUNG NGUYÊN BẢN do nhóm dự án soạn theo cấu trúc mục, số hiệu hình/bảng, công thức và số liệu của bài;
    không phải bản chép sách giáo khoa. Hãy đối chiếu với sách in trước khi dùng chính thức.
-   Số liệu Bảng 11.3 đọc từ bản quét: cần đối chiếu lại với sách in.
+   Bảng 11.2, 11.3, 11.4 đã đối chiếu với bản quét SGK trang 54, 57–59 ngày 31/12/2026.
    ========================================================================== */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
     'elec-resistor': g('resistor', '/rɪˈzɪs.tər/', 'n', 'điện trở (linh kiện)', 'Trong KHTN: Linh kiện được chế tạo để có một giá trị điện trở xác định trong mạch.', 'Each resistor has coloured bands on its body.', 'Mỗi điện trở có các vòng màu trên thân.'),
     'elec-rheostat': g('rheostat', '/ˈriː.ə.stæt/', 'n', 'biến trở', 'Trong KHTN: Điện trở có thể thay đổi giá trị bằng con chạy, dùng để điều chỉnh dòng điện hoặc hiệu điện thế.', 'Slide the rheostat to change the current.', 'Dịch con chạy biến trở để đổi cường độ dòng điện.'),
     'elec-ammeter': g('ammeter', '/ˈæm.iː.tər/', 'n', 'ampe kế', 'Trong KHTN: Dụng cụ đo cường độ dòng điện; luôn mắc nối tiếp với phần cần đo.', 'Connect the ammeter in series.', 'Mắc ampe kế nối tiếp.'),
-    'elec-voltmeter': g('voltmeter', '/ˈvoʊlt.mi.tər/', 'n', 'vôn kế', 'Trong KHTN: Dụng cụ đo hiệu điện thế; luôn mắc song song với phần cần đo.', 'The voltmeter reads 6 volts.', 'Vôn kế chỉ 6 vôn.'),
+    'elec-voltmeter': g('voltmeter', '/ˈvoʊltˌmiː.tər/', 'n', 'vôn kế', 'Trong KHTN: Dụng cụ đo hiệu điện thế; luôn mắc song song với phần cần đo.', 'The voltmeter reads 6 volts.', 'Vôn kế chỉ 6 vôn.'),
     'elec-current': g('current', '/ˈkʌr.ənt/', 'n', 'cường độ dòng điện', 'Trong KHTN: Đại lượng cho biết mức mạnh yếu của dòng điện; kí hiệu I, đơn vị ampe (A). (Nghĩa khác: dòng nước, hiện tại.)', 'A larger voltage drives a larger current.', 'Hiệu điện thế lớn hơn tạo ra dòng điện lớn hơn.'),
     'elec-voltage': g('voltage', '/ˈvoʊl.tɪdʒ/', 'n', 'hiệu điện thế (điện áp)', 'Trong KHTN: Đại lượng tạo ra dòng điện chạy qua một đoạn mạch; kí hiệu U, đơn vị vôn (V).', 'The voltage across the lamp is 2.5 V.', 'Hiệu điện thế giữa hai đầu đèn là 2,5 V.'),
     'elec-ohms-law': g('Ohm’s law', '/oʊmz lɔː/', 'n', 'định luật Ohm', 'Trong KHTN: I = U/R: cường độ dòng điện qua đoạn dây tỉ lệ thuận với hiệu điện thế và tỉ lệ nghịch với điện trở.', 'Ohm’s law links current, voltage and resistance.', 'Định luật Ohm liên hệ cường độ, hiệu điện thế và điện trở.'),
@@ -118,8 +118,8 @@
         { t: 'key', title: { vi: 'Kết luận', en: 'Conclusion' }, blocks: [P('Đồ thị biểu diễn sự phụ thuộc của cường độ dòng điện vào hiệu điện thế là một **đường thẳng đi qua gốc toạ độ**.', 'The graph of current against voltage is a **straight line through the origin**.')] },
         { t: 'h2', n: 'III', vi: 'Định luật Ohm', en: 'Ohm’s law' },
         { t: 'h3', vi: '1. Điện trở của đoạn dây dẫn', en: '1. The resistance of a piece of wire' },
-        P('Từ số liệu Bảng 11.2, hãy tính thương số $\\frac{U}{I}$ ở mỗi lần đo (với 3 lần đo có $I \\neq 0$). Em nhận xét gì? Thí nghiệm với các đoạn dây khác cho cùng kết quả: thương số $\\frac{U}{I}$ không đổi với mỗi đoạn dây.',
-          'From Table 11.2 compute the quotient $\\frac{U}{I}$ for each trial (the three with $I \\neq 0$). What do you notice? Other pieces of wire give the same result: $\\frac{U}{I}$ stays constant for each piece.'),
+        P('Từ số liệu Bảng 11.2, hãy tính thương số $\\frac{U}{I}$ ở mỗi lần đo (các lần đo có $I \\neq 0$). Em nhận xét gì? Thí nghiệm với các đoạn dây khác cho cùng kết quả: thương số $\\frac{U}{I}$ không đổi với mỗi đoạn dây.',
+          'From Table 11.2 compute the quotient $\\frac{U}{I}$ for each trial (those with $I \\neq 0$). What do you notice? Other pieces of wire give the same result: $\\frac{U}{I}$ stays constant for each piece.'),
         { t: 'key', title: { vi: 'Kết luận', en: 'Conclusion' }, blocks: [{ t: 'list', items: [
           L1('Thương số $\\frac{U}{I}$ không đổi đối với mỗi đoạn dây dẫn gọi là điện trở của đoạn dây đó, kí hiệu $R$.', 'The constant quotient $\\frac{U}{I}$ of a piece of wire is called its resistance, symbol $R$.'),
           L1('Các đoạn dây khác nhau có $R = \\frac{U}{I}$ khác nhau. Với cùng hiệu điện thế, dây nào cho dòng nhỏ hơn thì $R$ lớn hơn.', 'Different wires have different $R = \\frac{U}{I}$. With the same voltage, the wire that gives the smaller current has the larger $R$.'),
@@ -167,7 +167,7 @@
           [C('Nhôm', 'Aluminium'), C('2,80·10⁻⁸', '2.80·10⁻⁸'), C('Nicrom', 'Nichrome'), C('110,00·10⁻⁸', '110.00·10⁻⁸')],
           [C('Tungsten', 'Tungsten'), C('5,50·10⁻⁸', '5.50·10⁻⁸'), C('Sắt', 'Iron'), C('12,00·10⁻⁸', '12.00·10⁻⁸')]
         ] },
-        { t: 'p', vi: 'Bảng 11.3. Điện trở suất của một số chất ở nhiệt độ phòng (20 °C). Số liệu đọc từ bản quét, cần đối chiếu lại với sách in.', en: 'Table 11.3. Resistivity of some materials at room temperature (20 °C). Values read from the scan; please check against the printed book.' },
+        { t: 'p', vi: 'Bảng 11.3. Điện trở suất của một số chất ở nhiệt độ phòng (20 °C).', en: 'Table 11.3. Resistivity of some materials at room temperature (20 °C).' },
         { t: 'head', kind: 'practice', vi: 'Luyện tập', en: 'Practice' },
         { t: 'ex', kind: 'practice', no: 1, body: [P('Hai đoạn dây đồng: dây thứ nhất có chiều dài bằng một nửa dây thứ hai nhưng tiết diện gấp đôi. So sánh điện trở của hai dây.', 'Two copper wires: the first is half as long as the second but has twice the cross-section. Compare their resistances.')], solution: [P('$\\frac{R_1}{R_2} = \\frac{l_1}{l_2} \\cdot \\frac{S_2}{S_1} = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$: điện trở dây thứ nhất bằng một phần tư điện trở dây thứ hai.', '$\\frac{R_1}{R_2} = \\frac{l_1}{l_2} \\cdot \\frac{S_2}{S_1} = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$: the first wire has a quarter of the resistance of the second.')] },
         { t: 'ex', kind: 'practice', no: 2, body: [P('Tính điện trở của đoạn dây đồng dài $150\\ \\text{m}$, tiết diện $2\\ \\text{mm}^2$, biết $\\rho = 1{,}7 \\cdot 10^{-8}\\ \\Omega\\cdot\\text{m}$.', 'Find the resistance of a copper wire $150\\ \\text{m}$ long with cross-section $2\\ \\text{mm}^2$, given $\\rho = 1.7 \\cdot 10^{-8}\\ \\Omega\\cdot\\text{m}$.')], solution: [P('$S = 2\\ \\text{mm}^2 = 2 \\cdot 10^{-6}\\ \\text{m}^2$; $R = \\rho \\frac{l}{S} = 1{,}7 \\cdot 10^{-8} \\cdot \\frac{150}{2 \\cdot 10^{-6}} = 1{,}275\\ \\Omega$.', '$S = 2\\ \\text{mm}^2 = 2 \\cdot 10^{-6}\\ \\text{m}^2$; $R = \\rho \\frac{l}{S} = 1.7 \\cdot 10^{-8} \\cdot \\frac{150}{2 \\cdot 10^{-6}} = 1.275\\ \\Omega$.')] },
@@ -175,9 +175,9 @@
           vi: 'Chọn vật liệu, đổi chiều dài $l$ và tiết diện $S$ để xem $R = \\rho l/S$ thay đổi. Bật “So sánh hai dây” và thử lại bài tập 1: $l_1 = 1$ m, $S_1 = 2$ mm²; $l_2 = 2$ m, $S_2 = 1$ mm².', en: 'Choose the material and change $l$ and $S$ to watch $R = \\rho l/S$. Turn on “Compare two wires” and redo exercise 1: $l_1 = 1$ m, $S_1 = 2$ mm²; $l_2 = 2$ m, $S_2 = 1$ mm².' }
       ] },
       { number: 58, blocks: [
-        { t: 'h2', n: 'V', vi: 'Điện trở trong kĩ thuật', en: 'Resistors in engineering' },
-        P('Trong kĩ thuật người ta dùng nhiều {điện trở|elec-resistor} nhỏ với trị số từ vài ôm đến hàng triệu ôm, chế tạo bằng một lớp than hoặc kim loại mỏng phủ ngoài một lớp cách điện (thường là sứ). Trị số được ghi trên điện trở hoặc biểu thị bằng các vòng màu ({quy ước vòng màu|elec-colour-code}).',
-          'Engineering uses many small {resistors|elec-resistor} from a few ohms to millions of ohms, made from a thin layer of carbon or metal coated with an insulating layer (often ceramic). The value is printed on the resistor or shown by coloured bands (the {colour code|elec-colour-code}).'),
+        { t: 'head', kind: 'practice', vi: 'Em có biết: Điện trở trong kĩ thuật', en: 'Did you know: Resistors in engineering' },
+        P('Trong kĩ thuật người ta dùng nhiều {điện trở|elec-resistor} nhỏ với trị số từ vài ôm đến hàng triệu ôm, chế tạo bằng một lớp than hoặc kim loại mỏng phủ ngoài một lõi cách điện (thường là sứ). Trị số được ghi trên điện trở hoặc biểu thị bằng các vòng màu ({quy ước vòng màu|elec-colour-code}).',
+          'Engineering uses many small {resistors|elec-resistor} from a few ohms to millions of ohms, made from a thin layer of carbon or metal on an insulating core (often ceramic). The value is printed on the resistor or shown by coloured bands (the {colour code|elec-colour-code}).'),
         FIG('khtn11e', '11.5', 'Điện trở bốn vòng màu (vàng, tím, đen, vàng ánh kim)', 'A four-band resistor (yellow, violet, black, gold)', true),
         { t: 'table', head: true, rows: [
           [C('Màu', 'Colour'), C('Chữ số (vòng 1, 2)', 'Digit (bands 1, 2)'), C('Số mũ (vòng 3)', 'Multiplier (band 3)'), C('Sai số (vòng 4)', 'Tolerance (band 4)')],
@@ -186,7 +186,7 @@
           [C('Lam', 'Blue'), C('6', '6'), C('×10⁶', '×10⁶'), C('', '')], [C('Tím', 'Violet'), C('7', '7'), C('×10⁷', '×10⁷'), C('', '')], [C('Xám', 'Grey'), C('8', '8'), C('×10⁸', '×10⁸'), C('', '')], [C('Trắng', 'White'), C('9', '9'), C('×10⁹', '×10⁹'), C('', '')],
           [C('Vàng ánh kim', 'Gold'), C('', ''), C('×10⁻¹', '×10⁻¹'), C('±5 %', '±5 %')], [C('Bạc', 'Silver'), C('', ''), C('×10⁻²', '×10⁻²'), C('±10 %', '±10 %')]
         ] },
-        { t: 'p', vi: 'Bảng 11.4. Quy định trị số của điện trở bốn vòng màu. Các chữ số và số mũ đọc từ bản quét, cần đối chiếu lại với sách in.', en: 'Table 11.4. Colour code of a four-band resistor. Digits and multipliers read from the scan; please check against the printed book.' },
+        { t: 'p', vi: 'Bảng 11.4. Quy định trị số của điện trở bốn vòng màu.', en: 'Table 11.4. Colour code of a four-band resistor.' },
         P('Hai vòng đầu cho hai chữ số, vòng thứ ba cho luỹ thừa của 10 nhân với hai chữ số ấy, vòng thứ tư (luôn là vàng ánh kim hoặc bạc) cho {sai số|elec-tolerance}:', 'The first two bands give two digits, the third gives the power of ten, the fourth (always gold or silver) gives the {tolerance|elec-tolerance}:'),
         M('R = \\overline{ab} \\times 10^{c} \\pm \\text{sai số}', '(11.4)'),
         P('Ví dụ (Hình 11.5): vàng, tím, đen ứng với 4, 7, 0 nên $R = 47 \\times 10^{0} = 47\\ \\Omega$; vòng vàng ánh kim là $\\pm 5\\ \\%$, tức $47 \\cdot 0{,}05 = 2{,}35\\ \\Omega$. Viết $R = 47{,}00 \\pm 2{,}35\\ \\Omega$.', 'Example (Figure 11.5): yellow, violet, black mean 4, 7, 0 so $R = 47 \\times 10^{0} = 47\\ \\Omega$; the gold band is $\\pm 5\\ \\%$, i.e. $47 \\cdot 0.05 = 2.35\\ \\Omega$. Write $R = 47.00 \\pm 2.35\\ \\Omega$.'),

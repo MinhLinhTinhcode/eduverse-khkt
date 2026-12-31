@@ -502,3 +502,14 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Nhóm quyết định:** thay hẳn web eduverse-8qc bằng bản 2.28.1 lấy từ buimai123/eduverse-khkt.
 
 **AI hỗ trợ (Claude):** gộp lịch sử hai repo (không ghi đè lịch sử), giữ `.well-known/assetlinks.json` cho app Android, bỏ nối cơ sở dữ liệu cũ vì cấu trúc khác. Bản 3.0 giữ ở nhánh `phien-ban-3.0`.
+
+## 31/12/2026 — bản 2.28.2: soát mục Sách
+
+**Nhóm quyết định:** (nhóm tự điền). Yêu cầu nhận được: viết tắt KHTN và NXB, tìm lỗi trong phần SGK.
+
+**AI hỗ trợ (Claude)**
+- Đối chiếu số trang và tên bài với mục lục SGK KHTN 9, Toán 9 (hai tập), Tin học 9; đọc kĩ Bài 11 (trang 53–59) và các trang có ghi chú "cần đối chiếu".
+- Sửa các lỗi ghi ở `PHIEN_BAN.md`, thêm kiểm thử để ghi chú nội bộ không lọt ra màn hình nữa.
+- Lập danh sách ba chỗ nghi có lỗi trong chính SGK, chờ giáo viên xem.
+
+**Chưa làm:** chưa đọc lại từng câu của mọi bài với sách; Toán 9 Bài 31, 32 chỉ đối chiếu được mục lục.

@@ -67,7 +67,7 @@
     function fit(vals) { vals = vals || VALS; const n = vals.length, mx = YEARS.reduce((a, b) => a + b, 0) / n, my = vals.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0; vals.forEach((v, i) => { sxy += (YEARS[i] - mx) * (v - my); sxx += (YEARS[i] - mx) * (YEARS[i] - mx); }); const k = sxy / sxx; return { slope: k, at: (y) => my + k * (y - mx) }; }
     /* chấm các điểm học sinh vẽ: user = mảng 8 giá trị; tol = sai số cho phép (tỉ thùng) */
     function grade(user, tol) { tol = tol == null ? 0.5 : tol; const bad = []; VALS.forEach((v, i) => { const u = +(user && user[i]); if (!isFinite(u) || Math.abs(u - v) > tol) bad.push(i); }); return { ok: bad.length === 0, bad, n: VALS.length - bad.length }; }
-    const D2021 = { oil: 95.70, gas: 4.177, coal: 7.7 };               // triệu thùng/ngày; tỉ m³/ngày; tỉ tấn/năm
+    const D2021 = { oil: 95.70, gas: 4.177, coal: 7.7 };               // triệu thùng/ngày; nghìn tỉ m³/năm (SGK trang 154 in "4,177 tỉ m³/ngày", nghi lỗi in, xem docs/LOI_NGHI_NGO_TRONG_SGK.md); tỉ tấn/năm
     const VN2020 = { coal: 3.36, oil: 4.4, gas: 600 };                 // tỉ tấn; tỉ thùng; tỉ m³ (BP 2021, đọc từ bản scan)
     const oilYear2021 = () => D2021.oil * 365 / 1000;                  // tỉ thùng/năm tính từ 95,70 triệu thùng/ngày
     return { YEARS, VALS, rise, pct, years, rate, seg, fit, grade, D2021, VN2020, oilYear2021 };

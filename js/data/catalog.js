@@ -296,7 +296,7 @@ window.TEXTBOOK.grades = [
         ]
       },
       {
-        vi: 'Chương XI. Di truyền học Mendel, cơ sở phân tử của hiện tượng di truyền',
+        vi: 'Chương XI. Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền',
         en: 'Chapter XI. Mendelian genetics and the molecular basis of heredity',
         lessons: [
           { slug: 'bai-36', number: '36', vi: 'Khái quát về di truyền học', en: 'Introduction to genetics', content: 'khtn9-bai36' },

@@ -41,7 +41,7 @@
   D.lessons["khtn9-bai36"] = {
     gradeId: 9, number: "36", book: 'Khoa học tự nhiên 9',
     title: { vi: "Khái quát về di truyền học", en: "Introduction to genetics" },
-    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel, cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
+    topic: {"label": "Chương", "labelEn": "Chapter", "number": "XI", "vi": "Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền", "en": "Mendelian genetics and the molecular basis of heredity"},
     spreadLabels: ["Di truyền và biến dị", "Mendel, thuật ngữ và kí hiệu"],
     pages: [
       { number: 159, blocks: [

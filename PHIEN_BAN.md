@@ -2,6 +2,14 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.28.2 — 31/12/2026
+
+- Mục Sách: viết gọn "KHTN 9" và "NXB Giáo dục Việt Nam".
+- Bài 11: sửa tên phần, thêm mục tiêu tính điện trở của dây, sửa "3 lần đo", sửa câu về lõi cách điện của điện trở, phiên âm voltmeter.
+- Xoá các ghi chú nội bộ ("đọc từ bản quét", "cần đối chiếu sách in") lọt ra màn hình ở nhiều bài KHTN, sau khi đã đối chiếu số liệu với sách.
+- Toán 9 Bài 31: trang 93 (trước ghi 94). Tên chương VI Toán 9 và chương XI KHTN 9 ghi đúng theo sách. Phiên âm tên Morgan đúng theo sách.
+- Danh sách chỗ nghi có lỗi trong chính SGK: `docs/LOI_NGHI_NGO_TRONG_SGK.md`.
+
 ## 2.28.1 — 31/12/2026 (nhánh `giai-doan-1`, CHỜ DUYỆT, chưa gộp)
 
 Giai đoạn 1: không thêm mô hình, chỉ sửa cho đúng hơn.

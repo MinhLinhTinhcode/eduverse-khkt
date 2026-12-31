@@ -62,12 +62,12 @@
   /* ---------- 1. Sách ---------- */
   function pSach() {
     const k = cur.k;
-    return '<section class="ks-mo">' + moSach(k.trang, 'ks-mo__a') + '<span class="ks-mo__b" aria-hidden="true"><i>' + esc(cur.l.number) + '</i></span><span><b>Mở SGK trang ' + k.trang + '</b><small>' + esc(sach().ten) + ', sách gốc của Nhà xuất bản Giáo dục Việt Nam</small></span></a>' +
+    return '<section class="ks-mo">' + moSach(k.trang, 'ks-mo__a') + '<span class="ks-mo__b" aria-hidden="true"><i>' + esc(cur.l.number) + '</i></span><span><b>Mở SGK trang ' + k.trang + '</b><small>' + esc(sach().ten) + ', sách của NXB Giáo dục Việt Nam</small></span></a>' +
       '<p>Sách mở ở thẻ mới và cần có mạng. Không mở được thì em dùng SGK giấy, trang ' + k.trang + '.</p></section>' +
       '<h2>Học xong bài này em sẽ</h2><ul class="ks-mt">' + k.mucTieu.map((m) => '<li><b>' + esc(m[0]) + '</b>' + EN(m[1]) + '</li>').join('') + '</ul>' +
       '<h2>Các phần trong sách</h2><ul class="gd-list">' + k.phan.map((p) => '<li>' + moSach(p[0], 'gd-row') + '<span><b>' + esc(p[1]) + '</b>' + EN(p[2]) + '</span><small>Trang ' + p[0] + '</small></a></li>').join('') + '</ul>' +
       tiep('tu-va-cau', 'Học từ và câu') +
-      '<p class="ks-phu"><a href="' + cur.base + '/' + k.trang + '">Tóm tắt trong app (chưa đối chiếu với SGK)</a></p>';
+      '<p class="ks-phu"><a href="' + cur.base + '/' + k.trang + '">Tóm tắt trong app (bản nháp)</a></p>';
   }
 
   /* ---------- 2. Từ và câu ---------- */
@@ -195,7 +195,7 @@
     return '<h2>Thầy cô dạy bằng tiếng Anh đến mức nào?</h2><ul class="ks-muc">' + T.map((x) => { const ph = x[2].buoc ? x[2].buoc.reduce((a, b) => a + b.phut, 0) : 0;
       return '<li>' + (ph ? '<a href="' + cur.base + '/day/' + x[0] + '/1" class="' + (String(x[0]) === m ? 'is-sel' : '') + '"><span><b>' + x[1] + '. ' + esc(x[2].ten) + '</b><small>' + esc(x[2].mo) + '</small></span><em>' + ph + ' phút</em></a>' : '<p><span><b>' + x[1] + '. ' + esc(x[2].ten) + '</b><small>Chưa có cho bài này.</small></span></p>') + '</li>'; }).join('') + '</ul>' +
       '<div class="ks-hd"><p><b>Trên máy chiếu, ti vi:</b> chữ lớn, không hiện lời giáo viên. Chuyển bước bằng phím mũi tên hoặc bút trình chiếu.</p><p><b>Trên điện thoại của giáo viên:</b> mở cùng mức này để xem lời nói từng câu, có nghĩa và nút nghe. Hai máy chuyển bước riêng.</p></div>' +
-      '<ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/phieu"><span><b>Phiếu học tập song ngữ</b><small>Một trang A4, để in</small></span></a></li><li><a class="gd-row" target="_blank" rel="noopener noreferrer" href="' + esc(k.sgv) + '"><span><b>Sách giáo viên</b><small>Mở trang của Nhà xuất bản Giáo dục Việt Nam</small></span></a></li><li><a class="gd-row" href="' + cur.base + '/giao-vien"><span><b>Giao bài, chấm điểm</b></span></a></li></ul>' + (window.ChuongTrinh ? '<h2>Hiểu sai hay gặp</h2>' + window.ChuongTrinh.sua(+cur.l.content.split('bai')[1]) + '<p class="ks-nut"><a class="gd-btn" href="#/chuong-trinh">Yêu cầu cần đạt và duyệt câu hỏi</a></p>' : '');
+      '<ul class="gd-list"><li><a class="gd-row" href="' + cur.base + '/phieu"><span><b>Phiếu học tập song ngữ</b><small>Một trang A4, để in</small></span></a></li><li><a class="gd-row" target="_blank" rel="noopener noreferrer" href="' + esc(k.sgv) + '"><span><b>Sách giáo viên</b><small>Mở trang của NXB Giáo dục Việt Nam</small></span></a></li><li><a class="gd-row" href="' + cur.base + '/giao-vien"><span><b>Giao bài, chấm điểm</b></span></a></li></ul>' + (window.ChuongTrinh ? '<h2>Hiểu sai hay gặp</h2>' + window.ChuongTrinh.sua(+cur.l.content.split('bai')[1]) + '<p class="ks-nut"><a class="gd-btn" href="#/chuong-trinh">Yêu cầu cần đạt và duyệt câu hỏi</a></p>' : '');
   }
   function slide(b) {
     const k = cur.k, t = k.thiNghiem;
