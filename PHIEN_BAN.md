@@ -2,6 +2,12 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.34.1 — 31/12/2026
+
+- Sửa lỗi có từ bản 2.29: mở app lần đầu từ link trong Zalo, Messenger thì màn hình "Bạn là ai?" thiếu lời nhắc mở bằng Safari hoặc Chrome.
+- Chữ "3D" trên thẻ to hơn, nền đậm hơn cho dễ đọc.
+- Bài kiểm thử giao bài cập nhật theo bước vào app; các bản 2.29 đến 2.34 đã phát hành khi chưa chạy bài này.
+
 ## 2.34 — 31/12/2026
 
 Thẻ thí nghiệm gọn và đẹp hơn, theo góp ý của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.

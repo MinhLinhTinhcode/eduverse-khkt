@@ -32,7 +32,7 @@
   const hinh = (k, c) => (window.HinhVe ? window.HinhVe.canh(k, c) : '');
   const nut = (attr, h, vi, en) => '<li><button type="button" class="bdau-nut" ' + attr + '>' + h + '<span><b>' + vi + '</b><span lang="en">' + en + '</span></span></button></li>';
   function khung(b, vi, en, ds, cuoi) {
-    return '<main id="main" class="gd-page bdau" data-buoc="' + b + '"><p class="bdau-b">Bước ' + b + '/2</p><h1 class="bdau-h" tabindex="-1">' + vi + '<span lang="en">' + en + '</span></h1><ul class="bdau-ds bdau-ds--' + b + '">' + ds + '</ul><p class="bdau-cuoi">' + cuoi + '</p></main>';
+    return '<main id="main" class="gd-page bdau" data-buoc="' + b + '"><p class="bdau-b">Bước ' + b + '/2</p><h1 class="bdau-h" tabindex="-1">' + vi + '<span lang="en">' + en + '</span></h1><ul class="bdau-ds bdau-ds--' + b + '">' + ds + '</ul><p class="bdau-cuoi">' + cuoi + '</p>' + (window.Gd ? window.Gd.trongApp() : '') + '</main>';
   }
   const BO = '<button type="button" class="bdau-phu" data-bd-bo>Bỏ qua</button>';
   function trang(buoc) {
