@@ -57,7 +57,7 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
   await go('khtn-9/bai-11/tu-va-cau'); await p.click('[data-ks-viet="it"]'); ok(w + ' ít tiếng Việt: nghĩa ẩn', !(await p.$$eval('.ks-tu .ks-vi', (x) => x.some((e) => e.checkVisibility())))); await p.click('.ks-tu [data-ks-nghia]'); ok(w + ' bấm thì hiện nghĩa', await p.$eval('.ks-tu .ks-vi', (e) => e.checkVisibility()));
   await go('khtn-9/bai-11/day/2/1'); await p.keyboard.press('PageDown'); await p.waitForTimeout(150); ok(w + ' bút trình chiếu chuyển bước', /day\/2\/2$/.test(p.url()));
   ok(w + ' lời thầy cô: ' + (w > 900 ? 'ẩn trên màn chiếu' : 'hiện trên điện thoại'), (await p.$eval('.kd-loi', (e) => e.checkVisibility())) === (w <= 900));
-  await go('khtn-9/bai-11/53'); ok(w + ' tóm tắt cũ có nhãn', /chưa đối chiếu/i.test(await p.innerText('.ks-cu')));
+  await go('khtn-9/bai-11/53'); ok(w + ' tóm tắt cũ có nhãn', /bản nháp chờ giáo viên duyệt/i.test(await p.innerText('.ks-cu')));
   /* Trang giáo viên và bài luyện nhanh */
   await p.evaluate(() => localStorage.setItem('sgk.role', 'teacher')); await p.reload(); await go('khtn-9/bai-11/giao-vien'); await p.waitForTimeout(400); { const o = await over(); ok(w + ' trang giáo viên', !o && !!(await p.$('.tcard')), o); }
   /* Bám chương trình: mọi yêu cầu, mọi câu mở được; ý kiến trên máy không gọi là "Đã duyệt" */
