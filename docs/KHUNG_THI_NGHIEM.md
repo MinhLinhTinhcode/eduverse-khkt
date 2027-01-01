@@ -8,6 +8,7 @@ Dành cho nhóm, để làm Prompt 2. Bản nháp, chờ giáo viên duyệt.
 |---|---|
 | `js/khung-tn.js` | Khung chung: bốn chặng, câu hỏi, ô nhập, bảng, đồ thị. Không biết gì về điện hay ánh sáng. |
 | `js/tn-ohm.js` | Một thí nghiệm cụ thể: vẽ dụng cụ, câu hỏi, cách chấm số đọc. |
+| `js/tn-den.js` | Thí nghiệm bóng đèn Hình 11.1: lần đo chỉ cần một chạm, không nhập số. |
 | `js/circuit-lab.js` | Tính toán mạch điện. Không sửa. |
 
 ## Máy nhớ gì khi em làm thí nghiệm
@@ -15,7 +16,7 @@ Dành cho nhóm, để làm Prompt 2. Bản nháp, chờ giáo viên duyệt.
 Khung giữ một "trang vở" tên `S`: đang ở chặng nào (`buoc`), em đoán gì (`doan`), các số đã đo (`so`), sai mấy lần (`sai`).
 Lần đang đo luôn là **ô trống đầu tiên** của `so`. Vì vậy không thể ghi nhầm số của lần này vào hàng khác.
 
-Mỗi lần em bấm, một hàm nhận trang vở cũ và trả trang vở mới: `doan` (chọn dự đoán), `ghi` (ghi số), `doLai` (xoá một ô để đo lại), `tra` (trả lời câu nhận xét). Sau đó màn hình vẽ lại theo trang vở.
+Mỗi lần em bấm, một hàm nhận trang vở cũ và trả trang vở mới: `doan` (chọn dự đoán), `ghi` (ghi số), `chonDo` (trả lời một chạm, máy tự ghi số), `doLai` (xoá một ô để đo lại), `tra` (trả lời câu nhận xét). Sau đó màn hình vẽ lại theo trang vở.
 
 ## Vì sao ô nhập có lúc không hiện
 
