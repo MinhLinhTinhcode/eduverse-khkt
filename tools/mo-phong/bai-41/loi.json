@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là một gene, một đoạn của phân tử DNA."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mình được viết bằng bốn loại chữ, ghép với nhau thành từng cặp."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Nếu chỉ một cặp chữ bị đổi thì chuyện gì sẽ xảy ra nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Gene giống như một dòng chữ. Theo em, nếu chỉ một cặp chữ bị đổi, điều gì có thể xảy ra?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là gene ban đầu, còn gọi là allele kiểu dại. Em đếm xem gene này có mấy cặp nucleotide."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Bây giờ một cặp rời khỏi gene. Em so sánh với gene ban đầu ở phía trên."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Lần này có một cặp mới chen vào. Em đếm lại số cặp nhé."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Lần này, một cặp cũ rời đi, và một cặp khác vào thay. Em nhìn xem gene dài ra, hay ngắn lại."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Trong gene giúp tạo hồng cầu, chỉ một cặp bị đổi. Em nhìn xem hồng cầu thay đổi thế nào."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Đột biến gene là biến đổi trong cấu trúc của gene. Có ba dạng: mất, thêm, và thay thế một cặp nucleotide. Đột biến có thể có hại, có lợi, hoặc trung tính."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Đột biến gene là sự thay đổi trong gene. Sự thay đổi đó có thể có lợi, hoặc có hại."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để biết tên từng phần của gene."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cầm một cặp trong gene, kéo hẳn ra ngoài, để tạo dạng mất một cặp."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo cặp ở khay dưới vào gene: chen vào giữa hai cặp, rồi đè lên một cặp, để đủ ba dạng đột biến."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Gene ban đầu trong hình có tám cặp nucleotide."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Còn bảy cặp. Đây là dạng mất một cặp nucleotide."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Có chín cặp. Đây là dạng thêm một cặp nucleotide."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Vẫn tám cặp, nhưng một cặp đã khác. Đây là dạng thay thế một cặp nucleotide."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Chỉ một cặp bị thay thế, hồng cầu hình đĩa trở thành hình liềm, gây bệnh thiếu máu."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Nhưng không phải đột biến nào cũng có hại. Giống lúa CM5 mang gene đột biến lại chịu mặn rất tốt."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Đây là ruộng lúa ven biển. Em kéo cửa cống lên cho nước mặn vào, rồi so lúa thường với lúa CM5."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Gene quy định nhóm máu có ba allele. Em kéo hai allele vào hai chỗ trống, xem đó là nhóm máu gì. Có tất cả sáu kiểu gene đấy."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Em đếm đúng rồi, gene này có tám cặp nucleotide."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Tám cặp chỉ còn bảy cặp, nên đây là dạng mất một cặp."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Tám cặp thành chín cặp, nên đây là dạng thêm một cặp."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Một cặp đi, một cặp vào thay, nên vẫn là tám cặp."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Đột biến chỉ liên quan đến một cặp nucleotide gọi là đột biến điểm."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Hồng cầu không còn hình đĩa, mà cong như lưỡi liềm."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đếm từng cặp từ trái sang phải."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em so số cặp với gene ở phía trên."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn xem gene dài ra hay ngắn lại."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em đếm lại số cặp của hai gene."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Chỉ một điểm trên gene bị thay đổi."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn các tế bào đang trôi trong mạch máu."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Đột biến chỉ liên quan một cặp gọi là gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What if one pair changes?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "A gene mutation is a change in a gene. It can be helpful or harmful."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am a tiny gene."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "My letters are A, T, G and C."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What if one pair changes?"
+ ],
+ [
+  "w_gen",
+  "mau",
+  "en",
+  "This is a gene."
+ ],
+ [
+  "w_str",
+  "mau",
+  "en",
+  "This is a DNA strand."
+ ],
+ [
+  "w_pai",
+  "mau",
+  "en",
+  "This is a base pair."
+ ],
+ [
+  "w_atp",
+  "mau",
+  "en",
+  "This is an A and T pair."
+ ],
+ [
+  "w_gcp",
+  "mau",
+  "en",
+  "This is a G and C pair."
+ ],
+ [
+  "w_all",
+  "mau",
+  "en",
+  "This is an allele."
+ ],
+ [
+  "w_mut",
+  "mau",
+  "en",
+  "This is a mutation."
+ ],
+ [
+  "w_rbc",
+  "mau",
+  "en",
+  "This is a red blood cell."
+ ],
+ [
+  "w_sic",
+  "mau",
+  "en",
+  "This is a sickle cell."
+ ],
+ [
+  "w_ves",
+  "mau",
+  "en",
+  "This is a blood vessel."
+ ],
+ [
+  "w_ric",
+  "mau",
+  "en",
+  "This is a rice plant."
+ ],
+ [
+  "w_gat",
+  "mau",
+  "en",
+  "This is a water gate."
+ ]
+]

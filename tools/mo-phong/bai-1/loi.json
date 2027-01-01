@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Ánh sáng, thấu kính và tia sáng!"
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Bình cầu tròn trĩnh và thật nhiều sắc màu!"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Chào mừng em tới phòng thí nghiệm của mình."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Khi đun nước trong bình thuỷ tinh, ta đặt một tấm lưới tản nhiệt ở dưới. Theo em, để làm gì?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là các dụng cụ em sẽ dùng trong năm học này. Em nhìn xem mình đã biết dụng cụ nào."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Đèn chiếu ánh sáng qua một khe hẹp. Em nhìn tia sáng đi qua khối thuỷ tinh."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Ánh sáng đi qua khe hình chữ F, rồi đi qua thấu kính. Em nhìn chữ F trên màn chắn."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Nam châm đi vào rồi đi ra khỏi cuộn dây. Em nhìn kim điện kế và hai chiếc đèn nhỏ."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đèn cồn đang đun nóng bình cầu. Em nhìn đáy bình, trước và sau khi có tấm lưới."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Mỗi dụng cụ có một việc riêng. Chọn đúng dụng cụ và dùng đúng cách thì thí nghiệm mới thành công và an toàn."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Dụng cụ giúp ta kiểm chứng dự đoán. Em luôn chọn đúng dụng cụ, đọc kĩ nhãn hoá chất, và làm theo hướng dẫn của thầy cô nhé."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các dụng cụ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo màn chắn trên giá, tới khi chữ F hiện rõ nét."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo tấm lưới tản nhiệt đặt vào dưới bình cầu."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Muốn kiểm chứng dự đoán, ta cần làm thí nghiệm. Dụng cụ phù hợp giúp thí nghiệm thành công và an toàn."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Tấm chắn có khe hẹp giúp tạo ra tia sáng. Bảng chia độ giúp ta đọc góc tới và góc khúc xạ."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Thấu kính hội tụ tạo ra ảnh của chữ F. Màn chắn dùng để hứng ảnh ấy. Đặt đúng chỗ thì ảnh rõ nét."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Kim điện kế lệch đi, nghĩa là có dòng điện. Dòng điện đổi chiều thì kim lệch sang phía bên kia."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Lưới tản nhiệt làm nhiệt toả rộng ra. Nhờ vậy, bình thuỷ tinh không bị nóng dồn vào một chỗ."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Em nhớ: không để tia laser chiếu vào mắt, và luôn đọc nhãn trước khi dùng hoá chất."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Có những hoá chất dễ bị ánh sáng phân huỷ, nên được đựng trong lọ tối màu. Em đọc nhãn, rồi cất từng lọ vào đúng chỗ."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Cuộn dây này nối với điện kế và hai đèn. Em cầm nam châm đẩy vào, kéo ra, thật nhanh nhé."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Có dụng cụ phù hợp, ta mới kiểm chứng được dự đoán."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Trên bảng có vạch chia từ không tới chín mươi độ."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Ảnh hiện lên trên màn chắn cho ta quan sát."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Không có dòng điện thì kim chỉ đúng vạch không."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Dòng điện có thể đi theo hai chiều."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Nhờ tấm lưới, nhiệt không dồn vào một chỗ."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhớ lại: ta đoán xong thì cần làm gì?"
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn những con số viết quanh mép bảng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn xem chữ F hiện lên ở đâu."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn kim lúc nam châm đứng yên và lúc chuyển động."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn xem kim lệch về mấy phía."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em so sánh đáy bình trước và sau khi có tấm lưới."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao vạch không của điện kế nằm ở giữa?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Why do we use a wire gauze?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "These tools help us test ideas. A light box makes rays. A lens makes an image. A needle shows the current. A gauze spreads the heat."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Light, lenses and rays!"
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Round flasks and bright colors!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Welcome to your lab!"
+ ],
+ [
+  "w_lam",
+  "mau",
+  "en",
+  "This is a light box."
+ ],
+ [
+  "w_sem",
+  "mau",
+  "en",
+  "This is a glass block."
+ ],
+ [
+  "w_pro",
+  "mau",
+  "en",
+  "This is a degree board."
+ ],
+ [
+  "w_len",
+  "mau",
+  "en",
+  "This is a convex lens."
+ ],
+ [
+  "w_scr",
+  "mau",
+  "en",
+  "This is a screen."
+ ],
+ [
+  "w_gal",
+  "mau",
+  "en",
+  "This is a galvanometer."
+ ],
+ [
+  "w_mul",
+  "mau",
+  "en",
+  "This is a multimeter."
+ ],
+ [
+  "w_coi",
+  "mau",
+  "en",
+  "This is a coil."
+ ],
+ [
+  "w_fla",
+  "mau",
+  "en",
+  "This is a round flask."
+ ],
+ [
+  "w_fun",
+  "mau",
+  "en",
+  "This is a separating funnel."
+ ],
+ [
+  "w_gau",
+  "mau",
+  "en",
+  "This is a wire gauze."
+ ],
+ [
+  "w_bow",
+  "mau",
+  "en",
+  "This is a porcelain dish."
+ ]
+]

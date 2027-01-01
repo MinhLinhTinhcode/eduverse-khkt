@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Cốc nước đường này pha rất nhạt."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn cốc này thì pha đậm hơn nhiều."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Muốn pha đúng theo yêu cầu, ta phải tính như thế nào nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Ta cần pha một lít nước đường, nồng độ sáu mươi ba phần trăm. Theo em, có mấy số chưa biết phải tìm?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Hai cốc này nặng bằng nhau. Em so sánh màu và lượng đường của chúng."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta lấy khối lượng đường chia cho khối lượng cả cốc. Em đọc kết quả trên bảng."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ có yêu cầu mới: một lít nước đường, nồng độ sáu mươi ba phần trăm. Em tìm hai số chưa biết."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Mỗi yêu cầu cho ta một phương trình. Em nhìn hai dòng trên bảng."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Giải xong hệ phương trình, ta bắt tay vào pha. Em xem nước đường có chạm đúng vạch không."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Gọi lượng đường là x gam, lượng nước là y gam. Thể tích cho một phương trình, nồng độ cho một phương trình. Giải hệ, ta tìm được x và y."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Có hai số chưa biết thì ta lập hai phương trình. Giải hệ phương trình, ta tìm được đúng lượng đường và lượng nước cần pha."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các dụng cụ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo thìa đường vào cốc, tới khi nồng độ bằng hai mươi lăm phần trăm."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo mức đường và mức nước, để được một lít, nồng độ sáu mươi ba phần trăm."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Đường là chất tan, nước là dung môi. Cốc nhiều đường hơn thì đậm hơn."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Năm mươi gam đường trong hai trăm gam dung dịch. Nồng độ là hai mươi lăm phần trăm."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Có hai số chưa biết: x là số gam đường, y là số gam nước. Đường nặng một phẩy một gam mỗi mi li lít, nên ta lấy x chia một phẩy một, được thể tích đường."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Phương trình thứ nhất nói về thể tích: tổng là một nghìn mi li lít. Phương trình thứ hai nói về nồng độ: sáu mươi ba phần trăm."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Nghiệm của hệ là khoảng sáu trăm sáu mươi tám phẩy ba gam đường, và ba trăm chín mươi hai phẩy năm gam nước."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Có công thức nghiệm rồi, em có thể nhập vào bảng tính để tính cho mọi nồng độ."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Nước muối sinh lí có nồng độ không phẩy chín phần trăm. Em kéo tay nắm để thêm muối, tới khi đạt đúng nồng độ đó."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Đây là bảng tính, đã nhập sẵn công thức nghiệm. Em kéo con trượt để đổi nồng độ, rồi đọc lượng đường và lượng nước."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Đường tan trong nước, nên đường là chất tan."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Năm mươi chia hai trăm, bằng hai mươi lăm phần trăm."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Lấy khối lượng chia cho khối lượng riêng thì được thể tích."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Thể tích đường cộng thể tích nước bằng một nghìn."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Hai số chưa biết thì cần hai phương trình."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Khoảng sáu trăm sáu mươi tám phẩy ba gam đường."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nghĩ xem chất nào tan vào chất nào."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em cộng khối lượng đường và nước trước, rồi mới chia."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhớ lại: khối lượng riêng bằng khối lượng chia thể tích."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em tìm phương trình có số một nghìn."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em đếm xem có mấy số chưa biết."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn ống đong đường trên bàn."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao cần hai phương trình?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How much sugar do we need?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Sugar in water is a solution. More sugar makes it stronger. We want one litre. Two unknowns need two equations. Solve them, then mix!"
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "This drink is light."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This drink is strong."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How do we mix it just right?"
+ ],
+ [
+  "w_sug",
+  "mau",
+  "en",
+  "This is white sugar."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is clean water."
+ ],
+ [
+  "w_gla",
+  "mau",
+  "en",
+  "This is a tall glass."
+ ],
+ [
+  "w_spo",
+  "mau",
+  "en",
+  "This is a spoon."
+ ],
+ [
+  "w_pit",
+  "mau",
+  "en",
+  "This is a water jug."
+ ],
+ [
+  "w_sol",
+  "mau",
+  "en",
+  "This is a solution."
+ ],
+ [
+  "w_cyl",
+  "mau",
+  "en",
+  "This is a cylinder."
+ ],
+ [
+  "w_boa",
+  "mau",
+  "en",
+  "This is a black board."
+ ],
+ [
+  "w_mar",
+  "mau",
+  "en",
+  "This is the one litre mark."
+ ],
+ [
+  "w_sal",
+  "mau",
+  "en",
+  "This is table salt."
+ ],
+ [
+  "w_lap",
+  "mau",
+  "en",
+  "This is a laptop."
+ ],
+ [
+  "w_she",
+  "mau",
+  "en",
+  "This is a spreadsheet."
+ ]
+]

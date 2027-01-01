@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Kim loại này đang ngủ trong dầu."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Bạc và vàng thì sáng lấp lánh."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Kim loại nào hoạt động mạnh nhất nhỉ? Em cùng làm thí nghiệm nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Ta thả một mẩu natri, một chiếc đinh sắt và một sợi dây đồng vào nước ở nhiệt độ thường. Theo em, kim loại nào phản ứng ngay với nước?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là năm kim loại quen thuộc. Em thử nghĩ xem, đồ vật nào dễ bị gỉ."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta thả mẩu natri vào chậu nước, đinh sắt và dây đồng vào hai ống nghiệm đựng nước. Em xem kim loại nào phản ứng."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ ta thả đinh sắt và dây đồng vào dung dịch acid. Em xem bọt khí xuất hiện ở đâu."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta nhúng sợi dây đồng vào dung dịch muối bạc. Em nhìn sợi dây và màu của dung dịch."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Từ nhiều thí nghiệm, người ta xếp các kim loại và hydrogen thành một dãy. Em xem mức độ hoạt động thay đổi thế nào."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Natri phản ứng với nước ngay ở nhiệt độ thường. Kim loại đứng trước hydrogen có thể đẩy khí hydrogen ra khỏi dung dịch acid. Từ trái sang phải, mức độ hoạt động hoá học giảm dần."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Dãy hoạt động hoá học cho em biết kim loại nào mạnh, kim loại nào yếu. Nhờ dãy này, em dự đoán được phản ứng trước khi làm thí nghiệm."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với năm kim loại."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo cả ba kim loại vào nước, để tìm ra kim loại phản ứng ngay."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo năm viên lên bậc thang, xếp theo mức độ hoạt động giảm dần."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Đinh sắt dễ bị gỉ, còn nhẫn vàng thì để lâu vẫn sáng. Vậy khả năng phản ứng của các kim loại không giống nhau."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Natri phản ứng mạnh với nước, tạo ra khí hydrogen và toả nhiều nhiệt. Sắt và đồng thì không phản ứng với nước ở nhiệt độ thường."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Sắt đẩy được hydrogen ra khỏi acid, nên có bọt khí. Đồng thì không. Vậy sắt mạnh hơn hydrogen, và hydrogen mạnh hơn đồng."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Đồng đẩy bạc ra khỏi muối, bạc bám lên sợi dây. Dung dịch chuyển dần sang màu xanh. Vậy đồng hoạt động mạnh hơn bạc."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Từ trái sang phải, mức độ hoạt động hoá học giảm dần. Kim loại đứng trước hydrogen có thể đẩy khí hydrogen ra khỏi dung dịch acid."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Mỗi kim loại một sức mạnh, và em đã tìm ra thứ tự của chúng."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Ba ống nghiệm này đựng dung dịch acid loãng. Em dự đoán trước, rồi kéo từng kim loại vào ống để kiểm tra."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Trong cốc là dung dịch muối đồng màu xanh. Em kéo đinh sắt vào cốc, chờ một lát, rồi kéo ra xem có gì bám trên đinh."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Sắt để trong không khí ẩm sẽ bị gỉ, còn vàng thì không."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Mẩu natri chạy trên mặt nước, còn dây đồng nằm yên."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Sắt đẩy khí hydrogen ra khỏi dung dịch acid."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Bạc bị đẩy ra khỏi muối và bám lên dây đồng."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Kim loại mạnh hơn đẩy kim loại yếu hơn ra khỏi dung dịch muối."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Các kim loại đứng trước hydrogen có thể làm được điều này."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhớ lại những chiếc đinh để lâu ngoài trời."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn vào chậu nước bên trái."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Khí này được đẩy ra từ dung dịch acid."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nghĩ xem trong muối ban đầu có kim loại nào."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em so sánh mức độ hoạt động của đồng và bạc."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhớ lại: sắt làm acid sủi bọt, còn đồng thì không."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao đồng đẩy được bạc ra khỏi muối?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Which metal reacts with water?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Some metals react easily. Sodium reacts with water. Iron reacts with acid. Copper pushes silver out. The strongest metal goes first."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "This metal sleeps in oil."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Silver and gold shine."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Which metal is the strongest?"
+ ],
+ [
+  "w_sod",
+  "mau",
+  "en",
+  "This is sodium."
+ ],
+ [
+  "w_nai",
+  "mau",
+  "en",
+  "This is an iron nail."
+ ],
+ [
+  "w_cop",
+  "mau",
+  "en",
+  "This is a copper wire."
+ ],
+ [
+  "w_cup",
+  "mau",
+  "en",
+  "This is a silver cup."
+ ],
+ [
+  "w_rin",
+  "mau",
+  "en",
+  "This is a gold ring."
+ ],
+ [
+  "w_tub",
+  "mau",
+  "en",
+  "This is a test tube."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is water."
+ ],
+ [
+  "w_aci",
+  "mau",
+  "en",
+  "This is an acid."
+ ],
+ [
+  "w_bub",
+  "mau",
+  "en",
+  "These are gas bubbles."
+ ],
+ [
+  "w_nit",
+  "mau",
+  "en",
+  "This is silver nitrate."
+ ],
+ [
+  "w_sil",
+  "mau",
+  "en",
+  "This is silver."
+ ],
+ [
+  "w_ser",
+  "mau",
+  "en",
+  "This is the reactivity series."
+ ]
+]

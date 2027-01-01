@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Ngọn nến đang sáng lung linh."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Em nhìn những viên pha lê này, chúng gọi là thấu kính."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Chúng đổi hướng tia sáng thế nào nhỉ? Em cùng xem nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Đặt một thấu kính hội tụ giữa ngọn nến và tấm màn, rồi dịch thấu kính tới khi hình trên màn rõ nét. Theo em, hình ngọn nến trên màn sẽ thế nào?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Trên kệ có sáu thấu kính. Em so sánh phần rìa với phần giữa của từng chiếc."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta chiếu ba chùm sáng song song tới thấu kính rìa mỏng. Em xem chúng gặp nhau ở đâu."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ ta đổi sang thấu kính rìa dày. Em xem ba chùm sáng đi về đâu."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta tưởng tượng thấu kính gồm nhiều lăng kính nhỏ ghép lại. Em xem mỗi lăng kính làm tia sáng lệch về phía nào."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Thấu kính hội tụ đang dịch dần giữa ngọn nến và tấm màn. Em nhìn khung tròn, xem lúc nào hình rõ nét."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Thấu kính rìa mỏng làm chùm sáng song song hội tụ. Thấu kính rìa dày làm chùm sáng song song phân kì. Ảnh thật hứng được trên màn, còn ảnh ảo thì không."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Tiêu điểm chính là nơi chùm sáng song song với trục chính hội tụ, hoặc đường kéo dài của chúng gặp nhau. Khoảng cách từ quang tâm tới tiêu điểm chính gọi là tiêu cự."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các dụng cụ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo từng thấu kính vào chùm sáng, để tìm ra hai chiếc làm chùm sáng hội tụ."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo thấu kính qua lại, tới khi hình ngọn nến trên màn thật rõ nét."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Thấu kính rìa mỏng có phần rìa mỏng hơn phần giữa. Thấu kính rìa dày thì ngược lại, phần rìa dày hơn phần giữa."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Chùm sáng song song với trục chính hội tụ tại một điểm, gọi là tiêu điểm chính. Vì vậy, thấu kính rìa mỏng là thấu kính hội tụ."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Chùm sáng loe rộng ra. Kéo dài các tia ló về phía sau, chúng gặp nhau tại tiêu điểm chính. Đó là thấu kính phân kì."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Các lăng kính có đáy hướng về trục chính, nên tia sáng lệch về phía đáy. Khối ở giữa có hai mặt song song, nên tia sáng chính giữa đi thẳng."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Các tia ló gặp nhau trên màn và tạo ra ảnh thật. Ảnh thật này ngược chiều với ngọn nến."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Một viên pha lê nhỏ, mà làm được bao điều kì diệu."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Từ ngọn nến, ta chỉ cần vẽ hai tia sáng là tìm được ảnh. Em kéo ngọn nến lại gần thấu kính, rồi đổi thử sang thấu kính phân kì."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Thấu kính này chưa biết tiêu cự. Em kéo tấm màn ra xa dần, vật cũng tự lùi ra một khoảng bằng thế. Em dừng lại khi chữ trên màn rõ nét."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Rìa mỏng nghĩa là phần rìa mỏng hơn phần giữa."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Các tia ló cùng đi qua tiêu điểm chính."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Các tia ló không gặp nhau, chỉ có đường kéo dài của chúng gặp nhau."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Mọi tia sáng tới quang tâm đều truyền thẳng qua thấu kính."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Càng gần rìa, tia sáng càng lệch nhiều."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Ảnh hiện trên màn là ảnh thật, và nó lộn ngược so với ngọn nến."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em so sánh độ dày ở rìa với độ dày ở giữa."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn điểm sáng ở bên phải thấu kính."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn các nét đứt ở bên trái thấu kính."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn tia sáng ở chính giữa."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em so sánh tia trên cùng với tia ở giữa."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn ngọn lửa trong khung tròn, nó quay lên hay quay xuống?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Tia ở gần rìa hay tia ở gần trục chính bị lệch nhiều hơn?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What will the screen show?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "A lens bends light. These rays meet at a point. These rays spread apart. It works like many prisms. The image is upside down."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "A candle lights the room."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Look at these crystals!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How do they bend light?"
+ ],
+ [
+  "w_con",
+  "mau",
+  "en",
+  "This is a converging lens."
+ ],
+ [
+  "w_div",
+  "mau",
+  "en",
+  "This is a diverging lens."
+ ],
+ [
+  "w_las",
+  "mau",
+  "en",
+  "This is a laser box."
+ ],
+ [
+  "w_can",
+  "mau",
+  "en",
+  "This is a candle."
+ ],
+ [
+  "w_bin",
+  "mau",
+  "en",
+  "These are binoculars."
+ ],
+ [
+  "w_ray",
+  "mau",
+  "en",
+  "This is a light ray."
+ ],
+ [
+  "w_foc",
+  "mau",
+  "en",
+  "This is the focal point."
+ ],
+ [
+  "w_cen",
+  "mau",
+  "en",
+  "This is the optical centre."
+ ],
+ [
+  "w_axi",
+  "mau",
+  "en",
+  "This is the principal axis."
+ ],
+ [
+  "w_pri",
+  "mau",
+  "en",
+  "This is a prism."
+ ],
+ [
+  "w_scr",
+  "mau",
+  "en",
+  "This is a screen."
+ ],
+ [
+  "w_ima",
+  "mau",
+  "en",
+  "This is an image."
+ ]
+]

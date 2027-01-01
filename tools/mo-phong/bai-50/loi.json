@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Chúng mình là tổ tiên của hươu cao cổ. Ngày xưa, có những con cổ rất ngắn."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Mà tán lá ngon nhất lại ở tít trên cao."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Ngày nay, cả đàn đều có cổ dài. Chuyện gì đã xảy ra nhỉ? Em cùng tìm nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Tổ tiên hươu cao cổ có con cổ ngắn, có con cổ dài hơn một chút. Theo em, vì sao ngày nay chúng đều có cổ dài?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là một đàn hươu thời xưa. Em so sánh chiều dài cổ của từng con."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Lá ở dưới thấp đã bị ăn hết. Em nhìn xem con nào với tới tán lá."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Mùa khô kéo dài. Em theo dõi những con không ăn được lá."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Những con khoẻ mạnh sinh con. Em nhìn xem cổ của lứa hươu mới thế nào."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Rất nhiều thế hệ trôi qua. Em so sánh đàn hươu này với đàn lúc đầu."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Hươu sinh ra đã có cổ dài ngắn khác nhau. Con cổ dài ăn được lá trên cao, nên sống sót và sinh nhiều con hơn. Qua nhiều thế hệ, hươu cổ dài trở nên phổ biến."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Hươu sinh ra đã khác nhau. Con cổ dài ăn được lá, nên sống sót và sinh nhiều con. Cả đàn thay đổi dần dần."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để quan sát đàn hươu."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo từng con hươu tới gốc cây, xem con nào ăn được lá."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo Mặt Trời từ trái sang phải, cho năm thế hệ trôi qua."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Trong cùng một đàn, cổ hươu dài ngắn khác nhau. Những điểm khác nhau có sẵn khi sinh ra gọi là biến dị."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Khi lá chỉ còn ở trên cao, con cổ dài ăn được. Con cổ ngắn không với tới."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Con cổ ngắn thiếu thức ăn nên chết dần. Con cổ dài sống sót. Đó là chọn lọc tự nhiên."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Những con sống sót truyền đặc điểm cổ dài cho con. Vì thế, lứa hươu mới có nhiều con cổ dài hơn."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Cứ như vậy qua rất nhiều thế hệ, hươu cổ dài trở nên phổ biến trong đàn."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Đây là cách giải thích của nhà khoa học Darwin. Trước ông, có người nghĩ khác đấy. Em thử khám phá nhé."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Có nhà khoa học từng nghĩ rằng, hươu vươn cổ mỗi ngày thì cổ dài ra, rồi truyền cho con. Em kéo đầu hươu lên cao, rồi xem hươu con."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Hai đĩa này là hai quần thể. Bi xanh và bi đỏ là hai allele khác nhau. Em kéo vài viên bi sang đĩa bên kia, xem tỉ lệ thay đổi thế nào."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Mỗi con có cổ dài ngắn khác nhau, ngay từ khi sinh ra."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Đầu của con cổ dài chạm tới tán lá."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Không ăn được lá, con cổ ngắn yếu dần."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hươu con giống những con còn sống và sinh ra chúng."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Đặc điểm cổ dài được truyền từ bố mẹ sang con."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Nhìn cả đàn, hầu hết đều có cổ dài."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em so con đứng ngoài cùng bên trái với con ngoài cùng bên phải."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn xem đầu con nào chạm tới tán lá."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn những con đứng xa tán lá nhất."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nghĩ xem con nào còn sống để sinh con."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhớ lại: hươu con sinh ra đã có cổ dài."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em đếm số con cổ dài và số con cổ ngắn."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao hươu con có cổ dài?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How did giraffes get long necks?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Giraffes are born different. Long necks reach the leaves, so they survive and have more babies. Slowly, the whole group changes."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Long ago, some necks were short."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "The leaves were very high."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How did necks become so long?"
+ ],
+ [
+  "w_nec",
+  "mau",
+  "en",
+  "This is a long neck."
+ ],
+ [
+  "w_sho",
+  "mau",
+  "en",
+  "This is a short neck."
+ ],
+ [
+  "w_lea",
+  "mau",
+  "en",
+  "These are leaves."
+ ],
+ [
+  "w_tre",
+  "mau",
+  "en",
+  "This is an acacia tree."
+ ],
+ [
+  "w_spo",
+  "mau",
+  "en",
+  "These are brown spots."
+ ],
+ [
+  "w_gir",
+  "mau",
+  "en",
+  "This is a giraffe."
+ ],
+ [
+  "w_sun",
+  "mau",
+  "en",
+  "This is the Sun."
+ ],
+ [
+  "w_gra",
+  "mau",
+  "en",
+  "This is dry grass."
+ ],
+ [
+  "w_mou",
+  "mau",
+  "en",
+  "This is a mountain."
+ ],
+ [
+  "w_cal",
+  "mau",
+  "en",
+  "This is a baby giraffe."
+ ],
+ [
+  "w_all",
+  "mau",
+  "en",
+  "This is an allele."
+ ],
+ [
+  "w_dis",
+  "mau",
+  "en",
+  "This is a glass dish."
+ ]
+]

@@ -39,6 +39,7 @@
         { t: 'h2', n: 'I', vi: 'Tác dụng nhiệt', en: 'Heating effect' },
         { t: 'p', vi: 'Khi có dòng điện chạy qua, các vật dẫn nóng lên. Máy sấy tóc (Hình 15.1) dùng dây nung nóng để làm khô tóc; bàn là, ấm đun nước, bếp điện cũng hoạt động nhờ tác dụng này.', en: 'When current flows, conductors become warm. A hair dryer (Figure 15.1) uses a heating wire to dry hair; irons, kettles and electric stoves work in the same way.' },
         FIG('khtn15a', '15.1', 'Máy sấy tóc biến điện năng thành nhiệt', 'A hair dryer turns electrical energy into heat', true),
+        { t: 'mohinh', sgk: 'khtn9-bai15', trang: 72, href: 'mo-phong/bai-15/?muc=1&trang=72#bai-15', vi: 'Mô hình 3D: Dòng điện làm nóng', en: '3D model: Current Makes Heat', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'h2', n: 'II', vi: 'Tác dụng phát sáng', en: 'Luminous effect' },
         { t: 'p', vi: 'Dòng điện làm một số vật phát sáng. Đèn ống huỳnh quang (Hình 15.2) phát sáng nhờ lớp chất huỳnh quang; bóng đèn sợi đốt (Hình 15.3) có dây tóc nóng sáng; đèn LED phát sáng khi có dòng điện đi theo chiều thuận.', en: 'Current makes some objects glow. A fluorescent tube (Figure 15.2) glows through its fluorescent coating; an incandescent bulb (Figure 15.3) has a hot glowing filament; an LED lights when current flows forward.' },
         FIG('khtn15b', '15.2', 'Đèn ống huỳnh quang', 'A fluorescent tube', true),
@@ -52,6 +53,7 @@
         { t: 'h2', n: 'III', vi: 'Tác dụng từ', en: 'Magnetic effect' },
         { t: 'p', vi: 'Cuộn dây quấn quanh lõi sắt khi có dòng điện chạy qua sẽ hút được các vật bằng sắt, ví dụ chiếc đinh sắt (Hình 15.4). Với dòng điện một chiều, hai đầu cuộn dây có cực từ cố định; với dòng điện xoay chiều, cực từ đổi liên tục theo chiều dòng điện nhưng cuộn dây vẫn hút được sắt.', en: 'A coil wound on an iron core attracts iron objects, such as a nail (Figure 15.4), when current flows. With direct current the ends of the coil have fixed poles; with alternating current the poles swap with the direction of the current, yet the coil still attracts iron.' },
         FIG('khtn15d', '15.4', 'Cuộn dây có lõi sắt hút đinh sắt', 'A coil with an iron core attracts an iron nail', true),
+        { t: 'mohinh', sgk: 'khtn9-bai15', trang: 73, href: 'mo-phong/bai-15/#bai-15', vi: 'Mô hình 3D: Một dòng điện, bốn tác dụng', en: '3D model: What Can AC Do?', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'ask', style: 'num', lead: { vi: 'Câu hỏi', en: 'Questions' }, items: [
           B('Khi dùng dòng điện xoay chiều, cuộn dây có hút được đinh sắt không? Vì sao?', 'With alternating current, can the coil attract the nail? Why?'),
           B('Chỉ ra điểm khác nhau về cực từ của cuộn dây khi dùng dòng điện một chiều và xoay chiều.', 'Point out how the poles of the coil differ between direct and alternating current.')
@@ -67,6 +69,7 @@
         { t: 'h2', n: 'IV', vi: 'Tác dụng sinh lí', en: 'Physiological effect' },
         { t: 'p', vi: 'Dòng điện đi qua cơ thể có thể làm các cơ co lại; dòng điện đủ lớn có thể làm tim ngừng đập. Ngược lại, máy khử rung tim (Hình 15.6) dùng các xung điện ngắn, có quãng nghỉ, do nhân viên y tế được đào tạo điều khiển để đưa tim trở lại nhịp bình thường.', en: 'Current passing through the body can make muscles contract; a large enough current can stop the heart. In contrast, a defibrillator (Figure 15.6) uses short electrical pulses with rests in between, operated by trained medical staff, to restore a normal heartbeat.' },
         FIG('khtn15f', '15.6', 'Máy khử rung tim phát các xung điện ngắn', 'A defibrillator delivers short electrical pulses', true),
+        { t: 'mohinh', sgk: 'khtn9-bai15', trang: 74, href: 'mo-phong/bai-15/?canh=tim&trang=74#bai-15', vi: 'Mô hình 3D: Máy cho tim', en: '3D model: A Machine for the Heart', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'key', title: { vi: 'Lưu ý an toàn', en: 'Safety note' }, blocks: [{ t: 'p', vi: 'Không được đến gần các trạm biến áp và các thiết bị điện cao áp: điện áp rất lớn có thể gây nguy hiểm đến tính mạng ngay cả khi không chạm trực tiếp.', en: 'Never go near transformer substations or high-voltage equipment: very high voltage can be fatal even without direct contact.' }] },
         { t: 'activity', no: 1, title: { vi: 'An toàn khi dùng điện', en: 'Staying safe with electricity' },
           vi: 'Phân loại các thẻ thành “nên” và “không nên” làm. Phần này chỉ có chữ, không có hình ảnh gây sốc.', en: 'Sort the cards into “do” and “don’t”. This part uses text only, with no shocking images.' },

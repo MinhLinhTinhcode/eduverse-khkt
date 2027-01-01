@@ -70,6 +70,7 @@
         { t: 'h2', n: 'II', vi: 'Trục chính, quang tâm, tiêu điểm chính và tiêu cự', en: 'Principal axis, optical centre, principal focus and focal length' },
         P('Từ thí nghiệm ở Hình 8.3, ta vẽ đường truyền của tia sáng như Hình 8.5. (Dùng mô phỏng bên dưới: đổi loại thấu kính, tiêu cự f và độ nghiêng của chùm tia.)', 'From the experiment of Figure 8.3 we draw the rays as in Figure 8.5. (Use the simulation below: change the lens type, the focal length f and the tilt of the beam.)'),
         FIG('khtn8b', '8.5', 'Trục chính, quang tâm O, tiêu điểm chính F và tiêu cự f của hai loại thấu kính', 'Principal axis, optical centre O, principal focus F and focal length f for the two lens types', true),
+        { t: 'mohinh', sgk: 'khtn9-bai8', trang: 41, href: 'mo-phong/bai-8-9/#bai-8', vi: 'Mô hình 3D: Viên pha lê biết bẻ tia sáng', en: '3D model: Crystals That Bend Light', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'key', title: { vi: 'Các điểm và đường đặc biệt', en: 'Special points and lines' }, blocks: [
           { t: 'list', items: [
             { vi: '**Quang tâm O**: điểm của thấu kính mà mọi tia sáng tới O đều truyền thẳng.', en: '**Optical centre O**: the point of the lens where every ray hitting it passes straight on.' },

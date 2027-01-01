@@ -30,7 +30,7 @@
   /* Cách ghi tên bài thống nhất: "KHTN 9 - Bài 11" */
   const tenBai = (g, so) => (sub(g)[2].replace('Khoa học tự nhiên', 'KHTN') + ' ' + g.id + ' - ' + (so === 'ÔT' ? 'Ôn tập' : so === 'TC' ? 'Tra cứu' : 'Bài ' + so)).replace(/ /g, '\u00a0');
   /* Ảnh bìa thí nghiệm (img/bia/): ảnh riêng cho định luật Ohm và kim loại, còn lại theo chủ đề */
-  const bia = (x) => '<img src="img/bia/' + (/^circ-(ohm|ohmlaw|tu-lap|wire|bands)$/.test(x.id) ? 'ohm' : /^(chem-(free|hcl|salt|water|zn)|ser-(water|acid|salt|predict))$/.test(x.id) ? 'kimloai' : x.topic) + '.webp" alt="" width="640" height="400" loading="lazy" decoding="async">';
+  const bia = (x) => '<img src="img/bia/' + (x.id === 'circ-h111' ? 'h111' : /^circ-(ohm|ohmlaw|tu-lap|wire|bands)$/.test(x.id) ? 'ohm' : /^(chem-(free|hcl|salt|water|zn)|ser-(water|acid|salt|predict))$/.test(x.id) ? 'kimloai' : x.topic) + '.webp" alt="" width="640" height="400" loading="lazy" decoding="async">';
   const IC = {
     hoc: 'M4 5.500C7 4.500 10 5 12 6.500c2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6.500v13', lab: 'M9 3h6M10 3v6l-5.500 9A2 2 0 0 0 6.200 21h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9',
     noi: 'M4 5h16v11H11l-5 4v-4H4zM8.500 9.500h7M8.500 12.500h4', toi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.6-4 3.600-6 7.500-6s6.900 2 7.500 6',
@@ -198,7 +198,28 @@
     { content: ['khtn9-bai21', 'khtn9-bai35'], topic: 'hoa', href: 'mo-phong/bai-21/', vi: 'Mô hình 3D: Ruột bút chì và kim cương', en: '3D model: Pencil Lead and Diamond', bai: 'KHTN 9 - Bài 21, 35' },
     { content: ['toan9-bai11', 'toan9-bai12'], topic: 'toan', href: 'mo-phong/toan-11-12/', vi: 'Mô hình 3D: Đo chiều cao bằng góc', en: '3D model: Measuring Height with Angles', cu: 'Đo mà không cần trèo', bai: 'Toán 9 - Bài 11, 12' },
     { content: 'toan9-bai18', topic: 'toan', href: 'mo-phong/toan-18/', vi: 'Mô hình 3D: Xe tải và cổng vòm parabol', en: '3D model: The Truck and the Parabolic Arch', cu: 'Tí Hon và chiếc cổng vòm', bai: 'Toán 9 - Bài 18' },
-    { content: 'toan9-bai31', topic: 'toan', href: 'mo-phong/toan-31-32/', vi: 'Mô hình 3D: Hình trụ, hình nón, hình cầu', en: '3D model: Cylinder, Cone and Sphere', bai: 'Toán 9 - Bài 31, 32' }];
+    { content: 'toan9-bai31', topic: 'toan', href: 'mo-phong/toan-31-32/', vi: 'Mô hình 3D: Hình trụ, hình nón, hình cầu', en: '3D model: Cylinder, Cone and Sphere', bai: 'Toán 9 - Bài 31, 32' },
+    { content: 'khtn9-bai1', topic: 'quang', href: 'mo-phong/bai-1/', vi: 'Mô hình 3D: Phòng thí nghiệm của em', en: '3D model: My Science Lab', bai: 'KHTN 9 - Bài 1' },
+    { content: 'khtn9-bai4', topic: 'nangluong', href: 'mo-phong/bai-4/', vi: 'Mô hình 3D: Ròng rọc ở công trường', en: '3D model: The Pulley at the Building Site', bai: 'KHTN 9 - Bài 4' },
+    { content: ['khtn9-bai8', 'khtn9-bai9'], topic: 'quang', href: 'mo-phong/bai-8-9/', vi: 'Mô hình 3D: Viên pha lê biết bẻ tia sáng', en: '3D model: Crystals That Bend Light', bai: 'KHTN 9 - Bài 8, 9' },
+    { content: 'khtn9-bai10', topic: 'quang', href: 'mo-phong/bai-10/', vi: 'Mô hình 3D: Con mắt người thợ đồng hồ', en: '3D model: The Watchmaker’s Eye', bai: 'KHTN 9 - Bài 10' },
+    { content: ['khtn9-bai11', 'khtn9-bai12'], topic: 'dien', href: 'mo-phong/bai-11-12/', vi: 'Mô hình 3D: Dòng điện đi đường nào?', en: '3D model: Which Way Does Current Go?', bai: 'KHTN 9 - Bài 11, 12' },
+    { content: 'khtn9-bai13', topic: 'dien', href: 'mo-phong/bai-13/', vi: 'Mô hình 3D: Ai dùng nhiều điện nhất?', en: '3D model: Who Uses the Most Energy?', bai: 'KHTN 9 - Bài 13' },
+    { content: 'khtn9-bai15', topic: 'tu', href: 'mo-phong/bai-15/', vi: 'Mô hình 3D: Một dòng điện, bốn tác dụng', en: '3D model: What Can AC Do?', bai: 'KHTN 9 - Bài 15' },
+    { content: 'khtn9-bai19', topic: 'hoa', href: 'mo-phong/bai-19/', vi: 'Mô hình 3D: Cuộc đua của các kim loại', en: '3D model: The Great Metal Race', bai: 'KHTN 9 - Bài 19' },
+    { content: 'khtn9-bai29', topic: 'phantu', href: 'mo-phong/bai-29/', vi: 'Mô hình 3D: Chiếc gương từ đường nho', en: '3D model: A Mirror Made from Sugar', bai: 'KHTN 9 - Bài 29' },
+    { content: 'khtn9-bai33', topic: 'trai', href: 'mo-phong/bai-33/', vi: 'Mô hình 3D: Kho báu dưới chân em', en: '3D model: Treasure Under Our Feet', bai: 'KHTN 9 - Bài 33' },
+    { content: ['khtn9-bai36', 'khtn9-bai37'], topic: 'sinh', href: 'mo-phong/bai-36-37/', vi: 'Mô hình 3D: Vườn đậu của Mendel', en: '3D model: Mendel’s Pea Garden', bai: 'KHTN 9 - Bài 36, 37' },
+    { content: 'khtn9-bai41', topic: 'sinh', href: 'mo-phong/bai-41/', vi: 'Mô hình 3D: Một cặp chữ đổi khác', en: '3D model: One Pair Changes', bai: 'KHTN 9 - Bài 41' },
+    { content: 'khtn9-bai44', topic: 'sinh', href: 'mo-phong/bai-44/', vi: 'Mô hình 3D: X hay Y?', en: '3D model: X or Y?', bai: 'KHTN 9 - Bài 44' },
+    { content: 'khtn9-bai45', topic: 'sinh', href: 'mo-phong/bai-45/', vi: 'Mô hình 3D: Đôi bạn trên nhiễm sắc thể', en: '3D model: Genes That Travel Together', bai: 'KHTN 9 - Bài 45' },
+    { content: 'khtn9-bai47', topic: 'sinh', href: 'mo-phong/bai-47/', vi: 'Mô hình 3D: Bộ nhiễm sắc thể kể chuyện', en: '3D model: What Chromosomes Tell Us', bai: 'KHTN 9 - Bài 47' },
+    { content: 'khtn9-bai50', topic: 'sinh', href: 'mo-phong/bai-50/', vi: 'Mô hình 3D: Vì sao hươu có cổ dài?', en: '3D model: How Giraffes Got Long Necks', bai: 'KHTN 9 - Bài 50' },
+    { content: 'toan9-bai10', topic: 'toan', href: 'mo-phong/toan-10/', vi: 'Mô hình 3D: Bí mật khối lập phương', en: '3D model: The Secret of the Cube', bai: 'Toán 9 - Bài 10' },
+    { content: 'toan9-bai22', topic: 'toan', href: 'mo-phong/toan-22-23-24/', vi: 'Mô hình 3D: Chồng hộp giày biết nói', en: '3D model: Shoe Boxes That Talk', bai: 'Toán 9 - Bài 22, 23, 24' },
+    { content: 'toan9-bai25', topic: 'toan', href: 'mo-phong/toan-25-26/', vi: 'Mô hình 3D: Đoán trước được không?', en: '3D model: Can You Guess?', bai: 'Toán 9 - Bài 25, 26' },
+    { content: 'toan9-bai30', topic: 'toan', href: 'mo-phong/toan-30/', vi: 'Mô hình 3D: Hình đều biết quay', en: '3D model: Shapes That Turn', bai: 'Toán 9 - Bài 30' },
+    { content: 'toan9-thuchanh1', topic: 'toan', href: 'mo-phong/toan-115/', vi: 'Mô hình 3D: Pha đúng một lít nước đường', en: '3D model: Mix It Just Right', bai: 'Toán 9 - Hoạt động thực hành' }];
   const mhGrid = (list) => list.map((m) => '<li><a class="gd-lab gd-lab--3d gd-l-' + m.topic + '" href="' + m.href + '"' + (m.tab ? ' target="_blank" rel="noopener"' : '') + '><span class="gd-lab__a gd-lab__a--anh"><img src="' + m.href + 'anh/bia.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><em class="gd-3d">3D</em></span><span class="gd-lab__t">' + '<b>' + esc(m.vi.replace('Mô hình 3D: ', '')) + '</b>' + en(m.en.replace('3D model: ', '')) + '<small>' + esc(m.bai).replace(/ (?=.* - |- |\d+$)/g, '\u00a0') + (m.tab ? ' · mở ở thẻ mới' : '') + '</small></span></a></li>').join('');
   function labGrid(list, extra) {
     return '<ul class="gd-labs">' + (extra ? mhGrid(extra) : '') + list.map((x) => '<li><a class="gd-lab gd-l-' + x.topic + '" href="#/thi-nghiem/' + x.id + '"><span class="gd-lab__a gd-lab__a--anh">' + bia(x) + '</span><span class="gd-lab__t"><b>' + esc(x.vi) + '</b>' + en(x.en) + '<small>' + esc(tenBai(x.g, x.l.number)) + '</small></span></a></li>').join('') + '</ul>';

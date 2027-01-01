@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Chúng mình là nho chín. Trong chúng mình có nhiều đường glucose."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Ống thuỷ tinh này trong suốt, em nhìn xuyên qua được."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Đường mà làm ra gương được ư? Em cùng chúng mình thử nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Ta cho glucose vào dung dịch silver nitrate trong ammonia, rồi đặt ống vào nước nóng. Theo em, ta sẽ thấy gì trong ống nghiệm?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Trong ống có dung dịch silver nitrate. Ta nhỏ từ từ dung dịch ammonia, và lắc đều. Em nhìn kết tủa trong ống."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta cho thêm dung dịch glucose, rồi lắc đều. Em nhìn thành ống nghiệm."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Ta đặt ống vào cốc nước nóng, khoảng bảy mươi đến tám mươi độ, để yên khoảng năm phút. Em nhìn kĩ thành ống."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta phóng thật to để nhìn các phân tử. Em đếm xem có mấy nguyên tử bạc bám vào thành ống."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Ống bên trái có glucose, ống bên phải có saccharose. Ta làm giống hệt nhau. Em so sánh hai ống."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Glucose có phản ứng với silver nitrate trong dung dịch ammonia, tạo ra bạc kim loại. Đó là phản ứng tráng bạc. Saccharose không có phản ứng này."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Glucose phản ứng với silver nitrate trong dung dịch ammonia, tạo thành lớp bạc sáng như gương."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Cầm ống nhỏ giọt ammonia, giữ trên miệng ống nghiệm, tới khi kết tủa tan hết."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Nhỏ glucose vào, rồi cầm ống nghiệm thả vào cốc nước nóng, chờ lớp bạc hiện ra."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Cầm phân tử nước, kéo vào chỗ nối của saccharose."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Lúc đầu có kết tủa. Nhỏ thêm ammonia và lắc đều, thì kết tủa tan hoàn toàn."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Glucose đã vào ống, nhưng thành ống vẫn trong suốt."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Trong nước nóng, bạc kim loại sinh ra, bám vào thành ống, sáng như gương."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Một phân tử glucose nhận thêm một nguyên tử oxygen, và có hai nguyên tử bạc tách ra."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Ống có glucose thì sáng như gương. Ống có saccharose thì không có gì thay đổi."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Nhờ phản ứng này, người ta tráng bạc lên kính để làm gương soi."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Người ta dùng phản ứng này để tráng bạc lên kính. Em cầm vòi phun, kéo sang phải, rồi nhìn chùm nho trong gương."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Saccharose gồm hai phần nối với nhau. Em kéo phân tử nước vào chỗ nối, xem điều gì xảy ra."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Kết tủa tan hết, dung dịch lại trong suốt."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Cần đặt vào nước nóng thì mới thấy lớp bạc."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Đó là bạc kim loại, bám vào thành ống."
+ ],
+ [
+  "y21",
+  "mau",
+  "vi",
+  "Có chất mới sinh ra là bạc, nên đã có phản ứng hoá học."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hai nguyên tử bạc cùng bám vào thành ống."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Saccharose không có phản ứng tráng bạc."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn xem dung dịch đục hay trong ở cuối cùng."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn thành ống: còn nhìn xuyên qua được không?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn ánh sáng phản chiếu trên thành ống."
+ ],
+ [
+  "h21",
+  "mau",
+  "vi",
+  "Em nghĩ xem: lúc đầu trong ống có bạc kim loại chưa?"
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em đếm các viên màu bạc vừa bay sang thành ống."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em tìm ống nghiệm vẫn còn trong suốt."
+ ],
+ [
+  "q21",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Có phản ứng hoá học xảy ra không?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What will we see in the tube?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Glucose reacts with silver nitrate in ammonia solution to make a silver mirror."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! We are ripe grapes."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "This glass tube is clear."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Can sugar make a mirror?"
+ ],
+ [
+  "w_tub",
+  "mau",
+  "en",
+  "This is a test tube."
+ ],
+ [
+  "w_dro",
+  "mau",
+  "en",
+  "This is a dropper."
+ ],
+ [
+  "w_rac",
+  "mau",
+  "en",
+  "This is a rack."
+ ],
+ [
+  "w_bea",
+  "mau",
+  "en",
+  "This is a beaker."
+ ],
+ [
+  "w_the",
+  "mau",
+  "en",
+  "This is a thermometer."
+ ],
+ [
+  "w_gra",
+  "mau",
+  "en",
+  "These are grapes."
+ ],
+ [
+  "w_mir",
+  "mau",
+  "en",
+  "This is a silver mirror."
+ ],
+ [
+  "w_glu",
+  "mau",
+  "en",
+  "This is glucose."
+ ],
+ [
+  "w_sil",
+  "mau",
+  "en",
+  "This is a silver atom."
+ ],
+ [
+  "w_suc",
+  "mau",
+  "en",
+  "This is sucrose."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is a water molecule."
+ ],
+ [
+  "w_fru",
+  "mau",
+  "en",
+  "This is fructose."
+ ]
+]
