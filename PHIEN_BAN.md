@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.43 — 01/01/2027
+
+Làm lại ba thí nghiệm của Bài 19 theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Kim loại với nước:** thả natri, đinh sắt, dây đồng vào nước, chọn điều em thấy.
+- **Kim loại với dung dịch acid:** năm ống HCl đặt cạnh nhau, so bọt khí rồi xếp kim loại trước hoặc sau H.
+- **Kim loại với dung dịch muối:** bạc bám dần lên dây đồng, dung dịch hoá xanh; làm ngược lại với dây bạc; đinh sắt trong dung dịch CuSO₄.
+- Mỗi thí nghiệm có cảnh báo an toàn và ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
 ## 2.42 — 01/01/2027
 
 Làm lại thêm ba thí nghiệm theo khung từng bước. Không đổi cơ sở dữ liệu.

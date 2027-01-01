@@ -154,9 +154,9 @@
   }
 
   const sims = {
-    'ser-water': { fn: serWater, vi: 'Thí nghiệm 1: Na, Fe, Cu với nước', en: 'Experiment 1: Na, Fe, Cu with water', intro: 'Kéo kim loại vào nước, rồi chia nhóm.' },
-    'ser-acid': { fn: serAcid, vi: 'Thí nghiệm 2: kim loại với dung dịch HCl (Hình 19.1)', en: 'Experiment 2: metals with HCl solution (Figure 19.1)', intro: 'Kéo đinh sắt vào ống HCl.' },
-    'ser-salt': { fn: serSalt, vi: 'Thí nghiệm 3: đồng với dung dịch AgNO₃ (Hình 19.2)', en: 'Experiment 3: copper with AgNO₃ solution (Figure 19.2)', intro: 'Kéo dây đồng vào AgNO₃.' },
+    /* ser-water đã chuyển sang js/tn-day-hoat-dong.js (khung từng bước) */
+    /* ser-acid đã chuyển sang js/tn-day-hoat-dong.js (khung từng bước) */
+    /* ser-salt đã chuyển sang js/tn-day-hoat-dong.js (khung từng bước) */
     'ser-order': { fn: serOrder, vi: 'Xếp dãy hoạt động hoá học', en: 'Build the reactivity series', intro: 'Xếp thẻ theo thứ tự giảm dần.' },
     'ser-predict': { fn: serPredict, vi: 'Dự đoán rồi kiểm tra phản ứng', en: 'Predict, then test the reaction', intro: 'Dự đoán trước khi chạy.' },
     'ser-pos': { fn: serPos, vi: 'Vị trí trong dãy và ý nghĩa', en: 'Position in the series and its meaning', intro: 'Kéo chấm dọc theo dãy.' }
