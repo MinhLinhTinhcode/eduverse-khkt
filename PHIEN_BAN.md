@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.38 — 01/01/2027
+
+Làm lại thí nghiệm "Điện trở và độ sáng bóng đèn" (KHTN 9, Bài 11, Hình 11.1) theo khung từng bước như thí nghiệm định luật Ohm. Không đổi cơ sở dữ liệu.
+
+- **Không phải nối dây.** Chạm để đóng mạch, chạm để thay R₁, R₂, R₃. Mỗi bước một việc, có nút bấm ngay dưới câu hỏi.
+- Bóng đèn sáng, tối rõ trước nền đen; kim ampe kế quay theo. Em so độ sáng bằng một chạm, máy tự ghi Bảng 11.1 và vẽ biểu đồ cột.
+- Bốn chặng: Dự đoán, Đo 3 lần, Nhận xét, Kết luận. Bỏ 7 nút và hai bảng cũ.
+- Trị số 24, 36, 48 Ω do app chọn, chờ giáo viên duyệt.
+
 ## 2.37 — 31/12/2026 (nhánh `ra-soat-30`, CHỜ DUYỆT)
 
 Đối chiếu bản rà soát 30 mô phỏng, đổi tên khó hiểu, gọn thí nghiệm 2D. Không đổi cơ sở dữ liệu. Chi tiết: `docs/RA_SOAT_30_MO_PHONG.md`.

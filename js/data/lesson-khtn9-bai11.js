@@ -70,8 +70,8 @@
           L1('Lần lượt thay $R_1$ bằng $R_2$ rồi $R_3$; mỗi lần quan sát độ sáng bóng đèn và ghi vào Bảng 11.1.', 'Replace $R_1$ by $R_2$ and then $R_3$; each time observe the brightness and note it in Table 11.1.')
         ] },
         { t: 'activity', no: 1, title: { vi: 'Thực hành ảo: đổi điện trở, xem độ sáng', en: 'Virtual practical: swap the resistor, watch the brightness' },
-          vi: 'Trong mạch mô phỏng $R_1$ đã được nối. Tháo dây nối $R_1$ bằng nút “Xoá” rồi nối $R_2$ hoặc $R_3$ vào chỗ đó (kéo từ chấm tròn này sang chấm tròn kia). Độ sáng bóng đèn tỉ lệ với công suất $\\mathcal{P} = U I$ của nó.',
-          en: 'In the simulated circuit $R_1$ is already wired. Remove its wire with “Delete” and connect $R_2$ or $R_3$ instead (drag from one dot to another). The bulb brightness is proportional to its power $\\mathcal{P} = U I$.' }
+          vi: 'Chạm công tắc để đóng mạch, rồi chạm $R_2$, $R_3$ để thay vào chỗ $R_1$. Mỗi lần so độ sáng của bóng đèn. Trên hình, độ sáng bóng đèn tỉ lệ với công suất $\\mathcal{P} = U I$ của nó.',
+          en: 'Tap the switch to close the circuit, then tap $R_2$ and $R_3$ to replace $R_1$. Compare the brightness each time. In the picture, the brightness is proportional to the power $\\mathcal{P} = U I$ of the bulb.' }
       ] },
       { number: 54, blocks: [
         { t: 'table', head: true, rows: [
