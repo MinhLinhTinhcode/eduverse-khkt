@@ -2,6 +2,10 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.38.1 — 01/01/2027
+
+- Thí nghiệm bóng đèn (Hình 11.1) có ảnh đại diện riêng: bóng đèn sáng, ampe kế, ba điện trở R₁, R₂, R₃.
+
 ## 2.38 — 01/01/2027
 
 Làm lại thí nghiệm "Điện trở và độ sáng bóng đèn" (KHTN 9, Bài 11, Hình 11.1) theo khung từng bước như thí nghiệm định luật Ohm. Không đổi cơ sở dữ liệu.
