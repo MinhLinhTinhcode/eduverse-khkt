@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.40 (01/01/2027)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.40.1 (01/01/2027)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -30,8 +30,8 @@
   /* Cách ghi tên bài thống nhất: "KHTN 9 - Bài 11" */
   const tenBai = (g, so) => (sub(g)[2].replace('Khoa học tự nhiên', 'KHTN') + ' ' + g.id + ' - ' + (so === 'ÔT' ? 'Ôn tập' : so === 'TC' ? 'Tra cứu' : 'Bài ' + so)).replace(/ /g, '\u00a0');
   /* Ảnh bìa thí nghiệm (img/bia/): ảnh riêng cho định luật Ohm và kim loại, còn lại theo chủ đề */
-  const BIA_RIENG = { 'circ-h111': 'h111', 'circ-series': 'noitiep', 'circ-parallel': 'songsong' };
-  const bia = (x) => '<img src="img/bia/' + (BIA_RIENG[x.id] || (/^circ-(ohm|ohmlaw|tu-lap|wire|bands)$/.test(x.id) ? 'ohm' : /^(chem-(free|hcl|salt|water|zn)|ser-(water|acid|salt|predict))$/.test(x.id) ? 'kimloai' : x.topic)) + '.webp" alt="" width="640" height="400" loading="lazy" decoding="async">';
+  const BIA_RIENG = { 'circ-h111': 'h111', 'circ-series': 'noitiep', 'circ-parallel': 'songsong', 'circ-tu-lap': 'tulap', 'circ-ohmlaw': 'dothi', 'circ-wire': 'daydan', 'circ-bands': 'vongmau', 'circ-compare': 'sosanh', 'circ-design': 'dayden', 'pow-wui': 'diennang', 'pow-rated': 'dinhmuc', 'pow-bill': 'congto' };
+  const bia = (x) => '<img src="img/bia/' + (BIA_RIENG[x.id] || (x.id === 'circ-ohm' ? 'ohm' : /^(chem-(free|hcl|salt|water|zn)|ser-(water|acid|salt|predict))$/.test(x.id) ? 'kimloai' : x.topic)) + '.webp" alt="" width="640" height="400" loading="lazy" decoding="async">';
   const IC = {
     hoc: 'M4 5.500C7 4.500 10 5 12 6.500c2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6.500v13', lab: 'M9 3h6M10 3v6l-5.500 9A2 2 0 0 0 6.200 21h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9',
     noi: 'M4 5h16v11H11l-5 4v-4H4zM8.500 9.500h7M8.500 12.500h4', toi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.6-4 3.600-6 7.500-6s6.900 2 7.500 6',
