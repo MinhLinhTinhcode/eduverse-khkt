@@ -73,7 +73,7 @@
         ] },
         { t: 'p', vi: 'Bảng 12.1. (Kiểm tra: $I = U/R_{td}$; ví dụ $12/16 = 0{,}75$ A; $12/22 \\approx 0{,}545$ A, sách ghi làm tròn 0,54 A; $12/26 \\approx 0{,}46$ A.)', en: 'Table 12.1. (Check: $I = U/R_{eq}$; e.g. $12/16 = 0.75$ A; $12/22 \\approx 0.545$ A, which the book rounds to 0.54 A; $12/26 \\approx 0.46$ A.)' },
         { t: 'activity', no: 2, title: { vi: 'Thực hành ảo: đo dòng trong mạch nối tiếp (Bảng 12.1)', en: 'Virtual practical: current in a series circuit (Table 12.1)' },
-          vi: 'Nối $R_1$ với $R_2$ nối tiếp (đã có ampe kế $A_1$); đặt thêm ampe kế $A_2$ ở chỗ khác, đóng công tắc, bấm “Ghi kết quả”. Lặp lại với cặp $R_1,R_3$ và $R_2,R_3$ (kéo thêm dây hoặc tháo dây bằng “Xoá”). Thử đổi vị trí ampe kế: số chỉ có đổi không?', en: 'Wire $R_1$ in series with $R_2$ (ammeter $A_1$ is already there); put $A_2$ somewhere else, close the switch and press “Record”. Repeat with $R_1,R_3$ and $R_2,R_3$ (add wires or remove them with “Delete”). Move an ammeter: does the reading change?' },
+          vi: 'Chạm công tắc để đóng mạch. Với mỗi cặp điện trở, đọc ampe kế $A_1$ rồi so với $A_2$. Chạm $R_3$, rồi $R_2$ để đổi cặp.', en: 'Tap the switch to close the circuit. For each pair of resistors, read ammeter $A_1$, then compare it with $A_2$. Tap $R_3$, then $R_2$, to change the pair.' },
         { t: 'key', title: { vi: 'Kết luận', en: 'Conclusion' }, blocks: [
           P('Trong đoạn mạch gồm hai điện trở nối tiếp: $I = I_1 = I_2$. Với $n$ điện trở nối tiếp:', 'In a circuit of two resistors in series: $I = I_1 = I_2$. With $n$ resistors in series:'),
           M('I = I_1 = I_2 = \\dots = I_n', '(12.3)')
@@ -105,7 +105,7 @@
         ] },
         { t: 'p', vi: 'Bảng 12.2. Số chỉ các ampe kế trong mạch song song (nguồn 6 V; $R_1 = 10\\ \\Omega$, $R_2 = 6\\ \\Omega$).', en: 'Table 12.2. Ammeter readings in the parallel circuit (6 V source; $R_1 = 10\\ \\Omega$, $R_2 = 6\\ \\Omega$).' },
         { t: 'activity', no: 3, title: { vi: 'Thực hành ảo: đo dòng trong mạch song song (Bảng 12.2)', en: 'Virtual practical: current in a parallel circuit (Table 12.2)' },
-          vi: 'Nối $R_1$ và $R_2$ song song giữa hai nút (A₂ nối tiếp $R_1$, A₃ nối tiếp $R_2$, A₁ ở mạch chính), đóng công tắc rồi bấm “Ghi kết quả”. So sánh $I$ với $I_1 + I_2$.', en: 'Wire $R_1$ and $R_2$ in parallel between two nodes ($A_2$ in series with $R_1$, $A_3$ with $R_2$, $A_1$ in the main line), close the switch and press “Record”. Compare $I$ with $I_1 + I_2$.' },
+          vi: 'Chạm công tắc để đóng mạch. Đọc $A_2$, $A_3$ ở hai nhánh rồi $A_1$ ở mạch chính. So sánh $I$ với $I_1 + I_2$.', en: 'Tap the switch to close the circuit. Read $A_2$ and $A_3$ in the branches, then $A_1$ in the main circuit. Compare $I$ with $I_1 + I_2$.' },
         { t: 'key', title: { vi: 'Kết luận', en: 'Conclusion' }, blocks: [
           P('Dòng ở mạch chính của hai điện trở song song: $I = I_1 + I_2$; với $n$ điện trở song song:', 'Main current of two resistors in parallel: $I = I_1 + I_2$; with $n$ resistors in parallel:'),
           M('I = I_1 + I_2 + \\dots + I_n', '(12.6)')

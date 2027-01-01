@@ -33,3 +33,7 @@
 /* thí nghiệm bóng đèn (js/tn-den.js) */
 .kt-r { cursor: pointer; transition: transform .35s ease-out; } .kt-r:focus { outline: none; } .td-quang, .td-toc { transition: opacity .3s, stroke .3s; } .kt-dt .cot { fill: var(--sea); }
 @container kt (max-width: 600px) { .kt-viec.ngan { gap: 8px; } .kt-viec.ngan > button { flex: 1 1 0; padding: 6px 4px; text-align: center; } }
+/* mạch nối tiếp, song song (js/tn-mach.js) */
+.kt-dt .cot2 { fill: #e08a1e; } .kt-dt .cot3 { fill: #2f9e6e; }
+.kt-doi { display: flex; justify-content: center; gap: 10px; } .kt-doi span { position: relative; flex: 0 1 190px; } .kt-doi .kt-phong { width: 100%; margin: 0; } .kt-doi b { position: absolute; bottom: 3px; left: 10px; color: #0f5fa8; font-size: 1.1rem; }
+@container kt (max-width: 600px) { .kt-doi { flex: 1 1 100%; } .kt-doi span { flex: 1 1 0; max-width: 170px; } }
