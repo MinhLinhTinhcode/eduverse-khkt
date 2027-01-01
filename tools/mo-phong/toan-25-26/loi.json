@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Đây là con xúc xắc, có sáu mặt."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn đây là đồng xu, có mặt sấp và mặt ngửa."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Trước khi gieo, em có đoán trước được kết quả không?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Bạn Lan gieo một con xúc xắc, bạn Hoà gieo một đồng xu. Theo em, có bao nhiêu kết quả có thể xảy ra?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Xúc xắc lăn, đồng xu xoay tròn. Em quan sát xem mặt nào hiện ra."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta ghi mọi kết quả vào bảng. Em đếm xem bảng có bao nhiêu ô."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Tấm bìa này chia làm bốn phần bằng nhau, và được quay hai lần. Em nhìn số mà mũi tên chỉ vào."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Bây giờ, ta tìm các ô có tổng hai số bằng năm. Em nhìn những ô sáng lên."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Ta lấy số ô sáng, chia cho số ô của cả bảng. Em đọc kết quả."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Không biết trước kết quả nào xảy ra, nhưng liệt kê được tất cả. Bốn kết quả thuận lợi trong mười sáu kết quả, nên xác suất là một phần tư."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Khi các kết quả có thể là đồng khả năng, xác suất của biến cố bằng số kết quả thuận lợi, chia cho số phần tử của không gian mẫu."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các đồ vật."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo chiếc cốc vào giữa bàn rồi thả, để gieo ba lần."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo ngôi sao đặt vào những ô có tổng hai số bằng năm."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Ta không biết trước kết quả, nhưng biết những kết quả nào có thể xảy ra. Đó là một phép thử ngẫu nhiên."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Sáu số chấm, ghép với hai mặt đồng xu, được mười hai kết quả. Tập hợp tất cả các kết quả đó gọi là không gian mẫu."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Lần một có bốn khả năng, lần hai cũng có bốn khả năng. Bảng có mười sáu ô, nên không gian mẫu có mười sáu phần tử."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Có bốn ô: một và bốn, hai và ba, ba và hai, bốn và một. Đó là các kết quả thuận lợi cho biến cố."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Có bốn kết quả thuận lợi trong mười sáu kết quả. Xác suất là bốn phần mười sáu, bằng một phần tư."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Công thức này chỉ dùng được khi các kết quả là đồng khả năng. Vì thế, xúc xắc và đồng xu phải cân đối."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Trong hộp kín có bốn quả bóng, đánh số từ một đến bốn. Quả lấy ra không được trả lại. Em kéo tay nắm lên hai lần để lấy bóng."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Gieo đồng thời hai con xúc xắc, ta có ba mươi sáu kết quả. Em kéo một thẻ biến cố đặt lên bảng, xem ô nào sáng."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Có thể ra bất kì mặt nào, nên ta không biết trước."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Sáu nhân hai bằng mười hai."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Bốn nhân bốn bằng mười sáu."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hai cộng ba bằng năm."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Em đếm đúng rồi: bốn ô sáng."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Bốn phần mười sáu, rút gọn thành một phần tư."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em thử nhớ lại lúc xúc xắc đang lăn."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em đếm số cột, rồi nhân với số hàng."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em đếm số ô trong một hàng, rồi đếm số hàng."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em cộng hai số trong mỗi ngoặc."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em đếm các ô đang sáng trên bảng."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em lấy bốn chia cho mười sáu, rồi rút gọn."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Biến cố này có bao nhiêu kết quả thuận lợi?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How many results are there?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "We cannot guess the result. But we can list them all. Two spins give sixteen results. Four of them make five. So the chance is one quarter."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Roll the dice."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Flip the coin."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Can you guess what will happen?"
+ ],
+ [
+  "w_die",
+  "mau",
+  "en",
+  "This is a dice."
+ ],
+ [
+  "w_pip",
+  "mau",
+  "en",
+  "This is a dot."
+ ],
+ [
+  "w_coi",
+  "mau",
+  "en",
+  "This is a coin."
+ ],
+ [
+  "w_cup",
+  "mau",
+  "en",
+  "This is a red cup."
+ ],
+ [
+  "w_boa",
+  "mau",
+  "en",
+  "This is a board."
+ ],
+ [
+  "w_whe",
+  "mau",
+  "en",
+  "This is a spinner."
+ ],
+ [
+  "w_sec",
+  "mau",
+  "en",
+  "This is a sector."
+ ],
+ [
+  "w_arr",
+  "mau",
+  "en",
+  "This is an arrow."
+ ],
+ [
+  "w_sta",
+  "mau",
+  "en",
+  "This is a star."
+ ],
+ [
+  "w_box",
+  "mau",
+  "en",
+  "This is a big box."
+ ],
+ [
+  "w_bal",
+  "mau",
+  "en",
+  "This is a ball."
+ ],
+ [
+  "w_car",
+  "mau",
+  "en",
+  "This is a card."
+ ]
+]

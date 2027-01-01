@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Chiếc quạt này đang thổi mát cho cả nhà."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn chiếc bàn là thì đang nóng dần lên."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Ai dùng nhiều điện nhất nhỉ? Em cùng tìm hiểu nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Trong nhà có một chiếc quạt điện, một chiếc bàn là và một bóng đèn sợi đốt cùng đang bật. Theo em, đồ dùng nào có công suất lớn nhất?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là năm đồ điện quen thuộc trong nhà. Em nghĩ xem mỗi đồ dùng giúp ta việc gì."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta bật cả năm đồ điện lên. Em xem điện năng biến thành dạng năng lượng nào."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Động cơ này dùng hiệu điện thế mười hai vôn, dòng điện không phẩy năm ampe. Em nhìn năng lượng trong bình tăng theo thời gian."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ba đồ điện này có nhãn khác nhau. Em đọc nhãn, rồi xem chúng được cắm vào ổ nào."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đây là công tơ điện, thiết bị đếm điện năng của gia đình. Em xem đĩa quay thế nào khi bật thêm đồ điện."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Dòng điện có năng lượng, gọi là điện năng. Năng lượng điện bằng hiệu điện thế nhân cường độ dòng điện nhân thời gian. Công suất điện bằng hiệu điện thế nhân cường độ dòng điện."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Công suất điện là năng lượng của dòng điện chạy qua đoạn mạch trong một đơn vị thời gian. Đồ dùng có công suất càng lớn thì dùng điện càng nhanh, nên em nhớ tắt khi không dùng."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các đồ điện."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo mốc thời gian, tới khi động cơ dùng hết bảy nghìn hai trăm jun."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Đọc nhãn, rồi kéo ba đồ điện vào đúng ổ cắm của chúng."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Quạt điện tạo ra gió nhờ cánh quạt quay. Nồi cơm và bàn là thì toả nhiệt, còn đèn thì phát sáng."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Điện năng có thể biến thành nhiệt năng, quang năng hoặc cơ năng. Vậy dòng điện có năng lượng."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Mỗi giây động cơ dùng sáu jun. Chạy ba mươi phút, nó dùng mười nghìn tám trăm jun."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Mỗi đồ điện có hiệu điện thế định mức và công suất định mức. Cắm đúng hiệu điện thế định mức thì nó hoạt động bình thường."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Bật thêm đồ điện thì tổng công suất tăng, đĩa quay nhanh hơn. Mỗi số đếm ứng với một kilôoát giờ."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Ngôi nhà nhỏ sáng đèn, và công tơ vẫn lặng lẽ đếm từng chút điện."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Ta thử tính điện năng trong ba mươi ngày. Em kéo ba thanh trượt để chọn số giờ dùng mỗi ngày, rồi đọc tổng số."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Bóng đèn này ghi hai trăm hai mươi vôn, sáu mươi oát. Em kéo núm để đổi hiệu điện thế, xem độ sáng và công suất thay đổi ra sao."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Quạt điện biến điện năng thành cơ năng làm cánh quạt quay."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Bàn là nóng lên nhờ nhiệt năng."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Thời gian gấp đôi thì năng lượng cũng gấp đôi."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Đó là công suất định mức của bóng đèn."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Công suất điện bằng hiệu điện thế nhân cường độ dòng điện."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Tổng công suất càng lớn, đĩa quay càng nhanh."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em tìm đồ dùng có cánh quay."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhớ xem bàn là làm phẳng áo nhờ điều gì."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em so sánh mực năng lượng ở mười lăm phút và ba mươi phút."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Oát là đơn vị đo công suất."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhớ lại công thức có hiệu điện thế và cường độ dòng điện."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn chiếc đĩa khi bàn là được bật."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Công suất điện tính bằng công thức nào?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Which one uses the most power?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Current has energy. It makes heat and light. More time uses more energy. Power is energy each second. The meter counts it."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "The fan makes a cool breeze."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "The iron is getting hot."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Who uses the most energy?"
+ ],
+ [
+  "w_bul",
+  "mau",
+  "en",
+  "This is a light bulb."
+ ],
+ [
+  "w_fan",
+  "mau",
+  "en",
+  "This is an electric fan."
+ ],
+ [
+  "w_coo",
+  "mau",
+  "en",
+  "This is a rice cooker."
+ ],
+ [
+  "w_iro",
+  "mau",
+  "en",
+  "This is an iron."
+ ],
+ [
+  "w_tub",
+  "mau",
+  "en",
+  "This is a tube light."
+ ],
+ [
+  "w_mot",
+  "mau",
+  "en",
+  "This is an electric motor."
+ ],
+ [
+  "w_clo",
+  "mau",
+  "en",
+  "This is a clock."
+ ],
+ [
+  "w_ene",
+  "mau",
+  "en",
+  "This is an energy tank."
+ ],
+ [
+  "w_lab",
+  "mau",
+  "en",
+  "This is a label."
+ ],
+ [
+  "w_soc",
+  "mau",
+  "en",
+  "This is a socket."
+ ],
+ [
+  "w_met",
+  "mau",
+  "en",
+  "This is an electricity meter."
+ ],
+ [
+  "w_dis",
+  "mau",
+  "en",
+  "This is a spinning disc."
+ ]
+]

@@ -163,4 +163,5 @@ Hình (phân tử, nải chuối, lọ giấm, bàn gỗ, vườn chuối) dựn
 
 Hình dụng cụ, lời hướng dẫn và cách chia bốn chặng theo tệp mẫu "52. thi-nghiem-dinh-luat-ohm.html" do giáo viên hướng dẫn gửi ngày 31/12/2026. AI Claude tách mã sang `js/khung-tn.js`, `js/tn-ohm.js`, `css/khung-tn.css`. Hình vẽ bằng SVG, không dùng hình SGK.
 
+- Mô hình 3D số 31 đến 51 (bản 2.39), bản nháp: tách từ tệp HTML do giáo viên hướng dẫn gửi (theo ghi chú trong tệp: AI Claude thiết kế và lập trình). Trò "Nghe và tìm" do AI Claude thêm. Hình dựng bằng mã, không dùng hình SGK. three.js r170 (MIT); tiếng Anh Kokoro-82M giọng bf_emma (Apache 2.0); tiếng Việt Supertonic 3 (OpenRAIL-M), giọng máy; phông Nunito (SIL OFL 1.1).
 - Ảnh bìa thí nghiệm `img/bia/`: dự án tự dựng bằng Blender (`tools/hinh-3d/bia.py`). Đường bờ lục địa trên quả địa cầu lấy từ Natural Earth (miền công cộng), bản kèm trong gói geopandas 0.14.

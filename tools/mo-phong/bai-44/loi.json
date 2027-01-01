@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là tế bào trứng. Mình luôn mang một nhiễm sắc thể X."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn đây là tinh trùng. Có loại mang X, có loại mang Y."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Rùa con thì khác nhé: cát ấm hay mát cũng ảnh hưởng. Em cùng khám phá nào."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Một cặp vợ chồng sắp sinh con. Theo em, loại tế bào nào quyết định đó là con trai hay con gái?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Ta xếp nhiễm sắc thể của nam và nữ thành từng cặp. Em nhìn xem cặp nào khác nhau."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Khi tạo giao tử, mỗi cặp nhiễm sắc thể tách ra. Em nhìn xem bố và mẹ cho ra những loại giao tử nào."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Tinh trùng gặp trứng, đó là thụ tinh. Em nhìn hai nhiễm sắc thể giới tính nằm cạnh nhau."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Bây giờ ta cho thụ tinh nhiều lần, ngẫu nhiên. Em so sánh số con trai và số con gái."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Ở rùa xanh, nhiệt độ ấp trứng ảnh hưởng đến giới tính. Em nhìn nhiệt kế của ba ổ trứng, rồi xem rùa con."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Con gái có hai nhiễm sắc thể X, con trai có X và Y. Tỉ lệ con trai và con gái xấp xỉ một một. Ở một số loài, môi trường cũng ảnh hưởng đến giới tính."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Trứng luôn mang X. Tinh trùng mang X hoặc Y. Có hai X là con gái, có X và Y là con trai."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để biết tên và nhiệm vụ của từng phần."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cầm tinh trùng mang Y, thả vào trứng, để có hợp tử mang X và Y."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo tấm che của ổ trứng ở giữa ra, để cát ấm hơn ba mươi phẩy ba độ, và rùa nở toàn con cái."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Hai mươi hai cặp giống nhau ở nam và nữ là nhiễm sắc thể thường. Cặp còn lại là nhiễm sắc thể giới tính."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Bố cho hai loại tinh trùng: mang X, và mang Y. Mẹ chỉ cho một loại trứng, mang X."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Tinh trùng X gặp trứng, ta có hai X, là con gái. Tinh trùng Y gặp trứng, ta có X và Y, là con trai."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Số tinh trùng X và Y bằng nhau, và gặp trứng ngẫu nhiên, nên tỉ lệ xấp xỉ một một."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Ấp mát, dưới hai mươi tám độ rưỡi, nở con đực. Ấp ấm, trên ba mươi phẩy ba độ, nở con cái. Ở giữa, mỗi loại một nửa."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Vậy là giới tính do nhiễm sắc thể quyết định, nhưng ở một số loài còn chịu ảnh hưởng của môi trường."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Ở gà thì ngược lại: tinh trùng luôn mang Z, còn trứng mang Z hoặc W. Em thả tinh trùng vào một quả trứng, xem nở ra gà gì."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Ở ong mật, trứng không thụ tinh vẫn nở được. Em thả tinh trùng vào một trong hai trứng, rồi xem ong nào chui ra."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Hai mươi ba cặp, trừ một cặp giới tính, còn hai mươi hai cặp."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Nam có X và Y, nên cho hai loại tinh trùng."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Hợp tử có X và Y sẽ phát triển thành con trai."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hai số gần bằng nhau, nên tỉ lệ xấp xỉ một một."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Tinh trùng X và Y được tạo ra ngang nhau, và thụ tinh ngẫu nhiên."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Trên ba mươi phẩy ba độ, trứng rùa xanh nở thành con cái."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đếm những cặp giống nhau ở nam và nữ."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn phía dưới tế bào của bố: có mấy loại?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn trứng bên phải, có nhiễm sắc thể màu xanh."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em so độ dài hai phần của thanh màu."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhớ lại: mẹ chỉ cho một loại trứng."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn ổ trứng ấm nhất, ở bên phải."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao tỉ lệ đó xấp xỉ một một?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Who decides: boy or girl?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "The egg carries X. The sperm carries X or Y. X X makes a girl, and X Y makes a boy."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Hello! I am an egg cell."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Some sperm carry X, some carry Y."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "And baby turtles? Warm sand matters!"
+ ],
+ [
+  "w_egg",
+  "mau",
+  "en",
+  "This is an egg cell."
+ ],
+ [
+  "w_spe",
+  "mau",
+  "en",
+  "This is a sperm cell."
+ ],
+ [
+  "w_xch",
+  "mau",
+  "en",
+  "This is an X chromosome."
+ ],
+ [
+  "w_ych",
+  "mau",
+  "en",
+  "This is a Y chromosome."
+ ],
+ [
+  "w_aut",
+  "mau",
+  "en",
+  "These are autosomes."
+ ],
+ [
+  "w_nuc",
+  "mau",
+  "en",
+  "This is a cell nucleus."
+ ],
+ [
+  "w_tur",
+  "mau",
+  "en",
+  "This is a baby turtle."
+ ],
+ [
+  "w_teg",
+  "mau",
+  "en",
+  "This is a turtle egg."
+ ],
+ [
+  "w_the",
+  "mau",
+  "en",
+  "This is a thermometer."
+ ],
+ [
+  "w_sha",
+  "mau",
+  "en",
+  "This is a sun shade."
+ ],
+ [
+  "w_bee",
+  "mau",
+  "en",
+  "This is a honey bee."
+ ],
+ [
+  "w_hon",
+  "mau",
+  "en",
+  "This is a honeycomb."
+ ]
+]

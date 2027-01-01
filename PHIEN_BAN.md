@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.39 — 01/01/2027
+
+Đủ **51 mô hình 3D** trong app: thêm 21 mô hình số 31 đến 51 từ tệp mẫu của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.
+
+- **KHTN 9:** Bài 1, 4, 8–9, 10, 11–12, 13, 15, 19, 29, 33, 36–37, 41, 44, 45, 47, 50. Từ bản này bài KHTN 9 nào cũng có mô hình 3D.
+- **Toán 9:** Bài 10, 22–24, 25–26, 30 và hoạt động pha dung dịch.
+- Trang Thí nghiệm có thêm mục **Tất cả 3D**: đủ 51 mô hình trên một trang, xếp theo số bài.
+- Mỗi mô hình có ảnh đại diện riêng, thẻ mở ngay trong trang sách của bài, hình 2D cho máy không chạy được 3D.
+- Trong mô hình, em cầm và kéo vật bằng tay; chạm năm chấm sáng để biết tên. Nút gọn theo kiểu chung, nút phụ nằm trong "Thêm".
+- Tất cả là bản nháp, chờ giáo viên bộ môn duyệt: `docs/PHAN_BIEN_MO_PHONG_31_51.md`.
+
 ## 2.38.1 — 01/01/2027
 
 - Thí nghiệm bóng đèn (Hình 11.1) có ảnh đại diện riêng: bóng đèn sáng, ampe kế, ba điện trở R₁, R₂, R₃.

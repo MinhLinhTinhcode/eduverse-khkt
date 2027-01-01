@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Đội bóng của lớp cần giày mới."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Ôi, nhiều hộp giày quá, mỗi hộp ghi một cỡ."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Cỡ nào nhiều bạn đi nhất nhỉ? Em cùng tìm nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Huy ghi cỡ giày của hai mươi hai bạn nam, rồi mua hai mươi hai đôi. Theo em, trong đống hộp này, cỡ nào có nhiều bạn đi nhất?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Các hộp giày đang nằm lộn xộn. Em nhìn con số ghi trên từng hộp."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta xếp các hộp cùng cỡ thành một cột. Em xem cột nào cao nhất."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Trên đỉnh mỗi cột có một điểm. Em nhìn sợi dây nối các điểm liền nhau."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Chiếc bánh này là hai trăm lượt mượn sách ở thư viện. Em so sánh độ lớn của từng miếng."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đây là thời gian đi từ nhà tới trường, chia thành bốn nhóm. Em xem các cột đứng cạnh nhau thế nào."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Đếm số lần xuất hiện, ta được tần số. So với cỡ mẫu, ta được tần số tương đối. Biểu đồ giúp ta nhìn ra ngay phần nào nhiều, phần nào ít."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Tần số của một giá trị là số lần giá trị đó xuất hiện trong mẫu dữ liệu. Tần số tương đối là tỉ số giữa tần số và cỡ mẫu."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để xem đội bóng có những gì."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Còn ba hộp có viền vàng. Em kéo từng hộp vào đúng cột của nó."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo con dao, để miếng truyện ngắn chiếm đúng ba mươi lăm phần trăm chiếc bánh."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Mỗi hộp ghi cỡ giày của một bạn. Hai mươi hai hộp là hai mươi hai giá trị, ta nói cỡ mẫu là hai mươi hai."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Cỡ ba mươi tám có tám hộp, nên tần số là tám. Cột càng cao thì tần số càng lớn."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Mỗi điểm ứng với một cỡ giày và tần số của nó. Nối các điểm liên tiếp, ta được biểu đồ tần số dạng đoạn thẳng."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Lấy tần số chia cho cỡ mẫu, ta được tần số tương đối. Cả vòng tròn là ba trăm sáu mươi độ, nên ba mươi lăm phần trăm ứng với một trăm hai mươi sáu độ."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Nhóm từ năm đến dưới mười phút nối tiếp nhóm từ mười đến dưới mười lăm phút. Vì vậy, các cột đứng kề nhau."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Số liệu lộn xộn, xếp lại gọn gàng là biết kể chuyện."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Đây là tuổi thọ của một loại bóng đèn. Em kéo từng bóng tới đúng độ cao ghi ở bảng tên. Đúng cả năm thì đèn sẽ sáng."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Mỗi bạn được chọn nhiều nơi để đi dã ngoại. Em thử ghép ba miếng vào một hình tròn, xem có vừa không."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Mỗi hộp là một bạn, nên đếm hộp là đếm số bạn."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Cột có năm hộp thì tần số là năm."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Ta nối điểm này với điểm liền kề."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Ba trăm sáu mươi độ nhân ba mươi lăm phần trăm, bằng một trăm hai mươi sáu độ."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Các phần gộp lại thành cả chiếc bánh, là một trăm phần trăm."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Nhóm từ mười đến dưới mười lăm có chứa số mười."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhớ lại: mỗi hộp giày là của một bạn."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em đếm số hộp trong cột, đừng nhìn số ghi trên hộp."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn sợi dây đi từ cột trái sang cột phải."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em lấy ba trăm sáu mươi độ nhân với ba mươi lăm phần trăm."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em tưởng tượng ghép các miếng bánh lại với nhau."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Dấu ngoặc tròn nghĩa là không lấy số đó."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Cộng tất cả tần số tương đối thì được bao nhiêu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Which size do we need most?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Count each shoe size. A column shows how many. A line joins the points. A pie shows the parts. Groups sit side by side."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "The team needs new shoes."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "So many shoe boxes!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Which size do we need most?"
+ ],
+ [
+  "w_box",
+  "mau",
+  "en",
+  "This is a shoe box."
+ ],
+ [
+  "w_bal",
+  "mau",
+  "en",
+  "This is a ball."
+ ],
+ [
+  "w_sho",
+  "mau",
+  "en",
+  "This is a sports shoe."
+ ],
+ [
+  "w_whi",
+  "mau",
+  "en",
+  "This is a whistle."
+ ],
+ [
+  "w_cli",
+  "mau",
+  "en",
+  "This is a clipboard."
+ ],
+ [
+  "w_col",
+  "mau",
+  "en",
+  "This is a tall column."
+ ],
+ [
+  "w_poi",
+  "mau",
+  "en",
+  "This is a red point."
+ ],
+ [
+  "w_lin",
+  "mau",
+  "en",
+  "This is a line."
+ ],
+ [
+  "w_cak",
+  "mau",
+  "en",
+  "This is a round cake."
+ ],
+ [
+  "w_sli",
+  "mau",
+  "en",
+  "This is a slice."
+ ],
+ [
+  "w_clo",
+  "mau",
+  "en",
+  "This is a clock."
+ ],
+ [
+  "w_bul",
+  "mau",
+  "en",
+  "This is a light bulb."
+ ]
+]

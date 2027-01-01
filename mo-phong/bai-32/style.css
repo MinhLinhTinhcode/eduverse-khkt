@@ -62,7 +62,7 @@ button[aria-pressed=true].o{background:var(--key);border-color:#073d8f;color:#ff
 /* điện thoại: nút Tên bộ phận nằm cùng hàng nút, không che nhãn trong mô hình */
 @media (max-width: 560px) { .opts.duo { grid-template-columns: 1fr 1fr 1fr !important; } .opts.duo button { padding: 4px !important; font-size: 14.5px !important; gap: 4px !important; } .opts.duo .names { grid-column: span 2; margin: 0; min-height: 48px; border-radius: 16px; } }
 @media (max-width: 560px) { #h1, #h2, #h3 { width: 74px; padding: 2px 4px; text-align: center; } #h1 b, #h2 b, #h3 b { font-size: 11.5px; line-height: 1.2; white-space: normal; display: block; } #h1 span, #h2 span, #h3 span { display: none; } }
-/* KIỂU NÚT CHUNG CHO CẢ 30 MÔ HÌNH, lấy theo Bài 5. build.mjs chèn tệp này vào chỗ ghi @nut-chung trong style.css của từng bài.
+/* KIỂU NÚT CHUNG CHO MỌI MÔ HÌNH, lấy theo Bài 5. build.mjs chèn tệp này vào chỗ ghi @nut-chung trong style.css của từng bài.
    Hình trên nút (--i) là riêng của từng bài, khai báo trong style.css sau dòng @nut-chung. */
 /* ===== Giao diện vui tươi: nút nổi 3D, mỗi việc một màu ===== */
 :root{--n1:#fff;--n2:#e3edfb;--nd:#b4c8e6;--nt:#14224a}

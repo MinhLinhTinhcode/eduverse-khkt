@@ -163,7 +163,7 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, bản 2.38)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.39)
 
 - Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
 - Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.
@@ -185,4 +185,5 @@ Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đo
 - Tên bài luôn ghi "KHTN 9 - Bài 11" (`tenBai` trong `js/giao-dien.js`). Thẻ ở trang Thí nghiệm không ghi "bản nháp" (cô yêu cầu 31/12/2026); nhãn chờ duyệt chỉ ở trong bài, trong thí nghiệm. Ảnh bìa: `img/bia/`, dựng bằng `tools/hinh-3d/bia.py`.
 - Hai kho: `buimai123` (bản thử `eduverse-thu`, KHÔNG có `wrangler.toml`) và `MinhLinhTinhcode` (`eduverse-thcs`, có `wrangler.toml` trỏ tới cơ sở dữ liệu trình diễn riêng). Khi gộp không chép tệp này sang kho kia. Mỗi lần ra bản mới: đẩy `main` và `phien-ban-X.Y`, rồi gộp vào nhánh cố định `cho-nhom` (có `wrangler.toml` của nhóm) để Minh, Hưng luôn lấy bản mới nhất ở đó.
 - Thí nghiệm Hình 11.1 (`js/tn-den.js`, từ 2.38) mẫu cho lần đo **một chạm**: `viec` trả `chon`/`dung`/`nut`/`lam`, khai `giaTri`. Mạch nối dây tự do chỉ còn ở các thí nghiệm khác.
+- Mô hình 3D: 51 trang trong `mo-phong/`. Thêm từ tệp mẫu của cô: `python3 tools/mo-phong/tach-mau.py <tệp> <thư mục> ...`, rồi `chup-2d.mjs`, `chup-bia.mjs`, `build.mjs`; khai ở `MO_HINH` trong `js/giao-dien.js` và thêm thẻ vào bài. Kiểm thử thao tác kéo thả: `tests/mo-phong-thao-tac.mjs`.
 - Kiểm thử: `npm test`; `tests/e2e-giao-dien.mjs` (mọi trang); `tests/e2e-tai-khoan.mjs`, `tests/e2e-giao-bai.mjs` với `tools/may-chu-thu.mjs`.

@@ -64,7 +64,7 @@ button[aria-pressed=true].o{background:var(--key);border-color:#073d8f;color:#ff
   .opts.duo { grid-template-columns: repeat(6, 1fr) !important; } .opts.duo > button { grid-column: span 2; padding: 4px !important; font-size: 14.5px !important; } .opts.duo > .names { order: 1; margin: 0; min-height: 48px; border-radius: 16px; grid-column: span 2; } .opts.duo > .go { order: 1; grid-column: span 2; margin: 0; min-height: 48px; font-size: 16px !important; } .opts.duo > .stp { grid-column: span 3; order: 2; } }
 /* bảng số nằm hẳn dưới nhãn bản nháp */
 @media (min-width: 561px) { .fx { top: 88px !important; } }
-/* KIỂU NÚT CHUNG CHO CẢ 30 MÔ HÌNH, lấy theo Bài 5. build.mjs chèn tệp này vào chỗ ghi @nut-chung trong style.css của từng bài.
+/* KIỂU NÚT CHUNG CHO MỌI MÔ HÌNH, lấy theo Bài 5. build.mjs chèn tệp này vào chỗ ghi @nut-chung trong style.css của từng bài.
    Hình trên nút (--i) là riêng của từng bài, khai báo trong style.css sau dòng @nut-chung. */
 /* ===== Giao diện vui tươi: nút nổi 3D, mỗi việc một màu ===== */
 :root{--n1:#fff;--n2:#e3edfb;--nd:#b4c8e6;--nt:#14224a}
