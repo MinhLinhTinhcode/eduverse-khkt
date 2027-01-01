@@ -2,6 +2,11 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.39.1 — 01/01/2027
+
+- Trang đầu của giáo viên bỏ nút "Tiếng Anh trên lớp", vì đã có ở mục Luyện nói. Chỉ còn một nút chính.
+- Giáo viên bấm Luyện nói là vào thẳng phần câu của giáo viên, kể cả khi đăng nhập bằng tài khoản.
+
 ## 2.39 — 01/01/2027
 
 Đủ **51 mô hình 3D** trong app: thêm 21 mô hình số 31 đến 51 từ tệp mẫu của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.

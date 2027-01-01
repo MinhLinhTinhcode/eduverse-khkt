@@ -291,8 +291,10 @@
 
   let H = null;
   const PREF = 'eduverse.noi';
-  const pref = () => { let o = {}; try { o = JSON.parse(window.localStorage.getItem(PREF) || '{}') || {}; } catch (e) { o = {}; } return { tab: o.tab === 'thay' ? 'thay' : 'em', dem: o.dem || {} }; };
-  const setPref = (o) => { try { window.localStorage.setItem(PREF, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
+  /* chưa chọn gì ở vai này thì mở đúng phần của vai: giáo viên đăng nhập vào là thấy câu của giáo viên */
+  const vaiNay = () => (window.Roles && window.Roles.isTeacher() ? 'thay' : 'em');
+  const pref = () => { let o = {}; try { o = JSON.parse(window.localStorage.getItem(PREF) || '{}') || {}; } catch (e) { o = {}; } const vai = vaiNay(); return { tab: o.vai === vai || (!o.vai && o.tab === 'thay') ? (o.tab === 'thay' ? 'thay' : 'em') : vai, dem: o.dem || {} }; };
+  const setPref = (o) => { try { window.localStorage.setItem(PREF, JSON.stringify(Object.assign({}, o, { vai: vaiNay() }))); } catch (e) { /* bỏ qua */ } };
   const load = () => { try { const o = JSON.parse(window.localStorage.getItem(KEY) || '{}'); return { k: o.k || {}, d: o.d || '' }; } catch (e) { return { k: {}, d: '' }; } };
   const save = (o) => { try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
   const known = (x) => { const k = load().k; return x.keys.some((q) => k[q]); };
