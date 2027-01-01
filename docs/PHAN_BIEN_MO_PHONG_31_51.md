@@ -27,7 +27,7 @@ Người lập: AI (Claude), đóng vai chuyên gia bộ môn và tiếng Anh. *
 | Bài 11, 12 Dòng điện đi đường nào? | Hình 11.1–11.3; Bảng 11.2, 12.1, 12.2 (tr. 53–63) | 40, 80, 160 Ω ở Hình 11.1 |
 | Bài 13 Ai dùng nhiều điện nhất? | 12 V – 0,5 A, 30 phút, 10 800 J; Hình 13.2 (tr. 64–66) | Quạt 50 W, nồi cơm 700 W, đèn 40 W |
 
-Số và chữ trên màn hình được kiểm tự động bằng `tests/e2e-khoa-hoc.mjs` (chạy trang thật rồi đọc lại).
+Số và chữ trên màn hình của số 31 đến 40 được kiểm tự động bằng `tests/e2e-khoa-hoc.mjs` (chạy trang thật rồi đọc lại).
 Trò "Nghe và tìm" là phần mở rộng, không chấm điểm, không lưu.
 
 ## Lỗi trong tệp mẫu đã sửa ở bản EduVerse — nhờ cô xem lại tệp gốc

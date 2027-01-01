@@ -12,7 +12,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 - Tách 21 tệp mẫu số 31 đến 51 thành trang trong app; gắn thẻ vào bài; ảnh đại diện; hình 2D dự phòng; mục "Tất cả 3D".
 - Ảnh đại diện riêng cho thí nghiệm Hình 11.1 (bản 2.38.1).
 
-**Kết quả thử:** `npm test` 298/298; `e2e-mo-phong-mau.mjs` ở 1280 × 760: 21 mô hình, mỗi mô hình 198 đến 203 bước đạt, có làm đủ ba nhiệm vụ bằng chuột; mở cả 21 ở 360 px và 1280 px không lỗi; giao-dien 10391/10391, the-thi-nghiem 110/110, bat-dau 106/106, linh-vat 48/48, tn-den 70/70, khung-tn 147/147.
+**Kết quả thử:** `npm test` 298/298; `e2e-mo-phong-mau.mjs` ở 1280 × 760: 21 mô hình, mỗi mô hình 198 đến 203 bước đạt, có làm đủ ba nhiệm vụ bằng chuột; mở cả 21 ở 360 px và 1280 px không lỗi; kiểm kiến thức `e2e-khoa-hoc.mjs` 56/56 (số 31 đến 40); giao-dien 10391/10391, the-thi-nghiem 110/110, bat-dau 106/106, linh-vat 48/48, tn-den 70/70, khung-tn 147/147.
 
 **Chưa kiểm tra được:** điện thoại thật; tốc độ trên máy yếu; nội dung chờ giáo viên bộ môn duyệt.
 
