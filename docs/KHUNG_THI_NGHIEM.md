@@ -11,6 +11,8 @@ Dành cho nhóm, để làm Prompt 2. Bản nháp, chờ giáo viên duyệt.
 | `js/tn-den.js` | Thí nghiệm bóng đèn Hình 11.1: lần đo chỉ cần một chạm, không nhập số. |
 | `js/tn-mach.js` | Mạch nối tiếp, song song Bài 12: nhiều ampe kế, vừa nhập số vừa so bằng một chạm. |
 | `js/tn-quang.js` | Khúc xạ (Bài 5), phản xạ toàn phần (Bài 6), dựng ảnh qua thấu kính (Bài 8): kéo đèn, vật, màn hoặc bấm nút. |
+| `js/tn-tieu-cu.js` | Đo tiêu cự (Bài 9): vật và màn cùng dịch, đọc thước mm, ba lần đo lấy trung bình. |
+| `js/tn-cam-ung.js` | Nam châm và cuộn dây, sáu tình huống có dòng điện cảm ứng (Bài 14): có chuyển động theo thời gian thật, điện kế để lại vệt vàng. |
 | `js/circuit-lab.js` | Tính toán mạch điện. Không sửa. |
 
 ## Máy nhớ gì khi em làm thí nghiệm

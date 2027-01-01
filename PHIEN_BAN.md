@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.42 — 01/01/2027
+
+Làm lại thêm ba thí nghiệm theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Đo tiêu cự khi ảnh to bằng vật (Bài 9):** kéo vật hoặc màn, bên kia tự dịch theo; chữ F rõ thì đọc thước; ba lần đo, máy tính tiêu cự trung bình.
+- **Nam châm và cuộn dây (Bài 14):** đưa vào, để yên, kéo ra, đưa nhanh, đổi cực; nhìn kim điện kế và các đường sức đi qua cuộn dây.
+- **Khi nào có dòng điện cảm ứng? (Bài 14):** sáu tình huống, từ mạch hở tới nam châm điện.
+- Mỗi thí nghiệm có ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
 ## 2.41 — 01/01/2027
 
 Làm lại ba thí nghiệm ánh sáng theo khung từng bước. Không đổi cơ sở dữ liệu.

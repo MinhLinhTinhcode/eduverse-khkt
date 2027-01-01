@@ -4,6 +4,16 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 01/01/2027 — Bản 2.42: đo tiêu cự (Bài 9), cảm ứng điện từ (Bài 14)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** viết `js/tn-tieu-cu.js`, `js/tn-cam-ung.js`; dựng ba ảnh bằng Blender (`tools/hinh-3d/bia_camung.py`). Câu dự đoán, nhận xét do AI soạn nháp; nhóm chưa chọn câu.
+
+**Kết quả thử:** `npm test` 321/321; tn-cam-ung 210/210, tn-quang 201/201, tn-mach 153/153, tn-den 70/70, khung-tn 147/147, the-thi-nghiem 110/110, bat-dau 110/110, giao-dien 10391/10391, noi-de-dich 191/191, tai-khoan 69/69, giao-bai 132/132 (đồng hồ thử đặt ban ngày).
+
+**Chưa kiểm tra được:** điện thoại thật.
+
 ## 01/01/2027 — Bản 2.41: ba thí nghiệm ánh sáng (Bài 5, 6, 8)
 
 **Học sinh quyết định:** (nhóm tự ghi)

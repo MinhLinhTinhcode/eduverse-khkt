@@ -339,7 +339,7 @@
       /* olens-object đã chuyển sang js/tn-quang.js (khung từng bước) */
       'olens-object-task': { fn: (b) => lensLab(b, { mode: 'object', f: 5, d: 8, h: 2, task: T_EQ }), vi: 'Thực hành ảo: ảnh thật bằng vật', en: 'Virtual practical: a real image the size of the object', intro: 'Kéo vật tới khi ảnh thật cao bằng vật rồi bấm “Kiểm tra”.' },
       'obench-demo': { fn: (b) => bench(b, { mode: 'demo', f: 100 }), vi: 'Băng ghế quang học (Hình 8.9, 8.12)', en: 'The optical bench (Figures 8.9, 8.12)', intro: 'Kéo vật, thấu kính và màn; so sánh thấu kính hội tụ và phân kì.' },
-      'obench-silberman': { fn: (b) => bench(b, { mode: 'silberman', f: 100 }), vi: 'Bàn thí nghiệm ảo: phương pháp đối xứng (Hình 9.1, Bảng 9.1)', en: 'Virtual lab bench: the symmetric method (Figure 9.1, Table 9.1)', intro: 'Dịch vật và màn ra xa đều nhau tới khi ảnh rõ nét, đọc d, d′, h, h′ và điền Bảng 9.1.' },
+      /* obench-silberman đã chuyển sang js/tn-tieu-cu.js (khung từng bước) */
       'obench-bessel': { fn: (b) => bench(b, { mode: 'bessel', f: 100 }), vi: 'Phương pháp Bessel (Hình 9.2)', en: 'The Bessel method (Figure 9.2)', intro: 'Giữ L cố định, kéo thấu kính tới hai vị trí cho ảnh rõ nét và tính f = (L² − l²)/(4L).' }
     });
   }
