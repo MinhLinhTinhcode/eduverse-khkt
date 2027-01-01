@@ -362,11 +362,11 @@
   }
 
   window.LabSims = Object.assign(window.LabSims || {}, {
-    'em-magnet': { fn: magnetLab, vi: 'Nam châm và cuộn dây (Hình 14.1, 14.2)', en: 'Magnet and coil (Figures 14.1, 14.2)', intro: 'Kéo nam châm lại gần, ra xa cuộn dây; đổi cực; xem số đường sức và kim điện kế.' },
+    /* em-magnet đã chuyển sang js/tn-cam-ung.js (khung từng bước) */
     'em-electro': { fn: electroLab, vi: 'Nam châm điện và cuộn dây (Hình 14.3)', en: 'Electromagnet and coil (Figure 14.3)', intro: 'Đóng, mở công tắc hoặc đổi dòng điện: kim chỉ lệch khi dòng đang thay đổi.' },
     'em-rotmagnet': { fn: (b) => rotLab(b, 'magnet'), vi: 'Nam châm quay và hai đèn LED (Hình 14.4, 14.5)', en: 'A rotating magnet and two LEDs (Figures 14.4, 14.5)', intro: 'Quay nam châm: hai đèn LED ngược cực sáng luân phiên.' },
     'em-squeeze': { fn: squeezeLab, vi: 'Thay đổi tiết diện cuộn dây (Hình 14.6)', en: 'Changing the coil’s cross-section (Figure 14.6)', intro: 'Bóp hoặc thả cuộn dây mềm: kim lệch khi tiết diện đang thay đổi.' },
-    'em-conditions': { fn: conditionsLab, vi: 'Điều kiện xuất hiện dòng điện cảm ứng', en: 'When does an induced current appear?', intro: 'Dự đoán rồi kiểm tra từng tình huống.' },
+    /* em-conditions đã chuyển sang js/tn-cam-ung.js (khung từng bước) */
     'em-generator': { fn: (b) => rotLab(b, 'gen'), vi: 'Máy phát điện xoay chiều mô hình (Hình 14.8, 14.9) và đồ thị (Hình 14.7)', en: 'Model AC generator (Figures 14.8, 14.9) and graph (Figure 14.7)', intro: 'Quay khung dây, xem đồ thị i–t vẽ theo thời gian thực.' },
     'em-graph': { fn: graphLab, vi: 'Đọc đồ thị dòng điện xoay chiều (Hình 14.7)', en: 'Reading the alternating-current graph (Figure 14.7)', intro: 'Kéo con trỏ để đọc i, T, f và số lần đổi chiều.' }
   });

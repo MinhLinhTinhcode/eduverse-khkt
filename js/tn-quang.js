@@ -205,7 +205,7 @@
     doThi: (S) => { let j = -1; const r = S.so.indexOf(null); S.so.forEach((v, k) => { if (v !== null && (r < 0 || k < r || j < 0)) j = k; }); return j < 0 ? veTia(10, 0) : veTia(DO[j].f, DO[j].d); }
   };
 
-  window.TnQuang = { khucXa, chamGoc, anh, GOC, TG, GH, DO, KX, TP, TK };
+  window.TnQuang = { tay: { NG, lg, go, keo, khoCanh, veF }, khucXa, chamGoc, anh, GOC, TG, GH, DO, KX, TP, TK };
   const ghi = (kb, vi, en) => ({ khung: true, fn: (b) => K.dung(b, kb), vi: vi, en: en, intro: '' });
   window.LabSims = Object.assign(window.LabSims || {}, { 'olab-halfdisk': ghi(KX, 'Khúc xạ qua khối thuỷ tinh (Bảng 5.1)', 'Refraction through a glass block (Table 5.1)'), 'olab-tir': ghi(TP, 'Phản xạ toàn phần (Hình 6.1, Bảng 6.1)', 'Total internal reflection (Figure 6.1, Table 6.1)'), 'olens-object': ghi(TK, 'Dựng ảnh qua thấu kính (Bảng 8.1, 8.2)', 'Images formed by lenses (Tables 8.1, 8.2)') });
 })();
