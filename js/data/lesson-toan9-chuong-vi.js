@@ -335,7 +335,7 @@
             p(T`Giải quyết bài toán ở tình huống mở đầu.`,
               T`Solve the problem of the opening situation.`)
           ]),
-          { t: 'mohinh', sgk: 'toan9-bai18', trang: 8, href: 'mo-phong/toan-18/#bai-18', vi: 'Mô hình 3D: Tí Hon và chiếc cổng vòm', en: '3D model: The Little Truck and the Archway', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+          { t: 'mohinh', sgk: 'toan9-bai18', trang: 8, href: 'mo-phong/toan-18/#bai-18', vi: 'Mô hình 3D: Xe tải và cổng vòm parabol', en: '3D model: The Truck and the Parabolic Arch', note: 'Bản nháp · chỉ tải khi em bấm mở' },
           head('practice', 'Bài tập', 'Exercises'),
           bt('6.1', T`Cho hàm số $y=0{,}25x^2$. Hoàn thành bảng giá trị sau vào vở:`,
             T`Given $y=0.25x^2$, complete the following table of values:`),

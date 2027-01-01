@@ -603,6 +603,16 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Kết quả thử:** giả lập nghe và đọc trên máy thử, không phải micro thật.
 
+## 31/12/2026: gộp bản 2.35.1 vào kho của nhóm
+
+**Giáo viên hướng dẫn yêu cầu:** gộp nhánh `phien-ban-2.35` vào nhánh `khung-thi-nghiem`, chưa đưa lên nhánh `web`.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** kiểm tra việc chưa lưu, gộp (không có chỗ đụng nhau, `wrangler.toml` giữ nguyên), sửa số phiên bản trong `package-lock.json`, chạy kiểm thử. Phần làm dở của mô hình bài 31–40 cất ở nhánh `luu-mo-phong-31-40`, không nằm trong bản này.
+
+**Kết quả thử (máy thử, không phải người dùng):** `npm test` 250/250; e2e-giao-dien 10391/10391; e2e-noi-de-dich 185/185; e2e-khung-tn 147/147; e2e-bat-dau 136/136; e2e-giao-bai 132/132 (chạy với giờ ban ngày, vì sau 21 giờ app không gửi thông báo); e2e-the-thi-nghiem 96/96; e2e-tai-khoan 69/69; e2e-linh-vat 48/48; e2e-phat-am 15/15. Chưa thử trên điện thoại thật.
+
 ## 31/12/2026: bản 2.36, bớt thao tác
 
 **Giáo viên hướng dẫn yêu cầu:** Nói thử bấm là nói luôn, máy chấm phần trăm và đánh dấu chỗ sai; đổi Học sinh, Giáo viên bằng một chạm; đừng nhiều nút; linh vật trang đầu nhỏ hơn và có hành động dễ thương.
@@ -612,3 +622,23 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** sửa mã, dựng hoạt cảnh bằng Blender, viết kiểm thử.
 
 **Kết quả thử:** giả lập giọng nói trên máy thử, không phải micro thật, không phải người dùng.
+
+## 31/12/2026: gộp bản 2.36 (nhánh `cho-nhom`) vào kho của nhóm
+
+**Giáo viên hướng dẫn yêu cầu:** gộp nhánh `cho-nhom` vào nhánh `khung-thi-nghiem`, chưa đưa lên nhánh `web`.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** gộp; một chỗ đụng nhau ở `NHAT_KY.md`, giữ cả hai phần; `wrangler.toml` giữ nguyên; sửa số phiên bản trong `package-lock.json`; chạy kiểm thử.
+
+**Kết quả thử (máy thử, giả lập giọng nói, không phải người dùng):** `npm test` 251/251; e2e-giao-dien 10391/10391; e2e-noi-de-dich 191/191; e2e-khung-tn 147/147; e2e-giao-bai 132/132 (giờ ban ngày); e2e-bat-dau 106/106; e2e-the-thi-nghiem 96/96; e2e-tai-khoan 69/69; e2e-linh-vat 48/48; e2e-phat-am 15/15. Chưa thử trên điện thoại và micro thật.
+
+## 31/12/2026: bản 2.37, đối chiếu bản rà soát 30 mô phỏng
+
+**Nhóm yêu cầu:** kiểm tra các góp ý trong tệp có đúng không rồi sửa; tự tìm thêm lỗi, chỗ phức tạp; đổi tên dài, khó hình dung.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** đối chiếu từng mục với mã và hình, sửa lỗi ma sát ở Bài 3, sửa câu chữ, đặt lại tên, gập hướng dẫn, viết kiểm thử và bảng `docs/RA_SOAT_30_MO_PHONG.md`.
+
+**Kết quả thử (máy thử, không phải người dùng):** `npm test` 253/253; e2e-giao-dien 10391/10391; e2e-khung-tn 147/147; e2e-bat-dau 106/106; e2e-the-thi-nghiem 102/102; e2e-bai-do 26/26; mô hình Bài 3, 16, 51 đạt hết. Chưa thử trên điện thoại thật; tên mới và kiến thức chờ giáo viên duyệt.

@@ -36,8 +36,11 @@ const yOf=s=>{trk(s,tv);return tv.y},near=(x,y,z)=>{let b=0,d=1e9;tP.forEach((p,
 /* ---------- Vật lí: tốc độ suy ra từ độ cao, v² = 2g(H − h) ---------- */
 const SA=near(-20,19,0),find=(a,b,f)=>{let s=a,m=1e9;for(let x=a;x<=b;x+=.05){const v=f(x);if(v<m){m=v;s=x}}return s},SB2=find(5,TLN/2,s=>{trk(s,tv,wrkT);return tv.x>5&&tv.x<14&&tv.z>-.5?-tv.y:1e8}),SLO=find(5,40,s=>{const y=yOf(s);return tv.x<2?y:1e8}),SMI=find(1,SLO,s=>Math.abs(yOf(s)-(YL+HH/2))),SBK=near(39,1.7,-4.3),SEN_=near(53,1.7,-4.3),KS=[0,SMI,SLO,SB2,SEN_];
 var wrkT;const GR=8.7,hF=s=>cl((yOf(s)-YL)/HH),qB=s=>cl((s-SBK)/(SEN_-SBK));/* phần đã bị phanh lấy đi */
-const TT=[[0,0]];{let t=0;for(let s=0;s<SEN_;s+=.05){const e=Math.max(0,1-hF(s)-qB(s)),v=Math.max(1.1,Math.sqrt(2*GR*HH*e));t+=.05/v;TT.push([s+.05,t])}}
-const tOf=s=>TT[Math.min(TT.length-1,Math.round(s/.05))][1],sOf=t=>{let a=0,b=TT.length-1;while(b-a>1){const m=a+b>>1;TT[m][1]<=t?a=m:b=m}const[s0,t0]=TT[a],[s1,t1]=TT[b];return s0+(s1-s0)*cl((t-t0)/(t1-t0||1))},KT=KS.map(tOf);
+/* phần cơ năng đã thành nhiệt (ms = 1: có ma sát dọc đường ray; đoạn cuối: phanh). Thanh năng lượng, con số tốc độ và nhịp chạy của tàu cùng lấy từ đây. */
+const haoF=(s,ms)=>{const h=hF(s),fr=ms*.3*cl(s/SBK);return cl(fr+(1-fr)*qB(s)*(1-h),0,1-h)};
+const TTS=[0,1].map(ms=>{const T_=[[0,0]];let t=0;for(let s=0;s<SEN_;s+=.05){const e=Math.max(0,1-hF(s)-haoF(s,ms)),v=Math.max(1.1,Math.sqrt(2*GR*HH*e));t+=.05/v;T_.push([s+.05,t])}return T_}),KTS=TTS.map(T_=>KS.map(s=>T_[Math.min(T_.length-1,Math.round(s/.05))][1]));
+var MS=0;let KT=KTS[0];const datMS=v=>{MS=v?1:0;KT=KTS[MS]};
+const sOf=t=>{const TT=TTS[MS];let a=0,b=TT.length-1;while(b-a>1){const m=a+b>>1;TT[m][1]<=t?a=m:b=m}const[s0,t0]=TT[a],[s1,t1]=TT[b];return s0+(s1-s0)*cl((t-t0)/(t1-t0||1))};
 /* p chia đều theo thời gian trong từng mức, nên tàu nhanh chậm đúng như thật */
 const sP=p=>{const k=Math.min(3,Math.floor(p)),u=p-k;return p>=4?SEN_:u<1e-4?KS[k]:sOf(KT[k]+(KT[k+1]-KT[k])*u)};
 /* ---------- Dựng ray: xanh ở trên cao (thế năng), cam ở dưới thấp (động năng) ---------- */
@@ -101,7 +104,7 @@ const pbB=me(sph(.95,44,32),pm(0xff7a14,.2,{clearcoat:1,metalness:.2}),PD),pst=m
 const gh=[-TH0,0,TH0].map(a=>{const q=me(sph(.95,32,22),pm(0xff9a4a,.3,{transparent:true,opacity:.2,depthWrite:false}),PD,...ptP(a).toArray());q.castShadow=false;return q});
 const PLV={h:1,q:0};function pend(t){const T0=26,u=calm?0:t%T0,w=2*PI/4.4,A=TH0*Math.exp(-u*.022),th=calm?-TH0*.6:-A*Math.cos(w*u),E0=1-Math.cos(TH0);PLV.h=cl((1-Math.cos(th))/E0);PLV.q=calm?.05:cl(1-(1-Math.cos(A))/E0);ptP(th,pbB.position);const d=pbB.position.clone().sub(PV),l=d.length();pst.position.copy(PV).addScaledVector(d,.5);pst.quaternion.setFromUnitVectors(UP,d.divideScalar(l));pst.scale.y=l}
 /* ---------- Dựng hình theo tiến trình p và đồng hồ ck ---------- */
-let ck=0,IT=0,MS=0,FP=false;const PB=0,rideOn=()=>FP;const isP=()=>S.begun&&!intro&&C.ov>.5,grp=()=>isP()?1:0;
+let ck=0,IT=0,FP=false;const PB=0,rideOn=()=>FP;const isP=()=>S.begun&&!intro&&C.ov>.5,grp=()=>isP()?1:0;
 const fdM=new T.MeshBasicMaterial({color:0xf6fbff,transparent:true,opacity:0,depthTest:false,depthWrite:false,fog:false,toneMapped:false}),fdQ=new T.Mesh(new T.PlaneGeometry(1,1),fdM);fdQ.renderOrder=999;fdQ.frustumCulled=false;sc.add(cam);cam.add(fdQ);
 const wh={trn:[],trk:[],hil:[],lop:[],lif:[],sta:[],brk:[],pen:[]},tag={};
 /* mức ban đầu: đường gạch ngang ở độ cao của đỉnh đầu tiên */
@@ -111,7 +114,7 @@ const NL={t:1,d:0,n:0,h:20,v:0};
 const loopS=t=>{const T4=KT[4],a=t%(T4+14);if(a<T4)return sOf(a);const u=(a-T4)/14;return mix(SEN_,TLN,u<.12?u*u/.24:u-.06+(u-.12)*.06/.88)};
 function where(){if(!S.begun)return calm?SMI*.8:loopS(ck);if(intro){const t=ck-IT;return intro.n===0?TLN-13+Math.min(12.5,t*2.1):intro.n===1?Math.min(1.2,-.6+t*.35):sOf(Math.min(KT[2]*1.08,KT[1]*.72+t*.42))}return sP(cl(S.p,0,4))}
 function shape(){const t=calm?3.1:ck,f=grp(),s=where();PK.visible=!f;PD.visible=!!f;sky.visible=!f;
- if(f){pend(ck);NL.t=PLV.h*(1);NL.n=PLV.q;NL.d=Math.max(0,1-NL.t-NL.n)}else{const h=hF(s),b=s<=SEN_?qB(s):0,fr=MS*.3*cl(s/SBK),on=s<=SEN_;NL.t=h;NL.n=on?cl(fr+(1-fr)*b*(1-h),0,1-h):0;NL.d=s<.02||!on?0:Math.max(0,1-NL.t-NL.n);if(s>=SEN_-.01){NL.d=0;NL.n=1-NL.t}NL.h=20*h;NL.v=20*Math.sqrt(NL.d);train(s,Math.sqrt(NL.d),s>SBK&&on?sm(0,.6,b):0,t);park(ck);sun.target.position.set(TRP.x+2,4,TRP.z-3);sun.position.set(TRP.x-32,62,TRP.z+45)}
+ if(f){pend(ck);NL.t=PLV.h*(1);NL.n=PLV.q;NL.d=Math.max(0,1-NL.t-NL.n)}else{const h=hF(s),b=s<=SEN_?qB(s):0,on=s<=SEN_;NL.t=h;NL.n=on?haoF(s,MS):0;NL.d=s<.02||!on?0:Math.max(0,1-NL.t-NL.n);if(s>=SEN_-.01){NL.d=0;NL.n=1-NL.t}NL.h=20*h;NL.v=20*Math.sqrt(NL.d);train(s,Math.sqrt(NL.d),s>SBK&&on?sm(0,.6,b):0,t);park(ck);sun.target.position.set(TRP.x+2,4,TRP.z-3);sun.position.set(TRP.x-32,62,TRP.z+45)}
  if(f){sun.target.position.set(0,2,0);sun.position.set(-34,58,48)}
  lvG.visible=S.begun&&!intro&&S.step>0&&!FP;
  const o=S.begun&&!intro&&C.ov>.02&&C.ov<.98?1-Math.abs(C.ov-.5)/.46:0;fdM.opacity=o>0?o*o*(3-2*o):0;fdQ.visible=o>.01;if(fdQ.visible){const d=cam.near*1.5,h=2*d*Math.tan(cam.fov*PI/360)*2;fdQ.position.z=-d;fdQ.scale.set(h*Math.max(1.5,cam.aspect*1.5),h*1.5,1)}
@@ -201,7 +204,7 @@ let bt=0;function big(k){const b=$('big');if(k===null){clearTimeout(bt);b.hidden
 /* "Xem từ đầu": tự chạy hết năm mức, có thuyết minh */
 function stopPlay(){if(!playing)return;playing=false;if(FP){FP=false;VC=null}tween=null;big(null);hush();chrome();if(S.step===3)go(3)}
 $('stop').onclick=stopPlay;
-function startPlay(){name(null);sang(null);MS=0;FP=false;Object.assign(G,HOME);tween=null;S.p=0;VC=null;nhay($('cv'),calm);playing=true;chrome();ding(2);const lv=k=>{if(!playing)return;big(k);let n=0;const nx=()=>{if(++n===2&&playing)k===4?say(['g5'],stopPlay):lv(k+1)};to([{p:k,d:k?DUR[k]*1.15:S.p>.01?1.8:.4}],nx);say(['g'+k],nx)};lv(0)}
+function startPlay(){name(null);sang(null);datMS(0);FP=false;Object.assign(G,HOME);tween=null;S.p=0;VC=null;nhay($('cv'),calm);playing=true;chrome();ding(2);const lv=k=>{if(!playing)return;big(k);let n=0;const nx=()=>{if(++n===2&&playing)k===4?say(['g5'],stopPlay):lv(k+1)};to([{p:k,d:k?DUR[k]*1.15:S.p>.01?1.8:.4}],nx);say(['g'+k],nx)};lv(0)}
 /* thả tàu chạy đúng nhịp thật; fp: ngồi trên tàu */
 function ride(fp){stopPlay();sang(null);big(null);name(null);tween=null;Object.assign(G,HOME);ovb();S.p=0;VC=null;ding(2);if(calm)fp=false;if(fp){hush();FP=playing=true;chrome()}to([{p:0,d:fp?1:.6},...[1,2,3,4].map(k=>({p:k,d:(KT[k]-KT[k-1])*(fp?1.05:1.2),l:1}))],()=>{if(fp)setTimeout(()=>FP&&stopPlay(),1300)})}
 const msb=()=>{const b=$('j3');if(b){b.setAttribute('aria-pressed',!!MS);b.textContent=MS?'Tắt ma sát':'Bật ma sát'}};
@@ -213,11 +216,11 @@ const ovb=()=>{const b=$('jv');if(b){b.setAttribute('aria-pressed',!!G.ov);b.tex
 /* bộ đếm nhiệm vụ dùng chung ở chung/mau.js */
 const gan=r=>!G.ov&&Math.abs(S.p-r)<.1&&!tween&&!playing;const NHV=nhiemVu([[()=>gan(2),'Kéo tàu tới chỗ có động năng lớn nhất.'],[()=>gan(3),'Kéo tàu lên đỉnh đồi thứ hai.'],[()=>!!MS&&S.p>3.9&&!tween,'Bật ma sát, rồi xem tàu chạy hết đường.']],{can:{2:'#j3'},mo:()=>S.step===3&&S.begun&&!intro&&!playing,ban:()=>dangDoc,say,ding});
 
-function go(n){document.querySelector('.hud').prepend($('names'));playing=false;big(null);chay=null;FP=false;if(n!==3)MS=0;S.step=n;name(null);tween=null;hush();Object.assign(G,HOME);chrome();const s=$('scr');
+function go(n){document.querySelector('.hud').prepend($('names'));playing=false;big(null);chay=null;FP=false;if(n!==3)datMS(0);S.step=n;name(null);tween=null;hush();Object.assign(G,HOME);chrome();const s=$('scr');
  if(n===0){to([{p:PB,d:S.p>.01&&S.p!==PB?1.4:.1}]);s.innerHTML=head('How high can the train climb?','Sau khi thả, tàu leo được cao nhất tới đâu?')+'<div class="opts">'+['Cao hơn đồi đầu tiên','Không cao hơn đồi đầu tiên','Cao bao nhiêu cũng được'].map((t,i)=>'<button class="o" data-p="'+i+'" aria-pressed="'+(S.pred===i)+'">'+ico(i)+t+'</button>').join('')+'</div><button class="go" id="nx"'+(S.pred<0?' disabled':'')+'>Xem thử</button>';say(['pred','e_pred']);$('nx').onclick=()=>{S.pos=0;S.sum=false;go(1)}}
  if(n===1)S.sum?summary():obs();
  if(n===2){sen();if(S.order.length<5)say(['exp'])}
- if(n===3){s.innerHTML='<div class="head"><h2 class="k" lang="en">Try it yourself</h2><p class="v">Tự khám phá</p><p class="n">'+NHV.chu()+'</p></div><div class="opts duo"><button id="j1">Thả tàu</button><button id="j2">Ngồi trên tàu</button><button id="j3" data-bat="1" aria-pressed="false">Bật ma sát</button><button id="jv" aria-pressed="false">Con lắc đơn</button></div><button class="go" id="pl">Xem từ đầu</button>';say(NHV.doc());msb();$('j1').onclick=()=>ride(false);$('j2').onclick=()=>ride(true);$('j3').onclick=()=>{MS=MS?0:1;ride(false);msb();if(MS)say(['ms']);else hush()};$('jv').onclick=()=>{ding(2);tween=null;sang(null);big(null);stopPlay();name(null);Object.assign(G,HOME,{ov:G.ov?0:1});dirty=true;ovb();if(G.ov)say(['lk','lk2','lk3','lk4']);else hush()};$('pl').onclick=startPlay;if(nho())document.querySelector('.opts.duo').append($('names'));const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
+ if(n===3){s.innerHTML='<div class="head"><h2 class="k" lang="en">Try it yourself</h2><p class="v">Tự khám phá</p><p class="n">'+NHV.chu()+'</p></div><div class="opts duo"><button id="j1">Thả tàu</button><button id="j2">Ngồi trên tàu</button><button id="j3" data-bat="1" aria-pressed="false">Bật ma sát</button><button id="jv" aria-pressed="false">Con lắc đơn</button></div><button class="go" id="pl">Xem từ đầu</button>';say(NHV.doc());msb();$('j1').onclick=()=>ride(false);$('j2').onclick=()=>ride(true);$('j3').onclick=()=>{datMS(!MS);ride(false);msb();if(MS)say(['ms']);else hush()};$('jv').onclick=()=>{ding(2);tween=null;sang(null);big(null);stopPlay();name(null);Object.assign(G,HOME,{ov:G.ov?0:1});dirty=true;ovb();if(G.ov)say(['lk','lk2','lk3','lk4']);else hush()};$('pl').onclick=startPlay;if(nho())document.querySelector('.opts.duo').append($('names'));const P=Math.round(S.p);if(Math.abs(S.p-P)>.01)to([{p:P,d:.9}])}}
 function obs(){const k=S.pos,q=QS[k];S.ans=[-1,-1];S.q=q.map(x=>x[2]);
  $('scr').innerHTML='<div class="dots" role="img" aria-label="Phần '+(k+1)+' trên 5">'+[0,1,2,3,4].map(i=>'<i class="'+(i<k?'done':i===k?'on':'')+'"></i>').join('')+'</div>'+head(...LV[k])+q.map((x,c)=>'<div class="q" id="q'+c+'"'+(c?' style="visibility:hidden"':'')+'><p class="v">'+x[0]+'</p><div class="two">'+x[1].map((t,v)=>'<button data-c="'+c+'" data-v="'+v+'" disabled>'+t+'</button>').join('')+'</div></div>').join('')+'<div class="fb" id="fb" role="status"></div><button class="go" id="nx" style="visibility:hidden">Tiếp</button>';$('nx').onclick=()=>{if(S.pos<4){S.pos++;obs()}else summary()};
  say(['o'+k]);if(S.p>k+.01||S.p<k-1.01){tween=null;S.p=Math.max(0,k-1);VC=null;nhay($('cv'),calm)}to([{p:k,d:DUR[k]}],()=>{if(S.step===1&&!S.sum)document.querySelectorAll('[data-c]').forEach(b=>b.disabled=false)})}
@@ -247,4 +250,4 @@ function start(d){if(d&&d.begun){Object.assign(S,d);$('start').hidden=true}else 
 /* điện thoại và máy yếu mở sẵn ở mức Nhẹ, chạy mượt */
 if(nho()||(navigator.deviceMemory||8)<=3)soft(false);
 start({});veBai($('bk'),{3:19});
-window.__d={NL,ms:v=>{MS=v},NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};
+window.__d={NL,ms:v=>{datMS(v);dirty=true},nhip:()=>KTS.map(k=>[...k]),toc:(s,m)=>20*Math.sqrt(Math.max(0,1-hF(s)-haoF(s,m))),KS,NHV,sel:()=>sel,nhe,get tween(){return !!tween},get playing(){return playing},S,G,C,wh,frame:(p,t)=>{stopPlay();tween=null;S.p=p;if(t)ck=t;VC=null;dirty=true},vc:()=>VC,time:p=>{S.p=p;const t=performance.now();for(let i=0;i<20;i++){ck+=.02;S.p=p+i*.002;shape()}return (performance.now()-t)/20}};

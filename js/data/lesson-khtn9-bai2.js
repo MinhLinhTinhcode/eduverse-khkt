@@ -75,7 +75,7 @@
         P('Ở Hình 2.1, búa càng nặng và đập càng nhanh thì thanh thép càng bị biến dạng nhiều, chứng tỏ động năng của búa càng lớn. Vậy động năng của vật phụ thuộc vào **khối lượng** và **tốc độ** của nó.',
           'In Figure 2.1, the heavier the hammer and the faster it strikes, the more the steel bar is deformed, which shows the hammer’s kinetic energy is greater. So the kinetic energy of an object depends on its **{mass|phys-mass}** and **{speed|phys-speed}**.'),
         FIG('khtn2a', '2.1', 'Búa đập vào thanh thép làm thanh biến dạng', 'A hammer strikes a steel bar and deforms it', true),
-        { t: 'mohinh', sgk: 'khtn9-bai2', trang: 15, href: 'mo-phong/bai-02/#bai-2', vi: 'Mô hình 3D: Nhát búa trong lò rèn', en: '3D model: A Hammer Blow in the Forge', note: 'Bản nháp · chỉ tải khi em bấm mở' }
+        { t: 'mohinh', sgk: 'khtn9-bai2', trang: 15, href: 'mo-phong/bai-02/#bai-2', vi: 'Mô hình 3D: Búa rơi và động năng', en: '3D model: The Falling Hammer', note: 'Bản nháp · chỉ tải khi em bấm mở' }
       ] },
       { number: 16, blocks: [
         { t: 'ask', style: 'num', lead: { vi: 'Câu hỏi', en: 'Question' }, items: [

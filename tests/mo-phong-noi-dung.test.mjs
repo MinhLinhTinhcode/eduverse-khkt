@@ -29,8 +29,10 @@ test('Bài 3: bảo toàn năng lượng ở mọi điểm; tốc độ đúng v
   const s = doc('bai-3/src/main.js'), v = (h) => 20 * Math.sqrt(1 - h / 20);   // cùng công thức NL.v=20*sqrt(NL.d), H = 20 m, g = 10 m/s²
   assert.ok(s.includes('NL.h=20*h;NL.v=20*Math.sqrt(NL.d)')); for (const h of [0, 5, 10, 15, 20]) gan(v(h) ** 2, 2 * 10 * (20 - h), 1e-9, 'độ cao ' + h);
   assert.equal(v(0), 20); assert.equal(Math.round(v(10)), 14);
-  const f = new Function('h', 'fr', 'b', 'on', 's', 'cl', 'const NL={};' + s.match(/NL\.t=h;NL\.n=on\?[^;]*;NL\.d=[^;]*;/)[0] + 'return NL'), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  for (const h of [0, .25, .5, .8, 1]) for (const fr of [0, .1, .2]) for (const b of [0, .5, 1]) { const N = f(h, fr, b, true, 5, cl); gan(N.t + N.d + N.n, 1, 1e-9, 'tổng năng lượng'); assert.ok(N.d >= 0 && N.n >= 0); if (!fr && !b) gan(N.t + N.d, 1, 1e-9, 'cơ năng khi bỏ qua ma sát'); }
+  /* thanh năng lượng, con số tốc độ và nhịp chạy cùng lấy phần hao phí từ haoF */
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), f = new Function('h', 'q', 's', 'MS', 'cl', 'const hF=()=>h,qB=()=>q,SBK=1,SEN_=2,NL={},on=true;' + s.match(/const haoF=.*?\)\};/)[0] + s.match(/NL\.t=h;NL\.n=on\?[^;]*;NL\.d=[^;]*;/)[0] + 'return NL');
+  for (const h of [0, .25, .5, .8, 1]) for (const ms of [0, 1]) for (const [x, q] of [[.3, 0], [.6, 0], [1, 0], [1.5, .5], [2, 1]]) { const N = f(h, q, x, ms, cl), K = f(h, q, x, 0, cl); gan(N.t + N.d + N.n, 1, 1e-9, 'tổng năng lượng'); assert.ok(N.d >= 0 && N.n >= 0); assert.ok(N.d <= K.d + 1e-12, 'có ma sát thì không nhanh hơn'); if (!ms && !q) gan(N.t + N.d, 1, 1e-9, 'cơ năng khi bỏ qua ma sát'); }
+  assert.match(s, /TTS=\[0,1\]\.map\(ms=>.*haoF\(s,ms\)/); assert.ok(!/[^t]MS=MS\?/.test(s), 'đổi ma sát phải qua datMS để nhịp chạy đổi theo');
 });
 test('Bài 6: khúc xạ đúng định luật, tới hạn thì góc khúc xạ 90°, từ đó không còn tia khúc xạ', () => {
   const s = doc('bai-6/src/main.js'), F = new Function('const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;' + s.match(/const N1=[^,]*,N2=[^,]*,DG=[^,]*,ITH=[^,]*/)[0].replace('PI', 'Math.PI') + ';' + s.match(/const inc=.*?;return s>=\.99999\?null:Math\.asin\(s\)\};/)[0] + 'return {N1,N2,DG,ITH,inc,rfa}')();

@@ -492,7 +492,7 @@
         H3('1. Khái niệm', '1. The concept'),
         ACT('', 'Hoạt động: quan sát Hình 46.1 và hoàn thành Bảng 46.1', 'Activity: study Figure 46.1 and complete Table 46.1', 'Chữ cái trên NST minh hoạ các đoạn DNA; dấu chấm tròn là tâm động. So sánh từng NST đột biến với NST trước đột biến và nêu sự thay đổi.', 'Letters on a chromosome stand for DNA segments; the round dot is the centromere. Compare each mutant chromosome with the one before mutation and describe the change.'),
         FIGB('ch46a', '46.1', 'Một số dạng đột biến cấu trúc NST (tự vẽ lại; chữ cái là các đoạn DNA)', 'Some structural mutations (redrawn; letters are DNA segments)'),
-        { t: 'mohinh', sgk: 'khtn9-bai46', trang: 198, href: 'mo-phong/bai-46/', vi: 'Mô hình 3D: Khi nhiễm sắc thể bị đứt', en: '3D model: When a Chromosome Breaks', note: 'Bản nháp · chỉ tải khi em bấm mở' }
+        { t: 'mohinh', sgk: 'khtn9-bai46', trang: 198, href: 'mo-phong/bai-46/', vi: 'Mô hình 3D: Nhiễm sắc thể bị đứt', en: '3D model: When a Chromosome Breaks', note: 'Bản nháp · chỉ tải khi em bấm mở' }
       ] },
       { number: 198, blocks: [
         TBL([['NST đột biến', 'Sự thay đổi so với NST trước đột biến', 'Tên dạng đột biến'], ['(1) ABDE·FGH', '?', '?'], ['(2) ABCBCDE·FGH', '?', '?'], ['(3) AEDCB·FGH', '?', '?'], ['(4)(5) MNOCDE·FGH và ABPQ·R', '?', '?']]),

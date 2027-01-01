@@ -138,6 +138,11 @@ dialog{border-radius:28px}
 .opts.duo .stp button{border-radius:50%;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;--a:#9fd8ff;--b:#4aa8f5;--d:#1c68b0;font-size:24px;line-height:1}
 .opts.duo .stp button:last-child{--a:#ffb98a;--b:#ff8440;--d:#b84c0e}
 .opts.duo .stp button::before{display:none}
+/* ô thông tin: phần nguồn, giấy phép gập lại, chỉ mở khi cần */
+dialog .ng{margin:10px 0;border-top:1px solid #d5e2f2}
+dialog .ng summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#1450a8}
+dialog .ng summary::before{content:"▸";margin-right:8px}
+dialog .ng[open] summary::before{content:"▾"}
 
 /* bài này chưa có hình riêng cho từng nút: chữ nằm giữa */
 .opts.duo button::before { display: none; } .opts.duo button { justify-content: center; text-align: center; }

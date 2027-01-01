@@ -46,7 +46,7 @@
         {"t": "ask", "style": "num", "lead": {"vi": "Câu hỏi", "en": "Questions"}, "items": [{"vi": "Chất nào dưới đây có tính chất hoá học đặc trưng giống acetic acid? A. CH₃OH; B. CH₃CHO; C. HCOOH; D. CH₃COOC₂H₅.", "en": "Which substance below has the same characteristic chemistry as acetic acid? A. CH₃OH; B. CH₃CHO; C. HCOOH; D. CH₃COOC₂H₅."}]},
         {"t": "tip", "items": [{"vi": "Gợi ý đáp án (máy nhận diện nhóm chức): C, vì HCOOH có nhóm –COOH.", "en": "Answer hint (the engine detects functional groups): C, because HCOOH has a –COOH group."}]},
         {"t": "activity", "no": 1, "title": {"vi": "Mô hình acetic acid", "en": "Acetic acid model"}, "vi": "Xoay mô hình, tô nhóm –COOH; tự lắp C₂H₄O₂; kéo A–D vào ô có hoặc không có nhóm –COOH.", "en": "Turn the model and highlight –COOH; build C₂H₄O₂ yourself; drag A–D into has or has not –COOH."},
-        { t: 'mohinh', sgk: 'khtn9-bai27', href: 'mo-phong/bai-24-26-27/#bai-27', vi: 'Mô hình 3D: Nải chuối và lọ giấm', en: '3D model: Two Carbons, Three Substances', note: 'Bản nháp · chỉ tải khi em bấm mở' }
+        { t: 'mohinh', sgk: 'khtn9-bai27', href: 'mo-phong/bai-24-26-27/#bai-27', vi: 'Mô hình 3D: Vì sao giấm chua?', en: '3D model: Why Is Vinegar Sour?', note: 'Bản nháp · chỉ tải khi em bấm mở' }
       ] },
       { number: 124, blocks: [
         {"t": "h2", "n": "II", "vi": "Tính chất vật lí", "en": "Physical properties"},
