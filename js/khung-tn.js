@@ -9,7 +9,7 @@
      may() → trạng thái riêng của dụng cụ (tạo mới mỗi lần Làm lại),
      viec(may, lần) → { san, q: [vi, en], viec: tên vật cần chạm, phong: hình phóng to, goiY },   san = dụng cụ đã ở đúng mức, mở ô nhập
      cham(số em nhập, may, lần, số lần sai) → '' nếu đúng, hoặc câu gợi ý cách đọc,
-     Lần đo chỉ cần một chạm (không nhập số): viec trả thêm chon, dung, sai; nut và lam() là nút làm thay thao tác trên hình; khai giaTri(may) → số đo máy tự ghi; meo: dòng nhắc dưới bảng. Xem js/tn-den.js.
+     Lần đo chỉ cần một chạm (không nhập số): viec trả thêm chon, dung, sai; nut và lam() là nút làm thay thao tác trên hình; khai giaTri(may) → số đo máy tự ghi; gon: bảng nhiều hàng, hàng thấp hơn; meo: dòng nhắc dưới bảng. Xem js/tn-den.js.
      nhanXet: [{ q, chon, dung, goiY }], ketLuan(các số đã đo, dự đoán đúng?) → { q: [vi, en], goiY },
      bang(S) → [{ ten, o: [chữ…], i: [ô này thuộc lần đo nào, bỏ trống nếu mỗi cột một lần], doLai }], doThi(S) → SVG, canh(vùng, máy) → { ve(), capNhat(vật cần chạm), huy() }, them: [{ href, chu }], ghiChu }
    Không chấm điểm, không trừ điểm, không lưu, không gửi dữ liệu.
@@ -44,7 +44,7 @@
     const id = 'kt' + (++uid), N = root.NgonNgu || { en: () => false, dat() {} }; let S = moi(kb.muc.length), may = kb.may(), song = true;
     vung.innerHTML = '<div class="kt" id="' + id + '"><div class="kt-dau"><h2>' + esc(kb.ten[0]) + '<small class="kt-en" lang="en">' + esc(kb.ten[1]) + '</small></h2><span class="kt-nhap">Bản nháp – chờ giáo viên duyệt</span><button type="button" class="kt-nut" data-kt-en aria-label="Hiện tiếng Anh">EN</button><button type="button" class="kt-nut" data-kt-lai>Làm lại</button></div>' +
       '<section class="kt-hoi"><div class="kt-chu" aria-live="polite"><ol class="kt-chang"></ol><p class="kt-q"></p><p class="kt-qe kt-en" lang="en"></p><p class="kt-goi"></p></div><div class="kt-viec"></div></section>' +
-      '<div class="kt-than"><div class="kt-canh"></div><div class="kt-ben"><div><table class="kt-bang"></table><p class="kt-meo"></p></div><svg class="kt-dt" viewBox="0 0 330 230" role="img" aria-label="' + esc(kb.tenDoThi) + '"></svg></div><p class="kt-ghi">' + esc(kb.ghiChu) + '</p></div></div>';
+      '<div class="kt-than"><div class="kt-canh"></div><div class="kt-ben"><div><table class="kt-bang' + (kb.gon ? ' gon' : '') + '"></table><p class="kt-meo"></p></div><svg class="kt-dt" viewBox="0 0 330 230" role="img" aria-label="' + esc(kb.tenDoThi) + '"></svg></div><p class="kt-ghi">' + esc(kb.ghiChu) + '</p></div></div>';
     const goc = vung.firstChild, $ = (s) => goc.querySelector(s), $$ = (s) => Array.from(goc.querySelectorAll(s));
     /* canh báo về khung mỗi khi dụng cụ đổi: xong = đã thả tay */
     const C = kb.canh($('.kt-canh'), { may: () => may, lan: () => (S.buoc === 'do' ? lan(S) : -1), en: () => N.en(), id: id, doi: () => { S.loi = ''; S.sai = 0; ve(); } });

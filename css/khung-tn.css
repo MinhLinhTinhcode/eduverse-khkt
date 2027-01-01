@@ -37,3 +37,7 @@
 .kt-dt .cot2 { fill: #e08a1e; } .kt-dt .cot3 { fill: #2f9e6e; }
 .kt-doi { display: flex; justify-content: center; gap: 10px; } .kt-doi span { position: relative; flex: 0 1 190px; } .kt-doi .kt-phong { width: 100%; margin: 0; } .kt-doi b { position: absolute; bottom: 3px; left: 10px; color: #0f5fa8; font-size: 1.1rem; }
 @container kt (max-width: 600px) { .kt-doi { flex: 1 1 100%; } .kt-doi span { flex: 1 1 0; max-width: 170px; } }
+/* ba thí nghiệm ánh sáng (js/tn-quang.js) */
+.kt-canh .tq-nhan text { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; fill: #0f2d4a; pointer-events: none; } .kt-canh .tq-so { fill: #1b2733; } .tq-tia, .tq-loi { pointer-events: none; }
+.kt-dt path.cot, .kt-dt circle.cot { fill: var(--sea); } .kt-dt .tq-t1a { fill: none; stroke: #e08a1e; stroke-width: 2.5; } .kt-dt .tq-t2a { fill: none; stroke: #2f9e6e; stroke-width: 2.5; } .kt-dt .tq-vat { fill: none; stroke: #d4202c; stroke-width: 4; } .kt-dt .tq-anh { fill: none; stroke: var(--sea); stroke-width: 4; } .kt-dt .dac { stroke-width: 1; } .kt-dt .tq-vat.dac { fill: #d4202c; } .kt-dt .tq-anh.dac { fill: var(--sea); }
+.kt-viec .tq-man { width: 130px; background: #dfeaf1; } .kt .kt-bang.gon tr:not(:has(button)) :is(th, td) { height: 36px; line-height: 1.15; } @container kt (max-width: 600px) { .kt-viec .tq-man { width: 150px; margin-inline: calc(50% - 75px); } }

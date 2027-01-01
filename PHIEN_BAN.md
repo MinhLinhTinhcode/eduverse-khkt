@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.41 — 01/01/2027
+
+Làm lại ba thí nghiệm ánh sáng theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Khúc xạ qua khối thuỷ tinh (Bài 5):** kéo đèn hoặc bấm nút tới từng góc, tự đọc góc khúc xạ trên vòng chia độ; máy tính tỉ số và vẽ đồ thị.
+- **Phản xạ toàn phần (Bài 6):** tăng góc tới, tìm góc mà tia khúc xạ vừa biến mất.
+- **Dựng ảnh qua thấu kính (Bài 8):** dời vật, dời màn tìm ảnh rõ, so với vật bằng một chạm; có cả thấu kính phân kì.
+- Mỗi thí nghiệm có ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
 ## 2.40.1 — 01/01/2027
 
 - Mục Điện: mỗi thí nghiệm một ảnh đại diện riêng, thêm 9 ảnh mới, không còn thẻ nào trùng ảnh.
