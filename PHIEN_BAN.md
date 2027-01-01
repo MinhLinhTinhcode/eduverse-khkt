@@ -2,6 +2,14 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.40 — 01/01/2027 (nhánh `tn-bai-12`, CHỜ DUYỆT)
+
+Đợt 1: làm lại hai thí nghiệm Bài 12 theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Đoạn mạch nối tiếp (Hình 12.2):** mạch nối sẵn. Em đóng mạch, so hai kim A₁, A₂, rồi thay cặp điện trở. Ba lần đo, máy ghi Bảng 12.1.
+- **Đoạn mạch song song (Hình 12.4):** em đọc lần lượt A₁, A₂, A₃. Biểu đồ đặt cột A₁ cạnh cột A₂ chồng A₃.
+- Không còn phải nối dây trước khi đo. Muốn tự nối dây thì vào "Tự lắp mạch điện".
+
 ## 2.39.1 — 01/01/2027
 
 - Trang đầu của giáo viên bỏ nút "Tiếng Anh trên lớp", vì đã có ở mục Luyện nói. Chỉ còn một nút chính.

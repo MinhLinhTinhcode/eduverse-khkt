@@ -33,3 +33,7 @@
 /* thí nghiệm bóng đèn (js/tn-den.js) */
 .kt-r { cursor: pointer; transition: transform .35s ease-out; } .kt-r:focus { outline: none; } .td-quang, .td-toc { transition: opacity .3s, stroke .3s; } .kt-dt .cot { fill: var(--sea); }
 @container kt (max-width: 600px) { .kt-viec.ngan { gap: 8px; } .kt-viec.ngan > button { flex: 1 1 0; padding: 6px 4px; text-align: center; } }
+/* đoạn mạch nối tiếp, song song (js/tn-mach.js): hai mặt ampe kế phóng to cạnh nhau, cột A₂, A₃ */
+.kt-doi { display: flex; gap: 10px; } .kt-doi figure { position: relative; margin: 0; } .kt-doi figcaption { position: absolute; z-index: 1; left: 10px; bottom: 6px; color: #0f2d4a; font-size: 1.15rem; font-weight: 800; } .kt-doi .kt-phong { width: 200px; }
+.kt-dt .cot2 { fill: #e08a1e; } .kt-dt .cot3 { fill: #2f9e6e; } .kt-dt text.trang { fill: #10202e; } .kt-dt .cot + text.trang { fill: #fff; } html[data-theme="dark"] .gd-page--kt .kt-dt .cot + text.trang { fill: #10202e; }
+@container kt (max-width: 600px) { .kt-viec > .kt-doi { flex: 1 1 100%; justify-content: center; } .kt-doi figure { flex: 0 1 190px; } .kt-doi .kt-phong { width: 100%; margin: 0; } }
