@@ -4,6 +4,12 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 01/01/2027 — Bản 2.40.1: ảnh đại diện riêng cho 9 thí nghiệm điện
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo góp ý của giáo viên hướng dẫn):** dựng 9 ảnh bằng Blender (`tools/hinh-3d/bia_dien.py`).
+
 ## 01/01/2027 — Bản 2.40: mạch nối tiếp và song song (Bài 12)
 
 **Học sinh quyết định:** (nhóm tự ghi)

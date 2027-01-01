@@ -162,3 +162,8 @@ test('trang Thí nghiệm: "Nên thử trước" có 6 thẻ, đủ Vật lí, H
   const s = fs.readFileSync(new URL('../js/giao-dien.js', import.meta.url), 'utf8'), L = [...s.match(/const NEN_THU = \[(.*?)\];/)[1].matchAll(/\['([^']+)', '([^']+)'\]/g)];
   assert.equal(L.length, 6); assert.deepEqual([...new Set(L.map((x) => x[1]))].sort(), ['Hoá học', 'Sinh học', 'Toán', 'Vật lí'].sort());
 });
+test('mục Điện: mỗi thí nghiệm một ảnh đại diện riêng, tệp ảnh có thật', () => {
+  const s = fs.readFileSync(new URL('../js/giao-dien.js', import.meta.url), 'utf8'), B = new Function('return ' + s.match(/const BIA_RIENG = (\{.*?\});/)[1])(), V = Object.values(B);
+  assert.equal(new Set(V).size, V.length); for (const v of V) assert.ok(fs.statSync(new URL('../img/bia/' + v + '.webp', import.meta.url)).size < 60000, v);
+  for (const id of ['circ-tu-lap', 'circ-ohmlaw', 'circ-wire', 'circ-bands', 'circ-compare', 'circ-series', 'circ-parallel', 'circ-design', 'pow-wui', 'pow-rated', 'pow-bill', 'circ-h111']) assert.ok(B[id], id);
+});

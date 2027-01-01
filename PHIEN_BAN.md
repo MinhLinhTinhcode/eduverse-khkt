@@ -2,6 +2,10 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.40.1 — 01/01/2027
+
+- Mục Điện: mỗi thí nghiệm một ảnh đại diện riêng, thêm 9 ảnh mới, không còn thẻ nào trùng ảnh.
+
 ## 2.40 — 01/01/2027
 
 Làm lại hai thí nghiệm Bài 12 theo khung từng bước. Không đổi cơ sở dữ liệu.
