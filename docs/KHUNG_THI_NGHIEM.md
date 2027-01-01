@@ -9,6 +9,7 @@ Dành cho nhóm, để làm Prompt 2. Bản nháp, chờ giáo viên duyệt.
 | `js/khung-tn.js` | Khung chung: bốn chặng, câu hỏi, ô nhập, bảng, đồ thị. Không biết gì về điện hay ánh sáng. |
 | `js/tn-ohm.js` | Một thí nghiệm cụ thể: vẽ dụng cụ, câu hỏi, cách chấm số đọc. |
 | `js/tn-den.js` | Thí nghiệm bóng đèn Hình 11.1: lần đo chỉ cần một chạm, không nhập số. |
+| `js/tn-mach.js` | Mạch nối tiếp, song song Bài 12: nhiều ampe kế, vừa nhập số vừa so bằng một chạm. |
 | `js/circuit-lab.js` | Tính toán mạch điện. Không sửa. |
 
 ## Máy nhớ gì khi em làm thí nghiệm
