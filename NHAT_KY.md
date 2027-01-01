@@ -4,6 +4,14 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 01/01/2027 — Bản 2.39.1: bớt một nút ở trang đầu
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo góp ý của giáo viên hướng dẫn):** bỏ nút "Tiếng Anh trên lớp" ở trang đầu giáo viên; Luyện nói mở đúng phần theo vai.
+
+**Kết quả thử:** `npm test` 298/298; bat-dau 110/110, noi-de-dich 191/191, tai-khoan 69/69.
+
 ## 01/01/2027 — Bản 2.39: đủ 51 mô hình 3D trong app
 
 **Học sinh quyết định:** (nhóm tự ghi)
