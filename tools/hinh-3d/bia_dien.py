@@ -91,8 +91,9 @@ def congto(px,spp):
     chu('kWh',(0,-.15,1.38),.24,'#ffe27a');cyl((0,-.14,1.14),.62,.035,M('dia','#dfe5ea',rough=.15,metal=1),bev=.005);box((.1,-.66,1.14),(.16,.14,.045),M('vachd','#d4202c',rough=.3))
     for i,c in enumerate((DO(),XANH(),DO(),XANH())): x=-.9+.6*i;cyl((x,-.02,.30),.10,.14,DONG(),(90,0,0),bev=.02);day([(x,-.12,.28),(x*1.05,-.28,.1),(x*1.5,-.9,.05),(x*2.6,-2.2,.05)],.055,c)
 TEN=dict(tulap=tulap,dothi=dothi,daydan=daydan,vongmau=vongmau,sosanh=sosanh,dayden=dayden,diennang=diennang,dinhmuc=dinhmuc,congto=congto)
-if __name__=='__main__':
+def chay():
     from PIL import Image
     os.makedirs('bia',exist_ok=True)
     for k in sys.argv[3:]:
         t=time.time();reset();dau();TEN[k](int(sys.argv[1]),int(sys.argv[2]));chup(f'bia/{k}.png');Image.open(f'bia/{k}.png').convert('RGB').resize((640,400),Image.LANCZOS).save(f'bia/{k}.webp','WEBP',quality=84,method=6);print('XONG',k,round(time.time()-t),flush=True)
+if __name__=='__main__': chay()

@@ -125,8 +125,8 @@
       ] },
       { number: 45, blocks: [
         { t: 'activity', no: 2, title: { vi: 'Thực hành ảo: dựng ảnh và điền Bảng 8.1, 8.2', en: 'Virtual practical: construct images and fill Tables 8.1, 8.2' },
-          vi: 'Dùng mô phỏng bên dưới: đặt vật ở $d > f$ rồi $d < f$ với thấu kính hội tụ; bấm “Ghi kết quả” để điền Bảng 8.1. Đổi sang thấu kính phân kì và làm tương tự cho Bảng 8.2. Gợi ý: kéo vật tới các vị trí $d = 2f$ và $d = f$ (có điểm hít).',
-          en: 'Use the simulation below: put the object at $d > f$ then $d < f$ for the converging lens and press “Record” to fill Table 8.1. Switch to the diverging lens and do the same for Table 8.2. Hint: drag the object to $d = 2f$ and $d = f$ (snap points).' },
+          vi: 'Dùng mô phỏng bên dưới: đặt vật ở $d > f$ rồi $d < f$ với thấu kính hội tụ, dịch màn tìm ảnh rõ, so ảnh với vật (Bảng 8.1). Lần cuối thay bằng thấu kính phân kì (Bảng 8.2).',
+          en: 'Use the simulation below: put the object at $d > f$ then $d < f$ for the converging lens, move the screen to find a sharp image and compare it with the object (Table 8.1). In the last step change to the diverging lens (Table 8.2).' },
         { t: 'ask', style: 'num', lead: { vi: 'Thí nghiệm 1 (trên giá quang học)', en: 'Experiment 1 (optical bench)' }, items: [
           B('Dùng thấu kính hội tụ, đặt vật ở $d > f$ và dịch màn: ảnh hứng được trên màn là ảnh thật hay ảo? Ảnh cùng chiều hay ngược chiều với vật?', 'With the converging lens put the object at $d > f$ and move the screen: is the image caught on the screen real or virtual? Upright or inverted?'),
           B('Đặt vật ở $d < f$: quan sát ảnh bằng cách nào? Ảnh có hứng được trên màn không?', 'Put the object at $d < f$: how do you see the image? Can it be caught on the screen?')
