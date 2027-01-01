@@ -1,4 +1,4 @@
-/* KIỂU NÚT CHUNG CHO CẢ 30 MÔ HÌNH, lấy theo Bài 5. build.mjs chèn tệp này vào chỗ ghi @nut-chung trong style.css của từng bài.
+/* KIỂU NÚT CHUNG CHO MỌI MÔ HÌNH, lấy theo Bài 5. build.mjs chèn tệp này vào chỗ ghi @nut-chung trong style.css của từng bài.
    Hình trên nút (--i) là riêng của từng bài, khai báo trong style.css sau dòng @nut-chung. */
 /* ===== Giao diện vui tươi: nút nổi 3D, mỗi việc một màu ===== */
 :root{--n1:#fff;--n2:#e3edfb;--nd:#b4c8e6;--nt:#14224a}

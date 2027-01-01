@@ -4,6 +4,18 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 01/01/2027 — Bản 2.39: đủ 51 mô hình 3D trong app
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo yêu cầu của giáo viên hướng dẫn: kho 3D chưa hiện đủ)**
+- Tách 21 tệp mẫu số 31 đến 51 thành trang trong app; gắn thẻ vào bài; ảnh đại diện; hình 2D dự phòng; mục "Tất cả 3D".
+- Ảnh đại diện riêng cho thí nghiệm Hình 11.1 (bản 2.38.1).
+
+**Kết quả thử:** `npm test` 298/298; `e2e-mo-phong-mau.mjs` ở 1280 × 760: 21 mô hình, mỗi mô hình 198 đến 203 bước đạt, có làm đủ ba nhiệm vụ bằng chuột; mở cả 21 ở 360 px và 1280 px không lỗi; giao-dien 10391/10391, the-thi-nghiem 110/110, bat-dau 106/106, linh-vat 48/48, tn-den 70/70, khung-tn 147/147.
+
+**Chưa kiểm tra được:** điện thoại thật; tốc độ trên máy yếu; nội dung chờ giáo viên bộ môn duyệt.
+
 ## 01/01/2027 — Bản 2.38: làm lại thí nghiệm Hình 11.1
 
 **Học sinh quyết định:** (nhóm tự ghi)

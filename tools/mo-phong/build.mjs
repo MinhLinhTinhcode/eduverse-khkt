@@ -22,7 +22,7 @@ for (const k of Object.keys(loiChung)) if (fs.existsSync(path.join(D, 'chung/am'
 // phông chữ riêng một tệp và kiểu dáng cho các trang dựng theo tệp mẫu của giáo viên
 const phong = '/* Phông chữ dùng chung với app */\n' + css.split('\n').filter((l) => l.startsWith('@font-face')).join('\n') + '\n', mau = fs.readFileSync(path.join(D, 'chung/mau.css'), 'utf8');
 fs.writeFileSync(path.join(C, 'phong.css'), phong); fs.writeFileSync(path.join(C, 'mau.css'), mau);
-const nut = fs.readFileSync(path.join(D, 'chung/nut.css'), 'utf8');   // kiểu nút chung của 30 mô hình
+const nut = fs.readFileSync(path.join(D, 'chung/nut.css'), 'utf8');   // kiểu nút chung của mọi mô hình
 const VC = hash(vendor, css, mau);
 console.log(`mo-phong/chung: three ${kb(path.join(C, 'three.min.js'))}, ${Object.keys(loiChung).length} lời khen`);
 

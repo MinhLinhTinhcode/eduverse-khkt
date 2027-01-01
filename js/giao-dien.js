@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.38.1 (01/01/2027)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.39 (01/01/2027)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -242,10 +242,12 @@
     if (e.target.id !== 'tim-tn') return; tuTim = e.target.value; const c = !!kd(tuTim), kq = document.getElementById('tn-kq'), sn = document.getElementById('tn-san');
     kq.innerHTML = c ? ketQua(tuTim) : ''; kq.hidden = !c; sn.hidden = c;
   });
+  /* Mọi mô hình 3D trên một trang, KHTN trước, Toán sau, theo số bài */
+  const TAT_CA_3D = ['3d', 'Tất cả 3D', 'All 3D models'], so3d = (m) => (/^KHTN/.test(m.bai) ? 0 : 1000) + Number((m.bai.replace(/^.* - /, '').match(/\d+/) || [999])[0]);
   function labPage(arg) {
-    const t = /^c-/.test(arg || '') ? TOPICS.find((x) => 'c-' + x[0] === arg) : null; if (t) tuTim = ''; const c = !!kd(tuTim);
-    const chips = '<nav class="gd-chips" aria-label="Chủ đề thí nghiệm"><a href="#/thi-nghiem"' + (t ? '' : ' aria-current="page"') + '>Nên thử trước</a>' + TOPICS.map((x) => '<a href="#/thi-nghiem/c-' + x[0] + '"' + (t === x ? ' aria-current="page"' : '') + '>' + x[1] + '</a>').join('') + '</nav>';
-    const san = t ? labGrid(labs().filter((x) => x.topic === t[0] && x.real), MO_HINH.filter((m) => m.topic === t[0])) :
+    const t = arg === 'c-3d' ? TAT_CA_3D : /^c-/.test(arg || '') ? TOPICS.find((x) => 'c-' + x[0] === arg) : null; if (t) tuTim = ''; const c = !!kd(tuTim);
+    const chips = '<nav class="gd-chips" aria-label="Chủ đề thí nghiệm"><a href="#/thi-nghiem"' + (t ? '' : ' aria-current="page"') + '>Nên thử trước</a>' + [TAT_CA_3D].concat(TOPICS).map((x) => '<a href="#/thi-nghiem/c-' + x[0] + '"' + (t === x ? ' aria-current="page"' : '') + '>' + x[1] + '</a>').join('') + '</nav>';
+    const san = t === TAT_CA_3D ? '<p class="gd-tim__n">' + MO_HINH.length + ' mô hình, xếp theo số bài</p><ul class="gd-labs">' + mhGrid(MO_HINH.slice().sort((a, b) => so3d(a) - so3d(b))) + '</ul>' : t ? labGrid(labs().filter((x) => x.topic === t[0] && x.real), MO_HINH.filter((m) => m.topic === t[0])) :
       '<ul class="gd-labs">' + NEN_THU.map((n) => { const x = MO_HINH.find((m) => m.href === n[1]) || labById(n[1]); return x ? the(x).replace('<small>', '<small><b class="gd-mon">' + n[0] + '</b>') : ''; }).join('') + '</ul>';
     return '<main id="main" class="gd-page"><header class="gd-ph"><h1>Thí nghiệm</h1>' + en(t ? t[2] : 'Virtual lab') + '</header>' +
       '<label class="gd-tim"><span class="sr-only">Tìm thí nghiệm theo tên hoặc số bài</span><input id="tim-tn" type="search" autocomplete="off" enterkeyhint="search" placeholder="Tìm tên hoặc số bài, ví dụ: bài 5" value="' + esc(tuTim) + '"></label>' +
