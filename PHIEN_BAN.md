@@ -2,6 +2,14 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.46 — 02/01/2027 (nhánh `tn-dot-1`, CHƯA XONG, KHÔNG GỘP)
+
+Đợt 1: ba thí nghiệm Bài 14 chuyển sang khung từng bước. Không đổi cơ sở dữ liệu.
+
+- Nam châm điện và cuộn dây (`em-electro`), nam châm quay và hai đèn LED (`em-rotmagnet`), bóp cuộn dây (`em-squeeze`): `js/tn-cam-ung-2.js`, ba ảnh đại diện riêng.
+- Sửa lỗi khoa học của bản cũ: nam châm đã dừng mà đèn LED vẫn sáng. Nay không quay thì không đèn nào sáng.
+- **Còn thiếu:** câu dự đoán, nhận xét, kết luận của Minh và Hưng. Chỗ này đang ghi "[Nhóm tự viết: …]".
+
 ## 2.45 — 02/01/2027
 
 - Nhãn "Bản nháp – chờ giáo viên duyệt" ở các thí nghiệm, 51 mô hình 3D, thẻ mô hình trong bài và phần kèm sách đổi thành **Demo**, theo yêu cầu của giáo viên hướng dẫn.

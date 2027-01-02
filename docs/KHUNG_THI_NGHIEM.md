@@ -13,6 +13,7 @@ Dành cho nhóm, để làm Prompt 2. Bản nháp, chờ giáo viên duyệt.
 | `js/tn-quang.js` | Khúc xạ (Bài 5), phản xạ toàn phần (Bài 6), dựng ảnh qua thấu kính (Bài 8): kéo đèn, vật, màn hoặc bấm nút. |
 | `js/tn-tieu-cu.js` | Đo tiêu cự (Bài 9): vật và màn cùng dịch, đọc thước mm, ba lần đo lấy trung bình. |
 | `js/tn-cam-ung.js` | Nam châm và cuộn dây, sáu tình huống có dòng điện cảm ứng (Bài 14): có chuyển động theo thời gian thật, điện kế để lại vệt vàng. |
+| `js/tn-cam-ung-2.js` | Nam châm điện, nam châm quay với hai đèn LED, bóp cuộn dây (Bài 14). Câu của nhóm nằm gọn ở `NHOM` đầu tệp. |
 | `js/tn-day-hoat-dong.js` | Kim loại với nước, acid, dung dịch muối (Bài 19): thả kim loại vào bình, soi gần, chọn điều em thấy. |
 | `js/tn-ong-nghiem.js` | Tráng bạc (Bài 29), thuỷ phân tinh bột (Bài 30): hai ống nghiệm, cốc nước nóng; khai các bước ở `buoc`, hoạt cảnh ở `viec`. |
 | `js/circuit-lab.js` | Tính toán mạch điện. Không sửa. |

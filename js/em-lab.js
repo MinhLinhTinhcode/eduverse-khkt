@@ -5,8 +5,7 @@
         Induction        e = −N·ΔΦ/Δt theo SAI PHÂN THỜI GIAN THẬT (cửa sổ 120 ms); đứng yên ⇒ e = 0; mạch hở ⇒ i = 0
         genFlux/genEmf/ledState/period/reversalsPerSecond      máy phát khung quay đều
         selfTest()
-   2. Giao diện (đăng ký vào LabSims): em-magnet (W14.1)  em-electro (W14.2)  em-rotmagnet (W14.3)
-        em-squeeze (W14.4)  em-conditions (W14.5)  em-generator (W14.6)  em-graph (W14.7)
+   2. Giao diện (đăng ký vào LabSims): em-generator (W14.6)  em-graph (W14.7). Năm thí nghiệm còn lại của bài ở js/tn-cam-ung.js và js/tn-cam-ung-2.js
    Quy ước: kim điện kế lệch PHẢI khi i > 0; đưa cực Bắc lại gần cuộn dây ⇒ Φ tăng ⇒ i > 0 (lệch phải).
    Cách thêm thành phần mới: thêm hàm engine vào E, một widget trả về {state}, và một mục trong window.LabSims.
    ========================================================================== */
@@ -144,39 +143,6 @@
     sample(); render(); return { state: S, ind, step: (x) => { mv(x); } };
   }
 
-  /* ------------------------------------------------------------------ W14.2: NAM CHÂM ĐIỆN, ĐÓNG/MỞ CÔNG TẮC */
-  function electroLab(body) {
-    const id = 'ee' + (++uid), S = { on: false, I: 1, Icur: 0, x2: 380, needle: 0, last: 0, Iprev: 0, rows: [] };
-    body.innerHTML = '<div class="olab em" data-lab="' + id + '"><p class="olab__hint">' + pr('Đóng hoặc mở công tắc K, hoặc kéo thanh trượt dòng điện: kim điện kế chỉ lệch ĐÚNG LÚC dòng điện (nam châm điện) đang thay đổi, rồi về 0 khi dòng điện không đổi. Kéo cuộn dây bên phải lại gần hoặc ra xa nam châm điện.', 'Close or open switch K, or drag the current slider: the galvanometer deflects ONLY while the electromagnet’s current is changing, then returns to 0 when it is steady. Drag the right-hand coil towards or away from the electromagnet.') + '</p>' +
-      '<div class="olab__cols"><div class="olab__stage"><svg class="olab__svg em__svg" viewBox="0 0 560 300" role="group" aria-label="Nam châm điện và cuộn dây nối điện kế / Electromagnet and coil with galvanometer"><rect width="560" height="300" class="cl__bg"/>' +
-      '<rect x="110" y="100" width="150" height="40" class="em__core"/><g data-r="prim"></g><g data-r="sec"></g><path d="M110 150 V215 H60 M260 150 V215 H320" class="cl__wire" fill="none"/><g data-r="kw"></g><g data-r="gal">' + galvSVG(420, 250, 62) + '</g>' +
-      '<path data-r="w2" class="cl__wire" fill="none"/><g data-h="coil2" data-r="oh" tabindex="0" role="slider" aria-label="Cuộn dây thứ cấp, khoảng cách (mũi tên) / Secondary coil position (arrows)" class="olab__hd olab__hd--src"><circle r="32" class="olab__hit"/><circle r="9" class="olab__dot"/></g>' +
-      '<text x="14" y="24" class="cl__lab">' + 'nam châm điện / electromagnet' + '</text></svg></div><div class="olab__panel"><div class="olab__btns"><button type="button" class="btn btn--sm" data-act="sw" aria-pressed="false">' + pr('Công tắc K: đang mở', 'Switch K: open') + '</button><button type="button" class="btn btn--sm" data-act="reset">' + pr('Đặt lại', 'Reset') + '</button></div>' +
-      '<label class="olab__ctl"><span>I = <output data-out="I"></output> A</span><input type="range" data-k="I" min="0" max="2" step="0.1"></label><div class="olab__read" data-r="read" aria-live="polite"></div></div></div><p class="olab__status" data-r="status" role="status"></p></div>';
-    const lab = $('[data-lab="' + id + '"]', body), svg = $('.olab__svg', lab), q = (n) => $('[data-r="' + n + '"]', lab);
-    const target = () => (S.on ? S.I : 0), TAU = 0.08;
-    const coupling = () => 1 / Math.pow(1 + Math.pow((S.x2 - 260) / 90, 2), 1.5);
-    function render(dt) {
-      const prev = S.Icur; S.Icur += (target() - S.Icur) * (1 - Math.exp(-dt / TAU)); if (Math.abs(S.Icur - target()) < 0.002) S.Icur = target();
-      const dI = dt > 0 ? (S.Icur - prev) / dt : 0, e = -coupling() * 120 * dI, i = -e / 10, t = nowS();
-      const dd = Math.tanh(0.012 * i * 8); S.needle += (dd - S.needle) * 0.35; needleTo(q('gal'), S.needle);
-      q('prim').innerHTML = loopsSVG(185, 120, 14, 36, 6, 'em__coil') + '<text x="185" y="172" class="cl__lab" text-anchor="middle">I = ' + fmt(S.Icur, 2) + ' A</text>' + (S.Icur > 0.02 ? '<g class="em__fl" opacity="' + clamp(S.Icur / 2, 0.2, 1).toFixed(2) + '"><path d="M260 120 C 330 40 70 40 110 120"/><path d="M260 120 C 330 200 70 200 110 120"/></g>' : '');
-      q('sec').innerHTML = loopsSVG(S.x2, 120, 14, 36, 6, 'em__coil') + '<text x="' + S.x2 + '" y="172" class="cl__lab" text-anchor="middle">' + 'cuộn dây / coil' + '</text>';
-      q('kw').innerHTML = '<circle cx="60" cy="215" r="3.5" class="cl__pt"/><circle cx="90" cy="215" r="3.5" class="cl__pt"/><line x1="60" y1="215" x2="' + (S.on ? 90 : 84) + '" y2="' + (S.on ? 215 : 198) + '" class="cl__blade"/><text x="75" y="238" class="cl__lab" text-anchor="middle">K</text><path d="M60 215 V250 H320 V215" class="cl__wire" fill="none"/>';
-      q('w2').setAttribute('d', 'M' + S.x2 + ' 156 V 200 H 330 V 250 H 358 M' + S.x2 + ' 84 V 60 H 490 V 250 H 482');
-      setA(q('oh'), { transform: 'translate(' + S.x2 + ',60)', 'aria-valuenow': S.x2 });
-      q('read').innerHTML = '<table class="olab__tbl olab__tbl--read"><tbody><tr><th scope="row">I</th><td>' + fmt(S.Icur, 2) + ' A</td></tr><tr><th scope="row">ΔI/Δt</th><td>' + fmt(dI, 1) + ' A/s</td></tr><tr><th scope="row">i (mA)</th><td>' + fmt(i * 0.1, 1) + '</td></tr></tbody></table>';
-      const ch = Math.abs(dI) > 0.05; q('status').innerHTML = ch ? pr(dI > 0 ? 'Dòng điện qua nam châm điện đang TĂNG ⇒ số đường sức qua cuộn dây tăng ⇒ kim lệch.' : 'Dòng điện qua nam châm điện đang GIẢM ⇒ số đường sức qua cuộn dây giảm ⇒ kim lệch ngược chiều.', dI > 0 ? 'The electromagnet current is RISING ⇒ more field lines through the coil ⇒ the needle deflects.' : 'The electromagnet current is FALLING ⇒ fewer field lines ⇒ the needle deflects the other way.') : pr('Dòng điện không đổi ⇒ số đường sức không đổi ⇒ kim về 0 (dù công tắc đang đóng).', 'The current is steady ⇒ the number of field lines is steady ⇒ the needle is at 0 (even with the switch closed).');
-      $('[data-k="I"]', lab).value = S.I; $('[data-out="I"]', lab).textContent = fmt(S.I, 1);
-      return ch || Math.abs(S.needle) > 0.004 || Math.abs(S.Icur - target()) > 0.002;
-    }
-    const lp = loop(lab, (dt) => render(dt));
-    const mv = (x) => { S.x2 = clamp(Math.round(x), 290, 470); lp.kick(); render(0); };
-    makeDrag(svg, { coil2: { move(x) { mv(x); }, key(dir, sh) { mv(S.x2 + dir * (sh ? 25 : 5)); } } });
-    lab.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.k === 'I') { S.I = +e.target.value; lp.kick(); } });
-    lab.addEventListener('click', (e) => { const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'sw') { S.on = !S.on; a.setAttribute('aria-pressed', S.on); a.innerHTML = pr(S.on ? 'Công tắc K: đang đóng' : 'Công tắc K: đang mở', S.on ? 'Switch K: closed' : 'Switch K: open'); } else { Object.assign(S, { on: false, I: 1, Icur: 0, x2: 380, needle: 0 }); const sw = $('[data-act="sw"]', lab); sw.setAttribute('aria-pressed', 'false'); sw.innerHTML = pr('Công tắc K: đang mở', 'Switch K: open'); } lp.kick(); });
-    render(0); return { state: S };
-  }
 
   /* ------------------------------------------------------------------ W14.3 + W14.6: NAM CHÂM / KHUNG DÂY QUAY ----- */
   /* mode 'magnet' (W14.3): nam châm quay trước cuộn dây đứng yên, hai LED ngược cực; mode 'gen' (W14.6): khung dây quay, có đồ thị i–t */
@@ -264,37 +230,6 @@
     render(); return { state: S, render };
   }
 
-  /* ------------------------------------------------------------------ W14.4: BÓP CUỘN DÂY (ĐỔI TIẾT DIỆN) */
-  function squeezeLab(body) {
-    const id = 'es' + (++uid), S = { ry: 50, N: 200, R: 10, needle: 0, rows: [] }, ind = Induction(200, 10);
-    body.innerHTML = '<div class="olab em" data-lab="' + id + '"><p class="olab__hint">' + pr('Nam châm đứng yên. Kéo núm ở đỉnh cuộn dây để bóp hoặc thả (đổi tiết diện S): kim điện kế chỉ lệch khi S ĐANG thay đổi, về 0 khi S dừng.', 'The magnet stays still. Drag the knob on top of the coil to squeeze or release it (changing the cross-section S): the galvanometer deflects only WHILE S is changing, and returns to 0 when S stops.') + '</p>' +
-      '<div class="olab__cols"><div class="olab__stage"><svg class="olab__svg em__svg" viewBox="0 0 560 300" role="group" aria-label="Cuộn dây mềm bị bóp / A flexible coil being squeezed"><rect width="560" height="300" class="cl__bg"/>' +
-      '<g transform="translate(60,100)"><rect x="0" y="-14" width="70" height="28" class="em__S"/><rect x="70" y="-14" width="70" height="28" class="em__N"/><text x="35" y="5" class="em__pole" text-anchor="middle">S</text><text x="105" y="5" class="em__pole" text-anchor="middle">N</text></g>' +
-      '<g data-r="fl"></g><g data-r="coil"></g><g data-r="gal">' + galvSVG(420, 250, 62) + '</g><path data-r="w" class="cl__wire" fill="none"/>' +
-      '<g data-h="ry" data-r="oh" tabindex="0" role="slider" aria-label="Bóp cuộn dây, nửa chiều cao (mũi tên) / Squeeze the coil, half height (arrows)" class="olab__hd olab__hd--src"><circle r="32" class="olab__hit"/><circle r="9" class="olab__dot"/></g></svg></div>' +
-      '<div class="olab__panel"><label class="olab__ctl"><span>N = <output data-out="N"></output></span><input type="range" data-k="N" min="50" max="1000" step="50"></label><div class="olab__read" data-r="read" aria-live="polite"></div></div></div><p class="olab__status" data-r="status" role="status"></p></div>';
-    const lab = $('[data-lab="' + id + '"]', body), svg = $('.olab__svg', lab), q = (n) => $('[data-r="' + n + '"]', lab);
-    let last = nowS(), moved = 0;
-    const phi = () => 0.05 * S.ry * 20;                              // Φ = B·S, S ∝ chiều cao (đv tương đối)
-    function sample() { ind.N = S.N; const t = nowS(); ind.push(t, phi() * 0.02); moved = t; }
-    function render() {
-      const t = nowS(); const S0 = S.ry / 50;
-      let f = ''; for (let k = -2; k <= 2; k++) f += '<line x1="200" y1="' + (100 + k * 16) + '" x2="520" y2="' + (100 + k * 16) + '" class="em__fl" opacity=".55"/>'; q('fl').innerHTML = f;
-      q('coil').innerHTML = loopsSVG(360, 100, 18, S.ry, 3 + Math.round(S.N / 300)) + '<text x="360" y="' + (100 + S.ry + 16) + '" class="cl__lab" text-anchor="middle">S ∝ ' + fmt(S0, 2) + '</text>';
-      q('w').setAttribute('d', 'M360 ' + (100 + S.ry) + ' V 200 H 300 V 240 H 358 M360 ' + (100 - S.ry) + ' V 40 H 500 V 240 H 482');
-      setA(q('oh'), { transform: 'translate(360,' + (100 - S.ry) + ')', 'aria-valuenow': S.ry });
-      const dd = ind.deflect(t); S.needle += (dd - S.needle) * 0.35; needleTo(q('gal'), S.needle); const i = ind.current(t);
-      q('read').innerHTML = '<table class="olab__tbl olab__tbl--read"><tbody><tr><th scope="row">S</th><td>' + fmt(S0, 2) + ' (đv/units)</td></tr><tr><th scope="row">i (mA)</th><td>' + fmt(i * 0.1, 1) + '</td></tr></tbody></table>';
-      const mv = t - moved < WIN; q('status').innerHTML = mv ? pr('Tiết diện cuộn dây đang thay đổi ⇒ số đường sức xuyên qua biến thiên ⇒ có dòng điện cảm ứng (kim lệch).', 'The coil cross-section is changing ⇒ the number of field lines through it changes ⇒ an induced current (the needle moves).') : pr('Tiết diện không đổi ⇒ số đường sức không đổi ⇒ kim về 0.', 'The cross-section is steady ⇒ the number of field lines is steady ⇒ needle at 0.');
-      $('[data-k="N"]', lab).value = S.N; $('[data-out="N"]', lab).textContent = S.N;
-      return mv || Math.abs(S.needle) > 0.004 || Math.abs(dd) > 0.004;
-    }
-    const lp = loop(lab, () => { sample(); return render(); });
-    const mv = (y) => { S.ry = clamp(Math.round(100 - y), 15, 75); sample(); lp.kick(); };
-    makeDrag(svg, { ry: { move(x, y) { mv(y); }, key(dir, sh) { S.ry = clamp(S.ry + dir * (sh ? 10 : 2) * 1, 15, 75); sample(); lp.kick(); render(); } } });
-    lab.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.k === 'N') { S.N = +e.target.value; render(); lp.kick(); } });
-    sample(); render(); return { state: S };
-  }
 
   /* ------------------------------------------------------------------ W14.5: ĐIỀU KIỆN XUẤT HIỆN DÒNG ĐIỆN CẢM ỨNG */
   function conditionsLab(body) {
@@ -362,11 +297,7 @@
   }
 
   window.LabSims = Object.assign(window.LabSims || {}, {
-    /* em-magnet đã chuyển sang js/tn-cam-ung.js (khung từng bước) */
-    'em-electro': { fn: electroLab, vi: 'Nam châm điện và cuộn dây (Hình 14.3)', en: 'Electromagnet and coil (Figure 14.3)', intro: 'Đóng, mở công tắc hoặc đổi dòng điện: kim chỉ lệch khi dòng đang thay đổi.' },
-    'em-rotmagnet': { fn: (b) => rotLab(b, 'magnet'), vi: 'Nam châm quay và hai đèn LED (Hình 14.4, 14.5)', en: 'A rotating magnet and two LEDs (Figures 14.4, 14.5)', intro: 'Quay nam châm: hai đèn LED ngược cực sáng luân phiên.' },
-    'em-squeeze': { fn: squeezeLab, vi: 'Thay đổi tiết diện cuộn dây (Hình 14.6)', en: 'Changing the coil’s cross-section (Figure 14.6)', intro: 'Bóp hoặc thả cuộn dây mềm: kim lệch khi tiết diện đang thay đổi.' },
-    /* em-conditions đã chuyển sang js/tn-cam-ung.js (khung từng bước) */
+    /* em-magnet, em-conditions: js/tn-cam-ung.js; em-electro, em-rotmagnet, em-squeeze: js/tn-cam-ung-2.js (khung từng bước) */
     'em-generator': { fn: (b) => rotLab(b, 'gen'), vi: 'Máy phát điện xoay chiều mô hình (Hình 14.8, 14.9) và đồ thị (Hình 14.7)', en: 'Model AC generator (Figures 14.8, 14.9) and graph (Figure 14.7)', intro: 'Quay khung dây, xem đồ thị i–t vẽ theo thời gian thực.' },
     'em-graph': { fn: graphLab, vi: 'Đọc đồ thị dòng điện xoay chiều (Hình 14.7)', en: 'Reading the alternating-current graph (Figure 14.7)', intro: 'Kéo con trỏ để đọc i, T, f và số lần đổi chiều.' }
   });

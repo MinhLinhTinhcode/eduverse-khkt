@@ -81,7 +81,7 @@
           B('Hãy đưa ra giả thuyết về điều kiện để trong cuộn dây xuất hiện dòng điện.', 'State a hypothesis about the condition under which a current appears in the coil.')
         ] },
         { t: 'activity', no: 2, title: { vi: 'Thực hành ảo: nam châm điện', en: 'Virtual practical: the electromagnet' },
-          vi: 'Đóng, mở công tắc K hoặc kéo thanh trượt dòng điện; kéo cuộn dây thứ cấp lại gần, ra xa nam châm điện. Kim điện kế chỉ lệch khi dòng điện qua nam châm điện đang thay đổi.', en: 'Close and open switch K or drag the current slider; drag the second coil towards and away from the electromagnet. The needle deflects only while the electromagnet’s current is changing.' }
+          vi: 'Chạm công tắc K để đóng, mở; chạm núm nguồn để tăng, giảm dòng điện. Nam châm điện và cuộn dây đứng yên. Mỗi lần em nhìn kim điện kế rồi chọn điều em thấy; bảng quan sát tự điền.', en: 'Tap switch K to close and open it; tap the knob to change the current. The electromagnet and the coil stay still. Each time watch the needle and choose what you saw; the table fills itself.' }
       ] },
       { number: 69, blocks: [
         { t: 'h2', n: 'II', vi: 'Hiện tượng cảm ứng điện từ', en: 'Electromagnetic induction' },
@@ -93,12 +93,12 @@
         ] },
         FIG('khtn14e', '14.5', 'Đèn LED chỉ sáng khi dòng điện đi theo chiều thuận', 'An LED lights only for forward current', true),
         { t: 'activity', no: 3, title: { vi: 'Thực hành ảo: nam châm quay và hai đèn LED', en: 'Virtual practical: the rotating magnet and two LEDs' },
-          vi: 'Kéo tay nắm đỏ để quay nam châm hoặc bấm “Quay tự động”. Hai đèn LED sáng luân phiên: dòng điện cảm ứng đổi chiều khi cực của nam châm lần lượt tiến lại gần rồi rời xa cuộn dây.', en: 'Drag the red handle to turn the magnet or press “Auto rotate”. The two LEDs light alternately: the induced current reverses as the poles of the magnet approach and then leave the coil.' },
+          vi: 'Chạm nam châm (hoặc bấm nút) để quay nửa vòng, để dừng, rồi quay liên tục. Mỗi lần em nhìn hai đèn LED và chọn đèn nào đã sáng; bảng quan sát tự điền.', en: 'Tap the magnet (or press the button) to turn it half a turn, let it rest, then keep it spinning. Each time watch the two LEDs and choose which one was lit; the table fills itself.' },
         { t: 'h3', vi: 'Thí nghiệm 4', en: 'Experiment 4' },
         { t: 'p', vi: 'Đặt nam châm đứng yên bên cạnh một cuộn dây mềm kín nối với điện kế. Bóp cuộn dây để thu nhỏ tiết diện rồi thả ra (Hình 14.6).', en: 'Place a stationary magnet beside a flexible closed coil connected to the galvanometer. Squeeze the coil to make its cross-section smaller and then release it (Figure 14.6).' },
         FIG('khtn14f', '14.6', 'Bóp cuộn dây mềm làm thay đổi tiết diện', 'Squeezing a flexible coil changes its cross-section', true),
         { t: 'activity', no: 4, title: { vi: 'Thực hành ảo: bóp cuộn dây', en: 'Virtual practical: squeezing the coil' },
-          vi: 'Kéo núm ở đỉnh cuộn dây xuống để bóp và lên để thả. Kim lệch khi tiết diện S đang thay đổi, dừng lại thì kim về 0.', en: 'Drag the knob on top of the coil down to squeeze and up to release. The needle moves while S is changing and returns to 0 when you stop.' }
+          vi: 'Chạm cuộn dây mềm (hoặc bấm nút) để bóp từ từ, giữ nguyên, thả ra, rồi bóp nhanh. Mỗi lần em nhìn kim điện kế rồi chọn điều em thấy; bảng quan sát tự điền.', en: 'Tap the soft coil (or press the button) to squeeze it slowly, hold it, let it go, then squeeze quickly. Each time watch the needle and choose what you saw; the table fills itself.' }
       ] },
       { number: 70, blocks: [
         { t: 'ask', style: 'num', lead: { vi: 'Câu hỏi', en: 'Questions' }, items: [

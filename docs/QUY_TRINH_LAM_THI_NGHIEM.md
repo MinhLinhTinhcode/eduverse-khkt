@@ -61,9 +61,9 @@ AI **không** viết hộ nhật ký nghiên cứu, số liệu thử với ngư
 
 | Đợt | Chủ đề | Bài | Thí nghiệm | Mã | Tình trạng |
 |---|---|---|---|---|---|
-| 1 | Điện từ | 14 | Nam châm điện và cuộn dây | `em-electro` | chưa |
-| 1 | Điện từ | 14 | Nam châm quay và hai đèn LED | `em-rotmagnet` | chưa |
-| 1 | Điện từ | 14 | Bóp cuộn dây: có dòng điện không? | `em-squeeze` | chưa |
+| 1 | Điện từ | 14 | Nam châm điện và cuộn dây | `em-electro` | đang làm, chờ câu của nhóm |
+| 1 | Điện từ | 14 | Nam châm quay và hai đèn LED | `em-rotmagnet` | đang làm, chờ câu của nhóm |
+| 1 | Điện từ | 14 | Bóp cuộn dây: có dòng điện không? | `em-squeeze` | đang làm, chờ câu của nhóm |
 | 2 | Điện, nhiệt | 11 | Điện trở của dây dẫn | `circ-wire` | chưa |
 | 2 | Điện, nhiệt | 13 | Điện năng và công suất điện | `pow-wui` | chưa |
 | 2 | Điện, nhiệt | 15 | Tác dụng nhiệt và phát sáng | `eff-heat` | chưa |

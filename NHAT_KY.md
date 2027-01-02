@@ -4,6 +4,16 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 02/01/2027 — Bản 2.46 (chưa xong): đợt 1, ba thí nghiệm Bài 14
+
+**Học sinh quyết định:**
+
+**AI hỗ trợ (Claude, theo tệp "Câu 2" nhóm gửi):** viết `js/tn-cam-ung-2.js` cho nam châm điện, nam châm quay với hai đèn LED, bóp cuộn dây; ba ảnh đại diện; sửa lời hướng dẫn hoạt động trong Bài 14; sửa lỗi cũ "nam châm đã dừng mà đèn vẫn sáng". Câu dự đoán, nhận xét, kết luận để trống chờ nhóm viết.
+
+**Kết quả thử (máy thử):** `npm test` 339/339; tn-cam-ung-2 327/327; tn-cam-ung 210/210; khung-tn 147/147; the-thi-nghiem 110/110; giao-dien 10391/10391.
+
+**Chưa kiểm tra được:** điện thoại thật; nội dung chờ giáo viên duyệt.
+
 ## 02/01/2027 — Bản 2.45: nhãn "Demo"
 
 **Học sinh quyết định:** (nhóm tự ghi)
