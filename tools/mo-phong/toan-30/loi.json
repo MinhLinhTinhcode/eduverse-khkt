@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Loài ong xây tổ bằng những ô giống hệt nhau."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Chiếc đai ốc của con người cũng có hình dạng ấy."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Hình này có gì đặc biệt nhỉ? Em cùng khám phá nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Một tam giác đều quay quanh tâm của nó. Theo em, phải quay ít nhất bao nhiêu độ thì hình lại trùng khít với hình ban đầu?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Trên bàn có tổ ong, đai ốc, khay gỗ và viên gạch. Em đếm số cạnh của từng hình."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta đặt năm đỉnh trên một đường tròn, cách đều nhau. Em nhìn góc ở tâm giữa hai đỉnh."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ có sáu đỉnh. Em so sánh cạnh của lục giác với bán kính."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Tam giác đều nằm trên bàn xoay. Em theo dõi chiếc cốc ở đỉnh A."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đến lượt lục giác đều quay. Em đếm xem có mấy lần hình trùng khít."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Đa giác đều có các cạnh bằng nhau và các góc bằng nhau. Các đỉnh cùng nằm trên một đường tròn, nên quay quanh tâm một góc thích hợp thì hình vẫn như cũ."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Đa giác đều là đa giác lồi, có các cạnh bằng nhau và các góc bằng nhau. Có những phép quay quanh tâm giữ nguyên hình đó."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để tìm các hình đều quanh ta."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo hai đỉnh màu vàng trên đường tròn, để năm cạnh bằng nhau."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Xoay chiếc bàn, tìm hai góc quay để tam giác trùng khít với hình ban đầu."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Tổ ong và đai ốc có dạng lục giác đều. Khay gỗ là bát giác đều, viên gạch là hình vuông."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Ba trăm sáu mươi độ chia năm, bằng bảy mươi hai độ. Năm góc ở tâm bằng nhau, nên năm cạnh bằng nhau, năm góc cũng bằng nhau."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Góc ở tâm là sáu mươi độ, nên mỗi tam giác nhỏ là tam giác đều. Vì vậy, cạnh lục giác đều bằng bán kính."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Quay ngược chiều kim đồng hồ một trăm hai mươi độ, điểm A tới B, B tới C, C tới A. Hình vẫn như cũ."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Lục giác đều có sáu phép quay giữ nguyên hình: sáu mươi, một trăm hai mươi, một trăm tám mươi, hai trăm bốn mươi, ba trăm, và ba trăm sáu mươi độ."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Hình đều không chỉ đẹp, mà còn rất tiện khi sắp xếp và sử dụng."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Vòng quay có tám cabin cách đều nhau. Em quay thuận chiều kim đồng hồ, đưa cabin A lên vị trí cao nhất."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Đây là năm miếng gỗ. Em kéo những miếng có dạng đa giác đều vào khay màu xanh."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Hình có sáu cạnh bằng nhau, là lục giác đều."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Phải đủ cả hai: cạnh bằng nhau và góc bằng nhau."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Cạnh lục giác đều bằng bán kính, là hai xen ti mét."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Quay một trăm hai mươi độ thì A tới B."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Quay đủ một vòng thì mọi điểm về chỗ cũ."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Sáu mươi độ là một phần sáu của vòng tròn."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đếm số cạnh của một lỗ tổ ong."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhớ hình thoi: các cạnh bằng nhau, nhưng các góc thì sao?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn tam giác tạo bởi hai bán kính và một cạnh."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn chiếc cốc ở đỉnh A dừng lại chỗ nào."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em tưởng tượng quay đúng một vòng tròn."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em lấy ba trăm sáu mươi độ chia cho sáu."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Phép quay ba trăm sáu mươi độ biến điểm A thành điểm nào?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How far must we turn the triangle?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Regular shapes are all around us. Equal sides, equal angles. All corners sit on a circle. Turn it, and it looks the same. A hexagon has six such turns."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Bees build with one shape."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "We use it, too."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What makes it so special?"
+ ],
+ [
+  "w_hon",
+  "mau",
+  "en",
+  "This is a honeycomb."
+ ],
+ [
+  "w_bee",
+  "mau",
+  "en",
+  "This is a little bee."
+ ],
+ [
+  "w_nut",
+  "mau",
+  "en",
+  "This is a metal nut."
+ ],
+ [
+  "w_oct",
+  "mau",
+  "en",
+  "This is an octagon."
+ ],
+ [
+  "w_squ",
+  "mau",
+  "en",
+  "This is a square tile."
+ ],
+ [
+  "w_cen",
+  "mau",
+  "en",
+  "This is the centre."
+ ],
+ [
+  "w_ver",
+  "mau",
+  "en",
+  "This is a corner."
+ ],
+ [
+  "w_sid",
+  "mau",
+  "en",
+  "This is a side."
+ ],
+ [
+  "w_cir",
+  "mau",
+  "en",
+  "This is a circle."
+ ],
+ [
+  "w_tab",
+  "mau",
+  "en",
+  "This is a turntable."
+ ],
+ [
+  "w_cab",
+  "mau",
+  "en",
+  "This is a red cabin."
+ ],
+ [
+  "w_sta",
+  "mau",
+  "en",
+  "This is a yellow star."
+ ]
+]

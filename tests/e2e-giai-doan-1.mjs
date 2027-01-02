@@ -65,10 +65,7 @@ await q.goto(B,{waitUntil:'domcontentloaded'}); await q.evaluate(()=>{localStora
 await go(q,'#/',1500); await q.screenshot({path:'/tmp/dev/shots/1280-trang-chu.png'});
 // tìm trang có thí nghiệm Hình 11.1
 await go(q,'#/khtn-9/bai-11',1200);
-for(let i=0;i<6 && !(await q.$('[data-lab="circ-h111"], .cl'));i++){ await q.keyboard.press('ArrowRight'); await q.waitForTimeout(400); }
-const st=await q.evaluate(()=>{const o=document.querySelector('.cl'); if(!o) return null; return {status:(o.querySelector('.olab__status')||{}).textContent||'', gauges:(o.querySelector('[data-r="gauges"]')||{}).textContent||''};});
-ok('Bài 11: mạch Hình 11.1 có ampe kế đã nối, đèn sáng bình thường', st && /0,6/.test(st.gauges) && !/cháy|Quá thang|Cảnh báo/.test(st.status), JSON.stringify(st));
-const lab=await q.$('.cl'); if(lab){ await lab.scrollIntoViewIfNeeded(); await q.waitForTimeout(300); await q.screenshot({path:'/tmp/dev/shots/1280-bai11-mach.png'}); }
+// từ 2.38 thí nghiệm này chạy trên khung dùng chung: xem tests/e2e-tn-den.mjs
 // mục 4: tương phản nút Ghi kết quả
 await go(q,'#/khtn-9/bai-6',1200);
 for(let i=0;i<6 && !(await q.$('[data-act="rec"]'));i++){ await q.keyboard.press('ArrowRight'); await q.waitForTimeout(400); }

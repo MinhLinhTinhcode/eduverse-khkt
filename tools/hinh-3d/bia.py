@@ -54,6 +54,52 @@ def ohm(px,spp):
     day([v0,(.75,-.55,.05),(.1,-.85,.05),(-.7,-.95,.05),(-1.05,-1.2,.06),(-1.12,y+.05,.44)],.036,do)   # von ke mac hai dau dien tro
     day([v1,(1.95,-.75,.05),(1.55,-1.25,.05),(1.12,y,.44)],.036,xanh)
     day([(1.12,y,.40),(1.5,-1.95,.05),(2.6,-1.9,.05),(5.0,-1.2,.05)],.045,xanh)
+def h111(px,spp):
+    """Hinh 11.1: bong den sang, ampe ke, ba dien tro (mau nhu trong js/tn-den.js)"""
+    den();bpy.context.view_layer.update();L=[o for o in bpy.context.scene.objects];Q=np.array([o.matrix_world@Vector(p) for o in L if o.type!='LIGHT' for p in o.bound_box]);lo=Q.min(0);hi=Q.max(0);k=2.35/(hi[2]-lo[2])
+    g=bpy.data.objects.new('g',None);bpy.context.collection.objects.link(g)
+    for o in L:
+        if o.parent is None: o.parent=g
+    g.scale=(k,)*3;X=-1.35;g.location=(X-(lo[0]+hi[0])/2*k,.55,.30-lo[2]*k)
+    for o in L:
+        if o.type=='LIGHT': o.data.energy*=k*k
+    phong('#123a63','#4f8fc4','go',px,spp,(0,-8.3,3.1),(0,0,1.0),50,mau=(1,.9,.75),nen=.38,mo=(0,-.3,1))
+    l=bpy.data.lights.new('sang','POINT');l.energy=90;l.color=(1,.78,.38);l.shadow_soft_size=.25;o=bpy.data.objects.new('sang',l);bpy.context.collection.objects.link(o);o.location=(X,.05,1.75);o.visible_camera=False;o.visible_transmission=False;o.visible_glossy=False
+    bpy.ops.mesh.primitive_plane_add(size=5.2,location=(X,3.2,2.0),rotation=(math.pi/2,0,0));q=bpy.context.object;m=bpy.data.materials.new('quang');m.use_nodes=True;n=m.node_tree;n.nodes.clear();t=n.nodes.new('ShaderNodeTexCoord');v=n.nodes.new('ShaderNodeVectorMath');v.operation='LENGTH';r=n.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=0;r.inputs[2].default_value=2.5;r.inputs[3].default_value=.62;r.inputs[4].default_value=0;r.interpolation_type='SMOOTHSTEP';e=n.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=hexc('#ffd257');e.inputs[1].default_value=1.1;tr=n.nodes.new('ShaderNodeBsdfTransparent');x=n.nodes.new('ShaderNodeMixShader');u=n.nodes.new('ShaderNodeOutputMaterial')   # quang sang quanh den
+    n.links.new(t.outputs['Object'],v.inputs[0]);n.links.new(v.outputs['Value'],r.inputs[0]);n.links.new(r.outputs[0],x.inputs[0]);n.links.new(tr.outputs[0],x.inputs[1]);n.links.new(e.outputs[0],x.inputs[2]);n.links.new(x.outputs[0],u.inputs[0]);q.data.materials.append(m)
+    box((X,.55,.17),(1.5,1.0,.34),M('de','#26323e',rough=.2,coat=1),bev=.10)
+    a0,a1=donghoa((1.55,.55,.86),'A',.4/.6,'#1c2a3c',6,('0','0,2','0,4','0,6'),-10)
+    su,bac=M('su','#fbf6ea',rough=.18,coat=.9),M('bac','#dfe5ea',rough=.12,metal=1)
+    for i,c in enumerate(('#17a673','#f08a1d','#d93025')):
+        x=(i-1)*1.62;y=-1.35;z=.22;cyl((x,y,z),.20,.98,su,(0,90,0),bev=.05);cyl((x-.33,y,z),.21,.17,M('m'+c,c,rough=.2,coat=1),(0,90,0),bev=.02);tube([(x-.70,y,z),(x+.70,y,z)],.03,bac)
+        cu=bpy.data.curves.new('tx','FONT');cu.body='R'+str(i+1);cu.size=.25;cu.extrude=.004;cu.offset=.006;cu.align_x='CENTER';cu.align_y='CENTER';o=bpy.data.objects.new('tx',cu);bpy.context.collection.objects.link(o);cu.materials.append(M('chuR%d'%i,'#1b2733',rough=.5));o.location=(x+.09,y-.19,z+.08);o.rotation_euler=(math.radians(68),0,0)
+    do,den_=M('dd','#e3201f',rough=.25,coat=.8),M('dx','#1769d6',rough=.25,coat=.8)
+    day([(X+.72,.20,.2),(-.2,-.25,.05),(.5,-.2,.05),a0],.045,do);day([(X-.72,.20,.2),(-2.7,-.2,.05),(-5,.1,.05)],.045,do);day([a1,(2.6,-.5,.05),(3.4,-.5,.05),(5.2,0,.05)],.045,den_)
+def trobang(x,y,i,q=0,L=1.62):
+    """dien tro su trang, dai mau o mot dau, nhan R1..R3 (nhu js/tn-den.js, js/tn-mach.js)"""
+    su,bac=M('su','#fbf6ea',rough=.18,coat=.9),M('bac','#dfe5ea',rough=.12,metal=1);c=('#17a673','#f08a1d','#d93025')[i];z=.22
+    cyl((x,y,z),.20,.98,su,(0,90,0),bev=.05);cyl((x-.33,y,z),.21,.17,M('m'+c,c,rough=.2,coat=1),(0,90,0),bev=.02);tube([(x-L/2,y,z),(x+L/2,y,z)],.03,bac)
+    cu=bpy.data.curves.new('tx','FONT');cu.body='R'+str(i+1);cu.size=.25;cu.extrude=.004;cu.offset=.006;cu.align_x='CENTER';cu.align_y='CENTER';o=bpy.data.objects.new('tx',cu);bpy.context.collection.objects.link(o);cu.materials.append(M('chuR%d'%i,'#1b2733',rough=.5));o.location=(x+.09,y-.19,z+.08);o.rotation_euler=(math.radians(68),0,0)
+def noitiep(px,spp):
+    """Hinh 12.2: hai ampe ke chi nhu nhau, R1 noi tiep R2"""
+    phong('#1f7fa8','#c9eefa','go',px,spp,(0,-7.9,3.0),(0,0,.72),50,mo=(0,-.5,.8))
+    a0,a1=donghoa((-1.55,.45,.82),'A',.5,'#1c2a3c',6,('0','0,5','1','1,5'),10);b0,b1=donghoa((1.55,.45,.82),'A',.5,'#1c2a3c',6,('0','0,5','1','1,5'),-10)
+    do,xanh=M('dd','#e3201f',rough=.25,coat=.8),M('dx','#1769d6',rough=.25,coat=.8);y=-1.45;trobang(-.95,y,0,L=1.7);trobang(.95,y,1,L=1.7)
+    for x in(-1.82,0,1.82): cyl((x,y,.2),.10,.36,M('tru','#c98f2b',rough=.2,metal=1),bev=.03)
+    day([a1,(-.9,-.45,.05),(-1.9,-.75,.05),(-1.95,-1.2,.1),(-1.82,y,.3)],.045,do);day([a0,(-2.6,-.5,.05),(-3.6,-.6,.05),(-5.2,0,.05)],.045,do)
+    day([b0,(.9,-.45,.05),(1.9,-.75,.05),(1.95,-1.2,.1),(1.82,y,.3)],.045,xanh);day([b1,(2.6,-.5,.05),(3.6,-.6,.05),(5.2,0,.05)],.045,xanh)
+def songsong(px,spp):
+    """Hinh 12.4: mach chinh re thanh hai nhanh R1, R2"""
+    phong('#2f8f7a','#d3f5e6','go',px,spp,(.35,-8.5,3.7),(.35,0,.62),50,mo=(.35,-.5,.7))
+    a0,a1=donghoa((-2.05,.55,.82),'A',1.6/3,'#1c2a3c',6,('0','1','2','3'),14)
+    do,xanh=M('dd','#e3201f',rough=.25,coat=.8),M('dx','#1769d6',rough=.25,coat=.8);X0,X1=-.45,2.75;Y=(-.05,-1.45)
+    for i in(0,1): trobang(1.15,Y[i],i,L=1.9)
+    tr=M('tru','#c98f2b',rough=.2,metal=1)
+    for x in(X0,X1): cyl((x,-.75,.18),.15,.34,tr,bev=.04)
+    day([a1,(-1.3,-.35,.05),(-.95,-.75,.05),(X0,-.75,.22)],.05,do);day([a0,(-3.2,-.6,.05),(-4.2,-.6,.05),(-5.6,0,.05)],.05,do)
+    for i,s in((0,1),(1,-1)):
+        day([(X0,-.75,.24),(X0+.12,-.75+s*.45,.2),(.2,Y[i],.22)],.045,do);day([(2.1,Y[i],.22),(X1-.12,-.75+s*.45,.2),(X1,-.75,.24)],.045,xanh)
+    day([(X1,-.75,.22),(3.2,-.75,.05),(4.0,-.6,.05),(5.6,-.2,.05)],.05,xanh)
 def ong(x,h,mau,y=0,R=.27,r=.235,H=1.75,z0=.16):
     g=M('tt','#ffffff',rough=.0,coat=0,trans=1);next(q for q in g.node_tree.nodes if q.type=='BSDF_PRINCIPLED').inputs['IOR'].default_value=1.25
     def quayv(p,m,N=80):
@@ -141,7 +187,7 @@ def chude(k,px,spp):
     for o in moi: o.location.z+=.02-lo[2];o.location.x-=cx
     d=9.6 if k=='nangluong' else 8.4 if k=='quang' else max(h*L/(.74*22.5),w*L/(.80*36));phong(a,b,c,px,spp,(0,-d,h*.5+d*.13),(0,0,h*.5),L,mo=(0,0,h*.5))
 def cho(k,px,spp):
-    reset();ohm(px,spp) if k=='ohm' else kimloai(px,spp) if k=='kimloai' else chude(k,px,spp);chup(f'bia/{k}.png')
+    reset();ohm(px,spp) if k=='ohm' else h111(px,spp) if k=='h111' else noitiep(px,spp) if k=='noitiep' else songsong(px,spp) if k=='songsong' else kimloai(px,spp) if k=='kimloai' else chude(k,px,spp);chup(f'bia/{k}.png')
     from PIL import Image
     Image.open(f'bia/{k}.png').convert('RGB').resize((640,400),Image.LANCZOS).save(f'bia/{k}.webp','WEBP',quality=84,method=6)
 if __name__=='__main__':

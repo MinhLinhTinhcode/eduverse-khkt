@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dòng điện đi đường nào? — EduVerse</title>
+<link rel="stylesheet" href="../chung/phong.css?v=__VC__">
+<link rel="stylesheet" href="style.css?v=__V__">
+<link rel="stylesheet" href="../chung/mau.css?v=__VC__">
+</head>
+<body>
+<main class="app wide" id="app">
+<section class="stage" id="stage" aria-label="Mô hình lắp mạch điện, định luật Ohm, đoạn mạch nối tiếp và song song">
+
+<canvas id="cv" tabindex="0" aria-label="Cảnh 3D. Kéo để đổi góc nhìn. Phím mũi tên đổi góc nhìn, phím cộng trừ phóng to thu nhỏ."></canvas>
+<div class="rt" id="g1" style="visibility:hidden"><b>0</b></div><div class="rt" id="g2" style="visibility:hidden"><b>0</b></div><div class="rt" id="g3" style="visibility:hidden"><b>0</b></div><div class="rt" id="g4" style="visibility:hidden"><b>0</b></div><div class="rt" id="g5" style="visibility:hidden"><b>0</b></div><div class="rt" id="g6" style="visibility:hidden"><b>0</b></div><div class="rt" id="h1" style="visibility:hidden"><b>0</b></div><div class="rt" id="h2" style="visibility:hidden"><b>0</b></div><div class="rt" id="h3" style="visibility:hidden"><b>0</b></div><div class="rt" id="h4" style="visibility:hidden"><b>0</b></div><div class="rt" id="h5" style="visibility:hidden"><b>0</b></div><div class="rt" id="h6" style="visibility:hidden"><b>0</b></div>
+<div class="fx" id="fx" hidden></div>
+<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>
+<div class="top" id="top"><button class="ic" id="snd" aria-pressed="true" aria-label="Tiếng đọc"></button><button class="ic" id="cc" aria-pressed="true" aria-label="Phụ đề"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14.5h6M16 14.5h1M7 10.5h2M12 10.5h5"/></svg></button><button class="ic" id="home" aria-label="Về góc nhìn đầu"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button><button class="ic" id="inf" aria-label="Thông tin về mô hình"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button></div>
+<div class="lab" id="lab" hidden role="status"><p class="k" id="lE" lang="en"></p><p class="v" id="lV"></p><p class="n" id="lI"></p></div>
+<div class="bigl" id="big" hidden aria-live="polite"></div>
+<div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
+<div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Dụng cụ điện, điện trở, định luật Ohm, nối tiếp, song song"><div class="tick" aria-hidden="true"><span>Dụng cụ</span><span>Điện trở</span><span>Ohm</span><span>Nối tiếp</span><span>Song song</span></div></div></div>
+<div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
+<div class="start" id="start"><h1>Dòng điện đi đường nào?</h1><p lang="en">Which Way Does Current Go?</p><button class="go" id="begin">Bắt đầu</button></div>
+</section>
+
+<section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
+</main>
+<dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Về mô hình này</p><p>Theo SGK Khoa học tự nhiên 9 (Kết nối tri thức), Bài 11 Điện trở. Định luật Ohm (trang 53 đến 59) và Bài 12 Đoạn mạch nối tiếp, song song (trang 60 đến 63): thí nghiệm thay điện trở (Hình 11.1), sự phụ thuộc của I vào U (Hình 11.2, 11.3, Bảng 11.2), công thức điện trở của dây dẫn, vòng màu (Bảng 11.4, Hình 11.5), đoạn mạch nối tiếp (Hình 12.2, Bảng 12.1), đoạn mạch song song (Hình 12.4, Bảng 12.2).</p><p>Phần thêm của mô hình: ba điện trở 40 Ω, 80 Ω, 160 Ω ở cảnh thay điện trở, dây nikelin dài 1 đến 5 m, hạt sáng chạy trong dây để chỉ dòng điện. Hạt sáng chạy nhanh hơn khi cường độ dòng điện lớn hơn; đây là cách vẽ minh hoạ.</p><p>An toàn: chỉ làm thí nghiệm với nguồn điện nhỏ như pin; không dùng ổ điện trong nhà để làm thí nghiệm.</p>
+<details class="ng"><summary>Nguồn và cách làm</summary><p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 31/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js 0.188.0 (MIT). Phông Nunito (SIL OFL 1.1).</p>
+
+<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p></details><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<script src="../chung/three.min.js?v=__VC__"></script>
+<script src="app.js?v=__V__"></script>
+</body>
+</html>

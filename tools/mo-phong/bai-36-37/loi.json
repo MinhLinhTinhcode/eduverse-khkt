@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Đây là cây đậu hà lan có hoa tím."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn đây là cây đậu hà lan có hoa trắng."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Nếu cho hai cây này lai với nhau, cây con sẽ có hoa màu gì nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Mendel lai cây đậu hoa tím với cây đậu hoa trắng, cả hai đều thuần chủng. Theo em, cây con có hoa màu gì?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là hai cây bố mẹ. Em so sánh màu hoa của hai cây."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Hạt phấn được chuyển từ hoa tím sang hoa trắng. Em nhìn xem các cây con có hoa màu gì."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ, các cây F1 tự thụ phấn. Em tìm xem có gì lạ trong luống đậu mới."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Đây là hai cây F1, có kiểu gene A lớn, a nhỏ. Em nhìn các allele tách nhau ra."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Các giao tử gặp nhau, tạo thành bốn ô. Em đếm số ô có hoa tím, và số ô có hoa trắng."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Tất cả cây F1 đều có hoa tím. Đến F2, hoa trắng xuất hiện trở lại. Tỉ lệ là ba hoa tím, một hoa trắng."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Mỗi tính trạng do một cặp allele quy định. Khi giảm phân, hai allele tách nhau ra, nên mỗi giao tử chỉ chứa một allele của cặp."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với cây đậu."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo bút lông từ hoa tím sang hoa trắng, để lai hai cây."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo hoa đặt vào bốn ô. Em nhìn kiểu gene để chọn đúng màu hoa."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Cả hai cây đều thuần chủng, nghĩa là tự thụ phấn qua nhiều thế hệ mà cây con vẫn giống bố mẹ."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Tất cả cây F1 đều có hoa tím, không có hoa tím nhạt. Hoa tím là tính trạng trội, hoa trắng là tính trạng lặn."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Hoa trắng xuất hiện trở lại. Vậy yếu tố quy định hoa trắng không hề biến mất, nó chỉ bị lấn át ở F1."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Hai allele tách nhau, mỗi giao tử nhận một allele. Một nửa số giao tử mang A lớn, một nửa mang a nhỏ."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Ba ô có A lớn nên có hoa tím. Chỉ ô có hai a nhỏ mới có hoa trắng. Tỉ lệ là ba trội, một lặn."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Mendel đã đếm được bảy trăm linh năm cây hoa tím, và hai trăm hai mươi tư cây hoa trắng. Tỉ lệ ấy rất gần ba trên một."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Hai cây này đều có hoa tím, nhưng kiểu gene thì chưa biết. Em lai từng cây với cây hoa trắng, rồi nhìn cây con."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Đây là hạt đậu F2, khác nhau cả màu hạt lẫn dạng hạt. Em kéo mỗi loại hạt vào một bát, rồi đếm."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Thuần chủng thì cây con giống bố mẹ."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Không có cây nào hoa tím nhạt cả."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Trong luống có cả hoa tím và hoa trắng."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hai allele tách nhau, nên mỗi giao tử chỉ có một."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "A lớn là trội, nên lấn át a nhỏ."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Ba ô hoa tím, một ô hoa trắng."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhớ lại: qua nhiều thế hệ, cây con vẫn không đổi."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn kĩ bốn cây ở giữa."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn khắp luống đậu, tìm hoa màu sáng nhất."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em đếm số viên tròn đi về mỗi phía."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhớ lại: ở F1 không có hoa tím nhạt."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em đếm số hoa tím và số hoa trắng trong bốn ô."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Vì sao cây có một A lớn và một a nhỏ lại có hoa tím?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What colour are the young plants?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Purple meets white. All the young plants are purple. But white comes back! Each parent gives one allele. So we get three to one."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "One plant has purple flowers."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "One plant has white flowers."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What will their children look like?"
+ ],
+ [
+  "w_pur",
+  "mau",
+  "en",
+  "This is a purple flower."
+ ],
+ [
+  "w_whi",
+  "mau",
+  "en",
+  "This is a white flower."
+ ],
+ [
+  "w_lea",
+  "mau",
+  "en",
+  "This is a leaf."
+ ],
+ [
+  "w_ten",
+  "mau",
+  "en",
+  "This is a tendril."
+ ],
+ [
+  "w_pod",
+  "mau",
+  "en",
+  "This is a pod."
+ ],
+ [
+  "w_bru",
+  "mau",
+  "en",
+  "This is a small brush."
+ ],
+ [
+  "w_dom",
+  "mau",
+  "en",
+  "This is a dominant allele."
+ ],
+ [
+  "w_rec",
+  "mau",
+  "en",
+  "This is a recessive allele."
+ ],
+ [
+  "w_gam",
+  "mau",
+  "en",
+  "This is a gamete."
+ ],
+ [
+  "w_pea",
+  "mau",
+  "en",
+  "This is a garden pea."
+ ],
+ [
+  "w_bow",
+  "mau",
+  "en",
+  "This is a bowl."
+ ],
+ [
+  "w_wal",
+  "mau",
+  "en",
+  "This is a garden wall."
+ ]
+]

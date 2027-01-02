@@ -25,3 +25,9 @@ Người soạn: Claude (vai chuyên gia Vật lí, AI). **Chưa phải ý kiế
 1. Sách cho trị số R1, R2, R3 nào? Nếu không cho, thầy cô đồng ý dùng 24, 36, 48 Ω không?
 2. Có muốn học sinh tự chọn thang ampe kế (0,6 A hay 3 A) như hiện tại, hay khoá ở 0,6 A?
 3. Ngưỡng cháy 1,2 lần định mức có phù hợp để dạy không?
+
+## Cập nhật bản 2.38 (01/01/2027)
+
+Mạch Hình 11.1 chuyển sang `js/tn-den.js`. Số đo không đổi: R₁, R₂, R₃ = 24, 36, 48 Ω cho I ≈ 0,40; 0,28; 0,22 A, đèn không vượt định mức. Độ sáng trên hình theo công suất của đèn.
+Hiểu sai được xử lí: "điện trở tạo ra dòng điện", "thay điện trở thì dòng điện không đổi". Giới hạn: điện trở của đèn thật tăng khi dây tóc nóng, ở đây coi như không đổi.
+[CẦN GIÁO VIÊN DUYỆT] trị số ba điện trở và câu chữ của thí nghiệm.

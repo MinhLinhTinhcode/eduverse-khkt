@@ -70,8 +70,8 @@
           L1('Lần lượt thay $R_1$ bằng $R_2$ rồi $R_3$; mỗi lần quan sát độ sáng bóng đèn và ghi vào Bảng 11.1.', 'Replace $R_1$ by $R_2$ and then $R_3$; each time observe the brightness and note it in Table 11.1.')
         ] },
         { t: 'activity', no: 1, title: { vi: 'Thực hành ảo: đổi điện trở, xem độ sáng', en: 'Virtual practical: swap the resistor, watch the brightness' },
-          vi: 'Trong mạch mô phỏng $R_1$ đã được nối. Tháo dây nối $R_1$ bằng nút “Xoá” rồi nối $R_2$ hoặc $R_3$ vào chỗ đó (kéo từ chấm tròn này sang chấm tròn kia). Độ sáng bóng đèn tỉ lệ với công suất $\\mathcal{P} = U I$ của nó.',
-          en: 'In the simulated circuit $R_1$ is already wired. Remove its wire with “Delete” and connect $R_2$ or $R_3$ instead (drag from one dot to another). The bulb brightness is proportional to its power $\\mathcal{P} = U I$.' }
+          vi: 'Chạm công tắc để đóng mạch, rồi chạm $R_2$, $R_3$ để thay vào chỗ $R_1$. Mỗi lần so độ sáng của bóng đèn. Trên hình, độ sáng bóng đèn tỉ lệ với công suất $\\mathcal{P} = U I$ của nó.',
+          en: 'Tap the switch to close the circuit, then tap $R_2$ and $R_3$ to replace $R_1$. Compare the brightness each time. In the picture, the brightness is proportional to the power $\\mathcal{P} = U I$ of the bulb.' }
       ] },
       { number: 54, blocks: [
         { t: 'table', head: true, rows: [
@@ -111,6 +111,7 @@
         ] },
         { t: 'h3', vi: '2. Đồ thị biểu diễn sự phụ thuộc của $I$ vào $U$', en: '2. Graph of $I$ against $U$' },
         FIG('khtn11c', '11.3', 'Hệ toạ độ để biểu diễn sự phụ thuộc của cường độ dòng điện vào hiệu điện thế', 'Axes to plot the current against the voltage', true),
+        { t: 'mohinh', sgk: 'khtn9-bai11', trang: 55, href: 'mo-phong/bai-11-12/#bai-11', vi: 'Mô hình 3D: Dòng điện đi đường nào?', en: '3D model: Which Way Does Current Go?', note: 'Bản nháp · chỉ tải khi em bấm mở' },
         { t: 'ask', style: 'num', lead: { vi: 'Làm theo', en: 'Do this' }, items: [
           B('Chọn trục tung là $I$ (A), trục hoành là $U$ (V) như Hình 11.3; dùng số liệu thí nghiệm để vẽ đồ thị $I$ theo $U$.', 'Take $I$ (A) on the vertical axis and $U$ (V) on the horizontal axis as in Figure 11.3; plot $I$ against $U$ from your data.'),
           B('Đồ thị là đường cong hay đường thẳng? Có đi qua gốc toạ độ không?', 'Is the graph a curve or a straight line? Does it pass through the origin?')

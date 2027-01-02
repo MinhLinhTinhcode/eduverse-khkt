@@ -2,6 +2,93 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.44 — 02/01/2027 (nhánh `tn-hoa-29-30`, CHỜ DUYỆT)
+
+Làm lại hai thí nghiệm hoá học cuối trong danh sách theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Tráng bạc của glucose (Bài 29):** cho AgNO₃, nhỏ NH₃ tới khi kết tủa tan, thêm glucose và saccharose, đặt vào nước nóng rồi so hai thành ống.
+- **Thuỷ phân tinh bột (Bài 30):** thử iodine với hồ tinh bột, thêm acid vào ống 1, đun hai ống, để nguội, nhỏ iodine rồi so màu.
+- Mỗi thí nghiệm có cảnh báo an toàn và ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
+## 2.43 — 01/01/2027
+
+Làm lại ba thí nghiệm của Bài 19 theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Kim loại với nước:** thả natri, đinh sắt, dây đồng vào nước, chọn điều em thấy.
+- **Kim loại với dung dịch acid:** năm ống HCl đặt cạnh nhau, so bọt khí rồi xếp kim loại trước hoặc sau H.
+- **Kim loại với dung dịch muối:** bạc bám dần lên dây đồng, dung dịch hoá xanh; làm ngược lại với dây bạc; đinh sắt trong dung dịch CuSO₄.
+- Mỗi thí nghiệm có cảnh báo an toàn và ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
+## 2.42 — 01/01/2027
+
+Làm lại thêm ba thí nghiệm theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Đo tiêu cự khi ảnh to bằng vật (Bài 9):** kéo vật hoặc màn, bên kia tự dịch theo; chữ F rõ thì đọc thước; ba lần đo, máy tính tiêu cự trung bình.
+- **Nam châm và cuộn dây (Bài 14):** đưa vào, để yên, kéo ra, đưa nhanh, đổi cực; nhìn kim điện kế và các đường sức đi qua cuộn dây.
+- **Khi nào có dòng điện cảm ứng? (Bài 14):** sáu tình huống, từ mạch hở tới nam châm điện.
+- Mỗi thí nghiệm có ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
+## 2.41 — 01/01/2027
+
+Làm lại ba thí nghiệm ánh sáng theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Khúc xạ qua khối thuỷ tinh (Bài 5):** kéo đèn hoặc bấm nút tới từng góc, tự đọc góc khúc xạ trên vòng chia độ; máy tính tỉ số và vẽ đồ thị.
+- **Phản xạ toàn phần (Bài 6):** tăng góc tới, tìm góc mà tia khúc xạ vừa biến mất.
+- **Dựng ảnh qua thấu kính (Bài 8):** dời vật, dời màn tìm ảnh rõ, so với vật bằng một chạm; có cả thấu kính phân kì.
+- Mỗi thí nghiệm có ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
+## 2.40.1 — 01/01/2027
+
+- Mục Điện: mỗi thí nghiệm một ảnh đại diện riêng, thêm 9 ảnh mới, không còn thẻ nào trùng ảnh.
+
+## 2.40 — 01/01/2027
+
+Làm lại hai thí nghiệm Bài 12 theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Đoạn mạch nối tiếp:** chạm để đóng mạch, đọc A₁ rồi so A₂ với A₁; chạm R₃, R₂ để đổi cặp điện trở. Không phải nối dây.
+- **Đoạn mạch song song:** đọc A₂, A₃ ở hai nhánh rồi A₁ ở mạch chính; biểu đồ chồng hai nhánh cạnh mạch chính.
+- Số đo khớp Bảng 12.1, 12.2. Mỗi thí nghiệm có ảnh đại diện riêng.
+- Câu dự đoán, nhận xét là bản nháp, chờ nhóm và giáo viên duyệt.
+
+## 2.39.1 — 01/01/2027
+
+- Trang đầu của giáo viên bỏ nút "Tiếng Anh trên lớp", vì đã có ở mục Luyện nói. Chỉ còn một nút chính.
+- Giáo viên bấm Luyện nói là vào thẳng phần câu của giáo viên, kể cả khi đăng nhập bằng tài khoản.
+
+## 2.39 — 01/01/2027
+
+Đủ **51 mô hình 3D** trong app: thêm 21 mô hình số 31 đến 51 từ tệp mẫu của giáo viên hướng dẫn. Không đổi cơ sở dữ liệu.
+
+- **KHTN 9:** Bài 1, 4, 8–9, 10, 11–12, 13, 15, 19, 29, 33, 36–37, 41, 44, 45, 47, 50. Từ bản này bài KHTN 9 nào cũng có mô hình 3D.
+- **Toán 9:** Bài 10, 22–24, 25–26, 30 và hoạt động pha dung dịch.
+- Trang Thí nghiệm có thêm mục **Tất cả 3D**: đủ 51 mô hình trên một trang, xếp theo số bài.
+- Mỗi mô hình có ảnh đại diện riêng, thẻ mở ngay trong trang sách của bài, hình 2D cho máy không chạy được 3D.
+- Trong mô hình, em cầm và kéo vật bằng tay; chạm năm chấm sáng để biết tên. Nút gọn theo kiểu chung, nút phụ nằm trong "Thêm".
+- Tất cả là bản nháp, chờ giáo viên bộ môn duyệt: `docs/PHAN_BIEN_MO_PHONG_31_51.md`.
+
+## 2.38.1 — 01/01/2027
+
+- Thí nghiệm bóng đèn (Hình 11.1) có ảnh đại diện riêng: bóng đèn sáng, ampe kế, ba điện trở R₁, R₂, R₃.
+
+## 2.38 — 01/01/2027
+
+Làm lại thí nghiệm "Điện trở và độ sáng bóng đèn" (KHTN 9, Bài 11, Hình 11.1) theo khung từng bước như thí nghiệm định luật Ohm. Không đổi cơ sở dữ liệu.
+
+- **Không phải nối dây.** Chạm để đóng mạch, chạm để thay R₁, R₂, R₃. Mỗi bước một việc, có nút bấm ngay dưới câu hỏi.
+- Bóng đèn sáng, tối rõ trước nền đen; kim ampe kế quay theo. Em so độ sáng bằng một chạm, máy tự ghi Bảng 11.1 và vẽ biểu đồ cột.
+- Bốn chặng: Dự đoán, Đo 3 lần, Nhận xét, Kết luận. Bỏ 7 nút và hai bảng cũ.
+- Trị số 24, 36, 48 Ω do app chọn, chờ giáo viên duyệt.
+
+## 2.37 — 31/12/2026 (nhánh `ra-soat-30`, CHỜ DUYỆT)
+
+Đối chiếu bản rà soát 30 mô phỏng, đổi tên khó hiểu, gọn thí nghiệm 2D. Không đổi cơ sở dữ liệu. Chi tiết: `docs/RA_SOAT_30_MO_PHONG.md`.
+
+- **Tàu lượn (Bài 3):** bật ma sát thì tàu chạy chậm đi đúng theo số tốc độ.
+- Sửa câu chữ ở Bài 16, 21, 24–26–27, 31, 51; bổ sung giới hạn ở Bài 30, 38–40, 42. Không thu lại tiếng.
+- **Tên dễ hiểu hơn** cho 16 mô hình 3D và hơn 70 thí nghiệm. Tên cũ vẫn tìm được.
+- **Nút "Cách làm":** hướng dẫn dài gập lại, thấy dụng cụ ngay. Lời nhắc an toàn luôn hiện.
+- Sửa chữ dính, chữ bị cắt, ô chọn lệch trong thí nghiệm 2D.
+
 ## 2.36 — 31/12/2026
 
 Bớt thao tác, bớt nút, theo góp ý của giáo viên hướng dẫn: thân thiện và dễ dùng đặt lên hàng đầu. Không đổi cơ sở dữ liệu.

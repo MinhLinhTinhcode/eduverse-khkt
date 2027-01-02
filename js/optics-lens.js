@@ -336,10 +336,10 @@
       'olens-rays': { fn: (b) => lensLab(b, { mode: 'rays', f: 5 }), vi: 'Đường truyền của tia sáng qua thấu kính (Hình 8.6, 8.7, 8.8)', en: 'Rays through a lens (Figures 8.6, 8.7, 8.8)', intro: 'Chọn loại tia, kéo tay nắm đỏ; bật mô hình lăng kính nhỏ để giải thích.' },
       'olens-point': { fn: (b) => lensLab(b, { mode: 'point', f: 5, d: 9 }), vi: 'Vẽ ảnh của điểm sáng S (Hình 8.10)', en: 'Imaging a point source S (Figure 8.10)', intro: 'Kéo S tới mọi vị trí, dự đoán S′ bằng chấm xanh rồi kiểm tra.' },
       'olens-point-task': { fn: (b) => lensLab(b, { mode: 'point', f: 5, d: 9, task: T_INF }), vi: 'Thực hành ảo: S′ ở vô cực', en: 'Virtual practical: S′ at infinity', intro: 'Kéo S sao cho S′ ở vô cực rồi bấm “Kiểm tra”.' },
-      'olens-object': { fn: (b) => lensLab(b, { mode: 'object', f: 5, d: 8, h: 2, table: true }), vi: 'Dựng ảnh của vật AB (Hình 8.11, Bảng 8.1, 8.2)', en: 'Constructing the image of AB (Figure 8.11, Tables 8.1, 8.2)', intro: 'Kéo vật hoặc thấu kính để đổi d; đổi f và loại thấu kính; bấm “Ghi kết quả” để điền Bảng 8.1 hoặc 8.2.' },
+      /* olens-object đã chuyển sang js/tn-quang.js (khung từng bước) */
       'olens-object-task': { fn: (b) => lensLab(b, { mode: 'object', f: 5, d: 8, h: 2, task: T_EQ }), vi: 'Thực hành ảo: ảnh thật bằng vật', en: 'Virtual practical: a real image the size of the object', intro: 'Kéo vật tới khi ảnh thật cao bằng vật rồi bấm “Kiểm tra”.' },
       'obench-demo': { fn: (b) => bench(b, { mode: 'demo', f: 100 }), vi: 'Băng ghế quang học (Hình 8.9, 8.12)', en: 'The optical bench (Figures 8.9, 8.12)', intro: 'Kéo vật, thấu kính và màn; so sánh thấu kính hội tụ và phân kì.' },
-      'obench-silberman': { fn: (b) => bench(b, { mode: 'silberman', f: 100 }), vi: 'Bàn thí nghiệm ảo: phương pháp đối xứng (Hình 9.1, Bảng 9.1)', en: 'Virtual lab bench: the symmetric method (Figure 9.1, Table 9.1)', intro: 'Dịch vật và màn ra xa đều nhau tới khi ảnh rõ nét, đọc d, d′, h, h′ và điền Bảng 9.1.' },
+      /* obench-silberman đã chuyển sang js/tn-tieu-cu.js (khung từng bước) */
       'obench-bessel': { fn: (b) => bench(b, { mode: 'bessel', f: 100 }), vi: 'Phương pháp Bessel (Hình 9.2)', en: 'The Bessel method (Figure 9.2)', intro: 'Giữ L cố định, kéo thấu kính tới hai vị trí cho ảnh rõ nét và tính f = (L² − l²)/(4L).' }
     });
   }

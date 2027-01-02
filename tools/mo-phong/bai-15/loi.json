@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Cắm phích vào ổ, hơi nóng thổi ra ngay."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Bật công tắc, đèn sáng bừng lên."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Vậy dòng điện xoay chiều còn làm được những gì nữa? Em cùng khám phá nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Em không nhìn thấy dòng điện chạy trong dây. Vậy làm sao em biết có dòng điện chạy qua cuộn dây này?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là ba thiết bị dùng dòng điện xoay chiều. Các phích cắm vẫn đang ở ngoài."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Máy sấy tóc đã được cắm điện. Em nhìn đầu máy sấy và chiếc chong chóng."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ tới lượt hai chiếc đèn. Em nhìn xem điều gì xảy ra."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Công tắc của cuộn dây đóng lại. Em nhìn chiếc đinh sắt ở bên dưới."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Còn cơ thể người thì sao? Em nhìn đường nhịp tim trên màn hình."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Dòng điện xoay chiều làm nóng, phát sáng và sinh ra từ trường. Dòng điện đi qua cơ thể thì rất nguy hiểm."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Dòng điện xoay chiều có bốn tác dụng: nhiệt, phát sáng, từ và sinh lí. Em luôn cẩn thận khi dùng điện nhé."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các thiết bị."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo từng phích cắm vào ổ điện, xem thiết bị nào hoạt động."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo cần công tắc xuống để đóng mạch, rồi kéo lên để mở mạch."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Khi chưa cắm điện, không có dòng điện chạy qua. Vì thế, không thiết bị nào hoạt động."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Dòng điện chạy qua làm dây trong đầu máy sấy nóng lên. Đó là tác dụng nhiệt."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Dòng điện chạy qua làm hai chiếc đèn sáng lên. Đó là tác dụng phát sáng."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Dòng điện chạy trong cuộn dây sinh ra từ trường, nên hút được đinh sắt. Đó là tác dụng từ."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Dòng điện đi qua cơ thể làm các cơ co giật, có thể làm tim ngừng đập. Đó là tác dụng sinh lí, rất nguy hiểm."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Bốn tác dụng này giúp ích cho ta rất nhiều. Nhưng em nhớ: không chạm vào ổ điện, và không lại gần trạm biến thế nhé."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Trong nhà máy, nam châm điện dùng để chuyển bột sắt. Em kéo nam châm xuống khay bột, rồi đưa sang thùng bên phải."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Trái tim này đang đập loạn nhịp. Em kéo chiếc máy nhỏ tới gần trái tim, rồi nhìn đường nhịp tim."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Chưa có dòng điện thì thiết bị nằm yên."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Hơi nóng thổi ra là nhờ tác dụng nhiệt."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Đèn sáng là nhờ tác dụng phát sáng."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Có dòng điện, cuộn dây hút chiếc đinh lên ngay."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Hút được đinh sắt là nhờ tác dụng từ."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Vì vậy, ta không bao giờ chạm vào ổ điện."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn chiếc chong chóng và hai chiếc đèn."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nghĩ xem luồng gió từ máy sấy nóng hay lạnh."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn căn phòng: nó sáng hơn hay tối đi?"
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn khoảng cách giữa chiếc đinh và cuộn dây."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nghĩ tới vật nào cũng hút được sắt."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn đường nhịp tim: nó còn đều không?"
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Điều đó chứng tỏ dòng điện có tác dụng gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What can alternating current do?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "AC flows through the wires. It makes heat, it makes light, and it makes a magnet. It is dangerous to our body."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "One plug. Hot air!"
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "One switch. Bright light!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What else can electricity do?"
+ ],
+ [
+  "w_dry",
+  "mau",
+  "en",
+  "This is a hair dryer."
+ ],
+ [
+  "w_bul",
+  "mau",
+  "en",
+  "This is a light bulb."
+ ],
+ [
+  "w_tub",
+  "mau",
+  "en",
+  "This is a tube light."
+ ],
+ [
+  "w_coi",
+  "mau",
+  "en",
+  "This is a coil."
+ ],
+ [
+  "w_nai",
+  "mau",
+  "en",
+  "This is an iron nail."
+ ],
+ [
+  "w_swi",
+  "mau",
+  "en",
+  "This is a switch."
+ ],
+ [
+  "w_plu",
+  "mau",
+  "en",
+  "This is a plug."
+ ],
+ [
+  "w_pin",
+  "mau",
+  "en",
+  "This is a pinwheel."
+ ],
+ [
+  "w_scr",
+  "mau",
+  "en",
+  "This is a screen."
+ ],
+ [
+  "w_mag",
+  "mau",
+  "en",
+  "This is an electromagnet."
+ ],
+ [
+  "w_pow",
+  "mau",
+  "en",
+  "This is iron powder."
+ ],
+ [
+  "w_hea",
+  "mau",
+  "en",
+  "This is the heart."
+ ]
+]

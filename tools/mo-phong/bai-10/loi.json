@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Đây là một chiếc đồng hồ cũ, đang chờ sửa."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Các bánh răng bên trong nhỏ xíu, rất khó nhìn."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Người thợ sửa đồng hồ làm thế nào để nhìn rõ chúng nhỉ?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Em muốn nhìn rõ một bánh răng bé xíu qua kính lúp. Theo em, nên đặt bánh răng ở đâu?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là bên trong chiếc đồng hồ. Em thử tìm bánh răng nhỏ nhất."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Kính lúp được đưa tới phía trên đồng hồ. Em so sánh hình trong kính với bên ngoài."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ nhìn từ bên cạnh. Vật nằm trong khoảng từ kính đến tiêu điểm. Em tìm xem ảnh ở phía nào."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Vật lùi dần, tới đúng tiêu điểm. Em theo dõi xem ảnh đi đâu."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Ba con kiến giống hệt nhau, ba kính có số khác nhau. Em so sánh hình trong ba kính."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Kính lúp là thấu kính hội tụ có tiêu cự ngắn. Đặt vật trong khoảng tiêu cự, ta nhìn thấy ảnh ảo lớn hơn vật."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Kính lúp là thấu kính hội tụ có tiêu cự ngắn. Vật phải đặt trong khoảng tiêu cự, để kính cho một ảnh ảo lớn hơn vật."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với kính lúp."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo kính lúp trên đồng hồ, để tìm và đọc con số nhỏ xíu."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo mũi tên đỏ vào giữa kính và tiêu điểm, tới khi thấy ảnh ảo lớn hơn."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Các bánh răng quá nhỏ, mắt thường khó phân biệt. Vì vậy, người thợ cần một dụng cụ hỗ trợ cho mắt."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Đó là kính lúp: một thấu kính hội tụ có tiêu cự ngắn, có khung đỡ và tay cầm."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Vật nằm giữa quang tâm và tiêu điểm. Ảnh là ảnh ảo, cùng chiều và lớn hơn vật."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Vật ở đúng tiêu điểm thì các tia sáng ló ra song song. Ảnh ở rất xa, ta gọi là ở vô cực."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Số ghi trên kính là số bội giác. Số bội giác càng lớn thì tiêu cự càng ngắn, và quan sát được vật càng nhỏ."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Số bội giác được tính bằng hai mươi lăm chia cho tiêu cự, với tiêu cự đo bằng xen ti mét."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Đặt kính sát trang sách, rồi từ từ dịch kính ra xa. Em kéo kính lên cao, dừng lại khi nhìn rõ nhất."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Đây là giấy kẻ ô, mỗi cạnh ô ứng với một xen ti mét. Em kéo vật, rồi đếm ô để tìm vị trí và chiều cao của ảnh."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Chi tiết quá nhỏ thì mắt khó phân biệt."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Thấu kính hội tụ, tiêu cự chỉ vài xen ti mét."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Ảnh ảo, cùng chiều và lớn hơn vật."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Các tia ló song song, nên ảnh ở vô cực."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Vật phải nằm trong khoảng tiêu cự."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Số bội giác càng lớn, ảnh nhìn càng to."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn kích thước của các bánh răng."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhớ lại: loại thấu kính nào có thể phóng to vật ở gần?"
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em so chiều cao của mũi tên đỏ với mũi tên màu cam."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn hai tia sáng sau kính: chúng có gặp nhau không?"
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn lại vị trí của mũi tên đỏ khi ảnh to và rõ."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em so ba con kiến trong ba kính."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Muốn quan sát vật nhỏ, ta phải đặt vật ở đâu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How do we use a magnifier?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "The gears are tiny. The lens makes them look big. Keep the object inside the focus. At the focus, the image is far. A bigger number, a bigger image."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "An old watch."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Its parts are so small!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How can we see them?"
+ ],
+ [
+  "w_fra",
+  "mau",
+  "en",
+  "This is the frame."
+ ],
+ [
+  "w_han",
+  "mau",
+  "en",
+  "This is the handle."
+ ],
+ [
+  "w_len",
+  "mau",
+  "en",
+  "This is the lens."
+ ],
+ [
+  "w_num",
+  "mau",
+  "en",
+  "This is the magnifying power."
+ ],
+ [
+  "w_gea",
+  "mau",
+  "en",
+  "This is a small gear."
+ ],
+ [
+  "w_wat",
+  "mau",
+  "en",
+  "This is an old watch."
+ ],
+ [
+  "w_obj",
+  "mau",
+  "en",
+  "This is the object."
+ ],
+ [
+  "w_ima",
+  "mau",
+  "en",
+  "This is the image."
+ ],
+ [
+  "w_foc",
+  "mau",
+  "en",
+  "This is the focus."
+ ],
+ [
+  "w_ray",
+  "mau",
+  "en",
+  "This is a light ray."
+ ],
+ [
+  "w_eye",
+  "mau",
+  "en",
+  "This is an eye."
+ ],
+ [
+  "w_ant",
+  "mau",
+  "en",
+  "This is a small ant."
+ ]
+]

@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Trong mỗi tế bào của em, có một bộ nhiễm sắc thể."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Nếu bộ ấy thừa hoặc thiếu một chiếc, thì chuyện gì xảy ra?"
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Em cùng làm nhà di truyền học, quan sát thật kĩ nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Mỗi người thường có hai mươi ba cặp nhiễm sắc thể. Theo em, vì sao có bạn mắc hội chứng Down?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là bộ nhiễm sắc thể của một bạn nữ. Em đếm xem có bao nhiêu cặp."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta xem một bộ nhiễm sắc thể khác. Em nhìn kĩ cặp số hai mươi mốt."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Còn đây là một bộ khác nữa. Em nhìn cặp nhiễm sắc thể giới tính."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Đây là hai mảnh da phóng to. Em so sánh những hạt màu nâu ở hai bên."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đây là một phân tử DNA. Em nhìn xem những gì đang tác động tới nó."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Thừa hoặc thiếu nhiễm sắc thể, hay gene bị biến đổi, đều có thể gây bệnh di truyền. Ta cần giữ môi trường sạch và an toàn."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Bệnh và tật di truyền là do đột biến nhiễm sắc thể hoặc đột biến gene. Em hãy tôn trọng và giúp đỡ các bạn mắc bệnh nhé."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với bộ nhiễm sắc thể."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo chiếc thứ ba vào cặp hai mươi mốt, rồi kéo một chiếc X ra ngoài."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo tấm chắn vào giữa, để bảo vệ phân tử DNA."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Mỗi tế bào có bốn mươi sáu nhiễm sắc thể, xếp thành hai mươi ba cặp."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Cặp số hai mươi mốt có tới ba chiếc. Thừa một nhiễm sắc thể này gây ra hội chứng Down."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Ở đây chỉ còn một nhiễm sắc thể X. Thiếu một chiếc gây ra hội chứng Turner."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Gene tạo melanin bị đột biến, nên da, tóc, mắt có màu nhạt. Đó là bệnh bạch tạng. Thiếu melanin, da không được che khỏi tia UV."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Chất phóng xạ, tia UV, thuốc trừ sâu và nhiều hoá chất có thể làm gene bị đột biến."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Các bạn mắc bệnh di truyền không có lỗi gì cả. Các bạn rất cần được yêu thương và tôn trọng."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Vì sao họ hàng gần không được kết hôn? Mỗi viên bi đỏ là một khả năng con mắc bệnh. Em kéo con chạy để đổi số đời."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Rối loạn chức năng gọi là bệnh. Bất thường hình dạng gọi là tật. Em kéo từng tấm thẻ vào đúng khay."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Hai mươi ba cặp, tất cả là bốn mươi sáu chiếc."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Có ba chiếc thay vì hai chiếc."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Bình thường, bạn nữ có hai chiếc giống nhau ở cặp này."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Những hạt màu nâu ấy chính là melanin."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Hạt melanin che cho nhân tế bào khỏi tia UV."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Vì thế, ta cần tránh xa những tác nhân này."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đếm thử: mỗi ô trên bảng có hai chiếc."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em so sánh ô số hai mươi mốt với ô số hai mươi."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn ô cuối cùng và đếm số chiếc."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn những hạt nhỏ màu nâu ở bên trái."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn các tia màu tím đi tới đâu thì dừng."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhìn thùng có biển cảnh báo màu vàng."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Melanin giúp bảo vệ da khỏi điều gì?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What causes Down syndrome?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "We have twenty three pairs of chromosomes. One extra can cause a problem. One missing can, too. So can a changed gene. Let us keep our genes safe."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Every cell keeps a set."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "What if one is extra?"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Let us look closely!"
+ ],
+ [
+  "w_chr",
+  "mau",
+  "en",
+  "This is a chromosome."
+ ],
+ [
+  "w_p21",
+  "mau",
+  "en",
+  "This is pair twenty one."
+ ],
+ [
+  "w_chx",
+  "mau",
+  "en",
+  "This is the X chromosome."
+ ],
+ [
+  "w_cen",
+  "mau",
+  "en",
+  "This is the centromere."
+ ],
+ [
+  "w_mic",
+  "mau",
+  "en",
+  "This is a microscope."
+ ],
+ [
+  "w_ski",
+  "mau",
+  "en",
+  "This is skin."
+ ],
+ [
+  "w_hai",
+  "mau",
+  "en",
+  "This is hair."
+ ],
+ [
+  "w_mel",
+  "mau",
+  "en",
+  "This is melanin."
+ ],
+ [
+  "w_uvr",
+  "mau",
+  "en",
+  "These are U V rays."
+ ],
+ [
+  "w_dna",
+  "mau",
+  "en",
+  "This is D N A."
+ ],
+ [
+  "w_gen",
+  "mau",
+  "en",
+  "This is a gene."
+ ],
+ [
+  "w_shi",
+  "mau",
+  "en",
+  "This is a shield."
+ ]
+]

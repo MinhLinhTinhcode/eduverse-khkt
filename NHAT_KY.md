@@ -4,6 +4,93 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 02/01/2027 — Bản 2.44: tráng bạc (Bài 29), thuỷ phân tinh bột (Bài 30)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo bảng việc nhóm gửi):** làm tiếp từ bản 2.43 của giáo viên hướng dẫn; viết `js/tn-ong-nghiem.js`, ảnh bìa, kiểm thử; sửa hướng dẫn hoạt động trong Bài 29, 30. Câu dự đoán, nhận xét do AI viết nháp, nhóm cần đọc và sửa thành câu của mình.
+
+**Kết quả thử (máy thử):** `npm test` 332/332; tn-ong-nghiem 168/168; tn-day-hoat-dong 240/240; tn-mach 153/153; khung-tn 147/147; tn-den 70/70; the-thi-nghiem 110/110; giao-dien 10391/10391. Đính chính: lần đẩy đầu (commit trước) ghi giao-dien đạt là sai, lúc đó còn 4 lỗi con trỏ; đã sửa và chạy lại.
+
+**Chưa kiểm tra được:** điện thoại thật; nội dung chờ giáo viên duyệt.
+
+## 01/01/2027 — Bản 2.43: ba thí nghiệm dãy hoạt động hoá học (Bài 19)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** viết `js/tn-day-hoat-dong.js`; dựng ba ảnh bằng Blender (`tools/hinh-3d/bia_hoa.py`). Câu dự đoán, nhận xét do AI soạn nháp; nhóm chưa chọn câu.
+
+**Kết quả thử:** `npm test` 327/327; tn-day-hoat-dong 240/240, tn-cam-ung 210/210, tn-quang 201/201, tn-mach 153/153, tn-den 70/70, khung-tn 147/147, the-thi-nghiem 110/110, bat-dau 110/110, giao-dien 10391/10391, noi-de-dich 191/191, tai-khoan 69/69, giao-bai 132/132 (đồng hồ thử đặt ban ngày).
+
+**Chưa kiểm tra được:** điện thoại thật.
+
+## 01/01/2027 — Bản 2.42: đo tiêu cự (Bài 9), cảm ứng điện từ (Bài 14)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** viết `js/tn-tieu-cu.js`, `js/tn-cam-ung.js`; dựng ba ảnh bằng Blender (`tools/hinh-3d/bia_camung.py`). Câu dự đoán, nhận xét do AI soạn nháp; nhóm chưa chọn câu.
+
+**Kết quả thử:** `npm test` 321/321; tn-cam-ung 210/210, tn-quang 201/201, tn-mach 153/153, tn-den 70/70, khung-tn 147/147, the-thi-nghiem 110/110, bat-dau 110/110, giao-dien 10391/10391, noi-de-dich 191/191, tai-khoan 69/69, giao-bai 132/132 (đồng hồ thử đặt ban ngày).
+
+**Chưa kiểm tra được:** điện thoại thật.
+
+## 01/01/2027 — Bản 2.41: ba thí nghiệm ánh sáng (Bài 5, 6, 8)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** viết `js/tn-quang.js` theo gợi ý ở tệp 52 của giáo viên hướng dẫn; dựng ba ảnh bằng Blender (`tools/hinh-3d/bia_quang.py`). Câu dự đoán, nhận xét do AI soạn nháp; nhóm chưa chọn câu.
+
+**Kết quả thử:** `npm test` 312/312; tn-quang 201/201, tn-mach 153/153, tn-den 70/70, khung-tn 147/147, the-thi-nghiem 110/110, bat-dau 110/110, giao-dien 10391/10391, noi-de-dich 191/191, tai-khoan 69/69, giao-bai 132/132 (đồng hồ thử đặt ban ngày, vì sau 21 giờ máy không hiện thông báo).
+
+**Chưa kiểm tra được:** điện thoại thật.
+
+## 01/01/2027 — Bản 2.40.1: ảnh đại diện riêng cho 9 thí nghiệm điện
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo góp ý của giáo viên hướng dẫn):** dựng 9 ảnh bằng Blender (`tools/hinh-3d/bia_dien.py`).
+
+## 01/01/2027 — Bản 2.40: mạch nối tiếp và song song (Bài 12)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** viết `js/tn-mach.js` theo gợi ý ở tệp 52 của giáo viên hướng dẫn. Câu dự đoán, nhận xét do AI soạn nháp; nhóm chưa chọn câu.
+
+**Kết quả thử:** `npm test` 304/304; tn-mach 153/153, tn-den 70/70, khung-tn 147/147, the-thi-nghiem 110/110, bat-dau 110/110, giao-dien 10391/10391.
+
+**Chưa kiểm tra được:** điện thoại thật.
+
+## 01/01/2027 — Bản 2.39.1: bớt một nút ở trang đầu
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo góp ý của giáo viên hướng dẫn):** bỏ nút "Tiếng Anh trên lớp" ở trang đầu giáo viên; Luyện nói mở đúng phần theo vai.
+
+**Kết quả thử:** `npm test` 298/298; bat-dau 110/110, noi-de-dich 191/191, tai-khoan 69/69.
+
+## 01/01/2027 — Bản 2.39: đủ 51 mô hình 3D trong app
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo yêu cầu của giáo viên hướng dẫn: kho 3D chưa hiện đủ)**
+- Tách 21 tệp mẫu số 31 đến 51 thành trang trong app; gắn thẻ vào bài; ảnh đại diện; hình 2D dự phòng; mục "Tất cả 3D".
+- Ảnh đại diện riêng cho thí nghiệm Hình 11.1 (bản 2.38.1).
+
+**Kết quả thử:** `npm test` 298/298; `e2e-mo-phong-mau.mjs` ở 1280 × 760: 21 mô hình, mỗi mô hình 198 đến 203 bước đạt, có làm đủ ba nhiệm vụ bằng chuột; mở cả 21 ở 360 px và 1280 px không lỗi; kiểm kiến thức `e2e-khoa-hoc.mjs` 56/56 (số 31 đến 40); giao-dien 10391/10391, the-thi-nghiem 110/110, bat-dau 106/106, linh-vat 48/48, tn-den 70/70, khung-tn 147/147.
+
+**Chưa kiểm tra được:** điện thoại thật; tốc độ trên máy yếu; nội dung chờ giáo viên bộ môn duyệt.
+
+## 01/01/2027 — Bản 2.38: làm lại thí nghiệm Hình 11.1
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo góp ý của giáo viên hướng dẫn: thí nghiệm cũ rối, khó thực hiện)**
+- Viết `js/tn-den.js`; thêm lần đo một chạm vào `js/khung-tn.js`; sửa hướng dẫn hoạt động trong Bài 11.
+
+**Kết quả thử:** `npm test` 256/256; trình duyệt tự động: tn-den 70/70, khung-tn 147/147, the-thi-nghiem 102/102, bat-dau 106/106, linh-vat 48/48, giao-dien 10391/10391, noi-de-dich 191/191, tai-khoan 69/69, giao-bai 132/132.
+
+**Chưa kiểm tra được:** điện thoại thật; trị số R₁, R₂, R₃ chờ giáo viên duyệt.
+
 ## 23/12/2026 — Prompt tổng và Giai đoạn 1 (sửa lỗi, khoá an toàn)
 
 **Học sinh quyết định**
@@ -632,3 +719,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** gộp; một chỗ đụng nhau ở `NHAT_KY.md`, giữ cả hai phần; `wrangler.toml` giữ nguyên; sửa số phiên bản trong `package-lock.json`; chạy kiểm thử.
 
 **Kết quả thử (máy thử, giả lập giọng nói, không phải người dùng):** `npm test` 251/251; e2e-giao-dien 10391/10391; e2e-noi-de-dich 191/191; e2e-khung-tn 147/147; e2e-giao-bai 132/132 (giờ ban ngày); e2e-bat-dau 106/106; e2e-the-thi-nghiem 96/96; e2e-tai-khoan 69/69; e2e-linh-vat 48/48; e2e-phat-am 15/15. Chưa thử trên điện thoại và micro thật.
+
+## 31/12/2026: bản 2.37, đối chiếu bản rà soát 30 mô phỏng
+
+**Nhóm yêu cầu:** kiểm tra các góp ý trong tệp có đúng không rồi sửa; tự tìm thêm lỗi, chỗ phức tạp; đổi tên dài, khó hình dung.
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude):** đối chiếu từng mục với mã và hình, sửa lỗi ma sát ở Bài 3, sửa câu chữ, đặt lại tên, gập hướng dẫn, viết kiểm thử và bảng `docs/RA_SOAT_30_MO_PHONG.md`.
+
+**Kết quả thử (máy thử, không phải người dùng):** `npm test` 253/253; e2e-giao-dien 10391/10391; e2e-khung-tn 147/147; e2e-bat-dau 106/106; e2e-the-thi-nghiem 102/102; e2e-bai-do 26/26; mô hình Bài 3, 16, 51 đạt hết. Chưa thử trên điện thoại thật; tên mới và kiến thức chờ giáo viên duyệt.

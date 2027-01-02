@@ -429,3 +429,16 @@ html[data-theme="dark"] .tk .tk__grid--hinh .tk__c { box-shadow: inset 0 2px 0 r
 .tk__h.tk__h--vai { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 14px; } .tk__h--vai .tk__t { margin: 0; line-height: 1.25; } .bdau .bdau-h { margin-top: 12px; }
 .doi-vai svg { flex: none; } .doi-vai { flex: none; } @media (max-width: 480px) { .tk__h.tk__h--vai .tk__t { font-size: 1.12rem !important; white-space: nowrap; } .doi-vai { gap: 5px; padding: 3px 9px 3px 5px; font-size: 1rem; } .doi-vai img { width: 34px; height: 34px; } .doi-vai svg { width: 18px; height: 18px; } }
 .gd-hero img.gd-lv { width: min(32%, 290px); margin-right: 3%; } @media (max-width: 720px) { .gd-hero img.gd-lv { width: 128px; margin-right: 0; } }
+/* Hướng dẫn thí nghiệm gập lại; số hình SGK một dòng nhỏ */
+.sim__hd { margin: 0 0 10px; } .sim__hd summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #cfe2ec; border-radius: 12px; background: #fff; color: #0b4f86; font-weight: 700; cursor: pointer; list-style: none; }
+.sim__hd summary::-webkit-details-marker { display: none; } .sim__hd summary::before { content: "?"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #0b6fb8; color: #fff; } .sim__hd summary span { font-weight: 400; font-size: .9em; color: #4a6172; }
+.sim__hd summary:focus-visible { outline: 3px solid #0b6fb8; outline-offset: 2px; } .sim__hd[open] .olab__hint { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: #eef7fc; }
+.sim__sgk { display: block; margin: 2px 0 0; font-size: .9rem; color: #4a6172; } .sim__intro:empty { display: none; }
+html[data-theme="dark"] .sim__hd summary { background: #14304a; border-color: #35566f; color: #d6ecfa; } html[data-theme="dark"] .sim__hd summary span, html[data-theme="dark"] .sim__sgk { color: #b5cbd9; } html[data-theme="dark"] .sim__hd[open] .olab__hint { background: #14304a; }
+/* Ô chọn nằm cạnh chữ, đủ to để chạm; chữ Việt và Anh không dính nhau */
+.sim .olab__ctl:has(> input:is([type="checkbox"], [type="radio"])) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; }
+.sim .olab input:is([type="checkbox"], [type="radio"]) { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #0b6fb8; }
+.sim .olab label > .vi + .en, .sim .olab label > span > .vi + .en, .sim .olab b > .vi + .en, .sim .olab strong > .vi + .en { margin-left: .4em; }
+.sim .olab input:is([type="text"], :not([type])) { min-height: 44px; padding: 0 12px; border: 1.5px solid #b9d3e2; border-radius: 10px; font-size: 1rem; }
+:where(.sim__body) .vi + .en { margin-left: .4em; } .sim .sim__body [hidden] { display: none !important; } .sim__hd[open] .chl-hint { margin: 10px 0 0; } .sim__hd .chl-hint > :is(.vi, .en) { display: block; margin: 0; }
+.sim .sim__body input:is([type="range"], [type="number"]) { min-height: 44px; }

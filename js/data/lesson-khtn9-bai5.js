@@ -106,8 +106,8 @@
         FIG('khtn5f', '5.3', 'Một tia sáng tới mặt nước', 'A light ray meeting the water surface', true),
         { t: 'h2', n: 'II', vi: 'Định luật khúc xạ ánh sáng', en: 'The law of refraction' },
         { t: 'activity', no: 2, title: { vi: 'Thí nghiệm 2: Mối liên hệ giữa góc khúc xạ và góc tới', en: 'Experiment 2: Relating the angle of refraction to the angle of incidence' },
-          vi: 'Dụng cụ và bố trí như Thí nghiệm 1. Chiếu tia sáng vào điểm tới I (tâm vòng chia độ) lần lượt với góc tới 0°, 20°, 40°, 60°, 80°. Đọc góc khúc xạ tương ứng và ghi vào bảng theo mẫu Bảng 5.1. Em có thể làm trên mô phỏng dưới đây: kéo chấm S để đổi góc tới, bấm “Ghi kết quả”.',
-          en: 'Same apparatus and set-up as Experiment 1. Send the ray to I (the centre of the protractor) with angles of incidence 0°, 20°, 40°, 60°, 80°. Read each angle of refraction and fill in a table like Table 5.1. You can do this in the simulation below: drag the dot S to change i and press “Record”.', items: [] }
+          vi: 'Dụng cụ và bố trí như Thí nghiệm 1. Chiếu tia sáng vào điểm tới I (tâm vòng chia độ) lần lượt với góc tới 0°, 20°, 40°, 60°, 80°. Đọc góc khúc xạ tương ứng và ghi vào bảng theo mẫu Bảng 5.1. Em có thể làm trên mô phỏng dưới đây: kéo đèn (hoặc bấm nút) tới từng góc, đọc góc khúc xạ rồi nhập số.',
+          en: 'Same apparatus and set-up as Experiment 1. Send the ray to I (the centre of the protractor) with angles of incidence 0°, 20°, 40°, 60°, 80°. Read each angle of refraction and fill in a table like Table 5.1. You can do this in the simulation below: drag the lamp (or press the button) to each angle, read r and type it in.', items: [] }
       ] },
       { number: 27, blocks: [
         { t: 'p', vi: 'Bảng 5.1 (kết quả đo với thuỷ tinh có chiết suất xấp xỉ 1,5; các góc làm tròn đến độ):', en: 'Table 5.1 (measured with glass of refractive index about 1.5; angles rounded to whole degrees):' },

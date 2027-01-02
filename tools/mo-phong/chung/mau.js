@@ -83,9 +83,10 @@ export function nhiemVu(DS, o) {
   if (K && T.length) setInterval(() => { const a = +K.min || 0, i = Math.round((K.value - a) / ((+K.max || 4) - a) * (T.length - 1)); if (i !== nay) { nay = i; T.forEach((x, j) => x.classList.toggle('nay', j === i)); } }, 120);
   setInterval(() => {
     if (!o.mo()) { cho = false; return; }
-    if (nv.i < DS.length && cham && DS[nv.i][0]()) { nv.i++; cho = true; cham = false; o.ding(1); ve(); }
+    if (nv.i < DS.length && cham && DS[nv.i][0]()) { nv.i++; cho = true; cham = nv.tha = false; o.ding(1); ve(); }
     if (cho && !o.ban()) { cho = false; o.say(nv.i >= DS.length ? ['nvhet'] : ['nvok' + (nv.i - 1), 'nv' + nv.i]); }
   }, 200);
+  Object.defineProperty(nv, 'cham', { set(v) { cham = !!v; } });   // mẫu mới tự báo khi em vừa thả vật hay chạm chấm sáng
   return nv;
 }
 
@@ -107,6 +108,8 @@ export function ngheTim(o) {
   const het = () => { t.chon = () => {}; o.name(null); o.ding(1); el('scr').innerHTML = o.head('I know ' + t.ds.length + ' new words!', 'Em đã tìm đúng:', '') + '<div class="cards">' + t.ds.map((k) => '<div class="card"><b lang="en">' + o.PARTS[k][0] + '</b><span>' + o.PARTS[k][1] + '</span></div>').join('') + '</div><div class="two"><button id="ntn">Chơi lại</button><button id="ntq" class="go">Quay lại</button></div>'; el('ntn').onclick = () => t.mo(); el('ntq').onclick = () => o.go(3); };
   t.chon = () => {};
   /* chờ hai khung hình để mô hình đứng yên rồi mới lấy các bộ phận đang thấy được; cảnh có ít hơn hai bộ phận thì chuyển mức */
-  t.mo = () => { t.on = true; o.don(); const thu = (L) => requestAnimationFrame(() => requestAnimationFrame(() => { if (!t.on) return; const A = tron(o.avail()); if (A.length < 2 && L.length) { o.muc(L[0]); thu(L.slice(1)); return; } if (!A.length) { o.go(3); return; } t.ds = A.slice(0, 3); t.i = 0; hoi(); })); thu([3, 2, 1, 4]); };
+  t.mo = () => { t.on = true; o.don(); const thu = (L) => requestAnimationFrame(() => requestAnimationFrame(() => { if (!t.on) return; const A = tron(o.avail()); if (A.length < 2 && L.length) { o.muc(L[0]); thu(L.slice(1)); return; } if (!A.length) { o.go(3); return; } t.ds = A.slice(0, 3); t.i = 0; hoi();
+    /* bảng câu hỏi làm khung hình đổi cỡ: chỉ giữ bộ phận vẫn còn thấy trong khung mới */
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!t.on || t.i) return; const B = o.avail(), C = A.filter((k) => B.includes(k)).slice(0, 3); if (C.length && C.join() !== t.ds.join()) { t.ds = C; hoi(); } })); })); thu([3, 2, 1, 4]); };
   return t;
 }

@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Mình là ruồi giấm. Mình có thân xám và đôi cánh dài."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn bạn mình thì khác. Bạn ấy có thân đen và đôi cánh rất ngắn."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Hai đặc điểm này luôn đi cùng nhau. Bí mật nằm trong tế bào. Em cùng tìm nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Ở ruồi giấm, thân xám luôn đi cùng cánh dài, thân đen luôn đi cùng cánh cụt. Theo em, vì sao?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Trên bàn có hai con ruồi giấm thuần chủng. Em so sánh màu thân và chiều dài cánh của chúng."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Người ta cho hai con ruồi này lai với nhau. Em nhìn xem các ruồi con trông như thế nào."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Lần này, ruồi đực đời con được lai với ruồi cái thân đen, cánh cụt. Em nhìn xem ruồi con có mấy kiểu."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Ta nhìn vào tế bào của ruồi đực đời con. Em xem hai gene nằm ở đâu, và tách ra thế nào khi tạo giao tử."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Mỗi tinh trùng gặp một tế bào trứng. Em nhìn xem mỗi hợp tử nở ra con ruồi nào."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Hai gene cùng nằm trên một nhiễm sắc thể. Khi tạo giao tử, chúng đi cùng nhau, nên hai tính trạng cũng di truyền cùng nhau. Đó là di truyền liên kết."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Hai gene trên cùng một nhiễm sắc thể thì đi cùng nhau. Vì vậy, hai tính trạng luôn đi cùng nhau."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để so sánh hai con ruồi."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Cầm ruồi đực thân xám, đưa tới gặp ruồi cái thân đen, xem ruồi con có mấy kiểu."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo hai nhiễm sắc thể rời nhau, để tạo ra hai loại tinh trùng."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Đây là hai dòng ruồi thuần chủng. Một dòng thân xám, cánh dài. Dòng kia thân đen, cánh cụt."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Ruồi con đời thứ nhất đều có thân xám, cánh dài. Vậy thân xám và cánh dài là các tính trạng trội."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Lai phân tích chỉ cho hai kiểu ruồi, với tỉ lệ một một. Không có con thân xám cánh cụt, cũng không có con thân đen cánh dài."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Gene màu thân và gene chiều dài cánh nằm trên cùng một nhiễm sắc thể. Vì thế, ruồi đực chỉ tạo ra hai loại tinh trùng."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Tinh trùng nào mang gene thân xám thì cũng mang gene cánh dài. Hai gene đi cùng nhau, nên hai tính trạng cũng đi cùng nhau."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Hiện tượng này gọi là di truyền liên kết. Con người dùng nó để chọn ra những giống cây tốt."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Nếu hai gene nằm trên hai cặp nhiễm sắc thể khác nhau thì sao? Em kéo gene chiều dài cánh sang cặp bên cạnh, rồi đếm số kiểu ruồi con."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Nhà chọn giống muốn cây ngô vừa kháng sâu, vừa chịu được thuốc diệt cỏ. Em kéo hai gene tốt vào nhiễm sắc thể, xem đời con thế nào."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Con ruồi bên phải có thân màu đen và đôi cánh rất ngắn."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Tất cả ruồi con đều có thân xám và cánh dài."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Chỉ có ruồi thân xám cánh dài, và ruồi thân đen cánh cụt."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Hai vòng gene cùng nằm trên một thanh màu đỏ."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Một loại mang nhiễm sắc thể đỏ, một loại mang nhiễm sắc thể xanh."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Hai gene cùng nằm trên một nhiễm sắc thể, nên luôn đi cùng nhau."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em nhìn màu thân và đôi cánh của con ruồi bên phải."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhìn kĩ các ruồi con ở phía trước."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em nhìn hai nhóm ruồi con ở phía trước."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em tìm hai vòng gene trên thanh màu đỏ."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em đếm số tinh trùng khác nhau vừa được tạo ra."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em nhớ lại vị trí của hai gene trên thanh màu đỏ."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Ruồi đực đời con tạo ra mấy loại tinh trùng?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "Why do two traits stay together?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Two genes on one chromosome travel together. So two traits stay together."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "I have a grey body and long wings."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "My friend is black, with short wings."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "What is the secret inside our cells?"
+ ],
+ [
+  "w_gre",
+  "mau",
+  "en",
+  "This is a grey body."
+ ],
+ [
+  "w_bla",
+  "mau",
+  "en",
+  "This is a black body."
+ ],
+ [
+  "w_lwi",
+  "mau",
+  "en",
+  "These are long wings."
+ ],
+ [
+  "w_swi",
+  "mau",
+  "en",
+  "These are short wings."
+ ],
+ [
+  "w_eye",
+  "mau",
+  "en",
+  "This is a red eye."
+ ],
+ [
+  "w_bot",
+  "mau",
+  "en",
+  "This is a glass bottle."
+ ],
+ [
+  "w_ban",
+  "mau",
+  "en",
+  "This is a banana."
+ ],
+ [
+  "w_chr",
+  "mau",
+  "en",
+  "This is a chromosome."
+ ],
+ [
+  "w_gen",
+  "mau",
+  "en",
+  "This is a tiny gene."
+ ],
+ [
+  "w_spe",
+  "mau",
+  "en",
+  "This is a sperm cell."
+ ],
+ [
+  "w_egg",
+  "mau",
+  "en",
+  "This is an egg cell."
+ ],
+ [
+  "w_cor",
+  "mau",
+  "en",
+  "This is a corn plant."
+ ]
+]

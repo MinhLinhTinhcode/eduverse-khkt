@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Đây là nguồn điện, nơi dòng điện bắt đầu."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Còn đây là bóng đèn nhỏ, đang chờ được thắp sáng."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Dòng điện sẽ đi đường nào nhỉ? Em cùng lắp mạch nhé."
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Có hai bóng đèn, một nguồn điện và một số dây nối. Theo em, mắc hai bóng đèn thế nào để khi một bóng bị cháy thì bóng kia vẫn sáng?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Đây là năm dụng cụ để lắp một mạch điện. Em tìm xem dụng cụ nào đo cường độ dòng điện."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Ta lần lượt thay ba điện trở khác nhau vào mạch. Em so sánh độ sáng của bóng đèn trong ba trường hợp."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ ta kéo biến trở để tăng dần hiệu điện thế. Em nhìn kim ampe kế và các điểm trên đồ thị."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Hai điện trở nối tiếp nằm trên cùng một đường đi. Em đọc số chỉ của hai ampe kế."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Hai điện trở song song nằm trên hai nhánh. Em xem dòng điện chia ra thế nào."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Hiệu điện thế càng lớn thì cường độ dòng điện càng lớn. Trong đoạn mạch nối tiếp, cường độ dòng điện như nhau ở mọi điểm. Trong đoạn mạch song song, dòng điện mạch chính bằng tổng các dòng điện mạch nhánh."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Định luật Ohm: cường độ dòng điện tỉ lệ thuận với hiệu điện thế và tỉ lệ nghịch với điện trở. Nhờ mắc song song, một bóng đèn bị cháy thì bóng kia vẫn sáng."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với các dụng cụ."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo con chạy của biến trở, tới khi ampe kế chỉ một phẩy năm ampe."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Lắp bóng đèn thứ hai, rồi tháo một bóng ra, sao cho bóng kia vẫn sáng."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Ampe kế đo cường độ dòng điện. Nguồn điện, công tắc, dây nối và bóng đèn tạo thành một mạch kín thì có dòng điện."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Điện trở có tác dụng cản trở dòng điện. Điện trở càng lớn, dòng điện càng nhỏ, bóng đèn càng yếu."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Các điểm nằm trên một đường thẳng đi qua gốc toạ độ. Vậy cường độ dòng điện tỉ lệ thuận với hiệu điện thế."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Hai ampe kế chỉ như nhau, vì chỉ có một đường đi. Điện trở tương đương bằng tổng hai điện trở."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Dòng điện chia vào hai nhánh rồi gặp lại nhau. Dòng điện mạch chính bằng tổng hai dòng điện mạch nhánh."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Chỉ cần đổi cách mắc dây, dòng điện đã đi một con đường khác."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Đây là một đoạn dây dẫn được kẹp ở hai đầu. Em kéo cho dây dài ra, rồi kéo cho dây to lên, xem điện trở thay đổi thế nào."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Điện trở nhỏ thường được ghi trị số bằng các vòng màu. Em chạm vào từng vòng để đổi màu, rồi đọc trị số."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Ampe kế đo cường độ dòng điện, còn vôn kế đo hiệu điện thế."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Điện trở lớn hơn cản trở dòng điện nhiều hơn."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Ở ba vôn, dòng điện là không phẩy năm ampe. Ở sáu vôn, dòng điện là một ampe."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Dòng điện chỉ có một đường đi, nên ở đâu cũng như nhau."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Sáu cộng mười bằng mười sáu ôm."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Không phẩy sáu cộng một bằng một phẩy sáu ampe."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em tìm mặt đồng hồ có chữ a."
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em nhớ lại bóng đèn khi lắp điện trở thứ ba."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em so sánh số chỉ của ampe kế ở ba vôn và ở sáu vôn."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn hai chiếc kim ampe kế."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Khi mắc nối tiếp, ta cộng các điện trở lại."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em cộng thử số chỉ của hai ampe kế trên hai nhánh."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Sáu ôm nối tiếp với mười ôm, điện trở tương đương là bao nhiêu?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "How should we connect two bulbs?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "Current flows in a circuit. A resistor slows it down. More volts give more amps. In series, it stays the same. In parallel, it splits."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "Here is a power supply."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Look at this little bulb!"
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "Which way will current go?"
+ ],
+ [
+  "w_pin",
+  "mau",
+  "en",
+  "This is a power supply."
+ ],
+ [
+  "w_swi",
+  "mau",
+  "en",
+  "This is a switch."
+ ],
+ [
+  "w_bul",
+  "mau",
+  "en",
+  "This is a light bulb."
+ ],
+ [
+  "w_res",
+  "mau",
+  "en",
+  "This is a resistor."
+ ],
+ [
+  "w_amm",
+  "mau",
+  "en",
+  "This is an ammeter."
+ ],
+ [
+  "w_vol",
+  "mau",
+  "en",
+  "This is a voltmeter."
+ ],
+ [
+  "w_wir",
+  "mau",
+  "en",
+  "This is a wire."
+ ],
+ [
+  "w_cur",
+  "mau",
+  "en",
+  "This is an electric current."
+ ],
+ [
+  "w_rhe",
+  "mau",
+  "en",
+  "This is a rheostat."
+ ],
+ [
+  "w_gra",
+  "mau",
+  "en",
+  "This is a graph."
+ ],
+ [
+  "w_ser",
+  "mau",
+  "en",
+  "This is a series circuit."
+ ],
+ [
+  "w_par",
+  "mau",
+  "en",
+  "This is a parallel circuit."
+ ]
+]

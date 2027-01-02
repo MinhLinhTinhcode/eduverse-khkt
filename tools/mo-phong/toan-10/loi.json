@@ -1,0 +1,326 @@
+[
+ [
+  "i1",
+  "mau",
+  "vi",
+  "Chào em! Đây là một khối gỗ nhỏ xíu."
+ ],
+ [
+  "i2",
+  "mau",
+  "vi",
+  "Nhiều khối nhỏ xếp thành một khối lập phương lớn."
+ ],
+ [
+  "i3",
+  "mau",
+  "vi",
+  "Biết số khối nhỏ, em có tìm được cạnh của khối lớn không?"
+ ],
+ [
+  "pred",
+  "mau",
+  "vi",
+  "Bạn Nam có hai mươi bảy khối gỗ nhỏ, xếp vừa khít thành một khối lập phương lớn. Theo em, mỗi cạnh có mấy khối?"
+ ],
+ [
+  "o0",
+  "mau",
+  "vi",
+  "Các khối gỗ đang xếp lại với nhau. Em đếm xem có bao nhiêu khối."
+ ],
+ [
+  "o1",
+  "mau",
+  "vi",
+  "Lần này có hai mươi bảy khối. Em nhìn xem mỗi cạnh có mấy khối."
+ ],
+ [
+  "o2",
+  "mau",
+  "vi",
+  "Bây giờ là sáu mươi tư khối. Em nhìn bảng phấn, xem kí hiệu mới."
+ ],
+ [
+  "o3",
+  "mau",
+  "vi",
+  "Đây là các cột số, có cột đi lên, có cột đi xuống. Em nhìn cột ứng với số âm."
+ ],
+ [
+  "o4",
+  "mau",
+  "vi",
+  "Đây là chiếc thùng bìa hình lập phương, không có nắp. Em nhìn xem khi mở ra thì có mấy mặt."
+ ],
+ [
+  "sum",
+  "mau",
+  "vi",
+  "Cạnh bằng ba thì thể tích bằng hai mươi bảy. Vì thế, căn bậc ba của hai mươi bảy là ba."
+ ],
+ [
+  "fin",
+  "mau",
+  "vi",
+  "Căn bậc ba của một số a là số x, sao cho x mũ ba bằng a. Mỗi số đều có đúng một căn bậc ba."
+ ],
+ [
+  "nv0",
+  "mau",
+  "vi",
+  "Chạm đủ năm chấm sáng, để làm quen với khối lập phương."
+ ],
+ [
+  "nv1",
+  "mau",
+  "vi",
+  "Kéo hai lớp còn lại đặt lên trên, để xếp đủ hai mươi bảy khối."
+ ],
+ [
+  "nv2",
+  "mau",
+  "vi",
+  "Kéo góc của khối lập phương, tới khi có đúng sáu mươi tư khối."
+ ],
+ [
+  "g0",
+  "mau",
+  "vi",
+  "Mỗi cạnh có hai khối. Hai nhân hai nhân hai, bằng tám khối."
+ ],
+ [
+  "g1",
+  "mau",
+  "vi",
+  "Có ba lớp, mỗi lớp chín khối. Vậy cạnh bằng ba thì thể tích là hai mươi bảy."
+ ],
+ [
+  "g2",
+  "mau",
+  "vi",
+  "Bốn mũ ba bằng sáu mươi tư. Nên căn bậc ba của sáu mươi tư là bốn. Số ba nhỏ ở góc gọi là chỉ số của căn."
+ ],
+ [
+  "g3",
+  "mau",
+  "vi",
+  "Trừ ba, mũ ba, bằng trừ hai mươi bảy. Nên căn bậc ba của trừ hai mươi bảy là trừ ba."
+ ],
+ [
+  "g4",
+  "mau",
+  "vi",
+  "Thể tích là hai trăm mười sáu, nên cạnh thùng dài sáu đề xi mét. Mở ra có năm mặt vuông, cần một trăm tám mươi đề xi mét vuông bìa."
+ ],
+ [
+  "g5",
+  "mau",
+  "vi",
+  "Căn bậc hai chỉ có với số không âm. Còn căn bậc ba thì số nào cũng có, và chỉ có đúng một."
+ ],
+ [
+  "ob",
+  "mau",
+  "vi",
+  "Chiếc máy này tính căn bậc ba của hai x cộng năm. Em thả một quả bóng số vào phễu, xem số nào đi ra."
+ ],
+ [
+  "bn",
+  "mau",
+  "vi",
+  "Người thợ cần làm một thùng tôn có thể tích bảy trăm ba mươi đề xi mét khối. Em kéo góc thùng để tìm chiều dài cạnh."
+ ],
+ [
+  "y00",
+  "mau",
+  "vi",
+  "Hai lớp, mỗi lớp bốn khối, là tám khối."
+ ],
+ [
+  "y10",
+  "mau",
+  "vi",
+  "Ba nhân ba nhân ba bằng hai mươi bảy."
+ ],
+ [
+  "y20",
+  "mau",
+  "vi",
+  "Bốn mũ ba bằng sáu mươi tư."
+ ],
+ [
+  "y30",
+  "mau",
+  "vi",
+  "Vì trừ ba, mũ ba, bằng trừ hai mươi bảy."
+ ],
+ [
+  "y31",
+  "mau",
+  "vi",
+  "Mỗi cột chỉ ứng với một số x."
+ ],
+ [
+  "y40",
+  "mau",
+  "vi",
+  "Sáu mũ ba bằng hai trăm mười sáu."
+ ],
+ [
+  "h00",
+  "mau",
+  "vi",
+  "Em đếm từng lớp: lớp dưới có mấy khối, lớp trên có mấy khối?"
+ ],
+ [
+  "h10",
+  "mau",
+  "vi",
+  "Em đếm số khối nằm dọc theo một cạnh."
+ ],
+ [
+  "h20",
+  "mau",
+  "vi",
+  "Em tìm số nào nhân với chính nó ba lần thì được sáu mươi tư."
+ ],
+ [
+  "h30",
+  "mau",
+  "vi",
+  "Em nhìn cột đi xuống sâu nhất, rồi đọc số x ở dưới."
+ ],
+ [
+  "h31",
+  "mau",
+  "vi",
+  "Em nhìn xem có hai cột nào cao bằng nhau không."
+ ],
+ [
+  "h40",
+  "mau",
+  "vi",
+  "Em thử lấy sáu nhân sáu nhân sáu."
+ ],
+ [
+  "q31",
+  "mau",
+  "vi",
+  "Câu tiếp theo. Mỗi số có bao nhiêu căn bậc ba?"
+ ],
+ [
+  "exp",
+  "mau",
+  "vi",
+  "Em hiểu rồi đấy! Giờ em thử ghép thành một câu tiếng Anh nhé."
+ ],
+ [
+  "kp",
+  "mau",
+  "vi",
+  "Đến lượt em rồi! Em thử làm ba nhiệm vụ nhỏ này nhé."
+ ],
+ [
+  "e_pred",
+  "mau",
+  "en",
+  "What is the cube root of twenty seven?"
+ ],
+ [
+  "e_fin",
+  "mau",
+  "en",
+  "A cube has equal edges. Edge three makes twenty seven. So the cube root is three. Negative numbers have one, too. We can find the edge of a box."
+ ],
+ [
+  "w_s1",
+  "mau",
+  "en",
+  "One little block."
+ ],
+ [
+  "w_s2",
+  "mau",
+  "en",
+  "Many blocks make a big cube."
+ ],
+ [
+  "w_s3",
+  "mau",
+  "en",
+  "How long is its edge?"
+ ],
+ [
+  "w_uni",
+  "mau",
+  "en",
+  "This is a unit cube."
+ ],
+ [
+  "w_edg",
+  "mau",
+  "en",
+  "This is an edge."
+ ],
+ [
+  "w_fac",
+  "mau",
+  "en",
+  "This is a face."
+ ],
+ [
+  "w_ver",
+  "mau",
+  "en",
+  "This is a corner."
+ ],
+ [
+  "w_ind",
+  "mau",
+  "en",
+  "This is the index."
+ ],
+ [
+  "w_cub",
+  "mau",
+  "en",
+  "This is a cube."
+ ],
+ [
+  "w_lay",
+  "mau",
+  "en",
+  "This is a layer."
+ ],
+ [
+  "w_bar",
+  "mau",
+  "en",
+  "This is a column."
+ ],
+ [
+  "w_zer",
+  "mau",
+  "en",
+  "This is the zero line."
+ ],
+ [
+  "w_box",
+  "mau",
+  "en",
+  "This is a box."
+ ],
+ [
+  "w_mac",
+  "mau",
+  "en",
+  "This is a number machine."
+ ],
+ [
+  "w_bal",
+  "mau",
+  "en",
+  "This is a ball."
+ ]
+]

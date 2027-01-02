@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nhiễm sắc thể chia đôi — EduVerse</title>
+<title>Nguyên phân và giảm phân — EduVerse</title>
 <link rel="stylesheet" href="../chung/phong.css?v=d458ffa3dc">
-<link rel="stylesheet" href="style.css?v=c652a1510e">
+<link rel="stylesheet" href="style.css?v=1ac3b8fa49">
 <link rel="stylesheet" href="../chung/mau.css?v=d458ffa3dc">
 </head>
 <body>
@@ -21,15 +21,15 @@
 <div class="low" id="low"><div class="sub" id="sub" hidden><span id="subt"></span></div><div class="hud"><button class="names" id="names">Tên bộ phận</button><button class="names" id="stop" hidden>Dừng lại</button></div>
 <div class="dock" id="dock"><input type="range" id="pk" min="0" max="4" step="0.005" aria-label="Từ tế bào mẹ đến hết giảm phân II"><div class="tick" aria-hidden="true"><span>Tế bào mẹ</span><span>Chuẩn bị</span><span>Nguyên phân</span><span>Giảm phân I</span><span>Giảm phân II</span></div></div></div>
 <div class="cap" id="cap" hidden aria-live="polite"><p class="k" id="cE" lang="en"></p><p class="v" id="cV"></p><button id="skip">Bỏ qua</button></div>
-<div class="start" id="start"><h1>Nhiễm sắc thể chia đôi</h1><p lang="en">Mitosis and Meiosis</p><button class="go" id="begin">Bắt đầu</button></div>
+<div class="start" id="start"><h1>Nguyên phân và giảm phân</h1><p lang="en">Mitosis and Meiosis</p><button class="go" id="begin">Bắt đầu</button></div>
 </section>
 
 <section class="card"><nav class="steps" id="steps" aria-label="Các bước học"><button data-s="0">Dự đoán</button><button data-s="1">Quan sát</button><button data-s="2">Giải thích</button><button data-s="3">Khám phá</button></nav><div class="scr" id="scr"></div></section>
 </main>
 <dialog id="dlg" aria-label="Thông tin về mô hình"><p class="v">Mô hình đã giản lược</p><p>Theo SGK Bài 43 (trang 186 đến 190). Tên các thành phần như thoi phân bào, tâm động dùng để gọi tên bộ phận.</p><p>Tế bào trong hình có 2n = 4 cho dễ đếm; tế bào người có 2n = 46. Hai màu xanh, đỏ chỉ để phân biệt hai NST trong một cặp tương đồng. Màu thật của NST không phải như vậy.</p><p>NST thật mảnh và rất dài khi chưa co xoắn, không nhìn rõ từng sợi. Thời gian được rút ngắn. Mô hình vẽ tế bào động vật; ở tế bào thực vật, tế bào chất phân chia theo cách khác.</p><p>Mô hình không vẽ trao đổi đoạn giữa hai NST tương đồng ở kì đầu I. Cách xếp các cặp ở kì giữa I chỉ là một trong hai cách có thể xảy ra.</p>
-<p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Bạch tuộc vàng: bộ hình EduVerse.</p>
-<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
+<details class="ng"><summary>Nguồn và cách làm</summary><p class="n">AI (Claude) thiết kế, lập trình và viết nội dung ngày 27/12/2026 theo yêu cầu của giáo viên. Giáo viên cần đối chiếu thuật ngữ và câu kết luận với SGK. Hình được dựng bằng mã. Tiếng Anh do máy đọc: Kokoro-82M, giọng Anh–Anh bf_emma (giấy phép Apache 2.0). Tiếng Việt do máy đọc: Supertonic 3 (mô hình giấy phép OpenRAIL-M). Thư viện three.js r170 (MIT). Phông Nunito (SIL OFL 1.1). Bạch tuộc vàng: bộ hình EduVerse.</p>
+<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p></details><div class="row"><button id="qual" aria-pressed="false">Chất lượng hình: Cao</button><button id="again">Xem lại mở đầu</button><button class="go" id="close">Đóng</button></div></dialog>
 <script src="../chung/three.min.js?v=d458ffa3dc"></script>
-<script src="app.js?v=c652a1510e"></script>
+<script src="app.js?v=1ac3b8fa49"></script>
 </body>
 </html>
