@@ -86,7 +86,7 @@
         P('Vì sao khi trong cốc chưa có nước, ta không nhìn thấy đồng xu ở đáy (hình a); còn giữ nguyên vị trí mắt và cốc, rót nước vào thì lại nhìn thấy đồng xu (hình b)?',
           'Why can we not see the {coin|coin} at the bottom while the cup is empty (picture a), yet see it once water is poured in, with the eye and the cup left where they were (picture b)?', { badge: 'fire' }),
         FIG('khtn5e', '', 'Cốc không có nước (a) và có nước (b)', 'An empty cup (a) and a cup with water (b)', true),
-        { t: 'mohinh', sgk: 'khtn9-bai5', trang: 25, href: 'mo-phong/bai-5/?trang=25#bai-5', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', note: 'Bản nháp · em đoán trước, rồi mở mô hình để kiểm tra' },
+        { t: 'mohinh', sgk: 'khtn9-bai5', trang: 25, href: 'mo-phong/bai-5/?trang=25#bai-5', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', note: 'Demo · em đoán trước, rồi mở mô hình để kiểm tra' },
         { t: 'h2', n: 'I', vi: 'Hiện tượng khúc xạ ánh sáng', en: 'The phenomenon of refraction' },
         { t: 'activity', no: 1, title: { vi: 'Thí nghiệm 1: Tìm hiểu hiện tượng khúc xạ ánh sáng', en: 'Experiment 1: Investigating refraction' },
           vi: 'Chuẩn bị: bảng thí nghiệm gắn tấm nhựa in vòng chia độ; một bản bán trụ bằng thuỷ tinh; đèn 12 V – 21 W có khe cài bản chắn sáng; nguồn điện. Tiến hành: bố trí như Hình 5.1; chiếu một chùm sáng hẹp SI vào tâm I của bản bán trụ; quan sát đường đi của chùm sáng.',
@@ -138,7 +138,7 @@
         FIG('khtn5c', '5.5', 'Tia sáng truyền từ nước ra không khí', 'A ray going from water into air', true),
         P('Quay lại câu hỏi mở bài: quan sát đường truyền của tia sáng xuất phát từ đồng xu (Hình 5.6) và vận dụng điều vừa học để trả lời.', 'Back to the opening question: look at the path of a ray leaving the coin (Figure 5.6) and use what you have just learned.'),
         FIG('khtn5d', '5.6', 'Đường truyền của tia sáng xuất phát từ đồng xu', 'The path of a ray leaving the coin', true),
-        { t: 'mohinh', sgk: 'khtn9-bai5', trang: 28, href: 'mo-phong/bai-5/#bai-5', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', note: 'Bản nháp · chỉ tải khi em bấm mở' }
+        { t: 'mohinh', sgk: 'khtn9-bai5', trang: 28, href: 'mo-phong/bai-5/#bai-5', vi: 'Mô hình 3D: Đồng xu tàng hình', en: '3D model: The Invisible Coin', note: 'Demo · chỉ tải khi em bấm mở' }
       ] },
       { number: 29, blocks: [
         { t: 'h2', n: 'III', vi: 'Chiết suất của môi trường', en: 'The refractive index of a medium' },

@@ -785,7 +785,7 @@
       let i = -1, seen = 0;
       page.blocks.forEach((b, k) => { if (b.t === p.after && ++seen === (p.nth || 1)) i = k; });
       // mh / mhSau: thẻ mô hình 3D đặt ngay trước / ngay sau thí nghiệm này; phần tử thứ tư là trang SGK khi khác trang đang đặt
-      const the = (m) => (m ? [{ t: 'mohinh', sgk: p.lesson, trang: m[3] || p.page, href: 'mo-phong/' + m[0], vi: 'Mô hình 3D: ' + m[1], en: '3D model: ' + m[2], note: 'Bản nháp · chỉ tải khi em bấm mở' }] : []);
+      const the = (m) => (m ? [{ t: 'mohinh', sgk: p.lesson, trang: m[3] || p.page, href: 'mo-phong/' + m[0], vi: 'Mô hình 3D: ' + m[1], en: '3D model: ' + m[2], note: 'Demo · chỉ tải khi em bấm mở' }] : []);
       page.blocks.splice(i < 0 ? page.blocks.length : i + 1, 0, ...the(p.mh), { t: 'sim', id: p.id }, ...the(p.mhSau));
     });
   }

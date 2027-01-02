@@ -151,7 +151,7 @@
         P('Bản bán trụ là khối thuỷ tinh trong suốt. Bảng chia độ giúp đọc góc tới, góc phản xạ và góc khúc xạ khi nghiên cứu hiện tượng khúc xạ ánh sáng và phản xạ toàn phần (Hình 1.2).',
           'The {semicircular block|half-cylinder} is a clear glass block. The {angle scale|angle-scale} lets you read the angles of incidence, reflection and refraction when studying refraction and total internal reflection (Figure 1.2).'),
         FIG('khtn1b', '1.2', 'Bản bán trụ đặt trên bảng chia độ', 'A semicircular block on an angle scale', true),
-        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 6, href: 'mo-phong/bai-1/?muc=1&trang=7#bai-1', vi: 'Mô hình 3D: Tia sáng và bảng chia độ', en: '3D model: A Ray and an Angle Scale', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 6, href: 'mo-phong/bai-1/?muc=1&trang=7#bai-1', vi: 'Mô hình 3D: Tia sáng và bảng chia độ', en: '3D model: A Ray and an Angle Scale', note: 'Demo · chỉ tải khi em bấm mở' },
         { t: 'h3', vi: 'c) Bộ dụng cụ tìm hiểu tính chất ảnh qua thấu kính', en: 'c) Equipment for studying images formed by lenses' },
         P('Bộ này gồm thấu kính hội tụ (1), thấu kính phân kì (2), màn chắn (3) và vật sáng tạo bằng cách chiếu đèn (4) qua khe hình chữ F (5). Giá quang học đồng trục (6) giúp dịch chuyển vật, thấu kính và màn dễ dàng (Hình 1.3).',
           'The set has a {converging lens|converging-lens} (1), a {diverging lens|diverging-lens} (2), a {screen|optics-screen} (3) and a luminous object made by shining a lamp (4) through an F-shaped slit (5). A coaxial {optical bench|optical-bench} (6) makes it easy to move the object, lens and screen (Figure 1.3).'),
@@ -176,7 +176,7 @@
         P('Hai đầu của cuộn dây dẫn được nối với hai đèn LED mắc song song nhưng ngược cực (Hình 1.6a). Vì mỗi LED chỉ sáng với một chiều dòng điện, nên đèn nào sáng cho biết chiều của dòng điện cảm ứng.',
           'The two ends of a {coil|coil} are connected to two {LEDs|led} in parallel but with opposite polarity (Figure 1.6a). Each LED lights up for only one direction of current, so the LED that lights shows the direction of the induced current.'),
         FIG('khtn1f', '1.6', 'Sơ đồ mắc đèn LED với cuộn dây dẫn (a); cuộn dây dẫn kín có hai đèn LED (b)', 'Wiring of the LEDs to the coil (a); a closed coil with two LEDs (b)', true),
-        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 7, href: 'mo-phong/bai-1/?canh=cuon#bai-1', vi: 'Mô hình 3D: Nam châm và cuộn dây', en: '3D model: A Magnet and a Coil', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 7, href: 'mo-phong/bai-1/?canh=cuon#bai-1', vi: 'Mô hình 3D: Nam châm và cuộn dây', en: '3D model: A Magnet and a Coil', note: 'Demo · chỉ tải khi em bấm mở' },
         { t: 'h3', vi: '3. Dụng cụ thí nghiệm tìm hiểu về chất và sự biến đổi của chất', en: '3. Equipment for studying substances and their changes' },
         { t: 'table', head: true, rows: [
           [{ vi: 'Dụng cụ', en: 'Item' }, { vi: 'Công dụng', en: 'Use' }],
@@ -187,7 +187,7 @@
           [{ vi: 'Bát sứ', en: '{Evaporating dish|evaporating-dish}' }, { vi: 'Cô cạn dung dịch, đun chất rắn.', en: 'Evaporate solutions; heat solids.' }],
           [{ vi: 'Lưới tản nhiệt', en: '{Wire gauze|wire-gauze}' }, { vi: 'Phân tán nhiệt đều khi đun, giúp dụng cụ thuỷ tinh khỏi vỡ.', en: 'Spread heat evenly when heating so glassware does not crack.' }]
         ] },
-        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 8, href: 'mo-phong/bai-1/#bai-1', vi: 'Mô hình 3D: Phòng thí nghiệm của em', en: '3D model: My Science Lab', note: 'Bản nháp · chỉ tải khi em bấm mở' }
+        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 8, href: 'mo-phong/bai-1/#bai-1', vi: 'Mô hình 3D: Phòng thí nghiệm của em', en: '3D model: My Science Lab', note: 'Demo · chỉ tải khi em bấm mở' }
       ] },
       { number: 9, blocks: [
         FIG('khtn1g', '1.7–1.10', 'Phễu, phễu chiết, bình cầu, cốc thuỷ tinh, bát sứ và lưới tản nhiệt', 'Funnel, separating funnel, round-bottom flask, beaker, evaporating dish and wire gauze', true),
@@ -216,7 +216,7 @@
         { t: 'h3', vi: 'Bảo quản hoá chất', en: 'Storing chemicals' },
         P('Hoá chất được đựng trong chai hoặc lọ có nắp và dán nhãn ghi thông tin. Hoá chất dễ bị ánh sáng phân huỷ, như KMnO₄ và AgNO₃, phải đựng trong lọ tối màu, để chỗ tối hoặc bọc kín giấy đen bên ngoài lọ.',
           'Chemicals are kept in capped bottles with a {label|label} giving their details. Chemicals that light decomposes, such as KMnO₄ and AgNO₃, go in dark bottles in a dark place, or in bottles wrapped in black paper.'),
-        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 9, href: 'mo-phong/bai-1/?canh=cat&trang=10#bai-1', vi: 'Mô hình 3D: Cất hoá chất đúng chỗ', en: '3D model: Store Chemicals Safely', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai1', trang: 9, href: 'mo-phong/bai-1/?canh=cat&trang=10#bai-1', vi: 'Mô hình 3D: Cất hoá chất đúng chỗ', en: '3D model: Store Chemicals Safely', note: 'Demo · chỉ tải khi em bấm mở' },
         { t: 'tip', items: [
           { vi: 'Đọc nhãn trước khi dùng; không tự ý nghiền hoặc trộn các hoá chất với nhau.', en: 'Read the label before use; never grind or mix chemicals on your own.' },
           { vi: 'Hoá chất dễ bay hơi, độc hoặc ăn mòn như H₂SO₄ đặc phải dùng trong tủ hút hoặc nơi thoáng, đeo kính bảo hộ và găng tay.', en: '{Volatile|volatile}, toxic or {corrosive|corrosive} chemicals such as concentrated H₂SO₄ must be used in a fume cupboard or well-ventilated place with {goggles|goggles} and gloves.' }

@@ -42,7 +42,7 @@
   let uid = 0;
   function dung(vung, kb) {
     const id = 'kt' + (++uid), N = root.NgonNgu || { en: () => false, dat() {} }; let S = moi(kb.muc.length), may = kb.may(), song = true;
-    vung.innerHTML = '<div class="kt" id="' + id + '"><div class="kt-dau"><h2>' + esc(kb.ten[0]) + '<small class="kt-en" lang="en">' + esc(kb.ten[1]) + '</small></h2><span class="kt-nhap">Bản nháp – chờ giáo viên duyệt</span><button type="button" class="kt-nut" data-kt-en aria-label="Hiện tiếng Anh">EN</button><button type="button" class="kt-nut" data-kt-lai>Làm lại</button></div>' +
+    vung.innerHTML = '<div class="kt" id="' + id + '"><div class="kt-dau"><h2>' + esc(kb.ten[0]) + '<small class="kt-en" lang="en">' + esc(kb.ten[1]) + '</small></h2><span class="kt-nhap" title="Chưa được giáo viên bộ môn duyệt">Demo</span><button type="button" class="kt-nut" data-kt-en aria-label="Hiện tiếng Anh">EN</button><button type="button" class="kt-nut" data-kt-lai>Làm lại</button></div>' +
       '<section class="kt-hoi"><div class="kt-chu" aria-live="polite"><ol class="kt-chang"></ol><p class="kt-q"></p><p class="kt-qe kt-en" lang="en"></p><p class="kt-goi"></p></div><div class="kt-viec"></div></section>' +
       '<div class="kt-than"><div class="kt-canh"></div><div class="kt-ben"><div><table class="kt-bang' + (kb.gon ? ' gon' : '') + '"></table><p class="kt-meo"></p></div><svg class="kt-dt" viewBox="0 0 330 230" role="img" aria-label="' + esc(kb.tenDoThi) + '"></svg></div><p class="kt-ghi">' + esc(kb.ghiChu) + '</p></div></div>';
     const goc = vung.firstChild, $ = (s) => goc.querySelector(s), $$ = (s) => Array.from(goc.querySelectorAll(s));

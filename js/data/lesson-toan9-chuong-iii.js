@@ -714,7 +714,7 @@
               it(T`$x=\;?$ thì $V=27$.`, T`$x=\;?$ gives $V=27$.`),
               it(T`$x=\;?$ thì $V=64$.`, T`$x=\;?$ gives $V=64$.`)
             ]),
-        { t: 'mohinh', sgk: 'toan9-bai10', trang: 60, href: 'mo-phong/toan-10/#bai-10', vi: 'Mô hình 3D: Bí mật khối lập phương', en: '3D model: The Secret of the Cube', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'toan9-bai10', trang: 60, href: 'mo-phong/toan-10/#bai-10', vi: 'Mô hình 3D: Bí mật khối lập phương', en: '3D model: The Secret of the Cube', note: 'Demo · chỉ tải khi em bấm mở' },
           p(T`Tổng quát, ta định nghĩa:`, T`In general, we define:`),
           key([
             p(T`**Căn bậc ba** của số thực $a$ là số thực $x$ thoả mãn $x^3=a$.`, T`The **{cube root}** of a real number $a$ is the real number $x$ satisfying $x^3=a$.`),

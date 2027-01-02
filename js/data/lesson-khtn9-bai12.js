@@ -59,7 +59,7 @@
           L1('Chuẩn bị: nguồn một chiều 12 V; ba điện trở $R_1 = 6\\ \\Omega$, $R_2 = 10\\ \\Omega$, $R_3 = 16\\ \\Omega$; hai ampe kế giới hạn đo 3 A, độ chia nhỏ nhất 0,01 A; công tắc, dây nối.', 'Prepare: a 12 V DC source; three resistors $R_1 = 6\\ \\Omega$, $R_2 = 10\\ \\Omega$, $R_3 = 16\\ \\Omega$; two ammeters with range 3 A and smallest division 0.01 A; a switch and leads.')
         ] },
         FIG('khtn12b', '12.2', 'Sơ đồ mạch điện thí nghiệm tìm hiểu đặc điểm mạch nối tiếp', 'Circuit diagram: features of a series circuit', true),
-        { t: 'mohinh', sgk: 'khtn9-bai12', trang: 61, href: 'mo-phong/bai-11-12/?muc=3#bai-12', vi: 'Mô hình 3D: Nối tiếp và song song', en: '3D model: Series and Parallel', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai12', trang: 61, href: 'mo-phong/bai-11-12/?muc=3#bai-12', vi: 'Mô hình 3D: Nối tiếp và song song', en: '3D model: Series and Parallel', note: 'Demo · chỉ tải khi em bấm mở' },
         { t: 'olist', items: [
           L1('Mắc $R_1$ và $R_2$ cùng hai ampe kế theo sơ đồ Hình 12.2.', 'Connect $R_1$ and $R_2$ with the two ammeters as in Figure 12.2.'),
           L1('Đóng công tắc, đọc số chỉ hai ampe kế và ghi vào Bảng 12.1.', 'Close the switch, read both ammeters and note them in Table 12.1.'),
