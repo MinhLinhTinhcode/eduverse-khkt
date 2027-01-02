@@ -2,6 +2,14 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.44 — 02/01/2027 (nhánh `tn-hoa-29-30`, CHỜ DUYỆT)
+
+Làm lại hai thí nghiệm hoá học cuối trong danh sách theo khung từng bước. Không đổi cơ sở dữ liệu.
+
+- **Tráng bạc của glucose (Bài 29):** cho AgNO₃, nhỏ NH₃ tới khi kết tủa tan, thêm glucose và saccharose, đặt vào nước nóng rồi so hai thành ống.
+- **Thuỷ phân tinh bột (Bài 30):** thử iodine với hồ tinh bột, thêm acid vào ống 1, đun hai ống, để nguội, nhỏ iodine rồi so màu.
+- Mỗi thí nghiệm có cảnh báo an toàn và ảnh đại diện riêng. Câu hỏi là bản nháp, chờ nhóm và giáo viên duyệt.
+
 ## 2.43 — 01/01/2027
 
 Làm lại ba thí nghiệm của Bài 19 theo khung từng bước. Không đổi cơ sở dữ liệu.

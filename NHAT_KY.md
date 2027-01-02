@@ -4,6 +4,16 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 02/01/2027 — Bản 2.44: tráng bạc (Bài 29), thuỷ phân tinh bột (Bài 30)
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo bảng việc nhóm gửi):** làm tiếp từ bản 2.43 của giáo viên hướng dẫn; viết `js/tn-ong-nghiem.js`, ảnh bìa, kiểm thử; sửa hướng dẫn hoạt động trong Bài 29, 30. Câu dự đoán, nhận xét do AI viết nháp, nhóm cần đọc và sửa thành câu của mình.
+
+**Kết quả thử (máy thử):** `npm test` 332/332; tn-ong-nghiem 162/162; các bài thử trình duyệt khác ghi ở lời nhắn commit.
+
+**Chưa kiểm tra được:** điện thoại thật; nội dung chờ giáo viên duyệt.
+
 ## 01/01/2027 — Bản 2.43: ba thí nghiệm dãy hoạt động hoá học (Bài 19)
 
 **Học sinh quyết định:** (nhóm tự ghi)

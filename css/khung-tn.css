@@ -48,3 +48,5 @@
 .hh-bot { fill: #fff; fill-opacity: .9; stroke: #6fa9c4; stroke-width: 1; animation: hh-len 2s linear infinite; } @keyframes hh-len { 0% { transform: translateY(var(--a)); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(var(--b)); opacity: 0; } }
 .kt-viec .hh-soi { width: 150px; height: 104px; background: #e9f6f8; } .kt-canh .hh-chat { fill: #0f4f8f; } @container kt (max-width: 600px) { .kt-viec .hh-soi { width: 190px; height: 128px; } .kt-viec.ngan .hh-soi { margin-inline: calc(50% - 95px); } }
 .kt-dt rect.cot:has(+ .hh-the) { fill: #0b6fb8; } .kt-dt .hh-o { fill: var(--soft); stroke: var(--line); } .kt-dt .hh-the { fill: #fff; } .kt-dt rect.cot2 { fill: #b35c00; } .kt-dt .hh-h { fill: #5b4bb5; } .kt-dt .hh-trong0 { fill: #5d7485; }
+/* hai ống nghiệm và cốc nước nóng (js/tn-ong-nghiem.js) */
+.kt-canh .on-do { fill: #7dffb0; } .on-hoi { animation: on-hoi 2.4s ease-in-out infinite; } @keyframes on-hoi { 0%, 100% { opacity: .15; } 50% { opacity: .7; } }
