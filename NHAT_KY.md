@@ -10,7 +10,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **AI hỗ trợ (Claude, theo bảng việc nhóm gửi):** làm tiếp từ bản 2.43 của giáo viên hướng dẫn; viết `js/tn-ong-nghiem.js`, ảnh bìa, kiểm thử; sửa hướng dẫn hoạt động trong Bài 29, 30. Câu dự đoán, nhận xét do AI viết nháp, nhóm cần đọc và sửa thành câu của mình.
 
-**Kết quả thử (máy thử):** `npm test` 332/332; tn-ong-nghiem 162/162; các bài thử trình duyệt khác ghi ở lời nhắn commit.
+**Kết quả thử (máy thử):** `npm test` 332/332; tn-ong-nghiem 168/168; tn-day-hoat-dong 240/240; tn-mach 153/153; khung-tn 147/147; tn-den 70/70; the-thi-nghiem 110/110; giao-dien 10391/10391. Đính chính: lần đẩy đầu (commit trước) ghi giao-dien đạt là sai, lúc đó còn 4 lỗi con trỏ; đã sửa và chạy lại.
 
 **Chưa kiểm tra được:** điện thoại thật; nội dung chờ giáo viên duyệt.
 
