@@ -67,7 +67,7 @@
       '<h2>Học xong bài này em sẽ</h2><ul class="ks-mt">' + k.mucTieu.map((m) => '<li><b>' + esc(m[0]) + '</b>' + EN(m[1]) + '</li>').join('') + '</ul>' +
       '<h2>Các phần trong sách</h2><ul class="gd-list">' + k.phan.map((p) => '<li>' + moSach(p[0], 'gd-row') + '<span><b>' + esc(p[1]) + '</b>' + EN(p[2]) + '</span><small>Trang ' + p[0] + '</small></a></li>').join('') + '</ul>' +
       tiep('tu-va-cau', 'Học từ và câu') +
-      '<p class="ks-phu"><a href="' + cur.base + '/' + k.trang + '">Tóm tắt trong app (bản nháp)</a></p>';
+      '<p class="ks-phu"><a href="' + cur.base + '/' + k.trang + '">Tóm tắt trong app (Demo)</a></p>';
   }
 
   /* ---------- 2. Từ và câu ---------- */
@@ -233,7 +233,7 @@
   const TEN = { sach: 'Bài ', 'tu-va-cau': 'Từ và câu, bài ', 'thi-nghiem': 'Thí nghiệm bài ', 'luyen-tap': 'Luyện tập bài ', phieu: 'Phiếu học tập bài ', day: 'Dạy bài ' };
   function ve() {
     const m = $('#ks'); if (!m) return;
-    m.innerHTML = PARTS[cur.part]() + (cur.k.duyet === 'nhap' && cur.part !== 'phieu' ? '<p class="ks-nhap">Phần tiếng Anh và câu hỏi là bản nháp, đang chờ giáo viên bộ môn duyệt.</p>' : '');
+    m.innerHTML = PARTS[cur.part]() + (cur.k.duyet === 'nhap' && cur.part !== 'phieu' ? '<p class="ks-nhap">Phần tiếng Anh và câu hỏi là bản Demo.</p>' : '');
   }
   function lai(sel) { if ($('#kd')) veDay(); else ve(); if (sel) { const b = $(sel); if (b) b.focus({ preventScroll: true }); } }
 
