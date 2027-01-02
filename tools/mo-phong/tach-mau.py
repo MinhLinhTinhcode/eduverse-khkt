@@ -36,7 +36,7 @@ def tach(tep, ten, bai, canh='', thu='', can='{}'):   # can: nút của từng n
     # ---- trang
     h = re.sub(r'<script\b[^>]*>.*?</script>', '', t, flags=re.S); h = re.sub(r'<style[^>]*>.*?</style>', '', h, flags=re.S); tua = re.search(r'<title>(.*?)</title>', h)[1]
     than = h[h.index('<main'):h.rindex('</dialog>') + 9]; assert than.count('<div class="top" id="top">') == 1 and 'base64' not in than
-    than = than.replace('<div class="top" id="top">', '<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Bản nháp – chờ giáo viên duyệt</span>\n<div class="top" id="top">')
+    than = than.replace('<div class="top" id="top">', '<a class="bk" id="bk" href="../../">‹ Về bài học</a><span class="nhap" title="Chưa được giáo viên bộ môn duyệt">Demo</span>\n<div class="top" id="top">')
     than = than.replace('<button class="names" id="stop" hidden>', '<button class="names" id="stop" hidden>'); assert 'id="stop"' in than
     than, c = re.subn(r'(<p class="n">AI \(Claude\).*)(?=<div class="row">)', r'<details class="ng"><summary>Nguồn và cách làm</summary>\1\n<p class="n">Trang không gửi và không thu thập dữ liệu nào của học sinh.</p></details>', than, flags=re.S); assert c == 1, c
     (O / 'src/index.html').write_text(f'''<!DOCTYPE html>

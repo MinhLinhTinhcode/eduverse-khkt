@@ -2,6 +2,12 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.45 — 02/01/2027
+
+- Nhãn "Bản nháp – chờ giáo viên duyệt" ở các thí nghiệm, 51 mô hình 3D, thẻ mô hình trong bài và phần kèm sách đổi thành **Demo**, theo yêu cầu của giáo viên hướng dẫn.
+- Gộp bản 2.44 của Minh và Hưng (tráng bạc Bài 29, thuỷ phân tinh bột Bài 30) về kho buimai123. Không đổi cơ sở dữ liệu.
+- Thêm `docs/QUY_TRINH_LAM_THI_NGHIEM.md`: quy trình và danh sách để nhóm làm lần lượt các thí nghiệm còn lại.
+
 ## 2.44 — 02/01/2027 (nhánh `tn-hoa-29-30`, CHỜ DUYỆT)
 
 Làm lại hai thí nghiệm hoá học cuối trong danh sách theo khung từng bước. Không đổi cơ sở dữ liệu.

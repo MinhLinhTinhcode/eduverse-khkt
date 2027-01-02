@@ -4,6 +4,16 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 > **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
 
+## 02/01/2027 — Bản 2.45: nhãn "Demo"
+
+**Học sinh quyết định:** (nhóm tự ghi)
+
+**AI hỗ trợ (Claude, theo yêu cầu của giáo viên hướng dẫn):** đổi nhãn "Bản nháp – chờ giáo viên duyệt" thành "Demo"; gộp bản 2.44 của nhóm về kho buimai123.
+
+**Kết quả thử:** `npm test` 332/332; tn-ong-nghiem 168/168, tn-day-hoat-dong 240/240, tn-cam-ung 210/210, tn-quang 201/201, tn-mach 153/153, tn-den 70/70, khung-tn 147/147, the-thi-nghiem 110/110, bat-dau 110/110, giao-dien 10391/10391, noi-de-dich 191/191, tai-khoan 69/69, giao-bai 132/132.
+
+**Chưa kiểm tra được:** điện thoại thật.
+
 ## 02/01/2027 — Bản 2.44: tráng bạc (Bài 29), thuỷ phân tinh bột (Bài 30)
 
 **Học sinh quyết định:** (nhóm tự ghi)
