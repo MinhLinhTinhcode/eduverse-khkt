@@ -42,42 +42,7 @@
     return {};
   }
 
-  /* ------------------------------------------------------------ W29.3 : thí nghiệm tráng bạc (trọng tâm) */
-  const NEED = 4;                                                    // số giọt NH₃ làm kết tủa tan hết (mô hình)
-  function tollens(body) {
-    const [a, b] = U.wrap(body, 2), P = { T: 75, t: 5, g: 180 }, S = { ag: false, nh3: 0, sample: null, bath: false };
-    a.innerHTML = '<div class="olab em" data-lab><p class="olab__hint">' + pr('Làm theo sách: (1) kéo AgNO₃ 1% vào ống; (2) nhỏ từng giọt NH₃ 5% đến khi kết tủa tan hết; (3) thả glucose 10% (hoặc saccharose để so sánh); (4) kéo ống vào cốc nước nóng (70–80 °C, khoảng 5 phút).', 'Follow the book: (1) drag 1% AgNO₃ into the tube; (2) add 5% NH₃ drop by drop until the precipitate dissolves; (3) add 10% glucose (or sucrose to compare); (4) put the tube in the hot-water beaker (70–80 °C, about 5 minutes).') + '</p>' +
-      U.ctl('T', 'Nhiệt độ cốc nước nóng', 'Temperature of the hot-water bath', 20, 90, 5, P.T, ' °C') + U.ctl('t', 'Thời gian đun', 'Heating time', 0, 5, 0.5, P.t, ' min') +
-      '<div class="olab__btns">' + O.chip('ag', 'AgNO₃ 1% (1 mL)', 'AgNO₃ 1% (1 mL)') + O.chip('nh3', 'Giọt NH₃ 5%', 'Drop of NH₃ 5%') + O.chip('gluc', 'Glucose 10% (1 mL)', 'Glucose 10% (1 mL)') + O.chip('sucr', 'Saccharose 10% (1 mL)', 'Sucrose 10% (1 mL)') + '<button type="button" class="btn btn--sm" data-reset>' + pr('Đặt lại', 'Reset') + '</button></div>' +
-      '<div class="olab__cols">' + O.zone('tube', '<div data-v></div>', 'Ống nghiệm: thả hoá chất vào đây / Test tube: drop the chemicals here', 'mol__tube') + O.zone('bath', '<b>' + pr('Cốc nước nóng', 'Hot-water beaker') + '</b><br><small>' + pr('Kéo thẻ “Ống nghiệm” vào đây', 'Drag the “Test tube” card here') + '</small>', 'Cốc nước nóng / Hot-water beaker', '') + '</div><div class="olab__btns">' + O.chip('tubechip', 'Ống nghiệm (đã chuẩn bị)', 'Test tube (prepared)') + '</div><p class="olab__status" data-st role="status"></p><div data-info></div></div>';
-    const lab = $('[data-lab]', a), st = $('[data-st]', lab), v = $('[data-v]', lab), info = $('[data-info]', lab);
-    const state = () => CHO.tollensNH3(S.nh3, NEED), clear = () => S.ag && (state() === 'trong' || state() === 'thừa');
-    function paint() { const m = S.bath && clear() && S.sample ? CHO.mirror(S.sample, P.T, P.t) : 0, sn = state();
-      let svg = O.tube({ level: S.ag ? 0.3 + (S.sample ? 0.08 : 0) : 0, col: S.ag && sn === 'kết tủa' ? '#8d6e63' : '#e0f2fe', heat: false, label: 'Ống nghiệm Tollens / Tollens test tube' });
-      svg = svg.replace('</svg>', '<rect x="31" y="40" width="4" height="78" fill="#d1d5db" opacity="' + m.toFixed(2) + '"/><rect x="85" y="40" width="4" height="78" fill="#d1d5db" opacity="' + m.toFixed(2) + '"/><rect x="31" y="100" width="58" height="12" fill="#d1d5db" opacity="' + (m * 0.8).toFixed(2) + '"/></svg>');
-      v.innerHTML = svg;
-      info.innerHTML = '<p class="olab__hint">' + pr('Trong ống: ' + (S.ag ? 'AgNO₃' : 'chưa có gì') + (S.nh3 ? ' + ' + S.nh3 + ' giọt NH₃' : '') + (S.sample ? ' + ' + (S.sample === 'gluc' ? 'glucose' : 'saccharose') : '') + (S.bath ? ' · đang trong cốc nước nóng' : '') + '.', 'In the tube: ' + (S.ag ? 'AgNO₃' : 'nothing yet') + (S.nh3 ? ' + ' + S.nh3 + ' drops NH₃' : '') + (S.sample ? ' + ' + (S.sample === 'gluc' ? 'glucose' : 'sucrose') : '') + (S.bath ? ' · in the hot-water beaker' : '') + '.') + '</p>' + '<div class="mol__card"><b>' + pr('Tính theo phương trình', 'Stoichiometry') + '</b>: ' + pr(P.g + ' g glucose → ' + f1(CHO.agG(P.g)) + ' g Ag', P.g + ' g of glucose → ' + f1(CHO.agG(P.g)) + ' g of Ag') + ' <small>(' + pr('M glucose 180, Ag 108; 180 g → 216 g', 'M glucose 180, Ag 108; 180 g → 216 g') + ')</small></div>'; return m; }
-    const speak = (m) => { if (!S.bath) return;
-      if (!S.ag) O.say(st, false, 'Ống còn trống: cần AgNO₃ trước.', 'The tube is empty: AgNO₃ is needed first.');
-      else if (state() === 'kết tủa' || state() === 'trống') O.say(st, false, 'Kết tủa chưa tan hết: nhỏ thêm NH₃ từng giọt trước khi thêm glucose.', 'The precipitate has not dissolved: add more NH₃ drop by drop before adding glucose.');
-      else if (!S.sample) O.say(st, false, 'Chưa có chất cần thử (glucose hoặc saccharose).', 'No sample to test yet (glucose or sucrose).');
-      else if (S.sample === 'sucr') O.say(st, null, 'Saccharose không có phản ứng tráng bạc: thành ống vẫn trong suốt.', 'Sucrose does not give the silver-mirror reaction: the tube wall stays clear.');
-      else if (P.T < 70) O.say(st, false, 'Nước chưa đủ nóng (cần khoảng 70–80 °C): chưa thấy lớp bạc.', 'The water is not hot enough (about 70–80 °C needed): no silver layer yet.');
-      else if (m < 1) O.say(st, null, 'Lớp bạc đang bám dần lên thành ống… (cần khoảng 5 phút).', 'The silver is gradually coating the wall … (about 5 minutes needed).');
-      else O.say(st, true, 'Thành ống sáng như gương: bạc kim loại tạo thành. ' + O.eq(CHO.R.silver) + (state() === 'thừa' ? ' (đã dùng hơi thừa NH₃).' : ''), 'The wall shines like a mirror: metallic silver formed. ' + O.eq(CHO.R.silver) + (state() === 'thừa' ? ' (slightly too much NH₃ was used).' : '')); };
-    U.bindCtl(lab, P, () => speak(paint()));
-    U.drag(lab, (cid, zid) => {
-      if (zid === 'tube' && cid === 'ag') { S.ag = true; paint(); O.say(st, null, 'Đã cho 1 mL AgNO₃ 1% vào ống nghiệm.', '1 mL of 1% AgNO₃ added to the test tube.'); return; }
-      if (zid === 'tube' && cid === 'nh3') { if (!S.ag) { O.say(st, false, 'Cho AgNO₃ vào ống trước, rồi mới nhỏ NH₃.', 'Put the AgNO₃ in first, then add NH₃.'); return; } S.nh3++; paint(); const s = state(); O.say(st, s === 'trong' ? true : s === 'thừa' ? false : null, s === 'kết tủa' ? 'Xuất hiện kết tủa nâu; nhỏ tiếp NH₃ và lắc đều.' : s === 'trong' ? '✓ Kết tủa tan hoàn toàn: dừng đúng lúc (dung dịch Tollens).' : 'Thừa NH₃: dư không cần thiết, nên dừng ngay khi kết tủa tan.', s === 'kết tủa' ? 'A brown precipitate appears; keep adding NH₃ and shake.' : s === 'trong' ? '✓ The precipitate has dissolved completely: stopped at the right moment (Tollens reagent).' : 'Excess NH₃: more than needed; stop as soon as the precipitate dissolves.'); return; }
-      if (zid === 'tube' && (cid === 'gluc' || cid === 'sucr')) { if (state() === 'kết tủa' || state() === 'trống') { O.say(st, false, 'Chưa thể thả mẫu: phải nhỏ NH₃ đến khi kết tủa tan hoàn toàn.', 'The sample cannot be added yet: add NH₃ until the precipitate dissolves completely.'); return; } S.sample = cid; paint(); O.say(st, null, 'Đã cho 1 mL ' + (cid === 'gluc' ? 'glucose' : 'saccharose') + ' 10% vào ống, lắc đều. Giờ đặt ống vào cốc nước nóng.', '1 mL of 10% ' + (cid === 'gluc' ? 'glucose' : 'sucrose') + ' added and shaken. Now place the tube in the hot water.'); return; }
-      if (zid === 'bath' && cid === 'tubechip') { S.bath = true; speak(paint()); return; }
-      O.say(st, false, 'Thả hoá chất vào ống nghiệm, thả “Ống nghiệm” vào cốc nước nóng.', 'Drop chemicals into the test tube and the “Test tube” card into the hot-water beaker.'); });
-    lab.addEventListener('click', (e) => { if (e.target.closest('[data-reset]')) { S.ag = false; S.nh3 = 0; S.sample = null; S.bath = false; U.setCtl(lab, P, 'T', 75); U.setCtl(lab, P, 't', 5); paint(); O.say(st, null, ''); } });
-    paint();
-    b.innerHTML = '<div class="olab em" data-lab><p class="olab__hint">' + pr('Cân bằng phương trình (dạng đơn giản và dạng đầy đủ ở chú thích sách).', 'Balance the equation (the simple form and the full form from the book’s footnote).') + '</p><div data-c1></div><div data-c2></div>' + EXT('Chế độ “tráng gương” (kéo vật thuỷ tinh vào ống) là ứng dụng nêu trong sách; ở đây chỉ mô tả bằng lời.', 'The “silvering” mode (dropping a glass object in the tube) is an application named in the book; it is only described in words here.') + NOTE + '</div>';
-    const l2 = $('[data-lab]', b); $('[data-c1]', l2).innerHTML = O.coef(ALC.R.silver); $('[data-c2]', l2).innerHTML = O.coef(ALC.R.silverFull); O.coefBind(l2);
-    return { state: P };
-  }
+  /* W29.3 : từ 2.44 ở js/tn-ong-nghiem.js */
 
   /* ------------------------------------------------------------ W29.4 : lên men glucose */
   function glucFerment(body) {
@@ -135,7 +100,6 @@
   const sims = {
     'carb-formula': { fn: carbFormula, vi: 'Công thức Cₙ(H₂O)ₘ của carbohydrate (Hình 29.1)', en: 'The Cₙ(H₂O)ₘ formula of carbohydrates (Figure 29.1)', intro: 'Kéo chất vào ô; thử thanh trượt n, m.' },
     'sugar-phys': { fn: sugarPhys, vi: 'So sánh tính chất vật lí của glucose và saccharose (Hình 29.2)', en: 'Comparing glucose and sucrose (Figure 29.2)', intro: 'Thanh thể tích; kéo thìa đường vào cốc.' },
-    tollens: { fn: tollens, vi: 'Thí nghiệm tráng bạc của glucose', en: 'The silver-mirror test of glucose', intro: 'Kéo hoá chất vào ống nghiệm theo thứ tự.' },
     'gluc-ferment': { fn: glucFerment, vi: 'Lên men rượu của glucose', en: 'Alcoholic fermentation of glucose', intro: 'Chỉnh glucose và nhiệt độ rồi bắt đầu.' },
     'suc-hyd': { fn: sucHyd, vi: 'Thuỷ phân saccharose', en: 'Hydrolysis of sucrose', intro: 'Chọn xúc tác, kéo H₂O vào liên kết.' },
     'carb-use': { fn: carbUse, vi: 'Vai trò và ứng dụng của glucose, saccharose (Hình 29.3)', en: 'Roles and uses of glucose and sucrose (Figure 29.3)', intro: 'Kéo thẻ vào ô.' }

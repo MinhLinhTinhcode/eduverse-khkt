@@ -59,7 +59,7 @@
         {"t": "h3", "vi": "2. Vòng năng lượng theo vòng tuần hoàn của nước", "en": "2. The energy cycle along the water cycle"},
         {"t": "p", "vi": "Các giai đoạn chủ yếu: nước lỏng {bốc hơi|ne-evaporation} dưới ánh sáng mặt trời, hơi nước {ngưng tụ|ne-condensation} thành mây và mưa; thoát hơi nước ở thực vật cũng đưa hơi nước lên khí quyển; nước mặt và nước ngầm chảy xuống đại dương, khép kín vòng.", "en": "Main stages: liquid water {evaporates|ne-evaporation} in sunlight, vapour {condenses|ne-condensation} into clouds and rain; plant transpiration also lifts vapour to the air; surface and ground water flow back to the ocean, closing the cycle."},
         {"t": "fig", "art": "khtn16b", "no": "16.2", "vi": "Vòng năng lượng theo vòng tuần hoàn của nước", "en": "The energy cycle along the water cycle", "wide": true},
-        { t: 'mohinh', sgk: 'khtn9-bai16', trang: 76, href: 'mo-phong/bai-16/#bai-16', vi: 'Mô hình 3D: Nước đi từ biển lên núi', en: '3D model: From Sea to Mountain', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai16', trang: 76, href: 'mo-phong/bai-16/#bai-16', vi: 'Mô hình 3D: Nước đi từ biển lên núi', en: '3D model: From Sea to Mountain', note: 'Demo · chỉ tải khi em bấm mở' },
         {"t": "activity", "no": 1, "title": {"vi": "Vòng tuần hoàn của nước và năng lượng", "en": "The water cycle and energy"}, "vi": "Kéo Mặt Trời và đám mây; đổi nhiệt độ nước biển; xem bốc hơi, mưa, gió, dòng chảy.", "en": "Drag the Sun and the cloud; change the sea temperature; watch evaporation, rain, wind and runoff."}
       ] },
       { number: 77, blocks: [

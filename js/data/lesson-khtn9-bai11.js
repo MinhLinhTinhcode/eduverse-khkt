@@ -111,7 +111,7 @@
         ] },
         { t: 'h3', vi: '2. Đồ thị biểu diễn sự phụ thuộc của $I$ vào $U$', en: '2. Graph of $I$ against $U$' },
         FIG('khtn11c', '11.3', 'Hệ toạ độ để biểu diễn sự phụ thuộc của cường độ dòng điện vào hiệu điện thế', 'Axes to plot the current against the voltage', true),
-        { t: 'mohinh', sgk: 'khtn9-bai11', trang: 55, href: 'mo-phong/bai-11-12/#bai-11', vi: 'Mô hình 3D: Dòng điện đi đường nào?', en: '3D model: Which Way Does Current Go?', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai11', trang: 55, href: 'mo-phong/bai-11-12/#bai-11', vi: 'Mô hình 3D: Dòng điện đi đường nào?', en: '3D model: Which Way Does Current Go?', note: 'Demo · chỉ tải khi em bấm mở' },
         { t: 'ask', style: 'num', lead: { vi: 'Làm theo', en: 'Do this' }, items: [
           B('Chọn trục tung là $I$ (A), trục hoành là $U$ (V) như Hình 11.3; dùng số liệu thí nghiệm để vẽ đồ thị $I$ theo $U$.', 'Take $I$ (A) on the vertical axis and $U$ (V) on the horizontal axis as in Figure 11.3; plot $I$ against $U$ from your data.'),
           B('Đồ thị là đường cong hay đường thẳng? Có đi qua gốc toạ độ không?', 'Is the graph a curve or a straight line? Does it pass through the origin?')

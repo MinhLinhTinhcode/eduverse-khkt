@@ -62,7 +62,7 @@
         P('Muốn quan sát vật nhỏ ở góc trông $\\alpha$, ta dùng kính lúp tạo ảnh ảo cùng chiều có góc trông ảnh $\\beta$ lớn hơn (Hình 10.3). Đại lượng đặc trưng cho tác dụng này là số bội giác:', 'To view a small object at visual angle $\\alpha$ we use a magnifier to form an upright virtual image with a larger angle $\\beta$ (Figure 10.3). The quantity describing this is the angular magnification:'),
         M('G = \\frac{\\beta}{\\alpha}', '(10.2)'),
         FIG('khtn10c', '10.3', 'Ảnh ảo qua kính lúp có góc trông ảnh β lớn hơn góc trông vật α', 'The virtual image through the magnifier has a visual angle β larger than α', true),
-        { t: 'mohinh', sgk: 'khtn9-bai10', trang: 51, href: 'mo-phong/bai-10/#bai-10', vi: 'Mô hình 3D: Con mắt người thợ đồng hồ', en: '3D model: The Watchmaker’s Eye', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai10', trang: 51, href: 'mo-phong/bai-10/#bai-10', vi: 'Mô hình 3D: Con mắt người thợ đồng hồ', en: '3D model: The Watchmaker’s Eye', note: 'Demo · chỉ tải khi em bấm mở' },
         { t: 'h2', n: 'II', vi: 'Cách quan sát một vật nhỏ qua kính lúp', en: 'How to observe a small object with a magnifier' },
         P('Khi quan sát, mắt nhìn **ảnh ảo** của vật qua kính (Hình 10.4). Muốn thế phải đặt vật trong khoảng từ quang tâm O của kính đến tiêu điểm chính F, tức $d < f$.', 'The eye looks at the **virtual image** of the object (Figure 10.4). So the object must lie between the optical centre O and the focus F, i.e. $d < f$.'),
         FIG('khtn10d', '10.4', 'Tạo ảnh qua kính lúp khi d < f', 'Image formation by a magnifier when d < f', true),

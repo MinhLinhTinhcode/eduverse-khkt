@@ -70,32 +70,7 @@
     paint(); return {};
   }
 
-  /* ------------------------------------------------------------ W30.4 : thuỷ phân tinh bột (trọng tâm) */
-  function starchHyd(body) {
-    const P = { acid: 1, min: 10 }, S = { paste: [false, false], acid: [0, 0], iod: [false, false], boil: false };
-    body.innerHTML = '<div class="olab em" data-lab><p class="olab__hint">' + pr('Làm như sách: (1) kéo hồ tinh bột (3 mL) vào cả hai ống; (2) kéo HCl 2 M vào ống (1) (thanh trượt thể tích); (3) kéo “Hai ống” vào cốc nước sôi và đặt thời gian ~10 phút; (4) kéo ống nhỏ giọt iodine vào cả hai ống.', 'As in the book: (1) drag starch paste (3 mL) into both tubes; (2) drag 2 M HCl into tube (1) (volume slider); (3) drag “Both tubes” into the boiling water and set about 10 minutes; (4) drag the iodine dropper into both tubes.') + '</p>' +
-      U.ctl('acid', 'Thể tích HCl 2 M', 'Volume of 2 M HCl', 0, 2, 0.5, P.acid, ' mL') + U.ctl('min', 'Thời gian đun trong nước sôi', 'Time in boiling water', 0, 10, 1, P.min, ' min') +
-      '<div class="olab__btns">' + O.chip('paste', 'Hồ tinh bột 3 mL', 'Starch paste 3 mL') + O.chip('hcl', 'HCl 2 M', 'HCl 2 M') + O.chip('both', 'Hai ống → cốc nước sôi', 'Both tubes → boiling water') + O.chip('iod', 'Ống nhỏ giọt iodine', 'Iodine dropper') + '<button type="button" class="btn btn--sm" data-reset>' + pr('Đặt lại', 'Reset') + '</button></div>' +
-      '<div class="olab__cols">' + [0, 1].map((i) => O.zone('t' + i, '<div data-v="' + i + '"></div><small>' + pr('Ống (' + (i + 1) + ')', 'Tube (' + (i + 1) + ')') + '</small>', 'Ống nghiệm ' + (i + 1) + ' / Test tube ' + (i + 1), 'mol__tube')).join('') + O.zone('boil', '<b>' + pr('Cốc nước sôi', 'Beaker of boiling water') + '</b><div data-bw></div>', 'Cốc nước sôi / Beaker of boiling water', '') + '</div><div data-curve></div><p class="olab__status" data-st role="status"></p><div data-co></div>' +
-      EXT('Đường cong lượng tinh bột còn lại theo thời gian là mô hình định tính. Enzyme amylase ở nước bọt (nhai cơm lâu thấy ngọt) là phần mở rộng.', 'The curve of remaining starch against time is a qualitative model. The amylase enzyme in saliva (rice chewed for long tastes sweet) is an extension.') + NOTE + '</div>';
-    const lab = $('[data-lab]', body), st = $('[data-st]', lab), curve = $('[data-curve]', lab);
-    $('[data-co]', lab).innerHTML = O.coef(CHO.R.starchHyd); O.coefBind(lab);
-    const rem = (i) => !S.paste[i] ? 0 : CHO.starchRemain(S.acid[i], S.boil, P.min);
-    function paint() { [0, 1].forEach((i) => { const r = rem(i), c = S.iod[i] ? (CHO.iodine('paste', r) === 'xanh tím' ? '#4c1d95' : CHO.iodine('paste', r) === 'xanh tím nhạt' ? '#a78bfa' : '#fde68a') : (S.paste[i] ? '#f3f4f6' : '#e0f2fe'); $('[data-v="' + i + '"]', lab).innerHTML = O.tube({ level: S.paste[i] ? 0.4 : 0, col: c, heat: false, bub: S.boil && S.acid[i] > 0 && S.paste[i] ? 3 : 0, w: 100, label: 'Ống ' + (i + 1) + ' / Tube ' + (i + 1) }); });
-      $('[data-bw]', lab).innerHTML = S.boil ? '<small>' + pr('Đang đun sôi ' + P.min + ' phút', 'Boiling for ' + P.min + ' min') + '</small>' : '<small>—</small>';
-      const pt = (acid, k) => { let d = ''; for (let t = 0; t <= 10; t++) { const r = CHO.starchRemain(acid, true, t); d += (t ? 'L' : 'M') + (30 + t * 30) + ' ' + (110 - r * 90).toFixed(1); } return '<path d="' + d + '" fill="none" stroke="' + k + '" stroke-width="3"/>'; };
-      curve.innerHTML = '<svg viewBox="0 0 360 140" class="mol__board" role="img" aria-label="Lượng tinh bột còn lại theo thời gian / Remaining starch against time"><line x1="30" y1="110" x2="340" y2="110" stroke="#6b7280"/><line x1="30" y1="14" x2="30" y2="110" stroke="#6b7280"/>' + pt(1, '#16a34a') + '<line x1="30" y1="20" x2="330" y2="20" stroke="#dc2626" stroke-width="3"/><line x1="' + (30 + P.min * 30) + '" y1="14" x2="' + (30 + P.min * 30) + '" y2="110" stroke="#6b7280" stroke-dasharray="4 3"/><text x="40" y="132" style="font-size:10px" fill="#16a34a">' + 'ống (1): có HCl, đun sôi' + '</text><text x="190" y="132" style="font-size:10px" fill="#dc2626">ống (2): không HCl</text></svg>'; }
-    U.bindCtl(lab, P, paint);
-    U.drag(lab, (cid, zid) => {
-      if (cid === 'paste' && /^t\d$/.test(zid)) { S.paste[+zid[1]] = true; S.iod[+zid[1]] = false; paint(); O.say(st, null, 'Đã cho 3 mL hồ tinh bột vào ống (' + (+zid[1] + 1) + ').', '3 mL of starch paste added to tube (' + (+zid[1] + 1) + ').'); return; }
-      if (cid === 'hcl' && /^t\d$/.test(zid)) { const i = +zid[1]; if (!S.paste[i]) { O.say(st, false, 'Cho hồ tinh bột vào ống trước.', 'Put the starch paste in first.'); return; } S.acid[i] = P.acid; paint(); O.say(st, i === 0 ? null : false, i === 0 ? 'Đã thêm ' + P.acid + ' mL HCl 2 M vào ống (1).' : 'Trong thí nghiệm của sách chỉ ống (1) có HCl; ống (2) là ống đối chứng.', i === 0 ? '' + P.acid + ' mL of 2 M HCl added to tube (1).' : 'In the book’s experiment only tube (1) gets HCl; tube (2) is the control.'); return; }
-      if (cid === 'both' && zid === 'boil') { if (!S.paste[0] || !S.paste[1]) { O.say(st, false, 'Cả hai ống cần có hồ tinh bột trước khi đun.', 'Both tubes need starch paste before heating.'); return; } S.boil = true; paint(); O.say(st, null, 'Hai ống đang trong cốc nước sôi ' + P.min + ' phút; sau đó lấy ra để nguội và nhỏ iodine.', 'Both tubes are in boiling water for ' + P.min + ' minutes; then cool them and add iodine.'); return; }
-      if (cid === 'iod' && /^t\d$/.test(zid)) { const i = +zid[1]; if (!S.paste[i]) { O.say(st, false, 'Ống chưa có hồ tinh bột.', 'The tube has no starch paste.'); return; } S.iod[i] = true; paint(); const r = rem(i), c = CHO.iodine('paste', r);
-        O.say(st, c === 'xanh tím' ? null : true, 'Ống (' + (i + 1) + '): ' + (c === 'không đổi màu' ? 'không còn màu xanh tím — tinh bột đã bị thuỷ phân thành glucose: có phản ứng hoá học.' : 'vẫn xanh tím' + (c === 'xanh tím nhạt' ? ' nhạt (còn ít tinh bột)' : '') + (i === 1 || !S.boil || P.min < 10 ? ' — tinh bột chưa bị thuỷ phân (hết).' : '.')), 'Tube (' + (i + 1) + '): ' + (c === 'không đổi màu' ? 'no longer blue-violet — the starch has been hydrolysed to glucose: a chemical reaction occurred.' : 'still blue-violet' + (c === 'xanh tím nhạt' ? ' (pale; little starch left)' : '') + (i === 1 || !S.boil || P.min < 10 ? ' — the starch has not (all) been hydrolysed.' : '.'))); return; }
-      O.say(st, false, 'Thả đúng hoá chất vào ống hoặc cốc nước sôi.', 'Drop the chemical into the right tube or the boiling water.'); });
-    lab.addEventListener('click', (e) => { if (e.target.closest('[data-reset]')) { S.paste = [false, false]; S.acid = [0, 0]; S.iod = [false, false]; S.boil = false; paint(); O.say(st, null, ''); } });
-    paint(); return { state: P };
-  }
+  /* W30.4 : từ 2.44 ở js/tn-ong-nghiem.js */
 
   /* ------------------------------------------------------------ W30.5 : enzyme và tiêu hoá */
   function digest(body) {
@@ -131,7 +106,6 @@
     'starch-cell': { fn: starchCell, vi: 'So sánh tinh bột và cellulose; quang hợp (Hình 30.1)', en: 'Comparing starch and cellulose; photosynthesis (Figure 30.1)', intro: 'Kéo thẻ; dựng sơ đồ quang hợp.' },
     'polymer-chain': { fn: polymerChain, vi: 'Mô hình mắt xích (C₆H₁₀O₅)ₙ', en: 'The chain model (C₆H₁₀O₅)ₙ', intro: 'Thanh lg n; kéo mắt xích và H₂O.' },
     iodine: { fn: iodine, vi: 'Thử iodine với hồ tinh bột', en: 'Testing starch paste with iodine', intro: 'Kéo ống nhỏ giọt iodine vào ống mẫu.' },
-    'starch-hyd': { fn: starchHyd, vi: 'Thí nghiệm thuỷ phân tinh bột', en: 'The starch hydrolysis experiment', intro: 'Làm theo các bước của sách.' },
     digest: { fn: digest, vi: 'Enzyme và khả năng tiêu hoá', en: 'Enzymes and digestion', intro: 'Kéo tinh bột và cellulose qua đường tiêu hoá.' },
     'starch-use': { fn: starchUse, vi: 'Ứng dụng của tinh bột và cellulose (Hình 30.2)', en: 'Uses of starch and cellulose (Figure 30.2)', intro: 'Kéo thẻ vào ô.' },
     'ch9-review': { fn: ch9Review, vi: 'Ôn Chương IX (phần 1)', en: 'Review of Chapter IX (part 1)', intro: 'Ghép tính chất với chất.' }

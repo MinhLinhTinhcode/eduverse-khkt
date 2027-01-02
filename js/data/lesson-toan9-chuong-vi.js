@@ -335,7 +335,7 @@
             p(T`Giải quyết bài toán ở tình huống mở đầu.`,
               T`Solve the problem of the opening situation.`)
           ]),
-          { t: 'mohinh', sgk: 'toan9-bai18', trang: 8, href: 'mo-phong/toan-18/#bai-18', vi: 'Mô hình 3D: Xe tải và cổng vòm parabol', en: '3D model: The Truck and the Parabolic Arch', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+          { t: 'mohinh', sgk: 'toan9-bai18', trang: 8, href: 'mo-phong/toan-18/#bai-18', vi: 'Mô hình 3D: Xe tải và cổng vòm parabol', en: '3D model: The Truck and the Parabolic Arch', note: 'Demo · chỉ tải khi em bấm mở' },
           head('practice', 'Bài tập', 'Exercises'),
           bt('6.1', T`Cho hàm số $y=0{,}25x^2$. Hoàn thành bảng giá trị sau vào vở:`,
             T`Given $y=0.25x^2$, complete the following table of values:`),
@@ -362,7 +362,7 @@
           bt('6.7', T`Một cổng vòm được thiết kế dạng parabol $y=ax^2$ như Hình 6.8. Biết chiều rộng của chân cổng là $AB=6$ m và chiều cao của cổng là $OI=4{,}5$ m. a) Tìm hệ số $a$ dựa vào các dữ kiện trên. Từ đó, tính độ dài đoạn $HK$ biết $H$ cách điểm chính giữa cổng $I$ là 2 m. b) Để vận chuyển hàng qua cổng, người ta dự định sử dụng một xe tải có chiều rộng 2 m, chiều cao 3 m. Hỏi xe tải này có thể đi qua được cổng vòm đó hay không?`,
             T`An archway is designed as a parabola $y=ax^2$, as in Fig. 6.8. The width of its base is $AB=6$ m and its height is $OI=4.5$ m. a) Find the coefficient $a$ from these data, and then the length of $HK$ given that $H$ is 2 m from the middle point $I$ of the archway. b) To carry goods through the archway a truck 2 m wide and 3 m high is planned. Can the truck pass through?`),
           fig('arch68', '6.8', 'Cổng vòm dạng parabol: AB = 6 m, OI = 4,5 m', 'A parabolic archway: AB = 6 m, OI = 4.5 m'),
-          { t: 'mohinh', sgk: 'toan9-bai18', trang: 9, href: 'mo-phong/toan-18/#bai-18', vi: 'Kiểm tra lại bằng mô hình 3D', en: 'Check with the 3D model', note: 'Bản nháp · em làm Bài 6.7 xong rồi mới mở' }
+          { t: 'mohinh', sgk: 'toan9-bai18', trang: 9, href: 'mo-phong/toan-18/#bai-18', vi: 'Kiểm tra lại bằng mô hình 3D', en: 'Check with the 3D model', note: 'Demo · em làm Bài 6.7 xong rồi mới mở' }
         ]
       }
     ]

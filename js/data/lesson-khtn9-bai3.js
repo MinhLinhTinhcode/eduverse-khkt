@@ -94,7 +94,7 @@
         P('Nếu cơ năng của vật không chuyển hoá thành dạng năng lượng khác thì tổng động năng và thế năng luôn không đổi: cơ năng của vật được **bảo toàn**. Hình 3.3 cho thấy vật 1,5 kg rơi từ 4 m: khi thế năng giảm bao nhiêu thì động năng tăng bấy nhiêu, còn tổng luôn bằng 60 J.',
           'If the mechanical energy of an object does not turn into other forms, the sum of its kinetic and potential energy stays constant: the mechanical energy is **{conserved|conserved}**. Figure 3.3 shows a 1.5 kg object falling from 4 m: whatever potential energy is lost, the same amount of kinetic energy is gained, and the total stays at 60 J.'),
         FIG('khtn3c', '3.3', 'Cột thế năng và động năng của vật 1,5 kg rơi từ độ cao 4 m', 'Potential and kinetic energy bars of a 1.5 kg object falling from 4 m', true),
-        { t: 'mohinh', sgk: 'khtn9-bai3', trang: 19, href: 'mo-phong/bai-3/', vi: 'Mô hình 3D: Tàu lượn và cơ năng', en: '3D model: The Roller Coaster and Mechanical Energy', note: 'Bản nháp · chỉ tải khi em bấm mở' },
+        { t: 'mohinh', sgk: 'khtn9-bai3', trang: 19, href: 'mo-phong/bai-3/', vi: 'Mô hình 3D: Tàu lượn và cơ năng', en: '3D model: The Roller Coaster and Mechanical Energy', note: 'Demo · chỉ tải khi em bấm mở' },
         P('Trong nhiều trường hợp, cơ năng chuyển hoá thành dạng năng lượng khác (nhiệt năng do ma sát và lực cản không khí); khi đó cơ năng **không** được bảo toàn.',
           'In many cases mechanical energy turns into other forms (thermal energy because of {friction|phys-friction} and {air resistance|air-resistance}); then mechanical energy is **not** conserved.')
       ] },
